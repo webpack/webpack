@@ -30,3 +30,10 @@ Stylesheet[0,89]
         value[2]: String[77,84] value="value" value[78,83]
     prelude[6]: Whitespace[86,87] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[type="text"][name="message"][data-attribute="value"] :not([data-attribute-2="value"]) {
+}
+```

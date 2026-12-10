@@ -19,3 +19,10 @@ Stylesheet[0,23]
       value: Ident[16,19] value="bar"
     prelude[6]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:dir(foo), :DIR(bar) {
+}
+```

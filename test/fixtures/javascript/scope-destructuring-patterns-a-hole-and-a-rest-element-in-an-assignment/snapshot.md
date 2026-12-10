@@ -19,6 +19,12 @@ Program[0,21] sourceType="module"
       right: Identifier[17,20] name="arr"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[a, , b, ...c] = arr;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

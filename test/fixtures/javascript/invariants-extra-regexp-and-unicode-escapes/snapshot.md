@@ -54,6 +54,16 @@ Program[0,224] sourceType="module"
       exported: Identifier[217,220] name="tpl"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const re = /^(?<word>\p{Letter}+)-(?<id>\d{2,4})$/u;
+const matches = re.exec("alpha-1234");
+const tpl = String.raw`\u{1F680}\n${matches?.groups?.word ?? "x"}`;
+const hex = "ABC";
+export { hex, matches, tpl };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

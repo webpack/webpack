@@ -18,6 +18,14 @@ Stylesheet[0,40]
       value[3]: Dimension[34,37] name="vh" value=0 integer name[35,37] value[34,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding-inline: 0vw 0vh;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

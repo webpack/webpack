@@ -19,6 +19,12 @@ Program[0,15] sourceType="module"
       right: Identifier[11,14] name="obj"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({x = 0} = obj);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

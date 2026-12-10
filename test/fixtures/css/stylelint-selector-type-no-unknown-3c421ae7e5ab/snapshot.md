@@ -22,3 +22,12 @@ Stylesheet[0,41]
       prelude[6]: Percentage[32,36] value=100 integer value[32,35]
       prelude[7]: Whitespace[36,37] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media keyframes {
+0%, 50.001%, 100% {
+}
+}
+```

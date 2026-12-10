@@ -19,6 +19,14 @@ Stylesheet[0,32]
         value[4]: Dimension[26,30] name="deg" value=0 integer name[27,30] value[26,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: inset(0 round 0deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

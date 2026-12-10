@@ -16,6 +16,13 @@ Stylesheet[0,18]
     prelude[4]: Whitespace[15,16] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page bar:verso {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

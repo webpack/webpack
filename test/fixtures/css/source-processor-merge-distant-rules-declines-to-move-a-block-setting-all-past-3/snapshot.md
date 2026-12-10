@@ -22,6 +22,18 @@ Stylesheet[0,36]
       value: Number[34,35] value=0 integer value[34,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h1 {
+margin: 0;
+}p {
+all: unset;
+}h2 {
+margin: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

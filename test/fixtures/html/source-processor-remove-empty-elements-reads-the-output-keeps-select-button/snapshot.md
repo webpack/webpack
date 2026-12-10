@@ -25,7 +25,19 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<select><button><selectedcontent></selectedcontent></button><option>a</option></select>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<select><button><selectedcontent></selectedcontent></button><option>a</select>
+```
+
+## prints {"mode":"minify","removeEmptyElements":true}: code
 
 ```
 <select><button><selectedcontent></selectedcontent></button><option>a</select>

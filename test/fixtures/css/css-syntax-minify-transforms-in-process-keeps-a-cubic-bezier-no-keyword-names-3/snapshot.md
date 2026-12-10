@@ -21,6 +21,14 @@ Stylesheet[0,51]
         value[6]: Ident[48,49] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-timing-function: cubic-bezier(0,0,1,x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,22 @@ Stylesheet[0,27]
       value: Number[25,26] value=1 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-line-count: 2;
+flex: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{flex-line-count:2;flex:1}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 a{flex-line-count:2;flex:1}

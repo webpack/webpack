@@ -22,7 +22,25 @@ Stylesheet[0,35]
       value: Number[33,34] value=0 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h1 {
+margin: 0;
+}p {
+all: unset;
+}p {
+margin: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+h1{margin:0}p{all:unset}p{margin:0}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 h1{margin:0}p{all:unset}p{margin:0}

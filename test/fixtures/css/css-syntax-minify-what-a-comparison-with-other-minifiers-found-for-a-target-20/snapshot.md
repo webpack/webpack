@@ -27,6 +27,16 @@ Stylesheet[0,64]
         value: Number[61,62] value=1 integer value[61,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (position:-webkit-sticky) or (position:sticky) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

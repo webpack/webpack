@@ -31,6 +31,13 @@ Program[0,70] sourceType="module"
         property: Identifier[61,68] name="zBazQux"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {zFooBar: 1, zBazQux: 2};
+console.log(o.zFooBar, o.zBazQux);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

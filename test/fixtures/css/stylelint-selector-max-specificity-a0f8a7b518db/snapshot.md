@@ -25,3 +25,14 @@ Stylesheet[0,26]
         prelude[5]: Delim[18,19] value="&"
         prelude[6]: Whitespace[19,20] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.cd {
+.de {
+.fg > & {
+}
+}
+}
+```

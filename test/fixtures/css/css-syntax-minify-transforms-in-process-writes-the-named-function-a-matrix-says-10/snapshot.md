@@ -25,6 +25,14 @@ Stylesheet[0,61]
         value[10]: Number[56,59] value=200 integer value[56,59]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: matrix(1.41421,1.41421,-1.16485,1.66358,100,200);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

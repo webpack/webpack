@@ -16,6 +16,14 @@ Stylesheet[0,34]
         value: Ident[18,30] value="value-string"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: attr(value-string);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

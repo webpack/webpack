@@ -17,7 +17,19 @@ Program[0,37] sourceType="module"
       arguments[1]: Identifier[35,36] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.getOwnPropertyDescriptor({}, a);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+Object.getOwnPropertyDescriptor({},a);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 Object.getOwnPropertyDescriptor({},a);

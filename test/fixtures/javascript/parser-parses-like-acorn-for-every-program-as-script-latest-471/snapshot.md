@@ -16,7 +16,7 @@ undefined
 error[22,23]:declaration-missing-initializer
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Missing initializer in using declaration (1:22)

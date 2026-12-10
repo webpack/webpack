@@ -13,3 +13,10 @@ Stylesheet[0,50]
     prelude[1]: Ident[38,41] value="qux"
     prelude[2]: Whitespace[41,42] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.qux {
+}
+```

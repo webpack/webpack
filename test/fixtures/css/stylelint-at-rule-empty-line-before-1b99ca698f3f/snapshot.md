@@ -14,6 +14,13 @@ Stylesheet[0,54]
     prelude: SimpleBlock[46,48] value="("
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes {
+}@someelement-mixin ();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,7 +22,24 @@ Stylesheet[0,52]
       value: Dimension[50,52] name="p" value=1 integer name[51,52] value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:-webkit-autofill {
+color: blue;
+}a {
+color: #fff;
+margin: 1p;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a:-webkit-autofill{color:blue}a{color:#fff;margin:1p}
+```
+
+## prints {"environment":{"browsers":["safari 15"]},"transforms":{"mergeRules":false},"mode":"minify"}: code
 
 ```
 a:-webkit-autofill{color:blue}a{color:#fff;margin:1p}

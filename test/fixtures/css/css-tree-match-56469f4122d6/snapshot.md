@@ -19,6 +19,14 @@ Stylesheet[0,22]
       value[4]: String[18,21] value=")" value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: '(' attr(foo) ')';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

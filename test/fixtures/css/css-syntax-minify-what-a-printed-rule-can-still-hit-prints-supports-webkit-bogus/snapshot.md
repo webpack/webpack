@@ -27,7 +27,23 @@ Stylesheet[0,48]
         value: Ident[45,46] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (-webkit-bogus:1) or (bogus:1) {
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(-webkit-bogus:1) or (bogus:1){a{b:c}}
+```
+
+## prints {"environment":{"browsers":["chrome 130"]},"mode":"minify"}: code
 
 ```
 @supports(-webkit-bogus:1) or (bogus:1){a{b:c}}

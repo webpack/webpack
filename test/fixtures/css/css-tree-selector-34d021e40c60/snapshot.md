@@ -17,6 +17,14 @@ Stylesheet[0,34]
       value: Ident[30,33] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:Nth-Last-Of-Type(2n+1) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

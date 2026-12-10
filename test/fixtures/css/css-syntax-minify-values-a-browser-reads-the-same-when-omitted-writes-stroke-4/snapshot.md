@@ -16,6 +16,14 @@ Stylesheet[0,25]
       value[2]: Number[21,24] value=200 integer value[21,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+stroke-dasharray: 1,200;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

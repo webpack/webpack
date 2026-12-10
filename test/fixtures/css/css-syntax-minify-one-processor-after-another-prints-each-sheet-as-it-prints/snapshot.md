@@ -32,7 +32,34 @@ Stylesheet[0,44]
           value: Number[40,41] value=1 integer value[40,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media q {
+a {
+x: 1;
+}
+a {
+x: 1;
+}
+a {
+x: 1;
+}
+@media p {
+a {
+x: 1;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media q{a{x:1}@media p{a{x:1}}}
+```
+
+## prints {"environment":{"browsers":["chrome 100"]},"mode":"minify"}: code
 
 ```
 @media q{a{x:1}@media p{a{x:1}}}

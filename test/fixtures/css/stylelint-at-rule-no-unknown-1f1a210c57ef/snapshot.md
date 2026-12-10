@@ -14,6 +14,13 @@ Stylesheet[0,23]
     prelude[2]: Whitespace[20,21] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scroll-timeline foo {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

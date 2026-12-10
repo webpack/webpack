@@ -18,6 +18,15 @@ Stylesheet[0,44]
       value: Ident[40,43] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:-webkit-full-screen {
+}:fullscreen {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

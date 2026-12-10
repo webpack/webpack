@@ -16,7 +16,7 @@ Stylesheet[0,19]
       value[2]: Ident[14,17] value="bar"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @unknown [foo=bar];

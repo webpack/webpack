@@ -16,6 +16,12 @@ Program[0,10] sourceType="module"
             argument: Identifier[5,6] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ ...[ i++ ] ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

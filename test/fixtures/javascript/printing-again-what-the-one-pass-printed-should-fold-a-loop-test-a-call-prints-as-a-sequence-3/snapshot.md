@@ -44,6 +44,21 @@ Program[0,116] sourceType="module"
         callee: Identifier[111,112] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+g();
+return 0;
+}
+function n() {
+h();
+return 1;
+}
+while (m() && t()) x();
+while (n() || t()) y();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

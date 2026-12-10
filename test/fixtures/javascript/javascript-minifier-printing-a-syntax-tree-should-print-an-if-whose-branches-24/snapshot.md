@@ -35,6 +35,14 @@ Program[0,58] sourceType="module"
                 callee: Identifier[54,55] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(c, d) {
+if (d) k(); else if (c()) g(), h(); else g(), h();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

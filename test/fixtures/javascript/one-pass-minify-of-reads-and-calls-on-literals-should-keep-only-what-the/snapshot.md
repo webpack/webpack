@@ -34,6 +34,12 @@ Program[0,50] sourceType="module"
           callee: Identifier[44,45] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({[a]: x(), [b()]: 1, get [c()]() {}, set d(v) {}, e: f()});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

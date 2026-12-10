@@ -16,6 +16,14 @@ Stylesheet[0,41]
       value: Ident[24,38] value="-o-crisp-edges"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+image-rendering: -o-crisp-edges;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

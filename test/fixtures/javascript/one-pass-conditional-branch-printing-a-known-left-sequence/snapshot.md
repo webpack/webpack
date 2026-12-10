@@ -61,6 +61,16 @@ Program[0,151] sourceType="module"
       arguments[1]: Identifier[147,148] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var b = 10;
+var p = function(a, x) {
+return --b + ((0 ? a : b) ? (-0 != 0) < -0 + 3 && (x && ((0).c = 0) || 0) : 0);
+}(0, -3);
+console.log(b, p);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

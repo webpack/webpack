@@ -21,6 +21,14 @@ Stylesheet[0,51]
       value[6]: Ident[38,48] value="sans-serif"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: 'Hawaii 5-0', Arial, sans-serif;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

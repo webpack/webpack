@@ -15,6 +15,14 @@ Stylesheet[0,120]
       value: Dimension[61,68] name="px" value=0.123 name[66,68] value[61,66]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: 0.123px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

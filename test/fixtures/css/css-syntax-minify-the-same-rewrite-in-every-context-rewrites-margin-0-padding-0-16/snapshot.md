@@ -25,7 +25,26 @@ Stylesheet[0,65]
         value: Dimension[58,63] name="px" value=-15 integer name[61,63] value[58,61]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+margin: 0;
+padding: 0;
+list-style: none;
+margin-left: -15px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{margin:0 0 0-15px;padding:0;list-style:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{margin:0 0 0-15px;padding:0;list-style:none}}

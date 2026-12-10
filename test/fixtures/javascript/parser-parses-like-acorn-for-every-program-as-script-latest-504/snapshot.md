@@ -23,7 +23,7 @@ Program[0,14] sourceType="module"
 warning[1,2]:invalid-lhs
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Assigning to rvalue (1:1)

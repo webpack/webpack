@@ -13,7 +13,7 @@ Document[0,75]
   childNodes[2]: Element[71,75] name="r" selfClosing name[72,73] content[75,75] startTag[71,75]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "<?xml-stylesheet href='a.css' media=\"a>b\"?><?target.v1\r\n two\r\n lines ?><r/>"

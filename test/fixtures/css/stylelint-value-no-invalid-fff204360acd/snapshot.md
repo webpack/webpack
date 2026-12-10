@@ -18,6 +18,14 @@ Stylesheet[0,32]
       value[2]: RightParenthesis[28,29] value=")"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: attr(data-foo) );
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Stylesheet[0,22]
         value[4]: Number[18,20] value=30 integer value[18,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: lch(1% 5% 30);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,3 +15,10 @@ Stylesheet[0,15]
       value: Delim[10,11] value="*"
     prelude[3]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input:not(*) {
+}
+```

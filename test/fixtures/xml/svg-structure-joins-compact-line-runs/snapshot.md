@@ -14,7 +14,7 @@ Document[0,71]
       attributes: Attribute[46,62] name="d" value="M10 50h10 10" name[46,47] value[49,61]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50h10 10"/></svg>

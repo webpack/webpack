@@ -16,6 +16,14 @@ Stylesheet[0,31]
         value: String[20,27] value="'foo'" value[21,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url("'foo'");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

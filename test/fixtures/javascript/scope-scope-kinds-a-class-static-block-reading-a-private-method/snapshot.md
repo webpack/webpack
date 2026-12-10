@@ -23,6 +23,17 @@ Program[0,45] sourceType="module"
               property: PrivateIdentifier[36,38] name="m"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+static #m() {}
+static {
+C.#m();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

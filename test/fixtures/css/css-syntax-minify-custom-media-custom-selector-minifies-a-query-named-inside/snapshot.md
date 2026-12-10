@@ -39,6 +39,16 @@ Stylesheet[0,104]
         value: Ident[99,102] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-media --a (min-width:30em);@custom-media --b (--a) and (pointer:fine);@media (--b) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

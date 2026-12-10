@@ -15,6 +15,12 @@ Program[0,39] sourceType="module"
           callee: Identifier[33,36] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default async () => await foo();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

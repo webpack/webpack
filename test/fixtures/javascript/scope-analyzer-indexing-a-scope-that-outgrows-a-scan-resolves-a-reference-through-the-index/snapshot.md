@@ -48,6 +48,25 @@ Program[0,106] sourceType="module"
         argument: Identifier[100,103] name="n10"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let n0;
+let n1;
+let n2;
+let n3;
+let n4;
+let n5;
+let n6;
+let n7;
+let n8;
+let n9;
+let n10;
+function f() {
+return n10;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

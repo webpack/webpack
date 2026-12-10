@@ -14,6 +14,14 @@ Stylesheet[0,34]
       value: Ident[18,23] value="unset"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+justify-content: unset !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

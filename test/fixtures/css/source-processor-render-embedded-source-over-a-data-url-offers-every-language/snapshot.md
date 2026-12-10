@@ -38,6 +38,20 @@ Stylesheet[0,290]
         value: String[253,288] value="data:text/javascript,var  a  =  1" value[254,287]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("data:text/css,.inner {  color : red  }");.svg {
+background: url("data:image/svg+xml,<svg>   <rect/>   </svg>");
+}.html {
+background: url("data:text/html,<p>   x   </p>");
+}.json {
+background: url('data:application/json,{ "a" :  1 }');
+}.js {
+background: url("data:text/javascript,var  a  =  1");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

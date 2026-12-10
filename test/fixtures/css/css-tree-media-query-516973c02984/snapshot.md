@@ -30,3 +30,10 @@ Stylesheet[0,47]
         value[2]: Whitespace[41,42] value=" "
         value[3]: Number[42,43] value=2 integer value[42,43]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (calc(1   +   2) < calc() < max(1, 2)) {
+}
+```

@@ -34,6 +34,13 @@ Program[0,58] sourceType="module"
           property: Identifier[54,55] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = {a: 1, b: [ 2, 3 ]};
+if (x.a) console.log(x.b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

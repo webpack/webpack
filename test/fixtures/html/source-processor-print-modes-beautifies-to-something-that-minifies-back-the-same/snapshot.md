@@ -20,14 +20,14 @@ Document[0,0]
           childNodes: Text[48,50] value="hi"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><div id=a class=x><p>hi</div>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE html><div id=a class="x"><!-- c --><p>hi</p></div>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><div id=a class=x><p>hi</div>
 ```

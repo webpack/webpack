@@ -17,6 +17,16 @@ Stylesheet[0,27]
         value: Ident[22,25] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -33,4 +43,10 @@ AtRule(media)[0,27] Whitespace[6,7] /Whitespace Ident[7,13] /Ident QualifiedRule
 
 ```
 AtRule(media)[0,27] Whitespace[6,7] /Whitespace Ident[7,13] /Ident /AtRule
+```
+
+## prints {"mode":"minify","recurseBlocks":false}: code
+
+```
+@media screen{a{color:red}}
 ```

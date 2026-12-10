@@ -12,7 +12,7 @@ Program[0,21] sourceType="module"
     expression: Literal[0,20] raw="/(a)\\1(b)\\2(c)\\3\\10/"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /(a)\1(b)\2(c)\3\10/;

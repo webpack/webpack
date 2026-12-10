@@ -71,6 +71,28 @@ Program[0,170] sourceType="module"
               callee: Identifier[165,166] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var x = a || b;
+if (x) if (c) d();
+}
+function g() {
+if (c) if ((() => a || b)()) d();
+}
+function h() {
+if (y) return;
+if ((() => a || b)()) d();
+}
+function k() {
+while ((() => a || b)()) {
+if (x) break;
+g();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

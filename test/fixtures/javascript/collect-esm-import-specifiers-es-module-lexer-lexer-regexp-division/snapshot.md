@@ -28,6 +28,12 @@ Program[0,48] sourceType="module"
             argument: Literal[42,43] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const x = num / /'/.exec(l)[0].slice(1, -1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

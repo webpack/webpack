@@ -53,6 +53,22 @@ Program[0,161] sourceType="module"
             right: Literal[157,158] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(g) {
+var h = function() {
+return g.a;
+};
+function k() {
+return g.b;
+}
+return [ h(), k(), (() => ({a: 1}))(), function() {
+return g.c + 1;
+}() * 2 ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

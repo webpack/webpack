@@ -19,6 +19,14 @@ Stylesheet[0,56]
           value: Ident[42,51] value="anonymous"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url('foo.svg' crossorigin(anonymous));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

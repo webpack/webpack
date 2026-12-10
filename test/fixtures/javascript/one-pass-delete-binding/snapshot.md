@@ -163,7 +163,7 @@ Program[0,967] sourceType="script"
         argument: Identifier[959,964] name="loose"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (6:5)

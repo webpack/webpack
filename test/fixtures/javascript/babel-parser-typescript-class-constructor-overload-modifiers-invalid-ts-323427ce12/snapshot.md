@@ -16,7 +16,7 @@ undefined
 warning[26,32]:unexpected-reserved-word error[33,34]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'public' is reserved (2:16)

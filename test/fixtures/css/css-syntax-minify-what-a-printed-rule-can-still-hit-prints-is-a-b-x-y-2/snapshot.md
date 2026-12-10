@@ -19,6 +19,14 @@ Stylesheet[0,14]
       value: Ident[12,13] value="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is(a) b: {
+x: y;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

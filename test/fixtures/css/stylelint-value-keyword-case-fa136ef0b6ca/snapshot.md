@@ -22,6 +22,14 @@ Stylesheet[0,46]
       value[7]: Dimension[40,43] name="vh" value=5 integer name[41,43] value[40,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-position: top Right, 1em 5vh;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

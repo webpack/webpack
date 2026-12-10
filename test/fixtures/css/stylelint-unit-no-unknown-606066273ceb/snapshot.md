@@ -16,6 +16,14 @@ Stylesheet[0,33]
         value: Dimension[22,29] name="grad" value=100 integer name[25,29] value[22,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: rotate(100grad);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

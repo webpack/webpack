@@ -20,6 +20,15 @@ Stylesheet[0,51]
       value: Dimension[47,50] name="s" value=0.3 name[49,50] value[47,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: loader 1s infinite;
+animation-delay: .3s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

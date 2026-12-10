@@ -23,6 +23,15 @@ Stylesheet[0,63]
       value: Ident[55,60] value="black"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+border-color: yellow green #000 red;
+border-color: black;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

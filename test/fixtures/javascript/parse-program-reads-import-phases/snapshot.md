@@ -24,6 +24,15 @@ Program[0,93] sourceType="module"
       source: Literal[89,92] value="y" raw="\"y\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import defer * as a from "x";
+import source b from "y";
+import.defer("x");
+import.source("y");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

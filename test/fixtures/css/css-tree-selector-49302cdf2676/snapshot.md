@@ -15,6 +15,14 @@ Stylesheet[0,24]
       value: Ident[20,23] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:first-letter {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

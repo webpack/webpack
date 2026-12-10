@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: Ident[12,24] value="-webkit-grab"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+cursor: -webkit-grab;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -44,6 +44,17 @@ Program[0,73] sourceType="module"
           arguments: Literal[70,71] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object(f)(1, 2);
+Object(a.b)(x);
+Object(a[b])`x`;
+function k(f) {
+Object(f)(1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

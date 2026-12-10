@@ -22,6 +22,18 @@ Stylesheet[0,22]
         value: Ident[16,17] value="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: c;
+&:hover {
+d: e;
+}
+f: g;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

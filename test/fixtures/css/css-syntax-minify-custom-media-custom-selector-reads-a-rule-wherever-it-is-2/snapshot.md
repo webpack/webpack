@@ -26,6 +26,16 @@ Stylesheet[0,49]
       value[2]: Number[47,48] value=1 integer value[47,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (--m) {
+a {
+color: red;
+}
+}@custom-media --m (a:1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

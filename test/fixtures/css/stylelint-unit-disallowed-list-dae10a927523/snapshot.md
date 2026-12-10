@@ -19,6 +19,16 @@ Stylesheet[0,41]
         value: Dimension[33,37] name="pt" value=40 integer name[35,37] value[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+body {
+font-size: 40pt;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

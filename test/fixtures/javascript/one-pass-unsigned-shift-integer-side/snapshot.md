@@ -127,6 +127,28 @@ Program[0,649] sourceType="module"
               property: Identifier[640,644] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function shift(value, count) {
+return [ (value | 0) >>> count, value >>> (count | 0), (value | 0) >>> (count | 0) ];
+}
+function kept(value, count) {
+return [ (value | 0) >>> next(count), (value | 0) >> count, (value | 0) & count ];
+}
+function next(count) {
+console.log("next", count);
+return count + 1;
+}
+console.log(shift(-1, 0), shift(4.7, 1), shift(2 ** 33 + 5, 33));
+console.log(kept(-1, 0), kept(9, 2));
+try {
+shift(1n, 1);
+} catch (error) {
+console.log(error.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

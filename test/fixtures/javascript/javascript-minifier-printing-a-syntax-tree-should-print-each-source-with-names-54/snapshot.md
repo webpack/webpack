@@ -12,7 +12,7 @@ Program[0,15] sourceType="script"
     expression: Literal[10,14] value="\u0001" raw="'\\1'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Octal literal in strict mode (1:11)

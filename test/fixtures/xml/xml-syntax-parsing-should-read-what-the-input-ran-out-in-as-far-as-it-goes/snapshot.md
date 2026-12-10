@@ -13,6 +13,12 @@ Document[0,11]
     childNodes[1]: Comment[4,11] value="FOO b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<r>a<!FOO b></r>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

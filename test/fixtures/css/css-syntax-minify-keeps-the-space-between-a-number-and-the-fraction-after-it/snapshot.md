@@ -52,6 +52,16 @@ Stylesheet[81,200]
       value[12]: Dimension[192,196] name="s" value=0.25 name[195,196] value[192,195]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: 0 .5em;
+box-shadow: 1px 2px 0 .5em red, 0 0 0 .1em blue;
+transition: color .5s, x1 .5s, xy1 .25s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

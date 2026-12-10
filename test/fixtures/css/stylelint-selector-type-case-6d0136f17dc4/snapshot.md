@@ -22,3 +22,12 @@ Stylesheet[0,28]
         value[4]: Number[21,22] value=1 integer value[21,22]
       prelude[3]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+A {
+&:nth-child(3n + 1) {
+}
+}
+```

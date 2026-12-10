@@ -18,6 +18,14 @@ Stylesheet[0,32]
       value[3]: Ident[24,29] value="--qux"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+anchor-name: --bar, --qux;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

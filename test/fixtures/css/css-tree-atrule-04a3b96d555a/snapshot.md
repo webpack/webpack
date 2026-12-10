@@ -16,3 +16,10 @@ Stylesheet[0,25]
       value[2]: Whitespace[20,21] value=" "
       value[3]: Number[21,22] value=1 integer value[21,22]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports func(flex: 1) {
+}
+```

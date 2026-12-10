@@ -86,6 +86,20 @@ Program[0,134] sourceType="module"
           property: Identifier[130,131] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(true && x.y)();
+(1 ? x[y] : 2)``;
+f(typeof (1 ? x : 2), delete (0 ? 1 : x.y));
+(0 || x?.y)();
+(1 ? eval : 2)(s);
+(1 ? x : 2)();
+new (1 ? x.y : 2);
+(c ? x.y : 2)();
+(null ?? x.y)();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

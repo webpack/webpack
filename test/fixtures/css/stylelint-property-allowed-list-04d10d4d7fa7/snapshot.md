@@ -18,6 +18,15 @@ Stylesheet[0,49]
         value: Number[44,45] value=1 integer value[44,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: orange;
+-webkit-transform: scale(1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

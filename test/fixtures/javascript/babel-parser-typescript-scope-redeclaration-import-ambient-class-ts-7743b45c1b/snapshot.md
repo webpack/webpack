@@ -16,7 +16,7 @@ undefined
 error[48,53]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (3:8)

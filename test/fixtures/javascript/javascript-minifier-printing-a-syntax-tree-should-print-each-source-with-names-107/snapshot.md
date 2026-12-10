@@ -33,6 +33,20 @@ Program[0,104] sourceType="module"
         argument: Literal[98,102] value=1.5 raw="1.50"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use asm";
+x = 1.50 + 0x10 + `a\nb`;
+function f() {
+"use asm";
+return 1.50;
+}
+function g() {
+return 1.50;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

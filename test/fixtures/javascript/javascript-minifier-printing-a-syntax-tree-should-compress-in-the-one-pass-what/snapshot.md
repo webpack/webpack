@@ -24,6 +24,90 @@ Program[0,12029] sourceType="module"
           arguments: Identifier[12026,12027] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 15038, sha256 f1f6723751ae97dd
+function f(p) {
+var o = [ p ];
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+…
+);
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+g();
+h(o);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

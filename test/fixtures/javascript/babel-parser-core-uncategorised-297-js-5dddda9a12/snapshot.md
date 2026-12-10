@@ -16,7 +16,7 @@ Program[0,34] sourceType="script"
         body: BlockStatement[30,33]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding arguments in strict mode (1:18)

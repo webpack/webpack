@@ -14,7 +14,7 @@ Program[0,10] sourceType="script"
       body: Literal[7,9] value=0 raw="00"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid number (1:7)

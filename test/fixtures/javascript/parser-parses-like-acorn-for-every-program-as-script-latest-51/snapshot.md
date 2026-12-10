@@ -24,6 +24,14 @@ Program[0,31] sourceType="module"
       right: Identifier[27,28] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = (a, b);
+x = a;
+x = a;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

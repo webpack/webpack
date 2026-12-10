@@ -26,6 +26,14 @@ Stylesheet[0,36]
       value: Ident[32,35] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:nth-child(2n of .a > .b) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

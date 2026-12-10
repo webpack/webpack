@@ -58,6 +58,21 @@ Program[0,234] sourceType="module"
         arguments: Literal[225,230] value=false raw="false"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function pick(flag) {
+if (flag) var seen = false;
+return seen ? "bad" : "ok";
+}
+function count(flag) {
+if (flag) var seen = false;
+seen = flag;
+return seen ? "set" : "unset";
+}
+console.log(pick(true), pick(false), count(false));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

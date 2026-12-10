@@ -23,6 +23,14 @@ Stylesheet[0,41]
       value[2]: Ident[33,38] value="solid"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border: calc(var(--baz) * 2) solid;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

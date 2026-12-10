@@ -39,6 +39,19 @@ Program[0,80] sourceType="module"
             callee: Identifier[74,77] name="use"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var a = "x" in o;
+for (;;a++) use(a);
+}
+function h() {
+a = "x" in o;
+for (;;) use();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

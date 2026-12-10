@@ -18,3 +18,10 @@ Stylesheet[0,48]
     prelude[6]: Ident[38,45] value="unknown"
     prelude[7]: Whitespace[45,46] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::-webkit-scrollbar-button:horizontal:unknown {
+}
+```

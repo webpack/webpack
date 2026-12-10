@@ -22,6 +22,15 @@ Stylesheet[0,60]
       value[4]: Ident[52,57] value="black"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-image: url("foo.png");
+border: 1px solid black;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

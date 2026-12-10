@@ -15,6 +15,14 @@ Stylesheet[0,35]
       value: Dimension[29,32] name="px" value=1 integer name[30,32] value[29,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-background-size: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,13 @@ Program[0,10] sourceType="module"
       callee: Identifier[4,5] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x;
+y();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +32,10 @@ x;y();
 
 ```
 2,0,2,3
+```
+
+## prints {"mode":"minify","visit":{"fixture":"callPlace"}}: code
+
+```
+x;y();
 ```

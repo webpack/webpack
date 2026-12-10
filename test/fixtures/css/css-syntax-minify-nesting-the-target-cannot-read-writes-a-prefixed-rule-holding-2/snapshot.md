@@ -22,6 +22,17 @@ Stylesheet[0,30]
         value: Number[27,28] value=0 integer value[27,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:fullscreen {
+top: 0;
+& .c {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

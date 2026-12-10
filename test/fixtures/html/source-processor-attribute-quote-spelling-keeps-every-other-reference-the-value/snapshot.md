@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,44]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<img alt="&amp;quot; literal &quot;q&quot;">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,7 +17,21 @@ Stylesheet[0,27]
       value: Ident[23,26] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[title="a:-\\b"] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+[title="a:-\\b"]{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
 
 ```
 [title="a:-\\b"]{color:red}

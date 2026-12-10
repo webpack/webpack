@@ -24,7 +24,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[0,7]:unexpected-start-tag-ignored warning[7,15]:unexpected-end-tag warning[15,23]:unexpected-end-tag warning[23,33]:unexpected-start-tag warning[99,99]:expected-named-closing-tag-but-got-eof warning[99,99]:eof-in-frameset
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <frameset><frame><frameset><frame></frameset><noframes></frameset><noframes></noframes></frameset>

@@ -23,7 +23,22 @@ Stylesheet[0,46]
         value[4]: Dimension[41,44] name="em" value=1 integer name[42,44] value[41,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 12px serif;
+line-height: calc(1px + 1em);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:12px serif;line-height:calc(1px + 1em)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:12px serif;line-height:calc(1px + 1em)}

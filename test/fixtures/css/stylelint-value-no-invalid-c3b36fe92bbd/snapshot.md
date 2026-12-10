@@ -28,6 +28,14 @@ Stylesheet[0,45]
         value[8]: Dimension[38,41] name="px" value=3 integer name[39,41] value[38,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+height: calc(max(10px, 5px) + 2 + 3px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

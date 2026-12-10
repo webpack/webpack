@@ -20,6 +20,15 @@ Stylesheet[0,47]
       value: Ident[41,44] value="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes bar {
+}.baz {
+animation-name: foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

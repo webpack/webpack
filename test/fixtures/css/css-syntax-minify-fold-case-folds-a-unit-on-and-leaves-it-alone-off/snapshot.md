@@ -15,6 +15,14 @@ Stylesheet[0,14]
       value: Dimension[10,13] name="PX" value=1 integer name[11,13] value[10,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin: 1PX;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +33,10 @@ Stylesheet[0,14]
 
 ```
 .a{margin:1PX}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true}}: code
+
+```
+.a{margin:1px}
 ```

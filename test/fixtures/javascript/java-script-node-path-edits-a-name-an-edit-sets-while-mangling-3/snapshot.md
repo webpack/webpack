@@ -20,6 +20,14 @@ Program[0,61] sourceType="module"
       arguments: Literal[57,58] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(longParameter) {
+return x(longParameter);
+})(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

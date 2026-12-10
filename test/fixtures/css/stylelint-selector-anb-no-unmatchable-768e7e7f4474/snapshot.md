@@ -15,3 +15,10 @@ Stylesheet[0,19]
       value: Number[14,15] value=1 integer value[14,15]
     prelude[3]: Whitespace[16,17] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:nth-of-type(1) {
+}
+```

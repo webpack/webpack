@@ -37,12 +37,6 @@ Stylesheet[0,94]
     prelude[2]: Whitespace[90,91] value=" "
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-:local(.class#id,.class:not(:hover)){color:red}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -50,4 +44,10 @@ Stylesheet[0,94]
 color: red;
 }:import(something from ":somewhere") {
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+:local(.class#id,.class:not(:hover)){color:red}
 ```

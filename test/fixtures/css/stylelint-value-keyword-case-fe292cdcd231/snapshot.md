@@ -20,6 +20,14 @@ Stylesheet[0,61]
       value[4]: Ident[51,58] value="OUTSIDE"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+list-style: lower-roman url('../img/dino.png') OUTSIDE;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

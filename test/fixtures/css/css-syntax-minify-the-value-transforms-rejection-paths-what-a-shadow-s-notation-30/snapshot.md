@@ -18,6 +18,14 @@ Stylesheet[0,25]
       value[4]: Number[23,24] value=0 integer value[23,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+stroke-dasharray: 1 0 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,29]
       value[2]: Dimension[23,28] name="px" value=200 integer name[26,28] value[23,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+stroke-dasharray: 1px,200px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

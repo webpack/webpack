@@ -13,3 +13,11 @@ Stylesheet[0,14]
     prelude[1]: Whitespace[1,2] value=" "
     declarations: Declaration[4,11] name="color" name[4,9]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: ;
+}
+```

@@ -14,6 +14,14 @@ Stylesheet[0,24]
       value: Ident[16,23] value="initial"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flood-opacity: initial;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

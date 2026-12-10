@@ -19,3 +19,10 @@ Stylesheet[0,23]
       value: Ident[17,19] value="en"
     prelude[6]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:dir(rtl), :lang(en) {
+}
+```

@@ -31,7 +31,29 @@ Stylesheet[0,59]
         value: Ident[53,57] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer L {
+.a {
+color: red;
+}
+}.b {
+margin: 0;
+}@layer L {
+.c {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer L{.a{color:red}.c{color:blue}}.b{margin:0}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 @layer L{.a{color:red}.c{color:blue}}.b{margin:0}

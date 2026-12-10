@@ -17,6 +17,15 @@ Program[0,36] sourceType="module"
         key: Literal[26,31] value="bar" raw="\"bar\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+accessor;
+["bar"];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

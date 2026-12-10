@@ -35,6 +35,22 @@ Stylesheet[0,161]
         value: Ident[152,155] value="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@mixin --qux-baz(@contents) {
+@supports (overflow-anchor: auto) {
+@font-face {
+@contents;
+}
+}
+}body {
+@apply --qux-baz {
+ascent-override: foo;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

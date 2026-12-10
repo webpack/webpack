@@ -22,6 +22,16 @@ Stylesheet[0,44]
       value: Number[42,43] value=0 integer value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:focus-visible {
+top: 0;
+}b:focus-visible {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -38,4 +48,16 @@ a:focus-visible{top:0}b:focus-visible{top:0}
 
 ```
 a:focus-visible{top:0}b:focus-visible{top:0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","safari 15.4"]}}: code
+
+```
+a:focus-visible,b:focus-visible{top:0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 86"]}}: code
+
+```
+a:focus-visible,b:focus-visible{top:0}
 ```

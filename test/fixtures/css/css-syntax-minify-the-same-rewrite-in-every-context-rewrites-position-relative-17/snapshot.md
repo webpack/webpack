@@ -25,7 +25,26 @@ Stylesheet[0,73]
         value: Ident[63,71] value="relative"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+cursor: pointer;
+line-height: 0;
+display: block;
+position: relative;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{cursor:pointer;line-height:0;display:block;position:relative}}

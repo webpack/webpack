@@ -14,6 +14,14 @@ Stylesheet[0,29]
       value: Url[4,28] value="http://test.com" value[10,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: url(  http://test.com  );
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

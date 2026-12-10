@@ -26,6 +26,14 @@ Stylesheet[0,38]
             value[4]: Number[31,32] value=5 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+height: calc(10px*(5*(10 - 5)));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

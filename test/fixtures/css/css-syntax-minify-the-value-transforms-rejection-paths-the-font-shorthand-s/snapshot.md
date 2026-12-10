@@ -20,6 +20,14 @@ Stylesheet[0,27]
       value[6]: Ident[21,26] value="Arial"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: bold 12px/1.5 Arial;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

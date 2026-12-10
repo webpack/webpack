@@ -40,6 +40,15 @@ Program[0,95] sourceType="module"
             arguments: Identifier[90,91] name="s"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(s, e) {
+(() => ({a: 1}))();
+return [ ((x, y) => x + y)(s, e), (x => (x, 1))(s) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

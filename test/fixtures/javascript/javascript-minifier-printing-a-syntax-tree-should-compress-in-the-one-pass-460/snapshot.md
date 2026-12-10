@@ -28,6 +28,19 @@ Program[0,57] sourceType="module"
             argument: Identifier[54,55] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x) {
+let t = 1;
+switch (x) {
+case t:
+let t = 2;
+return t;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -12,7 +12,7 @@ Program[0,20] sourceType="module"
     expression: Literal[0,19] raw="/\\p{Script=Greek}/u"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /\p{Script=Greek}/u;

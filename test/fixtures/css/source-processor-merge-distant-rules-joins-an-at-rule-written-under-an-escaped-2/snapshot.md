@@ -37,7 +37,29 @@ Stylesheet[0,96]
         value: Ident[90,94] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@\6d edia (min-width:1px) {
+.a {
+color: red;
+}
+}.b {
+color: green;
+}@\6d edia (min-width:1px) {
+.c {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media (width>=1px){.a{color:red}}.b{color:green}@media (width>=1px){.c{color:blue}}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 @media (width>=1px){.a{color:red}}.b{color:green}@media (width>=1px){.c{color:blue}}

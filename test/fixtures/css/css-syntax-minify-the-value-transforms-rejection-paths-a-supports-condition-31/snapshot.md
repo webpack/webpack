@@ -16,7 +16,7 @@ Stylesheet[0,28]
       value: Ident[25,26] value="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(a.css) layer(x);

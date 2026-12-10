@@ -19,6 +19,14 @@ Stylesheet[0,35]
       value: Dimension[28,32] name="px" value=10 integer name[30,32] value[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input[type=10pix] {
+margin: 10px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

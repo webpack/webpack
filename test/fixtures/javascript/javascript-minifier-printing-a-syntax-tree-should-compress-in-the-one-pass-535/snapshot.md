@@ -28,6 +28,13 @@ Program[0,33] sourceType="module"
             right: Identifier[31,32] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = !!(!b && c);
+y = !!(!b && c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

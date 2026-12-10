@@ -16,7 +16,7 @@ undefined
 warning[20,27]:invalid-escaped-reserved-word error[16,17]:invalid-lhs
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Escape sequence in keyword in (3:2)

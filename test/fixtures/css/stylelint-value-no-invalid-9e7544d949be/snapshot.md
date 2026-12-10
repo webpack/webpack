@@ -24,6 +24,14 @@ Stylesheet[0,38]
         value[3]: Dimension[31,34] name="px" value=2 integer name[32,34] value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+height: min(calc(1px + 1), 2px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

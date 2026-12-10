@@ -19,6 +19,12 @@ Program[0,22] sourceType="module"
           property: Identifier[16,20] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ 1, 2 ].join();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

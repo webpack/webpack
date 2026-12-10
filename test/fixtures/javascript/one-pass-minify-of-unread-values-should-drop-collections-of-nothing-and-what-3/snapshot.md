@@ -19,6 +19,12 @@ Program[0,24] sourceType="module"
             callee: Identifier[16,19] name="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+new Map([ [ foo(), bar() ] ]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

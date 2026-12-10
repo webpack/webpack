@@ -50,6 +50,17 @@ Program[0,76] sourceType="module"
       right: Literal[75,76] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Math.abs?.(1);
+Math?.abs(1);
+Math["abs"](1);
+a.Math.abs(1);
+Math.abs.call(1);
+x = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Stylesheet[0,33]
         value[4]: Percentage[25,31] value=0.0453 value[25,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: oklab(40.101% .1147% .0453%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

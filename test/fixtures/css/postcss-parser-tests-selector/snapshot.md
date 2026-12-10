@@ -18,3 +18,11 @@ Stylesheet[0,34]
     prelude[1]: Ident[29,30] value="b"
     prelude[2]: Whitespace[30,31] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a b {
+}a/**/b {
+}
+```

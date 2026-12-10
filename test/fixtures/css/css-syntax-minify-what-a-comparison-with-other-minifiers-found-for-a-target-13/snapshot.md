@@ -25,7 +25,23 @@ Stylesheet[0,58]
         value: Number[55,56] value=1 integer value[55,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (-webkit-mask-image:none) or selector(a) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(-webkit-mask-image:none) or selector(a){a{x:1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(-webkit-mask-image:none) or selector(a){a{x:1}}

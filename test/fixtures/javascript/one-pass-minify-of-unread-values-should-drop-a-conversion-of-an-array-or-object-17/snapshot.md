@@ -21,6 +21,13 @@ Program[0,26] sourceType="module"
       argument: ArrayExpression[24,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array.prototype.join = f;
++[];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

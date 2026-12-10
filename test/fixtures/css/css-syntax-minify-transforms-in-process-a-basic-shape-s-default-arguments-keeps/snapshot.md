@@ -14,6 +14,14 @@ Stylesheet[0,19]
       value: Function[12,18] name="rect" name[12,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: rect();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

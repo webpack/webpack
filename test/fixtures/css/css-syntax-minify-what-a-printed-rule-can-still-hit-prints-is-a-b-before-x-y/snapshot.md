@@ -22,6 +22,14 @@ Stylesheet[0,22]
       value: Ident[20,21] value="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is(a) b:::before {
+x: y;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

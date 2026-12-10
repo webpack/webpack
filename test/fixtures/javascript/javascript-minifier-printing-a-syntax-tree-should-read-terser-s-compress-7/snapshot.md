@@ -20,7 +20,20 @@ Program[0,29] sourceType="module"
       arguments: Literal[26,27] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var console = k;
+console.log(1);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var console=k;console.log(1);
+```
+
+## prints {"mode":"minify","compress":{"drop_console":true},"mangle":false}: code
 
 ```
 var console=k;console.log(1);

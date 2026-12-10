@@ -40,6 +40,25 @@ Document[0,0]
       childNodes[15]: Text[307,324] value="\n\n\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html><head>
+<title>Comments and whitespace</title>
+</head>
+<body>
+<div>  a   b  </div>
+  <div> c </div>
+<span> d </span><span> e </span>
+<!-- @license MIT: kept by pattern -->
+<!-- ordinary chatter: dropped -->
+<!--[if IE 8]><p  class="a" >ie</p><![endif]-->
+<pre>  verbatim   here  </pre>
+
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

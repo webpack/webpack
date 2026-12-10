@@ -24,6 +24,14 @@ Stylesheet[280,391]
 error[391,391]:eof-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! webpack: a string the tokenizer closes at EOF keeps its one quote */.t31:after {
+content: "unterminated";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,16 @@ Program[0,38] sourceType="module"
                 argument: Identifier[33,34] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+static * gen(v) {
+yield v;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

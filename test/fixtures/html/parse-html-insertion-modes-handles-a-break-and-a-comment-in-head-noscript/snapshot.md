@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[16,21]:unexpected-inhead-noscript-tag warning[16,21]:unexpected-end-tag-treated-as warning[31,42]:unexpected-end-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <head><noscript></br><!--foo--></noscript></head>

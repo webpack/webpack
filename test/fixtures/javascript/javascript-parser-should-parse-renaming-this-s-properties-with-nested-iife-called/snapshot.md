@@ -30,6 +30,16 @@ Program[0,187] sourceType="module"
         arguments: Identifier[182,185] name="ijk"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!function() {
+!function() {
+this.sub;
+}.call(this);
+}.call(ijk);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

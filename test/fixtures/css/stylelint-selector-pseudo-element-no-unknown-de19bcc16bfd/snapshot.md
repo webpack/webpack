@@ -15,3 +15,10 @@ Stylesheet[0,27]
     prelude[3]: Ident[7,23] value="-moz-placeholder"
     prelude[4]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input::-moz-placeholder {
+}
+```

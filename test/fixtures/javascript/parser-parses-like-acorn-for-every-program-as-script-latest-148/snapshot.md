@@ -20,7 +20,7 @@ Program[0,19] sourceType="module"
 warning[5,18]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /(?<n>a)\k<m>/: Invalid named capture referenced (1:5)

@@ -19,7 +19,24 @@ Stylesheet[0,48]
       prelude[1]: Ident[44,45] value="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@-webkit-keyframes k {
+}
+@-webkit-keyframes k {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{@-webkit-keyframes k{}}
+```
+
+## prints {"environment":{"browsers":["chrome 80"]},"transforms":{"shortenMediaQueries":false,"foldCase":false,"reduceFunctions":false},"mode":"minify"}: code
 
 ```
 .p{@-webkit-keyframes k{}}

@@ -27,6 +27,15 @@ Program[0,69] sourceType="module"
               arguments: Identifier[55,60] name="start"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+for (var start = 5; 0; ) ;
+console.log(start);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

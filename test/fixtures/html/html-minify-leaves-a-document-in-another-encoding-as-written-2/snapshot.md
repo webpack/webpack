@@ -19,6 +19,12 @@ Document[0,0]
         childNodes: Text[56,57] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><meta charset="iso-2022-jp"><!-- c --><b>x</b>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

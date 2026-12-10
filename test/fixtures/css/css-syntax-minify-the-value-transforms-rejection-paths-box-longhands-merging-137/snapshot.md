@@ -26,6 +26,20 @@ Stylesheet[0,87]
         value: Ident[82,85] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-top: 1px;
+margin-right: 2px;
+margin-bottom: 1px;
+margin-left: 2px;
+&:hover {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

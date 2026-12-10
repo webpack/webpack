@@ -26,7 +26,7 @@ Program[0,58] sourceType="module"
 warning[47,51]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding eval in strict mode (1:47)

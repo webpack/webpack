@@ -16,6 +16,14 @@ Stylesheet[0,31]
       value: Ident[16,28] value="-WEBKIT-FLEX"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+display: -WEBKIT-FLEX;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

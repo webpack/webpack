@@ -21,6 +21,12 @@ Program[0,34] sourceType="module"
         argument: Identifier[31,32] name="V"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+g(V.toLocaleString(), -V, typeof V);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

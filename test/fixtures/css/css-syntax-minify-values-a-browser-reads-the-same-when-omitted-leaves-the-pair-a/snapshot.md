@@ -27,6 +27,17 @@ Stylesheet[0,78]
       value: Ident[74,77] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: light-dark(#fff,#000);
+}.b {
+color-scheme: light dark;
+--webpack-light: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

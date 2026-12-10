@@ -31,7 +31,7 @@ Program[0,58] sourceType="module"
 warning[49,52]:var-redeclaration warning[49,52]:duplicate-export
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'bar' has already been declared (2:13)

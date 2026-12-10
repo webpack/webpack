@@ -52,6 +52,12 @@ Program[0,139] sourceType="module"
               callee: Identifier[132,133] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ "abcdef/b./".indexOf(/b./), "abcdef1,2".indexOf([ 1, 2 ]), "ab".includes(/b/), "ab".startsWith([ 1 ]), "a".concat([ 1, 2 ], /x/), "a".indexOf([ f() ]) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

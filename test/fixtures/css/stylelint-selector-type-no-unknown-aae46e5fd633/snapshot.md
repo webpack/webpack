@@ -18,3 +18,10 @@ Stylesheet[0,34]
       value[1]: Ident[23,30] value="checked"
     prelude[5]: Whitespace[31,32] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input:first-child:not(:checked) {
+}
+```

@@ -23,6 +23,15 @@ Program[0,42] sourceType="module"
                 callee: Identifier[28,32] name="work"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a();
+1, 22, function() {
+work();
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

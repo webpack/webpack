@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,24]:expected-doctype-but-got-start-tag warning[24,24]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<dialog closedby="NONE"></dialog>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

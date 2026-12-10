@@ -26,7 +26,24 @@ Stylesheet[0,60]
         value: Number[57,58] value=1 integer value[57,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+grid-column: span 2/3;
+grid-column-start: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.card){.a{grid-column:1/3}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.card){.a{grid-column:1/3}}

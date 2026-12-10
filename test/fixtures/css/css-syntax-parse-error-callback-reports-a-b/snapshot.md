@@ -19,3 +19,10 @@ Stylesheet[0,5]
 ```
 warning[1,2]:unexpected-right-curly-bracket
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a}b {
+}
+```

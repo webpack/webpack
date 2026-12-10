@@ -14,6 +14,13 @@ Program[0,37] sourceType="module"
     expression: Identifier[24,35] name="classa"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default abstract;
+classa;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

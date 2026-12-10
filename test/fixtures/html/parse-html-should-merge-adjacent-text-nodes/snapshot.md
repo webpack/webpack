@@ -21,7 +21,7 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-chars warning[11,12]:unexpected-character-implies-table-voodoo warning[12,13]:unexpected-character-implies-table-voodoo warning[13,14]:unexpected-character-implies-table-voodoo warning[14,15]:unexpected-character-implies-table-voodoo warning[15,16]:unexpected-character-implies-table-voodoo warning[16,17]:unexpected-character-implies-table-voodoo warning[17,18]:unexpected-character-implies-table-voodoo warning[18,19]:unexpected-character-implies-table-voodoo warning[19,20]:unexpected-character-implies-table-voodoo
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 TextMisplaced<table></table>

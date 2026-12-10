@@ -26,6 +26,17 @@ Stylesheet[0,59]
         value: Number[48,49] value=3 integer value[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+one: 1; a {
+two: 2;
+b {
+three: 3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

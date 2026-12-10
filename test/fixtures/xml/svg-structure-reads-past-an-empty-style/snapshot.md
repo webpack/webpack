@@ -25,6 +25,16 @@ Document[0,132]
     childNodes[6]: Text[124,125] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<style/>
+	<style> <!-- nothing --> </style>
+	<g><path id="unused" d="M0 0h1"/></g>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

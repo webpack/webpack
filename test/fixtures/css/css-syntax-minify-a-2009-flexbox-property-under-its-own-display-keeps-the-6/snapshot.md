@@ -19,7 +19,23 @@ Stylesheet[0,74]
       value: Ident[55,73] value="-webkit-inline-box"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+-webkit-box-align: center;
+align-items: center;
+display: -webkit-inline-box;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{-webkit-box-align:center;align-items:center;display:-webkit-inline-box}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 .a{-webkit-box-align:center;align-items:center;display:-webkit-inline-box}

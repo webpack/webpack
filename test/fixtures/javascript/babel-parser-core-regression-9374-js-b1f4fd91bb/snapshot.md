@@ -17,6 +17,14 @@ Program[0,40] sourceType="module"
             callee: Identifier[31,34] name="Foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* test() {
+yield new Foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

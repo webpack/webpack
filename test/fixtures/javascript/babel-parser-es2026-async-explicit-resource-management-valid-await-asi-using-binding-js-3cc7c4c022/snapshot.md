@@ -18,7 +18,7 @@ Program[0,33] sourceType="script"
           callee: Identifier[26,27] name="h"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (3:8)

@@ -25,7 +25,7 @@ Document[0,240]
         attributes[2]: Attribute[203,227] name="transform-box" value="fill-box" name[203,216] value[218,226]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="translate(10)"><rect width="1" height="1" transform="rotate(45)" transform-origin="5 5"/></g><g transform="translate(10)"><rect width="1" height="1" transform-box="fill-box"/></g></svg>

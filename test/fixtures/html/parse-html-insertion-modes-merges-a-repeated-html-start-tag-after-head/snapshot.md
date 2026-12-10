@@ -22,6 +22,12 @@ Document[0,0]
 warning[38,48]:non-html-root
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html a="b" c="d"><head></head></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

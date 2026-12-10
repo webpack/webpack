@@ -20,6 +20,17 @@ Program[0,45] sourceType="module"
         argument: Identifier[40,41] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+if (x) {
+throw a;
+}
+throw a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

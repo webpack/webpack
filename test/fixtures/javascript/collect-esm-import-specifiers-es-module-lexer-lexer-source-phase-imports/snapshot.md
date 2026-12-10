@@ -34,7 +34,7 @@ Program[0,189] sourceType="module"
 warning[134,140]:var-redeclaration
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'source' has already been declared (7:13)

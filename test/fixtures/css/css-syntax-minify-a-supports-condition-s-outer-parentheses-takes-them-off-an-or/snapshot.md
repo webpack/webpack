@@ -26,6 +26,16 @@ Stylesheet[0,41]
         value: Ident[38,39] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((display:grid) or (x)) {
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

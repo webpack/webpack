@@ -33,6 +33,14 @@ Program[0,49] sourceType="module"
     body: EmptyStatement[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[a = b] = c;
+({d = e} = f);
+for ([g = h] of i) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

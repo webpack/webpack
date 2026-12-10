@@ -22,14 +22,14 @@ Document[0,0]
 warning[0,19]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a ping="  b   a ">x</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <a ping="b a">x</a>
-```
-
-## prints {"mode":"minify","sortTokenLists":true,"transforms":{"normalizeListAttributes":false}}: code
-
-```
-<a ping="  b   a ">x</a>
 ```

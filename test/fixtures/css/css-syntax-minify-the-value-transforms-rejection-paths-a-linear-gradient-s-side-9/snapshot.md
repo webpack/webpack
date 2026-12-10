@@ -19,6 +19,14 @@ Stylesheet[0,63]
         value[4]: Ident[50,61] value="transparent"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: repeating-linear-gradient(0deg,white,transparent);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

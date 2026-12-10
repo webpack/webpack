@@ -17,6 +17,14 @@ Stylesheet[0,48]
         value[2]: Ident[37,46] value="jump-both"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-timing-function: steps(2,jump-both);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

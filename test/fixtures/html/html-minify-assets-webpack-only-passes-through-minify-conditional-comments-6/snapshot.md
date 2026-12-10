@@ -31,6 +31,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[50,55]:unexpected-start-tag-implies-table-voodoo warning[98,104]:unexpected-end-tag-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div><!--[if IE]><i  class="y">2</i><![endif]--></div><table><!--[if IE]><b  class="x">1</b><![endif]--><tr><td title="t">c</td></tr></table><p title="x">kept</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

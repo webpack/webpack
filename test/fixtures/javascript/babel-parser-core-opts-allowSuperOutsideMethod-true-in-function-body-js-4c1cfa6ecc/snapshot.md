@@ -16,7 +16,7 @@ undefined
 error[17,22]:unexpected-super
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'super' keyword outside a method (2:2)

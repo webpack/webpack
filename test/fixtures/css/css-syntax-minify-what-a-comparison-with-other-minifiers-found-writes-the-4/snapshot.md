@@ -20,6 +20,14 @@ Stylesheet[0,35]
       value[5]: Ident[33,34] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: .2s steps(2)forwards x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

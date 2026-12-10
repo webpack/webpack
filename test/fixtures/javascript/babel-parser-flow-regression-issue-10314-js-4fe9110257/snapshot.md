@@ -18,6 +18,12 @@ Program[0,43] sourceType="module"
       alternate: Literal[37,41] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+true ? async.waterfall() : null;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

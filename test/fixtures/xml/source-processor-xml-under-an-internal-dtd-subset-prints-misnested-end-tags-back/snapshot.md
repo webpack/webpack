@@ -14,14 +14,14 @@ Document[0,22]
     childNodes[1]: Text[13,14] value="x"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<a><b><c/></b>x</a>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <a><b><c></c></b>x</a>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<a><b><c/></b>x</a>
 ```

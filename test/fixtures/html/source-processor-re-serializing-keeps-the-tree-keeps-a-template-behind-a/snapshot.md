@@ -25,7 +25,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[12,17]:unexpected-end-tag-implies-table-voodoo warning[12,17]:unexpected-end-tag-treated-as warning[27,27]:eof-in-template warning[27,27]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <br><table><col></colgroup><template></template></table>

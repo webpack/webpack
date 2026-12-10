@@ -18,7 +18,22 @@ Program[0,30] sourceType="module"
           callee: Identifier[26,27] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+for (;;) break;
+h();
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(){for(;;)break;h()}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false,"dead_code":false},"mangle":{"toplevel":false}}: code
 
 ```
 function f(){for(;;)break;h()}

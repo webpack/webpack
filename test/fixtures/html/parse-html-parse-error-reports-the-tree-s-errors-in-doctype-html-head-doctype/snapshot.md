@@ -20,6 +20,12 @@ Document[0,0]
 warning[21,36]:unexpected-doctype warning[36,42]:two-heads-are-not-better-than-one warning[42,46]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><head></head>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

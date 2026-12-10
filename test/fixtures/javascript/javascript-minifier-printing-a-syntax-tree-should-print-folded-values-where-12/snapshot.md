@@ -20,6 +20,12 @@ Program[0,54] sourceType="module"
       body: ClassBody[52,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export class A extends(this === undefined ? B : B){}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

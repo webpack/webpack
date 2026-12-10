@@ -16,7 +16,22 @@ Stylesheet[0,34]
       value: Ident[29,33] value="clip"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+overflow: hidden;
+overflow-x: clip;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{overflow:hidden;overflow-x:clip}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 89"]}}: code
 
 ```
 a{overflow:hidden;overflow-x:clip}

@@ -17,6 +17,12 @@ Program[0,28] sourceType="module"
           value: Literal[19,25] value="test" raw="\"test\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var obj = {async: "test"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

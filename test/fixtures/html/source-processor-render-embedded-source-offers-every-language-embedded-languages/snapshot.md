@@ -36,6 +36,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<style>  .a { color : red }  </style><script>  var  a  =  1  </script><script type="application/json">  { "a" :  1 }  </script><p style="  color : red  ">x</p><svg viewBox="0 0 2 2">   <rect/>   </svg><iframe srcdoc="&lt;p&gt;   inner   &lt;/p&gt;"></iframe>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -52,4 +58,16 @@ css/embedded-stylesheet:"  .a { color : red }  " javascript/script:"  var  a  = 
 
 ```
 <style>/*css*/</style><script>/*javascript*/</script><script type=application/json>/*json*/</script><p style=/*css*/>x</p>/*svg*/<iframe srcdoc="/*html*/"></iframe>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<style>  .a { color : red }  </style><script>  var  a  =  1  </script><script type=application/json>  { "a" :  1 }  </script><p style="  color : red  ">x</p><svg viewBox="0 0 2 2">   <rect/>   </svg><iframe srcdoc="<p>   inner   </p>"></iframe>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<style>  .a { color : red }  </style><script>  var  a  =  1  </script><script type=application/json>  { "a" :  1 }  </script><p style="  color : red  ">x</p><svg viewBox="0 0 2 2">   <rect/>   </svg><iframe srcdoc="<p>   inner   </p>"></iframe>
 ```

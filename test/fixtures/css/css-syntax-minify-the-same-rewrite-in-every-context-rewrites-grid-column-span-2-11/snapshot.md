@@ -21,7 +21,23 @@ Stylesheet[0,34]
         value[2]: Number[31,32] value=3 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.card) {
+.a {
+grid-column: 1/3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.card){.a{grid-column:1/3}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.card){.a{grid-column:1/3}}

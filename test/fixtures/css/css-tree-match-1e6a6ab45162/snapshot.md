@@ -24,6 +24,14 @@ Stylesheet[0,20]
         value[9]: Number[17,18] value=4 integer value[17,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: rgb(1, 2, 3, 4);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

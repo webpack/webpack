@@ -16,6 +16,15 @@ Stylesheet[0,24]
       value: Percentage[20,23] value=33 integer value[20,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex: 1;
+flex-basis: 33%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

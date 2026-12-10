@@ -113,6 +113,24 @@ Program[0,618] sourceType="module"
         property: Identifier[611,615] name="size"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+new Set(void log.push("set first"), log.push("set extra"));
+new Map(null, log.push("map extra"));
+new WeakMap(undefined, log.push("weak map extra"));
+new WeakSet(void 0, log.push("weak set extra"));
+try {
+new Set(log.push("iterated"));
+} catch (error) {
+log.push(error.name);
+}
+new Set(null, ...[ log.push("spread") ]);
+var kept = new Map(void log.push("kept"), log.push("kept extra"));
+console.log(log, kept.size);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

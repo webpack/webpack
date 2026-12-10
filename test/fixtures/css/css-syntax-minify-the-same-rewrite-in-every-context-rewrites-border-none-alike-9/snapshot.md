@@ -18,7 +18,23 @@ Stylesheet[0,19]
         value: Ident[13,17] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+.a {
+border: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{.a{border:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{.a{border:none}}

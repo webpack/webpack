@@ -18,6 +18,13 @@ Program[0,30] sourceType="module"
       right: Literal[22,25] value=300 raw="300"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = 300;
+x = 300;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

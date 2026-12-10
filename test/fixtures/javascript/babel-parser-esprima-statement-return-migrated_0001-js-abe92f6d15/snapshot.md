@@ -14,6 +14,14 @@ Program[0,24] sourceType="module"
         body: ReturnStatement[13,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+return;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

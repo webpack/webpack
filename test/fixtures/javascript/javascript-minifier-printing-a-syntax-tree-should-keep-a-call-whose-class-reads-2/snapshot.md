@@ -29,7 +29,23 @@ Program[0,92] sourceType="module"
                         body: ClassBody[78,80]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+it(function() {
+g(function() {
+return class extends(new.target || Object){};
+}());
+});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+it(function(){g(function(){return class extends(new.target||Object){}}())});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
 it(function(){g(function(){return class extends(new.target||Object){}}())});

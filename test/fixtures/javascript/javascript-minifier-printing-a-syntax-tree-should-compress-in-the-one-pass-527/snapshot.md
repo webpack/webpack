@@ -104,6 +104,23 @@ Program[0,167] sourceType="module"
         right: Identifier[166,167] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x == null && y;
+x != null || y;
+a == null && (a = b);
+null == x && g();
+o.y != null || (o = {}, o.y = 3);
+x === null && y;
+x == null && (y || z);
+z = x == null && y;
+f() == null && y;
+x == null && !y;
+x == null && new Y;
+x == null && a + b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

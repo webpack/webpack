@@ -21,6 +21,16 @@ Program[0,54] sourceType="module"
         value: Literal[51,52] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+field;
+static field2=2;
+["computed"]=3;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

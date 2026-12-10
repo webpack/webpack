@@ -16,6 +16,14 @@ Stylesheet[0,19]
     prelude[1]: Ident[17,18] value="l"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer l {
+}@layer l {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

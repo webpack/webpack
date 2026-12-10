@@ -25,6 +25,15 @@ Program[0,61] sourceType="module"
             property: Identifier[58,59] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export async function f() {
+const r = await g(1);
+return r.x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

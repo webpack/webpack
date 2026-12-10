@@ -18,3 +18,10 @@ Stylesheet[0,31]
       value: Ident[16,26] value="monochrome"
     prelude[6]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media all and (monochrome) {
+}
+```

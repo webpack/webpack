@@ -19,6 +19,14 @@ Stylesheet[0,16]
         value[4]: Number[13,14] value=3 integer value[13,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: calc(2 * 3);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

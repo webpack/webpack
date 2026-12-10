@@ -15,3 +15,10 @@ Stylesheet[0,21]
       value[2]: String[6,16] value="te's't" value[7,15]
     prelude[1]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[href='te\'s\'t'] {
+}
+```

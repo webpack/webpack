@@ -474,7 +474,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {string} name the fixture directory
  * @property {string} dir its path
  * @property {string} source its input
- * @property {PrintOptionSet[]} options the option sets it is printed under, minifying with the defaults first
+ * @property {PrintOptionSet[]} options the option sets it is printed under, beautifying and minifying with the defaults first
  * @property {PrintOptionSet[]} behavior those of them whose print runs against the source and must do what it does
  * @property {ParseRun[]} parses the calls its `parse.json` asks for
  * @property {KnownDifference[]} expected what its `expected.json` lets it break, but for `scaling` and `BROWSER_RELATIONS`
@@ -524,8 +524,8 @@ const checkReadme = (dir) => {
 };
 
 /**
- * Every fixture of a language with what the runner asks of it. Its
- * `options.json` lists option sets to print it under as well; a JavaScript one
+ * Every fixture of a language with what the runner asks of it, beautified and
+ * minified by default. Its `options.json` lists more print sets; a JavaScript one
  * marked `"behavior": true` (marker left out of what the printer gets) also
  * runs, a CSS, HTML or SVG one also renders, and a mark in another language
  * throws, as does a `README.md` naming a missing `test/configCases/` path.
@@ -552,8 +552,8 @@ const fixtures = (lang) => {
 	/** @type {FixtureEntry[]} */
 	const entries = [];
 	const dir = path.join(FIXTURES, lang);
-	/** @type {PrintOptionSet} */
-	const first = { mode: "minify" };
+	/** @type {PrintOptionSet[]} */
+	const defaults = [{ mode: "beautify" }, { mode: "minify" }];
 	for (const name of fs.readdirSync(dir).sort()) {
 		const code = codeOf(path.join(dir, name));
 		if (
@@ -564,7 +564,7 @@ const fixtures = (lang) => {
 		}
 		checkReadme(path.join(dir, name));
 		/** @type {Map<string, PrintOptionSet>} */
-		const options = new Map([[JSON.stringify(first), first]]);
+		const options = new Map(defaults.map((one) => [JSON.stringify(one), one]));
 		/** @type {Set<PrintOptionSet>} */
 		const behavior = new Set();
 		for (const {
@@ -1892,7 +1892,14 @@ const repeatsDefault = (snapshot, test, label, value) => {
 			value === defaultEntryOf(snapshot, DEFAULT_ENTRIES[label])
 		);
 	}
-	if (!test.startsWith("prints ") || label !== "code") return false;
+	// The default stays the baseline even when the saved file starts with minify.
+	if (
+		!test.startsWith("prints ") ||
+		label !== "code" ||
+		test === 'prints {"mode":"beautify"}'
+	) {
+		return false;
+	}
 	const first = firstCodeKeyOf(snapshot);
 	return (
 		first !== undefined &&

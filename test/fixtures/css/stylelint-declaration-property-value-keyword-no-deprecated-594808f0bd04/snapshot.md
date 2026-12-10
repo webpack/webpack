@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: Ident[11,24] value="min-intrinsic"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: min-intrinsic;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

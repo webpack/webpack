@@ -20,3 +20,10 @@ Stylesheet[0,39]
     prelude[5]: Ident[31,36] value="focus"
     prelude[6]: Whitespace[36,37] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input[type=file]:first-of-type:focus {
+}
+```

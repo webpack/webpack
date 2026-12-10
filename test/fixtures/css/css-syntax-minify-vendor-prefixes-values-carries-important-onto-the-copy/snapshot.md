@@ -14,6 +14,14 @@ Stylesheet[0,28]
       value: Ident[11,17] value="sticky"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+position: sticky !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

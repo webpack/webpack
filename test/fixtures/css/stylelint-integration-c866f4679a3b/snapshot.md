@@ -16,6 +16,14 @@ Stylesheet[0,28]
         value: Ident[15,24] value="--unknown"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: var(--unknown);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

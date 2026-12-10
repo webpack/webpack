@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,37]:expected-doctype-but-got-start-tag warning[37,37]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<button popovertargetaction="TOGGLE"></button>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

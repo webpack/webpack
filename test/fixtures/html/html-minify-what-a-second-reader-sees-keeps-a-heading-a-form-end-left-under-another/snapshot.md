@@ -29,7 +29,7 @@ Document[0,0]
 warning[45,52]:end-tag-too-early-ignored warning[52,56]:unexpected-start-tag warning[96,96]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><body><math><mi><h2><form><h2></form><h2></h2><mglyph><xmp>&lt;b data-x&gt;</xmp>

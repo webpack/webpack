@@ -28,6 +28,15 @@ Program[0,192] sourceType="module"
       source: Literal[174,180] value="blah" raw="'blah'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import defer * as foo from "specifier";
+import defer * as blah from "./x.js"with{type: "css"};
+import defer from "x";
+import.defer("blah");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

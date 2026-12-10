@@ -42,6 +42,22 @@ Document[0,438]
     childNodes[4]: Text[430,431] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <marker id="m1" style="overflow:visible">
+   <rect width="200" height="100"/>
+  </marker>
+  <marker id="m2" style="overflow:hidden">
+   <rect width="200" height="100"/>
+  </marker>
+ </defs>
+ <line x2="100" y2="100" style="marker-start:url(#m1);marker-end:url(#m2)" stroke="#000" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -62,4 +78,20 @@ Document[0,438]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><marker style="overflow:visible" id="m1"><rect height="100" width="200"/></marker><marker style="overflow:hidden" id="m2"><rect height="100" width="200"/></marker><line style="marker-start:url(#m1);marker-end:url(#m2)" stroke="#000" x2="100" y2="100"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+ <defs>
+  <marker id="m1" style="overflow:visible">
+   <rect width="200" height="100"/>
+  </marker>
+  <marker id="m2" style="overflow:hidden">
+   <rect width="200" height="100"/>
+  </marker>
+ </defs>
+ <line x2="100" y2="100" style="marker-start:url(#m1);marker-end:url(#m2)" stroke="#000"/>
+</svg>
 ```

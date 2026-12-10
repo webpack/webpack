@@ -19,7 +19,23 @@ Stylesheet[0,30]
         value: Ident[24,28] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+border-block: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{border-block:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{border-block:none}}

@@ -28,7 +28,19 @@ Program[0,25] sourceType="module"
             argument: Literal[23,24] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(x === y ? !0 : 1 ? (g(), !0) : !1);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+f(x===y?!0:1?(g(),!0):!1);
+```
+
+## prints {"mode":"minify","compress":{"dead_code":false},"mangle":false}: code
 
 ```
 f(x===y?!0:1?(g(),!0):!1);

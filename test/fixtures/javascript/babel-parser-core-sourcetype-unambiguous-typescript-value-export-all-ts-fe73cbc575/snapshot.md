@@ -12,6 +12,12 @@ Program[0,21] sourceType="module"
     source: Literal[14,19] value="bar" raw="\"bar\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export * from "bar";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

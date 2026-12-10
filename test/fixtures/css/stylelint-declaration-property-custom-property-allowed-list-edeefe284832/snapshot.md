@@ -21,6 +21,14 @@ Stylesheet[0,42]
         value: Ident[33,38] value="--qux"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border: var(--baz) solid var(--qux);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,18]
       value: BadUrl[6,17] value="url( a  b )"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: url( a  b );
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

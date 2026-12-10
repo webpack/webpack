@@ -28,3 +28,10 @@ Stylesheet[0,47]
       value[3]: Ident[36,43] value="support"
     prelude[6]: Whitespace[44,45] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports (not (flex: 1)) or (grid: support) {
+}
+```

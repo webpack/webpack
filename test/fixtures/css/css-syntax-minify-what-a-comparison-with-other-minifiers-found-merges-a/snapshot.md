@@ -16,6 +16,15 @@ Stylesheet[0,46]
       value: Ident[34,45] value="inline-size"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+container-name: x;
+container-type: inline-size;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,12 @@ Document[0,0]
 warning[48,48]:expected-named-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html><body><style>.a{--x:lab(50%</style></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

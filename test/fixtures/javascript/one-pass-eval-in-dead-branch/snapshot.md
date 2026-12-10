@@ -81,6 +81,30 @@ Program[0,507] sourceType="module"
         arguments: Literal[498,503] value=false raw="false"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function outer() {
+function inner() {
+if (false) eval("unused");
+}
+inner();
+var unused = 1;
+return "outer";
+}
+function looped(value) {
+while (0) eval("value");
+var doubled = value * 2;
+return doubled;
+}
+function live(flag) {
+var kept = "kept";
+if (flag) return eval("kept");
+return kept;
+}
+console.log(outer(), looped(2), live(true), live(false));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

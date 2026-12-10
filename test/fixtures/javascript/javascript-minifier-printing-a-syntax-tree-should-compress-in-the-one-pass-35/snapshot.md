@@ -26,6 +26,16 @@ Program[0,41] sourceType="module"
         arguments[1]: Identifier[37,38] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+using a = b();
+using c = d();
+f(a, c);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

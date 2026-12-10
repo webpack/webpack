@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<ruby>base<rt>anno</rt></ruby>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,7 +19,7 @@ Document[0,137]
       attributes: Attribute[117,127] name="xml:id" value="a" name[117,123] value[125,126]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <s:svg xmlns:s="http://www.w3.org/2000/svg" xml:space="default"><?other data?><s:symbol xml:id="z" id="b"/><s:symbol xml:id="a"/></s:svg>

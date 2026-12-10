@@ -16,13 +16,13 @@ undefined
 error[0,5]:illegal-break-continue
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parse","options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
 
 ```
 throws: Unsyntactic break (1:0)
 ```
 
-## parses {"entry":"parse","options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unsyntactic break (1:0)

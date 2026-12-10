@@ -19,6 +19,12 @@ Stylesheet[0,35]
       value[3]: Number[32,33] value=0 integer value[32,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-media --foa (min-width: 0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

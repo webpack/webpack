@@ -29,6 +29,17 @@ Program[0,61] sourceType="module"
           arguments: Identifier[58,59] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(y) {
+(function(x) {
+if (x) return;
+if (g(x)) return 3;
+})(y);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

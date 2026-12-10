@@ -20,6 +20,16 @@ Stylesheet[0,41]
         value: Ident[34,39] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (flex:1) {
+selector {
+color: green;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

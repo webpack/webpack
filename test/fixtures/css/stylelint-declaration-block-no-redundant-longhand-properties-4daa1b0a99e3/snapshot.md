@@ -31,6 +31,21 @@ Stylesheet[0,233]
       value: Ident[219,230] value="transparent"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: url(x);
+background-position: 0 0;
+background-size: contain;
+background-repeat: repeat;
+background-origin: padding-box;
+background-clip: border-box;
+background-attachment: scroll;
+background-color: transparent;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

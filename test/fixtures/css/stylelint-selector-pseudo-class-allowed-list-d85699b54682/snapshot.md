@@ -14,3 +14,10 @@ Stylesheet[0,30]
     prelude[2]: Ident[6,27] value="-ms-input-placeholder"
     prelude[3]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input:-ms-input-placeholder {
+}
+```

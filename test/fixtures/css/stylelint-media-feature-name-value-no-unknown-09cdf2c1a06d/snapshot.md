@@ -17,3 +17,10 @@ Stylesheet[0,41]
       value[3]: Number[36,37] value=3 integer value[36,37]
     prelude[2]: Whitespace[38,39] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (vertical-viewport-segments: 3) {
+}
+```

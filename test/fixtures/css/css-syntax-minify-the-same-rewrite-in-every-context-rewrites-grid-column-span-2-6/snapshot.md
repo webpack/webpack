@@ -30,7 +30,24 @@ Stylesheet[0,76]
         value: Number[73,74] value=1 integer value[73,74]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+grid-column: span 2/3;
+grid-column-start: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@container card (width>=400px){.a{grid-column:1/3}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @container card (width>=400px){.a{grid-column:1/3}}

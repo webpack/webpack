@@ -20,6 +20,12 @@ Program[0,34] sourceType="module"
       right: Identifier[29,33] name="aaaa"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+aaaa + ahri + aaaa + aafom + aaaa;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,7 +26,20 @@ Program[0,31] sourceType="module"
       arguments: Identifier[29,30] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 1, a = `${x}`;
+console.log(a);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var x=1,a=`${x}`;console.log(a);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 var x=1,a=`${x}`;console.log(a);

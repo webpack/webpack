@@ -16,7 +16,7 @@ undefined
 error[24,28]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'this' (2:14)

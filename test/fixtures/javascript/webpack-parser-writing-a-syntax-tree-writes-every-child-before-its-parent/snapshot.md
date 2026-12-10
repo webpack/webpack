@@ -38,6 +38,18 @@ Program[0,101] sourceType="module"
     source: Literal[97,100] value="e" raw="\"e\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let a, c;
+function n() {
+new.target;
+}
+import.meta.url;
+export { a as b, c };
+export * as d from "e";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

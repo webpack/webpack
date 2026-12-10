@@ -18,6 +18,13 @@ Program[0,37] sourceType="module"
       elements: Literal[34,35] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import "x"with{type: "json"};
+[ 0 ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

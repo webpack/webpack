@@ -36,6 +36,15 @@ Program[0,144] sourceType="module"
               body: BlockStatement[122,130]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+const default_id = 0;
+try {} catch ({message, id = default_id, args: [arg1, arg2]}) {}
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

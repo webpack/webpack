@@ -19,6 +19,17 @@ Stylesheet[0,35]
     rules[1]: AtRule[30,34] name="b" name[31,32] block[32,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (max-width:1000px) {
+a {
+}
+@b {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

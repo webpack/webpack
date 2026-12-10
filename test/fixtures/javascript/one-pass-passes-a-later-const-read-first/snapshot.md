@@ -169,6 +169,52 @@ Program[0,825] sourceType="module"
         property: Identifier[816,822] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function triple(x) {
+return [ x, 2 * x, 3 * x ];
+}
+function wrapped() {
+for (const item of pass(value)) console.log(item);
+function pass(v) {
+return triple(v);
+}
+}
+try {
+wrapped();
+} catch (error) {
+console.log(error.name);
+}
+const value = 10;
+wrapped();
+function logged() {
+return function(v) {
+console.log("first");
+return triple(v);
+}(later);
+}
+try {
+logged();
+} catch (error) {
+console.log(error.name);
+}
+const later = 2;
+console.log(logged().join());
+function arrow() {
+return (v => triple(v))(last);
+}
+const last = 3;
+console.log(arrow().join());
+function classes() {
+return function(v) {
+return triple(v);
+}(Later);
+}
+class Later {}
+console.log(classes().length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

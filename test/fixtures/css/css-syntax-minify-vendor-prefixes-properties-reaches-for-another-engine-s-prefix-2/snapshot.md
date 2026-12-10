@@ -16,7 +16,22 @@ Stylesheet[0,36]
       value: Number[34,35] value=2 integer value[34,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-line-clamp: 2;
+line-clamp: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{-webkit-line-clamp:2;line-clamp:2}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 130"]}}: code
 
 ```
 a{-webkit-line-clamp:2;line-clamp:2}

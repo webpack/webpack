@@ -25,6 +25,13 @@ Program[0,31] sourceType="module"
         alternate: Literal[26,31] value=false raw="false"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = n ? true : true;
+y = a() ? false : false;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

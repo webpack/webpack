@@ -52,6 +52,23 @@ Program[0,97] sourceType="module"
         body: EmptyStatement[95,96]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var a;
+a = 1, 2;
+}
+function g() {
+var a;
+x(), a = 1, 2, y();
+}
+function h() {
+var a;
+for (a = 1, 2; ;) ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

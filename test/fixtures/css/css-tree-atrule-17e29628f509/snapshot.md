@@ -16,7 +16,7 @@ Stylesheet[0,13]
       value[2]: Number[12,13] value=1 integer value[12,13]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @media (foo:1);

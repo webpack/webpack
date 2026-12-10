@@ -31,6 +31,22 @@ Program[0,70] sourceType="module"
           right: Identifier[65,67] name="b2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+{
+let a;
+var a2;
+{
+let b;
+var b2;
+}
+}
+return a2 + b2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

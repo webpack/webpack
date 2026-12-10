@@ -22,7 +22,7 @@ Document[0,178]
       attributes[1]: Attribute[149,169] name="transform" value="scale(1)" name[149,158] value[160,168]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path id="a" d="M0 0h1" transform="translate(001 0)"/><animateMotion href="#a" path="M0 0h5"/><path d="M0 0" transform="scale(1)"/></svg>

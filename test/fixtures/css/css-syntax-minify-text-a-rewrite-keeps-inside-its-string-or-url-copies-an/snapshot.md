@@ -21,6 +21,16 @@ Stylesheet[0,75]
         value: Ident[70,73] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@d\00006f\000063\000075ment url-prefix(),x("}.x{color:red}") {
+.q {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

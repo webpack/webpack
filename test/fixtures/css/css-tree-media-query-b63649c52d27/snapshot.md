@@ -22,3 +22,10 @@ Stylesheet[0,28]
       value[3]: Delim[23,24] value="/"
       value[4]: Number[24,25] value=1 integer value[24,25]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo:calc(2 + 3)/1) {
+}
+```

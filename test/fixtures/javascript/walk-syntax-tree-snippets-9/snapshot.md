@@ -44,6 +44,14 @@ Program[0,79] sourceType="module"
       init: Identifier[77,78] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var {p, q: [r]} = a, s = (b, c);
+let {t = 1, ...u} = x;
+const [v, , w] = b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

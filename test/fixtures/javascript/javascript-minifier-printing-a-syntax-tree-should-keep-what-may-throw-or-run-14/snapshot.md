@@ -18,6 +18,12 @@ Program[0,25] sourceType="module"
         callee: Identifier[21,22] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (!(1 < Infinity)) t();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

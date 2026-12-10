@@ -22,6 +22,14 @@ Program[0,32] sourceType="module"
                     argument: Literal[25,26] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+g(this, () => 1);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

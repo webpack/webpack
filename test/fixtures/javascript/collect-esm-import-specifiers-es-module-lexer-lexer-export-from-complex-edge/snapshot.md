@@ -37,6 +37,14 @@ Program[0,324] sourceType="module"
     source: Literal[317,323] value="asdf" raw="'asdf'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { foo, foo1 as foo2, " {left-curlybrace ", " {curly-brackets}" as "@notidentifier", "?" as "identifier" } from "./mod0.js";
+export { "p as 'z' from 'asdf'" as "z'" } from "asdf";
+export { "z'" as "p as 'z' from 'asdf'" } from "asdf";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

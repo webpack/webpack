@@ -16,7 +16,7 @@ undefined
 error[1,4]:malformed-reg-exp-flags
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression flag (1:1)

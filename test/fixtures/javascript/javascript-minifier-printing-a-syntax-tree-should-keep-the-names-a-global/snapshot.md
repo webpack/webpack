@@ -31,6 +31,16 @@ Program[0,115] sourceType="module"
       arguments[2]: Identifier[108,114] name="dropMe"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function keepMe() {}
+function keepToo() {}
+function dropMe() {}
+g(keepMe, keepToo, dropMe);
+g(keepMe, keepToo, dropMe);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

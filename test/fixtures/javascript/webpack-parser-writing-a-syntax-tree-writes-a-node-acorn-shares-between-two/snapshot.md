@@ -22,6 +22,14 @@ Program[0,43] sourceType="module"
       exported: Identifier[39,40] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { x } from "m";
+let y;
+export { y };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -38,6 +38,24 @@ Stylesheet[0,63]
         value: Ident[58,61] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+div {
+[x]& {
+color: red;
+}
+}p {
+:not(.a)& {
+color: red;
+}
+}a {
+b>[y]& {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

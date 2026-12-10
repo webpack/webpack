@@ -13,7 +13,7 @@ Program[0,23] sourceType="module"
       callee: Identifier[15,21] name="Object"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 export default Object();

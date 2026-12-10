@@ -16,7 +16,7 @@ undefined
 error[16,16]:missing-unicode-escape
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Expecting Unicode escape sequence \uXXXX (1:16)

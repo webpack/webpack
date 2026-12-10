@@ -42,6 +42,14 @@ Program[0,157] sourceType="module"
         init: Identifier[150,151] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const x = import("a"), y = 2;
+export const z = (async () => await import("b"))(), w = 3;
+export const {p = import("c")} = o;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

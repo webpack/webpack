@@ -15,7 +15,7 @@ Document[0,117]
       attributes[1]: Attribute[76,109] name="stroke-dasharray" value="context-stroke" name[76,92] value[94,108]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path stroke-width="context-stroke" stroke-dasharray="context-stroke"/></svg>

@@ -38,6 +38,18 @@ Document[0,328]
     childNodes[2]: Text[320,321] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+ <g fill="#0F0" stroke="#000">
+  <rect stroke="#0F0" stroke-width="5" width="100" height="300"/>
+  <rect fill="#FFF" stroke="#000" width="200" height="100"/>
+  <circle fill="#0F0" stroke="#0F0" cx="50" cy="50" r="20"/>
+ </g>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -54,4 +66,16 @@ Document[0,328]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g stroke="#000" fill="#0F0"><rect stroke="#0F0" height="300" width="100" stroke-width="5"/><rect fill="#FFF" height="100" width="200"/><circle stroke="#0F0" cx="50" cy="50" r="20"/></g></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+ <g fill="#0F0" stroke="#000">
+  <rect stroke="#0F0" stroke-width="5" width="100" height="300"/>
+  <rect fill="#FFF" stroke="#000" width="200" height="100"/>
+  <circle fill="#0F0" stroke="#0F0" cx="50" cy="50" r="20"/>
+ </g>
+</svg>
 ```

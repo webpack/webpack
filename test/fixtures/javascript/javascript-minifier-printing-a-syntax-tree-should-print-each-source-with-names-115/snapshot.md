@@ -68,6 +68,29 @@ Program[0,211] sourceType="module"
       right: Identifier[209,210] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import async from "x";
+import { let as l } from "y";
+new a[function() {
+b();
+}];
+new a[() => b()];
+new (a[b()]);
+x = function() {}.y;
+do {} while (a);
+{
+"x";
+}
+switch (a) {
+case 1:
+"y";
+}
+1 in a;
+.5 in a;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

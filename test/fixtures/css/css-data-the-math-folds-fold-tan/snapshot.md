@@ -18,6 +18,14 @@ Stylesheet[0,29]
         value[2]: Dimension[24,27] name="px" value=1 integer name[25,27] value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(tan(45deg)*1px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

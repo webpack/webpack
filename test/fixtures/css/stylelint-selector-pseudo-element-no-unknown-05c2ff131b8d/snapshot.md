@@ -29,3 +29,10 @@ Stylesheet[15,83]
     prelude[17]: Ident[73,79] value="pseudo"
     prelude[18]: Whitespace[79,80] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a::pseudo, a::pseudo, a::pseudo {
+}
+```

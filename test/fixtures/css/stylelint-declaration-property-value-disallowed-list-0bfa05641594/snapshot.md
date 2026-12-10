@@ -15,6 +15,14 @@ Stylesheet[0,45]
       value: Ident[31,42] value="ease-in-out"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-timing-function: ease-in-out;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

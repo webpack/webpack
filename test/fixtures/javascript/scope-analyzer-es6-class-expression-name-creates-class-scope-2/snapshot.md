@@ -18,6 +18,14 @@ Program[0,66] sourceType="module"
             body: BlockStatement[46,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class extends Base {
+constructor() {}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

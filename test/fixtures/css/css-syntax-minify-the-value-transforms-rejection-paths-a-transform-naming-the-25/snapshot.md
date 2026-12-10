@@ -21,6 +21,14 @@ Stylesheet[0,34]
         value[6]: Dimension[27,32] name="deg" value=37 integer name[29,32] value[27,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: rotate3d(0,0,2,37deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,15 @@ Program[0,82] sourceType="module"
         body: EmptyStatement[78,79]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+await using using = of;
+for (await using using of of) ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

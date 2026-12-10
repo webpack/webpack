@@ -29,6 +29,15 @@ Stylesheet[0,61]
           value[4]: Dimension[52,56] name="rem" value=2 integer name[53,56] value[52,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+width: calc((10px + 2px));
+width: calc((10rem + 2rem));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

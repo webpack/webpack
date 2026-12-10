@@ -41,14 +41,14 @@ Program[0,79] sourceType="module"
           right: Literal[75,76] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ 1 / 0, -1 / 0, a / (1 / 0), {[1 / 0]: 1}, Infinity, 2 * "a", 3 / 0 * 2 ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 x=[1/0,-1/0,a/(1/0),{[1/0]:1},Infinity,2*"a",3/0*2];
-```
-
-## prints {"mode":"beautify","compress":false}: code
-
-```
-x = [ 1 / 0, -1 / 0, a / (1 / 0), {[1 / 0]: 1}, Infinity, 2 * "a", 3 / 0 * 2 ];
 ```

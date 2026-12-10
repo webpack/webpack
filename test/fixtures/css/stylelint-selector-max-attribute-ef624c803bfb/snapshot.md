@@ -29,3 +29,10 @@ Stylesheet[0,69]
       value[2]: String[55,65] value="password" value[56,64]
     prelude[6]: Whitespace[66,67] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[type="text"][name="message"], [type="password"][name="password"] {
+}
+```

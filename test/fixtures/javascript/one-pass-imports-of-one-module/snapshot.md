@@ -78,6 +78,23 @@ Program[0,457] sourceType="module"
       arguments[9]: Identifier[450,454] name="more"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { first } from "./a.js";
+import { second as renamed } from "./a.js";
+import base from "./b.js";
+import other from "./b.js";
+import { named } from "./b.js";
+import * as space from "./c.js";
+import shown from "./c.js";
+import { listed } from "./c.js";
+import { unread } from "./a.js";
+import json from "./d.json"with{type: "json"};
+import { more } from "./d.json";
+console.log(first, renamed, base, other, named, space, shown, listed, json, more);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

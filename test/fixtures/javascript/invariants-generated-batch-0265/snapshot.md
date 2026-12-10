@@ -24,6 +24,14 @@ Program[0,66] sourceType="module"
       right: Literal[63,64] value=4 raw="4"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const n265 = 265;
+const m265 = n265 * 2;
+export default m265 + 4;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

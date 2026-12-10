@@ -27,6 +27,15 @@ Stylesheet[0,33]
 warning[25,26]:newline-in-string error[33,33]:eof-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+content: 'one
+ two'; }';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

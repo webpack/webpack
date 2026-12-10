@@ -41,6 +41,15 @@ Program[0,84] sourceType="module"
         argument: Literal[80,83] value="q" raw="'q'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(Object.keys({[1 + 1]: 1, [-1]: 2, [f()]: 3}).join());
+function f() {
+return "q";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

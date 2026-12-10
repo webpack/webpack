@@ -14,6 +14,14 @@ Stylesheet[0,23]
       value: String[10,22] value="say \"hi\"" value[11,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: "say \"hi\"";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,7 +23,7 @@ Document[0,0]
 warning[24,28]:unexpected-html-element-in-foreign-content
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><p><math></math></p>a

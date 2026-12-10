@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script>a()</script><script type="module">import "x"</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -34,4 +40,16 @@ warning[0,8]:expected-doctype-but-got-start-tag
 
 ```
 javascript/script:"a()" javascript/module:"import \"x\""
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"decline","async":true}}: code
+
+```
+<script>a()</script><script type=module>import "x"</script>
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<script>a()</script><script type=module>import "x"</script>
 ```

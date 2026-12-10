@@ -15,6 +15,14 @@ Stylesheet[0,21]
       value: Ident[17,18] value="ᄀ"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: ᄀ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

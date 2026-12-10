@@ -32,6 +32,15 @@ Program[0,115] sourceType="module"
           property: Identifier[99,110] name="toLowerCase"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+globalThis["String"]["prototype"].toLowerCase = function() {
+return "patched";
+};
+console.log("A".toLowerCase());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

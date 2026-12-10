@@ -16,6 +16,14 @@ Stylesheet[0,32]
         value: Ident[17,28] value="--camelCase"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: bar(--camelCase);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

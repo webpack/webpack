@@ -15,3 +15,11 @@ Stylesheet[0,14]
     prelude[0]: Ident[9,10] value="a"
     prelude[1]: Whitespace[10,12] value="\r\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+b {
+}a {
+}
+```

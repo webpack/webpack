@@ -33,6 +33,21 @@ Program[0,46] sourceType="module"
             arguments: Identifier[42,43] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+{
+let y = g();
+h(y);
+}
+{
+let y = k();
+h(y);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

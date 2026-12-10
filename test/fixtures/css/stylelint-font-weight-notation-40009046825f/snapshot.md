@@ -25,6 +25,14 @@ Stylesheet[0,60]
       value[10]: String[41,57] value="bold font name" value[42,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: italic small-caps 400 16px/500 "bold font name";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

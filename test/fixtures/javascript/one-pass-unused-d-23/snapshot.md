@@ -45,6 +45,15 @@ Program[0,122] sourceType="module"
         alternate: Literal[118,119] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 1 ? function() {} : null;
+y = 1 ? class {} : null;
+o = {a: 1 ? function() {} : 0};
+g(1 ? function() {} : 0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

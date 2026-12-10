@@ -16,7 +16,22 @@ Stylesheet[0,55]
       value: Ident[33,44] value="-webkit-box"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: flex !important;
+display: -webkit-box !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{display:flex!important;display:-webkit-box!important}
+```
+
+## prints {"environment":{"browsers":["chrome 130"]},"mode":"minify"}: code
 
 ```
 a{display:flex!important;display:-webkit-box!important}

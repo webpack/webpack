@@ -22,7 +22,7 @@ Program[0,38] sourceType="module"
 warning[11,18]:unexpected-reserved-word warning[11,18]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'package' is reserved (1:11)

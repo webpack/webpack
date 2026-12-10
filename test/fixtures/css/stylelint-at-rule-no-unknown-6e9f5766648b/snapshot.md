@@ -23,6 +23,12 @@ Stylesheet[0,64]
       value[2]: Ident[53,62] value="landscape"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url('landscape.css') screen and (orientation:landscape);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

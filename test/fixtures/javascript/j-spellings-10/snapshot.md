@@ -48,6 +48,20 @@ Program[0,134] sourceType="module"
       callee: Identifier[129,130] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+console.log("a");
+yield "b";
+}
+async function f() {
+console.log(await "c");
+}
+console.log([ ...g() ].join(""));
+f();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

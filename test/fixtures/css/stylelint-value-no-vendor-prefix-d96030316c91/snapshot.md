@@ -16,6 +16,14 @@ Stylesheet[0,27]
       value: Ident[16,24] value="-moz-box"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+display: -moz-box;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

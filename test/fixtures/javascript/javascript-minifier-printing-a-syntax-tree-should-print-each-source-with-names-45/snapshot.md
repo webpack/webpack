@@ -25,6 +25,16 @@ Program[0,108] sourceType="module"
     body: ClassBody[96,108]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function e() {}
+x = {};
+switch (a) {}
+if (a) {}
+class K {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

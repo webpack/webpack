@@ -17,7 +17,22 @@ Stylesheet[0,25]
       value: Function[19,24] name="--f" name[19,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+color: --f();
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{color:red;color:--f()}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .a{color:red;color:--f()}

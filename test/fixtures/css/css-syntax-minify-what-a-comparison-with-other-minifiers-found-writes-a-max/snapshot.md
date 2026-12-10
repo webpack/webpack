@@ -14,6 +14,14 @@ Stylesheet[0,27]
       value: Dimension[13,26] name="em" value=89.99785714 name[24,26] value[13,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+max-height: 89.99785714em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

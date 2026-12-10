@@ -16,6 +16,15 @@ Stylesheet[0,45]
       value: Ident[38,44] value="inside"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+list-style: disc;
+list-style-position: inside;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

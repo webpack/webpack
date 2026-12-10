@@ -17,6 +17,14 @@ Stylesheet[0,30]
       value: Ident[26,29] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+postcss|button {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

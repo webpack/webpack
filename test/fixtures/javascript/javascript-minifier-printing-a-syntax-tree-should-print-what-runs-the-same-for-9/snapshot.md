@@ -75,6 +75,20 @@ Program[0,154] sourceType="module"
         arguments[2]: Literal[149,152] value="a" raw="'a'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o, t, k) {
+var v, d;
+if (o.d) {
+d = Object.getOwnPropertyDescriptor(t, k);
+v = d && d.value;
+} else v = t[k];
+return v;
+}
+console.log(f({d: 1}, {a: 1}, "a"), f({}, {a: 2}, "a"));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

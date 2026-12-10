@@ -17,3 +17,10 @@ Stylesheet[0,19]
     prelude[5]: Ident[9,15] value="before"
     prelude[6]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:hover::before {
+}
+```

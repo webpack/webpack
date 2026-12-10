@@ -14,6 +14,12 @@ Program[0,31] sourceType="module"
       body: ClassBody[26,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default (class Foo {});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

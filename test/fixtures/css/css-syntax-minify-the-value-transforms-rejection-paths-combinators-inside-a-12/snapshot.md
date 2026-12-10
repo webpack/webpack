@@ -15,6 +15,14 @@ Stylesheet[0,25]
         value: Hash[21,23] value="a" id name[22,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: element(#a);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

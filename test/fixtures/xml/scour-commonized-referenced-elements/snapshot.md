@@ -41,6 +41,20 @@ Document[0,324]
     childNodes[4]: Text[316,317] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="g">
+    <rect width="200" height="100" fill="#0f0"/>
+    <rect width="200" height="100" fill="#0f0"/>
+    <rect width="200" height="100" fill="#0f0"/>
+    <circle id="e" r="20" fill="#0f0"/>
+  </g>
+  <use xlink:href="#e" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -59,4 +73,18 @@ Document[0,324]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g id="g"><path fill="#0f0" d="M0 0h200v100H0z"/><path fill="#0f0" d="M0 0h200v100H0z"/><path fill="#0f0" d="M0 0h200v100H0z"/><circle fill="#0f0" id="e" r="20"/></g><use xlink:href="#e"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <g id="g">
+    <rect width="200" height="100" fill="#0f0"/>
+    <rect width="200" height="100" fill="#0f0"/>
+    <rect width="200" height="100" fill="#0f0"/>
+    <circle id="e" r="20" fill="#0f0"/>
+  </g>
+  <use xlink:href="#e"/>
+</svg>
 ```

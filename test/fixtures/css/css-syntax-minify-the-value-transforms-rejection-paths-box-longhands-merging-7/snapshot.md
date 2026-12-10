@@ -20,6 +20,15 @@ Stylesheet[0,55]
       value: Ident[45,54] value="alternate"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s reverse;
+animation-direction: alternate;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

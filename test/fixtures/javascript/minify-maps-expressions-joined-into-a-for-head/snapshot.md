@@ -40,6 +40,20 @@ Program[0,96] sourceType="module"
       callee: Identifier[91,92] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o) {
+h();
+(function() {
+a(arguments);
+})();
+k();
+for (;o.x; ) o.y();
+}
+f();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

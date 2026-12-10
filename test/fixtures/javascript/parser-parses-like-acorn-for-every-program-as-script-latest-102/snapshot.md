@@ -22,7 +22,7 @@ Program[0,22] sourceType="module"
 warning[20,21]:var-redeclaration
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'f' has already been declared (1:20)

@@ -18,6 +18,15 @@ Program[0,44] sourceType="module"
         expression: Identifier[39,41] name="of"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+await using x;
+of;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -36,6 +36,20 @@ Stylesheet[0,170]
 warning[78,79]:newline-in-string warning[83,84]:newline-in-string warning[160,161]:newline-in-string warning[165,166]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+content: "horse 
+ "; }
+ .foo {
+content: "horse 
+ "; }
+;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

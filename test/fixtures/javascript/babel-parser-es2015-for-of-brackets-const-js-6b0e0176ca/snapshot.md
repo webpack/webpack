@@ -19,6 +19,12 @@ Program[0,26] sourceType="module"
     body: BlockStatement[23,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (const {a} of /b/) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

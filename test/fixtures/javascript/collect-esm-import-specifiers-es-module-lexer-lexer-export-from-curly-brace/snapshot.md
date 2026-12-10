@@ -46,7 +46,7 @@ Program[0,348] sourceType="module"
 warning[192,213]:duplicate-export warning[251,271]:duplicate-export warning[309,328]:duplicate-export
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Duplicate export ' right-curlybrace} ' (5:17)

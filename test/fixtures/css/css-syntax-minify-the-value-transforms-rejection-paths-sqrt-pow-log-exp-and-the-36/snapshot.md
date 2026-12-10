@@ -17,6 +17,14 @@ Stylesheet[0,25]
         value[2]: Number[17,23] value=1.5e+308 value[17,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: hypot(15e307,15e307);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

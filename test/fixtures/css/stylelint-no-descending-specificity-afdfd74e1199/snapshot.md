@@ -33,6 +33,16 @@ Stylesheet[0,116]
       value: Ident[110,113] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is(.buildResultsSummaryTable) span {
+color: red;
+}:is(.buildResultsSummaryTable) span:nth-child(2) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Stylesheet[0,45]
         value[4]: Dimension[37,43] name="deg" value=360 integer name[40,43] value[37,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: conic-gradient(red,blue 360deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

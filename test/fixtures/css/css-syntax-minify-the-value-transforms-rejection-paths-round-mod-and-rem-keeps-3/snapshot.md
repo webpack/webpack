@@ -24,6 +24,14 @@ Stylesheet[0,41]
         value[4]: Dimension[36,39] name="cm" value=1 integer name[37,39] value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: round(down,round(down,10cm,3cm),1cm);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

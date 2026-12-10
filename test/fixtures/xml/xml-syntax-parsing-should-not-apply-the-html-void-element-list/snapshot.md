@@ -14,6 +14,12 @@ Document[0,41]
     childNodes[1]: Element[23,34] name="img" name[24,27] content[28,28] startTag[23,28] endTag[28,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<root><br><child/></br><img></img></root>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

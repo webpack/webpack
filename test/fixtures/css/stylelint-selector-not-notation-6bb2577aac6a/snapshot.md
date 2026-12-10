@@ -26,3 +26,10 @@ Stylesheet[0,30]
     prelude[4]: Ident[24,27] value="qux"
     prelude[5]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:not(.bar, .baz, .foo) .qux {
+}
+```

@@ -20,6 +20,16 @@ Stylesheet[0,28]
     prelude[1]: Ident[23,26] value="all"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+}.b {
+}@media all {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -40,6 +40,13 @@ Program[0,114] sourceType="module"
           property: Identifier[102,110] name="Infinity"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {Infinity: 1, "-Infinity": 2};
+console.log(o[Infinity], o[-Infinity], "abc"[-Infinity], o?.[Infinity]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,7 +21,22 @@ Stylesheet[0,40]
         value[4]: Number[34,38] value=-100 integer value[34,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #c65d06;
+color: lab(50% 100 -100);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#c65d06;color:lab(50% 100 -100)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18","op_mini all"]}}: code
 
 ```
 a{color:#c65d06;color:lab(50% 100 -100)}

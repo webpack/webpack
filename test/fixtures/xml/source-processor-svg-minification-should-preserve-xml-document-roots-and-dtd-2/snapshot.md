@@ -15,7 +15,7 @@ Document[0,121]
       attributes: Attribute[95,113] name="xmlns:p" value="urn:kept" name[95,102] value[104,112]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST g xmlns:p CDATA #IMPLIED>]><svg xmlns="http://www.w3.org/2000/svg"><g xmlns:p="urn:kept"/></svg>

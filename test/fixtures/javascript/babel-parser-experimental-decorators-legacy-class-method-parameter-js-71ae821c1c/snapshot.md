@@ -16,7 +16,7 @@ undefined
 error[26,26]:invalid-or-unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected character '@' (2:14)

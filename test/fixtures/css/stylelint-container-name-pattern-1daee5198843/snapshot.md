@@ -13,3 +13,10 @@ Stylesheet[0,18]
     prelude[1]: Ident[11,15] value="NONE"
     prelude[2]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container NONE {
+}
+```

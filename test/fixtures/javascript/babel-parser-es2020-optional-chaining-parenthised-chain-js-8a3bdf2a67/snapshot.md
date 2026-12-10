@@ -37,6 +37,14 @@ Program[0,39] sourceType="module"
         property: Identifier[37,38] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(a?.b).c;
+(a?.b).c();
+(a?.b)?.c.d?.e;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

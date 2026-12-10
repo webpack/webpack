@@ -15,6 +15,12 @@ Program[0,22] sourceType="module"
       body: BlockStatement[18,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {} catch (e) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

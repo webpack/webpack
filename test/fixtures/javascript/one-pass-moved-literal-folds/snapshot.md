@@ -155,6 +155,45 @@ Program[0,884] sourceType="module"
               argument: Literal[871,877] value="pork" raw="\"pork\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var kind = "test";
+if (kind === "test") {
+var meat = "beef";
+if (meat === "pork") console.log("unreachable"); else console.log("reached");
+}
+function joined() {
+var part = "a";
+return part + "b";
+}
+console.log(joined());
+function Made() {
+this.x = 1;
+}
+new Made;
+console.log(function() {
+return new Made(0);
+}().x);
+var flag = 0;
+var calls = [];
+console.log(function() {
+log("first");
+return true && (flag ? log(1, 2) : log("second"));
+}(), calls.join());
+function log(value) {
+calls.push(value);
+return value;
+}
+function called(read) {
+var value = read();
+return value === "pork";
+}
+console.log(called(function() {
+return "pork";
+}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

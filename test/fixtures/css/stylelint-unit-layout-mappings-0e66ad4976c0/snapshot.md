@@ -20,6 +20,14 @@ Stylesheet[0,46]
         value[4]: Dimension[38,42] name="px" value=10 integer name[40,42] value[38,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-inline-start: calc(100vw - 10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

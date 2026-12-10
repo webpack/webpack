@@ -18,6 +18,14 @@ Program[0,42] sourceType="module"
     body: ClassBody[40,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C extends(function() {
+return B;
+}()){}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

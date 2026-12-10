@@ -16,6 +16,14 @@ Stylesheet[0,10]
         value[1]: RightCurlyBracket[9,10] value="}"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: a(b()});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

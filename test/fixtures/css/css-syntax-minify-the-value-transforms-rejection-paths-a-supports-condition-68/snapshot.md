@@ -23,6 +23,12 @@ Stylesheet[0,55]
       value[7]: Ident[44,53] value="important"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(a.css) supports(display: grid ! important);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

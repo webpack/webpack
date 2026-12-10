@@ -21,7 +21,19 @@ Program[0,34] sourceType="module"
         argument: Literal[31,32] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(void 0, void 0, void 0);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+console.log(void 0,void 0,void 0);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 console.log(void 0,void 0,void 0);

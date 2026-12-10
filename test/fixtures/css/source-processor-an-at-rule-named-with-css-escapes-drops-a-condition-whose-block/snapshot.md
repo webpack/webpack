@@ -21,7 +21,22 @@ Stylesheet[0,39]
       value[2]: Ident[33,36] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+}@\73 upports (color:red) {
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{color:red}
+```
+
+## prints {"mode":"minify","transforms":{"rewriteEscapes":false}}: code
 
 ```
 .a{color:red}

@@ -26,3 +26,10 @@ Stylesheet[0,43]
       value: Ident[35,38] value="odd"
     prelude[10]: Whitespace[39,40] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:heading, :heading(1, 4), :heading(odd) {
+}
+```

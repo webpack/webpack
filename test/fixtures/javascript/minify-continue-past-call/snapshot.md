@@ -22,6 +22,15 @@ Program[0,44] sourceType="module"
       test: Identifier[41,42] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a: do {
+if (x) continue a;
+y();
+} while (z);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

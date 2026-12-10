@@ -27,6 +27,13 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[17,23]:unexpected-start-tag-implies-table-voodoo warning[23,27]:unexpected-end-tag-implies-table-voodoo warning[23,27]:unexpected-end-tag warning[38,38]:eof-in-template
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<template><tbody><tr> 
+ </tr><tr></tr></tbody><area><p></p></template>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

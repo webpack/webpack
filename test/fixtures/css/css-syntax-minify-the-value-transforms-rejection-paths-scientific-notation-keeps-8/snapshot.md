@@ -14,6 +14,14 @@ Stylesheet[0,13]
       value: Number[8,12] value=-1 value[8,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+order: -1e0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

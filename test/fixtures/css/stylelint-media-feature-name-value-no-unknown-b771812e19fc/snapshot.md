@@ -17,3 +17,10 @@ Stylesheet[0,30]
       value[3]: Ident[19,26] value="enabled"
     prelude[2]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (scripting: enabled) {
+}
+```

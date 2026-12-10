@@ -34,6 +34,17 @@ Program[0,64] sourceType="module"
       right: Identifier[60,63] name="NaN"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = this;
+x = null;
+x = true;
+x = false;
+x = undefined;
+x = NaN;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

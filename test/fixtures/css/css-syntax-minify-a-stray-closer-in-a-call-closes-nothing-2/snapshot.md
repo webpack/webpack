@@ -35,6 +35,20 @@ Stylesheet[0,52]
       value: Number[50,51] value=2 integer value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin: f(];color:red);
+}.a {
+top: 0;
+}.b {
+top: 1;
+}.c {
+top: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

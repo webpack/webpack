@@ -44,6 +44,30 @@ Stylesheet[0,49]
           value: Number[45,46] value=1 integer value[45,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+.b {
+.c {
+q: 1;
+}
+}
+top: 0;
+}.z {
+t: 0;
+}.a {
+.b {
+.c {
+q: 1;
+}
+.d {
+w: 1;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

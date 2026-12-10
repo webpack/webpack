@@ -20,6 +20,17 @@ Stylesheet[0,26]
         value: Number[23,24] value=0 integer value[23,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer a {
+}@layer a {
+i {
+t: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

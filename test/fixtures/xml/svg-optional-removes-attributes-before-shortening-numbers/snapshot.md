@@ -15,7 +15,7 @@ Document[0,78]
       attributes[1]: Attribute[57,69] name="width" value="1.50" name[57,62] value[64,68]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect fill="red" width="1.50"/></svg>

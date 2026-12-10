@@ -28,6 +28,16 @@ Program[0,52] sourceType="module"
               property: Identifier[46,50] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+new RegExp("a", 5);
+} catch (e) {
+console.log(e.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

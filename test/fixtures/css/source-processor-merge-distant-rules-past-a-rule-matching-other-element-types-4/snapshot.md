@@ -22,7 +22,25 @@ Stylesheet[0,39]
       value: Ident[35,38] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h1 {
+color: red;
+}* {
+color: blue;
+}h2 {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+h1{color:red}*{color:blue}h2{color:red}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 h1{color:red}*{color:blue}h2{color:red}

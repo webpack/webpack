@@ -18,7 +18,7 @@ Document[0,117]
         attributes[1]: Attribute[85,104] name="fill" value="currentColor" name[85,89] value[91,103]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g fill="red" stroke="blue"><path d="M0 0h1" fill="currentColor"/></g></svg>

@@ -19,6 +19,14 @@ Stylesheet[0,25]
         value[4]: Percentage[20,23] value=30 integer value[20,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: hwb(120 20% 30%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -29,4 +37,16 @@ a{color:hwb(120 20% 30%)}
 
 ```
 a{color:#33b333;color:hwb(120 20% 30%)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 105"]}}: code
+
+```
+a{color:hwb(120 20% 30%)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 101"]}}: code
+
+```
+a{color:hwb(120 20% 30%)}
 ```

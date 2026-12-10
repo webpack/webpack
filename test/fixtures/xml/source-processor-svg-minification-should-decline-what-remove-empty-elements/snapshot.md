@@ -21,7 +21,7 @@ Document[0,122]
     childNodes[2]: Element[112,116] name="g" selfClosing name[113,114] content[116,116] startTag[112,116]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g xmlns:x="urn:x"><path d="M0 0"/></g><g class="a"><path d="M0 0"/></g><g/></svg>

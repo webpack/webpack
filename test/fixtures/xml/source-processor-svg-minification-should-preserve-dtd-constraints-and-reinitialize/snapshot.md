@@ -18,7 +18,7 @@ Document[0,146]
       attributes: Attribute[-1,-1] name="width" value="001.00"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST rect width CDATA #FIXED "001.00">]><svg xmlns="http://www.w3.org/2000/svg"><rect width="001.00" x="001.00"/><rect/></svg>

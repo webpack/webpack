@@ -27,6 +27,14 @@ Stylesheet[0,65]
       value[12]: Ident[57,62] value="Emoji"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: Helvetica Neue, sans-serif, Apple Color Emoji;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

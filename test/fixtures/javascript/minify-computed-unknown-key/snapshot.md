@@ -22,7 +22,21 @@ Program[0,35] sourceType="module"
             elements: Identifier[30,31] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g(i) {
+return [ f(), 2 ][[ i ]];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function g(i){return[f(),2][[i]]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function g(i){return[f(),2][[i]]}

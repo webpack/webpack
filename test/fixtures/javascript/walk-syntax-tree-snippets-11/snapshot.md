@@ -29,6 +29,18 @@ Program[0,88] sourceType="module"
     test: Literal[85,86] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+label: for (const k in a) {
+if (k) continue label;
+}
+for (;;) break;
+do {
+fn();
+} while (0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

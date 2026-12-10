@@ -30,6 +30,18 @@ Stylesheet[0,42]
       value: Number[40,41] value=1 integer value[40,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+x: 1;
+}@namespace u "urn:z";.b {
+y: 1;
+}.a {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,13 @@ Program[0,29] sourceType="module"
       arguments: ArrayExpression[26,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.keys = g;
+Object.keys([]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

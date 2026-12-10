@@ -16,6 +16,14 @@ Stylesheet[0,15]
       value[1]: Delim[14,15] value="/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-area: a/;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -39,6 +39,15 @@ Program[0,90] sourceType="module"
       arguments[1]: Literal[88,89] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.create({}, null);
+Object.create({}, "ab");
+Object.create({}, void 0);
+Object.create({}, 1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

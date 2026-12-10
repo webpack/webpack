@@ -47,6 +47,20 @@ Stylesheet[0,104]
       value: Ident[98,102] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+g > .b {
+fill: rgba(0,0,255,0.5);
+}@media (min-width: 0px) {
+.e {
+fill: red;
+}
+}.p {
+user-select: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

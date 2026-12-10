@@ -19,7 +19,7 @@ butes[0]: Attribute[495990,495995] name="b" value="1" name[495990,495991] value[
       attributes[1]: Attribute[495996,496001] name="c" value="2" name[495996,495997] value[495999,496000]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 496007, sha256 5a792ec0833f4f28

@@ -31,7 +31,32 @@ Stylesheet[0,50]
 warning[30,31]:unexpected-right-curly-bracket warning[42,43]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+a {
+b: c;
+}
+a {
+!x/* c */;
+}
+a {
+!x/* c */;
+}
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media print{a{!x/* c */}a{b:c}}
+```
+
+## prints {"environment":{"browsers":["safari 17"]},"mode":"minify"}: code
 
 ```
 @media print{a{!x/* c */}a{b:c}}

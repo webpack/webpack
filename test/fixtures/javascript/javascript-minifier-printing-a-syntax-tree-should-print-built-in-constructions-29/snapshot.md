@@ -54,6 +54,15 @@ Program[0,59] sourceType="module"
           property: Identifier[58,59] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+new (c ? o.f : o.f)(1);
+(c ? o.f : o.g)(1);
+(c ? a + b : a + b)(1);
+x = c ? o.f : o.f;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

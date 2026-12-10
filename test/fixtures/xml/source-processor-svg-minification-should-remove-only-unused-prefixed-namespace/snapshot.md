@@ -24,7 +24,7 @@ Document[0,222]
         attributes: Attribute[192,207] name="x:href" value="#shape" name[192,198] value[200,206]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root xmlns:outer="urn:outer"><svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:used" xmlns:unused="urn:unused"><x:item/><g xmlns:x="urn:shadow"/><g xmlns="" xmlns:local="urn:unused"/><use x:href="#shape"/></svg></root>

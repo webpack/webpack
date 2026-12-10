@@ -15,6 +15,14 @@ Program[0,10] sourceType="module"
     expression: Literal[5,10] raw="/=a/g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x;
+{}
+/=a/g;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

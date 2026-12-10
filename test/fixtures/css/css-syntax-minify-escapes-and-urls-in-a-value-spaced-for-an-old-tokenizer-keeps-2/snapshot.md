@@ -16,6 +16,14 @@ Stylesheet[0,25]
       value[1]: Ident[23,24] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url(a\)b)c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

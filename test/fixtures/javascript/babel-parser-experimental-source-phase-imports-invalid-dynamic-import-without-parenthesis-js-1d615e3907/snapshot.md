@@ -16,7 +16,7 @@ undefined
 warning[0,6]:unexpected-token error[18,19]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'import.source' can only be used in a dynamic import. (1:0)

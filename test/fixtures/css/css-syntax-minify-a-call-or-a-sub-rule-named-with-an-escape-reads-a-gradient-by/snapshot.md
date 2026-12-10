@@ -17,6 +17,14 @@ Stylesheet[0,46]
         value[2]: Ident[40,44] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: \6c inear-gradient(#ff0000,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

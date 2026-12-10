@@ -49,6 +49,16 @@ Program[0,130] sourceType="module"
               arguments: Literal[124,127] value="a" raw="\"a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function r() {
+Object.keys = () => [ "k" ];
+[Object.values] = [ () => 1 ];
+return [ Object.keys([ 1 ]), Object.values("a"), Object.entries("a") ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

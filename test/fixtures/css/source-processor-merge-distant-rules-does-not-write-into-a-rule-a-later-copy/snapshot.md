@@ -41,6 +41,25 @@ Stylesheet[0,88]
       value: Number[86,87] value=0 integer value[86,87]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+margin: 0;
+}.b {
+padding: 0;
+}.a {
+color: red;
+margin: 0;
+}.d {
+top: 0;
+}.c {
+color: red;
+margin: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

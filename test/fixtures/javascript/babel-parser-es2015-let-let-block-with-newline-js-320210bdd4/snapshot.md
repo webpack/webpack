@@ -18,7 +18,7 @@ Program[0,40] sourceType="script"
       body[1]: BlockStatement[35,37]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'let' is reserved (2:7)

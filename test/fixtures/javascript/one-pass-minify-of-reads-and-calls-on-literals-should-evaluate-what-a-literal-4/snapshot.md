@@ -43,7 +43,22 @@ Program[0,107] sourceType="module"
           elements: Literal[93,104] value="__proto__" raw="\"__proto__\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return {};
+}
+console.log([ "a" ], [ "b" ]), console.log(Object.keys({__proto__: f(), c: 3}), [ "__proto__" ]);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(){return{}}console.log(["a"],["b"]),console.log(Object.keys({__proto__:f(),c:3}),["__proto__"]);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(){return{}}console.log(["a"],["b"]),console.log(Object.keys({__proto__:f(),c:3}),["__proto__"]);

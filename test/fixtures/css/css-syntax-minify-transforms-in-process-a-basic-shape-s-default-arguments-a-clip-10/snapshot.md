@@ -25,6 +25,14 @@ Stylesheet[0,42]
         value[10]: Dimension[37,40] name="em" value=0 integer name[38,40] value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: inset(1px round 0px 0% / 0em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

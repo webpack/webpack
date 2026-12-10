@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: Ident[17,22] value="Times"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: Times;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

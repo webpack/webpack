@@ -14,3 +14,10 @@ Stylesheet[0,29]
     prelude[2]: Ident[7,26] value="fullscreen-ancestor"
     prelude[3]: Whitespace[26,27] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+shadow:fullscreen-ancestor {
+}
+```

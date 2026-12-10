@@ -24,3 +24,12 @@ Stylesheet[0,48]
         value[2]: String[35,42] value="place" value[36,41]
       prelude[2]: Whitespace[43,44] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: 700px) {
+a[href='place'] {
+}
+}
+```

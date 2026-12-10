@@ -26,6 +26,14 @@ Program[0,46] sourceType="module"
         property: Identifier[37,46] name="lastIndex"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) b; else /re/;
+a++ / 2;
+++/re/.lastIndex;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

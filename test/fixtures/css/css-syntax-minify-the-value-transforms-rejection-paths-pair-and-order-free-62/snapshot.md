@@ -21,6 +21,17 @@ Stylesheet[0,79]
       value: Number[77,78] value=4 integer value[77,78]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-row-start: 1;
+grid-column-start: 2;
+grid-row-end: var(--x);
+grid-column-end: 4;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

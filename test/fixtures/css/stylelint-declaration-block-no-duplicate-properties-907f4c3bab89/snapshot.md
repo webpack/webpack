@@ -17,6 +17,15 @@ Stylesheet[0,38]
       value: Ident[24,35] value="fit-content"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+width: 100%;
+width: fit-content;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

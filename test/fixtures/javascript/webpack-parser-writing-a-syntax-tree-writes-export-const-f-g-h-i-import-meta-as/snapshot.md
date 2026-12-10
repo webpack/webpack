@@ -26,6 +26,13 @@ Program[0,44] sourceType="module"
       property: Identifier[39,43] name="meta"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const {f, g: [h]} = i;
+import.meta;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

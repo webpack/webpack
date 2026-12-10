@@ -71,6 +71,12 @@ Program[0,143] sourceType="module"
             property: Identifier[135,139] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ [ "1", "2" ].join(null), [ "a", "5" ].join(7), [ "1", "5" ].join(!0), [ [ 1, 2 ], [ 3, 4 ] ].join(), [ "1", ...[ "2" ], "3" ].join(""), [ [ f() ] ].join(), [ [ 1, [ 2 ] ] ].join() ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

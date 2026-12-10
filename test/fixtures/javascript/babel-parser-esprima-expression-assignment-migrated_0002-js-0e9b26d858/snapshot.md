@@ -14,7 +14,7 @@ Program[0,15] sourceType="script"
       right: Literal[12,14] value=42 raw="42"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Assigning to arguments in strict mode (1:0)

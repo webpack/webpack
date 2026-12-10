@@ -19,7 +19,20 @@ Program[0,23] sourceType="module"
       arguments: Literal[21,22] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var Object;
+Object(f)(1);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var Object;Object(f)(1);
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 var Object;Object(f)(1);

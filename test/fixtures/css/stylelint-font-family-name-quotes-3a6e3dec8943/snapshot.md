@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: String[17,24] value="Arial" value[18,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "Arial";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

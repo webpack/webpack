@@ -26,12 +26,6 @@ Stylesheet[0,55]
         value[6]: Dimension[50,53] name="px" value=2 integer name[51,53] value[50,51]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-@media screen{.a{color:red;margin:1px 2px}}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -41,4 +35,10 @@ color: #ff0000;
 margin: 1px 2px 1px 2px;
 }
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@media screen{.a{color:red;margin:1px 2px}}
 ```

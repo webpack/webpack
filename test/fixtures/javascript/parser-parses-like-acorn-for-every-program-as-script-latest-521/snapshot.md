@@ -16,7 +16,7 @@ undefined
 warning[18,27]:duplicate-proto warning[1,2]:invalid-lhs error[15,16]:invalid-lhs
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Redefinition of __proto__ property (1:18)

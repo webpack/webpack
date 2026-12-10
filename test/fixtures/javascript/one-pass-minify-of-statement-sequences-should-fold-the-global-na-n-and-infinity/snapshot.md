@@ -17,6 +17,12 @@ Program[0,33] sourceType="module"
         argument: Identifier[24,32] name="NaN"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(!Infinity, typeof NaN);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

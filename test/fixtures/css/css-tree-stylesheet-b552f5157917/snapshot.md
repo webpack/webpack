@@ -18,6 +18,16 @@ Stylesheet[0,47]
         value: Ident[37,38] value="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media test {
+@page {
+p: v;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

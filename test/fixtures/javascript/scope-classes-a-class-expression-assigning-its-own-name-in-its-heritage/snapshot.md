@@ -23,6 +23,13 @@ Program[0,50] sourceType="module"
       body: ClassBody[46,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let foo;
+(class C extends(foo = C, class {}){});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

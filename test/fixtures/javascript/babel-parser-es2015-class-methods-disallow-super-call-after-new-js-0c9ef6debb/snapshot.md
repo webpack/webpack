@@ -28,7 +28,7 @@ Program[0,61] sourceType="module"
 warning[49,54]:unsupported-super
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid use of 'super' (2:22)

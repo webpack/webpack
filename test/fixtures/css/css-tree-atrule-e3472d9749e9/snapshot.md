@@ -26,6 +26,12 @@ Stylesheet[0,34]
     prelude[14]: Ident[30,33] value="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer foo, foo.bar , foo.bar.baz;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

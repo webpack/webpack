@@ -18,6 +18,14 @@ Stylesheet[0,35]
       value: Ident[28,32] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input::placeholder {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

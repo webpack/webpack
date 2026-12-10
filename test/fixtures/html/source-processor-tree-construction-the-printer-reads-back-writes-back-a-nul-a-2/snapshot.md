@@ -21,14 +21,14 @@ Document[0,0]
 warning[6,7]:unexpected-null-character warning[10,13]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-"<?pi a\u0000b?><p>"
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 "<?pi a\u0000b?><p></p>"
+```
+
+## prints {"mode":"minify"}: code
+
+```
+"<?pi a\u0000b?><p>"
 ```

@@ -21,6 +21,14 @@ Stylesheet[0,39]
         value[6]: Hash[32,37] value="00f0" name[33,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in srgb,#f000,#00f0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

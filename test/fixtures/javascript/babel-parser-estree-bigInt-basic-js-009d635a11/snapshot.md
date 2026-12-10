@@ -14,6 +14,12 @@ Program[0,14] sourceType="module"
       init: Literal[10,12] value=1n raw="1n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const a = 1n;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

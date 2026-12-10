@@ -23,6 +23,17 @@ Program[0,99] sourceType="module"
           id: Identifier[87,88] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function outer() {
+function inner() {
+for (x in y) {}
+}
+var x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

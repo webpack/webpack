@@ -17,3 +17,10 @@ Stylesheet[0,18]
       value[3]: Delim[11,12] value="<"
       value[4]: Ident[12,15] value="foo"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (1/2<foo) {
+}
+```

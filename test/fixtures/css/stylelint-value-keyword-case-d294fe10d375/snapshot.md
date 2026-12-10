@@ -18,6 +18,14 @@ Stylesheet[0,33]
       value: String[21,32] value="TeSt tEsT" value[22,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+content: "TeSt tEsT";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

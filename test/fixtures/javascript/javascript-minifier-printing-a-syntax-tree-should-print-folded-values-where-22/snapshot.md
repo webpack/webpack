@@ -13,7 +13,19 @@ Program[0,30] sourceType="module"
       body: BlockStatement[26,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default (function() {});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+export default(function(){});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
 export default(function(){});

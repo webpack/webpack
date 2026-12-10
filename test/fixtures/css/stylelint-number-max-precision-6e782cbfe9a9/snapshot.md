@@ -19,6 +19,14 @@ Stylesheet[0,34]
         value[2]: Number[25,30] value=3.333 value[25,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: three(zero(0) 3.333);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

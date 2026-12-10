@@ -20,6 +20,14 @@ Stylesheet[0,8]
 error[7,8]:eof-in-escape
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: a�;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

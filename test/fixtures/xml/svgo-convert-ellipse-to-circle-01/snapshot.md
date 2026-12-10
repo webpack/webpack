@@ -27,6 +27,17 @@ Document[0,157]
     childNodes[8]: Text[149,150] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <ellipse rx="5" ry="5"/>
+    <ellipse rx="auto" ry="5"/>
+    <ellipse rx="5" ry="auto"/>
+    <ellipse />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

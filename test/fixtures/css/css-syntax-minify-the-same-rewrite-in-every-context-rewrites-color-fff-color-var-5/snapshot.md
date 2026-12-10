@@ -22,7 +22,23 @@ Stylesheet[0,44]
           value: Ident[38,41] value="--c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+color: var(--c);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(display:grid){.a{color:var(--c)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(display:grid){.a{color:var(--c)}}

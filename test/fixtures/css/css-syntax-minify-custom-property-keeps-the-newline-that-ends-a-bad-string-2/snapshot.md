@@ -29,6 +29,18 @@ Stylesheet[0,35]
 warning[12,13]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: f("abc
+  y);
+color: red;
+}b {
+c: d;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

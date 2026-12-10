@@ -33,6 +33,22 @@ Stylesheet[0,190]
         value: Ident[152,157] value="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--custom-prop: value;
+--custom-prop2: value;
+--custom-prop3: value;
+@extends 'x';
+--custom-prop4: value;
+& b {
+prop: value;
+}
+--custom-prop5: value;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

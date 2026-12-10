@@ -29,6 +29,15 @@ Program[0,67] sourceType="module"
             right: Literal[60,65] value=null raw="1e500"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(Infinity) {
+eval("");
+return [ 1 / 0, -1 / 0, (1 / 0).x, 2 * (1 / 0) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

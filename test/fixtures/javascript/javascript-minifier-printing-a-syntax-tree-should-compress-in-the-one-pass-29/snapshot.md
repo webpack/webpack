@@ -30,6 +30,17 @@ Program[0,61] sourceType="module"
       arguments: Literal[59,60] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function h(e) {
+const s = e;
+arguments[0] = 2;
+return s;
+}
+h(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

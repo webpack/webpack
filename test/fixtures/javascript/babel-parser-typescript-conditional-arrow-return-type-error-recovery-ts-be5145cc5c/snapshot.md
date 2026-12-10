@@ -16,7 +16,7 @@ undefined
 warning[411,412]:var-redeclaration error[416,417]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'x' has already been declared (13:27)

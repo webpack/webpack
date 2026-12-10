@@ -22,6 +22,13 @@ Program[0,41] sourceType="module"
         body: Identifier[39,40] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const g = async x => x;
+const h = x => x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

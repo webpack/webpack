@@ -37,6 +37,14 @@ Program[0,84] sourceType="module"
       arguments[1]: Identifier[80,81] name="s"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var r = new RegExp("a" + "b" + `c${d}`, "g");
+var s = new RegExp("^" + t);
+f(r, s);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

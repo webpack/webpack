@@ -33,6 +33,21 @@ Document[0,0]
 warning[144,147]:disallowed-processing-instruction-target warning[167,168]:invalid-first-character-of-processing-instruction-target error[206,206]:eof-in-processing-instruction
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html><body>
+	<?instruction?>
+	<?instruction data and more?>
+	<?instruction ? still data?>
+	<?instruction terminated by gt>
+	<?xml version="1.0"?>
+	<?1st-place?>
+
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

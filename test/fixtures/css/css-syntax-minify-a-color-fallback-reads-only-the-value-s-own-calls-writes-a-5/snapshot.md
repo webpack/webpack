@@ -27,6 +27,15 @@ Stylesheet[0,87]
       value[3]: RightParenthesis[85,86] value=")"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: color-mix(in srgb,red,blue);
+background: url(x color-mix(in srgb,red,blue) "a");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

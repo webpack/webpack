@@ -19,6 +19,15 @@ Stylesheet[0,79]
       value[2]: Dimension[71,76] name="px" value=200 integer name[74,76] value[71,74]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+contain-intrinsic-inline-size: 100px;
+contain-intrinsic-size: auto 200px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,16 @@ Program[0,36] sourceType="module"
     cases[1]: SwitchCase[26,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (s) {
+case 1:
+t();
+default:
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

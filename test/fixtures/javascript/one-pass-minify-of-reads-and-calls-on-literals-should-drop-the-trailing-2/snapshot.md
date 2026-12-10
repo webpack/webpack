@@ -25,6 +25,15 @@ Program[0,46] sourceType="module"
         property: Identifier[39,45] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b) {
+return a;
+}
+console.log(f.length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

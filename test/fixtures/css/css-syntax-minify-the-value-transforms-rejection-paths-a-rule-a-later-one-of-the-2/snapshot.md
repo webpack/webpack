@@ -25,6 +25,22 @@ Stylesheet[0,61]
         value: Hash[45,49] value="456" name[46,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+a {
+color: #123;
+}
+b {
+color: blue;
+}
+a {
+color: #456 !important;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

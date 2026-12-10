@@ -23,6 +23,16 @@ Program[0,36] sourceType="module"
         argument: Literal[34,35] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+const e = 2;
+e = 1;
+return 3;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

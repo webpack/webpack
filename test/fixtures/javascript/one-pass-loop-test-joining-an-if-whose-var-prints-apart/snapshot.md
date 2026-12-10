@@ -70,6 +70,20 @@ Program[0,222] sourceType="module"
       arguments: Identifier[218,219] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var c = 1;
+function run(k) {
+for (;k; ) if (++a) var a = 0, b = (c = 0, 0); else break;
+while (k) if (g(a)) var a = h(), d = (c = 2, 0); else break;
+}
+function g() {}
+function h() {}
+run(0);
+console.log(c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,14 @@ Stylesheet[0,32]
       value[4]: Ident[24,31] value="opacity"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: ease-in 2s opacity;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

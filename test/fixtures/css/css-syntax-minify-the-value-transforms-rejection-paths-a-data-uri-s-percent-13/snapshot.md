@@ -15,6 +15,14 @@ Stylesheet[0,33]
         value: String[17,31] value="data:x%2Fy,z" value[18,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url("data:x%2Fy,z");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,7 +14,21 @@ Stylesheet[0,16]
       value: Hash[6,15] value="7bffff80" name[7,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: #7bffff80;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:#7bffff80}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
 
 ```
 a{--x:#7bffff80}

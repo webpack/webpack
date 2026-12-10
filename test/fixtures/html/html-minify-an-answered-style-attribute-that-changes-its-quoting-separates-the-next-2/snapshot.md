@@ -23,7 +23,7 @@ Document[0,0]
 warning[22,23]:unexpected-solidus-in-tag warning[0,34]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a onclick="foo( 1 )"/data-x=MARK>x</a>

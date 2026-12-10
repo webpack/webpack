@@ -798,12 +798,6 @@ Stylesheet[0,2882]
           value: Ident[2870,2875] value="white"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-.foo{color:green;.bar{font-size:1.4rem}}main{#baz,.bar,div{color:red}:has(p){color:red}::backdrop{color:red}*,[lang|=zh]{color:red}}main{+article{color:red}>p{color:red}~main{color:red}}main{&+article,&>p,&~main{color:red}}ul{padding-left:1em;.component &{padding-left:0}}a{color:blue;&:hover{color:#add8e6}}.foo{color:blue;&>.bar{color:red}>.baz{color:green}}.foo{color:blue;&.bar{color:red}}.bar,.foo{color:blue;&.qux,+.baz{color:red}}.foo{color:blue;& .bar & .baz & .qux{color:red}}.foo{color:red;.parent &{color:blue}}.foo{color:red;:not(&){color:blue}}.foo{color:red;+.bar+&{color:blue}}.foo{color:blue;&{padding:2ch}}.foo{color:blue;&&{padding:2ch}}#404,.error{&:hover>.baz{color:red}}.ancestor .el{.other-ancestor &{color:red}}.foo{& :is(.bar,&.baz){color:red}}figure{margin:0;>figcaption{background:#00000080;>p{font-size:.9rem}}}@layer base{html{block-size:100%;body{min-block-size:100%}}html{block-size:100%;@layer support{body{min-block-size:100%}}}}@scope(.card) to (>header){:scope{inline-size:40ch;aspect-ratio:3/4;>header{border-block-end:1px solid#fff}}}.card{inline-size:40ch;aspect-ratio:3/4;@scope(&) to (>header>*){:scope>header{border-block-end:1px solid#fff}}}.foo{display:grid;@media (orientation:landscape){grid-auto-flow:column}}.foo{display:grid;@media (orientation:landscape){grid-auto-flow:column;@media (min-width>1024px){max-inline-size:1024px}}}.foo{display:grid}@media (orientation:landscape){.foo{grid-auto-flow:column}}@media (orientation:landscape) and (min-width>1024px){.foo{max-inline-size:1024px}}html{@layer base{block-size:100%;@layer support{& body{min-block-size:100%}}}}@layer base{html{block-size:100%}}@layer base.support{html body{min-block-size:100%}}.card{inline-size:40ch;aspect-ratio:3/4;@scope(&){:scope{border:1px solid#fff}}}.card{aspect-ratio:3/4;inline-size:40ch}@scope(.card){:scope{border-block-end:1px solid#fff}}.parent{color:blue;@scope(&>.scope) to (&>.limit){& .content{color:red}}}article{color:green;&{color:blue}color:red}a,b{& c{color:blue}}.foo,.foo:after,.foo:before{color:#000;@media (prefers-color-scheme:dark){&{color:#fff}}}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -1056,4 +1050,10 @@ color: white;
 }
 }
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.foo{color:green;.bar{font-size:1.4rem}}main{#baz,.bar,div{color:red}:has(p){color:red}::backdrop{color:red}*,[lang|=zh]{color:red}}main{+article{color:red}>p{color:red}~main{color:red}}main{&+article,&>p,&~main{color:red}}ul{padding-left:1em;.component &{padding-left:0}}a{color:blue;&:hover{color:#add8e6}}.foo{color:blue;&>.bar{color:red}>.baz{color:green}}.foo{color:blue;&.bar{color:red}}.bar,.foo{color:blue;&.qux,+.baz{color:red}}.foo{color:blue;& .bar & .baz & .qux{color:red}}.foo{color:red;.parent &{color:blue}}.foo{color:red;:not(&){color:blue}}.foo{color:red;+.bar+&{color:blue}}.foo{color:blue;&{padding:2ch}}.foo{color:blue;&&{padding:2ch}}#404,.error{&:hover>.baz{color:red}}.ancestor .el{.other-ancestor &{color:red}}.foo{& :is(.bar,&.baz){color:red}}figure{margin:0;>figcaption{background:#00000080;>p{font-size:.9rem}}}@layer base{html{block-size:100%;body{min-block-size:100%}}html{block-size:100%;@layer support{body{min-block-size:100%}}}}@scope(.card) to (>header){:scope{inline-size:40ch;aspect-ratio:3/4;>header{border-block-end:1px solid#fff}}}.card{inline-size:40ch;aspect-ratio:3/4;@scope(&) to (>header>*){:scope>header{border-block-end:1px solid#fff}}}.foo{display:grid;@media (orientation:landscape){grid-auto-flow:column}}.foo{display:grid;@media (orientation:landscape){grid-auto-flow:column;@media (min-width>1024px){max-inline-size:1024px}}}.foo{display:grid}@media (orientation:landscape){.foo{grid-auto-flow:column}}@media (orientation:landscape) and (min-width>1024px){.foo{max-inline-size:1024px}}html{@layer base{block-size:100%;@layer support{& body{min-block-size:100%}}}}@layer base{html{block-size:100%}}@layer base.support{html body{min-block-size:100%}}.card{inline-size:40ch;aspect-ratio:3/4;@scope(&){:scope{border:1px solid#fff}}}.card{aspect-ratio:3/4;inline-size:40ch}@scope(.card){:scope{border-block-end:1px solid#fff}}.parent{color:blue;@scope(&>.scope) to (&>.limit){& .content{color:red}}}article{color:green;&{color:blue}color:red}a,b{& c{color:blue}}.foo,.foo:after,.foo:before{color:#000;@media (prefers-color-scheme:dark){&{color:#fff}}}
 ```

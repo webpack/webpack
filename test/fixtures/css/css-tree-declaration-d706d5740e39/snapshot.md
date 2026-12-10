@@ -25,6 +25,14 @@ Stylesheet[0,48]
         value[10]: Number[44,46] value=-1 integer value[44,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: dropshadow(color=#000,offx=0,offy=-1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

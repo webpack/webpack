@@ -19,6 +19,14 @@ Stylesheet[0,54]
         value[4]: Ident[47,52] value="white"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: -webkit-linear-gradient(top,black,white);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

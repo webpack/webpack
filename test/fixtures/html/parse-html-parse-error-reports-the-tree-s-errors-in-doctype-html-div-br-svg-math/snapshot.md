@@ -26,6 +26,12 @@ Document[0,0]
 warning[15,21]:non-void-html-element-start-tag-with-trailing-solidus warning[54,54]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><div/><br/><svg/><math/><svg><g/></svg></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

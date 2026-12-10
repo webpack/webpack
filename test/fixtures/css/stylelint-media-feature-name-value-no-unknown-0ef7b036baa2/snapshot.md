@@ -17,3 +17,10 @@ Stylesheet[0,45]
       value[3]: Ident[30,41] value="subtractive"
     prelude[2]: Whitespace[42,43] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (environment-blending: subtractive) {
+}
+```

@@ -28,6 +28,58 @@ e[0]: Dimension[70702,70705] name="px" value=1 integer name[70703,70705] value[7
 error[70713,70713]:eof-in-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 86736, sha256 c7a74c4cf17a40b0
+@media print {
+a {
+b: 1;
+}
+a {
+b.c0>d0 {
+color: red;
+margin: 1px;
+}
+.c1>d1 {
+color: red;
+margin: 2px;
+}
+.c2>d2 {
+color: red;
+margin: 3px;
+}
+.c3>d3 {
+color: red;
+margin: 4px;
+}
+.c4>d4 {
+color: red;
+mar
+…
+6 {
+color: red;
+margin: 1997px;
+}
+.c1997>d1997 {
+color: red;
+margin: 1998px;
+}
+.c1998>d1998 {
+color: red;
+margin: 1999px;
+}
+.c1999>d1999 {
+color: red;
+margin: 2000px;
+}
+.a {
+--x: 1px (/*!k*}*/);
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,6 +28,17 @@ Stylesheet[0,60]
           value[2]: Number[56,57] value=2 integer value[56,57]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (width>=600px) {
+.a {
+width: 10px;
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

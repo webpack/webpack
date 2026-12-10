@@ -20,6 +20,17 @@ Stylesheet[0,46]
       value: Ident[40,45] value="block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+e {
+top: 0;
+margin-top: 1px;
+margin: 0;
+display: block;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

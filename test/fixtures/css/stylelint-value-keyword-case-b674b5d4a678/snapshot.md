@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: AtKeyword[15,23] value="fsblock" name[16,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size: @fsblock;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

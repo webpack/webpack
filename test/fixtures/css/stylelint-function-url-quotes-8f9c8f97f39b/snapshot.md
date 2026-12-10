@@ -16,6 +16,14 @@ Stylesheet[0,33]
         value: String[20,29] value="foo.css" value[21,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: uRl("foo.css");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

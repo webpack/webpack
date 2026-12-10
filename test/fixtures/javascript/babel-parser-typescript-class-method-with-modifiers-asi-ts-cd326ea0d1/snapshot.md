@@ -25,6 +25,17 @@ Program[0,72] sourceType="module"
           body: BlockStatement[67,69]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+public;
+private() {}
+static readonly;
+protected() {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

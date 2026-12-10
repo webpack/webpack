@@ -18,7 +18,20 @@ Program[0,30] sourceType="module"
       arguments: Literal[28,29] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+'\x75se strict';
+console.log(1);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+'\x75se strict';console.log(1);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"format":{"inline_script":false}}: code
 
 ```
 '\x75se strict';console.log(1);

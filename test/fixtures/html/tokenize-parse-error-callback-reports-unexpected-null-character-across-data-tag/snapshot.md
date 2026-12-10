@@ -20,7 +20,7 @@ Document[0,0]
 warning[3,4]:unexpected-null-character warning[0,6]:expected-doctype-but-got-start-tag warning[6,6]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "<di\u0000v></di\u0000v>"

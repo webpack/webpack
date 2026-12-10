@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,71]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a href="data:application/json,{ &quot;a&quot; : &quot;&apos;&quot; }">x</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -44,4 +50,16 @@ json:"{ \"a\" : \"'\" }"
 
 ```
 <a href='data:application/json,{"a":"%23"}'>x</a>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<a href='data:application/json,{ "a" : "&#39;" }'>x</a>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<a href='data:application/json,{ "a" : "&#39;" }'>x</a>
 ```

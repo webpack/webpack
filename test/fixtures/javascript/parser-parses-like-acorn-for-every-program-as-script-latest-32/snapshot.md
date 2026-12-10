@@ -38,6 +38,14 @@ Program[0,49] sourceType="module"
       right: Identifier[47,48] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[a, b] = [ b, a ];
+({a, b} = c);
+[a.b, c[d]] = e;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

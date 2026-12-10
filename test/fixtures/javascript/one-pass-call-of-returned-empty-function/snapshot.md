@@ -93,6 +93,30 @@ Program[0,405] sourceType="module"
         callee: Identifier[396,400] name="keep"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a, c;
+console.log(function() {
+return function() {
+if (a) return b;
+if (c) return d;
+};
+}()());
+console.log(function() {
+return () => {};
+}()(), function() {
+return async () => {};
+}()() instanceof Promise);
+var later;
+console.log((later = function() {})(), typeof later);
+function keep() {
+var f;
+return [ (f = function() {})(), typeof f ];
+}
+console.log(keep());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

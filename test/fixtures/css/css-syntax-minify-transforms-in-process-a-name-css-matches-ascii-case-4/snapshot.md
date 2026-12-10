@@ -18,6 +18,14 @@ Stylesheet[0,32]
       value[4]: Ident[25,31] value="MyFont"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: Other Face,MyFont;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -46,6 +46,20 @@ Program[0,120] sourceType="module"
       arguments: Identifier[116,117] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var c = 0;
+function bump() {
+c++;
+return 0;
+}
+for (var k in {}) {
+L: for (var b = 5; bump(), 0; ) ;
+}
+console.log(c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

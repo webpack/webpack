@@ -39,6 +39,12 @@ Program[0,52] sourceType="module"
       body: Literal[49,50] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+([[[[[[[[[[[[[[[[[[[[{a = b}]]]]]]]]]]]]]]]]]]]]) => 0;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

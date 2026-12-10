@@ -33,6 +33,12 @@ Program[0,73] sourceType="module"
             property: Literal[68,69] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ "abc"[1], "abc"["1"], "abc"[5], "abc"["01"], "😀"[1], "abc"[1]() ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

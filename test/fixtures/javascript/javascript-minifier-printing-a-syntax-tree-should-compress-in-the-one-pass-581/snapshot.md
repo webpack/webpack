@@ -79,6 +79,18 @@ Program[0,90] sourceType="module"
         alternate: Identifier[89,90] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a ? b || d || c : c;
+x = a ? c : (f(), c);
+x = a ? c : (b, d);
+x = a ? c : (b, e, c);
+x = a ? b || c : c + 1;
+x = a ? b || c : d;
+x = a ? 0 || c : c;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

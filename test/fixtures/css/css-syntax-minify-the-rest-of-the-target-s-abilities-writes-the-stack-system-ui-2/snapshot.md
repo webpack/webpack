@@ -14,7 +14,21 @@ Stylesheet[0,16]
       value: Ident[6,15] value="system-ui"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: system-ui;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:system-ui}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 50"]}}: code
 
 ```
 a{--x:system-ui}

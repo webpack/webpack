@@ -17,3 +17,10 @@ Stylesheet[0,35]
       value[3]: Ident[19,31] value="initial-only"
     prelude[2]: Whitespace[32,33] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (scripting: initial-only) {
+}
+```

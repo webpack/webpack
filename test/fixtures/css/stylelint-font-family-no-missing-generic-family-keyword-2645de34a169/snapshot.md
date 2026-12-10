@@ -18,6 +18,14 @@ Stylesheet[0,46]
       value[3]: Ident[38,43] value="emoji"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "Apple Color Emoji", emoji;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

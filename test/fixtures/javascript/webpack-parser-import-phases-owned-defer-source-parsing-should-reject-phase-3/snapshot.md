@@ -16,13 +16,13 @@ undefined
 error[14,15]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: Unexpected token (1:14)
 ```
 
-## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (1:14)

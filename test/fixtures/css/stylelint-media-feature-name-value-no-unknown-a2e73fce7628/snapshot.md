@@ -26,3 +26,10 @@ Stylesheet[0,48]
         value[7]: Dimension[38,43] name="px" value=100 integer name[41,43] value[38,41]
     prelude[2]: Whitespace[45,46] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (width: max(sin(90deg) * 10px, 100px)) {
+}
+```

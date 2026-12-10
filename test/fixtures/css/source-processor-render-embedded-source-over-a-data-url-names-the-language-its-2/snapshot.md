@@ -16,6 +16,14 @@ Stylesheet[0,53]
         value: String[18,51] value="data:application/json,{\"a\":1}" value[19,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url("data:application/json,{\"a\":1}");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -26,4 +34,16 @@ Stylesheet[0,53]
 
 ```
 json:"{\"a\":1}"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+.a{background:url('data:application/json,{"a":1}')}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+.a{background:url('data:application/json,{"a":1}')}
 ```

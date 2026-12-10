@@ -20,7 +20,7 @@ Stylesheet[0,8]
 warning[5,6]:invalid-escape
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @foo \

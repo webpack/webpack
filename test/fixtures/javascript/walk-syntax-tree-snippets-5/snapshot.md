@@ -44,6 +44,12 @@ Program[0,85] sourceType="module"
         right: Identifier[82,83] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn(-1, +"2", 1 + 2, "a" + x, x + "a", 1 - 2, 2 ** 3, 1 << 2, 5 % 2, 1 === 1, a == b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,34]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<img referrerpolicy="same-origin">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

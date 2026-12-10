@@ -17,3 +17,10 @@ Stylesheet[0,33]
       value[3]: Ident[21,29] value="portrait"
     prelude[2]: Whitespace[30,31] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (orientation: portrait) {
+}
+```

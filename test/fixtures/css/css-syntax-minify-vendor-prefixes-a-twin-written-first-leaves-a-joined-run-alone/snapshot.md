@@ -31,7 +31,31 @@ Stylesheet[0,81]
         value: Number[78,79] value=1 integer value[78,79]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+a {
+color: red;
+}
+}@media screen {
+b {
+color: red;
+}
+}@keyframes s {
+to {
+opacity: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media screen{a,b{color:red}}@keyframes s{to{opacity:1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
 
 ```
 @media screen{a,b{color:red}}@keyframes s{to{opacity:1}}

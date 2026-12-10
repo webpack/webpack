@@ -85,6 +85,22 @@ Program[0,134] sourceType="module"
           property: Identifier[130,131] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(0, foo)();
+(0, foo)``;
+(0, foo)?.();
+(!0, a.b)();
+(1, 2, a.b)();
+(0, a.b)();
+(0, eval)();
+typeof (0, foo);
+(x(), foo)``;
+(function() {}, foo)``;
+(x(), a.b)();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

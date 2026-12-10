@@ -52,6 +52,23 @@ Program[0,112] sourceType="module"
             arguments: Identifier[109,110] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+let a = g();
+return a?.b;
+}
+function h(b) {
+let a = g();
+return b?.[a];
+}
+function k() {
+let a = g();
+return a.c?.(d);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

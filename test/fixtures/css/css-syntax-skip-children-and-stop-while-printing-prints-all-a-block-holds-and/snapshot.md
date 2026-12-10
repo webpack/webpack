@@ -17,6 +17,14 @@ Stylesheet[0,10]
         value[2]: Ident[7,8] value="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: [c d];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -39,4 +47,10 @@ Ident[0,1]
 /Ident
 SimpleBlock[4,9] !skipChildren
 /SimpleBlock
+```
+
+## prints {"mode":"minify","visit":{"types":["SimpleBlock","Ident","Hash","Comment"],"exit":true,"at":[{"type":"SimpleBlock","do":"skipChildren"}]}}: code
+
+```
+a{b:[c d]}
 ```

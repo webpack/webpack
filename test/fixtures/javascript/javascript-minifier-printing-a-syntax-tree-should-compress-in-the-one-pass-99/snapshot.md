@@ -139,6 +139,14 @@ Program[0,350] sourceType="module"
             property: Identifier[338,347] name="prototype"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o) {
+var a = Math, b = o.x, c = [ 1 ].length, d = {}.x, e = {get x() {}}.x, h = typeof q, i = [ ...o ], j = {...o}, m = Function.prototype, n = function() {}.prototype, p = o?.x, q2 = null.x, r = {...{a: 1}}.a, s = (o, {}).x, t = (o ? {} : []).x, u = (void 0).x, v = (o = {}).x, w = (o &&= {}).x, y = (o ? 1 : 2).x, z = o.y.prototype;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

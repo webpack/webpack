@@ -15,6 +15,12 @@ Program[0,27] sourceType="module"
         init: ObjectExpression[24,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const document = {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

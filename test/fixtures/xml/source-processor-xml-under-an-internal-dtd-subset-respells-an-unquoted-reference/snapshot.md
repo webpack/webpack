@@ -14,14 +14,14 @@ Document[0,65]
     attributes[1]: Attribute[56,63] name="b" value="a long replacement" name[56,57] value[59,62]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!DOCTYPE d [<!ENTITY e "a long replacement">]><d a="a long replacement" b='&e;'/>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE d [<!ENTITY e "a long replacement">]><d a=&e; b='&e;'/>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!DOCTYPE d [<!ENTITY e "a long replacement">]><d a="a long replacement" b='&e;'/>
 ```

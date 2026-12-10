@@ -12,3 +12,9 @@ Stylesheet[0,12]
     prelude[0]: Whitespace[8,9] value=" "
     prelude[1]: String[9,11] value[10,10]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@charset "";
+```

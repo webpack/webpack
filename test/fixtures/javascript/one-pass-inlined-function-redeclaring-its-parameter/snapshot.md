@@ -73,7 +73,7 @@ Program[0,273] sourceType="script"
       arguments: Identifier[269,270] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding arguments in strict mode (8:7)

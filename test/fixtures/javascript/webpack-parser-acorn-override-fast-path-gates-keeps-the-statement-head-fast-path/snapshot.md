@@ -29,6 +29,13 @@ Program[0,48] sourceType="module"
         callee: Identifier[44,45] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (let i = 0; i < 2; i++) f(i);
+while (a) b();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

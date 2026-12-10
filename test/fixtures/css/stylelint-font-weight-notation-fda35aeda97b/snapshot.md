@@ -14,6 +14,14 @@ Stylesheet[0,32]
       value: Number[26,29] value=400 integer value[26,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-weight: 400;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

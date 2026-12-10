@@ -14,6 +14,12 @@ Stylesheet[0,40]
       value: String[12,37] value="./tokens/animations.css" value[13,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("./tokens/animations.css");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

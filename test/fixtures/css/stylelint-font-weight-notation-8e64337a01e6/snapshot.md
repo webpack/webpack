@@ -25,6 +25,14 @@ Stylesheet[0,59]
       value[10]: Dimension[42,56] name="cursivefont" value=100 integer name[45,56] value[42,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: italic small-caps bold 16px/500 100cursivefont;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

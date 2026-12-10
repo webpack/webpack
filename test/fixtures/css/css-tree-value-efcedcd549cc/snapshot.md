@@ -16,6 +16,14 @@ Stylesheet[0,11]
       value[2]: Dimension[7,10] name="F" value=-7 integer name[9,10] value[7,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: U+0-7F;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,18]
       value: Ident[13,17] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+appearance: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -30,4 +38,10 @@ a{-webkit-appearance:none;appearance:none}
 
 ```
 a{-webkit-appearance:none;appearance:none}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 15.4"]}}: code
+
+```
+a{appearance:none}
 ```

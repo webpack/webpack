@@ -16,6 +16,12 @@ Program[0,47] sourceType="module"
       alternate: Literal[40,44] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default true ? function() {} : null;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

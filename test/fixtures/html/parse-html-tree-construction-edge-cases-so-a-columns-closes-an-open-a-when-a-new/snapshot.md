@@ -25,6 +25,12 @@ Document[0,0]
 warning[0,12]:expected-doctype-but-got-start-tag warning[13,25]:unexpected-start-tag-implies-end-tag warning[26,26]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a href="1">x</a><a href="2">y</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

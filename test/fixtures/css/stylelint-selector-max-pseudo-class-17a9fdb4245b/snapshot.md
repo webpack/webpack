@@ -27,3 +27,14 @@ Stylesheet[0,56]
         prelude[3]: Ident[42,49] value="visited"
         prelude[4]: Whitespace[49,50] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo:last-child {
+.bar:first-child {
+.baz:visited {
+}
+}
+}
+```

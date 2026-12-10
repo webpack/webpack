@@ -12,7 +12,7 @@ Document[0,13]
     childNodes: Text[3,4] value="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <r>x</r>

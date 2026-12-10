@@ -18,6 +18,15 @@ Program[0,31] sourceType="module"
           callee: Identifier[27,28] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) {
+if (b) continue;
+y();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

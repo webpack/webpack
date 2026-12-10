@@ -51,6 +51,21 @@ Program[0,351] sourceType="module"
                 arguments[1]: Identifier[338,343] name="shown"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+!function(unused, other) {
+if (unused) return;
+let value = 1;
+function read() {
+return value;
+}
+const shown = String(read() + Math.floor(1.5));
+console.log(shown, shown);
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

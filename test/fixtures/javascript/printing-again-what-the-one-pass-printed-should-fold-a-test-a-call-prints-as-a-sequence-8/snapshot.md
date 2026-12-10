@@ -29,6 +29,16 @@ Program[0,57] sourceType="module"
         alternate: Identifier[53,54] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function n() {
+h();
+return 0;
+}
+f((g(), n()) ? a : b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

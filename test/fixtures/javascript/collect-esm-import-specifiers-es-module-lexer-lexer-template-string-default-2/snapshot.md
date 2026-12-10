@@ -21,6 +21,13 @@ Program[0,78] sourceType="module"
         quasis: TemplateElement[51,76] value={"raw":":host { solid 1px black }","cooked":":host { solid 1px black }"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const css = String.raw;
+export default css`:host { solid 1px black }`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

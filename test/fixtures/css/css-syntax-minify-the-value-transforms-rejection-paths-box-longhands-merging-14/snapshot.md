@@ -18,6 +18,15 @@ Stylesheet[0,46]
       value: Ident[42,45] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+column-rule: 1px solid;
+column-rule-color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,14 @@ Stylesheet[0,44]
         value[6]: Percentage[36,40] value=200 integer value[36,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+offset-path: xywh(20px 30% 150% 200%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

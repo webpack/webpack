@@ -14,6 +14,14 @@ Stylesheet[0,20]
       value: Function[12,19] name="inset" name[12,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: inset();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

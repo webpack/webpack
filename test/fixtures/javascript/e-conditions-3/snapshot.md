@@ -131,6 +131,19 @@ Program[0,358] sourceType="module"
               argument: Literal[354,355] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+v = a === 1 || a === null || a === void 0;
+v = a !== 1 && a !== null && a !== undefined;
+v = (b = f()) === null || b === undefined;
+v = (b = f()) !== void 0 && b !== null && b !== 1;
+v = c === 1 || (b = f()) === null || b === void 0;
+v = b === null || (b = f()) === void 0;
+v = (b = f()) === null || b === null;
+v = !(a === 1 || a === null || a === void 0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,3 +19,10 @@ Stylesheet[0,24]
     prelude[7]: Ident[16,21] value="focus"
     prelude[8]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a::before:first:focus {
+}
+```

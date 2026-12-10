@@ -17,6 +17,12 @@ Program[0,24] sourceType="module"
           value: Literal[18,20] value=42 raw="42"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+e => ({property: 42});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

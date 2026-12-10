@@ -29,6 +29,23 @@ Program[0,123] sourceType="module"
               callee: Identifier[108,111] name="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (1) {
+case 1:
+{
+{}
+using x = bar();
+}
+default:
+{
+{}
+using x = bar();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,14 @@ Program[0,60] sourceType="module"
       body: ClassBody[58,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const e = 1;
+export function g() {}
+export class H {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

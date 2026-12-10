@@ -15,6 +15,14 @@ Stylesheet[0,41]
       value: Dimension[33,38] name="rem" value=40 integer name[35,38] value[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-moz-border-radius-topright: 40rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

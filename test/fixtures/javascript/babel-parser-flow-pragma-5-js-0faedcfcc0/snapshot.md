@@ -18,6 +18,14 @@ Program[0,74] sourceType="module"
       right: Identifier[71,72] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#!/usr/bin/env node
+"use strict";
+foo < x > y;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

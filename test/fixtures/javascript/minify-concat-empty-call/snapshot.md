@@ -27,6 +27,12 @@ Program[0,44] sourceType="module"
           property: Identifier[35,39] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log([ ,  ].concat().concat(1).join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

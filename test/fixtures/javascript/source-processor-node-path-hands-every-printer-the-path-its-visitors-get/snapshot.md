@@ -18,6 +18,12 @@ Program[0,20] sourceType="module"
           elements: Identifier[16,17] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const a = f(b, [ c ]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

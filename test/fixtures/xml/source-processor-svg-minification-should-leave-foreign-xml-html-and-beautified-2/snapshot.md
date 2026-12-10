@@ -16,7 +16,7 @@ Document[0,104]
       attributes[2]: Attribute[74,96] name="transform" value="scale(001)" name[74,83] value[85,95]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path fill="#ff0000" d="M000 000" transform="scale(001)"/></svg>

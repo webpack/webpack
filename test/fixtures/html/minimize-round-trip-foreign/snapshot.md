@@ -32,6 +32,12 @@ Document[0,0]
 warning[0,23]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg viewBox="0 0 8 8"><text x="1">a</text><foreignObject><div class="a  b">x</div></foreignObject><myThing/></svg><svg><style>.a:after{content:"&lt;/style&gt;"}</style></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

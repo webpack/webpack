@@ -18,7 +18,20 @@ Program[0,22] sourceType="module"
       arguments: Literal[20,21] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+'\x3c!--';
+console.log(1);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+'\x3c!--';console.log(1);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
 '\x3c!--';console.log(1);

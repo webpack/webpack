@@ -54,6 +54,14 @@ Program[0,69] sourceType="module"
           callee: Identifier[65,66] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a.y != null || (a = {}, a.y = 3);
+a.y == null && (b(), a.y = 3);
+a.q != null || (b ? c() : d());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

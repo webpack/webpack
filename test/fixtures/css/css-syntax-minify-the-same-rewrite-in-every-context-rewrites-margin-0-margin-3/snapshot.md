@@ -25,7 +25,25 @@ Stylesheet[0,78]
         value: Dimension[73,76] name="px" value=3 integer name[74,76] value[73,74]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+margin: 0;
+margin-inline-start: 2px;
+margin-left: 3px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(display:grid){.a{margin:0;margin-inline-start:2px;margin-left:3px}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(display:grid){.a{margin:0;margin-inline-start:2px;margin-left:3px}}

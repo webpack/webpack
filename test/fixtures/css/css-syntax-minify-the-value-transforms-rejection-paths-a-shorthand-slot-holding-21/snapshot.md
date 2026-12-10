@@ -16,6 +16,14 @@ Stylesheet[0,23]
       value[2]: Ident[16,22] value="nowrap"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-flow: row nowrap;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

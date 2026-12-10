@@ -29,6 +29,12 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<select><button><selectedcontent></selectedcontent></button><option selected><!--[if IE]><b class=x>1</b><![endif]--></option></select><p title="x">kept</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

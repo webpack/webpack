@@ -79,6 +79,21 @@ Program[0,150] sourceType="module"
             callee: Identifier[146,147] name="j"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x && false && y();
+(x || true) && y();
+foo && false ? foo() : bar();
+(!a() || 1) && b();
+x(), !c() || 0, z();
+(d() === e || 1) && f();
+true && (g && 0);
+function h() {
+return (i || true) && j();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

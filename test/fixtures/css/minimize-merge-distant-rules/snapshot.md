@@ -560,6 +560,198 @@ Stylesheet[55,4377]
         value: Number[4371,4372] value=1 integer value[4371,4372]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.alpha {
+color: red;
+background: blue;
+}.spacer {
+margin: 0;
+}.gamma {
+color: red;
+background: blue;
+}.delta {
+color: blue;
+}.between {
+color: green;
+}.epsilon {
+color: blue;
+}.zeta {
+margin-top: 0;
+}.shorthand {
+margin: 1px;
+}.eta {
+margin-top: 0;
+}.theta {
+padding: 0;
+}@media print {
+.printed {
+width: 0;
+}
+}.iota {
+padding: 0;
+}.mu {
+border-width: 0;
+}@media print {
+.bordered {
+border: 1px solid red;
+}
+}.nu {
+border-width: 0;
+}.xi {
+inset: 0;
+}@keyframes spin {
+from {
+rotate: 0deg;
+}
+}.omicron {
+inset: 0;
+}.kappa {
+outline: 0;
+}.spacing {
+margin: 2px;
+}.lambda-is-a-long-name {
+outline: 0;
+}@layer wrapped {
+.pi {
+padding: 3px 4px 5px 6px;
+}
+@media print {
+.rho {
+margin: 0;
+}
+}
+.sigma {
+padding: 3px 4px 5px 6px;
+}
+.tau {
+padding: 7px 8px 9px 10px;
+}
+@media print {
+.upsilon {
+padding-top: 0;
+}
+}
+.phi {
+padding: 7px 8px 9px 10px;
+}
+.chi {
+outline: 1px dashed red;
+}
+@layer inner {
+.psi {
+margin: 0;
+}
+}
+.omega {
+outline: 1px dashed red;
+}
+}@media (min-width: 100px) {
+.first-condition {
+color: red;
+}
+}.apart {
+margin: 0;
+}@media (min-width: 100px) {
+.second-condition {
+color: blue;
+}
+}.apart-again {
+padding: 0;
+}@media (min-width: 100px) {
+.third-condition {
+color: lime;
+}
+}@media (min-width: 200px) {
+.shadowed-first {
+color: red;
+}
+}.shadows {
+color: green;
+}@media (min-width: 200px) {
+.shadowed-second {
+color: blue;
+}
+}@media (min-width: 300px) {
+.narrow-first {
+width: 0;
+}
+}@media (min-width: 400px) {
+.tall-between {
+height: 0;
+}
+}@media (min-width: 300px) {
+.narrow-second {
+width: 1px;
+}
+}@media (min-width: 500px) {
+.wide-first {
+width: 0;
+}
+}@media (min-width: 600px) {
+.wide-between {
+width: 1px;
+}
+}@media (min-width: 500px) {
+.wide-second {
+width: 2px;
+}
+}@media (min-width: 700px) {
+.framed-first {
+color: red;
+}
+}@keyframes sliding {
+from {
+rotate: 0deg;
+}
+}@media (min-width: 700px) {
+.framed-second {
+color: blue;
+}
+}@layer named {
+.layered-first {
+color: red;
+}
+}.between-layers {
+margin: 1px;
+}@layer named {
+.layered-second {
+color: blue;
+}
+}@layer {
+.chi {
+color: red;
+}
+}.between-anonymous {
+margin: 3px;
+}@layer {
+.psi {
+color: blue;
+}
+}@layer {
+.anonymous-first {
+color: red;
+}
+}.between-anonymous {
+margin: 3px;
+}@layer {
+.anonymous-second {
+color: blue;
+}
+}@keyframes fading {
+from {
+opacity: 0;
+}
+}.between-frames {
+margin: 2px;
+}@keyframes fading {
+to {
+opacity: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

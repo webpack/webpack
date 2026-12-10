@@ -20,7 +20,7 @@ Document[0,0]
 warning[0,9]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 a{	--x:[1

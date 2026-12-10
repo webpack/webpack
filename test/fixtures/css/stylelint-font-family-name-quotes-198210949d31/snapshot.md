@@ -21,6 +21,14 @@ Stylesheet[0,45]
       value[6]: Ident[35,42] value="fantasy"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "Times", "Arial", fantasy;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

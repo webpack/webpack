@@ -37,6 +37,15 @@ Program[0,59] sourceType="module"
               arguments: Identifier[56,57] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+A: B: for (var i = 0; i < 3; i++) {
+if (i == 1) continue A;
+console.log(i);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

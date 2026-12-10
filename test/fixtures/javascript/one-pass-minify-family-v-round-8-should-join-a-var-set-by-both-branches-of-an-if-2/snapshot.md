@@ -37,6 +37,14 @@ Program[0,40] sourceType="module"
           right: Identifier[38,39] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x;
+if (y) x = 1 + 1; else x = 2;
+g(x, y ? a + b : a + b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

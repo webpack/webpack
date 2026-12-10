@@ -20,6 +20,15 @@ Stylesheet[0,59]
       value: Ident[50,58] value="infinite"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 2s linear;
+animation-iteration-count: infinite;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

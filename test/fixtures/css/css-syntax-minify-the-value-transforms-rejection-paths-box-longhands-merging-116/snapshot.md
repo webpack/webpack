@@ -20,6 +20,17 @@ Stylesheet[0,63]
       value: Number[61,62] value=0 integer value[61,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-top: auto;
+margin-right: 0;
+margin-bottom: 0;
+margin-left: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

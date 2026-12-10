@@ -29,6 +29,19 @@ Program[0,100] sourceType="module"
                 arguments: Identifier[90,91] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Hotel {
+get #evil() {
+return ohNo();
+}
+set #evil(x) {
+return makeEvil(x);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

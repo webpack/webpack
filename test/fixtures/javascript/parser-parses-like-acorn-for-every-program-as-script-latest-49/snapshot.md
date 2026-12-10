@@ -30,6 +30,16 @@ Program[0,74] sourceType="module"
       init: Literal[72,73] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var abc = 1;
+var b = 2;
+var ℮ = 3;
+var 𝓑 = 4;
+var ゛ = 5;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

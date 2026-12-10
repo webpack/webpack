@@ -67,6 +67,16 @@ Program[0,149] sourceType="module"
         callee: Identifier[144,145] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+u() || (!a || b === c) && d();
+u() && ((!a || b === c) && d());
+u() || (a !== b || c !== d) && z();
+u() || x == null && y();
+x == null && y();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

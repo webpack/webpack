@@ -16,7 +16,7 @@ undefined
 error[2,2]:invalid-digit
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Expected number in radix 16 (1:2)

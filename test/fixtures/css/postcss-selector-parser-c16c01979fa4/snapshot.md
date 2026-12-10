@@ -23,6 +23,17 @@ Stylesheet[0,6012]
       value: Ident[6008,6011] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 6017, sha256 575b55a15239a837
+:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(
+…
+)))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,15 @@ Stylesheet[0,67]
       value: Ident[60,66] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: opacity .2s allow-discrete;
+transition-behavior: normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

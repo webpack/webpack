@@ -19,6 +19,14 @@ Program[0,29] sourceType="module"
             arguments: Identifier[24,25] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {} catch (e) {
+say(e);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

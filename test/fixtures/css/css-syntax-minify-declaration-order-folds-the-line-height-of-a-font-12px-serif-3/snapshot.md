@@ -18,7 +18,22 @@ Stylesheet[0,35]
       value: Percentage[30,34] value=120 integer value[30,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 12px serif;
+line-height: 120%;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:12px/120%serif}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:12px/120%serif}

@@ -22,6 +22,14 @@ Program[0,32] sourceType="module"
                 right: Literal[29,30] value=6 raw="6"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(e, t) {
+return !!!(e & 6);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

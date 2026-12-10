@@ -19,7 +19,19 @@ Stylesheet[0,28]
         value: RightParenthesis[26,27] value=")"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((display:grid){)});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports((display:grid){)});
+```
+
+## prints {"environment":{"browsers":["chrome 130"]},"transforms":{"shortenSelectors":false},"mode":"minify"}: code
 
 ```
 @supports((display:grid){)});

@@ -15,6 +15,12 @@ Program[0,24] sourceType="module"
         init: Literal[19,24] value="foo" raw="\"foo\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const foo = "foo";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

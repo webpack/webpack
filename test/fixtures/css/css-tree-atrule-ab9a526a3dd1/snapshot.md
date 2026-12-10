@@ -15,7 +15,7 @@ Stylesheet[0,12]
     prelude[3]: Ident[10,11] value="y"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @test x y;

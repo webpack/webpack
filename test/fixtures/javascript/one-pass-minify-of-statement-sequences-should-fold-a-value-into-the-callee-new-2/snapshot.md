@@ -21,6 +21,15 @@ Program[0,40] sourceType="module"
           callee: Identifier[38,39] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+var t = class {};
+return new t;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

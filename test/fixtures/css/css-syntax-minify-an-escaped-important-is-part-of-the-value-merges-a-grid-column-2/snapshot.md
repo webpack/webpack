@@ -17,6 +17,15 @@ Stylesheet[0,65]
       value: Ident[51,54] value="y\\"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-column-start: x\\ !important;
+grid-column-end: y\\ !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,3 +17,10 @@ Stylesheet[0,43]
       value[3]: Ident[26,39] value="no-preference"
     prelude[2]: Whitespace[40,41] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (prefers-contrast: no-preference) {
+}
+```

@@ -25,6 +25,16 @@ Stylesheet[0,51]
         value[3]: Dimension[43,47] name="px" value=10 integer name[45,47] value[43,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--foo: 10px;
+}a {
+--foo: min(50%, 10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

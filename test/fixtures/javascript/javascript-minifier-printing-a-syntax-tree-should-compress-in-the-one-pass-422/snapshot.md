@@ -23,6 +23,18 @@ Program[0,42] sourceType="module"
           body[2]: ContinueStatement[32,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+while (foo) {
+x();
+y();
+continue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

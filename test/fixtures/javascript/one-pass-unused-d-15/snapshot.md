@@ -31,6 +31,14 @@ Program[0,103] sourceType="module"
       right: Identifier[97,101] name="Date"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.defineProperty(Error, Symbol.hasInstance, {value: h});
+1 instanceof Error;
+1 instanceof Date;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

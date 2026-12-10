@@ -20,6 +20,13 @@ Program[0,113] sourceType="module"
       property: Identifier[104,108] name="meta"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import.meta;
+a.import.meta;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

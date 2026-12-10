@@ -20,6 +20,12 @@ Document[0,0]
 warning[15,16]:invalid-character-sequence-after-doctype-name
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html FOO>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

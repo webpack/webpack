@@ -25,7 +25,21 @@ Program[0,43] sourceType="module"
               expressions: Identifier[33,34] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ `a${`b${x}\0`}1` ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(x,y,g){return[`a${`b${x}\0`}1`]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
 function f(x,y,g){return[`a${`b${x}\0`}1`]}

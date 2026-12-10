@@ -36,6 +36,25 @@ Stylesheet[0,41]
         value: Number[38,39] value=2 integer value[38,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media x {
+.a,.b {
+q: 1;
+}
+.z {
+t: 0;
+}
+.a {
+c: 2;
+}
+.b {
+c: 2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

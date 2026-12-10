@@ -17,6 +17,15 @@ Program[0,30] sourceType="module"
           callee: Identifier[25,26] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+debugger;
+g();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -27,4 +36,16 @@ function f(){debugger;g()}
 
 ```
 function f(){g()}
+```
+
+## prints {"mode":"minify","compress":{"dropDebugger":false},"mangle":{}}: code
+
+```
+function f(){debugger;g()}
+```
+
+## prints {"mode":"minify","compress":{"drop_debugger":false},"mangle":{}}: code
+
+```
+function f(){debugger;g()}
 ```

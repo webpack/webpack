@@ -102,7 +102,7 @@ Program[0,473] sourceType="script"
         callee: Identifier[463,468] name="named"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (1:4)

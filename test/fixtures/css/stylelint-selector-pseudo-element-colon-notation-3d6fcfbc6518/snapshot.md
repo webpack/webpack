@@ -18,6 +18,14 @@ Stylesheet[0,34]
       value: Ident[27,31] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::spelling-error {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

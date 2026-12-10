@@ -16,6 +16,14 @@ Stylesheet[0,37]
       value[2]: Ident[31,36] value="Arial"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "Helvetica Neue",Arial;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

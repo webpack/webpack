@@ -17,7 +17,21 @@ Stylesheet[0,26]
       value: Ident[22,25] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:not(:autofill) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+:not(:autofill){color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
 
 ```
 :not(:autofill){color:red}

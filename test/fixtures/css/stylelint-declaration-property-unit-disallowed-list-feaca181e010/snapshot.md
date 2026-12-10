@@ -18,6 +18,14 @@ Stylesheet[0,30]
       value: String[23,29] value="10px" value[24,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+font-size: "10px";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

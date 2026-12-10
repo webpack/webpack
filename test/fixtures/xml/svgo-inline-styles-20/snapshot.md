@@ -45,6 +45,25 @@ Document[0,387]
     childNodes[12]: Text[379,380] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg>
+  <style type="text/invalid">
+    .invalid { fill: red; }
+  </style>
+  <style type="text/css">
+    .css { fill: green; }
+  </style>
+  <style type="">
+    .empty { fill: blue; }
+  </style>
+  <rect x="0" y="0" width="100" height="100" class="invalid" />
+  <rect x="0" y="0" width="100" height="100" class="css" />
+  <rect x="0" y="0" width="100" height="100" class="empty" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -56,6 +56,17 @@ Program[0,97] sourceType="module"
           callee: Identifier[91,92] name="A"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a.b.c[d](e)(f)`g`;
+x = new A;
+x = new A;
+x = new A.B;
+x = new (a());
+x = new (new A);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

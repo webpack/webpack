@@ -48,6 +48,16 @@ Stylesheet[0,83]
       value: Ident[77,80] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a:not(.b) .c:matches(.d, .e) .f:unknown(.g, .h) {
+color: red;
+}.a {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

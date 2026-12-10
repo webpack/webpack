@@ -18,6 +18,14 @@ Stylesheet[0,42]
       value[3]: RightParenthesis[40,41] value=")"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url( x oklch(.5 .1 20) "a");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

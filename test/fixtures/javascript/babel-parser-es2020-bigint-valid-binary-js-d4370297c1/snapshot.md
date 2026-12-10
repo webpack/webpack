@@ -12,7 +12,7 @@ Program[0,13] sourceType="module"
     expression: Literal[0,12] value=349n raw="0b101011101n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 0b101011101n;

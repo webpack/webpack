@@ -18,6 +18,14 @@ Stylesheet[0,45]
       value[3]: Url[30,42] value="img.gif" value[34,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(img.gif), url(img.gif);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

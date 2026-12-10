@@ -16,7 +16,7 @@ Program[0,14] sourceType="script"
         right: Literal[12,14] value=10 raw="10"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (1:5)

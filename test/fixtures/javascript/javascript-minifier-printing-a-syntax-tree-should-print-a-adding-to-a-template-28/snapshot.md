@@ -24,7 +24,21 @@ Program[0,36] sourceType="module"
             right: Identifier[33,34] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ `a${x}` + y ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(x,y,g){return[`a${x}`+y]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
 function f(x,y,g){return[`a${x}`+y]}

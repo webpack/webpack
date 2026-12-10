@@ -21,7 +21,24 @@ Program[0,45] sourceType="module"
         body: BlockStatement[42,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (x()) {
+default:
+g();
+break;
+function q() {}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+switch(x()){default:g();break;function q(){}}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
 switch(x()){default:g();break;function q(){}}

@@ -20,6 +20,12 @@ Document[0,0]
 warning[12,13]:invalid-character-sequence-after-doctype-name warning[0,13]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE a x
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,19 @@ Stylesheet[0,38]
     prelude[1]: Ident[36,37] value="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer a {
+.p {
+top: 0;
+}
+.q {
+left: 0;
+}
+}@layer a;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

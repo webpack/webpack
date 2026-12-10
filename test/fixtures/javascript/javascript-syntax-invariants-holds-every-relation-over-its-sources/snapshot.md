@@ -24,6 +24,16 @@ Program[0,64] sourceType="module"
     declaration: Identifier[61,62] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const a = 1;
+function f(b) {
+return a + b;
+}
+export default f;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

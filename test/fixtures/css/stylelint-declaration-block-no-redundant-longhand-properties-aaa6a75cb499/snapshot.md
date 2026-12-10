@@ -29,6 +29,17 @@ Stylesheet[0,153]
       value[3]: Ident[140,150] value="visibility"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-delay: 500ms, 1s;
+transition-duration: 250ms,2s;
+transition-timing-function: ease-in-out;
+transition-property: transform, visibility;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

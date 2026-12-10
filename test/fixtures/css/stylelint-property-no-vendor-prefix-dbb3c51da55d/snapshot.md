@@ -15,6 +15,14 @@ Stylesheet[0,42]
       value: Ident[28,39] value="antialiased"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-font-smoothing: antialiased;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

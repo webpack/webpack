@@ -28,6 +28,16 @@ Stylesheet[0,62]
         value: Ident[57,60] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-media --m false;@media (--m) and (hover) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

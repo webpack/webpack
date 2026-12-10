@@ -27,7 +27,7 @@ Program[0,27] sourceType="module"
 warning[21,23]:invalid-private-field-resolution
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Private field '#x' must be declared in an enclosing class (1:21)

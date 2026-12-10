@@ -22,6 +22,17 @@ Stylesheet[0,54]
           value[2]: Number[50,51] value=2 integer value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@starting-style {
+.a {
+width: 10px;
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

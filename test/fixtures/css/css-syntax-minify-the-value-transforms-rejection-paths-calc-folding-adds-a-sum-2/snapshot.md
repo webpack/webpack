@@ -19,6 +19,14 @@ Stylesheet[0,27]
         value[4]: Dimension[17,25] name="turn" value=0.125 name[21,25] value[17,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(45deg + .125turn);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

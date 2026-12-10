@@ -16,6 +16,12 @@ Document[0,0]
         attributes: Attribute[23,74] name="src" value="data:text/html; base64,<!-- x -->PGI+aGk8L2I+" name[23,26] value[28,73]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><iframe src="data:text/html; base64,<!-- x -->PGI+aGk8L2I+"></iframe>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

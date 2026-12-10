@@ -15,6 +15,14 @@ Stylesheet[0,34]
       value: Ident[27,31] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-WEBKIT-TOUCH-CALLOUT: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

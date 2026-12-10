@@ -25,6 +25,14 @@ Stylesheet[0,54]
         value[10]: Percentage[49,52] value=50 integer value[49,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: conic-gradient(from 0deg,red 0%,red 50%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

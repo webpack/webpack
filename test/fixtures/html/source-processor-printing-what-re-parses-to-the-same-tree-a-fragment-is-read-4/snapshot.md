@@ -21,14 +21,6 @@ Document[0,0]
 warning[0,11]:expected-doctype-but-got-start-tag warning[56,56]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<plaintext>&amp;<p class=x><xmp><head><math/>
-</option>
-
-```
-
 ## parses {"options":{"fragmentContext":"svg path","scripting":true}}: tree
 
 ```
@@ -46,4 +38,12 @@ Document[0,0]
 
 ```
 warning[16,27]:unexpected-html-element-in-foreign-content warning[56,56]:expected-named-closing-tag-but-got-eof
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<plaintext>&amp;<p class=x><xmp><head><math/>
+</option>
+
 ```

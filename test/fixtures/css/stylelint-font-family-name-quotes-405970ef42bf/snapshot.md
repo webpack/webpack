@@ -23,6 +23,14 @@ Stylesheet[0,54]
       value[8]: String[39,51] value="sans-serif" value[40,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: Lucida Grande, Arial, "sans-serif";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

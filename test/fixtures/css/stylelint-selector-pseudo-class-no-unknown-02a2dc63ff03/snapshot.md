@@ -15,3 +15,10 @@ Stylesheet[0,24]
     prelude[3]: Ident[12,21] value="decrement"
     prelude[4]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:horizontal:decrement {
+}
+```

@@ -23,6 +23,14 @@ Stylesheet[0,39]
         value[2]: Dimension[33,37] name="px" value=10 integer name[35,37] value[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: min(calc(var(--a) + 1px),10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

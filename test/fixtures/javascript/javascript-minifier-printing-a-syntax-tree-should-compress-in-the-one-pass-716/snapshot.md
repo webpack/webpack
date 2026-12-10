@@ -65,6 +65,18 @@ Program[0,123] sourceType="module"
         expressions: Literal[119,121] value=1n raw="1n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = false.toString();
+b = NaN.toString();
+c = (1 / 0).toString();
+d = Number(void 0);
+e = String.fromCharCode(void 0);
+f = [ 1, , ,  ] + "";
+g = `${1n}`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

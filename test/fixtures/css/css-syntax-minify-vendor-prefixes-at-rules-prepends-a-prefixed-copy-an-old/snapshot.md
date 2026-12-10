@@ -17,6 +17,16 @@ Stylesheet[0,27]
         value: Number[24,25] value=1 integer value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes s {
+to {
+opacity: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -27,4 +37,10 @@ Stylesheet[0,27]
 
 ```
 @-webkit-keyframes s{to{opacity:1}}@keyframes s{to{opacity:1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
+
+```
+@keyframes s{to{opacity:1}}
 ```

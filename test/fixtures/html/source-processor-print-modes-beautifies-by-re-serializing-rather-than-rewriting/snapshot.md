@@ -27,14 +27,14 @@ Document[0,0]
             childNodes: Text[82,85] value="two"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><div id=a class=x><p>hi <b>there</b><ul><li>one<li>two</ul></div>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE html><div id=a class="x"><!-- c --><p>hi <b>there</b></p><ul><li>one</li><li>two</li></ul></div>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><div id=a class=x><p>hi <b>there</b><ul><li>one<li>two</ul></div>
 ```

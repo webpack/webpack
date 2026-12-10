@@ -17,6 +17,14 @@ Stylesheet[0,23]
       value: Ident[21,22] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@CHARSET "utf-8";a {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,63]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<img sizes=' (max-width: 1px)  1px , 2px ' srcset='a.png 100w'>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

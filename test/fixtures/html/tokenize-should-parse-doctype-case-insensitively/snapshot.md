@@ -20,7 +20,7 @@ Document[0,0]
 warning[15,30]:unexpected-doctype
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html>

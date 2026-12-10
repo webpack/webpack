@@ -23,6 +23,14 @@ Stylesheet[0,41]
         value[7]: Number[34,37] value=1.5 value[34,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+height: calc-size(foo, 10px * 1.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

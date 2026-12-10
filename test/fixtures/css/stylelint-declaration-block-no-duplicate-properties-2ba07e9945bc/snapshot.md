@@ -17,6 +17,15 @@ Stylesheet[0,63]
       value: Dimension[56,60] name="px" value=10 integer name[58,60] value[56,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-border-radius: 12px;
+-webkit-border-radius: 10px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

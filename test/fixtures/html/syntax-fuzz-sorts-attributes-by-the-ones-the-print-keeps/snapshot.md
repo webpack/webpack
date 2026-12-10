@@ -29,6 +29,13 @@ Document[0,0]
 warning[0,13]:expected-doctype-but-got-start-tag warning[13,26]:unexpected-start-tag-implies-end-tag warning[38,39]:missing-whitespace-between-attributes warning[26,40]:unexpected-start-tag-implies-end-tag warning[40,53]:unexpected-start-tag-implies-end-tag warning[53,53]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a a style=%></a><a style=";"></a><a style='a'a></a><a
+style=';'></a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

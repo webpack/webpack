@@ -44,6 +44,13 @@ Program[0,128] sourceType="module"
           arguments: Literal[123,124] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Symbol("kDog");
+x = [ Symbol("a"), Symbol(a), Symbol("a", b), Symbol(), new Symbol("a"), Symbol?.("a"), Symbol(`a`), Symbol(1) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

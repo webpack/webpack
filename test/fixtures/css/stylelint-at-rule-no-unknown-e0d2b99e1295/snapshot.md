@@ -19,6 +19,16 @@ Stylesheet[0,46]
         value: Ident[36,41] value="white"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer framework {
+h1 {
+background: white;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

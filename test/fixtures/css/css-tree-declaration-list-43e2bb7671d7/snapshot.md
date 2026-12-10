@@ -34,6 +34,20 @@ Stylesheet[0,110]
           value: Ident[98,103] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: blue;
+@media (orientation: landscape) {
+color: red;
+@media (min-width: 1024px) {
+color: green;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

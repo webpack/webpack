@@ -18,7 +18,23 @@ Stylesheet[0,57]
       value: Number[55,56] value=2 integer value[55,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-direction: column;
+flex-wrap: wrap;
+flex-line-count: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{flex-flow:column wrap;flex-line-count:2}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 a{flex-flow:column wrap;flex-line-count:2}

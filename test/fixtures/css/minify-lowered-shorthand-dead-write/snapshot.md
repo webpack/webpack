@@ -88,6 +88,37 @@ Stylesheet[226,1077]
         value: Ident[1070,1073] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+text-decoration: underline;
+text-decoration: underline dotted;
+}.b {
+text-decoration: overline;
+text-decoration: underline dotted;
+}.c {
+text-decoration: overline;
+text-decoration: blink;
+text-decoration: underline dotted;
+}.d {
+text-decoration: overline;
+& i {
+top: 0;
+}
+text-decoration: underline dotted;
+}.e {
+text-decoration: overline !important;
+text-decoration: underline dotted;
+}.f {
+text-decoration-line: underline;
+text-decoration: underline dotted;
+}.g {
+text-decoration: overline;
+text-decoration: var(--x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

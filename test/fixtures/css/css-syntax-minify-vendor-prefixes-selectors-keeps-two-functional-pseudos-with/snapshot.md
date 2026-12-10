@@ -22,6 +22,16 @@ Stylesheet[0,41]
       value: Ident[36,40] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:dir(rtl) {
+color: red;
+}:dir(ltr) {
+color: blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

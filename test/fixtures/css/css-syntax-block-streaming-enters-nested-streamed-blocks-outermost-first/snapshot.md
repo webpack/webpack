@@ -21,6 +21,48 @@ Stylesheet[0,74114]
           value: Dimension[74105,74111] name="px" value=1800 integer name[74109,74111] value[74105,74109]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 88519, sha256 1c229c7450803afe
+@media screen {
+@supports (display:grid) {
+.c0>d0:hover {
+color: red;
+margin: 1px;
+}
+.c1>d1:hover {
+color: red;
+margin: 2px;
+}
+.c2>d2:hover {
+color: red;
+margin: 3px;
+}
+.c3>d3:hover {
+color: red;
+marg
+…
+d1796:hover {
+color: red;
+margin: 1797px;
+}
+.c1797>d1797:hover {
+color: red;
+margin: 1798px;
+}
+.c1798>d1798:hover {
+color: red;
+margin: 1799px;
+}
+.c1799>d1799:hover {
+color: red;
+margin: 1800px;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

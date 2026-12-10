@@ -15,18 +15,18 @@ Stylesheet[0,13]
         value: Percentage[10,13] value=50 integer value[10,12]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a{--x:lab(50%
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 a {
 --x: lab(50%);
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{--x:lab(50%
 ```
 
 ## prints {"mode":"minify","rewriteCustomProperties":true}: code

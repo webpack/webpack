@@ -35,6 +35,14 @@ Program[0,63] sourceType="module"
             quasis: TemplateElement[60,61] value={"raw":"d","cooked":"d"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a ? b : import("c");
+x = a + import("c");
+x = a ? b : c`d`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

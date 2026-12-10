@@ -17,7 +17,21 @@ Stylesheet[0,26]
       value[3]: Dimension[21,25] name="rem" value=0 integer name[22,25] value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: 0em-0.25rem 0rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:0em-0.25rem 0}
+```
+
+## prints {"environment":{"browsers":["safari 15"]},"mode":"minify"}: code
 
 ```
 a{margin:0em-0.25rem 0}

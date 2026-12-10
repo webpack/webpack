@@ -24,7 +24,7 @@ Program[0,31] sourceType="module"
 warning[21,22]:bad-getter-arity
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: getter should have no params (2:11)

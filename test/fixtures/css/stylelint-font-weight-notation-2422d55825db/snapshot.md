@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: Ident[17,24] value="INHERIT"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-weight: INHERIT;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

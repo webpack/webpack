@@ -22,7 +22,7 @@ Program[0,35] sourceType="script"
       right: Literal[28,34] value="ÿ" raw="'\\377'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Octal literal in strict mode (1:5)

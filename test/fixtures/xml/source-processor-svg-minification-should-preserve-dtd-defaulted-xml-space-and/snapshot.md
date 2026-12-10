@@ -18,7 +18,7 @@ Document[0,127]
     childNodes[2]: Text[120,121] value=" "
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST svg xml:space (default|preserve) "preserve">]><svg xmlns="http://www.w3.org/2000/svg"> <g> </g> </svg>

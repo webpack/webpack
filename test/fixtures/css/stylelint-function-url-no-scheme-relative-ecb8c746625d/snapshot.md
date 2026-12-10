@@ -16,6 +16,14 @@ Stylesheet[0,102]
         value: String[26,98] value="data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=" value[27,97]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: url('data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

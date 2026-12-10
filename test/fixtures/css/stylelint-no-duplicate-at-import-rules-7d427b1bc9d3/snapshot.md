@@ -27,6 +27,12 @@ Stylesheet[0,68]
     prelude[6]: Ident[65,67] value="tv"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url('a.css') tv, projection;@import 'a.css' projection, tv;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

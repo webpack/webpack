@@ -84,6 +84,43 @@ Program[0,346] sourceType="module"
                   quasis: TemplateElement[338,339] value={"raw":"x","cooked":"x"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function a(x) {
+switch (x) {
+case 0:
+return g();
+case 1:
+return g();
+}
+}
+function b(x) {
+switch (x) {
+case 0:
+return g();
+case 1:
+return g();
+}
+}
+function c(x) {
+switch (x) {
+case 0:
+return tag`x`;
+case 1:
+return tag`x`;
+}
+}
+function d(x) {
+switch (x) {
+case 0:
+return () => tag`x`;
+case 1:
+return () => tag`x`;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

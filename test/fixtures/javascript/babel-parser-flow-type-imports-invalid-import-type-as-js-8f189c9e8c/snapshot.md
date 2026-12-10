@@ -16,7 +16,7 @@ undefined
 error[17,25]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'debugger' (1:17)

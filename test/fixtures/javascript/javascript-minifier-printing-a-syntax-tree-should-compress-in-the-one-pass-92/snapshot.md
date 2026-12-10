@@ -117,6 +117,14 @@ Program[0,287] sourceType="module"
             property: Identifier[283,284] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o, a) {
+var b = {...o}.x, c = (o && {}).x, d = (o?.p).x, e = function() {}.prototype.x, h = (o += 1).x, i = (o = {}).y, j = [ 1 ][a()], k = [ 1 ][0], l = delete o.x, m = (a ? o : {}).x, n = (() => 1).prototype.x, p = class {}.prototype.x, q = ({} || o).x, r = (1 && {}).x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

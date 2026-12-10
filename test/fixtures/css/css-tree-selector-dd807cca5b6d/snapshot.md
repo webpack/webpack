@@ -24,6 +24,14 @@ Stylesheet[0,39]
       value: Ident[35,38] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:nth-child(2n+1 of li,.test) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Stylesheet[0,22]
         value[4]: Number[19,20] value=5 integer value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: expression(a = 5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -13,7 +13,7 @@ Program[0,13] sourceType="script"
       callee: Identifier[0,9] name="interface"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'interface' is reserved (1:0)

@@ -18,6 +18,12 @@ Program[0,26] sourceType="module"
       alternate: Identifier[25,26] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+typeof x === "undefined" ? 0 : x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

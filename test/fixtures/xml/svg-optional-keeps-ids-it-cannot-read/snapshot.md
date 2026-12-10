@@ -22,7 +22,7 @@ Document[0,164]
       attributes[2]: Attribute[144,155] name="fill" value="#abc" name[144,148] value[150,154]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="urn:not-xlink"><path id="long" d="M1 1h1"/><use uwu:href="#long"/><rect width="1" height="1" fill="#abc"/></svg>

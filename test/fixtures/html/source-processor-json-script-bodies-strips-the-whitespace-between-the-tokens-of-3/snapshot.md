@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,40]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script type="application/vnd.api+json">{ "a" : [ 1 , 2 ] }</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

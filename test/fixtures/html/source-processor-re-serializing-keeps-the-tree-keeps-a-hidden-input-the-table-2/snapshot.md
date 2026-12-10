@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[15,34]:unexpected-hidden-input-in-table
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <select><table><input type=hidden></table></select>

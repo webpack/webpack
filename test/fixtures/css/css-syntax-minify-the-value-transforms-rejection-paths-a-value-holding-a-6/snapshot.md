@@ -19,6 +19,14 @@ Stylesheet[0,38]
         value[2]: Dimension[32,36] name="px" value=10 integer name[34,36] value[32,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: var(--a)translate(0,10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

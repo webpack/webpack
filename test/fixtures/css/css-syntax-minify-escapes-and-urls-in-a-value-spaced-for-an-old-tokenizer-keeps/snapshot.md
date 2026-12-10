@@ -18,6 +18,14 @@ Stylesheet[0,40]
         value[2]: String[23,38] value=".x{color:red}" value[24,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: x\)url(y ".x{color:red}");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

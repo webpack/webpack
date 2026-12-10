@@ -18,6 +18,16 @@ Stylesheet[0,85]
       value: String[71,74] value="a" value[72,73]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-rows: 1px;
+grid-template-columns: 3px;
+grid-template-areas: "a" !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,25]
       value: Dimension[19,22] name="px" value=1 integer name[20,22] value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--foo-bar: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

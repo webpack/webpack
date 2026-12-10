@@ -36,6 +36,14 @@ Stylesheet[0,246]
       value: Ident[242,245] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[data-weird-attr*="Something=weird SomethingElse=weirder"],[data-weird-attr^="Something=weird SomethingElse=weirder"],[data-weird-attr$="Something=weird SomethingElse=weirder"],[data-weird-attr|="Something=weird SomethingElse=weirder"] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

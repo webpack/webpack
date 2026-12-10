@@ -75,6 +75,22 @@ Stylesheet[0,265]
         value[6]: Hash[255,260] value="0000" name[256,260]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--gap: calc(1rem + 2px);
+--accent: rgb(10 20 30 / 80%);
+}.grid {
+display: grid;
+gap: var(--gap, 8px);
+margin: calc(var(--gap) * -1);
+}.button {
+color: var(--missing, var(--accent, #123));
+background: linear-gradient(90deg, #fff, #0000);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

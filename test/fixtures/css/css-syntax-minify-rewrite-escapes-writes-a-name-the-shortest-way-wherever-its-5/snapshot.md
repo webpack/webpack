@@ -15,7 +15,21 @@ Stylesheet[0,19]
         value: Dimension[14,17] name="px" value=1 integer name[15,17] value[14,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: \31 x(1px);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{width:\31x(1px)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{width:\31x(1px)}

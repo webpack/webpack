@@ -20,6 +20,15 @@ Stylesheet[0,26]
 warning[15,16]:missing-qualified-rule-block
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+*zoom:1;
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

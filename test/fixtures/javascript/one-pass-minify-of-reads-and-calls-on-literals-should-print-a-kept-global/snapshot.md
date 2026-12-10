@@ -32,6 +32,15 @@ Program[0,59] sourceType="module"
       arguments[2]: Identifier[54,58] name="many"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const foo = 1;
+log(foo, {foo: foo});
+const many = 2;
+log(many, many, many);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

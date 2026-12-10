@@ -25,6 +25,14 @@ Stylesheet[0,58]
       value[4]: Ident[48,57] value="no-repeat"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: color-mix(in srgb,red,blue) url(x) no-repeat;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

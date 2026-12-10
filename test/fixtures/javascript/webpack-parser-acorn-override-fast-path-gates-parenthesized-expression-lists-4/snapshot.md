@@ -17,6 +17,12 @@ Program[0,35] sourceType="module"
         expressions[1]: Identifier[27,33] name="second"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(first, second) => (first, second);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

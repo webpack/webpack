@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,37]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input checked="checked" disabled="">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

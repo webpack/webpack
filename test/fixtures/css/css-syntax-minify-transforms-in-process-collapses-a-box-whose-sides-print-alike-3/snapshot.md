@@ -18,6 +18,14 @@ Stylesheet[0,29]
       value[4]: Dimension[24,28] name="rem" value=0 integer name[25,28] value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-radius: 0em 1px 0rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

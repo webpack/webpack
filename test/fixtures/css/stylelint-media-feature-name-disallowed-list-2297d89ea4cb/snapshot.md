@@ -21,3 +21,10 @@ Stylesheet[0,53]
       value[3]: Dimension[44,48] name="em" value=50 integer name[46,48] value[44,46]
     prelude[6]: Whitespace[49,50] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media print and (/* a comment */max-width: 50em) {
+}
+```

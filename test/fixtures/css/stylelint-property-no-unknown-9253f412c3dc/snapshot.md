@@ -16,6 +16,14 @@ Stylesheet[0,30]
       value: Number[26,27] value=1 integer value[26,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+my-other-property: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,7 +17,7 @@ Document[0,98]
         attributes: Attribute[70,79] name="xml:id" name[70,76] value[78,78]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><metadata id=""/><metadata><g xml:id=""/></metadata></svg>

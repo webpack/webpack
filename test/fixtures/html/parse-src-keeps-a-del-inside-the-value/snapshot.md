@@ -16,14 +16,14 @@ text[0,6] end=6
 warning[0,6]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-"a.png"
-```
-
 ## parses {"entry":"parseSrc"}: answer
 
 ```
 "[[\"a.png\",0,6]]"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+"a.png"
 ```

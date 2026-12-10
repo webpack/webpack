@@ -24,6 +24,20 @@ Stylesheet[0,55]
         value: Number[51,53] value=0.5 value[51,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes s {
+to {
+opacity: 1;
+}
+}@keyframes s {
+to {
+opacity: .5;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

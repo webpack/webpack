@@ -18,3 +18,10 @@ Stylesheet[0,38]
     prelude[6]: Ident[30,35] value="hover"
     prelude[7]: Whitespace[35,36] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input:first-of-type:read-only:hover {
+}
+```

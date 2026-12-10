@@ -40,6 +40,15 @@ Program[0,72] sourceType="module"
         property: Identifier[68,71] name="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+foo?.class.bar;
+foo?.function.bar;
+foo?.bar?.class.bar;
+foo?.function?.bar;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

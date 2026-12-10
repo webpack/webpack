@@ -19,7 +19,7 @@ Document[0,195]
       attributes: Attribute[167,187] name="e:label" value="data:Thing" name[167,174] value[176,186]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" xmlns:data="urn:optional"><metadata><data:record/></metadata><e:view/><g e:label="data:Thing"/></svg>

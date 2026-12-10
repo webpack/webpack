@@ -30,7 +30,25 @@ Program[0,80] sourceType="module"
                               body: BlockStatement[64,66]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+it(function() {
+g(function() {
+return class {
+[new.target]() {}
+};
+}());
+});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+it(function(){g(function(){return class{[new.target](){}}}())});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
 it(function(){g(function(){return class{[new.target](){}}}())});

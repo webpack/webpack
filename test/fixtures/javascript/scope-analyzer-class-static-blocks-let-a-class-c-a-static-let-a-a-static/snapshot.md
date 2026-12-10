@@ -36,6 +36,27 @@ Program[0,100] sourceType="module"
         key: Identifier[95,96] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let a;
+class C {
+[a];
+static {
+let a;
+}
+[a];
+static {
+function a() {}
+}
+[a];
+static {
+var a;
+}
+[a];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

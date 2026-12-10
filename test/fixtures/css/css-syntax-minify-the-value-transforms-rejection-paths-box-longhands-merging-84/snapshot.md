@@ -21,7 +21,21 @@ Stylesheet[0,33]
       value: Ident[29,32] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a:is([href="a'\")b"]) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a[href="a'\")b"]{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
 
 ```
 .a[href="a'\")b"]{color:red}

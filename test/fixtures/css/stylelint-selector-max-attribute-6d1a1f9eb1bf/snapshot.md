@@ -23,3 +23,12 @@ Stylesheet[0,49]
         value[2]: String[34,43] value="message" value[35,42]
       prelude[2]: Whitespace[44,45] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+[type="text"][name="message"] {
+}
+}
+```

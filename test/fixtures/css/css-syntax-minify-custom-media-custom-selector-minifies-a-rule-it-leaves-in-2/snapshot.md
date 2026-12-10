@@ -19,7 +19,7 @@ Stylesheet[0,32]
       value[3]: Dimension[26,30] name="em" value=30 integer name[28,30] value[26,28]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @custom-media --m (width<=30em);

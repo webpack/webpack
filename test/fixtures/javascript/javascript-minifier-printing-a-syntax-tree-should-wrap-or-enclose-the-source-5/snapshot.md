@@ -13,7 +13,7 @@ Program[0,27] sourceType="module"
       callee: Identifier[21,24] name="foo"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 #!/usr/bin/env node

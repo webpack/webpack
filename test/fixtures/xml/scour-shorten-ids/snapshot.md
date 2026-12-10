@@ -38,6 +38,20 @@ Document[0,448]
     childNodes[4]: Text[440,441] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+	<defs>
+		<linearGradient id="this-abomination-should-be-shortened-to-a-single-letter">
+			<stop offset="0" stop-color="black" />
+			<stop offset="1" stop-color="white" />
+		</linearGradient>
+	</defs>
+	<rect fill="url(#this-abomination-should-be-shortened-to-a-single-letter)" x="20" y="20" width="160" height="160" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -56,4 +70,18 @@ Document[0,448]
 
 ```
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><svg height="200" width="200" xmlns="http://www.w3.org/2000/svg"><linearGradient id="this-abomination-should-be-shortened-to-a-single-letter"><stop offset="0" stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient><path d="M20 20H180V180H20z" fill="url(#this-abomination-should-be-shortened-to-a-single-letter)"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+	<defs>
+		<linearGradient id="this-abomination-should-be-shortened-to-a-single-letter">
+			<stop offset="0" stop-color="black"/>
+			<stop offset="1" stop-color="white"/>
+		</linearGradient>
+	</defs>
+	<rect fill="url(#this-abomination-should-be-shortened-to-a-single-letter)" x="20" y="20" width="160" height="160"/>
+</svg>
 ```

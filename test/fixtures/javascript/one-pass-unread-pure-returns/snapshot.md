@@ -404,6 +404,69 @@ Program[0,1948] sourceType="module"
         property: Identifier[1939,1945] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+var count = 2;
+function make(tag, value) {
+log.push(tag);
+return {value: value};
+}
+function pure(a, b) {
+return [ a, b ];
+}
+var Widget = ({size = 1, label}) => pure(make("w", size), {label: label, half: size / 2});
+Widget({});
+(function() {
+return pure(make("r1"), make("r2"));
+})();
+(function() {
+for (var i = 0; i < 2; i++) make("loop");
+if (count) return pure(make("r3"), make("r4"));
+})();
+(function(flag) {
+if (flag) return pure(make("c1"), make("c2"));
+return make("c3");
+})(count);
+(() => pure(make("a1"), make("a2")))();
+(({size}) => pure(make("a3"), size))({size: make("a4")});
+(() => pure({x: make("o")}))();
+(({size}) => [ size ])({size: make("b")});
+(value => pure(pure(make("d1"), make("d2"))))(make("d0"));
+(function(flag) {
+if (flag) return pure(pure(make("d3"), make("d4")));
+return make("d5");
+})(count);
+pure(pure(make("n1"), make("n2")), make("n3"));
+pure(pure(make("s1"), make("s2")));
+pure([ pure(make("e1")) ]);
+pure(pure(make("e2"), make("e3")), ...log);
+(async () => pure(make("async")))();
+(function*() {
+return pure(make("generator"));
+})().next();
+(function() {
+return pure(arguments[0]("arguments"));
+})(make);
+count = 2;
+(function self() {
+return (count-- && self()).value, pure(make("self"));
+})();
+var saved;
+(function() {
+eval("saved = arguments.callee");
+return pure(make("eval"));
+})();
+var read = tag => pure(make(tag));
+var kept = read("kept");
+function declared(tag, other) {
+return pure(make(tag), other);
+}
+declared("declared", 1);
+console.log(log.join(), kept.length, saved().length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

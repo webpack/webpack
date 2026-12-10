@@ -24,6 +24,15 @@ Program[0,38] sourceType="module"
       right: Literal[36,37] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var using = 1;
+using = 2;
+using;
+x = 3;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,7 +17,7 @@ Program[0,14] sourceType="module"
         argument: Identifier[12,13] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 Math.sin(...a);

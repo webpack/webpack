@@ -20,6 +20,14 @@ Stylesheet[0,46]
       value[6]: Hash[38,45] value="ffffff" id name[39,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline 2px solid #ffffff;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

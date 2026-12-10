@@ -15,3 +15,10 @@ Stylesheet[0,28]
       value[1]: Colon[23,24] value=":"
       value[2]: Number[24,25] value=1 integer value[24,25]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports (-vendor-name:1) {
+}
+```

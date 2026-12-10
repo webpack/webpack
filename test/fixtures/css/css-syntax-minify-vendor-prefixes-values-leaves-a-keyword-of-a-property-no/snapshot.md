@@ -14,7 +14,21 @@ Stylesheet[0,13]
       value: Ident[8,12] value="left"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+float: left;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{float:left}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
 
 ```
 a{float:left}

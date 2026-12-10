@@ -28,6 +28,12 @@ Program[0,88] sourceType="module"
         arguments: ObjectExpression[85,87]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.getOwnPropertyDescriptor({}, "x"), Object.getOwnPropertyNames({}), Object.create({});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

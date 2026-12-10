@@ -52,6 +52,15 @@ Program[0,137] sourceType="module"
         quasis: TemplateElement[127,135] value={"raw":"\\unicode","cooked":null} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var re = /[/]\//g, s = /x/dgimsuy, v = /[a]/v;
+t = `a${b}c` + `\${x}` + `A` + String.raw`\n${x}\t`;
+u = `line\nbreak`;
+tag`\unicode`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

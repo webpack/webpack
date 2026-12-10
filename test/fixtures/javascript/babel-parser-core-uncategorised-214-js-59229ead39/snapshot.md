@@ -17,6 +17,15 @@ Program[0,23] sourceType="module"
         callee: Identifier[12,18] name="doThat"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+doThis();
+doThat();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

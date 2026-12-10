@@ -23,16 +23,16 @@ Stylesheet[0,23]
         value[8]: Number[20,21] value=3 integer value[20,21]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a{color:#010203}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 a {
 color: rgb(1 , 2 , 3);
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{color:#010203}
 ```

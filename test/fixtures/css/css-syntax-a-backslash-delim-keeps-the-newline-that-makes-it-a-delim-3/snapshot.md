@@ -26,6 +26,15 @@ Stylesheet[0,19]
 warning[5,6]:invalid-escape
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a[x=y/**/\
+] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

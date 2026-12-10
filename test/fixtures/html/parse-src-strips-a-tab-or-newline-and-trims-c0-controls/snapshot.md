@@ -20,14 +20,14 @@ Document[0,0]
 warning[0,9]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-"\u0001a\t.p\nng\u001f"
-```
-
 ## parses {"entry":"parseSrc"}: answer
 
 ```
 [["a.png",1,8]]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+"\u0001a\t.p\nng\u001f"
 ```

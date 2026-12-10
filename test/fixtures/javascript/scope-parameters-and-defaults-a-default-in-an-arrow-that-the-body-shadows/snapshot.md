@@ -23,6 +23,15 @@ Program[0,42] sourceType="module"
             argument: Identifier[37,38] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const g = (a = b) => {
+let b;
+return a;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

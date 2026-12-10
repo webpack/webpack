@@ -20,6 +20,15 @@ Program[0,27] sourceType="module"
             callee: Identifier[17,23] name="effect"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a: {
+break a;
+let x = effect();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

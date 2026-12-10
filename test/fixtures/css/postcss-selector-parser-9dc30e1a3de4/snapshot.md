@@ -26,6 +26,14 @@ Stylesheet[0,45]
       value: Ident[41,44] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h1:not(.heading, .title, .content) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

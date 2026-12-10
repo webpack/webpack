@@ -26,6 +26,14 @@ Program[0,39] sourceType="module"
           right: Literal[37,38] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o, i) {
+(o = i = function() {}).x = 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

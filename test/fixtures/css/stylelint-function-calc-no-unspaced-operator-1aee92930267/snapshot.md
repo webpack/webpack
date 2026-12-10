@@ -18,6 +18,14 @@ Stylesheet[0,31]
         value[2]: Ident[22,27] value="--2px"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: calc(1px --2px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,14 @@ Stylesheet[0,50]
       value[6]: Ident[40,47] value="cursive"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: 'Hawaii 5-0', "Arial", cursive;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

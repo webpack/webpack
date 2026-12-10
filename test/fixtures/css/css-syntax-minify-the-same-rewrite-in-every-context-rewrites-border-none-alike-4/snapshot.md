@@ -24,7 +24,23 @@ Stylesheet[0,47]
         value: Ident[41,45] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+border: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@container card (width>=400px){.a{border:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @container card (width>=400px){.a{border:none}}

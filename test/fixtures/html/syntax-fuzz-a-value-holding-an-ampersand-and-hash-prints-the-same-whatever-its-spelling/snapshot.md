@@ -21,7 +21,7 @@ Document[0,0]
 warning[7,8]:absence-of-digits-in-numeric-character-reference warning[0,8]:expected-doctype-but-got-start-tag warning[8,8]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a a=&#></a>

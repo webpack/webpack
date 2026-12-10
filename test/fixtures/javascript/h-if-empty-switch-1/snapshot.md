@@ -23,6 +23,13 @@ Program[0,101] sourceType="module"
         callee: Identifier[96,97] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) switch (typeof b) {}
+if (c) switch (typeof d) {} else e();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -44,6 +44,17 @@ Program[0,118] sourceType="module"
         value: Identifier[108,117] name="undefined"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ false.toString(b), new true, new false(1), true.x, undefined.x ];
+y = () => undefined;
+class A {
+u=undefined;
+static v=undefined;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

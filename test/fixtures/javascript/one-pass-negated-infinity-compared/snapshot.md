@@ -53,6 +53,18 @@ Program[0,205] sourceType="module"
         arguments[1]: Literal[198,201] value=0.2 raw="0.2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function isNegativeZero(n) {
+return n === 0 && 1 / n === -Infinity;
+}
+function shadowed(Infinity, x) {
+return 1 / x === -Infinity;
+}
+console.log(isNegativeZero(-0), isNegativeZero(0), shadowed(5, .2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

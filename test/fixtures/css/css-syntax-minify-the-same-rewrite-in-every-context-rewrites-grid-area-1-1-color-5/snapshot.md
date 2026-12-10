@@ -25,7 +25,24 @@ Stylesheet[0,53]
         value[2]: Number[50,51] value=1 integer value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+color: red;
+grid-area: 2/1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(display:grid){.a{color:red;grid-area:2/1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(display:grid){.a{color:red;grid-area:2/1}}

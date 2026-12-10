@@ -19,6 +19,14 @@ Stylesheet[0,27]
         value[4]: Number[24,25] value=1 integer value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+column-count: calc(1 - 1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

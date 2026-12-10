@@ -26,6 +26,13 @@ Program[0,67] sourceType="module"
         right: Literal[62,67] value="-->" raw="'-->'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = RegExp("</script");
+y = "\x3c!--" + "\\\x3c!--" + "<\/script>" + "--\x3e";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

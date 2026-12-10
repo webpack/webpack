@@ -21,6 +21,15 @@ Program[0,47] sourceType="module"
       callee: Identifier[43,44] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function g() {
+await using x = f();
+}
+g();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

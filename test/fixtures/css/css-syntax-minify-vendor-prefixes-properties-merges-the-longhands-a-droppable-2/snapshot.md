@@ -24,6 +24,19 @@ Stylesheet[0,137]
       value: Ident[133,136] value="row"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-ms-flex-wrap: wrap;
+flex-wrap: wrap;
+-webkit-box-orient: horizontal;
+-webkit-box-direction: normal;
+-ms-flex-direction: row;
+flex-direction: row;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

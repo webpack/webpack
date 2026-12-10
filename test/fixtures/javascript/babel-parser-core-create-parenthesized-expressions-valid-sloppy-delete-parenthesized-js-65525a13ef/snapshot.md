@@ -21,7 +21,7 @@ Program[0,40] sourceType="script"
         property: Identifier[36,37] name="b"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (1:0)

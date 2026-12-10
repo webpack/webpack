@@ -20,6 +20,14 @@ Program[0,31] sourceType="module"
             right: Literal[26,29] raw="/x/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+return [ "" + /x/ ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

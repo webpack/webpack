@@ -16,7 +16,7 @@ Program[0,17] sourceType="module"
       arguments: Literal[14,16] value=10 raw="10"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 123..toString(10);

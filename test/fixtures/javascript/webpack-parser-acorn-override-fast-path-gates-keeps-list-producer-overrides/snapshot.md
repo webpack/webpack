@@ -23,6 +23,13 @@ Program[0,31] sourceType="module"
         elements[1]: Literal[27,28] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const s = (a, b);
+f(1, [ 2, 3 ]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,21]
       value: Number[17,18] value=1 integer value[17,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+line-height: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

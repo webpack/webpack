@@ -30,6 +30,14 @@ Stylesheet[0,53]
         value[8]: Ident[50,51] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgb(from color-mix(in oklch,red,blue) r g b);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

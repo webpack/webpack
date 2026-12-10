@@ -16,6 +16,14 @@ Stylesheet[0,29]
       value[2]: Ident[23,28] value="solid"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: none solid;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -26,4 +34,10 @@ a{text-decoration:none}
 
 ```
 a{text-decoration:none;text-decoration-style:solid}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+a{text-decoration:none}
 ```

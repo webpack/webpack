@@ -14,7 +14,19 @@ Program[0,16] sourceType="module"
         argument: Identifier[4,13] name="arguments"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ ...arguments ];
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+[...arguments];
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 [...arguments];

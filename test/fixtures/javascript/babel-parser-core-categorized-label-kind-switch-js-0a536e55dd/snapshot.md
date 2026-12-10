@@ -15,6 +15,14 @@ Program[0,25] sourceType="module"
         discriminant: Identifier[15,16] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+a: switch (i) {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,3 +15,10 @@ Stylesheet[0,31]
       value: Ident[24,27] value="qux"
     prelude[3]: Whitespace[28,29] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::view-transition-group(qux) {
+}
+```

@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: AtKeyword[10,22] value="font-family" name[11,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: @font-family;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

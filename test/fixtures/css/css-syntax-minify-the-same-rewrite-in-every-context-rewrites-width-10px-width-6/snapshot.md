@@ -30,6 +30,17 @@ Stylesheet[0,69]
           value[2]: Number[65,66] value=2 integer value[65,66]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+width: 10px;
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

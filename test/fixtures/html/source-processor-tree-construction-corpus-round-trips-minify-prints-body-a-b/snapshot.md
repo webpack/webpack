@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[9,10]:invalid-processing-instruction-target warning[14,15]:invalid-processing-instruction-target
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <body><?a$><?b$><?good?></body>

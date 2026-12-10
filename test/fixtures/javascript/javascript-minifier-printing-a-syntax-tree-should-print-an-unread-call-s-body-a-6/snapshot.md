@@ -40,6 +40,13 @@ Program[0,65] sourceType="module"
       arguments[3]: Identifier[63,64] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a, b;
+console.log(0 || ([a] = [ 1 ]), a, 1 && ({b} = {b: 2}), b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

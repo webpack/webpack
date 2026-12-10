@@ -57,6 +57,29 @@ Stylesheet[0,151]
         value: Dimension[146,149] name="px" value=4 integer name[147,149] value[146,147]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+.c0>d0:hover {
+color: red;
+margin: 1px;
+}
+.c1>d1:hover {
+color: red;
+margin: 2px;
+}
+.c2>d2:hover {
+color: red;
+margin: 3px;
+}
+.c3>d3:hover {
+color: red;
+margin: 4px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -13,6 +13,12 @@ Document[0,53]
     attributes: Attribute[38,50] name="a" value="x y'" name[38,39] value[41,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE r [<!ENTITY e "x&#9;y">]><r a='&e;&#39;'/>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

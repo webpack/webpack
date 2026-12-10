@@ -11,14 +11,14 @@ Stylesheet[0,4]
   rules: AtRule[0,4] name="a�b" name[1,4]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-@a�b;
-```
-
 ## parses {"entry":"parseAListOfComponentValues"}: tree
 
 ```
 AtKeyword[0,4] value="a�b" name[1,4]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+@a�b;
 ```

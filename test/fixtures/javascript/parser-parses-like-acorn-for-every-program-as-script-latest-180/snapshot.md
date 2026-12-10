@@ -17,6 +17,12 @@ Program[0,42] sourceType="module"
       value: Literal[33,39] value="json" raw="'json'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import a from "a"with{type: "json"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

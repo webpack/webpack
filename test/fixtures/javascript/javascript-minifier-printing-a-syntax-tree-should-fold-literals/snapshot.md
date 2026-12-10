@@ -31,6 +31,12 @@ Program[0,34] sourceType="module"
             elements: Identifier[30,31] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ +[], +[ 1 ], -[ 2 ], +/1/, +[ , 1 ], +[ a ] ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

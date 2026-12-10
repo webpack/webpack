@@ -25,7 +25,25 @@ Stylesheet[0,39]
       value: Dimension[35,38] name="px" value=1 integer name[36,38] value[35,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+row-gap: 1px;
+}.b {
+gap: 0;
+}.c {
+row-gap: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{row-gap:1px}.b{gap:0}.c{row-gap:1px}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 .a{row-gap:1px}.b{gap:0}.c{row-gap:1px}

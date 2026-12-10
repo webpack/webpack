@@ -20,6 +20,12 @@ Program[0,18] sourceType="module"
           value: Identifier[16,17] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var {[x]: y} = {y: y};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

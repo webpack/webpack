@@ -22,7 +22,7 @@ Program[0,33] sourceType="module"
 warning[18,28]:unexpected-reserved-word warning[18,28]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'implements' is reserved (1:18)

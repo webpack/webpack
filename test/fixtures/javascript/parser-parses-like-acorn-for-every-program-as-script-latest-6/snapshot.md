@@ -22,6 +22,17 @@ Program[0,62] sourceType="module"
           label: Identifier[56,59] name="lbl"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+lbl: for (;;) {
+inner: for (;;) {
+continue lbl;
+}
+break lbl;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

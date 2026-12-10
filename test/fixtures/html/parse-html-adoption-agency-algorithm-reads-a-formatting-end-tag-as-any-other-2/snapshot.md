@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[12,20]:unexpected-select-in-select warning[20,29]:unexpected-end-tag warning[37,37]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <em><select></select></em><x></x>

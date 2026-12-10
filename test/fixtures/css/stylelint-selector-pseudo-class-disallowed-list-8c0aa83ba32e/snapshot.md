@@ -14,3 +14,10 @@ Stylesheet[0,18]
     prelude[2]: Function[2,15] name="first-child" name[2,13]
     prelude[3]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:first-child() {
+}
+```

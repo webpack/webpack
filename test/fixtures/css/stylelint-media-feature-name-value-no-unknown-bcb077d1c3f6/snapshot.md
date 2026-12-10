@@ -18,3 +18,10 @@ Stylesheet[0,30]
       value[4]: Number[23,26] value=1.2 value[23,26]
     prelude[2]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (aspect-ratio : 1.2) {
+}
+```

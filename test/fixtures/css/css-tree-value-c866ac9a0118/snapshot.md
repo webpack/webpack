@@ -15,6 +15,14 @@ Stylesheet[0,13]
       value[1]: Dimension[7,12] name="AaB" value=0.2 name[9,12] value[7,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: #a1.2AaB;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

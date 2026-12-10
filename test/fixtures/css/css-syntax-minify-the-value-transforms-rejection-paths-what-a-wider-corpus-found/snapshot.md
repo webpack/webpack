@@ -31,6 +31,22 @@ Stylesheet[0,87]
         value: Number[84,85] value=0 integer value[84,85]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-moz-document url-prefix() {
+.a {
+top: 0;
+}
+}.b {
+top: 1px;
+}@-moz-document url-prefix() {
+.a {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

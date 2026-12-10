@@ -27,6 +27,14 @@ Stylesheet[0,65]
     prelude[4]: Ident[62,64] value="h2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-selector :--h h1;:--h {
+color: red;
+}@custom-selector :--h h2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

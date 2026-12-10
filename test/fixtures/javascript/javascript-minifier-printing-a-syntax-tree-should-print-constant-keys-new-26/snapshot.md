@@ -22,6 +22,15 @@ Program[0,22] sourceType="module"
               arguments: Identifier[16,17] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+var a = 1;
+g(a);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

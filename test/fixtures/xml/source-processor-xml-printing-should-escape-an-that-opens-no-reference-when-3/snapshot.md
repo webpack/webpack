@@ -13,6 +13,12 @@ Document[0,24]
     attributes[1]: Attribute[14,22] name="b" value="&#38" name[14,15] value[17,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<r a="&amp x" b="&#38"/>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

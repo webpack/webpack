@@ -21,7 +21,7 @@ Program[0,56] sourceType="script"
         argument: Identifier[47,55] name="Infinity"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (1:12)

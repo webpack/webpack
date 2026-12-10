@@ -22,6 +22,16 @@ Stylesheet[0,21]
 warning[9,10]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#foo# {
+bar;
+} {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

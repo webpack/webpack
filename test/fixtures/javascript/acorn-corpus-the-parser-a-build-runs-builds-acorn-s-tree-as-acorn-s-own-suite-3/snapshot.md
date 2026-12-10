@@ -20,12 +20,6 @@ Program[0,10] sourceType="module"
 warning[0,3]:unexpected-new-target
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-throws: 'new.target' can only be used in functions and class static block (1:0)
-```
-
 ## parses {"options":{"sourceType":"script"}}: tree
 
 ```
@@ -34,4 +28,10 @@ Program[0,10] sourceType="script"
     expression: MetaProperty[0,10]
       meta: Identifier[0,3] name="new"
       property: Identifier[4,10] name="target"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: 'new.target' can only be used in functions and class static block (1:0)
 ```

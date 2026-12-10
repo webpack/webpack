@@ -18,6 +18,15 @@ Stylesheet[0,29]
       value: Number[27,28] value=2 integer value[27,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex: auto 10px;
+flex-grow: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Program[0,44] sourceType="module"
             argument: Identifier[37,40] name="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = function foo(bar) {
+return bar;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -107,4 +115,10 @@ Program[5,44] sourceType="script"
         body: BlockStatement[27,43]
           body: ReturnStatement[30,41]
             argument: Identifier[37,40] name="bar"
+```
+
+## prints {"mode":"minify","visit":{"types":["Identifier"],"fields":["name"],"exit":false}}: code
+
+```
+x=function foo(bar){return bar};
 ```

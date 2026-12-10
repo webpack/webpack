@@ -16,7 +16,22 @@ Stylesheet[0,24]
       prelude[1]: Ident[20,21] value="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@-webk-keyframes k {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{@-webk-keyframes k{}}
+```
+
+## prints {"environment":{"browsers":["edge 18"]},"mode":"minify"}: code
 
 ```
 .p{@-webk-keyframes k{}}

@@ -43,6 +43,16 @@ Program[0,214] sourceType="module"
       arguments[4]: Identifier[190,191] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+import d from "./d.json"with{type: "json"};
+export { d as e } from "./e.js"with{type: "js"};
+export * from "./f.js";
+f(1, "s", [ d, ...g ], {p: d}, a);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -60,4 +70,10 @@ no parse while walking
 
 ```
 {"sameProgram":true,"ids":[true,true,true,true,true,false],"argumentTypes":[3,3,27,29,1,0],"raw":true,"appended":true,"held":true,"chainedType":25,"legacyAssert":true,"children":6,"evaluated":"Literal","early":1,"deepEnd":37,"noEnd":0,"rebuilt":["Identifier","Identifier"],"readAfterRelease":"Literal","unknownRoot":"throws","unknownDeep":"throws"}
+```
+
+## prints {"mode":"minify","visit":{"fixture":"reenter"}}: code
+
+```
+"use strict";import d from"./d.json"with{type:"json"};export{d as e}from"./e.js"with{type:"js"};export*from"./f.js";f(1,"s",[d,...g],{p:d},a);
 ```

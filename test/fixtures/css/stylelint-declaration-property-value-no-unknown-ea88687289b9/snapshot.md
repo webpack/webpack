@@ -27,6 +27,14 @@ Stylesheet[0,49]
         value[4]: Number[44,45] value=1 integer value[44,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-inline: calc(3px - 1px) calc(3 - 1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

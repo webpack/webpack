@@ -16,6 +16,14 @@ Stylesheet[0,30]
       value[2]: Ident[24,29] value="white"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(x.png) white;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

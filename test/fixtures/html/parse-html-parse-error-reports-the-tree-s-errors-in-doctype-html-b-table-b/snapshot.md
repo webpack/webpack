@@ -22,6 +22,12 @@ Document[0,0]
 warning[25,29]:unexpected-end-tag-implies-table-voodoo warning[25,29]:adoption-agency-4.4 warning[29,29]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><b><table></table></b>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

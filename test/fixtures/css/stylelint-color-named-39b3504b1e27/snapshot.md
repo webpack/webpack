@@ -19,6 +19,14 @@ Stylesheet[0,32]
       value[4]: Ident[23,29] value="linear"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: blue 2s linear;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

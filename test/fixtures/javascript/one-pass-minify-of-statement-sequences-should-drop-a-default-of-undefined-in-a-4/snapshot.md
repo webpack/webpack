@@ -18,7 +18,19 @@ Program[0,16] sourceType="module"
       init: ArrayExpression[14,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var [x = void 0] = [];
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var[x=void 0]=[];
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false}: code
 
 ```
 var[x=void 0]=[];

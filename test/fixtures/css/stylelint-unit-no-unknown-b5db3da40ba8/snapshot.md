@@ -15,6 +15,14 @@ Stylesheet[0,38]
       value: Dimension[30,35] name="pix" value=10 integer name[32,35] value[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-transition-delay: 10pix;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

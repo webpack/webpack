@@ -14,6 +14,14 @@ Stylesheet[0,26]
       value: Number[14,25] value=1.421052632 value[14,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+line-height: 1.421052632;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

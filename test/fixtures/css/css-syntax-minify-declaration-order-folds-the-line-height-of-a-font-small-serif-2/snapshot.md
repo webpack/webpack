@@ -16,7 +16,21 @@ Stylesheet[0,19]
       value[2]: Ident[13,18] value="serif"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: small serif;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:small serif}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:small serif}

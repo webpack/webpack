@@ -18,6 +18,16 @@ Stylesheet[0,60]
       value: Hash[55,59] value="123" name[56,59]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+outline-width: 3px;
+outline-style: dashed;
+outline-color: #123;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

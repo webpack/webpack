@@ -13,6 +13,12 @@ Document[0,53]
     childNodes: Element[40,47] name="rect" selfClosing name[41,45] content[47,47] startTag[40,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns='http://www.w3.org/2000/svg'><rect/></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

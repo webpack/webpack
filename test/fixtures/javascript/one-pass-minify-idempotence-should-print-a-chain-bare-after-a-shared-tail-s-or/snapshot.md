@@ -26,6 +26,12 @@ Program[0,37] sourceType="module"
           expressions[1]: Identifier[27,35] name="longName"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a ? longName : (f(1)(2, 3)[4], longName);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Program[0,34] sourceType="module"
           argument: Literal[27,31] raw="/=/g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+await /=/g;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

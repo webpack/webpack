@@ -20,6 +20,15 @@ Document[0,132]
     childNodes[2]: Text[124,125] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="  http://www.w3.org/2000/svg
+  " class="  a    b  " points="1   2" data-x="a	b">
+	<rect width=" 1 " height="1"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +41,12 @@ Document[0,132]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" class="a b" points="1 2" data-x="a b"><rect width="1" height="1"/></svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true}: code
+
+```
+<svg xmlns="  http://www.w3.org/2000/svg   " class="  a    b  " points="1   2" data-x="a b">
+	<rect width=" 1 " height="1"/>
+</svg>
 ```

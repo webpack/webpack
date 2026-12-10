@@ -20,6 +20,14 @@ Program[0,38] sourceType="module"
                 argument: Identifier[27,34] name="m_width"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {get width() {
+return m_width;
+}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

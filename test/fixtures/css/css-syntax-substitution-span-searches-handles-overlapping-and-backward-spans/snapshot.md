@@ -25,6 +25,16 @@ Stylesheet[0,56]
       value: Number[54,55] value=0 integer value[54,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+a: var(--x);
+b: calc(1px + env(safe-area-inset-top));
+c: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

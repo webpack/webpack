@@ -24,6 +24,14 @@ Program[0,67] sourceType="module"
       right: Literal[63,65] value=23 raw="23"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const n168 = 168;
+const m168 = n168 * 4;
+export default m168 + 23;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

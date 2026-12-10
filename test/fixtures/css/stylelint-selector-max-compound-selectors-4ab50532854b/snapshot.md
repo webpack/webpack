@@ -21,3 +21,14 @@ Stylesheet[0,31]
         prelude[1]: Ident[22,24] value="de"
         prelude[2]: Whitespace[24,25] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+.cd {
+.de {
+}
+}
+}
+```

@@ -20,3 +20,10 @@ Stylesheet[0,37]
       value[4]: Dimension[28,33] name="px" value=400 integer name[31,33] value[28,31]
     prelude[4]: Whitespace[34,35] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container foo-bar (width > 400px) {
+}
+```

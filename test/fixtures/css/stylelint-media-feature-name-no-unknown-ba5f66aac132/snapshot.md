@@ -17,3 +17,10 @@ Stylesheet[0,34]
       value[3]: Ident[23,29] value="active"
     prelude[2]: Whitespace[30,31] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (forced-colors: active) {
+}
+```

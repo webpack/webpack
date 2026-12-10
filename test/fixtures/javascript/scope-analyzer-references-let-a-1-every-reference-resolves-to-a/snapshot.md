@@ -17,6 +17,12 @@ Program[0,17] sourceType="module"
       init: ArrayExpression[14,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let [a = 1] = [];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

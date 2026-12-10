@@ -21,6 +21,47 @@ Stylesheet[0,81288]
         value: Dimension[81280,81286] name="px" value=1800 integer name[81284,81286] value[81280,81284]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 95690, sha256 636507ec5e638657
+@media screen {
+.c0>d0:hover {
+color: #ff0000;
+margin: 1px;
+}
+.c1>d1:hover {
+color: #ff0000;
+margin: 2px;
+}
+.c2>d2:hover {
+color: #ff0000;
+margin: 3px;
+}
+.c3>d3:hover {
+color: #ff0000;
+margin: 4px;
+}
+
+…
+color: #ff0000;
+margin: 1797px;
+}
+.c1797>d1797:hover {
+color: #ff0000;
+margin: 1798px;
+}
+.c1798>d1798:hover {
+color: #ff0000;
+margin: 1799px;
+}
+.c1799>d1799:hover {
+color: #ff0000;
+margin: 1800px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

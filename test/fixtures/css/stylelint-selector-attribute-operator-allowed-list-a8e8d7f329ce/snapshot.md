@@ -16,6 +16,14 @@ Stylesheet[0,35]
       value: SimpleBlock[31,33] value="{"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--custom-property-set: {};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

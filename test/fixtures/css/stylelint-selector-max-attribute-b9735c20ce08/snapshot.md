@@ -16,3 +16,10 @@ Stylesheet[0,20]
       value[2]: String[6,16] value="external" value[7,15]
     prelude[2]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[rel="external"] {
+}
+```

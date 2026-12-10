@@ -26,6 +26,14 @@ Stylesheet[0,58]
 warning[57,58]:unexpected-right-curly-bracket error[58,58]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer x {
+transition: all-webkit- 500ms;
+}@import url(x.css);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

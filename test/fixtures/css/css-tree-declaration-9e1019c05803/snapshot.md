@@ -18,6 +18,14 @@ Stylesheet[0,19]
 warning[18,19]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+//property:value;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

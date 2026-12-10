@@ -18,6 +18,13 @@ Program[0,31] sourceType="module"
       init: Identifier[29,30] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+using x = a;
+await using y = b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

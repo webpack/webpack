@@ -26,6 +26,19 @@ Stylesheet[0,100]
       value: Url[84,99] value="./x'y.png" value[88,98]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin-top: 1px;
+margin-right: 2px;
+}.a {
+margin-bottom: 3px;
+margin-left: 4px;
+background: url(./x\'y.png);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

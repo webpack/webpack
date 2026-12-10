@@ -18,6 +18,13 @@ Program[0,36] sourceType="module"
       arguments: Identifier[28,34] name="shared"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var shared = "cached";
+sink(shared);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

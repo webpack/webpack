@@ -16,17 +16,17 @@ Document[0,557]
 l1;&l1;&l1;&l2;&l2;&l2;&l3;&l3;&l3;&l3;&l3;&l3;&l3;&l3;&l5;&l5;&l5;&l5;&l5;&l5;&l5;&l5;&l5;&l6;&l6;&l6;&l6;&l6;&l6;&l6;&l6;&l6;&l7;&l7;&l7;&l7;&l7;&l7;&l7;&l7;&l7;&l8;&l8;&l8;&l8;&l8;&l8;&l8;&l8;&l8;"
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"check":{"fixture":"childCounts"}}: check
+
+```
+{"children":[0,91601],"bounded":true}
+```
+
+## prints {"mode":"beautify"}: code
 
 ```
 length 557, sha256 0070224e9ce02726
 <!DOCTYPE r [<!ENTITY m "<m/>"><!ENTITY l0 "&m;"><!ENTITY l1 "&l0;&l0;&l0;&l0;&l0;&l0;&l0;&l0;&l0;&l0;"><!ENTITY l2 "&l1;&l1;&l1;&l1;&l1;&l1;&l1;&l1;&l1;&l1;"><!ENTITY l3 "&l2;&l2;&l2;&l2;&l2;&l2;&l2;
 …
 &l5;&l5;&l5;&l5;&l5;"><!ENTITY l7 "&l6;&l6;&l6;&l6;&l6;&l6;&l6;&l6;&l6;&l6;"><!ENTITY l8 "&l7;&l7;&l7;&l7;&l7;&l7;&l7;&l7;&l7;&l7;"><!ENTITY l9 "&l8;&l8;&l8;&l8;&l8;&l8;&l8;&l8;&l8;&l8;">]><r>&l9;</r>
-```
-
-## parses {"check":{"fixture":"childCounts"}}: check
-
-```
-{"children":[0,91601],"bounded":true}
 ```

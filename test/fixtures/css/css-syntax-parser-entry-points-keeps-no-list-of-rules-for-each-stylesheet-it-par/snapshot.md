@@ -24,6 +24,88 @@ ck[179995,180000]
       value: Ident[179998,179999] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 330000, sha256 33d0bda9a462cc5e
+a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a 
+…
+
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

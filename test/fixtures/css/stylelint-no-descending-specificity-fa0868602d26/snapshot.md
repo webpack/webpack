@@ -29,6 +29,16 @@ Stylesheet[0,60]
       value: Ident[53,56] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+color: red;
+}a:not(.foo):hover {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

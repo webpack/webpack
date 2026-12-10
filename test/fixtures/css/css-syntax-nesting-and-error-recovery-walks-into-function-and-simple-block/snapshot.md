@@ -24,6 +24,15 @@ Stylesheet[0,33]
       value[2]: Dimension[29,32] name="px" value=3 integer name[30,32] value[29,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(1 + 2);
+grid: [x] 3px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

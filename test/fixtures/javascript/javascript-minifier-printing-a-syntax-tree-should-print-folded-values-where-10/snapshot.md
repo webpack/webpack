@@ -17,6 +17,12 @@ Program[0,24] sourceType="module"
         arguments: Literal[20,21] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(new (new Error)(1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

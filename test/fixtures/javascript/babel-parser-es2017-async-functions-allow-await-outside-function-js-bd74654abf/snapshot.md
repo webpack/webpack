@@ -13,7 +13,7 @@ Program[0,8] sourceType="module"
       argument: Literal[6,7] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 await 1;

@@ -26,6 +26,18 @@ Stylesheet[0,53]
       value: Ident[49,52] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h1 {
+color: red;
+}p[title="a h2"] {
+color: blue;
+}h2 {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

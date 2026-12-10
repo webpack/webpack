@@ -67,6 +67,23 @@ Program[0,147] sourceType="module"
         callee: Identifier[143,144] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {m() {
+return this === o;
+}};
+function l() {
+let a = o.m;
+return a != null ? a() : void 0;
+}
+function p() {
+let a = o;
+return a != null ? a.m() : void 0;
+}
+console.log(l(), p());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

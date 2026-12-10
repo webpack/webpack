@@ -27,7 +27,26 @@ Stylesheet[0,90]
         value: Number[87,88] value=0 integer value[87,88]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+position: relative;
+display: block;
+cursor: pointer;
+line-height: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(display:grid){.a{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(display:grid){.a{cursor:pointer;line-height:0;display:block;position:relative}}

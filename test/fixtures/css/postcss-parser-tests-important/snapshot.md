@@ -47,6 +47,26 @@ Stylesheet[0,408]
       value: Number[390,392] value=10 integer value[390,392]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 1px !important;
+color: black !important;
+}p {
+prop: important;
+color: red important;
+margin: 10px !important;
+padding: 20px !important;
+width: 100px !important;
+height: 100px important;
+z-index: 1 "" !important;
+padding: 1px !important;
+left: 10 !important;
+right: 10 !important;
+}/*! test *//*! test */
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

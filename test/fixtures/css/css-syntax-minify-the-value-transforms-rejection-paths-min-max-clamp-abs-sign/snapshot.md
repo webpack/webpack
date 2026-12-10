@@ -19,6 +19,14 @@ Stylesheet[0,23]
         value[4]: Dimension[18,21] name="px" value=3 integer name[19,21] value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: clamp(1px,5px,3px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,31]
     prelude: Whitespace[25,26] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+}@--my-at-rule {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

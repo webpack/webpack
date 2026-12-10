@@ -20,7 +20,7 @@ Program[0,45] sourceType="script"
             body: BlockStatement[40,42]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (2:13)

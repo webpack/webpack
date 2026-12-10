@@ -18,6 +18,14 @@ Stylesheet[0,31]
       value[4]: Ident[24,30] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: opacity 1s normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

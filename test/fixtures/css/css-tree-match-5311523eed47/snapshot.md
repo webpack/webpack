@@ -14,6 +14,14 @@ Stylesheet[0,15]
       value: Hash[4,14] value="abcdef123" id name[5,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: #abcdef123;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

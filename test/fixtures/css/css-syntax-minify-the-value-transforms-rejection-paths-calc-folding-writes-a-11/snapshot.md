@@ -16,6 +16,14 @@ Stylesheet[0,32]
           value: Number[27,29] value=0 integer value[27,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: translate(calc(-0));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,50]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a href="data:application/json,{&quot;a&quot;:1}">x</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +38,28 @@ warning[0,50]:expected-doctype-but-got-start-tag
 
 ```
 json:"{\"a\":1}"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
+
+```
+<a href='data:application/json,{"a":1}'>x</a>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<a href='data:application/json,{"a":1}'>x</a>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<a href='data:application/json,{"a":1}'>x</a>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"json":"{\"a\":1}   "}}}: code
+
+```
+<a href='data:application/json,{"a":1}'>x</a>
 ```

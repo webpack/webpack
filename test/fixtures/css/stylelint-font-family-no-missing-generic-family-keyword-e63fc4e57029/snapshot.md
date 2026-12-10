@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Ident[10,23] value="small-caption"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: small-caption;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

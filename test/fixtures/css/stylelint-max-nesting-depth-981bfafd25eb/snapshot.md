@@ -22,6 +22,18 @@ Stylesheet[0,35]
           value: Number[29,30] value=0 integer value[29,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@import print {
+b {
+top: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

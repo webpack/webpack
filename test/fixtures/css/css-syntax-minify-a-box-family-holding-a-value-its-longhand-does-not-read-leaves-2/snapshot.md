@@ -16,7 +16,21 @@ Stylesheet[0,18]
       value[2]: Number[16,17] value=0 integer value[16,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+inset: inherit 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{inset:inherit 0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["edge 18"]}}: code
 
 ```
 a{inset:inherit 0}

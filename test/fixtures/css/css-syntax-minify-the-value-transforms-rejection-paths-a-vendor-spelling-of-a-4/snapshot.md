@@ -18,6 +18,14 @@ Stylesheet[0,48]
       value[4]: Ident[43,47] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-transition: background-color .25s ease;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

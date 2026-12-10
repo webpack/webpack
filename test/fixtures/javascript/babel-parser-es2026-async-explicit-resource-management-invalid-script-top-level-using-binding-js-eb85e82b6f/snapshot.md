@@ -15,6 +15,12 @@ Program[0,23] sourceType="module"
         callee: Identifier[16,19] name="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+await using x = bar();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

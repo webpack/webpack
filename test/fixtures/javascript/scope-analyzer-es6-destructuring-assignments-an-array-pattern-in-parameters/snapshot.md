@@ -19,6 +19,12 @@ Program[0,47] sourceType="module"
       arguments: Identifier[35,40] name="array"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function([a, b, c]) {})(array);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

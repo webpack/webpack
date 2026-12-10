@@ -22,7 +22,7 @@ Program[0,14] sourceType="module"
 warning[6,7]:rest-trailing-comma
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Comma is not permitted after the rest element (1:6)

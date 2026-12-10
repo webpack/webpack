@@ -23,6 +23,18 @@ Stylesheet[0,49]
         value: Number[46,47] value=0 integer value[46,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.b {
+top: 1px;
+}@-moz-document url-prefix() {
+.a {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -87,6 +87,30 @@ Program[0,298] sourceType="module"
       arguments: Literal[294,295] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function outer(p) {
+(function(x) {
+console.log(x);
+})(p, arguments[0] = 2);
+}
+outer(1);
+function strict(p) {
+"use strict";
+(function(x) {
+console.log(x);
+})(p, arguments[0] = 2);
+}
+strict(3);
+function plain(p) {
+(function(x) {
+console.log(x);
+})(p, console.log(4));
+}
+plain(5);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

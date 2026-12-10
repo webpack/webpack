@@ -16,6 +16,14 @@ Stylesheet[0,36]
       value: String[24,33] value="<color>" value[25,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property foo {
+syntax: "<color>";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

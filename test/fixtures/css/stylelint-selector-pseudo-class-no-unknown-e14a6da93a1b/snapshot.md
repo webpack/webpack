@@ -19,3 +19,12 @@ Stylesheet[0,39]
       prelude[2]: Ident[24,34] value="horizontal"
       prelude[3]: Whitespace[34,35] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::-webkit-scrollbar {
+&:horizontal {
+}
+}
+```

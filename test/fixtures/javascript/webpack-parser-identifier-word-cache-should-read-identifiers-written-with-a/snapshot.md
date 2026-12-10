@@ -16,6 +16,12 @@ Program[0,34] sourceType="module"
         right: Identifier[26,33] name="ax"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var abc = abc + ax;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

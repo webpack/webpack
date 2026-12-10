@@ -35,3 +35,10 @@ Stylesheet[15,91]
       value[3]: Ident[84,87] value="div"
     prelude[12]: Whitespace[88,89] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:not(a, div), :not(a, div), :not(a, div) {
+}
+```

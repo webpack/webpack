@@ -29,6 +29,15 @@ Program[0,74] sourceType="module"
           body: BlockStatement[69,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function Foo(x = new.target) {}
+function Bar() {
+(x = new.target) => {};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

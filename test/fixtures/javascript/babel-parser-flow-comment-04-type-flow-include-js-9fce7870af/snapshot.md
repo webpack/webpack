@@ -13,6 +13,12 @@ Program[0,100] sourceType="module"
     body: ClassBody[14,99]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class MyClass {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

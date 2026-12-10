@@ -16,6 +16,15 @@ Stylesheet[0,27]
       value: Dimension[20,26] name="dvw" value=100 integer name[23,26] value[20,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 100vw;
+width: 100dvw;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,16 @@ Stylesheet[0,57]
       value: Dimension[50,54] name="px" value=32 integer name[52,54] value[50,52]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+width: 100%;
+width: -moz-fit-content;
+height: 32px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

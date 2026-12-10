@@ -47,6 +47,16 @@ Program[0,101] sourceType="module"
           property: Identifier[92,96] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const a = 1;
+function f(x) {
+return [ `${1}`, `${"b"}`, `${a}`, `${x}` ];
+}
+console.log(f(2).join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

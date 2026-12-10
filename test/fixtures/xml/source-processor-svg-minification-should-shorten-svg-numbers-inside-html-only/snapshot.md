@@ -17,6 +17,12 @@ Document[0,95]
       attributes[1]: Attribute[65,87] name="stroke-width" value="2.0" name[65,77] value[79,86]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg><path d="M0.50 0" stroke-width="2.0"/><path d="M0&#46;50 0" stroke-width="2&#46;0"/></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

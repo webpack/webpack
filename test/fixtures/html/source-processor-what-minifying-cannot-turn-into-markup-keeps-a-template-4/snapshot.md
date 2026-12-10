@@ -23,7 +23,7 @@ Document[0,0]
 warning[24,25]:unexpected-character-in-unquoted-attribute-value
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><a title=<%x&lt;%y>z</a>

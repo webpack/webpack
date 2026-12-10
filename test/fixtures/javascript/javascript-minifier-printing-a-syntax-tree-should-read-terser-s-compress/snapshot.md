@@ -14,6 +14,13 @@ Program[0,13] sourceType="module"
       callee: Identifier[9,10] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+debugger;
+f();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +31,10 @@ debugger;f();
 
 ```
 f();
+```
+
+## prints {"mode":"minify","compress":{"drop_debugger":false},"mangle":false}: code
+
+```
+debugger;f();
 ```

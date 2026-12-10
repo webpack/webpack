@@ -16,6 +16,15 @@ Stylesheet[0,41]
       value: Ident[39,40] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-area: abcdefghijklm;
+grid-row-end: b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

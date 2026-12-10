@@ -17,6 +17,16 @@ Stylesheet[0,72]
     declarations[2]: Declaration[51,71] name="grid-template-areas" name[51,70]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-rows: 1px;
+grid-template-columns: 2px;
+grid-template-areas: ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

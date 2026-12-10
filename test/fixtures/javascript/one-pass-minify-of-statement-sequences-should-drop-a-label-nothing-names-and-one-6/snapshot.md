@@ -42,6 +42,18 @@ Program[0,76] sourceType="module"
           arguments: Literal[67,74] value="after" raw="\"after\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+L: {
+for (var i = 0; i < 3; i++) {
+if (i == 1) break L;
+console.log(i);
+}
+console.log("after");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

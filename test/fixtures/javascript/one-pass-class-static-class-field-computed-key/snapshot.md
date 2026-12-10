@@ -28,7 +28,29 @@ Program[0,78] sourceType="module"
       arguments: Identifier[70,75] name="count"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var count = 0;
+(class {
+static [count++]=class {};
+});
+console.log(count);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var count=0;(class{static[count++]=class{}});console.log(count);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
+var count=0;(class{static[count++]=class{}});console.log(count);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
 var count=0;(class{static[count++]=class{}});console.log(count);

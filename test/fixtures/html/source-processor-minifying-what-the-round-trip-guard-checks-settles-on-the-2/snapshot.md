@@ -24,7 +24,19 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<dl><dt>a</dt><dt>b</dt></dl>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<dl><dt>a<dt>b</dt></dl>
+```
+
+## prints {"mode":"minify","collapseWhitespace":"smart","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"removeRedundantAttributes":"all","sortAttributes":true,"sortTokenLists":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <dl><dt>a<dt>b</dt></dl>

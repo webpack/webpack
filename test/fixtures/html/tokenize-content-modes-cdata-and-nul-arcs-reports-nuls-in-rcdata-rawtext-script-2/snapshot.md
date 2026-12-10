@@ -21,7 +21,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[8,9]:unexpected-null-character
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <style>a�b</style>

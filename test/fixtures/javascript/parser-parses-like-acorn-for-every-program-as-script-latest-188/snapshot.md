@@ -15,6 +15,12 @@ Program[0,12] sourceType="module"
         argument: Literal[10,11] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = await 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

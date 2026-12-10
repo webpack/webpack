@@ -17,6 +17,14 @@ Program[0,41] sourceType="module"
           right: Literal[22,39] raw="/(?<a>x)|(?<a>y)/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return "" + /(?<a>x)|(?<a>y)/;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

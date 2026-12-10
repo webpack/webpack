@@ -15,3 +15,10 @@ Stylesheet[0,16]
         value: Ident[6,11] value="title"
     prelude[2]: Whitespace[13,14] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:not([title]) {
+}
+```

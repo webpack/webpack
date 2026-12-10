@@ -18,6 +18,12 @@ Program[0,21] sourceType="module"
         alternate: Identifier[19,20] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a ? class {} : b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

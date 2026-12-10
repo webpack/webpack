@@ -18,7 +18,7 @@ Program[0,30] sourceType="module"
 warning[1,29]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /(?:(?<x>a)|b)(?:(?<x>c)|d)/: Duplicate capture group name (1:1)

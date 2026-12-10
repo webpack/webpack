@@ -20,7 +20,7 @@ Document[0,0]
 warning[3,4]:invalid-processing-instruction-target warning[6,6]:expected-doctype-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <?a.b>

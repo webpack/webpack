@@ -18,6 +18,16 @@ Stylesheet[0,25]
       value: Hash[20,24] value="00f" name[21,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+}b {
+color: #00f;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

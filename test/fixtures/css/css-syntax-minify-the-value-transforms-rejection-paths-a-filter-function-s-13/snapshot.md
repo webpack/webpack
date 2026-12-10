@@ -21,6 +21,14 @@ Stylesheet[0,34]
         value[6]: Ident[29,32] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: drop-shadow(0 0 1px red);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

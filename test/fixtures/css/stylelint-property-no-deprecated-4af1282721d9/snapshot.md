@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: Ident[23,29] value="always"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+page-break-before: always;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

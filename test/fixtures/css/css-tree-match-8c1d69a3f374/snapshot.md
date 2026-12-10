@@ -18,6 +18,14 @@ Stylesheet[0,12]
       value[4]: Number[9,11] value=0.1 value[9,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 2n + .1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

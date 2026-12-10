@@ -17,7 +17,7 @@ Document[0,138]
       attributes: Attribute[108,130] name="stroke-width" value="0002.00" name[108,120] value[122,129]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST g stroke-width CDATA "0002.00">]><svg xmlns="http://www.w3.org/2000/svg"><g/><path stroke-width="0002.00"/></svg>

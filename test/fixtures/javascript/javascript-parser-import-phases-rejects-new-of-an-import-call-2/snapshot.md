@@ -16,7 +16,7 @@ undefined
 error[4,10]:import-call-not-new-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: import call cannot be the target of `new` (1:4)

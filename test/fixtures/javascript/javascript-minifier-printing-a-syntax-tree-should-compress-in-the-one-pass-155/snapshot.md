@@ -23,6 +23,15 @@ Program[0,36] sourceType="module"
           property: Identifier[32,34] name="PI"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+if (0) x();
+Math.PI;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,18 @@ Program[0,88] sourceType="module"
       arguments[1]: Identifier[85,86] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function* g() {
+return undefined;
+}
+async function h() {
+return void 0;
+}
+t(g, h);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

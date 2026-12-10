@@ -33,6 +33,16 @@ Program[0,130] sourceType="module"
         arguments: ObjectExpression[124,126]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function computedDefaults(source) {
+const {["first"]: first = 1} = source;
+return first;
+}
+console.log(computedDefaults({}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

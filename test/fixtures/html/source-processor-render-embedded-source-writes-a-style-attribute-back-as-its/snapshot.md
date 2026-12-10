@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,29]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style="  color : red ;  ">x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -50,4 +56,10 @@ css/block-contents:"  color : red ;  "
 
 ```
 <p style="  color : red ;  /*# sourceMappingURL=data:application/json;base64,e30= */">x
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style="  color : red ;  ">x
 ```

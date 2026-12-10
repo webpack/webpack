@@ -27,7 +27,23 @@ Stylesheet[0,42]
         value: Number[39,40] value=1 integer value[39,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((selector(a)) or (x:y)) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(selector(a)) or (x:y){a{x:1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(selector(a)) or (x:y){a{x:1}}

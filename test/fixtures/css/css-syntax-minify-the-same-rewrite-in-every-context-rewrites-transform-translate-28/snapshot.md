@@ -25,7 +25,23 @@ Stylesheet[0,61]
           value: Dimension[54,58] name="rem" value=1 integer name[55,58] value[54,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+transform: translate(1rem);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@container card (width>=400px){.a{transform:translate(1rem)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @container card (width>=400px){.a{transform:translate(1rem)}}

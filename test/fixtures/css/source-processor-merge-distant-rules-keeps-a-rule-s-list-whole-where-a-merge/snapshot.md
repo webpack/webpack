@@ -48,6 +48,24 @@ Stylesheet[0,137]
       value[4]: Ident[133,136] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.z {
+top: 2px;
+display: block;
+margin: 2px 3px;
+}.z {
+all: unset;
+border: 1px solid red;
+}span {
+border-top-color: blue;
+}h2.y {
+all: unset;
+border: 1px solid red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

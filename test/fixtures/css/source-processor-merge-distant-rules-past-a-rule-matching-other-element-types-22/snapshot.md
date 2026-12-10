@@ -29,6 +29,18 @@ Stylesheet[0,57]
       value: Ident[53,56] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h1 {
+color: red;
+}p:nth-child(2n + 1) {
+color: blue;
+}h2 {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

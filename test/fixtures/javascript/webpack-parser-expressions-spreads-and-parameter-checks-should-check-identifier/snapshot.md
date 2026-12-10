@@ -17,7 +17,7 @@ Program[0,30] sourceType="script"
         argument: Identifier[26,27] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Argument name clash (1:14)

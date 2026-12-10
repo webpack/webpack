@@ -13,3 +13,10 @@ Stylesheet[0,14]
     prelude[1]: Ident[1,10] value="--heading"
     prelude[2]: Whitespace[10,11] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:--heading {
+}
+```

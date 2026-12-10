@@ -45,6 +45,13 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<host-a><template shadowrootmode="open" shadowrootdelegatesfocus="" shadowrootclonable=""><style>p { color : red }</style><p>in shadow</p><slot name="s"></slot></template><p slot="s">light</p></host-a><host-b><template shadowrootmode="closed"><host-c><template shadowrootmode="open"><i>nested</i></template></host-c></template></host-b>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

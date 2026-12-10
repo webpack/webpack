@@ -47,6 +47,13 @@ Program[0,70] sourceType="module"
             argument: Literal[67,69] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 1;
+console.log(+ -"", 1 / + -"", a - + -"", a - + -"", - -0, ~-"", typeof + -"");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

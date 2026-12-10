@@ -35,6 +35,14 @@ Program[0,74] sourceType="module"
               expressions[1]: Identifier[70,71] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o) {
+return [ typeof (0, o), typeof (0, o.x), typeof (0, u), typeof (g(), o) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

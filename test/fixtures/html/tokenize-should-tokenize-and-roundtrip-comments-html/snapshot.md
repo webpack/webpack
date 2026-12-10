@@ -33,6 +33,19 @@ Document[0,0]
 warning[24,27]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!-- Single comment --><p>Between comments</p>
+<!-- Multi
+line
+comment -->
+<p>After multi-line</p>
+<!---->
+<p>Empty comment above</p>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -49,6 +49,21 @@ Program[0,144] sourceType="module"
       body[1]: BreakStatement[135,141]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var slot;
+slot = 1;
+slot = 2;
+console.log("slot", slot);
+var count = 0;
+count = 1;
+for (count = 2; ;) {
+console.log("loop", count);
+break;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

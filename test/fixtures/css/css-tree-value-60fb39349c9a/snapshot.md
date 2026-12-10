@@ -15,6 +15,14 @@ Stylesheet[0,14]
       value[1]: Number[5,13] value=1234567 integer value[5,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: u+1234567;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

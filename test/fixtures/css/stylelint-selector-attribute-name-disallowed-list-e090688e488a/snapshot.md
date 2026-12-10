@@ -17,3 +17,10 @@ Stylesheet[0,19]
       value[3]: String[8,14] value=".pdf" value[9,13]
     prelude[2]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[href$=".pdf"] {
+}
+```

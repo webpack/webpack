@@ -28,6 +28,16 @@ Program[0,61] sourceType="module"
           alternate: Literal[58,59] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+const t = true;
+if (!t) g();
+return t ? 1 : 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

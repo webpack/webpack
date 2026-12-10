@@ -17,7 +17,7 @@ Document[0,0]
         childNodes: Text[23,24] value="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><math a>x</math>

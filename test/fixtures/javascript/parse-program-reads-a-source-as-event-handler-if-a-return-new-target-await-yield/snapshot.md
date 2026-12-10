@@ -16,12 +16,6 @@ undefined
 error[7,13]:illegal-return
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-throws: 'return' outside of function (1:7)
-```
-
 ## parses {"options":{"sourceType":"event-handler"}}: tree
 
 ```
@@ -41,4 +35,10 @@ Program[0,56] sourceType="script"
   body[2]: WithStatement[45,56]
     object: Identifier[51,52] name="a"
     body: BlockStatement[54,56]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: 'return' outside of function (1:7)
 ```

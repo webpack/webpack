@@ -15,6 +15,14 @@ const BIG_CSS = fixture(
 	"css",
 	"kept-tree-a-block-past-the-stream-threshold-prints-again-and-again"
 );
+const PRIOR_STREAMED_CSS = fixture(
+	"css",
+	"css-syntax-minify-input-around-a-block-big-enough-to-stream-prints-18"
+);
+const RAW_STREAMED_CSS = fixture(
+	"css",
+	"css-syntax-minify-input-around-a-block-big-enough-to-stream-prints-5"
+);
 const BOM_CSS = fixture("css", "postcss-parser-tests-bom");
 const COMMENTED_CSS = fixture(
 	"css",
@@ -118,6 +126,32 @@ for (const lang of /** @type {(keyof typeof PROCESSORS)[]} */ (
 }
 
 describe("kept tree", () => {
+	it("does not replay a raw CSS node's reused body slot", () => {
+		const processor = PROCESSORS.css();
+		const modes = /** @type {const} */ (["beautify", "minify"]);
+		for (const mode of modes) {
+			const tree = processor.keep(PRIOR_STREAMED_CSS, { mode });
+			try {
+				processor.print(tree, { mode });
+			} finally {
+				tree.release();
+			}
+		}
+		/** @type {string[]} */
+		const differ = [];
+		for (const mode of modes) {
+			const direct = textOf(processor.print(RAW_STREAMED_CSS, { mode }));
+			const tree = processor.keep(RAW_STREAMED_CSS, { mode });
+			try {
+				if (textOf(processor.print(tree, { mode })) !== direct)
+					differ.push(mode);
+			} finally {
+				tree.release();
+			}
+		}
+		expect(differ).toEqual([]);
+	});
+
 	it("prints a CSS block it streams again and again", () => {
 		for (const set of /** @type {PrintOptionSet[]} */ ([
 			{ mode: "minify" },

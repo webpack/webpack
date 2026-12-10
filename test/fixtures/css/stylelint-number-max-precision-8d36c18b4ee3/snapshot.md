@@ -15,6 +15,14 @@ Stylesheet[0,28]
       value: Dimension[20,25] name="px" value=1.2 name[23,25] value[20,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+letter-spacing: 1.2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,7 +24,7 @@ Program[0,43] sourceType="script"
             argument: Identifier[40,41] name="q"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (1:16)

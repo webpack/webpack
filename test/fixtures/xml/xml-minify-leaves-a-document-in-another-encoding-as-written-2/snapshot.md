@@ -15,6 +15,12 @@ Document[0,104]
     childNodes[1]: Element[94,98] name="g" selfClosing name[95,96] content[98,98] startTag[94,98]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="ISO-2022-JP"?><svg xmlns="http://www.w3.org/2000/svg"><!-- c --><g/></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

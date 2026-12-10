@@ -23,6 +23,16 @@ Stylesheet[0,39]
       value: Ident[34,38] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo .child {
+color: red;
+}.kept {
+color: blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

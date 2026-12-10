@@ -19,6 +19,14 @@ Stylesheet[0,22]
         value[4]: Number[16,20] value=-100 integer value[16,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: lab(50% 100 -100);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

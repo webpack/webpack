@@ -77,6 +77,36 @@ Program[0,340] sourceType="module"
                 expression: ThisExpression[330,334]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export class A extends B {
+constructor() {
+super();
+foo();
+this;
+}
+}
+export class C extends B {
+constructor() {
+super(), this.a = 1;
+this;
+}
+}
+export class D extends B {
+constructor() {
+this;
+super();
+}
+}
+export class E extends B {
+constructor() {
+if (x) super();
+this;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,14 +16,14 @@ Program[0,7] sourceType="module"
       arguments: Identifier[4,5] name="c"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a.b(c);
-```
-
 ## parses {"entry":"parse","options":{"ecmaVersion":10}}: estree
 
 ```
 Program[0,7](body=[ExpressionStatement[0,7](expression=CallExpression[0,6](callee=MemberExpression[0,3](object=Identifier[0,1](name="a") property=Identifier[2,3](name="b") computed=false) arguments=[Identifier[4,5](name="c")]))] sourceType="script")
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+a.b(c);
 ```

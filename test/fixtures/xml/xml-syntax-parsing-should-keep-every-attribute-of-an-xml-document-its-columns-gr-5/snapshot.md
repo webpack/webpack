@@ -19,7 +19,7 @@ Document[0,127797]
       attributes: Attribute[127786,127791] name="y" value="1" name[127786,127787] value[127789,127790]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 127797, sha256 edd11dfd24e7556f

@@ -18,6 +18,13 @@ Program[0,33] sourceType="module"
       exported: Literal[27,30] value="b" raw="\"b\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const a = 1;
+export { a as "b" };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

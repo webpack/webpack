@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[11,16]:unexpected-start-tag-implies-table-voodoo warning[16,20]:unexpected-html-element-in-foreign-content warning[16,20]:unexpected-start-tag-implies-table-voodoo warning[20,20]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <h2><table><svg></svg><h1></h1></table></h2>

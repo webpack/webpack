@@ -19,7 +19,7 @@ Document[0,145]
       attributes[2]: Attribute[117,136] name="viewBox" value="0 0 10 10" name[117,124] value[126,135]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" width="100px" height="50" viewBox="0,0 100 50.0"><svg width="10" height="10" viewBox="0 0 10 10"/></svg>

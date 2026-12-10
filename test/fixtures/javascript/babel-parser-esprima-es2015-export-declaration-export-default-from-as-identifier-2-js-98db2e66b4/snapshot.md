@@ -14,7 +14,7 @@ Program[0,27] sourceType="module"
       arguments: Identifier[21,24] name="bar"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 export default from(bar);

@@ -13,7 +13,7 @@ Document[0,59]
     childNodes: Text[52,55] value="&a;"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY a "&b;"><!ENTITY b "&a;">]><r>&a;</r>

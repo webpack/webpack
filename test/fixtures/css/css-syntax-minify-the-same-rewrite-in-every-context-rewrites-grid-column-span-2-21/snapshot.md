@@ -19,7 +19,23 @@ Stylesheet[0,33]
         value[2]: Number[30,31] value=3 integer value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+0% {
+grid-column: 1/3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes k{0%{grid-column:1/3}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @keyframes k{0%{grid-column:1/3}}

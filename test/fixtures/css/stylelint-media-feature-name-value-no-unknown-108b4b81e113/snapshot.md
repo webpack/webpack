@@ -17,3 +17,10 @@ Stylesheet[0,24]
       value[3]: Ident[15,20] value="--foo"
     prelude[2]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (color: --foo) {
+}
+```

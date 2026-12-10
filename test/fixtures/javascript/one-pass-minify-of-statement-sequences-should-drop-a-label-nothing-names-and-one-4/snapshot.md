@@ -39,6 +39,20 @@ Program[0,81] sourceType="module"
             arguments: Identifier[78,79] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+L: for (var i = 0; i < 3; i++) {
+switch (i) {
+case 1:
+continue L;
+case 2:
+break L;
+}
+console.log(i);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

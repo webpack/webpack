@@ -83,6 +83,17 @@ Program[0,398] sourceType="module"
         property: Identifier[389,395] name="global"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(/a/g.global, /a/i.ignoreCase, /a/m.multiline, /a/.global);
+console.log(/a/g["global"], !/a/.global, /a/g.global ? 1 : 2);
+console.log(/a/g.global.toString(), typeof /a/i.ignoreCase);
+console.log(/a/y.sticky, /a/g.flags);
+var re = /a/g;
+console.log(re.global);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

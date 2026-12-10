@@ -13,3 +13,10 @@ Stylesheet[0,14]
     prelude[1]: SimpleBlock[7,12] value="("
       value: Ident[8,11] value="foo"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo) {
+}
+```

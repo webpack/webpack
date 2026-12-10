@@ -17,6 +17,14 @@ Stylesheet[0,25]
         value[2]: Ident[19,23] value="size"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc-size(auto,size);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

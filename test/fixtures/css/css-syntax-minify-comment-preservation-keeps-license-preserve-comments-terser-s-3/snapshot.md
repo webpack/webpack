@@ -14,6 +14,14 @@ Stylesheet[14,20]
       value: Number[18,19] value=1 integer value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/* @LICENSE */a {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

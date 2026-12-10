@@ -19,6 +19,14 @@ Stylesheet[0,114]
       value[4]: String[82,111] value="footer footer footer header" value[83,110]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-areas: "header header header header" "main main . sidebar" "footer footer footer header";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

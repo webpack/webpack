@@ -36,6 +36,16 @@ Program[0,115] sourceType="module"
       arguments: Literal[111,112] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function countTo(limit) {
+var index = 0;
+outer: for (;index < limit; index++) console.log(index);
+}
+countTo(3);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

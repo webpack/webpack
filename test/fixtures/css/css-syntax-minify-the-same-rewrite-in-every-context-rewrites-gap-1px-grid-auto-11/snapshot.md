@@ -26,7 +26,24 @@ Stylesheet[0,49]
         value[2]: Ident[43,47] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@media (width>=600px) {
+gap: 1px;
+grid: auto/auto;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{@media (width>=600px){gap:1px;grid:auto/auto}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{@media (width>=600px){gap:1px;grid:auto/auto}}

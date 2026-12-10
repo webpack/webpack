@@ -23,6 +23,16 @@ Stylesheet[0,57]
       value: Number[53,54] value=0 integer value[53,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+margin: 10dvw 10dvw;
+margin: 10vw 10vw;
+padding: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

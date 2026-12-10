@@ -15,6 +15,14 @@ Stylesheet[0,33]
       value: Ident[13,30] value="-moz-inline-stack"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: -moz-inline-stack;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

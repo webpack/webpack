@@ -27,7 +27,7 @@ Program[0,57] sourceType="script"
               init: Identifier[51,52] name="q"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:22)

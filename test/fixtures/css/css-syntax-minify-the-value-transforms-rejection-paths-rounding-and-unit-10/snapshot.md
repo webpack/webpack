@@ -20,6 +20,16 @@ Stylesheet[0,33]
         value: Dimension[27,31] name="px" value=16 integer name[29,31] value[27,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (width:16px) {
+a {
+x: 16px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

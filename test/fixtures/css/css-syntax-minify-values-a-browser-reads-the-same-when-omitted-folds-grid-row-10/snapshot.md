@@ -24,6 +24,14 @@ Stylesheet[0,33]
       value[10]: Number[31,32] value=3 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-area: span a/span 2/auto/3;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

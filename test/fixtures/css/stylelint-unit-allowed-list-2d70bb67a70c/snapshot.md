@@ -20,6 +20,14 @@ Stylesheet[0,29]
         value[4]: Percentage[23,26] value=10 integer value[23,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(10px + 10%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

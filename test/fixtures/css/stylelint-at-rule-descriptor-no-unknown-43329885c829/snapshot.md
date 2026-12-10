@@ -18,6 +18,16 @@ Stylesheet[0,50]
         value: Number[44,45] value=1 integer value[44,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-feature-values foo {
+@styleset {
+bar: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

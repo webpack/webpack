@@ -18,3 +18,11 @@ Stylesheet[0,6]
 ```
 warning[5,6]:unexpected-right-curly-bracket error[6,6]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: ;
+}
+```

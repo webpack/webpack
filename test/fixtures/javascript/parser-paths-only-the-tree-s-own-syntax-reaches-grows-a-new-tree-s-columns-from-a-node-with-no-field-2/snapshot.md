@@ -12,7 +12,7 @@ Program[0,4] sourceType="module"
     expression: ThisExpression[0,4]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 this;

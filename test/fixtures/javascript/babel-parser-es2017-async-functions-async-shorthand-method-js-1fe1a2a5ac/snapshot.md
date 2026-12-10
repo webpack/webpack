@@ -20,6 +20,12 @@ Program[0,41] sourceType="module"
           body: BlockStatement[35,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({async get() {}, async set() {}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

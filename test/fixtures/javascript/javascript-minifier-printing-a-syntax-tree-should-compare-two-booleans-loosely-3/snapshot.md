@@ -24,6 +24,14 @@ Program[0,46] sourceType="module"
               argument: Identifier[43,44] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ x instanceof g === !y ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

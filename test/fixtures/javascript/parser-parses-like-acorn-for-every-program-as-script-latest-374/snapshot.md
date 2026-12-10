@@ -14,7 +14,7 @@ Program[0,8] sourceType="script"
       right: Literal[4,8] value="9" raw="'\\9'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid escape sequence (1:6)

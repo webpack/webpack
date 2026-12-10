@@ -25,6 +25,13 @@ Program[0,35] sourceType="module"
         value: Identifier[30,31] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const a = 1;
+({a: a, b: a, [a]: a});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

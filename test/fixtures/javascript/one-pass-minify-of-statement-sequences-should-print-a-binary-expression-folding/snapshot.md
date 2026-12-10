@@ -111,6 +111,13 @@ Program[0,203] sourceType="module"
           right: Literal[200,201] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 2;
+console.log(123456789 / 0, 2 / 0, 3 / 0 * 2, -1e300 * 1e10, 1 * "a", "a" * 2 + 1, a / (2 / 0), a - -2 / 0, -(2 / 0), (2 / 0).toLocaleString(), 2 ** 2e3, a ** (2 / 0), f() / 0, a / (3 / 0 * 2), a - -3 / 0 * 2, -(3 / 0 * 2), (3 / 0 * 2).toLocaleString(), a ** (3 / 0 * 2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,7 +24,28 @@ Stylesheet[0,92]
         value[4]: Ident[87,90] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(red,blue);
+background-image: linear-gradient(to right,red);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(90deg,red)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 140","firefox 140","safari 26.2"]}}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(90deg,red)}
+```
+
+## prints {"mode":"minify","dropOverriddenDeclarations":true}: code
 
 ```
 a{background-image:linear-gradient(red,blue);background-image:linear-gradient(90deg,red)}

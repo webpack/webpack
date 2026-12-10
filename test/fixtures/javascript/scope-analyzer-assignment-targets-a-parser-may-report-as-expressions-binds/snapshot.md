@@ -16,6 +16,12 @@ Program[0,10] sourceType="module"
       right: Identifier[8,9] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[[a]] = b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

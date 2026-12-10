@@ -28,6 +28,15 @@ Program[0,46] sourceType="module"
             property: Literal[42,43] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function w3() {
+const a = [ 1, 2 ];
+f(a[0], a[1]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

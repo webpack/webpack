@@ -14,6 +14,14 @@ Stylesheet[0,22]
       value: Ident[18,21] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+#u-m\00002b  {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

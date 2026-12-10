@@ -22,6 +22,12 @@ Document[0,0]
 warning[19,20]:invalid-first-character-of-tag-name warning[43,44]:invalid-first-character-of-tag-name
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><p><%= a %> &lt;%= b %&gt; &lt;</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,16 @@ Stylesheet[0,75]
       value: Ident[71,74] value="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-rows: 1px;
+grid-template-columns: 2px;
+grid-template-areas: foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

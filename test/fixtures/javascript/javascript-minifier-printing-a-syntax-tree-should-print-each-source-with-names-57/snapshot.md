@@ -78,6 +78,21 @@ Program[0,141] sourceType="module"
         alternate: Identifier[139,140] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(a = b).c;
+-(a = b);
+(a = b) ? c : d;
+({a} = b);
+f(a, ([b] = c));
+f([b] = c);
+a + (b = c);
+(a ? b : c).d;
+(a ? b : c) ? d : e;
+a = b ? c : d;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

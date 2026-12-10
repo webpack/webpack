@@ -64,6 +64,24 @@ Program[0,276] sourceType="module"
             argument: Identifier[266,270] name="list"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+function unusedHelper(a, b) {
+return a + b;
+}
+sink(function outer() {
+let list = [ 1, 2, 3 ].map(value => value + 1);
+if (list.length > 0) {
+console.log(list);
+} else {
+console.log("empty");
+}
+return list;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,14 @@ Document[0,163]
     childNodes[2]: Text[155,156] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+    <path d="M 10 50 h 10 v 0" stroke="#00f" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -29,6 +29,17 @@ Program[0,73] sourceType="module"
         expression: Literal[66,69] raw="/=/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+a ? b : yield () => {};
+/=/;
+a ? b : yield;
+/=/;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -51,6 +51,19 @@ Program[0,155] sourceType="module"
           body: BlockStatement[151,153]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function h() {
+var m = Math, w = window, j = JSON.parse, u = undeclaredThing, k = JSON[x], q = JSON?.p;
+}
+function t() {
+try {
+var m = Math;
+} catch (e) {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

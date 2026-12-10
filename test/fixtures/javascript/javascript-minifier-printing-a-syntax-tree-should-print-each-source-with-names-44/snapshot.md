@@ -36,6 +36,18 @@ Program[0,132] sourceType="module"
           property: Literal[128,129] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function h() {
+return a || b;
+return a = 1;
+return a.b.c();
+return a, b;
+return a[0];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

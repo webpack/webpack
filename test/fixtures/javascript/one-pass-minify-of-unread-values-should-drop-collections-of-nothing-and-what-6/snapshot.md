@@ -14,7 +14,7 @@ Program[0,10] sourceType="module"
       arguments: Identifier[8,9] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 new Set(a);

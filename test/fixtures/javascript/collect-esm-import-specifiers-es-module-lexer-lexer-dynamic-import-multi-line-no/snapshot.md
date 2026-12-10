@@ -14,7 +14,7 @@ Program[0,18] sourceType="module"
         quasis: TemplateElement[8,16] value={"raw":"./a\nb.js","cooked":"./a\nb.js"} tail
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(`./a\nb.js`);

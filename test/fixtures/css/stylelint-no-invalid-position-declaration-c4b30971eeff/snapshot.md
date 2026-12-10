@@ -24,6 +24,16 @@ Stylesheet[0,75]
         value: Ident[63,69] value="pretty"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@mixin --foo() {
+@supports (text-wrap: pretty) {
+text-wrap: pretty;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

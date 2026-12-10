@@ -15,6 +15,14 @@ Stylesheet[0,18]
         value: Hash[12,16] value="foo" id name[13,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: ElemenT(#foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

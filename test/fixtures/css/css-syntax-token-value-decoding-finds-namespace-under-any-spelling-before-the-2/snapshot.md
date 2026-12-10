@@ -14,6 +14,13 @@ Stylesheet[0,15]
     prelude[1]: Ident[12,13] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@\:x;@media x {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,14]
         value: Number[9,12] value=0.5 value[9,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: acos(0.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

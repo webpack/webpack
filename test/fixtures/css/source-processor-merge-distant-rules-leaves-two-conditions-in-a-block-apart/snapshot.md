@@ -34,7 +34,33 @@ Stylesheet[0,78]
           value: Dimension[72,75] name="px" value=2 integer name[73,75] value[72,73]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer w {
+@media print {
+.b {
+margin: 0;
+}
+}
+.c {
+margin: 1px;
+}
+@media print {
+.d {
+margin: 2px;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer w{@media print{.b{margin:0}}.c{margin:1px}@media print{.d{margin:2px}}}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 @layer w{@media print{.b{margin:0}}.c{margin:1px}@media print{.d{margin:2px}}}

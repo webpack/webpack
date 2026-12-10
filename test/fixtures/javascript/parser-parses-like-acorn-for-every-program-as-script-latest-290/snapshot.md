@@ -30,7 +30,7 @@ Program[0,40] sourceType="module"
 warning[20,26]:delete-private-field
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Private fields can not be deleted (1:20)

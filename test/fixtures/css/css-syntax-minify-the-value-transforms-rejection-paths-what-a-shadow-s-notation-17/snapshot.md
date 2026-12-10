@@ -24,6 +24,14 @@ Stylesheet[0,29]
       value[10]: String[25,28] value="a" value[26,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: 0 0 0 0 red,"a";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

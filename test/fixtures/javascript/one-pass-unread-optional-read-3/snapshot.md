@@ -77,6 +77,24 @@ Program[0,226] sourceType="module"
       arguments[1]: Identifier[218,223] name="count"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+var count = 0;
+var literal = {get b() {
+log.push("literal getter");
+}};
+literal?.b;
+(count++, {})?.d;
+function make() {
+log.push("make");
+return {a: {}};
+}
+make()?.a?.b;
+console.log(log.join(), count);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

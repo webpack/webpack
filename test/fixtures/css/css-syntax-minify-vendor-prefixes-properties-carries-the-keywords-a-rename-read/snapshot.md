@@ -20,6 +20,17 @@ Stylesheet[0,102]
       value: Ident[88,101] value="space-between"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+align-items: flex-start;
+align-self: flex-end;
+justify-content: space-around;
+align-content: space-between;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

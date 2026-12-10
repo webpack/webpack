@@ -23,7 +23,7 @@ Program[0,17] sourceType="module"
 warning[7,8]:param-dupe
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Argument name clash (1:7)

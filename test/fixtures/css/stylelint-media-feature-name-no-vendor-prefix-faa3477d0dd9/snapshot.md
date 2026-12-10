@@ -17,3 +17,10 @@ Stylesheet[0,37]
       value[3]: Dimension[28,33] name="dpi" value=96 integer name[30,33] value[28,30]
     prelude[2]: Whitespace[34,35] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (-ms-min-resolution: 96dpi) {
+}
+```

@@ -20,7 +20,7 @@ Document[0,0]
 warning[6,7]:missing-semicolon-after-character-reference warning[0,7]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 aAg

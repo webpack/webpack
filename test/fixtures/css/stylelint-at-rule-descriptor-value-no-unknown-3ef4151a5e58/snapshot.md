@@ -15,6 +15,14 @@ Stylesheet[0,39]
         value: Ident[30,35] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-weight: var(--foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

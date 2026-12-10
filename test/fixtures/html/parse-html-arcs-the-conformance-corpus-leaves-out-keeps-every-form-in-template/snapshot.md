@@ -21,12 +21,6 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,13]:unexpected-form-in-table warning[13,19]:unexpected-form-in-table warning[19,19]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<table><form></form></table>
-```
-
 ## parses {"options":{"fragmentContext":"template"}}: tree
 
 ```
@@ -41,4 +35,10 @@ Document[0,0]
 
 ```
 warning[7,13]:unexpected-form-in-table warning[13,19]:unexpected-form-in-table
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<table><form></form></table>
 ```

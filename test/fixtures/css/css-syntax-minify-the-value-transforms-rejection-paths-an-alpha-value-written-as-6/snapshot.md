@@ -14,6 +14,14 @@ Stylesheet[0,30]
       value: Percentage[24,29] value=12.5 value[24,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+shape-image-threshold: 12.5%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

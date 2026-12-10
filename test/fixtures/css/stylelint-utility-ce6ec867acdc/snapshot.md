@@ -30,3 +30,16 @@ Stylesheet[0,73]
       prelude[0]: Ident[64,65] value="c"
       prelude[1]: Whitespace[65,66] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+}@media print {
+b {
+}
+}@media (min-width: 900px) {
+c {
+}
+}
+```

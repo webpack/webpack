@@ -12,3 +12,9 @@ Stylesheet[0,27]
     prelude[0]: Whitespace[8,9] value=" "
     prelude[1]: String[9,26] value="not-an-encoding" value[10,25]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@charset "not-an-encoding";
+```

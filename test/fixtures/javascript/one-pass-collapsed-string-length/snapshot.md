@@ -113,6 +113,38 @@ Program[0,542] sourceType="module"
       arguments[6]: Identifier[535,539] name="seen"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function plain() {
+var s = "abc";
+return s.length;
+}
+function added() {
+var s = "abc";
+return s.length + 1;
+}
+function tested() {
+var s = "abc";
+return s.length > 2 ? "y" : "n";
+}
+function after() {
+var s = "abc";
+seen.push(1);
+return s.length;
+}
+function passed(a) {
+var s = a;
+return s.length;
+}
+function number() {
+var s = 1;
+return s.length;
+}
+var seen = [];
+console.log(plain(), added(), tested(), after(), passed(seen), number(), seen);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

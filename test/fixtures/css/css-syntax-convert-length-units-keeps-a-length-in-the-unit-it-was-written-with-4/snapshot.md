@@ -14,6 +14,14 @@ Stylesheet[0,13]
       value: Dimension[8,12] name="mm" value=10 integer name[10,12] value[8,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 10mm;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ a{width:10mm}
 
 ```
 a{width:1cm}
+```
+
+## prints {"mode":"minify","convertLengthUnits":false}: code
+
+```
+a{width:10mm}
 ```

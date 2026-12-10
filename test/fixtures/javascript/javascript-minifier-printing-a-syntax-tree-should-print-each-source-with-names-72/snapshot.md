@@ -55,6 +55,34 @@ Program[0,161] sourceType="module"
       body: ReturnStatement[152,159]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+a;
+} catch {
+b;
+}
+try {
+a;
+} catch (e) {
+b;
+} finally {
+c;
+}
+try {
+a;
+} finally {
+b;
+}
+try {} catch ({a, b: c}) {}
+debugger;
+throw a;
+function f() {
+return;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

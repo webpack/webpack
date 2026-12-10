@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: Ident[19,22] value="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-box-trim: foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

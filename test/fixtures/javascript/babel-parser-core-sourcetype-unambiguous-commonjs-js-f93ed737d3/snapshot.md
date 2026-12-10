@@ -16,6 +16,12 @@ Program[0,26] sourceType="module"
         arguments: Literal[18,23] value="foo" raw="\"foo\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var foo = require("foo");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

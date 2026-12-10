@@ -25,6 +25,15 @@ Program[0,35] sourceType="module"
             argument: Identifier[32,33] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(() => {
+if (s) a(); else b();
+return x;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

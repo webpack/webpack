@@ -18,7 +18,7 @@ Stylesheet[0,18]
     prelude[6]: Whitespace[16,17] value=" "
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @layer foo . bar;

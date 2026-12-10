@@ -53,6 +53,12 @@ Program[0,127] sourceType="module"
           value: Literal[120,124] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {a: a, b: 1, [c]: 2, d() {}, get e() {}, set e(v) {}, async f() {}, * g() {}, async* h() {}, ...spread, __proto__: null};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,21]
       value: Dimension[4,20] name="n-12345678" value=123456 integer name[10,20] value[4,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 123456n-12345678;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

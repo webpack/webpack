@@ -12,3 +12,9 @@ Stylesheet[0,24]
     prelude[0]: Whitespace[8,9] value=" "
     prelude[1]: String[9,23] value="windows-1252" value[10,22]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@charset "windows-1252";
+```

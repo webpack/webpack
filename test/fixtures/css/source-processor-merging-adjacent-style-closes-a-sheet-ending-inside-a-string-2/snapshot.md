@@ -24,6 +24,17 @@ Stylesheet[0,27]
 warning[12,13]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: "x
+;
+}b {
+color: #00f;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

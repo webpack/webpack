@@ -27,7 +27,23 @@ Stylesheet[0,65]
         value: Number[62,63] value=1 integer value[62,63]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (-webkit-mask-image:none) and (mask-image:none) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(-webkit-mask-image:none) and (mask-image:none){a{x:1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @supports(-webkit-mask-image:none) and (mask-image:none){a{x:1}}

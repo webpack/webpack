@@ -23,6 +23,14 @@ Program[0,34] sourceType="module"
             body: BlockStatement[29,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class C {
+[r(() => eval("C"))]() {}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

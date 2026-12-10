@@ -21,7 +21,7 @@ Program[0,36] sourceType="module"
 warning[9,15]:unexpected-reserved-word warning[9,15]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'static' is reserved (1:9)

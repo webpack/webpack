@@ -17,6 +17,15 @@ Program[0,50] sourceType="module"
           callee: Identifier[41,46] name="bingo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (answer) {
+case 42:
+bingo();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

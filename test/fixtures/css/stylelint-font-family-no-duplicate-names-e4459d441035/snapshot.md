@@ -21,6 +21,14 @@ Stylesheet[0,61]
       value[6]: Ident[51,60] value="monospace"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+pre {
+font-family: "Roberto Mono", "Roberto Mono", monospace;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

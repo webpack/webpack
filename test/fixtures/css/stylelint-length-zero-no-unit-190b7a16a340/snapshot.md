@@ -21,3 +21,10 @@ Stylesheet[0,44]
       value[3]: Dimension[34,39] name="dpcm" value=0 integer name[35,39] value[34,35]
     prelude[6]: Whitespace[40,41] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media print and (min-resolution: 0dpcm) {
+}
+```

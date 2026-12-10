@@ -15,6 +15,14 @@ Stylesheet[0,15]
         value: Dimension[8,13] name="deg" value=45 integer name[10,13] value[8,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: cos(45deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Stylesheet[0,37]
       value: Ident[29,34] value="BLOCK"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input[type=block] {
+display: BLOCK;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

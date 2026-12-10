@@ -37,6 +37,15 @@ Program[0,94] sourceType="module"
           elements[10]: Identifier[90,91] name="n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+const t = true, u = false, n = null;
+return [ t, t, t, u, u, u, !t, n, n, n, n ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

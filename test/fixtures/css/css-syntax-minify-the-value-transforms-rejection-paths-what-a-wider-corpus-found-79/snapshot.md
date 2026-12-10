@@ -17,6 +17,14 @@ Stylesheet[0,26]
         value[2]: Number[22,24] value=14 integer value[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+line-height: calc(20/14);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

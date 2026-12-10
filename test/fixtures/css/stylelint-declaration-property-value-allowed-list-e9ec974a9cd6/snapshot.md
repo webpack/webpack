@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: Ident[18,24] value="nowrap"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+div {
+whitespace: nowrap;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,6 +25,12 @@ Document[0,176]
         childNodes: Text[155,158] value="447"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 14"><g id="g447"><rect x="0" y="0" width="4" height="14" /><text x="1" y="13">447</text></g></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

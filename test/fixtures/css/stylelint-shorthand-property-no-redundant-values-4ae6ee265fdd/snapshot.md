@@ -21,6 +21,14 @@ Stylesheet[0,68]
       value[6]: Ident[54,65] value="tRaNsPaReNt"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-color: tRaNsPaReNt tRaNsPaReNt tRaNsPaReNt tRaNsPaReNt;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

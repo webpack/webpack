@@ -17,3 +17,10 @@ Stylesheet[0,22]
       value[3]: Percentage[15,18] value=10 integer value[15,17]
     prelude[2]: Whitespace[19,20] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (hover: 10%) {
+}
+```

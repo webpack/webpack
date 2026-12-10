@@ -20,6 +20,14 @@ Stylesheet[0,34]
         value[4]: Number[28,31] value=200 integer value[28,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: lch(0.5629 19.86 200);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

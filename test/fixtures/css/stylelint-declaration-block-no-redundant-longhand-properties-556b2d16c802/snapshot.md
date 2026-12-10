@@ -21,6 +21,17 @@ Stylesheet[0,129]
       value: Dimension[123,126] name="em" value=4 integer name[124,126] value[123,124]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-top-left-radius: 1em;
+border-top-right-radius: 2em;
+border-bottom-right-radius: 3em;
+border-bottom-left-radius: 4em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

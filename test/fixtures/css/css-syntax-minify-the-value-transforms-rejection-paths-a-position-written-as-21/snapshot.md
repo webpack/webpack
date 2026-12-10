@@ -18,6 +18,14 @@ Stylesheet[0,33]
       value[4]: Dimension[28,32] name="px" value=10 integer name[30,32] value[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform-origin: left top 10px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

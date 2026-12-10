@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,18]:unexpected-start-tag-implies-table-voodoo warning[18,19]:unexpected-character-implies-table-voodoo warning[19,20]:unexpected-character-implies-table-voodoo warning[20,21]:unexpected-character-implies-table-voodoo warning[21,22]:unexpected-character-implies-table-voodoo warning[22,23]:unexpected-character-implies-table-voodoo warning[23,24]:unexpected-character-implies-table-voodoo warning[24,25]:unexpected-character-implies-table-voodoo warning[25,26]:unexpected-character-implies-table-voodoo warning[26,27]:unexpected-character-implies-table-voodoo warning[27,28]:unexpected-character-implies-table-voodoo warning[28,28]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <table><plaintext>a&amp;b<p>

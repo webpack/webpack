@@ -22,6 +22,14 @@ Program[0,40] sourceType="module"
       arguments: Literal[24,39] value="a long string" raw="\"a long string\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(a) {
+g(a, a, a);
+})("a long string");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

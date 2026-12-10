@@ -18,6 +18,14 @@ Stylesheet[0,41]
       value[4]: Ident[29,40] value="padding-box"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: red content-box padding-box;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,14 @@ Program[0,23] sourceType="module"
       id: Identifier[22,23] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x;
+typeof y < "u" && y;
+let y;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

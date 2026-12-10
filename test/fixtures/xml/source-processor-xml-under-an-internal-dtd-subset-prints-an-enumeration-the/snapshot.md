@@ -12,7 +12,7 @@ Document[0,37]
   childNodes[1]: Element[33,37] name="d" selfClosing name[34,35] content[37,37] startTag[33,37]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE d [<!ATTLIST d a (x|y]><d/>

@@ -19,3 +19,10 @@ Stylesheet[0,23]
     prelude[7]: Ident[17,20] value="tty"
     prelude[8]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media tty, all, tty {
+}
+```

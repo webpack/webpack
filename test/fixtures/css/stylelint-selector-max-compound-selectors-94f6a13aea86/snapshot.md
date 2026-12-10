@@ -35,6 +35,17 @@ Stylesheet[0,49]
         prelude[4]: Whitespace[42,43] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+@nest .b:not(:hover, :focus) & {
+& .c {
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,7 @@ undefined
 error[6,7]:invalid-digit
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Expected number in radix 8 (1:6)

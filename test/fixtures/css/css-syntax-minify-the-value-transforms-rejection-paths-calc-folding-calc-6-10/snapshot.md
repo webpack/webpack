@@ -24,6 +24,14 @@ Stylesheet[0,28]
         value[2]: Dimension[23,26] name="em" value=1 integer name[24,26] value[23,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc((6/10 - .375)*1em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -37,6 +37,20 @@ Program[0,188] sourceType="module"
           argument: Identifier[181,184] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default function runSecondChunkUpdate() {
+const log = [];
+(function() {
+let secondChunkUpdate = 1;
+secondChunkUpdate++;
+log.push("second-chunk-ran");
+})();
+return log;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

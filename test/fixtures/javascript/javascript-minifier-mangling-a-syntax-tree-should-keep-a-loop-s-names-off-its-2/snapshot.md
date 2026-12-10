@@ -35,6 +35,18 @@ Program[0,83] sourceType="module"
         argument: Identifier[80,81] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, list) {
+a = g(a);
+if (list) {
+for (const s of list) h(s);
+}
+return a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

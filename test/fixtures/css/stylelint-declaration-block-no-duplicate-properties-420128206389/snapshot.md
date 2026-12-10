@@ -21,6 +21,15 @@ Stylesheet[0,87]
       value[2]: Ident[73,84] value="transparent"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+scrollbar-color: rebeccapurple green;
+scrollbar-color: rebeccapurple transparent;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

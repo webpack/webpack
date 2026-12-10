@@ -17,6 +17,14 @@ Program[0,112] sourceType="module"
             body: BlockStatement[78,89]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+static * f() {}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

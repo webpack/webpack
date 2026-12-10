@@ -16,7 +16,7 @@ Program[0,25] sourceType="module"
           property: Identifier[14,21] name="resolve"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 await Promise.resolve();

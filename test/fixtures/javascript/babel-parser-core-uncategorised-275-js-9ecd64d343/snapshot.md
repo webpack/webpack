@@ -15,6 +15,12 @@ Program[0,26] sourceType="module"
         value: Literal[17,24] value="Error" raw="\"Error\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+throw {message: "Error"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

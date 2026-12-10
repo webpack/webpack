@@ -16,6 +16,12 @@ Document[0,69]
     attributes[4]: Attribute[44,61] name="stroke-opacity" name[44,58] value[60,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg a="" fill-opacity="" stroke="" fill="" stroke-opacity=""></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

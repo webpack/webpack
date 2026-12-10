@@ -24,7 +24,23 @@ Stylesheet[0,54]
             value[4]: Percentage[48,50] value=0 integer value[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer base {
+.a {
+transform: translateX(calc(1rem - 0%));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer base{.a{transform:translate(1rem)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @layer base{.a{transform:translate(1rem)}}

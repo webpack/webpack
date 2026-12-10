@@ -33,6 +33,20 @@ Stylesheet[0,52]
             value: Ident[42,46] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+& > b {
+& > c {
+@media print {
+color: pink;
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

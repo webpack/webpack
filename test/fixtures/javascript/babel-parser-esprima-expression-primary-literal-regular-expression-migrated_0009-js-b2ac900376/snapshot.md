@@ -14,6 +14,12 @@ Program[0,17] sourceType="module"
       init: Literal[8,17] raw="/[P QR]/i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = /[P QR]/i;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

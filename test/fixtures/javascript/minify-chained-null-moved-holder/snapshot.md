@@ -56,6 +56,16 @@ Program[0,187] sourceType="module"
         arguments: ObjectExpression[181,183]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function chained(target) {
+var value = target.x, member = value != null ? value.y : void 0;
+return member;
+}
+console.log(chained({x: {y: 1}}), chained({x: null}), chained({}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

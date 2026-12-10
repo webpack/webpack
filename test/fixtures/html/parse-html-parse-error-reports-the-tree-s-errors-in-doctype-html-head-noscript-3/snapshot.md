@@ -21,6 +21,12 @@ Document[0,0]
 warning[31,31]:eof-in-head-noscript
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><head><noscript></noscript></head>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

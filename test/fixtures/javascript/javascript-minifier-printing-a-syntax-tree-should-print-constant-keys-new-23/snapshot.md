@@ -52,6 +52,29 @@ Program[0,107] sourceType="module"
                         argument: Literal[99,100] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+class K {
+a() {
+return 1;
+}
+get b() {
+return 2;
+}
+static c() {
+return 3;
+}
+}
+g(K, {m() {
+return 4;
+}, get n() {
+return 5;
+}});
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

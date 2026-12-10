@@ -29,6 +29,24 @@ Stylesheet[0,87]
         value: Ident[81,85] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+h1 {
+color: red;
+background: blue;
+}
+h3 {
+color: #00f;
+}
+h2 {
+color: red;
+background: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

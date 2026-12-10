@@ -18,6 +18,12 @@ Program[0,20] sourceType="module"
           right: Identifier[14,15] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import(`a${b / c}d`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

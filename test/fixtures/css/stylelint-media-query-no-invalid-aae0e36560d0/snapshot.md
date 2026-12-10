@@ -17,3 +17,10 @@ Stylesheet[0,40]
       value[3]: Function[19,36] name="getDefaultWidth" name[19,34]
     prelude[2]: Whitespace[37,38] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: getDefaultWidth()) {
+}
+```

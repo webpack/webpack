@@ -18,6 +18,15 @@ Stylesheet[0,35]
       value: Number[31,32] value=0 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+bar: 0;
+baz: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

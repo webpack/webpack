@@ -18,6 +18,16 @@ Stylesheet[0,65]
       value: Hash[55,64] value="12345678" name[56,64]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+outline-width: 3px;
+outline-style: dashed;
+outline-color: #12345678;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,7 @@ undefined
 error[4,12]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'function' (2:0)

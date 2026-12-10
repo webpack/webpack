@@ -28,6 +28,21 @@ Program[0,80] sourceType="module"
         alternate: BreakStatement[74,79]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) {
+if (x) break; else {
+function f() {}
+}
+}
+for (;;) {
+if (y) {
+function g() {}
+} else break;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

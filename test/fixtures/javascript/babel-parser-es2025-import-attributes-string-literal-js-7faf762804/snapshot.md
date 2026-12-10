@@ -25,6 +25,13 @@ Program[0,98] sourceType="module"
       value: Literal[90,95] value="for" raw="\"for\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import foo from "foo.json"with{for: "for"};
+export { foo } from "foo.json"with{for: "for"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

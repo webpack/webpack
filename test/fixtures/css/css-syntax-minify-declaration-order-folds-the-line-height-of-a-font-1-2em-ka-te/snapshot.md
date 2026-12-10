@@ -24,7 +24,22 @@ Stylesheet[0,56]
       value: Number[52,55] value=1.2 value[52,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 1.2em KaTeX_Main,Times New Roman;
+line-height: 1.2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:1.2em/1.2 KaTeX_Main,Times New Roman}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:1.2em/1.2 KaTeX_Main,Times New Roman}

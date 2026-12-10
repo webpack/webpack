@@ -28,6 +28,18 @@ Stylesheet[0,50]
           value: Number[42,43] value=0 integer value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+&:hover, &:--custom-pseudo {
+b {
+top: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

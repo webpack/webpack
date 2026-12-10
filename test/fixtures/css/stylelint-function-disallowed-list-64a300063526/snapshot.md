@@ -16,6 +16,14 @@ Stylesheet[0,30]
         value: Ident[24,26] value="a1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: matrix3d(a1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

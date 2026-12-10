@@ -16,7 +16,7 @@ undefined
 warning[11,20]:unexpected-reserved-word error[21,22]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'interface' is reserved (2:2)

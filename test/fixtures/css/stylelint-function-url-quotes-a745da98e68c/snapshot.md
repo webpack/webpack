@@ -14,6 +14,12 @@ Stylesheet[0,36]
       value: String[14,34] value="http://www.w3.org/" value[15,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@document url('http://www.w3.org/');
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

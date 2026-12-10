@@ -55,12 +55,6 @@ Stylesheet[0,352]
       value: Url[337,349] value="img.png" value[341,348]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-body{background:url(https://example\2f4a8f.com\image.png)}--element name.class name#_id{background:url("https://example.com/some url \"with\" 'spaces'.png")url('https://example.com/\'"quotes"\'.png')}div{a200:-webkit-image-set("img.png"1x);a201:url(img.png);color:red;a202:url(img.png)}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -80,4 +74,10 @@ a201: url("img.png");
 color: red;
 a202: url(img.png);
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+body{background:url(https://example\2f4a8f.com\image.png)}--element name.class name#_id{background:url("https://example.com/some url \"with\" 'spaces'.png")url('https://example.com/\'"quotes"\'.png')}div{a200:-webkit-image-set("img.png"1x);a201:url(img.png);color:red;a202:url(img.png)}
 ```

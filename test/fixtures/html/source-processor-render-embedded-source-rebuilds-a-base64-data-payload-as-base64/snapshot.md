@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,56]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <a href="data:application/json;base64,eyAiYSIgOiAxIH0=">x</a>

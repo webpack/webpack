@@ -22,7 +22,7 @@ Program[0,32] sourceType="script"
       right: Literal[25,31] value="\u00008a" raw="'\\08a'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Octal literal in strict mode (1:5)

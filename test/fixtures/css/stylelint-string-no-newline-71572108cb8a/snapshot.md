@@ -23,6 +23,13 @@ Stylesheet[0,19]
 warning[12,13]:newline-in-string error[19,19]:eof-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import 'foo
+ .css';';
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

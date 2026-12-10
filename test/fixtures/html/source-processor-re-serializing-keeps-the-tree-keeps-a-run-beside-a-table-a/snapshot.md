@@ -27,7 +27,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,14]:unexpected-start-tag-implies-table-voodoo warning[38,42]:unexpected-start-tag-implies-table-voodoo warning[38,42]:unexpected-start-tag warning[42,47]:unexpected-start-tag-implies-table-voodoo warning[42,47]:unexpected-start-tag warning[47,47]:eof-in-template warning[47,47]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <table><mtext><template><table><tfoot><rt><rtc>

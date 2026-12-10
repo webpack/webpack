@@ -16,6 +16,14 @@ Stylesheet[0,28]
       value[2]: Ident[23,27] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-size: auto auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

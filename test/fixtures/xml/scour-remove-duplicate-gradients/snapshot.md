@@ -121,6 +121,34 @@ Document[0,1387]
     childNodes[22]: Text[1379,1380] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+		<stop offset="0" stop-color="red"/>
+		<stop offset="1" stop-color="blue"/>
+	</linearGradient>
+	<linearGradient id='g2' x1='0' y1='0' x2='1' y2='1'>
+		<stop offset='0' stop-color='red'/>
+		<stop offset='1' stop-color='blue'/>
+	</linearGradient>
+	<radialGradient xlink:href="#g1" id="g3" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1, 0, 0, 0.481529, -718.417, 98.7046)" cx="323.75433" cy="209.73672" fx="323.75433" fy="209.73672" r="6.2794499"/>
+	<radialGradient xlink:href="#g2" id="g4" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1, 0, 0, 0.481529, -718.417, 98.7046)" cx="323.75433" cy="209.73672" fx="323.75433" fy="209.73672" r="6.2794499"/>
+	<linearGradient id='g5' x1='0' y1='0' x2='1' y2='1'>
+		<stop offset='0' stop-color='red'/>
+		<stop offset='1' stop-color='blue'/>
+	</linearGradient>
+	
+	<rect id="r1" fill="url(#g1)" width="100" height="100"/>
+	<rect id="r2" stroke="url('#g2')" width="100" height="100"/>
+	<rect id="r3" stroke="url(#g3)" width="100" height="100"/>
+	<rect id="r4" fill='url("#g4")' width="100" height="100"/>
+	<rect id="r5" fill="url(#g5)" width="100" height="100"/>
+	<rect id="r6" fill="url(#g5) #fff" width="100" height="100"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -153,4 +181,32 @@ Document[0,1387]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><linearGradient id="g1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient><linearGradient id="g2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient><radialGradient id="g3" cx="323.75433" cy="209.73672" fx="323.75433" fy="209.73672" gradientTransform="matrix(1 0 0 .481529 -718.417 98.7046)" gradientUnits="userSpaceOnUse" r="6.2794499" xlink:href="#g1"/><radialGradient id="g4" cx="323.75433" cy="209.73672" fx="323.75433" fy="209.73672" gradientTransform="matrix(1 0 0 .481529 -718.417 98.7046)" gradientUnits="userSpaceOnUse" r="6.2794499" xlink:href="#g2"/><linearGradient id="g5" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="blue"/></linearGradient><path id="r1" d="M0 0h100v100H0z" fill="url(#g1)"/><rect id="r2" height="100" stroke="url('#g2')" width="100"/><rect id="r3" height="100" stroke="url(#g3)" width="100"/><path id="r4" d="M0 0h100v100H0z" fill='url("#g4")'/><path id="r5" d="M0 0h100v100H0z" fill="url(#g5)"/><path id="r6" d="M0 0h100v100H0z" fill="url(#g5) #fff"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+		<stop offset="0" stop-color="red"/>
+		<stop offset="1" stop-color="blue"/>
+	</linearGradient>
+	<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+		<stop offset="0" stop-color="red"/>
+		<stop offset="1" stop-color="blue"/>
+	</linearGradient>
+	<radialGradient xlink:href="#g1" id="g3" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1, 0, 0, 0.481529, -718.417, 98.7046)" cx="323.75433" cy="209.73672" fx="323.75433" fy="209.73672" r="6.2794499"/>
+	<radialGradient xlink:href="#g2" id="g4" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1, 0, 0, 0.481529, -718.417, 98.7046)" cx="323.75433" cy="209.73672" fx="323.75433" fy="209.73672" r="6.2794499"/>
+	<linearGradient id="g5" x1="0" y1="0" x2="1" y2="1">
+		<stop offset="0" stop-color="red"/>
+		<stop offset="1" stop-color="blue"/>
+	</linearGradient>
+	
+	<rect id="r1" fill="url(#g1)" width="100" height="100"/>
+	<rect id="r2" stroke="url('#g2')" width="100" height="100"/>
+	<rect id="r3" stroke="url(#g3)" width="100" height="100"/>
+	<rect id="r4" fill='url("#g4")' width="100" height="100"/>
+	<rect id="r5" fill="url(#g5)" width="100" height="100"/>
+	<rect id="r6" fill="url(#g5) #fff" width="100" height="100"/>
+</svg>
 ```

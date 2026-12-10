@@ -39,6 +39,27 @@ Stylesheet[0,41]
           value: Number[37,38] value=1 integer value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+.b {
+.c {
+d: 1;
+}
+}
+}.z {
+t: 1;
+}.a {
+w: 2;
+.b {
+.c {
+d: 1;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

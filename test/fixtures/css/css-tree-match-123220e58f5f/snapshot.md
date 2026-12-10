@@ -14,6 +14,14 @@ Stylesheet[0,11]
       value: Dimension[4,10] name="svmax" value=1 integer name[5,10] value[4,5]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 1svmax;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,3 +15,10 @@ Stylesheet[0,15]
     prelude[3]: Function[7,12] name="not" name[7,10]
     prelude[4]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:not():not() {
+}
+```

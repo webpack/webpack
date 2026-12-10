@@ -16,6 +16,14 @@ Stylesheet[0,16]
       value[2]: Number[10,15] value=-2345 integer value[10,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: U+1234-2345;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

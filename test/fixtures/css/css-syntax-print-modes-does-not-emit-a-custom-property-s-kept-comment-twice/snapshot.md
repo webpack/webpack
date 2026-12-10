@@ -23,12 +23,6 @@ Stylesheet[0,35]
       value: Ident[31,34] value="red"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-.a{--x:1px /*!k*/ 2px}.b{color:red}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -37,4 +31,10 @@ Stylesheet[0,35]
 }.b {
 color: red;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.a{--x:1px /*!k*/ 2px}.b{color:red}
 ```

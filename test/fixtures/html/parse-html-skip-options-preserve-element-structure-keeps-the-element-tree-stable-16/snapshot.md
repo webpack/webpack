@@ -22,12 +22,6 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<svg>cdata text<rect/></svg>
-```
-
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
@@ -70,4 +64,10 @@ Document[0,0]
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,40] name="svg" svg name[1,4] content[5,34] startTag[0,5] endTag[34,40]
         childNodes: Element[27,34] name="rect" svg name[28,32] content[34,34] startTag[27,34]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<svg>cdata text<rect/></svg>
 ```

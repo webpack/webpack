@@ -29,6 +29,13 @@ Program[0,55] sourceType="module"
           value: Literal[52,53] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const prop = "_foo", x = "FOO";
+console.log({[prop]: 1, [x]: 2});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[8,20]
       value: Ident[16,19] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! k */a {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ Stylesheet[8,20]
 
 ```
 Comment[0,8] source="/*! k */"
+```
+
+## prints {"mode":"minify","visit":{"types":["Comment"],"fields":["source"],"exit":false}}: code
+
+```
+/*! k */a{color:red}
 ```

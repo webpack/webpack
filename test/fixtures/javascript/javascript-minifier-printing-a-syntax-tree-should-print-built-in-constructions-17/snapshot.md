@@ -75,6 +75,19 @@ Program[0,105] sourceType="module"
       right: Identifier[104,105] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(a(), b) + c;
+(a(), b, c) + d;
+(a(), b) || c;
+(a(), b.c) && d;
+(a(), b) + c + d;
+((a(), b) || c) && d;
+(a(), b) * c + d;
+(a(), b) instanceof c;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

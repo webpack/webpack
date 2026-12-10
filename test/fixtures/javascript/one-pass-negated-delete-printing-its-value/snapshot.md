@@ -36,6 +36,16 @@ Program[0,96] sourceType="module"
       arguments: Literal[92,93] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function run(a) {
+if (delete (a += 1)) ; else console.log("never");
+console.log(a);
+}
+run(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

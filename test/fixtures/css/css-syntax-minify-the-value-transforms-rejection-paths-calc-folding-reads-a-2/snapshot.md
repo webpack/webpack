@@ -18,6 +18,14 @@ Stylesheet[0,33]
         value[2]: Ident[18,31] value="jump-sideways"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: steps(calc(2),jump-sideways);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

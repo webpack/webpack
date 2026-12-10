@@ -25,6 +25,15 @@ Program[0,110] sourceType="module"
             right: Literal[104,107] value=0.5 raw="0.5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const value = 123;
+export function repeatedName(repeatedParameter) {
+return repeatedParameter + value + .5;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

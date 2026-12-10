@@ -27,3 +27,14 @@ Stylesheet[0,32]
         prelude[7]: Ident[23,25] value="fg"
         prelude[8]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.cd {
+.de {
+&:hover > .fg {
+}
+}
+}
+```

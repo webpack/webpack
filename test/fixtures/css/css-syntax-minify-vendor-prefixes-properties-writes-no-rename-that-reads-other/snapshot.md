@@ -14,7 +14,21 @@ Stylesheet[0,21]
       value: Ident[14,20] value="always"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-smooth: always;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font-smooth:always}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40","firefox 40","safari 9"]}}: code
 
 ```
 a{font-smooth:always}

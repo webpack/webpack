@@ -25,6 +25,17 @@ Program[0,60] sourceType="module"
           id: Identifier[56,57] name="q"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function outer() {
+function inner(p = q) {
+var q;
+}
+var q;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

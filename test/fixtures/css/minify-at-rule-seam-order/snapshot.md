@@ -174,6 +174,68 @@ Stylesheet[202,999]
         value: Ident[990,994] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+.b {
+color: red;
+}
+}@media print {
+.a {
+color: red;
+}
+}@supports (color: red) {
+.d {
+top: 0;
+}
+}@supports (color: red) {
+.c {
+top: 0;
+}
+}@layer named {
+.f {
+left: 0;
+}
+}@layer named {
+.e {
+left: 0;
+}
+}@starting-style {
+.h {
+opacity: 0;
+}
+}@starting-style {
+.g {
+opacity: 0;
+}
+}@container (width > 0px) {
+.s4 {
+right: 0;
+}
+}@container (width > 0px) {
+.s3 {
+right: 0;
+}
+}@container (width > 0px) {
+.s2 {
+right: 0;
+}
+}@container (width > 0px) {
+.s1 {
+right: 0;
+}
+}@media screen {
+.keep-first {
+color: red;
+}
+}@media screen {
+.keep-second {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

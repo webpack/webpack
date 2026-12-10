@@ -23,6 +23,14 @@ Program[0,40] sourceType="module"
             right: Literal[36,38] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+return [ typeof b + c + "" ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

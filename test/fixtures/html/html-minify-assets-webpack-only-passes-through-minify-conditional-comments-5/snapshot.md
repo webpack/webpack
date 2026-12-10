@@ -20,7 +20,7 @@ Document[0,0]
 warning[87,87]:expected-doctype-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!--[if lt IE 9]><script src=h.js></script><link rel=stylesheet href=a.css><![endif]-->

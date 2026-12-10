@@ -18,6 +18,15 @@ Stylesheet[0,70]
       value[2]: Ident[63,69] value="dotted"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: overline !important;
+text-decoration: underline dotted;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

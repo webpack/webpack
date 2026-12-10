@@ -24,6 +24,16 @@ Program[0,40] sourceType="module"
             elements: Literal[34,37] raw="/a/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+(function(o) {
+g(o);
+})([ /a/ ]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

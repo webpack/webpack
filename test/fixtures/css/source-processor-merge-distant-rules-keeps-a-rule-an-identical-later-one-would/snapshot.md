@@ -35,6 +35,22 @@ Stylesheet[0,107]
       value: Ident[105,106] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.selector-long-enough-to-decline {
+a: b;
+}.q {
+margin: 0;
+}.c {
+a: b;
+}.z {
+margin: 1px;
+}.selector-long-enough-to-decline {
+a: b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

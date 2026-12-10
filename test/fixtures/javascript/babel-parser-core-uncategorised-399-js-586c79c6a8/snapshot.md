@@ -16,7 +16,7 @@ undefined
 error[11,16]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'false' (1:11)

@@ -18,7 +18,21 @@ Stylesheet[0,23]
       value: Ident[19,22] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:not(.gone) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a:not(.gone){color:red}
+```
+
+## prints {"mode":"minify","unusedSymbols":["gone"]}: code
 
 ```
 a:not(.gone){color:red}

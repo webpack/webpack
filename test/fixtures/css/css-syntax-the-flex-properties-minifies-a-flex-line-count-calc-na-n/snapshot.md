@@ -15,6 +15,14 @@ Stylesheet[0,28]
         value: Ident[23,26] value="NaN"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-line-count: calc(NaN);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

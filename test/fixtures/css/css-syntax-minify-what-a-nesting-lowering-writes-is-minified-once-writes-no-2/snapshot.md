@@ -34,7 +34,23 @@ Stylesheet[0,32]
       value: Number[30,31] value=0 integer value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.e,.e f:(1) [2] {
+g: h;
+}.e .i {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.e,.e f:(1) [2]{g:h}.e .i{top:0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 .e,.e f:(1) [2]{g:h}.e .i{top:0}

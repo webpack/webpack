@@ -16,7 +16,7 @@ undefined
 error[9,10]:optional-chaining-no-template
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Optional chaining cannot appear in the tag of tagged template expressions (2:0)

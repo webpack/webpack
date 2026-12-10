@@ -20,7 +20,7 @@ Document[0,0]
 warning[3,4]:absence-of-digits-in-numeric-character-reference warning[0,4]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 &amp;#x;

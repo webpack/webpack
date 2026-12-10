@@ -15,6 +15,14 @@ Stylesheet[0,13]
         value: Number[8,11] value=100 integer value[8,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: log(100);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

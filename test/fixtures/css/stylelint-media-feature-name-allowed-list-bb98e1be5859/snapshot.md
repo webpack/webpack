@@ -23,3 +23,10 @@ Stylesheet[0,40]
       value[9]: Dimension[31,35] name="em" value=50 integer name[33,35] value[31,33]
     prelude[2]: Whitespace[36,37] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (10em < my-max-width <= 50em) {
+}
+```

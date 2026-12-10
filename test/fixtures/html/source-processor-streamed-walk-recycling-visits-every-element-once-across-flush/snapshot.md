@@ -21,6 +21,15 @@ Document[0,0]
           childNodes: Text[600018,600019] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 600041, sha256 8e79d82e67ff0fc6
+<!DOCTYPE html><html><body><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x<
+…
+b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p><p><b>x</b></p></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

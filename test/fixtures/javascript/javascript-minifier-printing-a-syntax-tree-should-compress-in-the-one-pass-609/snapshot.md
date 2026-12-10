@@ -69,6 +69,23 @@ Program[0,148] sourceType="module"
     test: Literal[146,147] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({1: {toString() {}} / 2});
+f({a: g()}.b);
+x = +{} / 2;
++function() {} / 3;
+do {} while (0);
+a();
+do {} while (0);
+b();
+if (x) do {} while (0); else c();
+do {
+g();
+} while (0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

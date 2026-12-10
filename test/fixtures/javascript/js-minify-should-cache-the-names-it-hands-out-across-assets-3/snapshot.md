@@ -14,7 +14,7 @@ Program[0,13] sourceType="module"
       arguments: Identifier[5,11] name="shared"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 sink(shared);

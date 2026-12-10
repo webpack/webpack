@@ -16,6 +16,14 @@ Stylesheet[0,22]
       value[2]: Ident[14,21] value="inherit"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+gap: inherit inherit;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

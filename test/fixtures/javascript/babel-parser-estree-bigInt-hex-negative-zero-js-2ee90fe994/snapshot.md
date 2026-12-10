@@ -13,7 +13,7 @@ Program[0,7] sourceType="module"
       argument: Literal[1,5] value=0n raw="0x0n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 -0x0n;

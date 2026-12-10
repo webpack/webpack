@@ -15,6 +15,14 @@ Stylesheet[0,21]
       value: Ident[15,18] value="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-wrap: foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

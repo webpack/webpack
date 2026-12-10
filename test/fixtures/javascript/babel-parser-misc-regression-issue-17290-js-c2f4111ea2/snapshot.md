@@ -28,6 +28,19 @@ Program[0,118] sourceType="module"
               expression: Literal[107,110] value=111 raw="111"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Reflection {
+get attributes() {
+return this.#parseAttributes();
+}
+#parseAttributes() {
+111;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

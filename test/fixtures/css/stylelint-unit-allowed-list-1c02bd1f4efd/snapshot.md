@@ -18,3 +18,10 @@ Stylesheet[0,28]
       value[4]: Dimension[16,24] name="REM" value=10.01 name[21,24] value[16,21]
     prelude[2]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (width < 10.01REM) {
+}
+```

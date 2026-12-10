@@ -14,6 +14,13 @@ Stylesheet[0,29]
     prelude[2]: Whitespace[26,27] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-webkit-keyframes foo-bar {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

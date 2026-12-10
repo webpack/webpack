@@ -16,6 +16,14 @@ Stylesheet[0,41]
       value: Ident[32,38] value="cyclic"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@counter-style thumbs {
+system: cyclic;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,16 @@ Document[0,238]
     childNodes[2]: Text[230,231] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+<pattern id="Polka_Dot_Pattern">
+  <polygon fill="none" points="71.125,-1.896 2.125,-1.896 2.125,-70.896 71.125,-70.896" />
+</pattern>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -36,4 +46,14 @@ Document[0,238]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><pattern id="Polka_Dot_Pattern"><path d="M71.125-1.896h-69V-70.896h69z" fill="none"/></pattern></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<pattern id="Polka_Dot_Pattern">
+  <polygon fill="none" points="71.125,-1.896 2.125,-1.896 2.125,-70.896 71.125,-70.896"/>
+</pattern>
+</svg>
 ```

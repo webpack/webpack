@@ -14,3 +14,10 @@ Stylesheet[0,22]
     prelude[2]: Ident[2,19] value="-webkit-selection"
     prelude[3]: Whitespace[19,20] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::-webkit-selection {
+}
+```

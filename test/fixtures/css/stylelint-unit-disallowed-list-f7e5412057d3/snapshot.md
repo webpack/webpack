@@ -23,6 +23,16 @@ Stylesheet[0,54]
         value: Dimension[46,50] name="em" value=13 integer name[48,50] value[46,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@MEDIA (min-width: 960px) {
+body {
+font-size: 13em;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

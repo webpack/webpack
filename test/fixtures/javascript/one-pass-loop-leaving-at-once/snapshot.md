@@ -150,6 +150,56 @@ Program[0,906] sourceType="module"
       arguments[1]: Identifier[897,902] name="count"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var count = 0;
+function tick() {
+count++;
+return 1;
+}
+function outer() {
+function inner() {
+L: for (;;) break L;
+}
+inner();
+}
+outer();
+(function() {
+while (1) {
+break;
+}
+})();
+(function() {
+L: do {
+break L;
+} while (tick());
+})();
+console.log(function() {
+for (;;) break;
+}(), count);
+console.log(function() {
+for (;tick(); ) break;
+}(), count);
+console.log(function() {
+M: {
+L: for (;;) break M;
+tick();
+}
+}(), count);
+console.log(function() {
+for (var i = tick(); ;) break;
+}(), count);
+console.log(function() {
+do {
+continue;
+} while (count++ < 3);
+}(), count);
+console.log(function*() {
+for (;;) break;
+}().next().done, count);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

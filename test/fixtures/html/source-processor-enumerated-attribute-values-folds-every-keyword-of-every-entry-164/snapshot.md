@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,36]:expected-doctype-but-got-start-tag warning[36,36]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<form enctype="multipart/form-data"></form>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

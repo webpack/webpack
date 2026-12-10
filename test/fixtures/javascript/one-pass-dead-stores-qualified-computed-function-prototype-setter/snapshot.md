@@ -67,6 +67,19 @@ Program[0,372] sourceType="module"
         property: Identifier[369,370] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var hits = 0;
+Object.defineProperty(globalThis.Function["prototype"], "x", {set(value) {
+hits += value;
+}, configurable: true});
+(function() {}).x = 1;
+(() => 0).x = 2;
+console.log(hits);
+delete globalThis.Function["prototype"].x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

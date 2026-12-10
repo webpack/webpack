@@ -37,6 +37,25 @@ Stylesheet[0,82]
         value: Number[79,80] value=1 integer value[79,80]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+::-moz-placeholder {
+x: 1;
+}
+::-moz-selection {
+y: 1;
+}
+::placeholder {
+x: 1;
+}
+::selection {
+y: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

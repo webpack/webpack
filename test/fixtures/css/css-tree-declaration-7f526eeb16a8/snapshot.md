@@ -18,6 +18,14 @@ Stylesheet[0,119]
 warning[118,119]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+*filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

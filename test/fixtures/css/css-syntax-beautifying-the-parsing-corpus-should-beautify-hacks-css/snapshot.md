@@ -54,12 +54,6 @@ Stylesheet[0,176]
       value: Ident[166,173] value="value\t"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-.selector{_property:value;-property:value;property:value\9}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -74,4 +68,10 @@ property: value\9;
 }.selector {
 property: value\9;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.selector{_property:value;-property:value;property:value\9}
 ```

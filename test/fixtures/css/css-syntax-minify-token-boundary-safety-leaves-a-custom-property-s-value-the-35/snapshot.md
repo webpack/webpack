@@ -14,6 +14,14 @@ Stylesheet[0,13]
       value: Url[4,12] value="./i" value[8,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: url(./i);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

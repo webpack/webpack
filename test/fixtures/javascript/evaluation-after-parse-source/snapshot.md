@@ -31,6 +31,12 @@ Program[0,43] sourceType="module"
         alternate: Identifier[40,41] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+use(a.b.c, `x${a}y`, f(1, [ 2 ]), a ? b : c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

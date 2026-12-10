@@ -16,7 +16,7 @@ undefined
 error[11,22]:constructor-is-generator
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Constructor can't be a generator (1:11)

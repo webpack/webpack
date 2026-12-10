@@ -23,6 +23,14 @@ Stylesheet[0,23]
         value[8]: Dimension[18,21] name="em" value=3 integer name[19,21] value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: calc(1% + 2 * 3em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

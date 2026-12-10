@@ -45,6 +45,14 @@ Stylesheet[0,60]
         value[30]: Number[57,58] value=1 integer value[57,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: matrix3d(20,20,0,0,40,40,0,0,0,0,1,0,80,80,0,1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

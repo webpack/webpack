@@ -22,6 +22,14 @@ Stylesheet[0,75]
           value: Ident[49,70] value="--some-other-variable"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-top: calc(var(--some-variable) + var(--some-other-variable));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

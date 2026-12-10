@@ -23,6 +23,14 @@ Stylesheet[0,43]
       value: Ident[39,42] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-selector :--h h1,h2;:--h {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -33,4 +41,16 @@ Stylesheet[0,43]
 
 ```
 :is(h1,h2){color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
+
+```
+@custom-selector :--h h1,h2;:--h{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 60"]},"transforms":{"customSelectors":true}}: code
+
+```
+@custom-selector :--h h1,h2;:--h{color:red}
 ```

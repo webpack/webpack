@@ -17,7 +17,7 @@ Document[0,74]
       attributes: Attribute[61,68] name="k" value="a b" name[61,62] value[64,67]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY t "<i k='&amp;v' n='p	q'/>">]><r>&t;<j k='a

@@ -25,7 +25,23 @@ Stylesheet[0,56]
           value[2]: Dimension[49,53] name="vw" value=-2 integer name[51,53] value[49,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (width>=600px) {
+.a {
+transform: translate(1px,-2vw);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media (width>=600px){.a{transform:translate(1px,-2vw)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @media (width>=600px){.a{transform:translate(1px,-2vw)}}

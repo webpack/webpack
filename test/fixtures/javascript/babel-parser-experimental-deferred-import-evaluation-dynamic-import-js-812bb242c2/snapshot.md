@@ -13,7 +13,7 @@ Program[0,20] sourceType="module"
       source: Literal[13,18] value="foo" raw="\"foo\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import.defer("foo");

@@ -21,6 +21,14 @@ Stylesheet[0,42]
       value[6]: Dimension[36,39] name="px" value=2 integer name[37,39] value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+view-timeline: --qux inline 1px 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

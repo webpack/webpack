@@ -27,7 +27,7 @@ Program[0,47] sourceType="module"
 warning[35,38]:var-redeclaration warning[35,38]:duplicate-export
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'Foo' has already been declared (2:14)

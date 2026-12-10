@@ -24,14 +24,14 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[10,15]:unexpected-start-tag-implies-table-voodoo warning[21,22]:unexpected-character-implies-table-voodoo warning[29,29]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<p><svg><desc>d</desc></svg><table></table>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <p><svg><desc>d</desc></svg><table></table></p>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<p><svg><desc>d</desc></svg><table></table>
 ```

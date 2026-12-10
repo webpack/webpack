@@ -25,7 +25,25 @@ Stylesheet[0,64]
       value: Ident[58,63] value="start"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+align-items: start;
+}.b {
+place-items: center;
+}.c {
+align-items: start;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{align-items:start}.b{place-items:center}.c{align-items:start}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 .a{align-items:start}.b{place-items:center}.c{align-items:start}

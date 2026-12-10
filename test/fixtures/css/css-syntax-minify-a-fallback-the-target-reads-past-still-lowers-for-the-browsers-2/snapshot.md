@@ -19,7 +19,23 @@ Stylesheet[0,19]
         value: Ident[13,17] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a,b {
+.c {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a,b{.c{color:blue}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["op_mini all"]}}: code
 
 ```
 a,b{.c{color:blue}}

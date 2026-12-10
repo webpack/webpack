@@ -24,6 +24,87 @@ Stylesheet[0,240003]
       value: Ident[240001,240002] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 440003, sha256 50b53dd4efff8236
+a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a 
+…
+ {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}a {
+b: c;
+}last {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

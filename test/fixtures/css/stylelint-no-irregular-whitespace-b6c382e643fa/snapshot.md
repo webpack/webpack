@@ -13,7 +13,7 @@ Stylesheet[0,17]
     prelude[1]: String[10,17] value="utf-8" value[11,16]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @charset  "utf-8";

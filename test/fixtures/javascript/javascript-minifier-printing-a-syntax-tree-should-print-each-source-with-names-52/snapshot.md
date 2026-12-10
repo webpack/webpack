@@ -30,6 +30,13 @@ Program[0,89] sourceType="module"
       arguments: Identifier[86,87] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x && ((b = a) || (b -= a, b ^= a));
+(0, j)(f);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

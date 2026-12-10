@@ -29,6 +29,16 @@ Program[0,77] sourceType="module"
         argument: Identifier[71,76] name="other"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, other) {
+if (a) return o.value;
+if (other) return o.value;
+return other;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

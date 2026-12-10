@@ -18,14 +18,14 @@ Program[0,10] sourceType="module"
       property: Identifier[7,8] name="d"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a.b(c)[d];
-```
-
 ## parses {"entry":"parse","options":{"ranges":false}}: estree
 
 ```
 Program[0,10](body=[ExpressionStatement[0,10](expression=MemberExpression[0,9](object=CallExpression[0,6](callee=MemberExpression[0,3](object=Identifier[0,1](name="a") property=Identifier[2,3](name="b") computed=false optional=false) arguments=[Identifier[4,5](name="c")] optional=false) property=Identifier[7,8](name="d") computed=true optional=false))] sourceType="script")
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+a.b(c)[d];
 ```

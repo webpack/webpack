@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg><circle   r='1'   /></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -32,6 +32,18 @@ Program[0,124] sourceType="module"
           right: Identifier[121,122] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+return (await x).y;
+}
+function* g() {
+yield a ? b : c;
+throw a++ + b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

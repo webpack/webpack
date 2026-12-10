@@ -18,6 +18,14 @@ Stylesheet[0,14]
         value[3]: Number[11,12] value=3 integer value[11,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: min(2, 3);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

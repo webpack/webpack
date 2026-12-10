@@ -21,6 +21,14 @@ Stylesheet[0,51]
           value: Dimension[42,46] name="rem" value=1 integer name[43,46] value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: calc(100% - --my-custom-function(1rem));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

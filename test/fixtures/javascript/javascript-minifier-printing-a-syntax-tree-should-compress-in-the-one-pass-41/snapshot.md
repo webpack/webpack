@@ -88,6 +88,15 @@ Program[0,189] sourceType="module"
             right: Identifier[185,186] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o) {
+const a = 3, b = 2;
+return [ a << b, a >> b, a >>> b, a & b, a | b, a ^ b, a == b, a != b, a !== b, a < b, a > b, a <= b, a >= b, a in o, ~a, +a, typeof a, void a, a - b, a / b, a % b, a ** b, a * b ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

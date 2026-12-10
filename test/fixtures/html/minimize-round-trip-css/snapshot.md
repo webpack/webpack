@@ -24,7 +24,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <style>a { color : red } @media (min-width : 1px) { b { margin : 0 0 0 0 } }</style><div style="color: red;  margin: 0">x</div>

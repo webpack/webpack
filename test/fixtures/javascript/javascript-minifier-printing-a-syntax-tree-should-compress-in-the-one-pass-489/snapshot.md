@@ -59,7 +59,7 @@ Program[0,117] sourceType="script"
           expressions[1]: Identifier[115,116] name="u"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:67)

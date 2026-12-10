@@ -16,3 +16,10 @@ Stylesheet[0,21]
       value: Ident[15,17] value="-n"
     prelude[4]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo:nth-child(-n) {
+}
+```

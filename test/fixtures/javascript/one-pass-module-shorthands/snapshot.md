@@ -59,6 +59,18 @@ Program[0,231] sourceType="module"
             value: Identifier[223,227] name="size"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { make } from "./make";
+const width = make(1);
+const height = make(2);
+export function size(depth) {
+return {width: width, height: height, depth: depth, area: width * height};
+}
+export const named = {make: make, size: size};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

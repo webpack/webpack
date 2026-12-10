@@ -19,6 +19,12 @@ Program[0,21] sourceType="module"
         argument: Identifier[17,18] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(...x, ...y, ...z);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

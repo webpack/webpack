@@ -35,6 +35,20 @@ Program[0,114] sourceType="module"
         property: Identifier[108,111] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function tried(log) {
+L: {
+try {
+log("try");
+} finally {}
+}
+log("after");
+}
+tried(console.log);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

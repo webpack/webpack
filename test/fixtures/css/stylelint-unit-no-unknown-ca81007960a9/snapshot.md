@@ -18,3 +18,10 @@ Stylesheet[0,28]
       value[4]: Dimension[22,24] name="x" value=2 integer name[23,24] value[22,23]
     prelude[2]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media ( resOLution:  2x) {
+}
+```

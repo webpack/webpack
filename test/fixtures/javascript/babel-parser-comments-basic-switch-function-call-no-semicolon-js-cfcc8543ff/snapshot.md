@@ -22,6 +22,17 @@ Program[0,82] sourceType="module"
       consequent: BreakStatement[73,79]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (x) {
+case 1:
+console.log("1");
+default:
+break;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,15 @@ Stylesheet[0,61]
     prelude[1]: Whitespace[58,59] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+b {
+color: pink;
+}a {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

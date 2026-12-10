@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[13,19]:unexpected-start-tag-implies-table-voodoo warning[19,26]:unexpected-end-tag-implies-table-voodoo
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <nobr><table><nobr></nobr></table></nobr>

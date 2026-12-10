@@ -15,6 +15,14 @@ Stylesheet[0,16]
       value[1]: Ident[12,15] value="IE7"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+property: !IE7;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

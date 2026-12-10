@@ -14,7 +14,7 @@ Program[0,11] sourceType="module"
       arguments: Literal[7,8] value=0 raw="0"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 opaque(0);

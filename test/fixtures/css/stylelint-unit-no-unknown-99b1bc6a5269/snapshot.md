@@ -20,6 +20,14 @@ Stylesheet[0,41]
         value[4]: Dimension[33,37] name="px" value=10 integer name[35,37] value[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: -webkit-calc(13pix + 10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

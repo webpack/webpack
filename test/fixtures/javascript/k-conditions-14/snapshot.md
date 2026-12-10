@@ -62,6 +62,12 @@ Program[0,126] sourceType="module"
             expressions: Identifier[119,120] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ "$" + `{${x}}`, "a$" + `{${x}}`, `$` + `{${x}}`, `${y}$` + `{${x}}`, `\\$` + `{${x}}`, `${y}$` + "{a", `$` + `{${x}}` ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

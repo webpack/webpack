@@ -12,7 +12,7 @@ Program[0,32] sourceType="module"
     expression: Literal[0,31] raw="/\\p{Any}\\p{ASCII}\\p{Assigned}/u"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /\p{Any}\p{ASCII}\p{Assigned}/u;

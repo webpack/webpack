@@ -18,6 +18,14 @@ Stylesheet[0,28]
       value[3]: Ident[18,26] value="IMPRTANT"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: green !IMPRTANT;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

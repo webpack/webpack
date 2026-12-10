@@ -114,6 +114,20 @@ Program[0,570] sourceType="module"
         arguments[1]: Literal[565,566] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function same(value) {
+return [ value === undefined ? void 0 : value, value !== null ? value : null, (value === "x" ? "x" : value) + "!" ];
+}
+function kept(value, other) {
+return [ value === 0 ? 0 : value, value === 1 ? 2 : value, value === other ? other : value ];
+}
+console.log(same(undefined), same(null), same("x"), same(3));
+console.log(kept(-0, 1), kept(1, 1), kept(2, 2));
+console.log(Object.is(kept(-0, 1)[0], 0));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

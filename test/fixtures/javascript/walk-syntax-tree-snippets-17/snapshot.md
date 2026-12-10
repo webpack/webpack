@@ -30,6 +30,18 @@ Program[0,93] sourceType="module"
         body: EmptyStatement[90,91]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var g = function*() {
+yield* a;
+};
+async function h() {
+await a;
+for await (const z of b) ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

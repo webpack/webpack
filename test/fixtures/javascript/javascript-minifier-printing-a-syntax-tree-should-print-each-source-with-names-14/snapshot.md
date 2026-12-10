@@ -56,6 +56,18 @@ Program[0,124] sourceType="module"
           body: BlockStatement[119,121]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let x = `a${b}c${`d${e}`}`;
+tag`x\u{41}${y}\n`;
+new (a.b().c);
+new (a().b);
+(function() {})();
+(() => {})();
+!function() {}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,25]
       value: Ident[21,24] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:NTH-CHILD(2n) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -26,4 +34,10 @@ Stylesheet[0,25]
 
 ```
 :NTH-CHILD(2n){color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true}}: code
+
+```
+:nth-child(2n){color:red}
 ```

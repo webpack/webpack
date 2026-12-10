@@ -27,6 +27,17 @@ Stylesheet[0,80]
           value: Ident[58,77] value="safe-area-inset-top"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+padding: 1px;
+padding: env(safe-area-inset-top);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

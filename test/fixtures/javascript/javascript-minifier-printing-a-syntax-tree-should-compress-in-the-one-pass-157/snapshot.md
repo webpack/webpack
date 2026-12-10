@@ -40,6 +40,15 @@ Program[0,108] sourceType="module"
               right: Identifier[101,104] name="end"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m(b) {
+var dot = "\\.", slash = "\\/", end = `(?:${slash}|$)`;
+return {dot: dot, end: end, ends: b + end};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

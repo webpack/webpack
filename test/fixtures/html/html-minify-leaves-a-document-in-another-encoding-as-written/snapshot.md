@@ -21,6 +21,12 @@ Document[0,0]
       childNodes[2]: Comment[64,76] value=" \u001b(B "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<!DOCTYPE html><meta charset=\"iso-2022-jp\"><!-- \u001b$B --><b>x</b> <!-- \u001b(B -->"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

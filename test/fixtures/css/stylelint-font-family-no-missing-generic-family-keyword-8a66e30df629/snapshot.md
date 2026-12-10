@@ -26,6 +26,14 @@ Stylesheet[0,49]
       value[11]: String[38,46] value=" Arial" value[39,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+FONT: italic 300 16px/30px Arial, " Arial";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -68,6 +68,29 @@ Program[0,278] sourceType="module"
             argument: Literal[271,272] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let size = 5n;
+let missing = null;
+export function read(fallback) {
+return [ size ?? fallback(), missing ?? fallback() ];
+}
+export function guarded(run) {
+try {
+run();
+} catch {
+{
+console.log("failed");
+}
+}
+}
+console.log(read(() => 1));
+guarded(() => {
+throw 1;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

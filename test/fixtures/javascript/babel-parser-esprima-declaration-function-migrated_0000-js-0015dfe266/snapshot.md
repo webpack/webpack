@@ -16,6 +16,14 @@ Program[0,30] sourceType="module"
           callee: Identifier[19,24] name="sayHi"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function hello() {
+sayHi();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

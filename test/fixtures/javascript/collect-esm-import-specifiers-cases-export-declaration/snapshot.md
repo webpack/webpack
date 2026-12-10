@@ -17,6 +17,13 @@ Program[0,44] sourceType="module"
     declaration: Literal[35,43] value="./nope" raw="\"./nope\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const a = 1;
+export default "./nope";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

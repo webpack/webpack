@@ -23,6 +23,17 @@ Stylesheet[0,60011]
       value: Ident[60007,60010] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 60016, sha256 301980d566cb1ed5
+11111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111
+…
+.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

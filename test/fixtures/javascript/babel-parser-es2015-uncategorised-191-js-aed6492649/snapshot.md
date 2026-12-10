@@ -19,6 +19,12 @@ Program[0,22] sourceType="module"
       init: Identifier[21,22] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var [a, ...[b, c]] = d;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

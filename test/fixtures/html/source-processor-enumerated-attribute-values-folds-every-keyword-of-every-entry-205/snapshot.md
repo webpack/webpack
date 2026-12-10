@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,55]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input formenctype="application/x-www-form-urlencoded">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

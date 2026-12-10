@@ -37,6 +37,19 @@ Program[0,115] sourceType="module"
               property: Identifier[106,110] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+(function() {
+const {} = Object;
+console.log("no throw");
+})();
+} catch (e) {
+console.log(e.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

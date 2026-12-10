@@ -20,6 +20,14 @@ Stylesheet[0,31]
       value[1]: RightParenthesis[27,28] value=")"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+right: min(100vw, 0rem));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

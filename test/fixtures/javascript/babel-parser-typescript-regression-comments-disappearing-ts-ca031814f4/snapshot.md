@@ -17,6 +17,12 @@ Program[0,71] sourceType="module"
             argument: Literal[65,66] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let fun = () => 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

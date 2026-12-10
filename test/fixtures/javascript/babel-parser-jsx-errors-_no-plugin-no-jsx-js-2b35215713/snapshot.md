@@ -14,6 +14,12 @@ Program[0,18] sourceType="module"
       right: Identifier[14,17] name="div"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict" < div;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

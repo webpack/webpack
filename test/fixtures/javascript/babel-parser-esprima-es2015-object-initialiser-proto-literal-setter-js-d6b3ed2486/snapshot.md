@@ -20,6 +20,12 @@ Program[0,44] sourceType="module"
           body: BlockStatement[38,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({__proto__: null, set __proto__(x) {}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

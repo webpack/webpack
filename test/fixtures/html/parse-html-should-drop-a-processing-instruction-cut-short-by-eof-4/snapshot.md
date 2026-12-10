@@ -20,7 +20,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag error[15,15]:eof-in-processing-instruction
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <body>x</body>

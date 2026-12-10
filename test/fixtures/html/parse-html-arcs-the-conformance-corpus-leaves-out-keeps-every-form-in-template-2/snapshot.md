@@ -24,7 +24,7 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[17,23]:unexpected-form-in-table warning[23,29]:unexpected-form-in-table warning[29,29]:eof-in-template
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <template><table><form></form><form></form></table></template>

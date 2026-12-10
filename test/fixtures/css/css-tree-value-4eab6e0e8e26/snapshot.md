@@ -17,6 +17,14 @@ Stylesheet[0,42]
         value[2]: Number[31,32] value=1 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: (x+/**/1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

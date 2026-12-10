@@ -15,6 +15,14 @@ Stylesheet[0,40]
       value: Ident[31,37] value="linear"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-timing-function: linear;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

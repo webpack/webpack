@@ -23,7 +23,21 @@ Program[0,39] sourceType="module"
             right: Literal[35,37] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+return [ (b ? "x" : "y") + "" ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(b,c){return[(b?"x":"y")+""]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
 function f(b,c){return[(b?"x":"y")+""]}

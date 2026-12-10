@@ -25,7 +25,7 @@ Document[0,257]
       attributes[1]: Attribute[226,248] name="stroke-linecap" value="round" name[226,240] value[242,247]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g pointer-events="stroke"><path d="M0 0h10" stroke-linecap="round" stroke-dasharray="2"/></g><path d="M0 0h10" pointer-events="visibleStroke" stroke-linejoin="round"/><path d="M0 0h10" stroke-linecap="round"/></svg>

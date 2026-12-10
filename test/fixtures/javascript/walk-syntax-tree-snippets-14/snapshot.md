@@ -31,6 +31,15 @@ Program[0,90] sourceType="module"
         property: Identifier[87,88] name="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import d, { n as m } from "x";
+import * as ns from "y";
+export * from "z";
+fn(d, m, ns.k);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -50,6 +50,26 @@ Program[0,175] sourceType="module"
             callee: Identifier[169,170] name="s"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+function r() {
+return a();
+}
+function a() {
+return arguments.callee;
+}
+function s() {
+return b(1);
+}
+function b(n) {
+return () => n;
+}
+return [ r(), r(), s(), s() ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

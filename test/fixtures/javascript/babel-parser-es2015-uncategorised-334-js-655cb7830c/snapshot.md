@@ -16,7 +16,7 @@ Program[0,15] sourceType="script"
       right: Identifier[12,15] name="arr"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Assigning to eval in strict mode (1:4)

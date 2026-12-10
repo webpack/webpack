@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[54,54]:eof-before-tag-name warning[54,54]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg><style>&#123;&#123;live&#125;&#125; {{literal}}&lt;/</style></svg>

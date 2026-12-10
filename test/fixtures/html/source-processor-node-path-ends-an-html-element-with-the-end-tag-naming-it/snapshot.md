@@ -31,6 +31,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[52,56]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div><b>b</b><a>a</a><span>s</span><li>l</li><p><b>z</b></p></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

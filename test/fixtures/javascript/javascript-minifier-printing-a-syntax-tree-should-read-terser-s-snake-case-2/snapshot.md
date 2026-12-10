@@ -22,6 +22,13 @@ Program[0,30] sourceType="module"
       right: Literal[29,30] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a.zzLeft = 1;
+a["zzRight"] = 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -42,6 +42,20 @@ Program[0,206] sourceType="module"
       callee: Identifier[193,202] name="prototype"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function prototype() {
+var o = {};
+o.__proto__ = {get b() {
+console.log("prototype getter");
+}};
+o.b;
+return o;
+}
+prototype();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

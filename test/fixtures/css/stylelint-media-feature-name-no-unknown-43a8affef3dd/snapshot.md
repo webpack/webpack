@@ -17,3 +17,10 @@ Stylesheet[0,42]
       value[3]: Ident[30,38] value="additive"
     prelude[2]: Whitespace[39,40] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (environment-blending: additive) {
+}
+```

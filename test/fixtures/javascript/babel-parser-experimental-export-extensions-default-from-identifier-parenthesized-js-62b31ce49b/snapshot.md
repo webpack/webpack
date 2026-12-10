@@ -12,7 +12,7 @@ Program[0,23] sourceType="module"
     declaration: Identifier[16,20] name="from"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 export default from;

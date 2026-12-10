@@ -20,6 +20,16 @@ Program[0,52] sourceType="module"
                 argument: Identifier[46,47] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(x) {
+async function inner() {
+await x;
+}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

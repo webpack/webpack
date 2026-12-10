@@ -16,7 +16,28 @@ Stylesheet[0,35]
       value: Ident[30,34] value="wrap"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-line-count: 2;
+flex-flow: wrap;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{flex-line-count:2;flex-flow:wrap}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
+
+```
+a{flex-line-count:2;flex-flow:wrap}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 a{flex-line-count:2;flex-flow:wrap}

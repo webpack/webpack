@@ -22,6 +22,16 @@ Stylesheet[0,39]
       value: Ident[33,38] value="solid"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+border: none;
+}.a.b {
+border-style: solid;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

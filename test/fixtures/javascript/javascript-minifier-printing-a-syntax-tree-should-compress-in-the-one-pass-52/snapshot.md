@@ -150,6 +150,43 @@ Program[0,300] sourceType="module"
         argument: Identifier[297,298] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(H) {
+var x;
+x = g();
+switch (x) {}
+x = g();
+x ? 1 : 2;
+x = g();
+h(...x);
+x = g();
+delete x.y;
+x = g();
+x, 1;
+x = g();
+({k: x});
+x = g();
+({[k]: x});
+x = g();
+({x: x});
+x = g();
+new H(x);
+x = g();
+new H(...x);
+x = g();
+new U(x);
+x = g();
+[ ...x ];
+x = g();
+`${x}`;
+x = g();
+-x;
+return x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

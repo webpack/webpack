@@ -14,6 +14,14 @@ Stylesheet[0,33]
       value: Dimension[17,32] name="em" value=-0.1052631579 name[30,32] value[17,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+outline-offset: -0.1052631579em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

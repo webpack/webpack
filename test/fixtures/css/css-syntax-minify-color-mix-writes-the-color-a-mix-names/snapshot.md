@@ -35,6 +35,14 @@ Stylesheet[0,71]
           value[4]: Percentage[65,68] value=40 integer value[65,67]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in hsl, hsl(120deg 10% 20%) 25%, hsl(30deg 30% 40%));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

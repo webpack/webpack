@@ -30,7 +30,22 @@ Stylesheet[0,52]
         value[8]: Ident[49,50] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #a16945;
+color: rgb(from lab(50 20 30) r g b);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#a16945;color:rgb(from lab(50 20 30) r g b)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
 a{color:#a16945;color:rgb(from lab(50 20 30) r g b)}

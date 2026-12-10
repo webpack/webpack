@@ -17,7 +17,7 @@ Document[0,130]
     childNodes[2]: Text[122,123] value="\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST path d CDATA #FIXED "M0-1l-1-1">]><svg xmlns="http://www.w3.org/2000/svg">

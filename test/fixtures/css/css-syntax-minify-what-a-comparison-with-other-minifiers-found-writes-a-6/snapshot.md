@@ -29,6 +29,14 @@ Stylesheet[0,57]
           value[4]: Dimension[51,54] name="px" value=2 integer name[52,54] value[51,52]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

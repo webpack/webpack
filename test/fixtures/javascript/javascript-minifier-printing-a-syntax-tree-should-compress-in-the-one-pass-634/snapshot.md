@@ -68,6 +68,18 @@ Program[0,73] sourceType="module"
           right: Identifier[71,72] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a | (b | c);
+x = a & (b & c);
+x = a ^ (b ^ c);
+x = a | b & c;
+x = a & (b | c);
+x = a - (b - c);
+x = a | (b | c | d);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

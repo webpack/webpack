@@ -77,6 +77,19 @@ Program[0,123] sourceType="module"
         arguments: Literal[121,122] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function k(c) {
+(c ? eval : eval)("x");
+(c ? o.f : o.f)("y");
+(c ? o.f : o.f)`y`;
+}
+(c() ? eval : eval)("x");
+(c ? o[f()] : o[f()])(1);
+(c ? o.f : o.f)?.(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

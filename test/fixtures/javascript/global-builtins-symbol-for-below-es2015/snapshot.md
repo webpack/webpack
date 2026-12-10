@@ -51,6 +51,21 @@ Program[0,170] sourceType="module"
           property: Identifier[161,165] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function read(record) {
+var key = record();
+return Symbol.for(key);
+}
+read(function() {
+log.push("record");
+return "key";
+});
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -31,6 +31,15 @@ Program[0,113] sourceType="module"
         body: BlockStatement[108,110]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import("testing.js");
+const test = "hello";
+import(`testing/${test}.js`);
+import("testing.js").then(() => {});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

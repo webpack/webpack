@@ -16,7 +16,19 @@ Program[0,12] sourceType="module"
           value: Identifier[10,11] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
++{valueOf: f};
+```
+
 ## prints {"mode":"minify"}: code
+
+```
++{valueOf:f};
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 +{valueOf:f};

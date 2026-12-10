@@ -21,6 +21,16 @@ Program[0,56] sourceType="module"
                   callee: Identifier[37,46] name="notReally"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Hotel {
+* #evil() {
+yield notReally();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

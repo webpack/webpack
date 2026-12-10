@@ -15,6 +15,12 @@ Stylesheet[0,19]
     prelude[3]: Ident[15,18] value="all"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@ImpOrt 'test' all;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

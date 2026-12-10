@@ -22,7 +22,7 @@ Document[0,0]
 warning[26,27]:unexpected-equals-sign-before-attribute-name warning[0,29]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <iframe srcdoc="<p>a</p>" =x></iframe>

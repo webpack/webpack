@@ -16,7 +16,22 @@ Stylesheet[0,34]
       value: Ident[29,33] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+overflow-x: auto;
+overflow-y: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{overflow:auto}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
 
 ```
 a{overflow:auto}

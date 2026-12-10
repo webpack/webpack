@@ -21,6 +21,13 @@ Program[0,58] sourceType="module"
       options: ObjectExpression[53,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import a from "b"with{type: "json"};
+import("c", {});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

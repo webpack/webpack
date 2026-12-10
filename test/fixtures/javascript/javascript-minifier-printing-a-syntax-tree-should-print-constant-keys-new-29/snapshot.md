@@ -22,6 +22,15 @@ Program[0,25] sourceType="module"
               arguments[1]: Identifier[19,20] name="A"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+class A {}
+g(A, A);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

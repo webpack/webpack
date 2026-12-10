@@ -19,6 +19,14 @@ Stylesheet[0,29]
           value[2]: Number[25,26] value=2 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: calc(calc(var(--a)*2));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,16 @@ Stylesheet[0,153]
         value: Ident[134,135] value="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@atrule x,y f(/*test*/1/*test*/+/*test*/2/*test*/) {
+s {
+p: v;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

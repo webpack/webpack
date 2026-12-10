@@ -16,6 +16,14 @@ Stylesheet[0,54]
       value[1]: RightParenthesis[50,51] value=")"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(foo.svg crossorigin(anonymous));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

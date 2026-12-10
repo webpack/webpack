@@ -16,6 +16,15 @@ Stylesheet[0,54]
       value: Hash[44,53] value="73859f80" name[45,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-color: #73859f;
+background-color: #73859f80;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

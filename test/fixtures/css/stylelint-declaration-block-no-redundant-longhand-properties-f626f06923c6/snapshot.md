@@ -26,6 +26,17 @@ Stylesheet[0,133]
       value: Ident[126,130] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-delay: 500ms, 1s;
+transition-duration: 250ms,2s;
+transition-timing-function: ease-in-out;
+transition-property: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

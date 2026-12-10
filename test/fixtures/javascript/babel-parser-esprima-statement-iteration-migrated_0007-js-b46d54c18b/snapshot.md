@@ -21,6 +21,15 @@ Program[0,29] sourceType="module"
           argument: Identifier[22,23] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (x < 10) {
+x++;
+y--;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

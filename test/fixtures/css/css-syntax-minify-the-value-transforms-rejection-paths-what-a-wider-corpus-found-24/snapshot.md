@@ -14,6 +14,14 @@ Stylesheet[0,20]
       value: Percentage[8,19] value=66.8627451 value[8,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 66.8627451%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

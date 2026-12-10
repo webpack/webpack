@@ -17,6 +17,14 @@ Stylesheet[0,3]
 warning[2,3]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+ {
+a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

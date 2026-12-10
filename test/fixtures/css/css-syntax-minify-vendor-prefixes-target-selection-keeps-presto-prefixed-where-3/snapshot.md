@@ -14,6 +14,14 @@ Stylesheet[0,25]
       value: Ident[16,24] value="ellipsis"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-overflow: ellipsis;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,16 @@ a{text-overflow:ellipsis}
 
 ```
 a{-o-text-overflow:ellipsis;text-overflow:ellipsis}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["op_mob 12.1"]}}: code
+
+```
+a{text-overflow:ellipsis}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["opera 11"]}}: code
+
+```
+a{text-overflow:ellipsis}
 ```

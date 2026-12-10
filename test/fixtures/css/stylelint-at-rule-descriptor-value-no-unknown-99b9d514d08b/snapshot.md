@@ -18,6 +18,15 @@ Stylesheet[0,47]
       value: Ident[41,44] value="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+syntax: bar;
+inherits: baz;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

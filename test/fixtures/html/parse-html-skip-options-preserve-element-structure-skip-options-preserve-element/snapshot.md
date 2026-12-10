@@ -20,7 +20,7 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-tag-ignored warning[5,10]:unexpected-end-tag warning[10,14]:unexpected-start-tag-ignored warning[14,18]:unexpected-start-tag-ignored
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 ab

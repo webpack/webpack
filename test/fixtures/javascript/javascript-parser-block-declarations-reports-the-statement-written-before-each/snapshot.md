@@ -22,6 +22,15 @@ Program[0,57] sourceType="module"
       exported: Identifier[51,54] name="num"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const num = 1;
+function gap() {}
+debugger;
+export { num };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

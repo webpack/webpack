@@ -43,6 +43,14 @@ Stylesheet[0,102]
         value[10]: Whitespace[96,98] value="\n\t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(to right, rgba(30, 75, 115, 1), hsl(255, 255, 255));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

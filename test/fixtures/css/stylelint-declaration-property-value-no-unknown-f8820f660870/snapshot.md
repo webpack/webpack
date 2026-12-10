@@ -15,6 +15,14 @@ Stylesheet[0,19]
       value: Dimension[9,16] name="--bar" value=10 integer name[11,16] value[9,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: 10--bar;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

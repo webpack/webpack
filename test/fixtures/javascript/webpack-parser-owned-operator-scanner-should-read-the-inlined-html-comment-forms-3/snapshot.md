@@ -14,7 +14,7 @@ Program[0,13] sourceType="script"
     expression: Identifier[11,12] name="b"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (2:2)

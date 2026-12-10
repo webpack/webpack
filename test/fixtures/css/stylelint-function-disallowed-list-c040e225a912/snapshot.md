@@ -16,6 +16,14 @@ Stylesheet[0,32]
         value: Dimension[23,28] name="deg" value=60 integer name[25,28] value[23,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: ROTATEX(60deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

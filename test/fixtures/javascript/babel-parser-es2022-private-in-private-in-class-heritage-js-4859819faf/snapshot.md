@@ -27,6 +27,17 @@ Program[0,74] sourceType="module"
             body[1]: EmptyStatement[66,67]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+#x=1;
+test() {
+class X extends(#x in {}){}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

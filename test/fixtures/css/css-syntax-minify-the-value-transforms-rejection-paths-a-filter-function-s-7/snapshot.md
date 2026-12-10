@@ -15,6 +15,14 @@ Stylesheet[0,27]
         value: Dimension[20,25] name="turn" value=0 integer name[21,25] value[20,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: hue-rotate(0turn);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

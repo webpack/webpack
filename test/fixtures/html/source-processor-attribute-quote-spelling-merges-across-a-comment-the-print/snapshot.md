@@ -24,16 +24,16 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<style>.a{color:red}</style><!--c--><style>.b{color:blue}</style>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <style>.a{color:red}</style><style>.b{color:blue}</style>
-```
-
-## prints {"mode":"minify","mergeStyles":true,"transforms":{"comments":"all"}}: code
-
-```
-<style>.a{color:red}</style><!--c--><style>.b{color:blue}</style>
 ```
 
 ## prints {"mode":"minify","mergeStyles":true}: code

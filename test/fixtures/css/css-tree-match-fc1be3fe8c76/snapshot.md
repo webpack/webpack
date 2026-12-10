@@ -12,3 +12,11 @@ Stylesheet[0,5]
     prelude: Ident[0,1] value="a"
     declarations: Declaration[2,4] name="p" name[2,3]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: ;
+}
+```

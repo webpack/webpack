@@ -49,6 +49,14 @@ Stylesheet[0,115]
           value[9]: Number[107,110] value=0.8 value[107,110]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: center center / 50% 50% linear-gradient(hsla(162deg, 51%, 35%, 0.8), hsla(62deg, 51%, 35%, 0.8));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

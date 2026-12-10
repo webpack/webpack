@@ -24,3 +24,10 @@ Stylesheet[0,38]
       value[10]: Dimension[27,33] name="px" value=1000 integer name[31,33] value[27,31]
     prelude[2]: Whitespace[34,36] value="  "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (100px <= height <= 1000px) {
+}
+```

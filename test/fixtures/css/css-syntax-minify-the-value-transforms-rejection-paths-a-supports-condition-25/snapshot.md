@@ -25,6 +25,12 @@ Stylesheet[0,47]
         value[2]: Ident[43,44] value="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(a.css) supports((a:b)/**/or (c:d));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

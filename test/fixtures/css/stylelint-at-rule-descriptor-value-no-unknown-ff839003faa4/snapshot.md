@@ -22,6 +22,16 @@ Stylesheet[0,58]
         value: Ident[51,54] value="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+@supports (foo: 0) {
+ascent-override: baz;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

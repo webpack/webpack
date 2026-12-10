@@ -20,6 +20,14 @@ Stylesheet[0,29]
           value: Ident[23,26] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: CALC(1PX + var(--x));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

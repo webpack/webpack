@@ -21,6 +21,16 @@ Stylesheet[0,44]
       value: Hash[39,43] value="00f" name[40,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(x.css);a {
+color: red;
+}b {
+color: #00f;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,7 +17,7 @@ Document[0,207]
     childNodes[1]: Element[192,201] name="e:view" selfClosing name[193,199] content[201,201] startTag[192,201]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ENTITY % defaults SYSTEM "defaults.dtd">%defaults;]><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><metadata>required</metadata><e:view/></svg>

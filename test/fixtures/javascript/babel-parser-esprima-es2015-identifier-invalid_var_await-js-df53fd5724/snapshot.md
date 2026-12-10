@@ -20,7 +20,7 @@ Program[0,18] sourceType="module"
 warning[11,16]:await-not-in-async-context warning[11,16]:unexpected-reserved-word warning[11,16]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use keyword 'await' outside an async function (1:11)

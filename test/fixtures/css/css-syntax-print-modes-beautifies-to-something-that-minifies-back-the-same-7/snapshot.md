@@ -25,12 +25,6 @@ Stylesheet[0,39]
           value: Ident[33,36] value="red"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-@supports(a:b){.a{&:hover{color:red}}}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -41,4 +35,10 @@ color: red;
 }
 }
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@supports(a:b){.a{&:hover{color:red}}}
 ```

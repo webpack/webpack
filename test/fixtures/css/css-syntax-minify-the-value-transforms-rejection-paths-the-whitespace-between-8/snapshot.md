@@ -16,6 +16,14 @@ Stylesheet[0,26]
       value[2]: Ident[17,25] value="repeat-x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: red repeat-x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,15 @@ Stylesheet[0,49]
           value: Ident[39,44] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--foo: 1px;
+width: calc(100% - var(--foo));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

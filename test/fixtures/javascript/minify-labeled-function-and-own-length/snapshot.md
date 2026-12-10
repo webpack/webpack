@@ -66,7 +66,7 @@ Program[0,253] sourceType="script"
           property: Identifier[244,248] name="join"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (10:7)

@@ -17,6 +17,12 @@ Program[0,16] sourceType="module"
       alternate: Identifier[14,15] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(a = 1) ? b : c;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

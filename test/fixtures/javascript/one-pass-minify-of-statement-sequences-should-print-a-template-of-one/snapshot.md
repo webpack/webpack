@@ -51,6 +51,13 @@ Program[0,73] sourceType="module"
         property: Identifier[66,72] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 1, y = 2, a = `${x}`, b = [ `${x * y}`, `${x + y}` ];
+console.log(a, b, `${x}`.length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

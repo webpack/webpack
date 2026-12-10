@@ -32,6 +32,14 @@ Program[0,65] sourceType="module"
               arguments[1]: Identifier[61,62] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(e, t) {
+t && (e ? console.error("a", e) : console.error("b", e));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,3 +18,10 @@ Stylesheet[0,15]
     prelude[6]: Ident[7,11] value="list"
     prelude[7]: Whitespace[11,12] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a > ul.list {
+}
+```

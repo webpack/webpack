@@ -17,7 +17,7 @@ Program[0,32] sourceType="script"
       init: Literal[30,31] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'implements' is reserved (1:4)

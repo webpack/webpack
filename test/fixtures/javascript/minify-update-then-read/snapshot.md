@@ -60,6 +60,18 @@ Program[0,220] sourceType="module"
         arguments: Literal[215,216] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let counter = 0;
+const next = () => (counter++, counter);
+const add = step => (counter += step, counter);
+function both(value) {
+return [ (value--, value), (value *= 2, value) ];
+}
+console.log(next(), add(3), both(5));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

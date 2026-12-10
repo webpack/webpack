@@ -20,6 +20,17 @@ Stylesheet[0,94]
       value: Ident[80,93] value="rebeccapurple"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+column-rule-width: medium;
+color: red;
+column-rule-style: groove;
+column-rule-color: rebeccapurple;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

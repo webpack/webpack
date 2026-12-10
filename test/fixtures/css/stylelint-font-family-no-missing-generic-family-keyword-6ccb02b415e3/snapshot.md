@@ -15,6 +15,14 @@ Stylesheet[0,28]
       value: Ident[17,25] value="fangsong"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: fangsong;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

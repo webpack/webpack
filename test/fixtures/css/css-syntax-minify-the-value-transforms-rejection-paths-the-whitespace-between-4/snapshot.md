@@ -18,6 +18,14 @@ Stylesheet[0,33]
         value: Number[30,31] value=1 integer value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: brightness(0) invert(1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,12 @@ Program[0,15] sourceType="module"
           callee: Identifier[10,11] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+void ({a} = g());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

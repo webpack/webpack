@@ -20,7 +20,21 @@ Stylesheet[0,21]
       value: Ident[17,20] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is(a,b) c {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+:is(a,b) c{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40","firefox 40"]}}: code
 
 ```
 :is(a,b) c{color:red}

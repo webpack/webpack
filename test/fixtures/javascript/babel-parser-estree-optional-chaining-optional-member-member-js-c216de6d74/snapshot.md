@@ -17,7 +17,7 @@ Program[0,15] sourceType="module"
       property: Identifier[11,14] name="qux"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 (foo?.bar).qux;

@@ -19,6 +19,14 @@ Stylesheet[0,23]
         value[4]: Number[18,21] value=1.5 value[18,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: -moz-calc(1 + 1.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

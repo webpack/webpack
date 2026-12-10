@@ -14,7 +14,7 @@ Document[0,49]
     childNodes[1]: Element[41,45] name="z" selfClosing name[42,43] content[45,45] startTag[41,45]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE r [<!ENTITY e "<x">]><r>&e;<y/><z/></r>

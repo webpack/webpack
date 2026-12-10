@@ -14,7 +14,21 @@ Stylesheet[0,27]
       value: Ident[22,26] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-user-select: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{-webkit-user-select:none}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{-webkit-user-select:none}

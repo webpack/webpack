@@ -28,6 +28,14 @@ Program[0,85] sourceType="module"
       right: Identifier[78,83] name="Array"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+globalThis.Object[Symbol.hasInstance] = h;
+[] instanceof Object;
+1 instanceof Array;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

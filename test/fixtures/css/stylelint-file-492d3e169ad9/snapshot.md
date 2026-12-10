@@ -18,6 +18,12 @@ Stylesheet[0,48]
       value: String[36,45] value="./b.css" value[37,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("./a.css");@import url("./b.css");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

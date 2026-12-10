@@ -19,7 +19,24 @@ Stylesheet[0,37]
         value: Ident[31,35] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+@media print {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red;@media print{color:blue}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{color:red;@media print{color:blue}}

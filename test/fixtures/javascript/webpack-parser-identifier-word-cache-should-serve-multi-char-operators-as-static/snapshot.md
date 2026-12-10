@@ -38,6 +38,18 @@ Program[0,60] sourceType="module"
       right: Identifier[58,59] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a < b;
+a << b;
+a <<= b;
+a === b;
+a === c;
+a >>>= b;
+x &&= y;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

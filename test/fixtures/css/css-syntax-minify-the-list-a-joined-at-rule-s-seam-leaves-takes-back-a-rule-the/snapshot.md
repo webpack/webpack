@@ -62,6 +62,40 @@ Stylesheet[0,166]
         value: Ident[160,164] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+.a {
+color: red;
+}
+.b {
+color: blue;
+}
+}@media print {
+.a {
+color: blue;
+}
+.b {
+color: blue;
+}
+}@media print {
+.a {
+color: red;
+}
+.b {
+color: blue;
+}
+}@media print {
+.a {
+color: blue;
+}
+.b {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

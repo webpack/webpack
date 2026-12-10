@@ -17,6 +17,12 @@ Stylesheet[0,29]
     prelude[5]: Ident[25,28] value="ALL"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(A.css) LAYER ALL;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

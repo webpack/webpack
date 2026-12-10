@@ -20,6 +20,16 @@ Stylesheet[0,35]
         value: Ident[29,32] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[data\3a foo] {
+& .child {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

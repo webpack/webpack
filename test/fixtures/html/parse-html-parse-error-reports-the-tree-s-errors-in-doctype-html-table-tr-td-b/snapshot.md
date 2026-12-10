@@ -26,6 +26,12 @@ Document[0,0]
 warning[33,38]:unexpected-cell-end-tag warning[50,55]:unexpected-end-tag warning[55,65]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><table><tr><td><b></b></td><td></td></tr></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

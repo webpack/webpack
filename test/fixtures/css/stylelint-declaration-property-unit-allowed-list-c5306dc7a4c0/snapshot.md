@@ -29,6 +29,14 @@ Stylesheet[0,52]
         value[9]: Number[45,48] value=0.8 value[45,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border: 1px solid hsla(162deg, 51%, 35%, 0.8);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

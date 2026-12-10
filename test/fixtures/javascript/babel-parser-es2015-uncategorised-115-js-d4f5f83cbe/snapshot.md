@@ -18,6 +18,14 @@ Program[0,32] sourceType="module"
           body: BlockStatement[29,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+get foo() {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

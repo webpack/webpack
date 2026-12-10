@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p><iframe srcdoc=&lt;p&gt;a></iframe></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -50,4 +56,10 @@ html/srcdoc:"<p>a"
 
 ```
 html/srcdoc:"<p>a"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p><iframe srcdoc="<p>a"></iframe>
 ```

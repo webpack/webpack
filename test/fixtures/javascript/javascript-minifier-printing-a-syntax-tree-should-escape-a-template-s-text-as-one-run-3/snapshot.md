@@ -27,7 +27,7 @@ Program[0,67] sourceType="module"
         expressions[3]: Literal[57,62] value="!--" raw="\"!--\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 console.log(`${globalThis.name} \0${1} <${"/script>"} <${"!--"}`);

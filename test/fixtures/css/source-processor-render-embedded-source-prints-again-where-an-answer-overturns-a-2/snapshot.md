@@ -15,6 +15,14 @@ Stylesheet[0,9]
       value: Function[7,9] name="f" name[7,8]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+--x: f();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

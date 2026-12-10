@@ -17,6 +17,14 @@ Stylesheet[0,28]
       value: Ident[21,25] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+::selection {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

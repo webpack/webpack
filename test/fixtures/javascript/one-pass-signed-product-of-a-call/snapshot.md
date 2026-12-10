@@ -57,6 +57,21 @@ Program[0,199] sourceType="module"
         arguments[2]: Literal[191,192] value=4 raw="4"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b, c) {
+return 1 + -(a * b() * c);
+}
+console.log(f({valueOf() {
+console.log("a");
+return 2;
+}}, function() {
+console.log("b");
+return 3;
+}, 4));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,3 +19,10 @@ Stylesheet[0,27]
       value[3]: Ident[18,23] value="hover"
     prelude[3]: Whitespace[24,25] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[attribute]:is(a :hover) {
+}
+```

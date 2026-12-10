@@ -25,6 +25,14 @@ Stylesheet[0,49]
       value[10]: Ident[36,47] value="custom-font"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 1em Lucida Grande, Arial, custom-font;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,64 @@ elude: Ident[70717,70718] value="a"
           value: Number[70721,70722] value=1 integer value[70721,70722]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 86754, sha256 64a3edf03ab6177f
+.p {
+.c0>d0 {
+color: red;
+margin: 1px;
+}
+.c1>d1 {
+color: red;
+margin: 2px;
+}
+.c2>d2 {
+color: red;
+margin: 3px;
+}
+.c3>d3 {
+color: red;
+margin: 4px;
+}
+.c4>d4 {
+color: red;
+margin: 5px;
+}
+.c5>d5 {
+color:
+…
+7 {
+color: red;
+margin: 1998px;
+}
+.c1998>d1998 {
+color: red;
+margin: 1999px;
+}
+.c1999>d1999 {
+color: red;
+margin: 2000px;
+}
+@layer x {
+c {
+x: 1;
+}
+}
+@layer x {
+b {
+x: 1;
+}
+}
+@layer x {
+a {
+x: 1;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

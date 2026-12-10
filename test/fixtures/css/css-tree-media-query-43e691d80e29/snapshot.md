@@ -12,3 +12,10 @@ Stylesheet[0,14]
     prelude[0]: Whitespace[6,7] value=" "
     prelude[1]: Function[7,12] name="foo" name[7,10]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media foo() {
+}
+```

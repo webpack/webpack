@@ -24,6 +24,13 @@ Program[0,40] sourceType="module"
         property: Identifier[30,39] name="MIN_VALUE"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Number.x = 1;
+console.log(Number.MIN_VALUE);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

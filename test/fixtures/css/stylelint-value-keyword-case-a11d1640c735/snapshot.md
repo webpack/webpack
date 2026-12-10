@@ -17,6 +17,14 @@ Stylesheet[0,35]
       value[2]: Ident[19,31] value="SOMEGRIDAREA"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-row: SPAN SOMEGRIDAREA;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

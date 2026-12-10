@@ -16,6 +16,15 @@ Stylesheet[0,38]
       value: Ident[33,37] value="left"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+align-items: left;
+justify-items: left;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

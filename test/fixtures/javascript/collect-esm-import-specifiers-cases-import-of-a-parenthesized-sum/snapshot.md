@@ -15,6 +15,12 @@ Program[0,23] sourceType="module"
         right: Identifier[20,21] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import("./nope" + a);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

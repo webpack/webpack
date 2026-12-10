@@ -39,6 +39,16 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>{<!--x-->{value}}</p>
+<p>{<!--x-->%v%}</p>
+<p>$<!--x-->{v}</p>
+<p>{{a}}<!--x-->{b}</p>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

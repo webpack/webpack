@@ -25,6 +25,16 @@ Program[0,44] sourceType="module"
         body: BlockStatement[41,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+for (a of b) {}
+while (a()) {}
+l: {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

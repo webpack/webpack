@@ -20,7 +20,20 @@ Program[0,24] sourceType="module"
         property: Identifier[17,22] name="DEBUG"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var env = {};
+g(env.DEBUG);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var env={};g(env.DEBUG);
+```
+
+## prints {"mode":"minify","compress":{"global_defs":{"process.env.NODE_ENV":"production","env.DEBUG":0}},"mangle":false}: code
 
 ```
 var env={};g(env.DEBUG);

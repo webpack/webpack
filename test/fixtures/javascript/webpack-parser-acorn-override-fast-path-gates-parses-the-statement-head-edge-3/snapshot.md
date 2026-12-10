@@ -19,6 +19,12 @@ Program[0,30] sourceType="module"
         arguments: Identifier[27,28] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for await (const x of y) f(x);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -46,6 +46,23 @@ Program[0,138] sourceType="module"
         callee: Identifier[130,133] name="run"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function run() {
+try {
+const value = (0, value);
+function read() {
+return value;
+}
+return read() === read();
+} catch (e) {
+return e.name;
+}
+}
+console.log(run());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

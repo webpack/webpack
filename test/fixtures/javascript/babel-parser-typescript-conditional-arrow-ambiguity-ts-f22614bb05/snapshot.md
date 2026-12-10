@@ -25,6 +25,12 @@ Program[0,33] sourceType="module"
             value: Identifier[27,28] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x ? y => ({y: y}) : z => ({z: z});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

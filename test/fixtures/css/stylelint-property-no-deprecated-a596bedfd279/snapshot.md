@@ -15,6 +15,14 @@ Stylesheet[0,28]
       value: Ident[15,25] value="break-word"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+word-wrap: break-word;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

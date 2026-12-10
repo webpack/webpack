@@ -34,7 +34,22 @@ Stylesheet[0,69]
         value[10]: Number[66,67] value=0 integer value[66,67]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: 0 0#215db000;
+box-shadow: 0 0 oklch(from #215db0 l c h/0);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{box-shadow:0 0#215db000;box-shadow:0 0 oklch(from #215db0 l c h/0)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
 a{box-shadow:0 0#215db000;box-shadow:0 0 oklch(from #215db0 l c h/0)}

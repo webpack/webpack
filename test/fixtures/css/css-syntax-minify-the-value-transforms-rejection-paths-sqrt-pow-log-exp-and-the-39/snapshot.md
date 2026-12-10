@@ -20,6 +20,14 @@ Stylesheet[0,25]
         value[4]: Dimension[20,23] name="px" value=3 integer name[21,23] value[20,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: min(sqrt(4)*1px,3px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

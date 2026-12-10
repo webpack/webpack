@@ -20,6 +20,14 @@ Stylesheet[0,45]
       value[4]: Ident[37,42] value="BLACK"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.bordered {
+border-bottom: Solid 2px BLACK;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

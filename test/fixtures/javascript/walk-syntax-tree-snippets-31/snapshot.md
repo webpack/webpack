@@ -24,6 +24,14 @@ Program[0,80] sourceType="module"
         arguments: Literal[77,78] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn(1);
+export function ef() {}
+label2: fn(2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

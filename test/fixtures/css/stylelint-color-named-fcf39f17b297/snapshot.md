@@ -18,6 +18,14 @@ Stylesheet[0,32]
       value: String[21,29] value="#ababa" value[22,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+content: "#ababa";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

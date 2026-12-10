@@ -17,6 +17,15 @@ Program[0,45] sourceType="module"
         expression: Literal[29,41] value="use strict" raw="\"use strict\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+function f() {
+"use strict";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

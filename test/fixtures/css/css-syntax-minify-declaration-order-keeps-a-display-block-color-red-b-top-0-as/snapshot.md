@@ -22,7 +22,25 @@ Stylesheet[0,37]
         value: Number[34,35] value=0 integer value[34,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: block;
+color: red;
+& b {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{display:block;color:red;& b{top:0}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{display:block;color:red;& b{top:0}}

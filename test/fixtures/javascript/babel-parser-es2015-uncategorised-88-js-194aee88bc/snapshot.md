@@ -18,6 +18,13 @@ Program[0,54] sourceType="module"
       exported: Identifier[44,51] name="default"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import encrypt from "";
+export { encrypt as default };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

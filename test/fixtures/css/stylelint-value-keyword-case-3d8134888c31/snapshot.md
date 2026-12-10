@@ -20,6 +20,14 @@ Stylesheet[0,70]
       value[4]: Ident[60,67] value="outside"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+list-style: CUSTOM-COUNTER-STYLE url('../img/dino.png') outside;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

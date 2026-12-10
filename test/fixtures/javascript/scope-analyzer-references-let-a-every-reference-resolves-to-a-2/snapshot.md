@@ -17,6 +17,12 @@ Program[0,13] sourceType="module"
       init: ObjectExpression[10,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let {a} = {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

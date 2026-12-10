@@ -18,6 +18,14 @@ Stylesheet[0,34]
       value: Ident[26,31] value="block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::beforeBLOCK {
+display: block;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

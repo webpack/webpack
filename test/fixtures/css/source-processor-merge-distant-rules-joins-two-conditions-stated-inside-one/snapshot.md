@@ -39,6 +39,29 @@ Stylesheet[0,90]
           value: Number[86,87] value=0 integer value[86,87]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer w {
+.a {
+color: red;
+}
+@media print {
+.b {
+margin: 0;
+}
+}
+.c {
+color: blue;
+}
+@media print {
+.d {
+padding: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,34]
       value: Ident[20,32] value="scroll-state"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+container-type: scroll-state;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

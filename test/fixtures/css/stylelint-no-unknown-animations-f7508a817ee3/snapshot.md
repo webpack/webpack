@@ -15,6 +15,14 @@ Stylesheet[0,30]
       value: Ident[20,27] value="inherit"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-name: inherit;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

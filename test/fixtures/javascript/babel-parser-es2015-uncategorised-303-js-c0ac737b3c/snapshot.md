@@ -17,6 +17,12 @@ Program[0,16] sourceType="module"
       init: Identifier[12,15] name="obj"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var {get} = obj;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

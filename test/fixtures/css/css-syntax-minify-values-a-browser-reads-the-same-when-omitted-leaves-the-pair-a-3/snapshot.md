@@ -16,6 +16,15 @@ Stylesheet[0,38]
       value: Number[36,37] value=2 integer value[36,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--webpack-light: 1;
+--webpack-light: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

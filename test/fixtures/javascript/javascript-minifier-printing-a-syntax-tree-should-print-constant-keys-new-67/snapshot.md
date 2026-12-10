@@ -56,6 +56,27 @@ Program[0,154] sourceType="module"
             id: Identifier[152,153] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function run(f) {
+"use strict";
+f = eval;
+return f("this");
+}
+export function t(f) {
+g();
+f = missing;
+return typeof f;
+}
+export function d() {
+g();
+x = 1;
+return x;
+let x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

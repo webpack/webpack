@@ -26,6 +26,13 @@ Program[0,38] sourceType="module"
         right: Literal[36,38] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array.prototype.valueOf = () => 7;
+a = [ 1 ] + "";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

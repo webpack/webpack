@@ -20,6 +20,17 @@ Stylesheet[0,110]
       value: Ident[104,107] value="top"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-delay: ;
+transition-duration: 1s;
+transition-timing-function: ease;
+transition-property: top;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

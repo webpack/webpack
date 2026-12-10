@@ -18,7 +18,23 @@ Stylesheet[0,48]
       value: Ident[41,47] value="center"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-align: -webkit-center;
+}b {
+text-align: center;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{text-align:-webkit-center}b{text-align:center}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{text-align:-webkit-center}b{text-align:center}

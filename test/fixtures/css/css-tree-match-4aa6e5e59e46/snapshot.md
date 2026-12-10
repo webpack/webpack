@@ -18,6 +18,14 @@ Stylesheet[0,17]
       value[4]: Ident[13,16] value="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: progid : foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

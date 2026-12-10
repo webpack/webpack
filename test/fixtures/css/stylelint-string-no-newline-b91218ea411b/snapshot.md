@@ -18,6 +18,14 @@ Stylesheet[0,38]
       value: String[22,35] value="one\t\t\t\t\ttwo" value[23,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+content: 'one					two';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

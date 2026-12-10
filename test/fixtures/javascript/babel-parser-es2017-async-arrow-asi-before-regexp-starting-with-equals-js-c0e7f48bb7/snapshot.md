@@ -21,6 +21,13 @@ Program[0,33] sourceType="module"
       arguments: Identifier[29,30] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = async () => {};
+/=/g.test(y);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

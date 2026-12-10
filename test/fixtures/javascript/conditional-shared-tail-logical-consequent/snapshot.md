@@ -20,6 +20,12 @@ Program[0,30] sourceType="module"
         callee: Identifier[18,26] name="longName"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+c ? g() || longName() : longName();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

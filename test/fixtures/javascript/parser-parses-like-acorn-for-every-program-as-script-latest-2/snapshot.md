@@ -21,6 +21,14 @@ Program[0,36] sourceType="module"
           expression: Identifier[32,33] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (a) b; else if (c) d; else {
+e;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

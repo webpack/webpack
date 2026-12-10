@@ -22,6 +22,19 @@ Stylesheet[0,108]
         value: Ident[102,105] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+a {
+background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>");
+}
+b {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

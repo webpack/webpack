@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: Dimension[17,22] name="px" value=0.1 name[20,22] value[17,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+line-height: 0.1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

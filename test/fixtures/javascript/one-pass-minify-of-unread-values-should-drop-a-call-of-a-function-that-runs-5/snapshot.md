@@ -16,6 +16,14 @@ Program[0,30] sourceType="module"
             argument: Literal[25,26] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(async function() {
+return 1;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

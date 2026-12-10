@@ -22,6 +22,12 @@ Document[0,0]
 warning[22,37]:unexpected-doctype warning[37,44]:unexpected-start-tag-implies-end-tag warning[52,60]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><table></table><table></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

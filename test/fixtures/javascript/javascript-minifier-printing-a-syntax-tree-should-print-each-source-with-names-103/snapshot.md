@@ -57,6 +57,20 @@ Program[0,98] sourceType="module"
     expression: ObjectExpression[94,96]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ ,  ];
+y = [ a, ,  ];
+z = [ , a ];
+w = [ a, b ];
+v = [ ...a, ...b ];
+f(...a);
+({...a, b: b});
+[];
+({});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

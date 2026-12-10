@@ -44,6 +44,17 @@ Program[0,133] sourceType="module"
         right: Literal[128,132] value="\\" raw="'\\\\'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = null;
+y = true;
+z = false;
+w = 1000n;
+v = 0b1n;
+q = "a'b" + 'a"b' + "'\"" + "\u2028\u2029\ufeff\0\x001" + "\b\f\v\t\r\n" + "\\";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

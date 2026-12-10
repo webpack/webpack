@@ -17,7 +17,7 @@ Document[0,136]
         attributes[1]: Attribute[86,123] name="transform" value="translate(3 15) scale(.7)" name[86,95] value[97,122]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="translate(66)"><path d="M0 0h1" transform="translate(3 15) scale(.7)"/></g></svg>

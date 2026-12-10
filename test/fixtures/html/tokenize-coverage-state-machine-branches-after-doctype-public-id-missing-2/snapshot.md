@@ -20,6 +20,12 @@ Document[0,0]
 warning[25,26]:missing-whitespace-between-doctype-public-and-system-identifiers warning[0,29]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html PUBLIC "p"'s'>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

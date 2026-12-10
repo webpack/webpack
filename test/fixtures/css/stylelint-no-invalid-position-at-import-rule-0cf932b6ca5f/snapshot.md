@@ -16,6 +16,13 @@ Stylesheet[0,23]
     prelude[1]: Whitespace[20,21] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import 'foo.css';a {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

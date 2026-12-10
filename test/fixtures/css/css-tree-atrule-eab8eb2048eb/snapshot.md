@@ -39,6 +39,29 @@ Stylesheet[0,190]
         value: Number[187,188] value=3 integer value[187,188]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-feature-values InterVariable {
+@character-variant {
+cv01: 1;
+cv02: 2;
+cv03: 3;
+alt-1: 1;
+open-4: 2;
+open-6: 3;
+}
+@styleset {
+ss01: 1;
+ss02: 2;
+ss03: 3;
+open-digits: 1;
+disambiguation: 2;
+round-quotes-and-commas: 3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

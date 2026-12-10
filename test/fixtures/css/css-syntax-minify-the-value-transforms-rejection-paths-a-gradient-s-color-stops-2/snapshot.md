@@ -19,6 +19,14 @@ Stylesheet[0,44]
         value[4]: Dimension[37,42] name="turn" value=1 integer name[38,42] value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: conic-gradient(red,blue 1turn);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

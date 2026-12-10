@@ -21,6 +21,16 @@ Program[0,49] sourceType="module"
       right: Literal[44,48] value=1.5 raw="1.50"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+"use asm";
+return 1.50;
+}
+y = 1.5;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -40,4 +50,28 @@ function f(){'use asm';return 1.50}y=1.50;
 function f(){"use asm"
 return 1.50}y=1.5
 
+```
+
+## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
+
+```
+function f(){"use asm";return 1.50}y=1.5;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
+
+```
+function f(){"use asm";return 1.50}y=1.5;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
+
+```
+function f(){"use asm";return 1.50}y=1.5;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
+
+```
+function f(){"use asm";return 1.50}y=1.5;
 ```

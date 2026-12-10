@@ -23,6 +23,17 @@ Program[0,40] sourceType="module"
               label: Identifier[37,38] name="l"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+l: while (a) {
+x();
+continue l;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

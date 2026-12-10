@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[3,10]:expected-one-end-tag-but-got-another warning[10,12]:incorrectly-opened-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a></a></html><!>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

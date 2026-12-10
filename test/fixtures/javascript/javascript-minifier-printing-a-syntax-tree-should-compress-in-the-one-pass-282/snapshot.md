@@ -20,6 +20,15 @@ Program[0,17] sourceType="module"
           body[1]: ReturnStatement[10,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f = x => {
+a();
+return;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,13 @@ Program[0,84] sourceType="module"
       value: Literal[75,81] value="json" raw="\"json\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const type = "json";
+export { default } from "./package.json"with{type: "json"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

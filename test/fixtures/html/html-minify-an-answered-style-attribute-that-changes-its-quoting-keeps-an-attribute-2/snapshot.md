@@ -21,7 +21,7 @@ Document[0,0]
 warning[8,9]:unexpected-solidus-in-tag warning[0,26]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <iframe/srcdoc="<p>a</p>"></iframe>

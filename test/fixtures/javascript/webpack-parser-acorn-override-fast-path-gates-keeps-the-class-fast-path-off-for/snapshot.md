@@ -33,6 +33,21 @@ Program[0,98] sourceType="module"
       body[3]: StaticBlock[87,96]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+constructor() {
+super();
+}
+static #p=1;
+get g() {
+return A.#p;
+}
+static {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

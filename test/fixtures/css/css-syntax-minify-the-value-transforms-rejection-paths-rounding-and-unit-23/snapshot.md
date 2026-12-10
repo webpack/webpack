@@ -14,6 +14,14 @@ Stylesheet[0,9]
       value: Dimension[4,8] name="pt" value=12 integer name[6,8] value[4,6]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: 12pt;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

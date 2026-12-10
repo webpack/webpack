@@ -58,6 +58,21 @@ Program[0,203] sourceType="module"
         arguments: Literal[198,199] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function noop() {}
+function first(t) {
+if (t) return 1;
+return noop() ? 2 : 2;
+}
+function second(t) {
+if (t) return noop() ? 3 : 3;
+return 4;
+}
+console.log(first(1), first(0), second(1), second(0));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

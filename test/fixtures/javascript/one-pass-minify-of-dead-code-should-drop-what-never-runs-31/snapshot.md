@@ -30,6 +30,19 @@ Program[0,86] sourceType="module"
         argument: Identifier[82,83] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(n) {
+if (n) return 2;
+return 2;
+}
+function g(n) {
+if (n) throw a;
+throw a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

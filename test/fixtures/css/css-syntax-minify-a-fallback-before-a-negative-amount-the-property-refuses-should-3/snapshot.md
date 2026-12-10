@@ -16,6 +16,15 @@ Stylesheet[0,33]
       value: Number[30,32] value=-1 integer value[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+stroke-width: 2;
+stroke-width: -1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

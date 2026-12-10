@@ -26,6 +26,14 @@ Stylesheet[0,47]
         value[4]: Dimension[40,43] name="px" value=3 integer name[41,43] value[40,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: 10px calc(calc(1px* 2px) + 3px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

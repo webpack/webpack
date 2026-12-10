@@ -42,6 +42,15 @@ Program[0,104] sourceType="module"
         arguments: Literal[99,100] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x) {
+return [ [ x + "$", "{oops}" ].join(""), [ x + "a", "{b}" ].join("") ];
+}
+console.log(f(1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -32,6 +32,14 @@ Program[0,65] sourceType="module"
           value: Identifier[55,61] name="zOther"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var zKey = read();
+var {zOther} = zKey;
+sink({zKey: zKey, zOther: zOther});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

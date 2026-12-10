@@ -24,7 +24,25 @@ Stylesheet[0,38]
       value: Ident[32,37] value="unset"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+all: unset;
+}p {
+color: red;
+}.b {
+all: unset;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{all:unset}p{color:red}.b{all:unset}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 .a{all:unset}p{color:red}.b{all:unset}

@@ -22,6 +22,12 @@ Program[0,63] sourceType="module"
           expressions[1]: Literal[53,56] value="x" raw="\"x\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import(`${globalThis.__templateGlobEvalRan = true, "x"}.js`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

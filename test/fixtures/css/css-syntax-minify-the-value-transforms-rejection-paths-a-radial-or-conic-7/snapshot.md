@@ -17,6 +17,14 @@ Stylesheet[0,40]
         value[2]: Ident[32,38] value="center"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: radial-gradient(at center);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

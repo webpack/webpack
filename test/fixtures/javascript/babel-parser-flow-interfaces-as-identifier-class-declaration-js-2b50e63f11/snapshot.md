@@ -19,7 +19,7 @@ Program[0,19] sourceType="module"
 warning[6,15]:unexpected-reserved-word warning[6,15]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'interface' is reserved (1:6)

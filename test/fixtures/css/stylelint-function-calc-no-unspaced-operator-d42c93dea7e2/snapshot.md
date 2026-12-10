@@ -28,6 +28,14 @@ Stylesheet[0,68]
         value[2]: Dimension[61,64] name="px" value=2 integer name[62,64] value[61,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: calc(1\23 - 2px) calc(1\23 a- 2px) calc(1\23 g- 2px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

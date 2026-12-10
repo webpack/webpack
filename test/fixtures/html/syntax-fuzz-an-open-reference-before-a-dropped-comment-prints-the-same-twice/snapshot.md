@@ -63,6 +63,13 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[6,7]:absence-of-digits-in-numeric-character-reference warning[6,8]:incorrectly-opened-comment warning[10,11]:invalid-first-character-of-tag-name warning[14,16]:incorrectly-opened-comment warning[25,27]:incorrectly-opened-comment warning[29,30]:invalid-first-character-of-tag-name warning[35,36]:absence-of-digits-in-numeric-character-reference warning[35,37]:incorrectly-opened-comment warning[45,46]:absence-of-digits-in-numeric-character-reference warning[46,48]:incorrectly-opened-comment warning[50,51]:invalid-first-character-of-tag-name warning[54,56]:incorrectly-opened-comment warning[62,64]:incorrectly-opened-comment warning[72,73]:absence-of-digits-in-numeric-character-reference warning[72,74]:incorrectly-opened-comment warning[80,82]:incorrectly-opened-comment warning[90,92]:incorrectly-opened-comment warning[122,124]:incorrectly-opened-comment warning[161,163]:incorrectly-opened-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>&amp;#X<!>&lt;</p><p>&amp;<!>
+</p><p>a&amp;am<!>&lt;</p><p>a&amp;#<!>#</p><p>&amp;#X;<!>&lt;</p><p>&amp;<!>#</p><p>&amp;<!>zz</p><p>&amp;#<!>x</p><p>&amp;<!>Counter<!>ClockwiseContourIntegralx</p><p>&amp;<!>aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<!>a</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

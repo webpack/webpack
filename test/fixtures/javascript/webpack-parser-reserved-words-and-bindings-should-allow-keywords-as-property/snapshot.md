@@ -26,6 +26,14 @@ Program[0,45] sourceType="module"
         value: Literal[40,41] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+obj.class;
+obj.enum;
+({if: 1, default: 2});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,7 +18,7 @@ Document[0,131]
       attributes[3]: Attribute[116,123] name="y2" value="30" name[116,118] value[120,122]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST line x1 CDATA "10">]><svg xmlns="http://www.w3.org/2000/svg"><line x1="10" y1="20" x2="10" y2="30"/></svg>

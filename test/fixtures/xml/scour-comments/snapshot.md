@@ -17,6 +17,13 @@ Document[0,121]
   childNodes[4]: Comment[106,120] value=" After "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" ?><!-- Empty --><!-- Comment #2 --><svg xmlns="http://www.w3.org/2000/svg">
+</svg><!-- After -->
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -28,4 +35,11 @@ Document[0,121]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"/>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+</svg>
 ```

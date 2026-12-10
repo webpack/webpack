@@ -62,6 +62,19 @@ Stylesheet[0,162]
             value[9]: RightCurlyBracket[161,162] value="}"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@media (--m) {
+:--h {
+b: c;
+}
+}
+@custom-media --(min-width:1pxcustom-selector :--h h1;}.p{@media (--m){:--h{b:c}}@custom-media --(min-width:1pxcustom-selector :--h h1;})});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

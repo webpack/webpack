@@ -46,6 +46,17 @@ Program[0,117] sourceType="module"
       arguments: Literal[113,114] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(NaN) {
+var a = +"foo", b = x / +"foo";
+console.log(a, b, (+"foo").toFixed(), NaN);
+}
+var x = 2;
+f(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

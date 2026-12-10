@@ -18,3 +18,9 @@ Stylesheet[0,29]
 ```
 error[29,29]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@charset "UTF-8";
+```

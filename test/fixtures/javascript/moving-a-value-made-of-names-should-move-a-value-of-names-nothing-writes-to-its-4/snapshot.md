@@ -38,6 +38,17 @@ Program[0,71] sourceType="module"
         argument: Identifier[69,70] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o, t) {
+var w = typeof o === "string" ? !o : void 0;
+g();
+t.w = w;
+return t;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

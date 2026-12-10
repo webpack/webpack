@@ -13,7 +13,7 @@ Stylesheet[0,18]
     prelude[1]: String[8,17] value="foo.css" value[9,16]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import "foo.css";

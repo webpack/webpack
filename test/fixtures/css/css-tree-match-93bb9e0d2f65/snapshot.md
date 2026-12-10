@@ -19,6 +19,14 @@ Stylesheet[0,26]
         value[4]: Percentage[22,24] value=2 integer value[22,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: -webkit-calc(1% + 2%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

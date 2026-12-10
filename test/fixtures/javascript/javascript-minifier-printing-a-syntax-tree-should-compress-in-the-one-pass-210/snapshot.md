@@ -18,6 +18,14 @@ Program[0,35] sourceType="module"
           arguments: Literal[30,33] value="a" raw="\"a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m(RegExp) {
+new RegExp("a");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,16 @@ Program[0,61] sourceType="module"
         body[1]: BreakStatement[53,59]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var foo = 5;
+label: while (true) {
+console.log(foo);
+break;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

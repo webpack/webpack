@@ -22,6 +22,14 @@ Stylesheet[0,31]
       value: Ident[27,30] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a .b :x(url(p.png)) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

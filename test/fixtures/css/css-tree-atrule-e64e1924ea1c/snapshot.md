@@ -20,3 +20,10 @@ Stylesheet[0,32]
       value[2]: Whitespace[27,28] value=" "
       value[3]: Number[28,29] value=1 integer value[28,29]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (feature: 1) {
+}
+```

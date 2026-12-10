@@ -22,6 +22,15 @@ Program[0,105] sourceType="module"
         callee: Identifier[94,98] name="Shoe"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Shoe {
+constructor() {}
+}
+let shoe = new Shoe;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

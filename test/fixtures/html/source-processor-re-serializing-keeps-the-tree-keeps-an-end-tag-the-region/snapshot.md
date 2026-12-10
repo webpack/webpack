@@ -29,7 +29,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[14,17]:unexpected-start-tag-implies-table-voodoo warning[24,28]:unexpected-end-tag-implies-table-voodoo warning[24,28]:adoption-agency-4.4 warning[28,32]:unexpected-start-tag-implies-table-voodoo warning[32,36]:unexpected-end-tag-implies-table-voodoo warning[32,36]:unexpected-end-tag warning[36,37]:unexpected-character-implies-table-voodoo warning[37,47]:unexpected-start-tag-implies-table-voodoo warning[47,47]:expected-named-closing-tag-but-got-eof warning[47,47]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <i><h1><table><a><thead></i><dd></p> <noframes>

@@ -30,6 +30,19 @@ Program[0,52] sourceType="module"
                   callee: Identifier[46,47] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+for (k in o) {
+{
+var b = 5;
+while (--b > 0) g();
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

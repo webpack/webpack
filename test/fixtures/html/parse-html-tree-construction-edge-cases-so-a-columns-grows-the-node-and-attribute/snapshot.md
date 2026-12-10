@@ -27,6 +27,15 @@ ame[103870,103871] content[103886,103886] startTag[103869,103886] endTag[103886,
 warning[0,14]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 103890, sha256 71e59dd781d0a603
+<i data-n="0"></i><i data-n="1"></i><i data-n="2"></i><i data-n="3"></i><i data-n="4"></i><i data-n="5"></i><i data-n="6"></i><i data-n="7"></i><i data-n="8"></i><i data-n="9"></i><i data-n="10"></i><
+…
+"4990"></i><i data-n="4991"></i><i data-n="4992"></i><i data-n="4993"></i><i data-n="4994"></i><i data-n="4995"></i><i data-n="4996"></i><i data-n="4997"></i><i data-n="4998"></i><i data-n="4999"></i>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

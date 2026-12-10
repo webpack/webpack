@@ -20,6 +20,12 @@ Document[0,0]
 warning[21,29]:unexpected-start-tag-ignored warning[21,29]:non-void-html-element-start-tag-with-trailing-solidus
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><body></body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

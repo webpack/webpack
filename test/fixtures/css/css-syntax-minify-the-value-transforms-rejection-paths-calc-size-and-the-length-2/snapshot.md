@@ -21,6 +21,14 @@ Stylesheet[0,39]
         value[6]: Dimension[34,37] name="em" value=2 integer name[35,37] value[34,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: translate3d(0px, 1em, 2em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

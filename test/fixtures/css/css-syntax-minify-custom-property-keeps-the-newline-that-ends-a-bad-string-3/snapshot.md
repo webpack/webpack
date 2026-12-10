@@ -31,6 +31,20 @@ Stylesheet[0,74]
 warning[56,57]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --x {
+syntax: "*";
+inherits: false;
+initial-value: "a
+;
+color: red;
+}b {
+c: d;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

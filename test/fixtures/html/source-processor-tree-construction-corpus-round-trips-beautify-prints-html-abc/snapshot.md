@@ -20,6 +20,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+</html><!--abc-->
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

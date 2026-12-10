@@ -29,6 +29,15 @@ Program[0,49] sourceType="module"
             elements[1]: Literal[43,44] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = /re/g + 10n;
+if (y) {
+z(1, 2, 3, 4, [ , 5 ]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

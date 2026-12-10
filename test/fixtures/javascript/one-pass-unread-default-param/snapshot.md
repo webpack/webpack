@@ -84,6 +84,23 @@ Program[0,513] sourceType="module"
       arguments[1]: Literal[509,510] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(word, unused = "FAIL") {
+console.log(word);
+})("PASS");
+(function(word, unused = 1, last) {
+console.log(word, last);
+})("first", void 0, "last");
+(function(word, unused = 2) {
+console.log(word);
+})("ran", console.log("runs first"));
+(function(word, unused = 1) {
+console.log(word, arguments.length);
+})("args", 2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

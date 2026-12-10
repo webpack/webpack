@@ -24,3 +24,10 @@ Stylesheet[0,32]
     prelude[12]: Ident[28,29] value="a"
     prelude[13]: Whitespace[29,30] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.thing div, .burgers .bacon a {
+}
+```

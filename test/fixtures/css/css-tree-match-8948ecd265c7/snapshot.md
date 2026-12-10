@@ -19,6 +19,14 @@ Stylesheet[0,31]
         value[4]: Dimension[24,29] name="grad" value=1 integer name[25,29] value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: -webkit-calc(1deg + 1grad);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

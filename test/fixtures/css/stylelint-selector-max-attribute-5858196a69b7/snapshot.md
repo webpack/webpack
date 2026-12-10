@@ -29,3 +29,10 @@ Stylesheet[0,74]
       value[2]: String[63,70] value="value" value[64,69]
     prelude[6]: Whitespace[71,72] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[type="text"], [type="number"][name="quality"][data-attribute="value"] {
+}
+```

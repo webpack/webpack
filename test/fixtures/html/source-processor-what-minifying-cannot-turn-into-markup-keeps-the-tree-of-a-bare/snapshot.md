@@ -24,6 +24,12 @@ Document[0,0]
 warning[27,28]:unexpected-equals-sign-before-attribute-name warning[28,29]:unexpected-character-in-attribute-name
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><p class="" =">" title="a">x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

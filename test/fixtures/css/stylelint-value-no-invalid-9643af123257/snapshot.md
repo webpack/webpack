@@ -26,6 +26,14 @@ Stylesheet[0,40]
         value[10]: Dimension[32,36] name="px" value=10 integer name[34,36] value[32,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+height: clamp(1px, 2 + 3px, 10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

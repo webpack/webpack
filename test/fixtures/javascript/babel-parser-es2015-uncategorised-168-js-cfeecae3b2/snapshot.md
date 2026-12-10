@@ -33,6 +33,12 @@ Program[0,54] sourceType="module"
     body: BlockStatement[52,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function x({a: {w, x}, b: [y, z]}, ...[a, b, c]) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

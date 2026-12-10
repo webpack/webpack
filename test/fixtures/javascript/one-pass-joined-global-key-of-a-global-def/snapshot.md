@@ -37,6 +37,16 @@ Program[0,88] sourceType="module"
                 arguments: Identifier[77,78] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var o = {NaN: 1};
+o[NaN] = 2;
+console.log(JSON.stringify(o));
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -31,6 +31,14 @@ Stylesheet[0,84]
         value[10]: Ident[74,80] value="silver"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(to right, white calc(100px - 50em), silver);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

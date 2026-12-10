@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[9,13]:adoption-agency-1.3 warning[13,13]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <b><b></b><p><b></b></p></b>

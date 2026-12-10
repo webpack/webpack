@@ -21,6 +21,13 @@ Program[0,35] sourceType="module"
         right: Literal[26,29] value=")" raw="\")\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+tick++ / fetti;
+f = 1 + ")";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

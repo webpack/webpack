@@ -16,6 +16,15 @@ Stylesheet[0,42]
       value: Ident[35,41] value="column"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-wrap: inherit;
+flex-direction: column;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

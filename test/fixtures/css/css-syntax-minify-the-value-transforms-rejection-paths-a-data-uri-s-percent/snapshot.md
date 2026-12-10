@@ -15,6 +15,14 @@ Stylesheet[0,49]
         value: String[17,47] value="data:image/png;base64,AAA%3D" value[18,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url("data:image/png;base64,AAA%3D");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

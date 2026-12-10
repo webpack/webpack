@@ -16,3 +16,10 @@ Stylesheet[0,12]
       value[2]: Comma[7,8] value=","
     prelude[2]: Whitespace[9,10] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:not(a ,) {
+}
+```

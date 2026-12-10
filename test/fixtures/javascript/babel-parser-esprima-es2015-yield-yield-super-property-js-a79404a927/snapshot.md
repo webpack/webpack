@@ -22,6 +22,16 @@ Program[0,42] sourceType="module"
                 property: Identifier[32,37] name="yield"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+X() {
+super.yield;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -33,6 +33,14 @@ Program[0,76] sourceType="module"
         arguments: Literal[73,74] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (typeof a === "undefined") x();
+if (!a) fn(1);
+if (a instanceof b) fn(2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

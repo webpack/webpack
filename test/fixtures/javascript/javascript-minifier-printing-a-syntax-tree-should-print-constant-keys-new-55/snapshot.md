@@ -75,6 +75,16 @@ Program[0,136] sourceType="module"
                 property: Literal[132,133] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function p(e, o, f) {
+[ e ][0] = 2;
+o[[ "a" ][0]] = 3;
+return [ [ 1, e ][1], [ f ][0](), [ 2 ][0], {[[ "b" ][0]]: e}, [ ...[ [ 2, 3 ] ][0] ], [ e, f() ][0], delete [ e ][0] ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

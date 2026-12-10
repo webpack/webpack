@@ -26,6 +26,18 @@ Stylesheet[0,45]
       value: Ident[41,44] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+nav a {
+color: red;
+}p {
+color: blue;
+}ul li {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

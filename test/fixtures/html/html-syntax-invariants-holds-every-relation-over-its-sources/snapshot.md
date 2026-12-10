@@ -25,6 +25,12 @@ Document[0,0]
         childNodes: Text[126,136] value="let x = 1;"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html><head><title>x</title><style>a{color:red}</style></head><body><p class="a  b">Hi <b>there</b></p><script>let x = 1;</script></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

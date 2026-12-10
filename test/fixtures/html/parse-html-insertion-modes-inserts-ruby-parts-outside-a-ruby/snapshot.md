@@ -27,6 +27,12 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-tag warning[5,10]:unexpected-start-tag warning[16,20]:unexpected-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<rb>a<rtc>b<rp>c<rt>d</rt></rp></rtc></rb>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

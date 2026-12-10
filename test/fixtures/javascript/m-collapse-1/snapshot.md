@@ -28,6 +28,15 @@ Program[0,38] sourceType="module"
       arguments: Identifier[34,35] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let a = z();
+g(a);
+var b = y();
+h(b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -44,4 +53,10 @@ g(z()),h(y());
 
 ```
 g(z()),h(y());
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
+
+```
+let a=z();g(a);var b=y();h(b);
 ```

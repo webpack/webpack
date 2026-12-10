@@ -15,6 +15,14 @@ Stylesheet[0,8]
       value[1]: Number[5,7] value=1 integer value[5,7]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: n+1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

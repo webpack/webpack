@@ -18,6 +18,12 @@ Program[0,33] sourceType="module"
         value: Literal[25,29] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({["__proto__"]: __proto__, __proto__: null});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

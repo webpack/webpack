@@ -16,7 +16,7 @@ undefined
 error[21,22]:invalid-cover-initialized-name
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Shorthand property assignments are valid only in destructuring patterns (1:21)

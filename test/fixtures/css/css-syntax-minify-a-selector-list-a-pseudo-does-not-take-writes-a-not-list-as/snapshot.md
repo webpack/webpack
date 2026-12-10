@@ -21,6 +21,14 @@ Stylesheet[0,41]
       value: Dimension[37,40] name="em" value=1 integer name[38,40] value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p:not(:first-child,.lead) {
+margin-top: 1em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -31,4 +39,16 @@ p:not(:first-child,.lead){margin-top:1em}
 
 ```
 p:not(:is(:first-child,.lead)){margin-top:1em}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 77"]}}: code
+
+```
+p:not(:first-child,.lead){margin-top:1em}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 84"]}}: code
+
+```
+p:not(:first-child,.lead){margin-top:1em}
 ```

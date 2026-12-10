@@ -449,7 +449,7 @@ Program[0,2724] sourceType="script"
       argument: Identifier[2710,2722] name="__chainWrite"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Argument name clash (39:23)

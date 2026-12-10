@@ -22,7 +22,19 @@ Document[0,0]
 warning[0,21]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style="color:red">x</p>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<p style=color:red>x
+```
+
+## prints {"mode":"minify","mergeStyles":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <p style=color:red>x

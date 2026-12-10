@@ -29,6 +29,14 @@ Stylesheet[0,49]
         value[6]: Number[44,47] value=0.2 value[44,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-box-shadow: 0 1px 5px 0 rgba(0,0,0,0.2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,36]
       value[2]: Ident[20,25] value="start"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+place-self: center start !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

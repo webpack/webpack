@@ -21,7 +21,7 @@ Document[0,0]
 warning[4,5]:expected-doctype-but-got-chars error[7,7]:eof-in-processing-instruction
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <?a>x

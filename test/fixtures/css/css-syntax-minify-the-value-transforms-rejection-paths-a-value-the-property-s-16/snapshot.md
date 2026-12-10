@@ -17,6 +17,14 @@ Stylesheet[0,23]
         value: Ident[18,21] value="--a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+gap: var(--a)var(--a);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,12 @@ Program[0,18] sourceType="module"
               elements[1]: Literal[14,15] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(...[ 1, ...[ 2, 3 ] ]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

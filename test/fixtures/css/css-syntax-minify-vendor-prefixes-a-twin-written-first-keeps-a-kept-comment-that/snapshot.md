@@ -24,6 +24,20 @@ Stylesheet[0,75]
         value: Number[72,73] value=1 integer value[72,73]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-webkit-keyframes s {
+to {
+opacity: 1;
+}
+}/*! banner */@keyframes s {
+to {
+opacity: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

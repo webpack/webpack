@@ -15,6 +15,14 @@ Program[0,17] sourceType="module"
         key: PrivateIdentifier[12,14] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+#p;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

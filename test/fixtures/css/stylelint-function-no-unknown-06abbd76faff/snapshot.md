@@ -21,6 +21,14 @@ Stylesheet[0,36]
           value: Number[30,31] value=1 integer value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(10% * unknown(1));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

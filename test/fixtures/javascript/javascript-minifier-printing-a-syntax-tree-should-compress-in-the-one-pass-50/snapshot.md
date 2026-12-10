@@ -48,6 +48,19 @@ Program[0,118] sourceType="module"
               value: Literal[112,113] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var m = function() {};
+h({k: m});
+var n = function() {};
+h(n + 1);
+var p = function() {};
+h({[p]: 1});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

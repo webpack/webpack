@@ -16,6 +16,12 @@ Program[0,31] sourceType="module"
         right: Literal[23,25] value=10 raw="10"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const x = 5 / 10;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

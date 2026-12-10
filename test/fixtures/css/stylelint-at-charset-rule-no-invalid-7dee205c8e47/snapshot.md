@@ -15,6 +15,14 @@ Stylesheet[0,35]
       value: String[13,32] value="@charset 'utf-8';" value[14,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: "@charset 'utf-8';";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

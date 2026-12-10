@@ -21,6 +21,14 @@ Stylesheet[0,31]
       value[6]: Dimension[25,28] name="em" value=0 integer name[26,28] value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: 1px 2px 3px 0em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -46,6 +46,17 @@ Document[0,455]
     childNodes[8]: Text[448,449] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink= "http://www.w3.org/1999/xlink" width="170" height="210">
+  <text x="10" y="20">Three different formats</text>
+  <image id="png" x="10" y="30" width="150" height="50" xlink:href="raster.png"/>
+  <image id="gif" x="10" y="90" width="150" height="50" xlink:href="raster.gif"/>
+  <image id="jpg" x="10" y="150" width="150" height="50" xlink:href="raster.jpg"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -61,4 +72,15 @@ Document[0,455]
 
 ```
 <svg height="210" width="170" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><text x="10" y="20">Three different formats</text><image height="50" width="150" x="10" y="30" id="png" xlink:href="raster.png"/><image height="50" width="150" x="10" y="90" id="gif" xlink:href="raster.gif"/><image height="50" width="150" x="10" y="150" id="jpg" xlink:href="raster.jpg"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="170" height="210">
+  <text x="10" y="20">Three different formats</text>
+  <image id="png" x="10" y="30" width="150" height="50" xlink:href="raster.png"/>
+  <image id="gif" x="10" y="90" width="150" height="50" xlink:href="raster.gif"/>
+  <image id="jpg" x="10" y="150" width="150" height="50" xlink:href="raster.jpg"/>
+</svg>
 ```

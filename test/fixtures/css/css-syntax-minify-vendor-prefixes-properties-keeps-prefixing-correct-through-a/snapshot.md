@@ -17,6 +17,16 @@ Stylesheet[0,34]
         value: Ident[28,32] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+a {
+user-select: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

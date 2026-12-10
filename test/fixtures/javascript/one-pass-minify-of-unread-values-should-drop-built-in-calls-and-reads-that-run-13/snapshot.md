@@ -20,7 +20,19 @@ Program[0,23] sourceType="module"
           value: Literal[20,21] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.create({}, {a: 1});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+Object.create({},{a:1});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 Object.create({},{a:1});

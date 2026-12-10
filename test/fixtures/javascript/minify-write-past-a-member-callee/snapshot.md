@@ -116,6 +116,45 @@ Program[0,595] sourceType="module"
           property: Identifier[586,590] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+var sink = {get push() {
+log.push("getter");
+return function(value) {
+log.push(value);
+};
+}};
+function caught(run) {
+var e;
+try {
+run();
+} catch (error) {
+e = error;
+sink.push(e);
+}
+}
+caught(function() {
+throw "boom";
+});
+function closed(run) {
+var e;
+try {
+run();
+} catch (error) {
+e = error;
+sink.push(e);
+}
+return function() {
+return e;
+};
+}
+console.log(closed(function() {
+throw "late";
+})(), log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

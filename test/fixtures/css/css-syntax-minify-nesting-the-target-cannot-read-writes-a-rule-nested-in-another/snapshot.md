@@ -20,13 +20,7 @@ Stylesheet[0,28]
         value: Ident[22,26] value="blue"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a{color:red;& b{color:blue}}
-```
-
-## prints {"mode":"beautify","environment":{"browsers":["chrome 100"]}}: code
+## prints {"mode":"beautify"}: code
 
 ```
 a {
@@ -37,8 +31,32 @@ color: blue;
 }
 ```
 
+## prints {"mode":"minify"}: code
+
+```
+a{color:red;& b{color:blue}}
+```
+
 ## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{color:red}a b{color:blue}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]},"transforms":{"lowerUnsupported":false}}: code
+
+```
+a{color:red;& b{color:blue}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
+
+```
+a{color:red;& b{color:blue}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 60"]}}: code
+
+```
+a{color:red;& b{color:blue}}
 ```

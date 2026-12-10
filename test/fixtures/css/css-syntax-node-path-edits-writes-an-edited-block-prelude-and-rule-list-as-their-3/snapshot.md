@@ -19,6 +19,16 @@ Stylesheet[0,22]
         value: Ident[19,20] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (x:#f00) {
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

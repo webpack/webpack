@@ -22,6 +22,17 @@ Program[0,42] sourceType="module"
         test: Identifier[39,40] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+if (a) return;
+do {
+g();
+} while (a);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

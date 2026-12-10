@@ -28,6 +28,17 @@ Program[0,58] sourceType="module"
           callee: Identifier[54,55] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x) {
+var g = () => C;
+if (x) return;
+class C {}
+return g();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -38,4 +49,10 @@ function f(x){var g=()=>C;if(x)return;class C{}return g()}
 
 ```
 function f(x){if(x)return;class C{}return C}
+```
+
+## prints {"mode":"minify","compress":{"inline":false},"mangle":false}: code
+
+```
+function f(x){var g=()=>C;if(x)return;class C{}return g()}
 ```

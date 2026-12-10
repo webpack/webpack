@@ -20,3 +20,10 @@ Stylesheet[0,33]
       value[2]: String[21,28] value="place" value[22,27]
     prelude[3]: Whitespace[29,30] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[href='place'][data='place'] {
+}
+```

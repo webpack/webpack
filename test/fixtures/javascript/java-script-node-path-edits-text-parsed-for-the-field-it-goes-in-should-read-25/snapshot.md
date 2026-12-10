@@ -12,7 +12,7 @@ Program[0,17] sourceType="module"
     declaration: Literal[15,16] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 export default 1;

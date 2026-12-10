@@ -26,7 +26,7 @@ Document[0,198]
       attributes: Attribute[185,190] name="z" value="2" name[185,186] value[188,189]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://ns.adobe.com/AdobeIllustrator/10.0/"><metadata><g a="1"/><g a="1"/></metadata><e:view a="1"/><g a="1" e:label="editor" z="1"/><g z="2"/></svg>

@@ -29,7 +29,23 @@ Stylesheet[0,38]
       value: Ident[32,37] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p,.q .r {
+color: blue;
+}.q .s {
+color: green;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p,.q .r{color:blue}.q .s{color:green}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 .p,.q .r{color:blue}.q .s{color:green}

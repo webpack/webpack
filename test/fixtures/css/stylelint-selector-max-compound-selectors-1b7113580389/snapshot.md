@@ -21,3 +21,10 @@ Stylesheet[0,22]
     prelude[9]: Ident[16,19] value="bar"
     prelude[10]: Whitespace[19,20] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo::v-deep > .bar {
+}
+```

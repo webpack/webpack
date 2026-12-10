@@ -36,6 +36,17 @@ Program[0,71] sourceType="module"
         value: Literal[67,68] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({[k]: v} = o);
+({[k]: 1, [m]() {}});
+class C {
+[m]() {}
+[p]=1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

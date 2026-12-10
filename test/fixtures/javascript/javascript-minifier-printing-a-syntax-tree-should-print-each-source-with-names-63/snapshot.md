@@ -27,6 +27,14 @@ Program[0,48] sourceType="module"
       arguments[1]: Literal[38,46] raw="/script/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a < /script/.test(b);
+a < /x/;
+f(/a/, /script/);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

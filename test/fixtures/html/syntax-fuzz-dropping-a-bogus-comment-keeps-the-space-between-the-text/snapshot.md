@@ -22,6 +22,13 @@ Document[0,0]
 warning[0,2]:expected-doctype-but-got-chars warning[2,4]:incorrectly-opened-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a
+<!>0
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

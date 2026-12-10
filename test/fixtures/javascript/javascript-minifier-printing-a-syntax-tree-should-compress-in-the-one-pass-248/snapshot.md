@@ -21,6 +21,14 @@ Program[0,55] sourceType="module"
               body: Literal[51,52] value=4 raw="4"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return [ typeof function() {}, typeof (() => 4) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

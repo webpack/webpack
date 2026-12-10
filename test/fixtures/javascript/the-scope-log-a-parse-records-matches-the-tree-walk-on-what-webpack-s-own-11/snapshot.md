@@ -31,6 +31,24 @@ Program[0,70] sourceType="module"
           id: Identifier[66,67] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+let x;
+}
+{
+x;
+class D {}
+}
+switch (y) {
+case 1:
+;
+case 2:
+let z;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

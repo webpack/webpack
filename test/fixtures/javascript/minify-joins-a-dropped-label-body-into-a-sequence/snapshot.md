@@ -93,6 +93,29 @@ Program[0,392] sourceType="module"
       arguments: Literal[368,389] value="after nested labels" raw="\"after nested labels\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+statement: console.log("statement");
+console.log("after a statement");
+block: {
+console.log("block");
+}
+console.log("after a block");
+joined: {
+console.log("joined");
+console.log("block");
+}
+console.log("after a joined block");
+broken: {
+console.log("broken");
+break broken;
+}
+console.log("after a broken block");
+outer: inner: console.log("nested");
+console.log("after nested labels");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -58,6 +58,24 @@ Stylesheet[0,156]
       value[4]: Ident[149,154] value="right"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+mask: right none bottom;
+}b {
+mask: 50% none 50%;
+}c {
+-webkit-mask: top none left;
+}d {
+background: 10px none 20px;
+}e {
+mask: none right bottom;
+}f {
+background: red none right;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

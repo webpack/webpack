@@ -22,7 +22,29 @@ Stylesheet[0,52]
       value: Number[50,51] value=0 integer value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin: url(a\"b) ";color:red}.b{x:1;y:";
+}.a {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{margin:url(a\"b)";color:red}.b{x:1;y:";top:0}
+```
+
+## prints {"mode":"minify","transforms":{"reorderDeclarations":false}}: code
+
+```
+.a{margin:url(a\"b)";color:red}.b{x:1;y:";top:0}
+```
+
+## prints {"mode":"minify","transforms":{"reorderDeclarations":true}}: code
 
 ```
 .a{margin:url(a\"b)";color:red}.b{x:1;y:";top:0}

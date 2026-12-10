@@ -35,6 +35,15 @@ Program[0,70] sourceType="module"
       arguments: Literal[63,67] value="𐂧" raw="\"𐂧\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var 𐂧 = 17;
+console.log(𐂧);
+console.log({"𐂧": 𐂧});
+console.log("𐂧");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,12 @@ Stylesheet[0,50]
       value[3]: Dimension[43,48] name="px" value=600 integer name[46,48] value[43,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import 'test' all, screen and (min-width: 600px);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

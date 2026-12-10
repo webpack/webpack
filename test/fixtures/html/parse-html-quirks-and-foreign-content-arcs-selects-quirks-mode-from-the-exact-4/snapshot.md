@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,84]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html SYSTEM "https://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd"><p>x</p><table></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

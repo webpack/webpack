@@ -15,6 +15,14 @@ Stylesheet[0,22]
       value: Dimension[9,19] name="my-unit" value=1.2 name[12,19] value[9,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: 1.2my-unit;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

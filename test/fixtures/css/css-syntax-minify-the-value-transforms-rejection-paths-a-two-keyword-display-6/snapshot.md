@@ -16,6 +16,14 @@ Stylesheet[0,22]
       value[2]: Ident[17,21] value="ruby"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: inline ruby;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

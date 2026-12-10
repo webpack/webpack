@@ -16,6 +16,13 @@ Stylesheet[0,23]
     prelude: Whitespace[22,23] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:autofill {
+}@namespace;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

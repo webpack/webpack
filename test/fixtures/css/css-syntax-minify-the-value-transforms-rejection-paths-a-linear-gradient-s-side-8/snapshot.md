@@ -26,6 +26,14 @@ Stylesheet[0,61]
         value[6]: Ident[47,59] value="currentcolor"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: linear-gradient(to top,rgb(1 2 3),currentcolor);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

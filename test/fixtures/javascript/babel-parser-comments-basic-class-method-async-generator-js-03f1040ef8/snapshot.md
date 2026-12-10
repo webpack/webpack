@@ -25,6 +25,17 @@ Program[0,130] sourceType="module"
             body: BlockStatement[123,125]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+async* f(a) {}
+}
+(class {
+async* f() {}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

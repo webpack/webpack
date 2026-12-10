@@ -34,6 +34,28 @@ Stylesheet[0,68]
           value: Number[64,65] value=0 integer value[64,65]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+@layer x {
+a {
+top: 0;
+}
+}
+@layer y {
+b {
+top: 1px;
+}
+}
+@layer x {
+a {
+top: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

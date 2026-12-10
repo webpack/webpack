@@ -52,6 +52,31 @@ Program[0,221] sourceType="module"
             argument: Identifier[213,214] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (x) {
+if (a) continue;
+if (b) continue;
+}
+for (;;) {
+if (a) break;
+if (b) break;
+}
+function f() {
+if (x) {
+if (a) return;
+if (b) return;
+} else z();
+while (x) {
+if (y) {
+throw x;
+}
+throw x;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

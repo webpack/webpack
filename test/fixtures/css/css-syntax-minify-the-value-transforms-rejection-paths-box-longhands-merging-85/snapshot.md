@@ -24,6 +24,14 @@ Stylesheet[0,45]
       value: Ident[41,44] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a:is([href="a'\")b"])::-ms-expand {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

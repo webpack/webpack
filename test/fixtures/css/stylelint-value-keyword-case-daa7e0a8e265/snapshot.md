@@ -22,6 +22,14 @@ Stylesheet[0,47]
       value[7]: Ident[34,44] value="SANS-SERIF"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: ITALIC 2em fOnT-FaMiLy, SANS-SERIF;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

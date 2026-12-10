@@ -14,3 +14,10 @@ Stylesheet[0,20]
     prelude[2]: Ident[10,17] value="unknown"
     prelude[3]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+namespace|unknown {
+}
+```

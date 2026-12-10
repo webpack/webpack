@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Ident[11,23] value="ThreeDShadow"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: ThreeDShadow;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

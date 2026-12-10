@@ -48,6 +48,21 @@ Program[0,102] sourceType="module"
             body: BlockStatement[96,98]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+console.log(f());
+var k = "a";
+function f() {
+var v = {[k]: 1}.a;
+g(v);
+return v + v;
+}
+function g() {}
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

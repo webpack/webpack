@@ -22,6 +22,14 @@ Stylesheet[0,49]
         value[2]: Ident[44,47] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: light-dark(hsl(209.32 16.5% 53.41%),red);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

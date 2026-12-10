@@ -14,6 +14,12 @@ Program[0,7] sourceType="module"
       right: Identifier[4,5] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({}) < x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

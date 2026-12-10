@@ -16,7 +16,7 @@ Document[0,0]
       childNodes[1]: Element[22,33] name="foo" name[23,26] content[27,27] startTag[22,27] endTag[27,33]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><math/><foo></foo>

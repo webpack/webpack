@@ -23,6 +23,12 @@ Program[0,33] sourceType="module"
           right: Literal[31,32] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ Number(+"0b1"), -"0o7", "0b1" * 1 ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

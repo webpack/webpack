@@ -95,6 +95,31 @@ Program[0,288] sourceType="module"
       arguments: Identifier[286,287] name="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var A = "[object Array]";
+var B = 200, C = 1, D = "d";
+function f(o) {
+var a = 1;
+function g() {
+return a;
+}
+var b = g;
+const K = 2;
+if (o) {
+var u = 1;
+h(K, K);
+}
+return [ o.t == A, A, B, B.x, C, {C: C}, D, new Error("e"), new Map ];
+}
+function k() {
+g(V);
+var V = 2;
+}
+f(k);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

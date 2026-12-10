@@ -15,7 +15,7 @@ Program[0,13] sourceType="module"
         property: Identifier[8,11] name="bar"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 new foo[bar];

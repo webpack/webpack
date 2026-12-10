@@ -19,6 +19,13 @@ Program[0,23] sourceType="module"
         right: Identifier[20,22] name="yi"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class a {}
+const Ti = a / yi;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

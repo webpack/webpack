@@ -16,6 +16,14 @@ Stylesheet[0,19]
       value[2]: Ident[14,18] value="GRID"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: DISPLAY GRID;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

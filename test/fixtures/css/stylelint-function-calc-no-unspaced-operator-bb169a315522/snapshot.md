@@ -20,6 +20,14 @@ e[22,23] value=" "
         value[4]: Dimension[31,34] name="em" value=1 integer name[32,34] value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: calc(1rem + 1em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

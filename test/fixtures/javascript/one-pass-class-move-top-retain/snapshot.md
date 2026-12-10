@@ -48,6 +48,23 @@ Program[0,150] sourceType="module"
           property: Identifier[140,145] name="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Kept {
+value() {
+return 1;
+}
+}
+console.log((new Kept).value());
+class Moved {
+value() {
+return 2;
+}
+}
+console.log((new Moved).value());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -64,4 +81,10 @@ class Kept{value(){return 1}}console.log((new Kept).value()),console.log((new cl
 
 ```
 class e{value(){return 1}}console.log((new e).value()),console.log((new class{value(){return 2}}).value());
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false,"topRetain":"Kept"},"mangle":false}: code
+
+```
+class Kept{value(){return 1}}console.log((new Kept).value());class Moved{value(){return 2}}console.log((new Moved).value());
 ```

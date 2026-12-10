@@ -14,6 +14,12 @@ Program[0,15] sourceType="module"
       expression: Literal[10,15] raw="/foo/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (1) /foo/;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

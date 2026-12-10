@@ -45,6 +45,15 @@ Stylesheet[0,107]
         value[6]: Number[104,105] value=1 integer value[104,105]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: a cubic-bezier(.1,0,1,1);
+transition: a cubic-bezier(.1,0,1,1),-webkit-a cubic-bezier(.1,0,1,1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

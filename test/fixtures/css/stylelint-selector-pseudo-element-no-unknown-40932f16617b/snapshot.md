@@ -15,3 +15,10 @@ Stylesheet[0,19]
       value: Ident[9,15] value="select"
     prelude[3]: Whitespace[16,17] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::picker(select) {
+}
+```

@@ -16,6 +16,12 @@ Program[0,18] sourceType="module"
         property: Identifier[14,18] name="test"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = /42/g.test;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

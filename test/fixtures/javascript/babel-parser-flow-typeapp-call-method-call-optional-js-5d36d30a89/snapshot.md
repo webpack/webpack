@@ -19,6 +19,12 @@ Program[0,21] sourceType="module"
       right: Identifier[17,18] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+o?.m < T > e;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

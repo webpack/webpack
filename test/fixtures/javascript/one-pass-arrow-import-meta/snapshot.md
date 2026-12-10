@@ -46,6 +46,17 @@ Program[0,162] sourceType="module"
             property: Identifier[156,160] name="meta"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const load = name => import.meta;
+export const url = load("a").url;
+function meta(name) {
+return import.meta;
+}
+export const same = meta("b") === import.meta;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

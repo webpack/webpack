@@ -16,7 +16,7 @@ undefined
 error[9,13]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'null' (1:9)

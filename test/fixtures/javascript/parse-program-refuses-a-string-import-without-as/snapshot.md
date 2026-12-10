@@ -16,7 +16,7 @@ undefined
 error[9,12]:invalid-lhs-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding rvalue (1:9)

@@ -19,6 +19,16 @@ Stylesheet[0,57]
       value: Ident[49,54] value="white"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+background: orange;
+color: pink;
+background: white;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -36,6 +36,25 @@ Stylesheet[0,42]
         value: Number[24,25] value=9 integer value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media x {
+.p {
+.a,.b {
+q: 1;
+}
+k: 9;
+.a {
+c: 2;
+}
+.b {
+c: 2;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

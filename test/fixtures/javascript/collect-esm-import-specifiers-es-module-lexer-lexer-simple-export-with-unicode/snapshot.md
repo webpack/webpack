@@ -16,6 +16,12 @@ Program[0,17] sourceType="module"
         id: Identifier[16,17] name="q"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export var p𓀀s, q;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

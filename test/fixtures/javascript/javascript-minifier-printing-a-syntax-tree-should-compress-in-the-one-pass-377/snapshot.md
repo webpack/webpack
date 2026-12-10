@@ -22,6 +22,14 @@ Program[0,33] sourceType="module"
           right: Identifier[31,32] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, c) {
+return (a ? a : a) && c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,6 +17,14 @@ Stylesheet[0,45]
       value: Ident[41,44] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+-moz-osx-font-smoothing: grayscale {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

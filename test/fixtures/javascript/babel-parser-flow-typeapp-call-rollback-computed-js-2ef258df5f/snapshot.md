@@ -17,6 +17,12 @@ Program[0,18] sourceType="module"
         elements: Identifier[14,15] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f < T > [ e ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

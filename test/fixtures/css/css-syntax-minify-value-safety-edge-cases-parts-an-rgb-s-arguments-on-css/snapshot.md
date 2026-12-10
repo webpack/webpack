@@ -21,6 +21,12 @@ Stylesheet[0,21]
         value[6]: Number[18,19] value=4 integer value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"a {\ncolor: rgb(1\u00012 3 4);\n}"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

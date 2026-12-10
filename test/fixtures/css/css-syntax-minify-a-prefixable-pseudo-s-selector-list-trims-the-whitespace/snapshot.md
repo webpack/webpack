@@ -23,6 +23,14 @@ Stylesheet[0,31]
       value: Ident[27,30] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a::placeholder , .b {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

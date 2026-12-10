@@ -17,6 +17,12 @@ Program[0,16] sourceType="module"
     alternate: EmptyStatement[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if ({} ? x : y) ; else ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,17 @@ Stylesheet[0,97]
 warning[22,23]:missing-qualified-rule-block warning[93,94]:missing-qualified-rule-block
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+*color : black;
+_background: white;
+font-size: big;
+$(var)-size: 100%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

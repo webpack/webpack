@@ -16,6 +16,14 @@ Stylesheet[0,15]
       value[2]: Ident[9,14] value="small"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 1deg small;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

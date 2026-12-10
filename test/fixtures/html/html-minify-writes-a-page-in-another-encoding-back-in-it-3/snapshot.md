@@ -25,6 +25,12 @@ Document[0,0]
 warning[0,28]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<meta charset=\"iso-2022-jp\">\n<p   title=\"a\" >\u001b$BF|K\\\u001b(B &amp;</p>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

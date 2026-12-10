@@ -28,6 +28,20 @@ Stylesheet[0,36]
 warning[17,18]:unexpected-right-curly-bracket warning[29,30]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: c;
+}a {
+!x/* c */;
+}a {
+!x/* c */;
+}a {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

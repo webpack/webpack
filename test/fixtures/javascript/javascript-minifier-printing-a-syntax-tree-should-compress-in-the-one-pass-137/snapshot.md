@@ -40,6 +40,26 @@ Program[0,139] sourceType="module"
           callee: Identifier[134,135] name="w"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+function w() {
+return b();
+}
+function a() {
+return x();
+}
+function b() {
+return c();
+}
+function c() {
+return a();
+}
+return w();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

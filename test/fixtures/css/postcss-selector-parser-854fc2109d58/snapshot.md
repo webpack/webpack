@@ -20,6 +20,14 @@ Stylesheet[0,32]
       value: Ident[28,31] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:where(:not(:hover)) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

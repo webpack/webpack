@@ -16,7 +16,22 @@ Stylesheet[0,46]
       value: Ident[34,45] value="max-content"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: -webkit-max-content;
+width: max-content;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{width:-webkit-max-content;width:max-content}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40"]}}: code
 
 ```
 a{width:-webkit-max-content;width:max-content}

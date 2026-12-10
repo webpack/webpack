@@ -20,6 +20,16 @@ Program[0,39] sourceType="module"
     expression: Literal[31,37] value=100 raw="1_0e+1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+1e10;
+1e-10;
+1e10;
+1e10;
+100;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

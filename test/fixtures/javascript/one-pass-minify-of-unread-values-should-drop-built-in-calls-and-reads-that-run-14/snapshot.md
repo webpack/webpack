@@ -16,7 +16,7 @@ Program[0,19] sourceType="module"
       arguments: Literal[14,18] raw="null"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 Object.create(null);

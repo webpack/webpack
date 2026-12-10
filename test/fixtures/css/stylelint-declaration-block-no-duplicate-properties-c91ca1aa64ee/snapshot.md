@@ -17,6 +17,15 @@ Stylesheet[0,45]
       value: Dimension[38,42] name="rem" value=1 integer name[39,42] value[38,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+padding-left: auto;
+padding-left: 1rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

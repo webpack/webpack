@@ -29,7 +29,21 @@ Stylesheet[0,66]
           value[6]: Number[62,63] value=0 integer value[62,63]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: linear-gradient(oklch(0.7 0.1 20),color(--my 1 0 0));
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{background:linear-gradient(oklch(.7 .1 20),color(--my 1 0 0))}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{background:linear-gradient(oklch(.7 .1 20),color(--my 1 0 0))}

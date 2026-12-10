@@ -22,6 +22,12 @@ Document[0,0]
 warning[26,26]:expected-named-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><script></S</script>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

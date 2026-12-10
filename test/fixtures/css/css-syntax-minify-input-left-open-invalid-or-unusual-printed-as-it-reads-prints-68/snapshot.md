@@ -19,7 +19,21 @@ Stylesheet[0,28]
         value[3]: RightCurlyBracket[27,28] value="}"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: var(--g\) var(--g)});
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:var(--g\) var(--g)})}
+```
+
+## prints {"environment":{"browsers":["chrome 80"]},"mode":"minify"}: code
 
 ```
 a{margin:var(--g\) var(--g)})}

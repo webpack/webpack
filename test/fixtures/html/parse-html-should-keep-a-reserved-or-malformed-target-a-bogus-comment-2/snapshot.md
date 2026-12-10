@@ -20,7 +20,7 @@ Document[0,0]
 warning[2,16]:disallowed-processing-instruction-target warning[23,23]:expected-doctype-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <?XML-stylesheet href?>

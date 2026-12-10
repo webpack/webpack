@@ -22,6 +22,14 @@ Stylesheet[0,14]
 warning[12,13]:unexpected-character-in-url
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: foo url((});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

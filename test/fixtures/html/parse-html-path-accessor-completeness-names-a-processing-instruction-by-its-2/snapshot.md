@@ -21,6 +21,12 @@ Document[0,0]
 warning[2,3]:invalid-first-character-of-processing-instruction-target warning[6,10]:expected-doctype-but-got-start-tag warning[6,10]:non-void-html-element-start-tag-with-trailing-solidus warning[10,10]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<? y?><r/></r>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

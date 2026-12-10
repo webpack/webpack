@@ -21,7 +21,21 @@ Stylesheet[0,23]
         value[6]: Number[19,21] value=0.5 value[19,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgba(0,0,0,.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#00000080}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18","node 22.23.0"]}}: code
 
 ```
 a{color:#00000080}

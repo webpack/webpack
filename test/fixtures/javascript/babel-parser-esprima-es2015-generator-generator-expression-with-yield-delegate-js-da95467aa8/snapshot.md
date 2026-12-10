@@ -19,6 +19,14 @@ Program[0,35] sourceType="module"
             argument: Identifier[29,30] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function*(x, y, z) {
+yield* x;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,7 +24,36 @@ Stylesheet[0,94]
       value: Url[83,93] value="x.png" value[87,92]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url("data:image/svg+xml,<svg>\\</svg>");
+b: url("x.png");
+}.b {
+background: url(x.png);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>\\</svg>");b:url(x.png)}.b{background:url(x.png)}
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>\\</svg>");b:url(x.png)}.b{background:url(x.png)}
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg>\\</svg>");b:url(x.png)}.b{background:url(x.png)}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 .a{background:url("data:image/svg+xml,<svg>\\</svg>");b:url(x.png)}.b{background:url(x.png)}

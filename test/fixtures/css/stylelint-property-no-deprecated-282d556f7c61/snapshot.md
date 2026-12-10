@@ -15,6 +15,14 @@ Stylesheet[0,23]
       value: Ident[14,20] value="active"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+ime-mode: active;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

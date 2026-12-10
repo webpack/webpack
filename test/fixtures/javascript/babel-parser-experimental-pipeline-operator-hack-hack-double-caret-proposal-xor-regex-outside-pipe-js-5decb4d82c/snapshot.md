@@ -14,6 +14,12 @@ Program[0,10] sourceType="module"
       right: Literal[4,8] raw="/3/g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+5 ^ /3/g;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

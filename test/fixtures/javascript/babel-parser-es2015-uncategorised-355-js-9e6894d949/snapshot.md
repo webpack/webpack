@@ -19,6 +19,12 @@ Program[0,30] sourceType="module"
     body: BlockStatement[27,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function x({set = null}) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

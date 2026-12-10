@@ -18,3 +18,10 @@ Stylesheet[0,20]
       value[5]: String[10,15] value="top" value[11,14]
     prelude[1]: Whitespace[16,17] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[class |= "top"] {
+}
+```

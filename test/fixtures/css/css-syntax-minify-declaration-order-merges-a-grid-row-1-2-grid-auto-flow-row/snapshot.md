@@ -22,7 +22,23 @@ Stylesheet[0,50]
       value[2]: Number[48,49] value=4 integer value[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-row: 1/2;
+grid-auto-flow: row;
+grid-column: 3/4;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-area:1/3/2/4;grid-auto-flow:row}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{grid-area:1/3/2/4;grid-auto-flow:row}

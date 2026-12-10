@@ -127,7 +127,7 @@ Program[0,724] sourceType="script"
                 argument: Identifier[714,715] name="q"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'f' has already been declared (6:9)

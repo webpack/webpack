@@ -67,6 +67,25 @@ Program[0,112] sourceType="module"
       property: Identifier[110,111] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a.if;
+a["if"];
+a["𐊧"];
+a?.["𐊧"];
+a.ゟ;
+a["b"];
+a[0];
+a?.[0];
+this.x;
+function n() {
+new.target;
+}
+import.meta;
+a.b.c.d;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

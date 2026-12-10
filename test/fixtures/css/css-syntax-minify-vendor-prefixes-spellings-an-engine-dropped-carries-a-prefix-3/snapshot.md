@@ -16,7 +16,22 @@ Stylesheet[0,28]
       value: Dimension[23,27] name="px" value=10 integer name[25,27] value[23,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+columns: 2;
+column-gap: 10px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{columns:2;column-gap:10px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
 
 ```
 a{columns:2;column-gap:10px}

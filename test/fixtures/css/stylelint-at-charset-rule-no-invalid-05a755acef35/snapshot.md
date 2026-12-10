@@ -18,6 +18,14 @@ Stylesheet[0,35]
       value: Ident[29,32] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@charset "utf-8";a {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

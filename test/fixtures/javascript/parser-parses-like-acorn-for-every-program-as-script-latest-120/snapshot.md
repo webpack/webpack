@@ -16,7 +16,7 @@ undefined
 error[17,26]:static-prototype
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Classes may not have a static property named prototype (1:17)

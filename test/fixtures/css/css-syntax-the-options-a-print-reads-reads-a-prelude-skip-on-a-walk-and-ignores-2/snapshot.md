@@ -16,6 +16,14 @@ Stylesheet[0,8]
       value: Ident[6,7] value="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a b {
+c: d;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -28,4 +36,10 @@ a b{c:d}
 Ident[0,1]
 Ident[2,3]
 Ident[6,7]
+```
+
+## prints {"mode":"minify","skip":{"selectorPrelude":true,"atRulePrelude":true},"visit":{"types":["Ident"],"exit":false}}: code
+
+```
+a b{c:d}
 ```

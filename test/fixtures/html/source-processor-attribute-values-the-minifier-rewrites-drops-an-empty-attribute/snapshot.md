@@ -30,6 +30,12 @@ Document[0,0]
 warning[0,20]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<x-foo rel='' id=''></x-foo><a rel='' href=x>t</a><link rel><output for=''></output>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

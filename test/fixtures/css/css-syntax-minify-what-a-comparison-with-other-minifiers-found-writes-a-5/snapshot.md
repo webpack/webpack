@@ -24,6 +24,14 @@ Stylesheet[0,45]
         value[4]: Number[42,43] value=0 integer value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: translate3d(calc(0% - 16px),0,0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

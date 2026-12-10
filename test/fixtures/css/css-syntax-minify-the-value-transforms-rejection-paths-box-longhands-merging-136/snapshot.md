@@ -20,6 +20,17 @@ Stylesheet[0,125]
       value: Ident[119,124] value="notch"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+corner-top-left-shape: squircle;
+corner-top-right-shape: bevel;
+corner-bottom-right-shape: scoop;
+corner-bottom-left-shape: notch;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

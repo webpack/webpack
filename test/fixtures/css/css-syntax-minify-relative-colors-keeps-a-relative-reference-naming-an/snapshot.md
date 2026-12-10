@@ -26,6 +26,14 @@ Stylesheet[0,41]
         value[8]: Ident[38,39] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgb(from red calc(r*url(x)) g b);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

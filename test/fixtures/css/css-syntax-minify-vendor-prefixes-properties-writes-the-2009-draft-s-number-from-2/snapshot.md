@@ -14,7 +14,21 @@ Stylesheet[0,11]
       value: Number[8,10] value=-1 integer value[8,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+order: -1;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{order:-1}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["android 4.3"]}}: code
 
 ```
 a{order:-1}

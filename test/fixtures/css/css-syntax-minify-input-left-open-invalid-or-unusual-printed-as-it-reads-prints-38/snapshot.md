@@ -21,7 +21,19 @@ Stylesheet[0,25]
           value: Ident[24,25] value="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (width:16p{x){a}});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(width:16p{x){a}});
+```
+
+## prints {"environment":{"browsers":["samsung 4"]},"mode":"minify"}: code
 
 ```
 @supports(width:16p{x){a}});

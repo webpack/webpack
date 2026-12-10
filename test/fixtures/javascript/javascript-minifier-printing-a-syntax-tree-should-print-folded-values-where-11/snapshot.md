@@ -23,6 +23,16 @@ Program[0,57] sourceType="module"
                     alternate: Literal[49,50] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function g() {
+(function() {
+return c ? 1 : 2;
+})();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

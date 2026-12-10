@@ -14,7 +14,7 @@ Document[0,31]
     attributes[2]: Attribute[21,29] name="style" name[21,26] value[28,28]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root class="" id="" style=""/>

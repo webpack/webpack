@@ -20,6 +20,15 @@ Stylesheet[0,88]
       value[3]: Url[64,85] value="MgOpenModern.ttf" value[68,84]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-family: MyHelvetica;
+src: local("Helvetica"), url(MgOpenModern.ttf);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

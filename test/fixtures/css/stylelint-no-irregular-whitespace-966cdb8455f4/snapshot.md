@@ -24,6 +24,15 @@ Stylesheet[0,30]
 warning[20,21]:newline-in-string error[30,30]:eof-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: "foo 	 
+ bar"; }";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

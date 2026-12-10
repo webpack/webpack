@@ -17,6 +17,14 @@ Stylesheet[0,33]
       value: Ident[29,32] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:-moz-any(var(--test)) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

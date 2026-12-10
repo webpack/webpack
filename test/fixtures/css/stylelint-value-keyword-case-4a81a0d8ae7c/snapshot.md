@@ -16,6 +16,14 @@ Stylesheet[0,34]
         value: Ident[18,30] value="vAlUe-StRiNg"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: attr(vAlUe-StRiNg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

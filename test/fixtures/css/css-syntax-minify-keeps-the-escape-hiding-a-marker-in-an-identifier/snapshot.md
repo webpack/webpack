@@ -22,6 +22,16 @@ Stylesheet[0,75]
       value: Ident[68,72] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.\5F_WEBPACK_CSS_PUBLIC_PATH_AUTO__ {
+color: red;
+}.\41 bc {
+color: blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

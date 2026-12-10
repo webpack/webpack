@@ -15,6 +15,12 @@ Program[0,39] sourceType="module"
     source: Literal[27,37] value="./mod.js" raw="\"./mod.js\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { type as as } from "./mod.js";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -30,7 +30,7 @@ Document[0,298]
       attributes: Attribute[271,289] name="other:href" value="#long" name[271,281] value[283,288]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" xmlns:other="urn:other"><path id="long" d="M1 1h1"/><use uwu:href="#long"/><use href="o.svg#long"/><a uwu:href="a.html" uwu:show="new" uwu:type="simple"><rect width="1" height="1"/></a><use other:href="#long"/></svg>

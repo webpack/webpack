@@ -37,6 +37,19 @@ Program[0,62] sourceType="module"
               arguments: Identifier[56,57] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var o = {m() {
+return p;
+}}, p = {m() {
+return o;
+}};
+g(p);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

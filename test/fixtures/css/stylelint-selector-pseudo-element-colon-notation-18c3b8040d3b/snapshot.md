@@ -25,6 +25,14 @@ Stylesheet[0,51]
       value: Ident[44,48] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before, a[data-before='before'] {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

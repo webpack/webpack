@@ -24,6 +24,12 @@ Stylesheet[0,67]
       value: Ident[61,65] value="base"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("a.css") layer(base);@import url("a.css") layer(base);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

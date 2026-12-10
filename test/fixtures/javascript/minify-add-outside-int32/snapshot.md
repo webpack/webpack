@@ -18,7 +18,19 @@ Program[0,12] sourceType="module"
         right: Literal[8,9] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(x - 4 + 1);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+f(x-4+1);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 f(x-4+1);

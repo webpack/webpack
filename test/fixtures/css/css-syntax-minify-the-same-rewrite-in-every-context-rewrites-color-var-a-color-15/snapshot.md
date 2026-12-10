@@ -19,7 +19,23 @@ Stylesheet[0,22]
           value: Ident[16,19] value="--b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+.a {
+color: var(--b);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{.a{color:var(--b)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{.a{color:var(--b)}}

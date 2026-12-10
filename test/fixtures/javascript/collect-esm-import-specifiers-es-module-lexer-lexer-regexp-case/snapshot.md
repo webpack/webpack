@@ -32,6 +32,14 @@ Program[0,156] sourceType="module"
           arguments[1]: Literal[141,147] value="\\$&" raw="\"\\\\$&\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Number {}
+/("|')(?<value>(\\(\1)|[^\1])*)?(\1)/.exec(`'\\"\\'aa'`);
+const x = `"${label.replace(/[\\"]/g, "\\$&")}"`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -13,7 +13,7 @@ Stylesheet[0,14]
     prelude[1]: Ident[10,13] value="foo"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @property foo;

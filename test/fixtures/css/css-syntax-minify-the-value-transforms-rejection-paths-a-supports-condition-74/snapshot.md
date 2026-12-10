@@ -28,6 +28,16 @@ Stylesheet[0,48]
         value: Ident[43,46] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports selector(:IS(.a > .b)) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,15 @@ Program[0,30] sourceType="module"
           callee: Identifier[26,27] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+[ 1, 2 ].join();
+g();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -29,6 +29,14 @@ Stylesheet[0,80]
         value[14]: Dimension[75,78] name="px" value=5 integer name[76,78] value[75,76]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: repeating-radial-gradient(10px 20px AT Center Center,red,blue 5px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

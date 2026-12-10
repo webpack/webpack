@@ -17,6 +17,15 @@ Stylesheet[0,58]
       value: Ident[50,55] value="solid"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-inline-start-color: red;
+border-style: solid;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,7 +14,21 @@ Stylesheet[0,17]
       value: Ident[8,16] value="pinK"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: pin\212A;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:pinK}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{color:pinK}

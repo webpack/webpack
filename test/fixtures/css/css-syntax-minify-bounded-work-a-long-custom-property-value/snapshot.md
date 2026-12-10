@@ -23,6 +23,17 @@ Stylesheet[0,400007]
       value[399998]: Ident[400004,400005] value="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 400011, sha256 2cf7a4dd0b00e2f0
+a {
+--x: a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a
+…
+a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

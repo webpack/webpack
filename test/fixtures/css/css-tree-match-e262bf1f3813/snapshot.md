@@ -15,6 +15,14 @@ Stylesheet[0,13]
         value: Percentage[9,11] value=1 integer value[9,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: sqrt(1%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

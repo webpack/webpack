@@ -44,6 +44,19 @@ Program[0,150] sourceType="module"
         property: Identifier[144,147] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function read(source, show) {
+var value = source.shift();
+if (false) {
+console.log("never");
+}
+return show(value);
+}
+read([ 1, 2 ], console.log);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

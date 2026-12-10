@@ -19,6 +19,16 @@ Stylesheet[0,39]
         value: Ident[34,37] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+::placeholder {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

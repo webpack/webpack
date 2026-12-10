@@ -37,6 +37,17 @@ Program[0,121] sourceType="module"
           arguments[1]: Literal[116,119] value="g" raw="\"g\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+f();
+var rangeChars = "abcdefghijklmnopq";
+new RegExp("[" + rangeChars + "]");
+new RegExp("[" + rangeChars + "0-9]", "g");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

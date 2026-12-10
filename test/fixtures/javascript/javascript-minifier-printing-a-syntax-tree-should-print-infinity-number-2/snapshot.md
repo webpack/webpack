@@ -53,6 +53,22 @@ Program[0,139] sourceType="module"
         argument: Identifier[130,138] name="Infinity"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+Infinity();
+} catch (e) {
+console.log(e.name);
+}
+try {
+new Infinity;
+} catch (e) {
+console.log(e.name);
+}
+console.log(Infinity.toString(), typeof Infinity);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

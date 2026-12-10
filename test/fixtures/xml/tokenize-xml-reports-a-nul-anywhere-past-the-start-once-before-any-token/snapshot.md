@@ -18,6 +18,12 @@ Document[0,8]
 warning[0,0]:unexpected-null-character
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<a>\u0000</a>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

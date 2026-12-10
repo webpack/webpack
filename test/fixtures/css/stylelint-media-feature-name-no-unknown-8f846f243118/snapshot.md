@@ -25,3 +25,10 @@ Stylesheet[0,58]
       value[3]: Ident[44,53] value="landscape"
     prelude[6]: Whitespace[54,55] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (MIN-WIDTH: 700px) and (ORIENTATION: landscape) {
+}
+```

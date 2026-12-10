@@ -13,6 +13,12 @@ Document[0,52]
     childNodes[1]: Text[19,45] value="<child>&value;"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<root><!-- note --><![CDATA[<child>&value;]]></root>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

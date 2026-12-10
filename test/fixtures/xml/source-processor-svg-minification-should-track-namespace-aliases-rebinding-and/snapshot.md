@@ -20,7 +20,7 @@ Document[0,180]
       childNodes: Element[157,166] name="s:item" selfClosing name[158,164] content[166,166] startTag[157,166]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <s:svg xmlns:s="http://www.w3.org/2000/svg" xmlns:p="urn:outer" xmlns:é="urn:data"><s:g xmlns:p="urn:inner" value="p:Thing é:Thing"/><s:g xmlns:s="urn:data"><s:item/></s:g></s:svg>

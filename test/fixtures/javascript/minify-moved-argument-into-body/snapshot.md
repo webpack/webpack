@@ -212,6 +212,47 @@ Program[0,1200] sourceType="module"
         arguments: Literal[1187,1196] value="counter" raw="\"counter\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function value(name) {
+log.push("value " + name);
+return {name: name, on: name !== "b"};
+}
+function note(text) {
+log.push(text);
+}
+(function(item) {
+if (item.on) note("on");
+note("after");
+})(value("a"));
+var holder = {made: value("c")};
+(function(item) {
+item.set = "set";
+function unused() {}
+})(holder.item = holder.made);
+note(holder.item.set);
+(function(item) {
+note("read " + item.name);
+note("twice " + item.name);
+})(value("b"));
+var name = "outer";
+(function(item) {
+var name = item.name + "!";
+note(name + name);
+})(value(name));
+console.log(log.join());
+var counter = 0;
+(function(first) {
+first && console.log("first");
+for (var index = 0; index < 2; index++) console.log(index);
+})(counter++);
+(function(evaluated) {
+console.log(evaluated);
+})(eval("counter"));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

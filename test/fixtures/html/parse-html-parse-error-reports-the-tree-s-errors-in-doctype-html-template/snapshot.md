@@ -26,6 +26,12 @@ Document[0,0]
 warning[44,54]:unexpected-end-tag warning[63,70]:unexpected-end-tag warning[75,75]:eof-in-template
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><template><caption></caption><caption></caption><colgroup><col></colgroup></template>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

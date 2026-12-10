@@ -14,7 +14,7 @@ Program[0,17] sourceType="module"
       property: Identifier[9,17] name="milkyway"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 universe.milkyway;

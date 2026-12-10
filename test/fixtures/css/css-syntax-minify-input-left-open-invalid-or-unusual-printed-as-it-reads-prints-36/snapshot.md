@@ -31,7 +31,19 @@ Stylesheet[0,50]
 error[50,50]:eof-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (dis{play:grid){a{b:"x\}a{!x/* c */ /* d"}}});
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(dis{play:grid){a{b:"x\}a{!x/* c */ /* d"}}});
+```
+
+## prints {"environment":{"browsers":["chrome 60"]},"transforms":{"rewriteEscapes":false,"shortenColors":false},"mode":"minify"}: code
 
 ```
 @supports(dis{play:grid){a{b:"x\}a{!x/* c */ /* d"}}});

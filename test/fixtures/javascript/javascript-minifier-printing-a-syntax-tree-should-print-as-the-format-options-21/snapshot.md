@@ -19,6 +19,12 @@ Program[0,35] sourceType="module"
         elements[4]: Literal[31,34] value="d" raw="\"d\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ "a'", 'b"', '\'""', "c", "d" ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

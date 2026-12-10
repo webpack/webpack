@@ -59,6 +59,16 @@ Program[0,113] sourceType="module"
           expressions: Identifier[107,108] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(`a<` + `/script>${x}`);
+f(`a<!` + `-- ${x}`);
+f("a<" + `/SCRIPT>${x}`);
+f(`a<` + `/b${x}`);
+f(`a!` + `-${x}`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

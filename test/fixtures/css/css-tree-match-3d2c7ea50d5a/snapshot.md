@@ -16,6 +16,14 @@ Stylesheet[0,13]
       value[2]: Dimension[8,12] name="dpi" value=2 integer name[9,12] value[8,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 1px 2dpi;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

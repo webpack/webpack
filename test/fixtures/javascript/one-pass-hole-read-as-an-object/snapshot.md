@@ -84,6 +84,22 @@ Program[0,213] sourceType="module"
         property: Literal[208,209] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+console.log([ [ 1, 2 ], , [ 3, 4 ] ][1][1] + 1);
+} catch (error) {
+console.log(error.name);
+}
+try {
+console.log([ 1, , 3 ][1].x);
+} catch (error) {
+console.log(error.name);
+}
+console.log([ 1, , 3 ][1], [ , 1 ][0]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

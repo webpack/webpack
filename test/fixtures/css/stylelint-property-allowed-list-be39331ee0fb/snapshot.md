@@ -21,6 +21,16 @@ Stylesheet[0,79]
       value: Ident[71,76] value="cover"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: scale(1);
+-webkit-transform: scale(1);
+background-size: cover;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

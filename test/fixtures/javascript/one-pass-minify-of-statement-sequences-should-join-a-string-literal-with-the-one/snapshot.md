@@ -66,6 +66,15 @@ Program[0,130] sourceType="module"
             argument: Identifier[127,128] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 1, o = {valueOf() {
+return 2;
+}};
+console.log("a" + ("b" + x), "a" + ("b" + x + "c"), "a" + ("b" + o), "a" + (x + "b"), "a" + (1 + x), 1 + ("b" + x), "a" + ("b" + +x));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

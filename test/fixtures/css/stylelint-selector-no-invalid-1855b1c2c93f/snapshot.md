@@ -17,3 +17,10 @@ Stylesheet[0,17]
       value[2]: Ident[12,13] value="a"
     prelude[3]: Whitespace[14,15] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::slotted(> a) {
+}
+```

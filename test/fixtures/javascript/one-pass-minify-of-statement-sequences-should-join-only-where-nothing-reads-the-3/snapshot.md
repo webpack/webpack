@@ -22,6 +22,17 @@ Program[0,47] sourceType="module"
         argument: ThisExpression[42,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+if (1) {
+"use " + "strict";
+}
+return this;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

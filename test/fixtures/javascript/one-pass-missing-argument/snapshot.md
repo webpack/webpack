@@ -71,6 +71,23 @@ Program[0,239] sourceType="module"
                     argument: Literal[229,230] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(function(a) {
+return a === undefined;
+}());
+console.log(function(a, b) {
+return a == b;
+}(1));
+console.log(function(a, b) {
+return a + b;
+}(1));
+console.log(function(a) {
+return arguments.length + (a === void 0);
+}());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

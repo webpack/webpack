@@ -73,6 +73,22 @@ Program[0,176] sourceType="module"
         property: Identifier[169,175] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b) {
+return a;
+}
+var g = (a, b) => a, o = {set x(v) {}, m(a) {}};
+function h(a) {
+return arguments;
+}
+function k(a) {
+eval("a");
+}
+console.log(f.length, g.length, o.m.length, h.length, k.length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

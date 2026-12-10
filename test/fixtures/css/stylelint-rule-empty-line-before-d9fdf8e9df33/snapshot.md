@@ -22,6 +22,17 @@ Stylesheet[0,58]
         value: Ident[47,53] value="italic"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+text-align: center;
+.bar {
+font-style: italic;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

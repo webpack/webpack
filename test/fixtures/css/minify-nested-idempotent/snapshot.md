@@ -213,6 +213,87 @@ Stylesheet[147,1108]
         value: Number[1102,1103] value=0 integer value[1102,1103]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+width: 1px;
+.x {
+color: red;
+}
+}.mid {
+color: teal;
+}.a {
+height: 2px;
+.x {
+color: red;
+}
+}.p {
+color: blue;
+}.q {
+.r {
+color: blue;
+}
+.s {
+color: green;
+}
+}.t {
+.u {
+color: navy;
+}
+}.t {
+--c: 1;
+color: navy;
+.u {
+color: navy;
+}
+}.v {
+.w {
+top: 0;
+}
+top: 0;
+.w {
+top: 0;
+}
+}.y {
+--c: 1;
+color: olive;
+}.z {
+top: 1px;
+}.y {
+--c: 1;
+.y {
+color: olive;
+}
+color: olive;
+}.y {
+.y {
+color: olive;
+}
+--c: 1;
+color: olive;
+}.k .l {
+left: 0;
+}@media print {
+.k .l {
+left: 0;
+}
+}.l .m {
+left: 0;
+}@media print {
+.k .l {
+left: 0;
+}
+}.e {
+f: (1) [2], {
+g: h;
+}
+.i {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

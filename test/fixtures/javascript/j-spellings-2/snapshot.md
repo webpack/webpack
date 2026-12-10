@@ -33,6 +33,13 @@ Program[0,58] sourceType="module"
             quasis: TemplateElement[49,50] value={"raw":"a","cooked":"a"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(`${1} x`);
+console.log(`${String.raw`a`} y`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

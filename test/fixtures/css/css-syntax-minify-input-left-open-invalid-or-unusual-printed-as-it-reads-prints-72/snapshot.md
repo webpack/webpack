@@ -34,7 +34,31 @@ Stylesheet[0,52]
       value: String[48,51] value="x" value[49,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: 1;
+}b {
+x: 1;
+}a {
+content: "x";
+}a {
+x: 1;
+}b {
+x: 1;
+}a {
+content: "x";
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a,b{x:1}a{content:"x"}
+```
+
+## prints {"environment":{"browsers":["opera 12"]},"mode":"minify"}: code
 
 ```
 a,b{x:1}a{content:"x"}

@@ -13,3 +13,10 @@ Stylesheet[0,15]
     prelude[1]: Ident[1,12] value="placeholder"
     prelude[2]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:placeholder {
+}
+```

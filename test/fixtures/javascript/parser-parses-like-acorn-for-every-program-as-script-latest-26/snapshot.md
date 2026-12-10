@@ -20,6 +20,16 @@ Program[0,45] sourceType="module"
                 argument: Literal[40,41] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+static async method() {
+await 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,14 +14,14 @@ Document[0,153]
     childNodes: Text[141,147] value="http://www.w3.org/2000/svg & &undeclared;"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!DOCTYPE svg [<!ENTITY ns "http://www.w3.org/2000/svg"><!ENTITY both "&ns; &#38;amp; &undeclared;"><!ENTITY ns "second">]><svg xmlns="&ns;">&both;</svg>
-```
-
 ## parses {"check":{"fixture":"decodedAttributes"}}: check
 
 ```
 [["&ns;","http://www.w3.org/2000/svg"]]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE svg [<!ENTITY ns "http://www.w3.org/2000/svg"><!ENTITY both "&ns; &#38;amp; &undeclared;"><!ENTITY ns "second">]><svg xmlns="&ns;">&both;</svg>
 ```

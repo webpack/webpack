@@ -18,3 +18,10 @@ Stylesheet[0,23]
       value[5]: String[10,18] value="flower" value[11,17]
     prelude[1]: Whitespace[19,20] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[title ~= "flower"] {
+}
+```

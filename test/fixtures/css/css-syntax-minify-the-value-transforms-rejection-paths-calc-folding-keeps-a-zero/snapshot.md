@@ -23,6 +23,14 @@ Stylesheet[0,28]
         value[8]: Dimension[22,26] name="deg" value=1 integer name[23,26] value[22,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(1px + 1deg - 1deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

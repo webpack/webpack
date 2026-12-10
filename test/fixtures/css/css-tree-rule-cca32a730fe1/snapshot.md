@@ -26,6 +26,14 @@ Stylesheet[0,30]
       value: Number[26,27] value=1 integer value[26,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo, a:not(a = b) {
+foo: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

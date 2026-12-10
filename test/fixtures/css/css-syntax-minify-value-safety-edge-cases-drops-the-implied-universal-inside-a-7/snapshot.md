@@ -20,6 +20,16 @@ Stylesheet[0,31]
         value: Ident[28,29] value="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports selector(*.a) {
+b {
+c: d;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

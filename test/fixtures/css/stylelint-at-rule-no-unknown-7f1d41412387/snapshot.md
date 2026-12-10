@@ -16,6 +16,15 @@ Stylesheet[0,49]
       value: Dimension[41,46] name="px" value=800 integer name[44,46] value[41,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@viewport {
+min-width: 640px;
+max-width: 800px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

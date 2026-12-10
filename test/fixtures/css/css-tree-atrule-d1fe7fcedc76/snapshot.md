@@ -18,7 +18,7 @@ Stylesheet[0,34]
       value[2]: Number[31,32] value=1 integer value[31,32]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(test) supports(foo:1);

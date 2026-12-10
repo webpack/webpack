@@ -18,7 +18,21 @@ Program[0,17] sourceType="module"
               arguments: Identifier[11,12] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+eval(x);
+})();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(()=>{eval(x)})();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
 (()=>{eval(x)})();

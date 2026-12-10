@@ -15,6 +15,14 @@ Stylesheet[0,14]
       value[1]: Number[5,13] value=1.2e-129 value[5,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: u+12e-130;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,31]
       value: Number[27,28] value=0 integer value[27,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@starting-style {
+opacity: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

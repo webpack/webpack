@@ -19,3 +19,12 @@ Stylesheet[0,25]
         value: Ident[10,19] value="attribute"
       prelude[2]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+div a {
+&[attribute] {
+}
+}
+```

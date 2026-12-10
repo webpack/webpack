@@ -31,6 +31,17 @@ Program[0,66] sourceType="module"
       argument: Literal[59,65] raw="/ 0 /u"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+await 0;
+await +0;
+await -0;
+await 0;
+await ([ 0 ]);
+await / 0 /u;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

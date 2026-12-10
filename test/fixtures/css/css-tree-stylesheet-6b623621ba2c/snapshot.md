@@ -20,6 +20,14 @@ Stylesheet[0,26]
 warning[25,26]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+var(--side): 20px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -77,6 +77,34 @@ Program[0,450] sourceType="module"
         callee: Identifier[432,445] name="dropsTryCatch"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function dropsVar() {
+var unused = 1;
+"use strict";
+return this === undefined;
+}
+function dropsFunction() {
+function unused() {}
+"use strict";
+return this === undefined;
+}
+function dropsTryFinally() {
+try {
+var unused;
+} finally {}
+"use strict";
+return this === undefined;
+}
+function dropsTryCatch() {
+try {} catch (error) {}
+"use strict";
+return this === undefined;
+}
+console.log(dropsVar(), dropsFunction(), dropsTryFinally(), dropsTryCatch());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

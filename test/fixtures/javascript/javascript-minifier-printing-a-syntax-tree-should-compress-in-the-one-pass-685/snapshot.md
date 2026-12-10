@@ -58,6 +58,12 @@ Program[0,109] sourceType="module"
             property: Identifier[102,106] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ [ g() ].concat(1).join(), [ 1 ].concat([ g() ]).join(), [ 1 ].concat((g(), 2)).join(), [ 1 ].concat(void 0, null).join() ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

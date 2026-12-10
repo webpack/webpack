@@ -14,6 +14,14 @@ Stylesheet[0,14]
       value: Dimension[8,13] name="px" value=192 integer name[11,13] value[8,11]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 192px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ a{width:192px}
 
 ```
 a{width:2in}
+```
+
+## prints {"mode":"minify","convertLengthUnits":false}: code
+
+```
+a{width:192px}
 ```

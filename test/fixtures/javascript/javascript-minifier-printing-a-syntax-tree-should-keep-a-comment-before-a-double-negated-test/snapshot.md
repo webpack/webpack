@@ -34,6 +34,13 @@ Program[0,81] sourceType="module"
         callee: Identifier[74,77] name="use"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (!!(obj.x = foo())) use();
+if (!!(obj.y = foo())) use();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

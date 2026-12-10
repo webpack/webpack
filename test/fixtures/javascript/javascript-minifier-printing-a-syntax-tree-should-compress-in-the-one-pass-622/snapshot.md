@@ -80,6 +80,37 @@ Program[0,219] sourceType="module"
         test: Identifier[216,217] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+use(() => x);
+return 1;
+var x = g();
+}
+function k() {
+g();
+return;
+var x = h(), y = k();
+}
+function m() {
+return n;
+var x = 5;
+function n() {
+return x;
+}
+}
+function p() {
+return;
+var [a, b] = g();
+use(() => a);
+}
+function q() {
+if (x) return;
+do {} while (y);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

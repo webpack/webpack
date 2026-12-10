@@ -21,7 +21,22 @@ Program[0,26] sourceType="module"
         callee: Identifier[23,24] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+L: for (;;) {
+continue L;
+}
+U: x();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+L:for(;;){continue L}U:x();
+```
+
+## prints {"mode":"minify","compress":false,"mangle":false}: code
 
 ```
 L:for(;;){continue L}U:x();

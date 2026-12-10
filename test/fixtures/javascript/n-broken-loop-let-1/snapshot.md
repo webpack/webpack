@@ -74,6 +74,21 @@ Program[0,348] sourceType="module"
       arguments[1]: Identifier[344,345] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function f(v) {
+log.push(v);
+return v;
+}
+const a = 9;
+for (const a = 1; a < 3; f(0)) break;
+if (log.length) for (let b = 1; ;) break; else f(1);
+for (let c = f(2); ;) break;
+console.log(log.join(), a);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,17 @@ Stylesheet[0,29]
         prelude[1]: Ident[22,25] value="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.test {
+@test foo {
+@test foo {
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

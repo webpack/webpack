@@ -23,6 +23,15 @@ Program[0,50] sourceType="module"
           init: Literal[42,49] value="hello" raw="\"hello\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+g(greeting + "!");
+var greeting = "hello";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,7 +17,7 @@ Document[0,0]
         childNodes: Text[53,70] value="console.log(\"ok\")"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><body><script language=" javascript ">console.log("ok")</script></body>

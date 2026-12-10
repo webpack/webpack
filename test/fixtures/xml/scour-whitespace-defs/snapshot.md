@@ -21,6 +21,16 @@ Document[0,169]
     childNodes[4]: Text[161,162] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs_whitespace">
+  </defs>
+  <defs id="defs_empty"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -35,4 +45,14 @@ Document[0,169]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs id="defs_whitespace"/><defs id="defs_empty"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs_whitespace">
+  </defs>
+  <defs id="defs_empty"/>
+</svg>
 ```

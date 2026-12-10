@@ -56,6 +56,24 @@ Program[0,105] sourceType="module"
       arguments: Identifier[103,104] name="C"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 0;
+for (;c < b; c++) use();
+if (x) {
+var d;
+for (d in b) use();
+}
+class C {
+static {
+var e = 0;
+for (;c < b; c++) use();
+}
+}
+use(C);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

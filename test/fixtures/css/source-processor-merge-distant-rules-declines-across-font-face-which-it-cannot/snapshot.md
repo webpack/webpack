@@ -25,7 +25,26 @@ Stylesheet[0,68]
       value: Ident[64,67] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+}@font-face {
+font-family: x;
+src: url(a.woff2);
+}.c {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{color:red}@font-face{font-family:x;src:url(a.woff2)}.c{color:red}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 .a{color:red}@font-face{font-family:x;src:url(a.woff2)}.c{color:red}

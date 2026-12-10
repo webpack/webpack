@@ -17,7 +17,22 @@ Stylesheet[0,51]
       value[2]: Number[45,50] value=-140 integer value[45,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-family: x;
+unicode-range: U+0131-0140;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@font-face{font-family:x;unicode-range:U+131-140}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 11"]}}: code
 
 ```
 @font-face{font-family:x;unicode-range:U+131-140}

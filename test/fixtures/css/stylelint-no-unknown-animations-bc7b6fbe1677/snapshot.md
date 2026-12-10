@@ -25,6 +25,15 @@ Stylesheet[0,59]
       value[6]: Ident[47,56] value="backwards"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes foo {
+}a {
+animation: linear foo 2s backwards;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

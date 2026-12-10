@@ -37,6 +37,15 @@ Program[0,78] sourceType="module"
                     arguments: Literal[72,73] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const h = (e, t) => {
+const y = t?.get("type");
+y && (o = o.push(1));
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

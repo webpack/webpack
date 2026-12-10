@@ -35,6 +35,16 @@ Program[0,122] sourceType="module"
           argument: Identifier[115,118] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default function pick(log) {
+var known = 1;
+if (known) log.push("kept"); else log.push("never");
+return log;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

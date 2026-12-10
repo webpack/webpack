@@ -15,3 +15,10 @@ Stylesheet[0,20]
       value[1]: Ident[6,16] value="first-line"
     prelude[2]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:not(:first-line) {
+}
+```

@@ -17,6 +17,14 @@ Stylesheet[0,29]
       value[2]: Ident[24,26] value="ex"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-box-edge: text ex;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

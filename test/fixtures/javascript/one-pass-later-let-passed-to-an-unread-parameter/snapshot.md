@@ -79,6 +79,32 @@ Program[0,244] sourceType="module"
               property: Identifier[237,241] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function sink() {
+console.log("sink");
+}
+try {
+(function() {
+(input => sink(input))(later);
+const later = 1;
+})();
+} catch (e) {
+console.log(e.name);
+}
+try {
+(function() {
+(function(input) {
+return sink(input);
+})(later);
+let later = 1;
+})();
+} catch (e) {
+console.log(e.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,7 +19,21 @@ Stylesheet[0,24]
         value[4]: Number[20,22] value=20 integer value[20,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: oklch(0.7 0.1 20);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:oklch(0.7 0.1 20)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{--x:oklch(0.7 0.1 20)}

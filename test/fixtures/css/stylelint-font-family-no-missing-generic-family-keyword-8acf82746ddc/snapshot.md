@@ -18,6 +18,14 @@ Stylesheet[0,45]
       value[3]: Ident[38,42] value="math"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "Latin Modern Math", math;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

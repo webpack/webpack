@@ -28,6 +28,13 @@ Program[0,64] sourceType="module"
             property: Identifier[52,59] name="valueOf"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.prototype.valueOf = g;
+console.log(typeof [].valueOf());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

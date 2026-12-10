@@ -16,7 +16,7 @@ undefined
 warning[40,41]:rest-trailing-comma error[40,41]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Comma is not permitted after the rest element (3:13)

@@ -40,6 +40,12 @@ Program[0,88] sourceType="module"
           right: Identifier[84,85] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn("a" + 1, 1 + "a", "a" + ("b" + x + "c"), "p" + x + "s" + 1, "p" + x + ("q" + y));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

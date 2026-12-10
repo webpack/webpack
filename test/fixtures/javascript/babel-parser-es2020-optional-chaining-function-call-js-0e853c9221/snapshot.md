@@ -40,6 +40,16 @@ Program[0,64] sourceType="module"
           property: Identifier[56,60] name="func"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+func?.();
+func?.(a, b);
+a?.func?.();
+a?.func?.(a, b);
+a.func?.();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

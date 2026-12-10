@@ -18,7 +18,7 @@ Program[0,13] sourceType="module"
 warning[1,12]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /\p{Lu=Lu}/: Invalid property name (1:1)

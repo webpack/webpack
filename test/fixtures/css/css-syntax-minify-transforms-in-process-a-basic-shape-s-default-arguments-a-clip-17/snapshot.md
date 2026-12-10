@@ -27,6 +27,14 @@ Stylesheet[0,44]
         value[12]: Dimension[39,42] name="px" value=3 integer name[40,42] value[39,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: xywh(0 0 1px 2px round 3px 3px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,13 @@ Program[0,49] sourceType="module"
       exported: Identifier[45,46] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { a, b as c } from "m";
+export { c as d };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

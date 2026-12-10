@@ -21,7 +21,7 @@ Program[0,15] sourceType="module"
 warning[1,5]:invalid-escape-sequence-template
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Bad escape sequence in untagged template literal (1:1)

@@ -24,6 +24,17 @@ Program[0,39] sourceType="module"
                 right: Identifier[33,34] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+#x;
+m(o) {
+return #x in o;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

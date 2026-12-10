@@ -24,6 +24,14 @@ Stylesheet[0,57]
       value: Number[55,56] value=1 integer value[55,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[type=file]::file-selector-button:is([aria-current]) {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

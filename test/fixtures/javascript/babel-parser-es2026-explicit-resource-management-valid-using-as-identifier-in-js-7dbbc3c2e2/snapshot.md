@@ -16,7 +16,7 @@ Program[0,33] sourceType="module"
       right: Identifier[26,31] name="using"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 using in using instanceof using;

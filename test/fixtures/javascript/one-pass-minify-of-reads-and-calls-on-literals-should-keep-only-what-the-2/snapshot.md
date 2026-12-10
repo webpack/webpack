@@ -39,6 +39,21 @@ Program[0,79] sourceType="module"
           expressions[1]: Literal[76,77] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+[a]() {}
+static ["b"]=1;
+#p;
+get [c]() {}
+static {}
+static d=1;
+}), x = (class {
+[e];
+}, 1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

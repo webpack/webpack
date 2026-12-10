@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <style>@namespace s url(x);</style><style>s|a{color:red}</style>

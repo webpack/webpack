@@ -14,6 +14,14 @@ Stylesheet[0,12]
       value: Dimension[4,11] name="turn" value=1.5 name[7,11] value[4,7]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: 1.5turn;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

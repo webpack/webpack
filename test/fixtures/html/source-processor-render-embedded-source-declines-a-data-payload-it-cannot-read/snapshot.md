@@ -27,7 +27,28 @@ Document[0,0]
 warning[0,38]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<img src="data:image/png;base64,AAAA"><a href="data:application/json,">b</a><a href="data:application/json,{
+}">c</a>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<img src=data:image/png;base64,AAAA><a href=data:application/json,>b</a><a href="data:application/json,{
+}">c</a>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
+
+```
+<img src=data:image/png;base64,AAAA><a href=data:application/json,>b</a><a href="data:application/json,{
+}">c</a>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 <img src=data:image/png;base64,AAAA><a href=data:application/json,>b</a><a href="data:application/json,{

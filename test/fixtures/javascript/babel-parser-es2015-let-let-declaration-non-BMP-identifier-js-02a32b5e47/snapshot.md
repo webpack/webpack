@@ -13,7 +13,7 @@ Program[0,10] sourceType="module"
       id: Identifier[4,8] name="𝐢𝐧"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 let 𝐢𝐧;

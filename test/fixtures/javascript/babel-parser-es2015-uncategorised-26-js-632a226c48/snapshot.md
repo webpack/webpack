@@ -29,6 +29,14 @@ Program[0,70] sourceType="module"
               argument: Literal[53,54] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+`outer${{x: {y: 10}}}bar${`nested${function() {
+return 1;
+}}endnest`}end`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

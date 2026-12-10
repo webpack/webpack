@@ -25,6 +25,15 @@ Document[0,207]
     childNodes[4]: Text[199,200] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg width="200" height="100">
+  <path transform="scale(2)" style="stroke:black;stroke-width:10;" d="M 20 20 H 80" />
+  <path transform="scale(2)" stroke="black" stroke-width="10" d="M 20 20 H 80" />
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

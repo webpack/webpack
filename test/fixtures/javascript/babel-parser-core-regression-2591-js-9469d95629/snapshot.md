@@ -18,6 +18,15 @@ Program[0,34] sourceType="module"
         expression: Literal[25,30] raw="/wow/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function x() {
+let x;
+/wow/;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

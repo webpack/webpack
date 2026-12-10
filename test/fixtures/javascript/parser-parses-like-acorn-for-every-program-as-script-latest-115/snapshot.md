@@ -16,7 +16,7 @@ undefined
 error[15,17]:strict-numeric-escape
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Octal literal in strict mode (1:15)

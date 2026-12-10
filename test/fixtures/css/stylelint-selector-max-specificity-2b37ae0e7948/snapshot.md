@@ -18,3 +18,10 @@ Stylesheet[0,18]
       value[4]: Ident[12,14] value="ab"
     prelude[2]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:where(.ab .ab) {
+}
+```

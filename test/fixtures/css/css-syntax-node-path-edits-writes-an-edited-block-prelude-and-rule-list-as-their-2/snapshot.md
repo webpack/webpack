@@ -18,6 +18,14 @@ Stylesheet[0,20]
         value: Hash[14,18] value="f00" id name[15,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--b: [#f00] {#f00};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,3 +19,10 @@ Stylesheet[0,27]
     prelude[4]: Ident[17,23] value="before"
     prelude[5]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[href='place']::before {
+}
+```

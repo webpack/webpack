@@ -15,3 +15,10 @@ Stylesheet[0,21]
     prelude[3]: Ident[3,17] value="spelling-error"
     prelude[4]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a::spelling-error {
+}
+```

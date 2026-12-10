@@ -47,3 +47,10 @@ Stylesheet[15,166]
       value: Number[161,162] value=0 integer value[161,162]
     prelude[26]: Whitespace[163,164] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:nth-child(0), b:nth-child(0), c:nth-child(0), d:nth-child(0 of a), e:nth-child(0) {
+}
+```

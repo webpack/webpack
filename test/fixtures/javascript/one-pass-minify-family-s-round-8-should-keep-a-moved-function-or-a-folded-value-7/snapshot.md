@@ -26,6 +26,15 @@ Program[0,38] sourceType="module"
           property: Literal[35,36] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g(a, b) {
+var r = a + b;
+throw [ r ][0];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Stylesheet[0,32]
         value[4]: Whitespace[29,30] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: attr(data-x string);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -42,6 +42,18 @@ Program[0,89] sourceType="module"
         property: Identifier[87,88] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var k = "Error";
+globalThis[k] = class {
+constructor(p) {
+this.p = p;
+}
+};
+console.log(new Error("e").p);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

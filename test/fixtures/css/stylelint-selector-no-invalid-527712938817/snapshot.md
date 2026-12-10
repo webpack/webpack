@@ -14,3 +14,10 @@ Stylesheet[0,11]
     prelude[2]: Ident[2,8] value="before"
     prelude[3]: Whitespace[8,9] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::before {
+}
+```

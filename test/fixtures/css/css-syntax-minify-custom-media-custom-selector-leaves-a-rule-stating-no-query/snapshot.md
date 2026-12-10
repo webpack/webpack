@@ -21,7 +21,23 @@ Stylesheet[0,44]
         value: Ident[39,42] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-media --m;@media (--m) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@custom-media --m;@media (--m){a{color:red}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"customMedia":true}}: code
 
 ```
 @custom-media --m;@media (--m){a{color:red}}

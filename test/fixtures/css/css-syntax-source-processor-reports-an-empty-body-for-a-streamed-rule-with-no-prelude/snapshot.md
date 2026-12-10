@@ -21,3 +21,92 @@ ration[59992,59994] name="a" name[59992,59993]
     declarations[19998]: Declaration[59995,59997] name="a" name[59995,59996]
     declarations[19999]: Declaration[59998,60000] name="a" name[59998,59999]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+length 100004, sha256 4228f058e547979a
+ {
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a:
+…
+: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+a: ;
+}
+```

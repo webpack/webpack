@@ -15,6 +15,14 @@ Stylesheet[0,17]
       value: Hash[9,16] value="ffffff" id name[10,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: #ffffff;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +33,64 @@ Stylesheet[0,17]
 
 ```
 .a{color:#ffffff}
+```
+
+## prints {"mode":"minify","transforms":{"comments":"all"}}: code
+
+```
+.a{color:#fff}
+```
+
+## prints {"mode":"minify","transforms":{"mergeLonghands":false}}: code
+
+```
+.a{color:#fff}
+```
+
+## prints {"mode":"minify","transforms":{"mergeRules":false}}: code
+
+```
+.a{color:#fff}
+```
+
+## prints {"mode":"minify","transforms":{"normalizeQuotes":false}}: code
+
+```
+.a{color:#fff}
+```
+
+## prints {"mode":"minify","transforms":{"reduceFunctions":false}}: code
+
+```
+.a{color:#fff}
+```
+
+## prints {"mode":"minify","transforms":{"removeDeadRules":false}}: code
+
+```
+.a{color:#fff}
+```
+
+## prints {"mode":"minify","transforms":{"shortenMediaQueries":false}}: code
+
+```
+.a{color:#fff}
+```
+
+## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
+
+```
+.a{color:#fff}
+```
+
+## prints {"mode":"minify","transforms":{"shortenSelectors":false}}: code
+
+```
+.a{color:#fff}
+```
+
+## prints {"mode":"minify","transforms":{"shortenValues":false}}: code
+
+```
+.a{color:#fff}
 ```

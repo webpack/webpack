@@ -29,3 +29,10 @@ Stylesheet[0,40]
     prelude[7]: Ident[36,37] value="a"
     prelude[8]: Whitespace[37,38] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a :is(a, [attribute]):is(b, .class) a {
+}
+```

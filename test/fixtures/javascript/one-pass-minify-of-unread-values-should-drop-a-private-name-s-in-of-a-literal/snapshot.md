@@ -24,6 +24,18 @@ Program[0,35] sourceType="module"
               right: ArrayExpression[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+#x;
+static {
+#x in {};
+#x in [];
+}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

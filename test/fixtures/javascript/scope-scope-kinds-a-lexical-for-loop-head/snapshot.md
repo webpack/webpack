@@ -26,6 +26,14 @@ Program[0,53] sourceType="module"
             body: Identifier[48,49] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (let i = 0; i < 10; i++) {
+setTimeout(() => i);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

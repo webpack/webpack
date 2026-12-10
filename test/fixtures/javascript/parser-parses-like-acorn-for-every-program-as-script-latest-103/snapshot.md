@@ -28,7 +28,7 @@ Program[0,44] sourceType="module"
 warning[40,41]:var-redeclaration
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'a' has already been declared (1:40)

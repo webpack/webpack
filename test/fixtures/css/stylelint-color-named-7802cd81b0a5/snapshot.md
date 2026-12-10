@@ -22,6 +22,14 @@ Stylesheet[0,25]
 error[25,25]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: #fff0ffff;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

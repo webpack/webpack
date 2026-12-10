@@ -24,6 +24,18 @@ Program[0,41] sourceType="module"
       callee: Identifier[37,38] name="C"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+m() {
+return C;
+}
+}
+C;
+new C;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

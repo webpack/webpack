@@ -44,6 +44,17 @@ Program[0,148] sourceType="module"
     source: Literal[144,147] value="f" raw="'f'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import a from "a";
+import * as b from "b";
+import { c, d as e, "f" as g } from "c";
+import "d";
+import h, { i } from "e";
+import j, * as k from "f";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,6 +17,15 @@ Stylesheet[0,52]
         value: Ident[47,50] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: overline;
+text-decoration: var(--x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

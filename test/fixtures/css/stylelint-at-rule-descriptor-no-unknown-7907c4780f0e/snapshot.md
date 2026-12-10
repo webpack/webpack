@@ -14,6 +14,14 @@ Stylesheet[0,26]
       value: Ident[14,23] value="landscape"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page {
+size: landscape;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

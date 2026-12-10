@@ -13,6 +13,12 @@ Program[0,7] sourceType="module"
       elements: ObjectExpression[2,4]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ {} ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

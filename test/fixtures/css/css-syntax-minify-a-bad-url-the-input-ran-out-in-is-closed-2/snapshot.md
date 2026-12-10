@@ -19,7 +19,7 @@ Stylesheet[0,13]
 warning[12,13]:unexpected-character-in-url
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @media url(x");

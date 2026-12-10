@@ -42,6 +42,23 @@ Program[0,156] sourceType="module"
           right: Identifier[150,152] name="C_"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var yieldSet, C, iter;
+function* g() {
+class C_ {
+get [yield]() {
+return "get yield";
+}
+set [yield](param) {
+yieldSet = param;
+}
+}
+C = C_;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

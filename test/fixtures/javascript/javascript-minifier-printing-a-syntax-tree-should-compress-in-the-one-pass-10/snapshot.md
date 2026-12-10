@@ -55,6 +55,20 @@ Program[0,126] sourceType="module"
       arguments[8]: Identifier[124,125] name="q"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 1;
+var b = 2, c;
+var [d] = e;
+let x = 1;
+let y = 2;
+const z = 3;
+var w;
+var q;
+f(a, b, c, d, x, y, z, w, q);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

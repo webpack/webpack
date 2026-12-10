@@ -20,6 +20,12 @@ Program[0,28] sourceType="module"
           expressions[2]: Identifier[25,26] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x => (y, z) => (x, y, z);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,3 +15,10 @@ Stylesheet[0,20]
     prelude[3]: Ident[10,17] value="checked"
     prelude[4]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:any-link:checked {
+}
+```

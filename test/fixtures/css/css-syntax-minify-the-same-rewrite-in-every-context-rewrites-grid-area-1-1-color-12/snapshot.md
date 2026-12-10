@@ -22,7 +22,25 @@ Stylesheet[0,61]
         value: Number[58,59] value=2 integer value[58,59]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@starting-style {
+.a {
+grid-area: 1/1;
+color: red;
+grid-row-start: 2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@starting-style{.a{color:red;grid-area:2/1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @starting-style{.a{color:red;grid-area:2/1}}

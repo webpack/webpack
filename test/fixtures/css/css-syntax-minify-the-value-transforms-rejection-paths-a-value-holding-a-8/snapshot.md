@@ -16,6 +16,14 @@ Stylesheet[0,23]
       value[1]: Ident[18,22] value="flow"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: var(--x)flow;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

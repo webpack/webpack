@@ -14,6 +14,14 @@ Stylesheet[0,22]
       value: RightParenthesis[18,19] value=")"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+src: );
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

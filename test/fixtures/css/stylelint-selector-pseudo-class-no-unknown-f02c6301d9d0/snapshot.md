@@ -23,3 +23,14 @@ Stylesheet[0,54]
         prelude[2]: Ident[37,47] value="horizontal"
         prelude[3]: Whitespace[47,48] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::-webkit-scrollbar {
+@media all {
+&:horizontal {
+}
+}
+}
+```

@@ -36,6 +36,18 @@ Program[0,109] sourceType="module"
               callee: Identifier[103,104] name="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o) {
+var h = function() {
+return o.m;
+};
+const k = () => undeclaredY;
+return [ h()(), typeof k() ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

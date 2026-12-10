@@ -52,6 +52,15 @@ Program[0,77] sourceType="module"
           callee: Identifier[74,75] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (c) if (1 ? a || b : 0) d();
+if (c) if (1 ? a : 0) d();
+if (c) if (0 || (a || b)) d();
+if (c) if (0 || a) d();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

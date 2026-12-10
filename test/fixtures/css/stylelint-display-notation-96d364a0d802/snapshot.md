@@ -17,6 +17,14 @@ Stylesheet[0,32]
       value[2]: Ident[20,29] value="flow-root"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: run-in flow-root;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

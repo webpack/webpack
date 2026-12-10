@@ -12,7 +12,7 @@ Document[0,19]
     childNodes: Text[3,15] value="&é-1.x;&_:y;"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <r>&é-1.x;&_:y;</r>

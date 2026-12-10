@@ -20,6 +20,12 @@ Program[0,19] sourceType="module"
           value: Identifier[9,16] name="VERSION"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+g({DEBUG: DEBUG, VERSION: VERSION});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,9]
       value: Dimension[4,8] name="LVI" value=1 integer name[5,8] value[4,5]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 1LVI;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,6 +27,20 @@ Stylesheet[0,145]
       value: Ident[137,142] value="serif"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-style: normal;
+font-variant: normal;
+font-weight: 400;
+font-stretch: normal;
+font-size: 16px;
+line-height: normal;
+font-family: serif;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

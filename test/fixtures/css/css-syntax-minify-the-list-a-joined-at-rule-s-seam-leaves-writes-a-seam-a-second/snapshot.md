@@ -34,6 +34,23 @@ Stylesheet[0,111]
           value: Percentage[106,108] value=0 integer value[106,107]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer u {
+@starting-style {
+.modal:target {
+opacity: 0%;
+}
+}
+@starting-style {
+.modal-toggle:checked + .modal {
+opacity: 0%;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

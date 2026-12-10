@@ -15,6 +15,14 @@ Stylesheet[0,31]
       value: Dimension[25,28] name="px" value=6 integer name[26,28] value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-bottom-width: 6px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

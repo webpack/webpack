@@ -39,6 +39,14 @@ Stylesheet[0,74]
           value[8]: Number[69,71] value=0.5 value[69,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in oklch, oklch(70% .3 30) 30%, oklch(50% .2 250 / .5));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

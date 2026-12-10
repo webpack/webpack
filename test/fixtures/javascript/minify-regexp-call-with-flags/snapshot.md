@@ -72,6 +72,17 @@ Program[0,330] sourceType="module"
         property: Identifier[321,326] name="flags"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var pattern = /a+/g;
+var copied = new RegExp(pattern, "i");
+var same = new RegExp(pattern);
+var fromText = new RegExp("^" + pattern.source + "$", "i");
+var emptyFlags = new RegExp(pattern, "");
+console.log(copied !== pattern, same !== pattern, copied.flags, fromText.test("AA"), emptyFlags !== pattern, emptyFlags.flags);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

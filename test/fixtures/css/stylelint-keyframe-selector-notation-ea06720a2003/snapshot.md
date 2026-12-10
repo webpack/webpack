@@ -25,6 +25,15 @@ Stylesheet[0,92]
       prelude[9]: Whitespace[86,88] value="\n\t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes foo {
+from, from, from {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

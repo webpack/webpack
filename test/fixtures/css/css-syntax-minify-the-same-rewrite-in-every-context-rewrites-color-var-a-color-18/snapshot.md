@@ -26,6 +26,17 @@ Stylesheet[0,56]
           value: Ident[50,53] value="--b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@media (width>=600px) {
+color: var(--a);
+color: var(--b);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,12 @@ Stylesheet[0,58]
     prelude[1]: Url[47,57] value="y.css" value[51,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@charset "UTF-8";@import url(x.css);@import url(y.css);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

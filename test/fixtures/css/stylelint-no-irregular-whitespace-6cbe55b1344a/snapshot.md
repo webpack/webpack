@@ -19,6 +19,14 @@ Stylesheet[0,43]
       value[3]: Ident[33,40] value="pointer"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+cursor: url("pointer.cur "), pointer;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

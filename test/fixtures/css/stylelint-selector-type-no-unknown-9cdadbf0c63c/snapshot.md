@@ -12,3 +12,10 @@ Stylesheet[0,15]
     prelude[0]: Ident[0,12] value="feDropShadow"
     prelude[1]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+feDropShadow {
+}
+```

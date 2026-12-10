@@ -28,6 +28,17 @@ Stylesheet[0,47]
       value: Ident[43,44] value="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media x {
+a {
+b: url(c) 1px f(g);
+}
+}@import 'd';[h] {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

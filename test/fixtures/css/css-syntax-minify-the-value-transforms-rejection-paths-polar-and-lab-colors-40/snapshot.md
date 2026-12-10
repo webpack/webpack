@@ -14,6 +14,14 @@ Stylesheet[0,19]
       value: Url[4,18] value="#gradient" value[8,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: url(#gradient);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

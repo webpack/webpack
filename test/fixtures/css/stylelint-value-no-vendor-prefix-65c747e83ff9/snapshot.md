@@ -16,6 +16,14 @@ Stylesheet[0,31]
       value: Ident[16,28] value="-wEbKiT-fLeX"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+display: -wEbKiT-fLeX;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

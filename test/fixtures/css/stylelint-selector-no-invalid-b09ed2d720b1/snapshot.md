@@ -17,3 +17,10 @@ Stylesheet[0,12]
       value[3]: Ident[7,8] value="b"
     prelude[2]: Whitespace[9,10] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:is(a, b) {
+}
+```

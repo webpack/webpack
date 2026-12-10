@@ -21,6 +21,14 @@ Program[0,50] sourceType="module"
             right: Identifier[45,46] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+return function fn() {} / 42 / i;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

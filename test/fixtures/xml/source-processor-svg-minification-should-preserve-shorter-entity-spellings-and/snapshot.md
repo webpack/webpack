@@ -17,7 +17,7 @@ Document[0,173]
       attributes: Attribute[153,165] name="points" value="0001.00 0002.00 0003.00 0004.00" name[153,159] value[161,164]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ENTITY n "000001.50"><!ENTITY p "0001.00 0002.00 0003.00 0004.00">]><svg xmlns="http://www.w3.org/2000/svg"><rect width="&n;"/><polygon points="&p;"/></svg>

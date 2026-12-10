@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,41]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <button onclick="foo( 1 )" title="  a  ">x</button>

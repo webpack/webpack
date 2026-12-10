@@ -17,6 +17,14 @@ Stylesheet[0,48]
       value[2]: Ident[37,47] value="border-box"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+shape-outside: circle(closest-side) border-box;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

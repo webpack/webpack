@@ -16,7 +16,7 @@ Program[0,8] sourceType="module"
         arguments: Identifier[4,5] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 f(g(a));

@@ -25,6 +25,14 @@ Stylesheet[0,29]
       value: Ident[25,28] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ns | href = ""] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

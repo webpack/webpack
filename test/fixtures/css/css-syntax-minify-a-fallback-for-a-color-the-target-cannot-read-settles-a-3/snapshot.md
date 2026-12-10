@@ -28,6 +28,14 @@ Stylesheet[0,62]
         value[8]: Hash[55,60] value="0000" name[56,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

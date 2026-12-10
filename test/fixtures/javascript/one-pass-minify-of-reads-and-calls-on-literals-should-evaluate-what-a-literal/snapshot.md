@@ -20,7 +20,19 @@ Program[0,40] sourceType="module"
         argument: Literal[37,38] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log("Infinity", NaN, "number", !0);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+console.log("Infinity",NaN,"number",!0);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 console.log("Infinity",NaN,"number",!0);

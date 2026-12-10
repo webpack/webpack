@@ -66,6 +66,15 @@ Program[0,141] sourceType="module"
       arguments[3]: Identifier[137,138] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var c = 0;
+var o = {3: 1 && ((0, -3) || 0), 4: 1 && ((c = 1, 4) || 0)};
+var a = [ 1 && ((0, -5) || 0) ];
+console.log(o[3], o[4], a[0], c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

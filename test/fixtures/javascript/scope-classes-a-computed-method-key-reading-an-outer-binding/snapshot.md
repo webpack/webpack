@@ -31,6 +31,18 @@ Program[0,68] sourceType="module"
                     body: BlockStatement[56,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var k = 42;
+(class {
+[k]() {}
+[k + 40]() {}
+});
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

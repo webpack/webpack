@@ -35,6 +35,14 @@ Program[0,144] sourceType="module"
               init: Identifier[123,129] name="object"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var {shorthand, key: [a, b, c, d, e], hello: {world}} = object;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

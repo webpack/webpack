@@ -16,6 +16,14 @@ Program[0,30] sourceType="module"
           argument: Identifier[27,28] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* test() {
+yield* v;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

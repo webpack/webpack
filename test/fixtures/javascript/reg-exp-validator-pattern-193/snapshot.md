@@ -12,7 +12,7 @@ Program[0,27] sourceType="module"
     expression: Literal[0,26] raw="/[[a-z]--[aeiou]--[xyz]]/v"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /[[a-z]--[aeiou]--[xyz]]/v;

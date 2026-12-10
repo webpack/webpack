@@ -22,14 +22,14 @@ Document[0,0]
 warning[0,53]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<meta name=viewport content=' width = device-width '>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <meta name=viewport content="width=device-width">
-```
-
-## prints {"mode":"minify","transforms":{"normalizeListAttributes":false}}: code
-
-```
-<meta name=viewport content=' width = device-width '>
 ```

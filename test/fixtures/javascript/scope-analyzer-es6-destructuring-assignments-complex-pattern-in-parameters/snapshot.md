@@ -33,6 +33,12 @@ Program[0,130] sourceType="module"
       arguments: Identifier[117,123] name="object"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function({shorthand, key: [a, b, c, d, e], hello: {world}}) {})(object);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

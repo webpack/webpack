@@ -189,6 +189,52 @@ Program[0,1102] sourceType="module"
         property: Identifier[1093,1099] name="danger"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+class Unused {}
+Unused.staticProp = log.push("value");
+class Read {}
+Read.p = 1;
+console.log(Read.p);
+class Getter {
+static get danger() {
+return "getter";
+}
+}
+try {
+Getter.danger = "";
+} catch (error) {
+log.push(error.name);
+}
+class Setter {
+static set value(value) {
+log.push(value);
+}
+}
+Setter.value = "stored";
+try {
+Early.p = 1;
+class Early {}
+} catch (error) {
+log.push(error.name);
+}
+function evaluated() {
+class Read {}
+Read.x = "evaluated";
+return eval("Read.x");
+}
+log.push(evaluated());
+Object.defineProperty(Function.prototype, "inherited", {set(value) {
+log.push(value);
+}, configurable: true});
+class Inherits {}
+Inherits.inherited = "inherited";
+delete Function.prototype.inherited;
+console.log(log.join(), Getter.danger);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

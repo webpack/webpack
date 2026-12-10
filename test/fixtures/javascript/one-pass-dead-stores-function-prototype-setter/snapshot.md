@@ -99,6 +99,24 @@ Program[0,498] sourceType="module"
         property: Identifier[495,496] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var hits = 0;
+Object.defineProperty(Function.prototype, "y", {set(value) {
+hits += value;
+}, configurable: true});
+(function() {}).y = 2;
+(() => 0).y = 3;
+Object.defineProperty(Function["prototype"], "z", {set(value) {
+hits += value;
+}, configurable: true});
+(function() {}).z = 4;
+console.log(hits);
+delete Function.prototype.y;
+delete Function.prototype.z;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

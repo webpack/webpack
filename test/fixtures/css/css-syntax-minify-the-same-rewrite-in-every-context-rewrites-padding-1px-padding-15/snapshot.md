@@ -19,7 +19,23 @@ Stylesheet[0,40]
           value: Ident[18,37] value="safe-area-inset-top"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+.a {
+padding: env(safe-area-inset-top);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{.a{padding:env(safe-area-inset-top)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{.a{padding:env(safe-area-inset-top)}}

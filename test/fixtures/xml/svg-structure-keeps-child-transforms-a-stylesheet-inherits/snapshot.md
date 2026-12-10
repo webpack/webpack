@@ -28,7 +28,7 @@ Document[0,250]
           attributes: Attribute[228,233] name="r" value="5" name[228,229] value[231,232]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.i{transform:inherit}</style><g opacity=".8"><g opacity=".5" transform="translate(10)"><rect class="i" width="10" height="10"/></g><g opacity=".6" transform="translate(10)"><circle r="5"/></g></g></svg>

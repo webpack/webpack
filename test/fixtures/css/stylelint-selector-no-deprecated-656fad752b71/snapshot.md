@@ -14,3 +14,10 @@ Stylesheet[0,20]
     prelude[2]: Ident[4,17] value="color-profile"
     prelude[3]: Whitespace[17,18] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+svg color-profile {
+}
+```

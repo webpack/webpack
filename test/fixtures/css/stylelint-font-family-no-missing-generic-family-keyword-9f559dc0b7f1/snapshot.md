@@ -15,6 +15,14 @@ Stylesheet[0,24]
       value: Ident[10,21] value="message-box"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: message-box;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

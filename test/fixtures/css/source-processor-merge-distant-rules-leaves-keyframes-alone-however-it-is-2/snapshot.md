@@ -29,7 +29,29 @@ Stylesheet[0,74]
         value: Number[71,72] value=0 integer value[71,72]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@\6b eyframes k {
+to {
+opacity: 1;
+}
+}.b {
+margin: 0;
+}@\6b eyframes k {
+from {
+opacity: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes k{to{opacity:1}}.b{margin:0}@keyframes k{0%{opacity:0}}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 @keyframes k{to{opacity:1}}.b{margin:0}@keyframes k{0%{opacity:0}}

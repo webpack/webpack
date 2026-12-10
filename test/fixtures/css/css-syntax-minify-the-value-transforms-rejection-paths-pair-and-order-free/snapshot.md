@@ -18,6 +18,16 @@ Stylesheet[0,64]
       value: Ident[51,63] value="currentcolor"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+outline-width: 0;
+outline-style: none;
+outline-color: currentcolor;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

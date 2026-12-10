@@ -16,3 +16,10 @@ Stylesheet[0,24]
     prelude[4]: Ident[15,20] value="print"
     prelude[5]: Whitespace[20,21] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen, print {
+}
+```

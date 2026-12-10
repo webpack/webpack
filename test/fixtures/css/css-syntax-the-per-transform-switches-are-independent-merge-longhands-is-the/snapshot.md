@@ -17,6 +17,15 @@ Stylesheet[0,29]
       value: Dimension[25,28] name="px" value=2 integer name[26,28] value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin: 1px;
+margin-top: 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -27,4 +36,64 @@ Stylesheet[0,29]
 
 ```
 .a{margin:1px;margin-top:2px}
+```
+
+## prints {"mode":"minify","transforms":{"comments":"all"}}: code
+
+```
+.a{margin:2px 1px 1px}
+```
+
+## prints {"mode":"minify","transforms":{"mergeRules":false}}: code
+
+```
+.a{margin:2px 1px 1px}
+```
+
+## prints {"mode":"minify","transforms":{"normalizeQuotes":false}}: code
+
+```
+.a{margin:2px 1px 1px}
+```
+
+## prints {"mode":"minify","transforms":{"reduceFunctions":false}}: code
+
+```
+.a{margin:2px 1px 1px}
+```
+
+## prints {"mode":"minify","transforms":{"removeDeadRules":false}}: code
+
+```
+.a{margin:2px 1px 1px}
+```
+
+## prints {"mode":"minify","transforms":{"shortenColors":false}}: code
+
+```
+.a{margin:2px 1px 1px}
+```
+
+## prints {"mode":"minify","transforms":{"shortenMediaQueries":false}}: code
+
+```
+.a{margin:2px 1px 1px}
+```
+
+## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
+
+```
+.a{margin:2px 1px 1px}
+```
+
+## prints {"mode":"minify","transforms":{"shortenSelectors":false}}: code
+
+```
+.a{margin:2px 1px 1px}
+```
+
+## prints {"mode":"minify","transforms":{"shortenValues":false}}: code
+
+```
+.a{margin:2px 1px 1px}
 ```

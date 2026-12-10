@@ -22,6 +22,14 @@ Stylesheet[0,34]
       value[8]: Ident[30,33] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: 1px 1px 0em 0rem red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

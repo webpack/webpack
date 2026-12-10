@@ -21,3 +21,10 @@ Stylesheet[0,39]
     prelude[9]: Ident[23,36] value="indeterminate"
     prelude[10]: Whitespace[36,37] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:checked, :unchecked, :indeterminate {
+}
+```

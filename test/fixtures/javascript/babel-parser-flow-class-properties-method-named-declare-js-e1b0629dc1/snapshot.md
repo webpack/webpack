@@ -17,6 +17,14 @@ Program[0,27] sourceType="module"
           body: BlockStatement[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+declare() {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

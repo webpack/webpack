@@ -22,6 +22,16 @@ Program[0,41] sourceType="module"
         key: Identifier[35,38] name="get"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+get=1;
+set() {}
+static get;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

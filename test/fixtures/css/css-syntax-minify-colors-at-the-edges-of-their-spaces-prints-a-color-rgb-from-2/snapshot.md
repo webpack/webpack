@@ -28,6 +28,14 @@ Stylesheet[0,41]
           value[4]: Dimension[34,38] name="deg" value=1 integer name[35,38] value[34,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgb(from red r g calc(b + 1deg));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

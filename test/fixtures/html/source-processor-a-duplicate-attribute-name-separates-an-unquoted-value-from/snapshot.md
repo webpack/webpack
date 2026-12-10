@@ -27,6 +27,12 @@ Document[0,0]
 warning[16,17]:missing-whitespace-between-attributes warning[44,45]:missing-whitespace-between-attributes warning[0,57]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<img src="a.png"{% if lazy %} loading="lazy"{% endif %}/>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

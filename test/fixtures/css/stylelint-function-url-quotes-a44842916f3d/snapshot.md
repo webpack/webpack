@@ -16,6 +16,14 @@ Stylesheet[0,40]
         value: String[20,36] value="image file.png" value[21,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url('image file.png');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

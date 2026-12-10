@@ -37,6 +37,12 @@ Program[0,83] sourceType="module"
         arguments: Identifier[79,80] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn("a,b".split(","), "abc".replace("b", "c"), "a".indexOf("a"), `t${1}`.concat(x));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,7 +26,7 @@ Program[0,40] sourceType="module"
 warning[22,28]:unexpected-reserved-word warning[22,28]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'public' is reserved (2:8)

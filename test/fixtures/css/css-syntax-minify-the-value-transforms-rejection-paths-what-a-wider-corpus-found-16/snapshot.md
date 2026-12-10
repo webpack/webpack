@@ -54,6 +54,28 @@ Stylesheet[0,118]
         value: Dimension[113,116] name="px" value=1 integer name[114,116] value[113,114]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (x:y) {
+.a {
+left: 1px;
+}
+}@supports (x:y) {
+.a {
+right: 1px;
+}
+}@supports (x:y) {
+.b {
+left: 1px;
+}
+}@supports (x:y) {
+.b {
+right: 1px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

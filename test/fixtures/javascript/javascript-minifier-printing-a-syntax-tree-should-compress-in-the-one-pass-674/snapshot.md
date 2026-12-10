@@ -28,6 +28,12 @@ Program[0,115] sourceType="module"
           arguments[1]: Literal[111,113] value=16 raw="16"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ parseInt("z", 36), parseInt("123456789012345678901234"), parseFloat("1.23456789012345678901234"), parseInt("ff", 16) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

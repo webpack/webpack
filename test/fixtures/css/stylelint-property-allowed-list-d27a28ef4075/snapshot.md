@@ -17,6 +17,14 @@ Stylesheet[0,18]
       prelude[2]: Ident[12,15] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

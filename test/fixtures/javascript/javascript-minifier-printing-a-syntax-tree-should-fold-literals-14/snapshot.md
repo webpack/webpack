@@ -49,6 +49,13 @@ Program[0,74] sourceType="module"
         callee: Identifier[70,71] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ (y, null) ?? 1, (y, void z) ?? 1, (y, 0) ?? 1, (f(), {}) ?? g(), y ?? 1 ];
+(a = 1, null) ?? f();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

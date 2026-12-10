@@ -66,7 +66,7 @@ Program[0,162] sourceType="script"
         arguments: Identifier[152,158] name="String"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'x' has already been declared (4:9)

@@ -26,6 +26,14 @@ Stylesheet[0,47]
       value[11]: Ident[37,44] value="cursive"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: normal normal 400 0px /0px cursive;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

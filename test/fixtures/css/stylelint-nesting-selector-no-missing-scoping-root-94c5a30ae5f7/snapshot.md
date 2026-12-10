@@ -20,6 +20,13 @@ Stylesheet[0,20]
     prelude[6]: Whitespace[17,18] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (a) to (&) {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

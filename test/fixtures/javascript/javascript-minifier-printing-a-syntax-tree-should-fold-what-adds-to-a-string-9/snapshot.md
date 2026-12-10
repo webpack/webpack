@@ -21,6 +21,12 @@ Program[0,35] sourceType="module"
             alternate: Literal[30,34] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = typeof c + [ 1 ? null : null ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

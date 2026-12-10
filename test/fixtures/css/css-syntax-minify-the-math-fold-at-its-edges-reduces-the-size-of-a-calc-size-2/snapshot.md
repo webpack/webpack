@@ -21,6 +21,14 @@ Stylesheet[0,34]
         value[6]: Dimension[29,32] name="em" value=1 integer name[30,32] value[29,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc-size(auto,1px + 1em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

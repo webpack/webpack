@@ -31,6 +31,17 @@ Program[0,62] sourceType="module"
               arguments: Literal[59,60] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function h(e) {
+function M(x) {
+return x, x + 1;
+}
+return e * M(0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

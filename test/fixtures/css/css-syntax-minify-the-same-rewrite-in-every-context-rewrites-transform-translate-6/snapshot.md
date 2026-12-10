@@ -37,7 +37,23 @@ Stylesheet[0,86]
             value[4]: Dimension[79,82] name="vw" value=2 integer name[80,82] value[79,80]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+transform: translate(calc(0% + 1px),calc(0% - 2vw));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@container card (width>=400px){.a{transform:translate(1px,-2vw)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @container card (width>=400px){.a{transform:translate(1px,-2vw)}}

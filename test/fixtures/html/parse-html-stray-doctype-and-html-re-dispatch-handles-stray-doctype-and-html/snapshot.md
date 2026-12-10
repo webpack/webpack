@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[10,25]:unexpected-doctype warning[25,40]:non-html-root warning[58,73]:unexpected-doctype warning[73,88]:non-html-root warning[95,110]:unexpected-doctype warning[110,125]:non-html-root
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<html lang="a"><frameset><frame></frameset></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -34,6 +34,14 @@ Stylesheet[0,117]
     prelude[6]: Whitespace[114,115] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-media --narrow-window (max-width: 30em);@media (--narrow-window) {
+}@media (--narrow-window) and (script) {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

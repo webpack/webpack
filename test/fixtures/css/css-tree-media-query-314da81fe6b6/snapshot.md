@@ -19,3 +19,10 @@ Stylesheet[0,24]
       value[5]: Whitespace[17,18] value=" "
       value[6]: Number[18,21] value=123 integer value[18,21]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo > 123 123) {
+}
+```

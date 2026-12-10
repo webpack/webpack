@@ -15,6 +15,14 @@ Stylesheet[0,36]
       value: Ident[26,33] value="contain"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-moz-background-size: contain;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

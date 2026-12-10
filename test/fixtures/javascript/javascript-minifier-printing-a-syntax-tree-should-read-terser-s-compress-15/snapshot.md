@@ -20,6 +20,14 @@ Program[0,30] sourceType="module"
       arguments: Identifier[28,29] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(DEBUG) {
+g(DEBUG);
+})(h);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

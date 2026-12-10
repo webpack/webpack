@@ -46,7 +46,7 @@ Document[0,482]
     childNodes[8]: Text[474,475] value="\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://example.com/test" attr="val" test:attr="val" data-kept="1" role="img" aria-label="Kept">

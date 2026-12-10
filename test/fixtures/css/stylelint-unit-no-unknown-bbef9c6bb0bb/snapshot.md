@@ -20,3 +20,10 @@ Stylesheet[0,36]
       value[2]: Dimension[29,32] name="�" value=0 integer name[30,32] value[29,30]
     prelude[6]: Whitespace[33,34] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (min-width:0\0) {
+}
+```

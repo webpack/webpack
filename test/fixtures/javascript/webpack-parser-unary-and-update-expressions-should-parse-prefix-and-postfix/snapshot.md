@@ -27,6 +27,16 @@ Program[0,32] sourceType="module"
         argument: Identifier[30,31] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!x;
+y++;
+--z;
+typeof w;
+a ** -b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

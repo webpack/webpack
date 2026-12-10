@@ -15,6 +15,14 @@ Stylesheet[0,23]
         value: Hash[17,21] value="foo" id name[18,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: -moz-element(#foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

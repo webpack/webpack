@@ -17,7 +17,7 @@ Program[0,23] sourceType="script"
     body: EmptyStatement[21,22]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: for-in loop variable declaration may not have an initializer (1:5)

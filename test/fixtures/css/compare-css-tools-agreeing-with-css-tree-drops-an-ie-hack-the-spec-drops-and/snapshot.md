@@ -29,6 +29,20 @@ Stylesheet[0,67]
 warning[10,11]:missing-qualified-rule-block warning[53,54]:missing-qualified-rule-block
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+*zoom:1;
+_display: inline;
+-webkit-box: 2;
+--v: 3;
+-1x:4;
+\61: 5;
+-\62: 6;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

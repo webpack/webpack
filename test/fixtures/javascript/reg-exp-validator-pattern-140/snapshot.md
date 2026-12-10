@@ -12,7 +12,7 @@ Program[0,31] sourceType="module"
     expression: Literal[0,30] raw="/[\\ud83d\\ude00-\\ud83d\\ude4f]/u"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /[\ud83d\ude00-\ud83d\ude4f]/u;

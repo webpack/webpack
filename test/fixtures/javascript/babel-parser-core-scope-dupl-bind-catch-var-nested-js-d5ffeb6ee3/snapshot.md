@@ -23,6 +23,16 @@ Program[0,65] sourceType="module"
                   id: Identifier[54,57] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {} catch (foo) {
+try {} catch (_) {
+var foo;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

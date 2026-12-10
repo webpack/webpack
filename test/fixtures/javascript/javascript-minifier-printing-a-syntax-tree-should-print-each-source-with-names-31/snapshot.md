@@ -50,6 +50,17 @@ Program[0,78] sourceType="module"
             argument: Identifier[77,78] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = typeof typeof a;
+y = - -a;
+v = a - -b;
+t = a-- > b;
+s = !--a;
+r = a < !--b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

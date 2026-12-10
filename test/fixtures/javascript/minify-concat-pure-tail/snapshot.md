@@ -43,6 +43,15 @@ Program[0,106] sourceType="module"
             elements[2]: Literal[99,100] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(arr) {
+return [].concat(arr, arr.pop()).concat(1);
+}
+console.log(JSON.stringify(f([ 1, 2, 3 ])));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

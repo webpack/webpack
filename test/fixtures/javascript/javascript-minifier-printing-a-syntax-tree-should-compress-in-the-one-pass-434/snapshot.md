@@ -19,6 +19,17 @@ Program[0,40] sourceType="module"
             argument: Identifier[37,38] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+switch (a) {
+case 1:
+return b;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,7 +21,23 @@ Stylesheet[0,36]
         value[2]: Ident[30,34] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+column-rule: medium none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{column-rule:none}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{column-rule:none}}

@@ -22,7 +22,7 @@ Document[0,0]
 warning[31,35]:char-in-head-noscript warning[35,46]:unexpected-end-tag warning[46,53]:unexpected-end-tag warning[54,60]:unexpected-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><head><noscript>PASS</noscript></head>

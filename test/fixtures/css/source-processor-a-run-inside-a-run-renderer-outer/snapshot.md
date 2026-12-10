@@ -35,6 +35,19 @@ Stylesheet[0,166]
       value[6]: Dimension[160,164] name="px" value=10 integer name[162,164] value[160,162]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27/%3E");
+}b {
+color: #ffffff;
+margin: 0px 0px;
+}.c {
+padding: 10px 10px 10px 10px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

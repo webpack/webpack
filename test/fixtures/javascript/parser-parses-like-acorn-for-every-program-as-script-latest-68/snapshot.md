@@ -18,6 +18,12 @@ Program[0,10] sourceType="module"
         right: Identifier[9,10] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a / b / g;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

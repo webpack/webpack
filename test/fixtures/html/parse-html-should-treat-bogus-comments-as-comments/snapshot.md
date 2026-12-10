@@ -20,7 +20,7 @@ Document[0,0]
 warning[2,3]:invalid-first-character-of-processing-instruction-target warning[17,17]:expected-doctype-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <?1bogus comment>

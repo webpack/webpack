@@ -69,7 +69,24 @@ Program[0,155] sourceType="module"
               property: Identifier[149,153] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+delete Object.keys;
+try {
+console.log(Object.keys({a: 1, b: 2}).join(), Object.values({a: 3}).join(), Object.entries({c: 4}).join());
+} catch (e) {
+console.log(e.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+delete Object.keys;try{console.log(Object.keys({a:1,b:2}).join(),Object.values({a:3}).join(),Object.entries({c:4}).join())}catch(e){console.log(e.name)}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
 delete Object.keys;try{console.log(Object.keys({a:1,b:2}).join(),Object.values({a:3}).join(),Object.entries({c:4}).join())}catch(e){console.log(e.name)}

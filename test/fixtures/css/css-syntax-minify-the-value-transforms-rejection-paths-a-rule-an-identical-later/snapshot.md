@@ -43,6 +43,27 @@ Stylesheet[0,61]
 warning[18,19]:missing-qualified-rule-block
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+*zoom:1;
+.b {
+.c {
+z: 1;
+}
+}
+}.z {
+q: 1;
+}@media all {
+.b {
+.c {
+z: 1;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

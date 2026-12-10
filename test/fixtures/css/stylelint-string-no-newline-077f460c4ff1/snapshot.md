@@ -27,6 +27,16 @@ Stylesheet[0,35]
 warning[26,27]:newline-in-string warning[33,34]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+content: 'foo
+ bar';
+;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

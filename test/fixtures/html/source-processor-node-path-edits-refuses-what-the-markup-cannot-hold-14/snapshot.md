@@ -26,7 +26,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[26,37]:unexpected-start-tag-implies-table-voodoo warning[37,38]:unexpected-character-implies-table-voodoo warning[38,39]:unexpected-character-implies-table-voodoo warning[39,40]:unexpected-character-implies-table-voodoo warning[40,41]:unexpected-character-implies-table-voodoo warning[41,42]:unexpected-character-implies-table-voodoo warning[42,43]:unexpected-character-implies-table-voodoo warning[43,44]:unexpected-character-implies-table-voodoo warning[44,45]:unexpected-character-implies-table-voodoo warning[45,46]:unexpected-character-implies-table-voodoo warning[46,46]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <table><tr><td>a</td></tr><plaintext>b</table>

@@ -22,3 +22,10 @@ Stylesheet[0,34]
     prelude[8]: Ident[28,31] value="foo"
     prelude[9]: Whitespace[31,32] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[disabled].foo, [disabled] .foo {
+}
+```

@@ -23,6 +23,12 @@ Program[0,45] sourceType="module"
             right: ObjectExpression[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+raw`token ${`nested ${`deeply` + {}} blah`}`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

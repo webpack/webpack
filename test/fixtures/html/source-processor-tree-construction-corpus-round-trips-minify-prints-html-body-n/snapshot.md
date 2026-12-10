@@ -37,6 +37,15 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[47,51]:unexpected-end-tag warning[108,112]:adoption-agency-1.3 warning[108,112]:adoption-agency-1.3 warning[119,123]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<html><body>
+<p><font size="7">First paragraph.</font></p><font size="7">
+<p>Second paragraph.</p></font>
+<b></b><p><b><i>Bold and Italic</i></b><i> Italic</i></p></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

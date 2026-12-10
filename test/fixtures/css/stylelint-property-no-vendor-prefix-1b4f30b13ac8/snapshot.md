@@ -15,6 +15,14 @@ Stylesheet[0,29]
       value: Ident[16,26] value="border-box"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-sizing: border-box;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

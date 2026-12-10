@@ -21,6 +21,12 @@ Document[0,0]
 warning[27,28]:abrupt-doctype-system-identifier warning[0,28]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html PUBLIC "p" ">x
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

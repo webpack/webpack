@@ -53,6 +53,14 @@ Stylesheet[0,128]
         value[9]: Number[109,110] value=0 integer value[109,110]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: -0.25rem 0rem 0rem rgba(0, 0, 0, 0), inset -0.25rem 0rem 0rem rgba(0, 0, 0, 0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

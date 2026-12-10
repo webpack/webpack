@@ -28,6 +28,15 @@ Stylesheet[0,76]
         value[4]: Dimension[68,72] name="vw" value=10 integer name[70,72] value[68,70]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+width: calc(100vw + 10vw);
+width: calc(100vw + 10vw);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

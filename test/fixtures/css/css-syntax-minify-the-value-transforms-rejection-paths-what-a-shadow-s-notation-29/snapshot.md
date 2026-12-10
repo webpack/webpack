@@ -21,6 +21,14 @@ Stylesheet[0,27]
       value[7]: Hash[22,26] value="000" name[23,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: 0 0 0 1px#000;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

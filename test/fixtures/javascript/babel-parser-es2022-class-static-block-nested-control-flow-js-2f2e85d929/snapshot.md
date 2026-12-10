@@ -39,6 +39,28 @@ Program[0,211] sourceType="module"
                   body: ReturnStatement[183,190]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+static foo() {}
+static {
+while (this.foo) {
+if (this.foo) {
+break;
+} else {
+continue;
+}
+}
+class C2 {
+bar() {
+return;
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

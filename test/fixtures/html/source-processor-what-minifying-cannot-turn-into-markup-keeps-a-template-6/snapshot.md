@@ -22,6 +22,12 @@ Document[0,0]
 warning[19,20]:invalid-first-character-of-tag-name warning[46,47]:missing-semicolon-after-character-reference
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><p><%= a %> &lt;%= b %&gt; &amp;</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

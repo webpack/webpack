@@ -28,6 +28,15 @@ Program[0,78] sourceType="module"
           elements[2]: Identifier[75,76] name="K"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function h(x) {
+const K = "a long string the printer keeps";
+return [ `a${x}` + K, K, K ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

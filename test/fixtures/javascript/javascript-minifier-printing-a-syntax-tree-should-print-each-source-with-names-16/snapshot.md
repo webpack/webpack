@@ -59,6 +59,21 @@ Program[0,125] sourceType="module"
             right: Literal[122,123] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = b ? c : d;
+(a, b) ? c : d;
+a ?? (b || c);
+(a ?? b) || c;
+a ** -b;
+(-a) ** b;
+async () => {
+await (a, b);
+(await x) ** 2;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,6 +25,15 @@ Program[0,87] sourceType="module"
         init: Literal[84,85] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { x } from "x";
+export * as ns from "y";
+export * from "z";
+export const w = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

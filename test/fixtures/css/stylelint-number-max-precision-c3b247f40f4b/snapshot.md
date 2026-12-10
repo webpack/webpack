@@ -16,6 +16,14 @@ Stylesheet[0,22]
         value: Number[15,18] value=1.1 value[15,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: ONE(1.1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

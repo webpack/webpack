@@ -29,12 +29,6 @@ Stylesheet[0,54]
         value: Ident[49,52] value="red"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-@media screen{.a{margin:1px 2px}.b{color:red}}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -46,4 +40,10 @@ margin: 1px 2px 1px 2px;
 color: red;
 }
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+@media screen{.a{margin:1px 2px}.b{color:red}}
 ```

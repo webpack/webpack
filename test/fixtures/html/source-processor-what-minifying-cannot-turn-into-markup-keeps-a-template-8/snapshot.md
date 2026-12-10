@@ -26,6 +26,12 @@ Document[0,0]
 warning[23,24]:invalid-first-character-of-tag-name warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[22,44]:unexpected-character-implies-table-voodoo warning[65,66]:invalid-first-character-of-tag-name warning[63,64]:unexpected-character-implies-table-voodoo warning[64,65]:unexpected-character-implies-table-voodoo warning[65,66]:unexpected-character-implies-table-voodoo warning[66,67]:unexpected-character-implies-table-voodoo warning[67,68]:unexpected-character-implies-table-voodoo warning[68,69]:unexpected-character-implies-table-voodoo warning[69,70]:unexpected-character-implies-table-voodoo warning[70,71]:unexpected-character-implies-table-voodoo warning[71,72]:unexpected-character-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html>&lt;%= a %&gt;&lt;%= b %&gt;c&lt;%= d %&gt;<table><tr><td>x</td></tr></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

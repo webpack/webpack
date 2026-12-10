@@ -17,7 +17,7 @@ Stylesheet[0,23]
       value[3]: Number[22,23] value=1 integer value[22,23]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @container style(--x: 1);

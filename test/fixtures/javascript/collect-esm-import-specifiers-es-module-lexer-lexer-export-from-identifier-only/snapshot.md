@@ -39,6 +39,15 @@ Program[0,221] sourceType="module"
     source: Literal[190,213] value="./src/LionCombobox.js" raw="'./src/LionCombobox.js'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { x } from "./asdf";
+export { x1, x2 } from "./g";
+export { foo, x2 as bar, zoo } from "./g2";
+export { LionCombobox } from "./src/LionCombobox.js";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

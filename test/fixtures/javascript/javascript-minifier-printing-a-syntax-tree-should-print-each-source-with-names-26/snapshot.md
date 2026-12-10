@@ -34,6 +34,16 @@ Program[0,69] sourceType="module"
       right: Literal[64,68] value=1e-7 raw="1e-7"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = 1n + 0x1Fn + 1000n;
+b = 1e6;
+c = .5;
+e = 1e-4;
+f = 1e-7;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

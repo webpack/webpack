@@ -13,7 +13,7 @@ Stylesheet[0,13]
     prelude[1]: String[7,12] value="foo" value[8,11]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @layer "foo";

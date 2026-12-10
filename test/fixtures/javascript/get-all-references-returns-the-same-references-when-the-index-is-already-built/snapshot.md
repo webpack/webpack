@@ -32,6 +32,23 @@ Program[0,65] sourceType="module"
     expression: Identifier[63,64] name="D"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+m() {
+return C;
+}
+}
+C;
+class D {
+n() {
+return D;
+}
+}
+D;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

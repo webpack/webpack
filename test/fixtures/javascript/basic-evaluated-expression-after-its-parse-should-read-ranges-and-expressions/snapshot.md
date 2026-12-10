@@ -22,6 +22,12 @@ Program[0,33] sourceType="module"
       arguments[8]: Literal[30,31] value=9 raw="9"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+other(1, 2, 3, 4, 5, 6, 7, 8, 9);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

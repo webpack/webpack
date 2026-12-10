@@ -154,6 +154,29 @@ Program[0,710] sourceType="module"
           property: Identifier[701,707] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(function(a, b) {}.length);
+console.log((() => {}).length, function(a, b = 1, c) {}.length);
+console.log(function(a, ...rest) {}.length, function({a}, [b]) {}.length);
+function once(a, b, c) {}
+console.log(once.length);
+console.log(function f(a) {
+function f() {}
+return f.length;
+}());
+function twice(a) {}
+console.log(twice.length, twice.length);
+function defined(a) {}
+Object.defineProperty(defined, "length", {value: 7});
+console.log(defined.length);
+console.log(class {
+constructor(a) {}
+}.length);
+console.log(delete function() {}.length);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

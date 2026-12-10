@@ -16,6 +16,12 @@ Program[0,34] sourceType="module"
     body: BlockStatement[31,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for await (const i of imports) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

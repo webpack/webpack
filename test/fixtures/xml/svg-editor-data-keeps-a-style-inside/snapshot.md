@@ -20,7 +20,7 @@ Document[0,213]
       attributes[1]: Attribute[194,204] name="height" value="1" name[194,200] value[202,203]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"><inkscape:data><style>rect{fill:red}</style></inkscape:data><inkscape:other/><rect width="1" height="1"/></svg>

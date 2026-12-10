@@ -19,3 +19,12 @@ Stylesheet[0,14]
       prelude[4]: Delim[8,9] value="&"
       prelude[5]: Whitespace[9,10] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
++ a & {
+}
+}
+```

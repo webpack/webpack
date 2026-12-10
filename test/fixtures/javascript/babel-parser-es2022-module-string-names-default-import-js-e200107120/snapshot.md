@@ -15,6 +15,12 @@ Program[0,50] sourceType="module"
     source: Literal[37,48] value="Confucius" raw="\"Confucius\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { "default" as quotation } from "Confucius";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

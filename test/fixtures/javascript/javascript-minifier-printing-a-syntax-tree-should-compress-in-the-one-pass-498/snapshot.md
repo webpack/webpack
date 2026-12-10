@@ -67,6 +67,12 @@ Program[0,120] sourceType="module"
               alternate: Identifier[116,117] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ (1 && (0, f.g))(), (1 && (1 && f.g))``, typeof (1 && (1 && f)), delete (1 ? (0, f.g) : 2), (1 && (1 && g))(), (1 && (1 && eval))(1), new (1 && (a ? f : f)) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

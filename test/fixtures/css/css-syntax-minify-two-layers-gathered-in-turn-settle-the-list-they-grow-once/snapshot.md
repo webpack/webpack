@@ -23,6 +23,66 @@ Stylesheet[0,442]
         value: Number[439,440] value=0 integer value[439,440]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 594, sha256 c9437a8a7c8c91cd
+@layer a {
+.a10 {
+color: red;
+}
+}@layer b {
+.b10 {
+color: red;
+}
+}@layer a {
+.a9 {
+color: red;
+}
+}@layer b {
+.b9 {
+color: red;
+}
+}@layer a {
+.a8 {
+color: red;
+}
+}@layer b {
+.b8 {
+color: red;
+}
+}@layer
+…
+
+}
+}@layer a {
+.c2 {
+color: red;
+}
+}@layer b {
+.d2 {
+top: 0;
+}
+}@layer a {
+.c1 {
+color: red;
+}
+}@layer b {
+.d1 {
+top: 0;
+}
+}@layer a {
+.c1,.c2 {
+color: blue;
+}
+}@layer c {
+}@layer c {
+.y {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

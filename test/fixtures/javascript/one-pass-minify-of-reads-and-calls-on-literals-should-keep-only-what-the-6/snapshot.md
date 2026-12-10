@@ -89,6 +89,36 @@ Program[0,239] sourceType="module"
               property: Identifier[233,237] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = () => "k", k = () => "prototype";
+try {
+(class {
+[a()]() {}
+static ["prototype"]() {}
+});
+} catch (e) {
+console.log(e.name);
+}
+try {
+(class {
+[a()];
+static ["prototype"]=1;
+});
+} catch (e) {
+console.log(e.name);
+}
+try {
+(class {
+[a()];
+static [k()]=1;
+});
+} catch (e) {
+console.log(e.name);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

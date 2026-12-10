@@ -12,7 +12,7 @@ Program[0,21] sourceType="module"
     expression: Literal[0,20] raw="/\\p{Script=Todhri}/u"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /\p{Script=Todhri}/u;

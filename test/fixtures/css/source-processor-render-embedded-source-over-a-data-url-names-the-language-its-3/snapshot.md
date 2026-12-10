@@ -16,7 +16,27 @@ Stylesheet[0,56]
         value: String[18,54] value="data:image/png;base64,iVBORw0KGgo=" value[19,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+background: url("data:image/png;base64,iVBORw0KGgo=");
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{background:url(data:image/png;base64,iVBORw0KGgo=)}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+.a{background:url(data:image/png;base64,iVBORw0KGgo=)}
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
 
 ```
 .a{background:url(data:image/png;base64,iVBORw0KGgo=)}

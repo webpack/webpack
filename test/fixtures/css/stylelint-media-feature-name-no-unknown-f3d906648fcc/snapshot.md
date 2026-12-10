@@ -19,3 +19,10 @@ Stylesheet[0,30]
       value: Ident[19,25] value="height"
     prelude[6]: Whitespace[26,27] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (width) or (height) {
+}
+```

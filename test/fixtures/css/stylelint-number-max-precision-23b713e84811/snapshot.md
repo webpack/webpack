@@ -19,6 +19,14 @@ Stylesheet[0,45]
         value: Percentage[36,41] value=2.22 value[36,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: two(2.22) two-percentage(2.22%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

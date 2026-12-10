@@ -13,3 +13,10 @@ Stylesheet[0,6]
       value: Delim[1,2] value="&"
     prelude[1]: Whitespace[3,4] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[&] {
+}
+```

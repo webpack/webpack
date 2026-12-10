@@ -23,6 +23,18 @@ Stylesheet[0,56]
       prelude[1]: Url[48,54] value="x" value[52,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+@\69 mport url(x);
+t {
+p: v;
+}
+@\69 mport url(x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

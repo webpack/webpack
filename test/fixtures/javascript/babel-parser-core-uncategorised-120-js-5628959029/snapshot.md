@@ -16,7 +16,7 @@ Program[0,29] sourceType="module"
       property: Identifier[18,29] name="solarsystem"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 universe.milkyway.solarsystem;

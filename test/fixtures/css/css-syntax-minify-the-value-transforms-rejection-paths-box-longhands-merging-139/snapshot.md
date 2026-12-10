@@ -22,6 +22,18 @@ Stylesheet[0,78]
       value: Dimension[74,77] name="px" value=2 integer name[75,77] value[74,75]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-top: 1px;
+margin-right: 2px;
+color: red;
+margin-bottom: 1px;
+margin-left: 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

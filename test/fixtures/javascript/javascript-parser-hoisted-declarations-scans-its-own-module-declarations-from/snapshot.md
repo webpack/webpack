@@ -22,6 +22,15 @@ Program[0,73] sourceType="module"
     declaration: Literal[71,72] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import a from "./a";
+export * from "./b";
+export { a };
+export default 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

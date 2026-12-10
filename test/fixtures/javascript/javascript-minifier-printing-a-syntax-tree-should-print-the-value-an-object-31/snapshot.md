@@ -26,7 +26,21 @@ Program[0,46] sourceType="module"
             property: Identifier[43,44] name="p"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, g) {
+return [ {__proto__: {p: 1}}.p ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(x,g){return[{__proto__:{p:1}}.p]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(x,g){return[{__proto__:{p:1}}.p]}

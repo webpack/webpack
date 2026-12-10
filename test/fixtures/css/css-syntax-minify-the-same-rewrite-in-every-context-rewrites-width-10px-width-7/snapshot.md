@@ -28,7 +28,23 @@ Stylesheet[0,58]
           value[2]: Number[54,55] value=2 integer value[54,55]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@container card (width>=400px){.a{width:calc(var(--w)*2)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @container card (width>=400px){.a{width:calc(var(--w)*2)}}

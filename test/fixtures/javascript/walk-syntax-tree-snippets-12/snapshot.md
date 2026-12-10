@@ -37,6 +37,22 @@ Program[0,98] sourceType="module"
           callee: Identifier[91,93] name="fn"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+fn();
+} catch ({message}) {
+fn(message);
+} finally {
+fn(0);
+}
+switch (a) {
+case 1:
+fn();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

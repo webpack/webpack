@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Ident[19,23] value="sure"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+no-background: sure;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

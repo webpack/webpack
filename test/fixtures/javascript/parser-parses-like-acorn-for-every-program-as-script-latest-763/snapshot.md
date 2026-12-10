@@ -16,7 +16,7 @@ undefined
 error[4,4]:invalid-or-unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "throws: Unexpected character '\ud83d' (1:4)"

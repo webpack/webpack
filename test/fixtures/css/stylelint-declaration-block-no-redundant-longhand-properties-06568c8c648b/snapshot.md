@@ -21,6 +21,14 @@ Stylesheet[0,29]
       value[6]: Dimension[23,26] name="px" value=4 integer name[24,26] value[23,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+inset: 1px 2px 3px 4px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -97,6 +97,29 @@ Program[0,232] sourceType="module"
             argument: Literal[230,231] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function i() {
+var s = "a";
+var x = s;
+return x != null ? x.y : void 0;
+}
+function j() {
+const o = {p: -1};
+let x = o.p;
+return x != null ? x.y : void 0;
+}
+function q() {
+let x = (() => -1)();
+return x != null ? x.y : void 0;
+}
+function r() {
+let x = String(1);
+return x != null ? x.y : void 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,6 +25,14 @@ Stylesheet[0,37]
         value[10]: Number[34,35] value=0 integer value[34,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: inset(1px round 0 0 0 0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

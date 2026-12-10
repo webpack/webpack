@@ -12,6 +12,12 @@ Document[0,49]
     childNodes: Text[6,42] value="<>&\"'AB"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<root>&lt;&gt;&amp;&quot;&apos;&#65;&#x42;</root>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

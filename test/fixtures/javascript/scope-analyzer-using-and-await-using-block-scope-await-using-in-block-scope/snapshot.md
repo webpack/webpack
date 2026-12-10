@@ -20,6 +20,17 @@ Program[0,85] sourceType="module"
           expression: Identifier[66,67] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function fn() {
+{
+await using i = 42;
+i;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

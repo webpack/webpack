@@ -23,3 +23,10 @@ Stylesheet[0,62]
       value[8]: Ident[49,58] value="important"
     prelude[2]: Whitespace[59,60] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports (box-shadow: something var(--complex) !important) {
+}
+```

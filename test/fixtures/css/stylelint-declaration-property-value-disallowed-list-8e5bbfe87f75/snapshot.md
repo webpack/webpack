@@ -19,6 +19,14 @@ Stylesheet[0,44]
       value[4]: Ident[30,41] value="ease-in-out"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-animation: foo 1s ease-in-out;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -105,6 +105,37 @@ Program[0,336] sourceType="module"
           property: Identifier[327,331] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+class C {
+#x=1;
+static once() {
+var one = 1;
+try {
+return one.#x;
+} catch (e) {
+return e.name;
+}
+}
+static twice() {
+var twelve = 12;
+try {
+return [ twelve.#x, twelve.#x ];
+} catch (e) {
+return e.name;
+}
+}
+static has() {
+var one = 1;
+return #x in [ one ];
+}
+}
+log.push(C.once(), C.twice(), C.has());
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

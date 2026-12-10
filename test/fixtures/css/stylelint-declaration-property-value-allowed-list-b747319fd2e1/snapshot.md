@@ -19,6 +19,14 @@ Stylesheet[0,37]
         value[3]: Number[32,33] value=1 integer value[32,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-transform: scale(1, 1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

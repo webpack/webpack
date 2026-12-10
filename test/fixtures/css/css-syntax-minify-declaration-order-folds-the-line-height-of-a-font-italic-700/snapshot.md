@@ -24,7 +24,22 @@ Stylesheet[0,45]
       value: Number[43,44] value=2 integer value[43,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: italic 700 12px/1 serif;
+line-height: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:italic 700 12px/2 serif}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:italic 700 12px/2 serif}

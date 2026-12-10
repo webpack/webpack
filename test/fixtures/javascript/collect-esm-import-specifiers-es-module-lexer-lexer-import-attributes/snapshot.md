@@ -39,6 +39,15 @@ Program[0,204] sourceType="module"
         init: Literal[197,198] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import json from "./foo.json"with{type: "json"};
+import("foo.json", {with: {type: "json"}});
+import test from "./asdf"with{type: "json"};
+export var p = 5;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

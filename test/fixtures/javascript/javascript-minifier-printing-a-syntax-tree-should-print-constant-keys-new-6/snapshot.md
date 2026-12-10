@@ -85,6 +85,17 @@ Program[0,250] sourceType="module"
               elements: Literal[246,247] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function e(g, l) {
+return [ Object.keys([ 10, , 30 ]), Object.values([ 10, , 30 ]), Object.entries([ 10, , 30 ]), Object.keys("ab"), Object.entries("a"), Object.keys([ g() ]), Object.keys([ ...l ]), Object.keys?.([ 1 ]) ];
+}
+export function s(Object) {
+return Object.keys([ 1 ]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

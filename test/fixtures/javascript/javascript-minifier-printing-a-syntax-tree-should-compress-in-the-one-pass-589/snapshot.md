@@ -20,6 +20,13 @@ Program[0,30] sourceType="module"
         callee: Identifier[26,27] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+debug(g());
+f(g());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

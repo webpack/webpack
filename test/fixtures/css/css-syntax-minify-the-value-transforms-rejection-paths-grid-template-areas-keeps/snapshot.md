@@ -14,6 +14,14 @@ Stylesheet[0,27]
       value: Ident[22,26] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-areas: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

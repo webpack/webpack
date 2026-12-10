@@ -27,6 +27,12 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[14,23]:unexpected-end-tag warning[25,26]:missing-end-tag-name warning[36,40]:unexpected-start-tag warning[52,52]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<nextid><NOBR></nextid></><h6\na=\"a\"><h6><plaintext>\f"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

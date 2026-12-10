@@ -16,6 +16,14 @@ Stylesheet[0,29]
       value[2]: Dimension[25,28] name="s" value=0.5 name[27,28] value[25,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-transition: all .5s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

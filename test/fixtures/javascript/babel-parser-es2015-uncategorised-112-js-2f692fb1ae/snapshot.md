@@ -17,6 +17,12 @@ Program[0,39] sourceType="module"
     body: ClassBody[37,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends class B extends C {} {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

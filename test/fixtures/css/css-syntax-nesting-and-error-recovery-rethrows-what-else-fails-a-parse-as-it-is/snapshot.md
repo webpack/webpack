@@ -14,6 +14,14 @@ Stylesheet[0,6]
       value: Ident[4,5] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -41,4 +49,10 @@ Ident[4,5] startOf:block=-1 endOf:block=-1 startOf:name=-1 endOf:name=-1 startOf
 ```
 ["visitors","Declaration"]
 ["Declaration",["child",[0],{"@":1}],["fieldCount",[3,{"@":1}],0],["child",[0],{"@":1}],["children",[{"@":1}],[]]]
+```
+
+## prints {"mode":"minify","as":"bogus"}: code
+
+```
+a{b:c}
 ```

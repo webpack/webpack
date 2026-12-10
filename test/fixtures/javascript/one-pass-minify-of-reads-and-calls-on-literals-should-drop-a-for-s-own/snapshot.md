@@ -63,6 +63,21 @@ Program[0,120] sourceType="module"
       arguments[2]: Identifier[118,119] name="m"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+for (var a, b = 1; ;) ;
+}
+function g() {
+for (let i = 0, n = h(); ;) k(i);
+}
+function m() {
+for (let c = 32, d = 0; d < c; d++) k(d);
+}
+k(f, g, m);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

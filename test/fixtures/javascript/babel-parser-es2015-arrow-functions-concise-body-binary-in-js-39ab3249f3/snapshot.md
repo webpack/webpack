@@ -22,6 +22,12 @@ Program[0,41] sourceType="module"
                 right: Identifier[36,37] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const t = () => ({v: v => v in z});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

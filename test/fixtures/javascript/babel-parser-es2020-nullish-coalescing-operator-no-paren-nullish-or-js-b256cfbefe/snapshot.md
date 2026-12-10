@@ -24,7 +24,7 @@ Program[0,18] sourceType="module"
 warning[12,14]:mixing-coalesce-with-logical
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Logical expressions and coalesce expressions cannot be mixed. Wrap either by parentheses (1:12)

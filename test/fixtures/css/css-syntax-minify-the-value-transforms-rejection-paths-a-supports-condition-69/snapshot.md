@@ -25,6 +25,12 @@ Stylesheet[0,49]
         value[8]: Whitespace[45,46] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(a.css) supports(selector( .a > .b ));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

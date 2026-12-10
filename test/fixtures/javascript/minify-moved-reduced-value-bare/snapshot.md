@@ -160,6 +160,39 @@ Program[0,852] sourceType="module"
         arguments: Identifier[845,848] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var out = {};
+var log = [];
+function precache(fiber, textNode) {
+textNode.nodeValue = fiber.cached;
+}
+function warn(textNode, text) {
+log.push([ "warn", textNode.nodeValue, text ]);
+}
+(function() {
+function differs(textNode, text) {
+var isDifferent = textNode.nodeValue !== text;
+return isDifferent;
+}
+function hydrate(textNode, text, fiber) {
+precache(fiber, textNode);
+return differs(textNode, text);
+}
+out.exports = function(fiber) {
+var textNode = fiber.stateNode;
+var text = fiber.memoizedProps;
+if (hydrate(textNode, text, fiber)) {
+warn(textNode, text);
+}
+};
+})();
+out.exports({stateNode: {nodeValue: "a"}, memoizedProps: "b", cached: "b"});
+out.exports({stateNode: {nodeValue: "b"}, memoizedProps: "b", cached: "c"});
+console.log(JSON.stringify(log));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

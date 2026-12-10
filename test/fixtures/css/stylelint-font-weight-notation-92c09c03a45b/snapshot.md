@@ -16,6 +16,14 @@ Stylesheet[0,40]
       value[2]: Number[32,37] value=700.5 value[32,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-weight: 400.5 700.5;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

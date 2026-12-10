@@ -23,7 +23,7 @@ Program[0,53] sourceType="module"
 warning[9,16]:module-export-undefined
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Export 'encrypt' is not defined (1:9)

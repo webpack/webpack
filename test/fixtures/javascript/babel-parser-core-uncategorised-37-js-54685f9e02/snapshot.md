@@ -23,6 +23,14 @@ Program[0,36] sourceType="module"
                   right: Identifier[31,32] name="w"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {set width(w) {
+m_width = w;
+}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

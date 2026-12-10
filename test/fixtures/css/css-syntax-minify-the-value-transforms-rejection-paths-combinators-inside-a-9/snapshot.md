@@ -26,6 +26,16 @@ Stylesheet[0,31]
         value: Ident[26,29] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.x {
+&:where(.a > .b) {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

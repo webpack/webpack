@@ -73,6 +73,12 @@ Program[0,149] sourceType="module"
           right: Literal[144,145] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ 1 | a | 2 | 3, 1 & (2 & a & 3), a ^ 1 ^ 3, 1 | (2 | (a | 4)), 1 | b() | c() | 8, -1 & a & -2, 1 | a | b | 2, a | 1, 1 | (a, b) | 2 ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

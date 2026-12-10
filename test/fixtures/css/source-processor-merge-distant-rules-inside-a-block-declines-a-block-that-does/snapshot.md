@@ -28,7 +28,29 @@ Stylesheet[0,61]
         value: Ident[56,59] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+.aaaaa {
+color: red;
+}
+.b {
+margin: 0;
+}
+.ccccc {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media screen{.aaaaa{color:red}.b{margin:0}.ccccc{color:red}}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 @media screen{.aaaaa{color:red}.b{margin:0}.ccccc{color:red}}

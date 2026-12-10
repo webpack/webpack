@@ -17,6 +17,12 @@ Program[0,25] sourceType="module"
       right: Identifier[24,25] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+typeof x !== "undefined" && x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

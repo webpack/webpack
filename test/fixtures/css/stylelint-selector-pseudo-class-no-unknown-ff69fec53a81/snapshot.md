@@ -14,3 +14,10 @@ Stylesheet[0,19]
     prelude[2]: Ident[2,15] value="focus-visible"
     prelude[3]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:focus-visible {
+}
+```

@@ -25,6 +25,19 @@ Stylesheet[0,63]
       value: Ident[56,62] value="revert"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-color: red;
+}b {
+x: 1;
+}a {
+border-color: var(--x);
+border: revert;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

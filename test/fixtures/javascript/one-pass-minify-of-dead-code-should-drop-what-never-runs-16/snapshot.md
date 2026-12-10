@@ -25,6 +25,18 @@ Program[0,61] sourceType="module"
           callee: Identifier[55,56] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (a) {
+case 3:
+for (b of c) y();
+break;
+default:
+z();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

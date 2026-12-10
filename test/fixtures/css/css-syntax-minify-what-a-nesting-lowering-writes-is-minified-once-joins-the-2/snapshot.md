@@ -35,7 +35,25 @@ Stylesheet[0,46]
         value: Number[43,44] value=0 integer value[43,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.k .l,.l .m {
+left: 0;
+}@media print {
+.k .l {
+left: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.k .l,.l .m{left:0}@media print{.k .l{left:0}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 .k .l,.l .m{left:0}@media print{.k .l{left:0}}

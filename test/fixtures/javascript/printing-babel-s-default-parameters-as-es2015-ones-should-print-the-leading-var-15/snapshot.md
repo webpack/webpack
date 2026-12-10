@@ -47,6 +47,18 @@ Program[0,129] sourceType="module"
             arguments: Literal[125,126] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
+function k() {
+return arguments.length;
+}
+return [ b, k(1) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

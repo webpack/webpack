@@ -17,6 +17,14 @@ Stylesheet[0,23]
         value[2]: Number[18,21] value=1.1 value[18,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(123456px/1.1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

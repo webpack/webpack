@@ -20,7 +20,24 @@ Stylesheet[0,55]
         value: Number[41,42] value=3 integer value[41,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+a {
+grid-row: 1, !important;
+grid-row-end: 3 !important;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{a{grid-row:1,!important;grid-row-end:3!important}}
+```
+
+## prints {"as":"block-contents","mode":"minify"}: code
 
 ```
 .p{a{grid-row:1,!important;grid-row-end:3!important}}

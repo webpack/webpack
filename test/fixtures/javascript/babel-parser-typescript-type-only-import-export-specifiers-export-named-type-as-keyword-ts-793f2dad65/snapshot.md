@@ -18,6 +18,13 @@ Program[0,40] sourceType="module"
       exported: Identifier[34,36] name="if"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const type = {};
+export { type as if };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

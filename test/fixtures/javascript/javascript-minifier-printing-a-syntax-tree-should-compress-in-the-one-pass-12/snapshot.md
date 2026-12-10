@@ -48,6 +48,20 @@ Program[0,170] sourceType="module"
         elements: Identifier[160,169] name="undefined"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+return a === undefined ? undefined.x : typeof undefined;
+}
+function g(undefined) {
+return undefined;
+}
+y = {undefined: 1};
+z = o.undefined;
+w = [ undefined ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

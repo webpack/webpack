@@ -12,3 +12,10 @@ Stylesheet[0,14]
     prelude[0]: Ident[0,11] value="not-my-type"
     prelude[1]: Whitespace[11,12] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+not-my-type {
+}
+```

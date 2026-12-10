@@ -26,6 +26,19 @@ Stylesheet[0,85]
       value: Url[75,84] value="a'b" value[79,83]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin-top: 1px;
+}.a {
+margin-right: 2px;
+margin-bottom: 3px;
+margin-left: 4px;
+z: url(a\'b);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

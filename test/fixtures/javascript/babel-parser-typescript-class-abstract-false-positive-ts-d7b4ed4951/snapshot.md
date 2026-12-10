@@ -12,7 +12,7 @@ Program[0,88] sourceType="module"
     declaration: Identifier[78,86] name="abstract"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 export default abstract;

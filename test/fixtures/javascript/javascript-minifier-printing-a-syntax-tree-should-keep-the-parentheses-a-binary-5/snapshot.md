@@ -26,6 +26,14 @@ Program[0,38] sourceType="module"
             alternate: Identifier[35,36] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(e, t, g) {
+return [ !!(e & 6) ? t : g ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

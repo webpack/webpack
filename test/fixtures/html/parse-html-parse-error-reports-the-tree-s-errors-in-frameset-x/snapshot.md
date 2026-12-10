@@ -20,12 +20,6 @@ Document[0,0]
 warning[0,11]:expected-doctype-but-got-end-tag warning[0,11]:unexpected-end-tag-before-html
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-x
-```
-
 ## parses {"options":{"fragmentContext":"frameset"}}: tree
 
 ```
@@ -37,4 +31,10 @@ Document[0,0]
 
 ```
 warning[0,11]:unexpected-frameset-in-frameset-innerhtml warning[11,12]:unexpected-char-in-frameset
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+x
 ```

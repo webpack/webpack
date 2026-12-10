@@ -17,7 +17,19 @@ Program[0,28] sourceType="module"
       arguments[1]: Literal[20,27] value=2.25e+30 raw="2.25e30"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(15e-8, 2.25e30);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+console.log(15e-8,2.25e30);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
 console.log(15e-8,2.25e30);

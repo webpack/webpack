@@ -15,6 +15,14 @@ Stylesheet[0,20]
       value: Ident[13,18] value="fixed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: fixed;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

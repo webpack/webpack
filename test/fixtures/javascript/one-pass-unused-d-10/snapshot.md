@@ -32,6 +32,16 @@ Program[0,80] sourceType="module"
             arguments: Identifier[73,74] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => eval)()(x);
+y = function() {
+return eval;
+}();
+z = (() => eval(x))();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,6 +27,17 @@ Program[0,42] sourceType="module"
                   right: Identifier[39,40] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export class C {
+#a() {}
+m(o) {
+return #a in o;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

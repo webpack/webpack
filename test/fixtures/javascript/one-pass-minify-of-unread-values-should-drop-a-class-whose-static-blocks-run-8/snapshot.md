@@ -21,6 +21,16 @@ Program[0,26] sourceType="module"
               init: ObjectExpression[21,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+static {
+let {a} = {};
+}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

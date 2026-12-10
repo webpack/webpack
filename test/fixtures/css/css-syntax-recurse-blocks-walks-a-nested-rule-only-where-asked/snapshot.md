@@ -16,6 +16,16 @@ Stylesheet[0,16]
         value: Ident[10,14] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+b {
+c {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +42,10 @@ QualifiedRule[0,16] Ident[0,1] /Ident QualifiedRule[2,15] Ident[2,3] /Ident Decl
 
 ```
 QualifiedRule[0,16] Ident[0,1] /Ident /QualifiedRule
+```
+
+## prints {"mode":"minify","recurseBlocks":false}: code
+
+```
+b{c{color:blue}}
 ```

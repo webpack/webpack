@@ -23,12 +23,6 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<script>var a = 1 < 2 && '</x>';</script><style>.a{color:red}</style>
-```
-
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
@@ -71,4 +65,10 @@ Document[0,0]
       childNodes[0]: Element[0,41] name="script" name[1,7] content[8,32] startTag[0,8] endTag[32,41]
       childNodes[1]: Element[41,69] name="style" name[42,47] content[48,61] startTag[41,48] endTag[61,69]
     childNodes[1]: Element[0,0] name="body"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<script>var a = 1 < 2 && '</x>';</script><style>.a{color:red}</style>
 ```

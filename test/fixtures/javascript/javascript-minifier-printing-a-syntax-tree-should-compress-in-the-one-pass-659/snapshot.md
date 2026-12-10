@@ -19,6 +19,13 @@ Program[0,15] sourceType="module"
       arguments: Literal[12,14] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = +"a";
+eval("");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

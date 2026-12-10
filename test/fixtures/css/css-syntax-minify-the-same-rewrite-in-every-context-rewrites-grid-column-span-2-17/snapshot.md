@@ -21,7 +21,23 @@ Stylesheet[0,28]
         value[2]: Number[25,26] value=3 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+grid-column: 1/3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{grid-column:1/3}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{grid-column:1/3}}

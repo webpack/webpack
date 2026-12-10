@@ -14,7 +14,7 @@ Program[0,12] sourceType="module"
       arguments: Identifier[2,10] name="Infinity"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 x(Infinity);

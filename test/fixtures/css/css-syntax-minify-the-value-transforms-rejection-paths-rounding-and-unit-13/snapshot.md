@@ -26,7 +26,7 @@ Stylesheet[0,52]
           value[6]: Number[46,48] value=0.5 value[46,48]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(a.css) supports((color:rgba(0,0,0,.5)));

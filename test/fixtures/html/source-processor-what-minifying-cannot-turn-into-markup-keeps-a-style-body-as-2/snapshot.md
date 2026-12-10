@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script>/* </style> */f("<\/script><b>")</script><p>x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -33,4 +39,16 @@ warning[0,8]:expected-doctype-but-got-start-tag
 
 ```
 javascript/script:"/* </style> */f(\"<\\/script><b>\")"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"javascript/script":"f(\"</script><b>\")"}}}: code
+
+```
+<script>/* </style> */f("<\/script><b>")</script><p>x
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<script>/* </style> */f("<\/script><b>")</script><p>x
 ```

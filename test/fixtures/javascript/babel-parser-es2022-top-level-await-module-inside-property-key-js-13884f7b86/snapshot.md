@@ -18,6 +18,14 @@ Program[0,35] sourceType="module"
           body: BlockStatement[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+[await 0]=() => {};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

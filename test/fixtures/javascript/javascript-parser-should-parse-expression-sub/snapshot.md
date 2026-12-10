@@ -14,7 +14,7 @@ Program[0,8] sourceType="module"
       property: Identifier[4,7] name="sub"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 fgh.sub;

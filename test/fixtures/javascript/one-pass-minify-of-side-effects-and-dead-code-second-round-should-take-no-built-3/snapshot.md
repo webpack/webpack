@@ -27,6 +27,15 @@ Program[0,60] sourceType="module"
         arguments: Literal[57,58] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+this.isFinite = function() {
+return "f";
+};
+console.log(isFinite(1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

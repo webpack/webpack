@@ -16,12 +16,6 @@ undefined
 error[0,2]:strict-octal-literal
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-throws: Invalid number (1:0)
-```
-
 ## parses {"options":{"sourceType":"script"}}: tree
 
 ```
@@ -36,4 +30,10 @@ Program[0,18] sourceType="script"
 
 ```
 warning[4,6]:unexpected-numeric-separator warning[14,16]:unexpected-numeric-separator
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Invalid number (1:0)
 ```

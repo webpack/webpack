@@ -18,6 +18,16 @@ Stylesheet[0,91]
       value: Ident[85,90] value="notch"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+corner-end-start-shape: scoop;
+corner-start-start-shape: bevel;
+corner-start-end-shape: notch;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -31,6 +31,12 @@ Program[0,72] sourceType="module"
         expressions: Literal[65,66] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(`\${ beep }`, `a\${b`, `plain`, `it"s`, `a\nb`, `x\`y`, `${1}\${`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

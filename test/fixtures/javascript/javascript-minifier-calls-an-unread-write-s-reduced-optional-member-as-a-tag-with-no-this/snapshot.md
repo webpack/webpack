@@ -49,6 +49,19 @@ Program[0,285] sourceType="module"
               quasis: TemplateElement[279,280] value={"raw":"x","cooked":"x"} tail
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function a(o) {
+var t;
+return (t = (() => o?.f)())`x`;
+}
+export function b(f) {
+var t;
+return (t = (() => f?.())())`x`;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

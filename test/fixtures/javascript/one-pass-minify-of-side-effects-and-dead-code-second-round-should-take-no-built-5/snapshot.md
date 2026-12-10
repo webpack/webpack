@@ -30,6 +30,12 @@ Program[0,63] sourceType="module"
         arguments: Literal[60,61] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(new Error("e").message, [ 1, 2 ].join("-"), isFinite(1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

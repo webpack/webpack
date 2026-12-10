@@ -54,6 +54,35 @@ Program[0,120] sourceType="module"
           body[1]: ReturnStatement[112,118]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) {
+if (b) {
+x();
+continue;
+}
+y();
+}
+function f(a) {
+if (a) {
+x();
+return;
+}
+y();
+}
+function g(a) {
+if (a) {
+x();
+return;
+}
+if (a) {
+x();
+return;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

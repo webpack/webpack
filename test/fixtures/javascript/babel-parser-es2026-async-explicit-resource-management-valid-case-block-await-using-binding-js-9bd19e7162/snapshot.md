@@ -32,6 +32,25 @@ Program[0,182] sourceType="module"
                   callee: Identifier[161,164] name="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+switch (1) {
+case 1:
+{
+{}
+await using x = bar();
+}
+default:
+{
+{}
+await using x = bar();
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

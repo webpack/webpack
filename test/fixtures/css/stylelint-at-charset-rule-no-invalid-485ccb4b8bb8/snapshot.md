@@ -18,6 +18,14 @@ Stylesheet[0,35]
     prelude[1]: String[27,34] value="utf-8" value[28,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+}@charset "utf-8";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,6 +28,13 @@ Document[0,0]
 warning[0,13]:expected-doctype-but-got-start-tag warning[18,31]:unexpected-start-tag-implies-end-tag warning[18,31]:adoption-agency-1.3 warning[40,44]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a href="/x">a<b>
+</b></a><b><a href="/y">b</a></b>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

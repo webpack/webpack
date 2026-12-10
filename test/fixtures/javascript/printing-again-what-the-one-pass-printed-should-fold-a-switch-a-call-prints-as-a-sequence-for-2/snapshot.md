@@ -45,6 +45,28 @@ Program[0,139] sourceType="module"
       callee: Identifier[134,135] name="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+g();
+return 4;
+}
+switch (m()) {
+case 1:
+x();
+break;
+default:
+q();
+case 2:
+y();
+break;
+case 3:
+w();
+}
+k();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,17 @@ Stylesheet[0,19]
 warning[5,6]:newline-in-string warning[6,7]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x {
+'a 
+;
+}y {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

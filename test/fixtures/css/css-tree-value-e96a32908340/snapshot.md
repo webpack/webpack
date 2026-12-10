@@ -16,6 +16,14 @@ Stylesheet[0,12]
       value[2]: Dimension[8,11] name="e" value=1 integer name[10,11] value[8,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: u+12+1e;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

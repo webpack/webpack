@@ -39,6 +39,15 @@ Program[0,55] sourceType="module"
             expressions[1]: Identifier[52,53] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+g((a = x(), a));
+return (a = y(), a).b + (a = z(), a);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -33,6 +33,15 @@ Program[0,53] sourceType="module"
         argument: Literal[49,51] value=1n raw="1n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+test(1n - 1);
+test(1n & 1);
+test(1n / 0n);
+test(+1n);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

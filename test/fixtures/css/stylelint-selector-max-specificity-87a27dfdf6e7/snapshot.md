@@ -34,3 +34,16 @@ Stylesheet[0,50]
           prelude[1]: Ident[39,41] value="cd"
           prelude[2]: Whitespace[41,42] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+li {
+& + .ab, .ef.ef {
+.cd {
+}
+}
+}
+}
+```

@@ -15,6 +15,14 @@ Stylesheet[0,16]
       value: Dimension[9,15] name="px" value=0.5 name[13,15] value[9,13]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+width: 0.50px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +33,64 @@ Stylesheet[0,16]
 
 ```
 .a{width:0.50px}
+```
+
+## prints {"mode":"minify","transforms":{"comments":"all"}}: code
+
+```
+.a{width:.5px}
+```
+
+## prints {"mode":"minify","transforms":{"mergeLonghands":false}}: code
+
+```
+.a{width:.5px}
+```
+
+## prints {"mode":"minify","transforms":{"mergeRules":false}}: code
+
+```
+.a{width:.5px}
+```
+
+## prints {"mode":"minify","transforms":{"normalizeQuotes":false}}: code
+
+```
+.a{width:.5px}
+```
+
+## prints {"mode":"minify","transforms":{"reduceFunctions":false}}: code
+
+```
+.a{width:.5px}
+```
+
+## prints {"mode":"minify","transforms":{"removeDeadRules":false}}: code
+
+```
+.a{width:.5px}
+```
+
+## prints {"mode":"minify","transforms":{"shortenColors":false}}: code
+
+```
+.a{width:.5px}
+```
+
+## prints {"mode":"minify","transforms":{"shortenMediaQueries":false}}: code
+
+```
+.a{width:.5px}
+```
+
+## prints {"mode":"minify","transforms":{"shortenSelectors":false}}: code
+
+```
+.a{width:.5px}
+```
+
+## prints {"mode":"minify","transforms":{"shortenValues":false}}: code
+
+```
+.a{width:.5px}
 ```

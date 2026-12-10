@@ -20,7 +20,7 @@ Document[0,0]
 warning[3,4]:missing-end-tag-name warning[0,1]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 ab

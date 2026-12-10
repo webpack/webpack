@@ -27,6 +27,19 @@ Program[0,95] sourceType="module"
     expression: Literal[92,95] value="x" raw="'x'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+"use asm";
+function f() {
+"use asm";
+return 0x10 + 1.50;
+}
+"not a directive";
+"x";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

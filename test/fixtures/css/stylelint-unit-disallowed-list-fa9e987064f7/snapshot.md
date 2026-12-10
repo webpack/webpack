@@ -45,6 +45,16 @@ Stylesheet[0,133]
         value: Number[126,129] value=1.4 value[126,129]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media only screen and (min-width: 320px) and (height: 480px) and (-webkit-min-device-pixel-ratio: 2px) {
+body {
+line-height: 1.4;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

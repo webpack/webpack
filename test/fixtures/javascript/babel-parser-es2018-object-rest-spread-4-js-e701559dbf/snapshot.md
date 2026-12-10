@@ -16,6 +16,12 @@ Program[0,14] sourceType="module"
           argument: Identifier[12,13] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let z = {...x};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

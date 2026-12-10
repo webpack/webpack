@@ -17,6 +17,14 @@ Stylesheet[8,33]
       value: Number[31,32] value=0 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! h */@charset "utf-8";a {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

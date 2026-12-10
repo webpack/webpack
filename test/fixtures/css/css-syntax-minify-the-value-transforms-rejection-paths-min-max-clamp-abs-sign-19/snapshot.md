@@ -20,6 +20,14 @@ Stylesheet[0,29]
         value[2]: Number[24,27] value=100 integer value[24,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(hypot(1px,1px)*100);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

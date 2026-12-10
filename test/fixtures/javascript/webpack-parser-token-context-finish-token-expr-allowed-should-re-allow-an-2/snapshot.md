@@ -16,6 +16,14 @@ Program[0,30] sourceType="module"
           argument: Literal[22,27] raw="/re/g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+yield /re/g;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

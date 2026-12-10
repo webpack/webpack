@@ -17,7 +17,7 @@ Document[0,95]
       attributes: Attribute[77,86] name="class" value="a" name[77,82] value[84,85]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}<x/></style><rect class="a"/></svg>

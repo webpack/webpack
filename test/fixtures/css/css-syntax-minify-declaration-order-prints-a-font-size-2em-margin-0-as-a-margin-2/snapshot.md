@@ -16,7 +16,22 @@ Stylesheet[0,25]
       value: Dimension[21,24] name="em" value=2 integer name[22,24] value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: 0;
+font-size: 2em;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:0;font-size:2em}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{margin:0;font-size:2em}

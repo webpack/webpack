@@ -26,7 +26,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[15000,15000]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 35000, sha256 bb149eeb641980b5

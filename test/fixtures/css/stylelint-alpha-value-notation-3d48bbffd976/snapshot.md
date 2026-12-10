@@ -16,6 +16,14 @@ Stylesheet[0,27]
         value: Ident[17,24] value="--alpha"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+opacity: var(--alpha);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

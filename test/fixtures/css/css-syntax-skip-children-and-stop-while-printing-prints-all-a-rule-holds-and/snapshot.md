@@ -18,6 +18,16 @@ Stylesheet[0,22]
       value: Ident[20,21] value="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #ff0000;
+}b {
+c: d;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -40,4 +50,10 @@ QualifiedRule[0,16] !skipChildren
 /QualifiedRule
 QualifiedRule[16,22] !skipChildren
 /QualifiedRule
+```
+
+## prints {"mode":"minify","visit":{"types":["QualifiedRule","Ident","Hash","Comment"],"exit":true,"at":[{"type":"QualifiedRule","do":"skipChildren"}]}}: code
+
+```
+a{color:red}b{c:d}
 ```

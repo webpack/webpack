@@ -25,6 +25,15 @@ Program[0,51] sourceType="module"
               property: Identifier[44,47] name="url"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function g() {
+var x = import.meta;
+x.url();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

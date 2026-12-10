@@ -20,7 +20,7 @@ Document[0,0]
 warning[8,9]:unknown-named-character-reference warning[0,10]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 a&xyzabc;b

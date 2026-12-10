@@ -14,16 +14,16 @@ Document[0,47]
     childNodes[1]: Comment[30,41] value="keep"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg><style>a { b: c }</style><!--keep--></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <svg><style>a { b: c }</style></svg>
-```
-
-## prints {"mode":"minify","transforms":{"comments":{"regexp":"keep"}}}: code
-
-```
-<svg><style>a { b: c }</style><!--keep--></svg>
 ```
 
 ## prints {"skip":{"comments":true},"visit":true}: visits
@@ -58,4 +58,16 @@ Document[0,47]
 
 ```
 open[5,12|6,11] text[12,22] close[22,30|24,29] comment[30,41|34,38|30,34]<!-- close[41,47|43,46] end=47
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<svg><style>a { b: c }</style></svg>
+```
+
+## prints {"mode":"minify","print":"processAsync","renderEmbeddedSource":{"name":"offers","async":true}}: code
+
+```
+<svg><style>a { b: c }</style></svg>
 ```

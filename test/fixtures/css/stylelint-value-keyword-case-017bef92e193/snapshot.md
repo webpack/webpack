@@ -15,6 +15,14 @@ Stylesheet[0,33]
       value: Url[20,30] value="BLOCK" value[24,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-url: URL(BLOCK);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,38]
         value: String[22,34] value="font.woff2" value[23,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+src: url("font.woff2");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,31]
       value[2]: Ident[27,30] value="top"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-position: left top;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

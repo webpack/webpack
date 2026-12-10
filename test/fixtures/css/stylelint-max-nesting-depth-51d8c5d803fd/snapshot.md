@@ -36,6 +36,24 @@ Stylesheet[0,59]
                 value: Number[50,51] value=0 integer value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b {
+&:hover {
+&:focus {
+&:otherone {
+c {
+top: 0;
+}
+}
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

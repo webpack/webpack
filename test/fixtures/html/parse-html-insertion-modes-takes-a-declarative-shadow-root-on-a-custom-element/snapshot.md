@@ -25,7 +25,7 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[48,48]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <x-y>a<template shadowrootmode=open></template>b</x-y>

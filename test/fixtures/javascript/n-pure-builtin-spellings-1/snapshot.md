@@ -43,6 +43,16 @@ Program[0,247] sourceType="module"
       arguments: Literal[241,244] value=10n raw="10n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object["keys"]({});
+Date.parse(10n);
+x = Object["keys"]({a: 1});
+Object[k]({});
+isNaN(10n);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

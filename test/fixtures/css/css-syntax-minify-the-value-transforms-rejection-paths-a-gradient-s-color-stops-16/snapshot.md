@@ -19,6 +19,14 @@ Stylesheet[0,46]
         value[4]: Dimension[38,44] name="deg" value=360 integer name[41,44] value[38,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: linear-gradient(red,blue 360deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

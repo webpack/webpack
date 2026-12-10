@@ -18,3 +18,10 @@ Stylesheet[0,50]
       value[2]: Colon[30,31] value=":"
       value[3]: Number[36,37] value=1 integer value[36,37]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@supports not (/*1*/flex :/*3*/1/*4*/) {
+}
+```

@@ -26,6 +26,12 @@ Program[0,33] sourceType="module"
           expressions[1]: Identifier[26,30] name="eval"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(0, 1, eval)(), (0, 1, f)(), (0, eval)();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

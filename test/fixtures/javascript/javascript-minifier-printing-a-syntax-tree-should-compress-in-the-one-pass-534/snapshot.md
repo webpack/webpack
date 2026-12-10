@@ -36,6 +36,19 @@ Program[0,81] sourceType="module"
       argument: Identifier[80,81] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+if (x) throw 1;
+if (y) throw 1;
+if (z) throw 1;
+g();
+}
+if (a) throw c;
+if (b) throw d;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -163,7 +163,7 @@ Program[0,396] sourceType="script"
           elements[1]: Identifier[393,394] name="J"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (1:303)

@@ -16,7 +16,7 @@ undefined
 error[36,38]:strict-octal-literal
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid number (2:8)

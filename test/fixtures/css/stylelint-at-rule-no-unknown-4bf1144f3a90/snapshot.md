@@ -36,6 +36,24 @@ Stylesheet[0,106]
         value: Percentage[97,101] value=100 integer value[97,100]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes identifier {
+0% {
+top: 0;
+left: 0;
+}
+30% {
+top: 50px;
+}
+68%, 100% {
+top: 100px;
+left: 100%;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

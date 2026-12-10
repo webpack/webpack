@@ -25,7 +25,7 @@ Document[0,0]
 warning[33,44]:unexpected-start-tag-implies-table-voodoo warning[44,45]:unexpected-character-implies-table-voodoo warning[45,46]:unexpected-character-implies-table-voodoo warning[46,47]:unexpected-character-implies-table-voodoo warning[47,48]:unexpected-character-implies-table-voodoo warning[48,49]:unexpected-character-implies-table-voodoo warning[49,50]:unexpected-character-implies-table-voodoo warning[50,51]:unexpected-character-implies-table-voodoo warning[51,52]:unexpected-character-implies-table-voodoo warning[52,53]:unexpected-character-implies-table-voodoo warning[53,54]:unexpected-character-implies-table-voodoo warning[54,55]:unexpected-character-implies-table-voodoo warning[55,56]:unexpected-character-implies-table-voodoo warning[56,56]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><table><tbody><tr><plaintext></plaintext>

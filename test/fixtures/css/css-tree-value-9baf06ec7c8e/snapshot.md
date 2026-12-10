@@ -14,6 +14,14 @@ Stylesheet[0,10]
       value: Hash[4,9] value="-123" name[5,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: #-123;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: Dimension[21,24] name="px" value=1 integer name[22,24] value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-column-gap: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

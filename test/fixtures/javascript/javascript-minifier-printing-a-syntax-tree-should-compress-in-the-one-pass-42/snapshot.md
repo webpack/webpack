@@ -51,6 +51,15 @@ Program[0,123] sourceType="module"
             alternate: Literal[119,120] value=8 raw="8"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+const a = 1, z = 0, n = null;
+return [ a && 2, a || 2, a ?? 2, z && a, z || 3, n ?? 4, a ? 5 : 6, z ? 7 : 8 ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

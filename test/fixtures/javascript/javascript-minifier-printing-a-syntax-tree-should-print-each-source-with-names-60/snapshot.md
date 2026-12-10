@@ -61,7 +61,7 @@ Program[0,109] sourceType="script"
         value: Literal[100,105] value=null raw="1e999"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid number (1:48)

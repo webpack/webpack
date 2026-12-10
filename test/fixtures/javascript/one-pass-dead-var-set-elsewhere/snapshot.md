@@ -149,6 +149,45 @@ Program[0,774] sourceType="module"
         callee: Identifier[762,769] name="pattern"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function loop(list) {
+if (0) for (var item of list) ;
+item = 1;
+while (0) for (var key in list) ;
+key = list;
+return "loop";
+}
+function value(list) {
+if (0) {
+var total = 5;
+for (;;) ;
+}
+total = console.log("value");
+return total === undefined;
+}
+function read(list) {
+if (0) for (var item of list) ;
+item = 1;
+return item;
+}
+function compound() {
+if (0) for (var count of []) ;
+count += 1;
+return count;
+}
+function pattern() {
+if (0) for (var first of []) ;
+[first] = [ 2 ];
+return typeof first;
+}
+function run(label) {
+console.log(label);
+}
+console.log(loop([ 1 ]), value([]), read([]), compound(), pattern());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

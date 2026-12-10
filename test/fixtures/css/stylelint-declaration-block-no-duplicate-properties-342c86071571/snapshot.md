@@ -25,6 +25,15 @@ Stylesheet[0,33]
       prelude[6]: Number[29,30] value=1 integer value[29,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@less: 0;
+@less: @less + 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

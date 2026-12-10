@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,12]:expected-doctype-but-got-start-tag warning[12,12]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div a= '1'></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

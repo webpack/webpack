@@ -29,7 +29,7 @@ Program[0,59] sourceType="module"
 warning[17,18]:illegal-language-mode-directive
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Illegal 'use strict' directive in function with non-simple parameter list (2:5)

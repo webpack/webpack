@@ -21,6 +21,14 @@ Stylesheet[0,20]
         value[6]: Whitespace[17,18] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: foo( 1 ,  2 );
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

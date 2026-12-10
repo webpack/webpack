@@ -26,7 +26,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,10]:unexpected-start-tag-implies-table-voodoo warning[17,20]:unexpected-start-tag-implies-table-voodoo warning[20,24]:unexpected-end-tag-implies-table-voodoo warning[20,24]:adoption-agency-1.3 warning[24,28]:unexpected-start-tag-implies-table-voodoo warning[28,33]:unexpected-start-tag-implies-table-voodoo warning[28,33]:unexpected-start-tag warning[33,33]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <table><i><tfoot><a></i><li><rtc>

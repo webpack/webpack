@@ -65,6 +65,30 @@ Program[0,160] sourceType="module"
       arguments[2]: Identifier[157,158] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function a() {
+var x = y;
+var g = function() {
+return x;
+};
+const y = 1;
+return g;
+}
+function b() {
+var x = y;
+const y = 1;
+return x;
+}
+function c() {
+const y = g();
+var x = y;
+return x + x;
+}
+h(a, b, c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

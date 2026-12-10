@@ -17,6 +17,14 @@ Program[0,46] sourceType="module"
           right: Literal[33,35] value=20 raw="20"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function outer() {
+x = 20;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

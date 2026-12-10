@@ -17,6 +17,14 @@ Stylesheet[0,13]
       value: Ident[11,12] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:not(*) {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

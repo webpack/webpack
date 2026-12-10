@@ -42,6 +42,16 @@ Stylesheet[0,85]
         value: Number[82,83] value=1 integer value[82,83]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((a:b) and (c:d)) or (-webkit-mask-image:none) or (mask-image:none) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

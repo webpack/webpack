@@ -26,7 +26,24 @@ Stylesheet[0,57]
       value[2]: Dimension[51,54] name="px" value=1 integer name[52,54] value[51,52]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (--m) {
+a {
+color: red;
+}
+}@custom-media --m (width>1px) {
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media (--m){a{color:red}}@custom-media --m (width>1px){}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"customMedia":true}}: code
 
 ```
 @media (--m){a{color:red}}@custom-media --m (width>1px){}

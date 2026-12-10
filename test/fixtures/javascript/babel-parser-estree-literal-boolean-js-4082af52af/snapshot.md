@@ -18,6 +18,13 @@ Program[0,29] sourceType="module"
       init: Literal[22,27] value=false raw="false"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = true;
+var b = false;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

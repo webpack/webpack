@@ -26,6 +26,18 @@ Document[0,415]
     childNodes[2]: Text[407,408] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="utf-8"?><svg  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48"
+	 viewBox="0.1 -0.333 125 125" xml:space="preserve">
+	<g id="Layer_1_2_">
+		<path d="M24.599,16.542v27.584l-4.994-1.033L0,60.671l52.687,63.612l51.361-40.729l20.844-18.664c0,0-23.527-4.871-27.404-5.673
+			c0-4.4,0-47.951,0-47.951L43.071,0L24.599,16.542z"/>
+	</g>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -40,4 +52,14 @@ Document[0,415]
 
 ```
 <svg height="48" viewBox=".1 -.333 125 125" width="48" xml:space="preserve" xmlns="http://www.w3.org/2000/svg"><g id="Layer_1_2_"><path d="M24.599 16.542v27.584l-4.994-1.033L0 60.671l52.687 63.612 51.361-40.729 20.844-18.664s-23.527-4.871-27.404-5.673c0-4.4 0-47.951 0-47.951L43.071 0 24.599 16.542z"/></g></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="48" height="48" viewBox="0.1 -0.333 125 125" xml:space="preserve">
+	<g id="Layer_1_2_">
+		<path d="M24.599,16.542v27.584l-4.994-1.033L0,60.671l52.687,63.612l51.361-40.729l20.844-18.664c0,0-23.527-4.871-27.404-5.673    c0-4.4,0-47.951,0-47.951L43.071,0L24.599,16.542z"/>
+	</g>
+</svg>
 ```

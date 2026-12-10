@@ -15,6 +15,14 @@ Stylesheet[0,30]
       value: String[13,27] value="-webkit-flex" value[14,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: "-webkit-flex";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

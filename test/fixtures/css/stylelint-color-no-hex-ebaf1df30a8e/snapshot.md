@@ -19,6 +19,14 @@ Stylesheet[0,36]
       value[4]: Hash[26,33] value="12345a" name[27,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+something: black,white,#12345a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

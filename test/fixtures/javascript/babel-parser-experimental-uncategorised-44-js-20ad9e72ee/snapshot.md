@@ -15,6 +15,14 @@ Program[0,18] sourceType="module"
         key: Identifier[12,15] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

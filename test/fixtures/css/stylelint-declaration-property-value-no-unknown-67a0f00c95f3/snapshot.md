@@ -23,6 +23,14 @@ Stylesheet[0,50]
         value[7]: Dimension[42,46] name="rem" value=2 integer name[43,46] value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+height: calc-size(max-content, size + 2rem);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

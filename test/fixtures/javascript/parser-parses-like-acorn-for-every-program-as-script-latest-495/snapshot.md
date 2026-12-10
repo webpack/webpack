@@ -20,6 +20,15 @@ Program[0,41] sourceType="module"
           right: Literal[37,38] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+await using;
+x = 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

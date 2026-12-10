@@ -25,6 +25,17 @@ Stylesheet[0,46]
           value[2]: Number[42,43] value=2 integer value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+width: 10px;
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

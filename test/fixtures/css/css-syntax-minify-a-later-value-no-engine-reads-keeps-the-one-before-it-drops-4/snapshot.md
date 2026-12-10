@@ -26,6 +26,15 @@ Stylesheet[0,98]
         value[6]: Dimension[92,96] name="cqw" value=2 integer name[93,96] value[92,93]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(red,blue);
+background-image: linear-gradient(red 10px,blue 2cqw);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

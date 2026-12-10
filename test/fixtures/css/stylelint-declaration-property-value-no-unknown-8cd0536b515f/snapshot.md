@@ -32,6 +32,20 @@ Stylesheet[0,125]
       value: Dimension[118,122] name="px" value=10 integer name[120,122] value[118,120]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--foo: 10px;
+}a {
+--foo: 10px 10vh;
+}@property --foo {
+syntax: "<length>+";
+inherits: false;
+initial-value: 10px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

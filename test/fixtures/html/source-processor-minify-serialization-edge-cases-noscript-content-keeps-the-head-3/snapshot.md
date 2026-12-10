@@ -29,6 +29,12 @@ Document[0,0]
 warning[35,36]:abrupt-closing-of-empty-comment warning[36,40]:char-in-head-noscript warning[48,59]:unexpected-end-tag warning[76,83]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><head><noscript><!-->PASS<!-- --></noscript> <title>t</title></head><p>x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,30]
       value: Ident[16,27] value="auto-phrase"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+word-break: auto-phrase;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

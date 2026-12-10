@@ -27,6 +27,16 @@ Stylesheet[0,82]
       value[4]: RightParenthesis[78,79] value=")"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--foo-color: #f00;
+}a {
+color: var(--boo-color), var(--boo-sub-color));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

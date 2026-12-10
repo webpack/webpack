@@ -26,7 +26,25 @@ Program[0,82] sourceType="module"
               argument: Literal[79,80] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+["constructor"]() {}
+static ["constructor"]=1;
+get ["constructor"]() {
+return 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+class C{["constructor"](){}static["constructor"]=1;get["constructor"](){return 1}}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 class C{["constructor"](){}static["constructor"]=1;get["constructor"](){return 1}}

@@ -20,6 +20,14 @@ Stylesheet[0,33]
         value[5]: Comma[30,31] value=","
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in srgb,#123,);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

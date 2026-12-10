@@ -54,6 +54,20 @@ Program[0,128] sourceType="module"
         argument: Identifier[123,124] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.prototype.y = 1;
+function a() {
+var {x, y} = {x: 1};
+return x;
+}
+function b() {
+var {x, z} = {x: 1};
+return x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

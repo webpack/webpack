@@ -12,7 +12,7 @@ Program[0,13] sourceType="module"
     expression: Literal[0,12] raw="/\\p{gc=Lu}/u"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /\p{gc=Lu}/u;

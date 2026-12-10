@@ -95,6 +95,24 @@ Program[0,416] sourceType="module"
           property: Identifier[407,411] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function g(value) {
+log.push(value);
+return value;
+}
+var a = 1;
+a == `x${g(2)}`;
+`y${g(3)}z` === a;
+1 < `x${g(4)}y${g(5)}`;
+a == `x${g(6)}`, g(7);
+delete !g(8);
+delete void g(9);
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

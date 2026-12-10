@@ -22,6 +22,14 @@ Stylesheet[0,36]
       value[8]: Number[32,35] value=120 integer value[32,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+enable-background: new 0 0 200 120;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

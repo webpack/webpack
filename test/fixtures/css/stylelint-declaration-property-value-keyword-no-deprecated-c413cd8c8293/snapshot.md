@@ -15,6 +15,14 @@ Stylesheet[0,30]
       value: Ident[16,27] value="PADDING-BOX"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-sizing: PADDING-BOX;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

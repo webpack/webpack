@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,22]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style="color: red">x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

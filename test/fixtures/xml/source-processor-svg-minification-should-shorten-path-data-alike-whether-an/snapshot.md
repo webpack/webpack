@@ -21,7 +21,7 @@ Document[0,122]
 error[122,122]:eof-in-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path id="a" d="M010 020L010 030"/></svg>

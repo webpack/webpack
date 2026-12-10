@@ -26,7 +26,7 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[15,21]:unexpected-start-tag-implies-table-voodoo warning[21,29]:unexpected-start-tag-implies-table-voodoo warning[36,44]:unexpected-start-tag-implies-table-voodoo warning[44,44]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <button><table><nobr><button><tbody><option>

@@ -22,22 +22,16 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div><!-- @license MIT --><!-- chatter --></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <div></div>
-```
-
-## prints {"mode":"minify","transforms":{"comments":true}}: code
-
-```
-<div><!-- @license MIT --><!-- chatter --></div>
-```
-
-## prints {"mode":"minify","transforms":{"comments":"all"}}: code
-
-```
-<div><!-- @license MIT --><!-- chatter --></div>
 ```
 
 ## prints {"mode":"minify","transforms":{"comments":"@license"}}: code
@@ -56,4 +50,22 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 ```
 <div><!-- @license MIT --></div>
+```
+
+## prints {"mode":"minify","transforms":{"comments":"some"}}: code
+
+```
+<div></div>
+```
+
+## prints {"mode":"minify","transforms":{"comments":false}}: code
+
+```
+<div></div>
+```
+
+## prints {"mode":"minify","transforms":{}}: code
+
+```
+<div></div>
 ```

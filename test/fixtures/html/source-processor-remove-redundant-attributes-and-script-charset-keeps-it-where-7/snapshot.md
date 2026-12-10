@@ -21,7 +21,19 @@ Document[0,0]
         attributes[1]: Attribute[95,105] name="src" value="a.js" name[95,98] value[100,104]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><div title="<meta charset=utf-8>"></div><title>t</title><script charset="utf-8" src="a.js"></script>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<!doctype html><div title="<meta charset=utf-8>"></div><title>t</title><script charset=utf-8 src=a.js></script>
+```
+
+## prints {"mode":"minify","removeRedundantAttributes":"smart"}: code
 
 ```
 <!doctype html><div title="<meta charset=utf-8>"></div><title>t</title><script charset=utf-8 src=a.js></script>

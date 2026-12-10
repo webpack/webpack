@@ -15,6 +15,14 @@ Program[0,19] sourceType="module"
         key: Identifier[11,16] name="fname"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+[fname];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

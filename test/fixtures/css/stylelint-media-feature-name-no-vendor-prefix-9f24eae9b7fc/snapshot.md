@@ -17,3 +17,10 @@ Stylesheet[0,33]
       value[3]: Number[28,29] value=2 integer value[28,29]
     prelude[2]: Whitespace[30,31] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (device-pixel-ratio: 2) {
+}
+```

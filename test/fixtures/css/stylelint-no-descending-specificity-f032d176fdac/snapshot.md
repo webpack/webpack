@@ -23,6 +23,14 @@ Stylesheet[0,31]
         value[6]: Whitespace[26,27] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+foo: { color: red; };
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

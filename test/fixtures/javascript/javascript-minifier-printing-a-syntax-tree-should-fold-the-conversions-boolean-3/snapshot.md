@@ -90,6 +90,22 @@ Program[0,177] sourceType="module"
         arguments: Identifier[175,176] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a = Boolean(b) ? 1 : 2;
+c = Boolean(b).x;
+d = Boolean(b) + 1;
+e = Boolean(b, c);
+g = Boolean(...b);
+h = Boolean?.(b);
+k = Boolean((b, c));
+Boolean({}.x);
+l = new Boolean(b);
+m = Boolean(b)(1);
+n = Boolean(b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

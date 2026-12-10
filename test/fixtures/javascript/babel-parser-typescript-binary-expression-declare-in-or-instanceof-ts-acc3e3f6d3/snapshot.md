@@ -16,6 +16,12 @@ Program[0,34] sourceType="module"
       right: ObjectExpression[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+declare instanceof declare in {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

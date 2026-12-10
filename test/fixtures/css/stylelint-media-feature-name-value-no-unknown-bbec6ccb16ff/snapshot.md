@@ -17,3 +17,10 @@ Stylesheet[0,42]
       value[3]: Ident[23,38] value="-webkit-pointer"
     prelude[2]: Whitespace[39,40] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (-webkit-hover: -webkit-pointer) {
+}
+```

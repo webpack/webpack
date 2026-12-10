@@ -16,7 +16,7 @@ undefined
 error[12,13]:strict-numeric-escape
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid escape sequence (2:4)

@@ -56,6 +56,17 @@ Program[0,162] sourceType="module"
         arguments: Literal[157,158] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function join(x) {
+const one = value => [ "a", +x, "b" ].join("");
+const none = () => [ "c", +x, "d" ].join("");
+return one(1) + none();
+}
+console.log(join(2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

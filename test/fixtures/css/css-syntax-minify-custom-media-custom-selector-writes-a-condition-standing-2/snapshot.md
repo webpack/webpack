@@ -24,6 +24,12 @@ Stylesheet[0,60]
       value[2]: Dimension[54,58] name="em" value=30 integer name[56,58] value[54,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(a.css) (--m);@custom-media --m (max-width:30em);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,7 +18,7 @@ Document[0,107]
     childNodes[3]: Text[88,103] value="btxt&nope;&"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE d [<!ENTITY e "<b x='1'>t</b>&f;"><!ENTITY f "<i/>"><!ENTITY t "txt">]><d>a&e;b&t;&nope;&#38;</d>

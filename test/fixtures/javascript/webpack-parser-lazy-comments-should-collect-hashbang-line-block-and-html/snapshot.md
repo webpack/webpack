@@ -14,7 +14,7 @@ Program[0,63] sourceType="script"
       init: Literal[50,51] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (3:25)

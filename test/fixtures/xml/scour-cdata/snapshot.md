@@ -18,6 +18,16 @@ Document[0,184]
     childNodes[2]: Text[176,177] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+ <script type="application/ecmascript"><![CDATA[
+  	alert('pb&j');
+ ]]></script>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -34,4 +44,14 @@ Document[0,184]
 <svg xmlns="http://www.w3.org/2000/svg"><script type="application/ecmascript">
   	alert('pb&amp;j');
  </script></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+ <script type="application/ecmascript">
+  	alert('pb&amp;j');
+ </script>
+</svg>
 ```

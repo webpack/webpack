@@ -53,6 +53,12 @@ Program[0,94] sourceType="module"
             arguments[1]: Literal[89,90] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ Math.abs(-(1 + 1)), `ab`.concat(`c`), `a${1}`.concat("b"), Math.max(1.5, 2.5).x, Math.min(-1, 2)() ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

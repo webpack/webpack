@@ -43,6 +43,12 @@ Program[0,82] sourceType="module"
       arguments[8]: Literal[78,80] value=1n raw="1n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn([ 1, 2 ], [ ...a ], {}.x, a?.b, a?.b.c(), new Array(1), this, import.meta.url, 1n);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

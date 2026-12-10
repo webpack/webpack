@@ -31,7 +31,29 @@ Stylesheet[0,30]
 warning[22,23]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.x) {
+a {
+b: c;
+}
+$ {
+ne;
+}
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.x){${ne}a{b:c}}
+```
+
+## prints {"mergeDistantRules":true,"mode":"minify"}: code
 
 ```
 @scope(.x){${ne}a{b:c}}

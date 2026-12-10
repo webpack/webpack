@@ -20,6 +20,14 @@ Program[0,33] sourceType="module"
           alternate: YieldExpression[27,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* f(a, b) {
+return a ? a : yield;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,3 +25,10 @@ Stylesheet[0,46]
       value[3]: Ident[35,42] value="pointer"
     prelude[6]: Whitespace[43,44] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (color: purple) and (hover: pointer) {
+}
+```

@@ -22,7 +22,24 @@ Stylesheet[0,57]
       value: Dimension[53,56] name="px" value=1 integer name[54,56] value[53,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:-webkit-autofill {
+color: blue;
+}a {
+color: #ffffff;
+margin: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a:-webkit-autofill{color:blue}a{color:#fff;margin:1px}
+```
+
+## prints {"environment":{"browsers":["firefox 120"]},"mergeDistantRules":true,"convertApproximateColors":true,"mode":"minify"}: code
 
 ```
 a:-webkit-autofill{color:blue}a{color:#fff;margin:1px}

@@ -22,6 +22,15 @@ Program[0,56] sourceType="module"
           expression: YieldExpression[46,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function*() {
+function f(_ = () => null) {}
+yield;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

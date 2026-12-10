@@ -18,6 +18,16 @@ Stylesheet[0,34]
         value: Ident[28,32] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+@media print {
+user-select: none;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

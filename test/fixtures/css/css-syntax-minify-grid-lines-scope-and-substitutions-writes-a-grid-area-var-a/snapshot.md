@@ -18,7 +18,22 @@ Stylesheet[0,39]
       value: Number[37,38] value=1 integer value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-area: var(--a);
+grid-row-start: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{grid-area:var(--a);grid-row-start:1}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .a{grid-area:var(--a);grid-row-start:1}

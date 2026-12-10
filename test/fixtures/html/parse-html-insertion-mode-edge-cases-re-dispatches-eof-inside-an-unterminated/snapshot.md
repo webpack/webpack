@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[11,11]:eof-in-template
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <template>x</template>

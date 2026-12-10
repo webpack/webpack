@@ -21,12 +21,6 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<pre>keep</pre>
-```
-
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
@@ -65,4 +59,10 @@ Document[0,0]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,17] name="pre" name[1,4] content[5,11] startTag[0,5] endTag[11,17]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<pre>keep</pre>
 ```

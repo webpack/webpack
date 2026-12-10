@@ -15,7 +15,7 @@ Document[0,65]
       childNodes: Element[43,50] name="rule" selfClosing name[44,48] content[50,50] startTag[43,50]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root><script><dependency/></script><style><rule/></style></root>

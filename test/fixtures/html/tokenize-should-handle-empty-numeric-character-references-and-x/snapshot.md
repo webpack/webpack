@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[5,6]:absence-of-digits-in-numeric-character-reference warning[9,10]:absence-of-digits-in-numeric-character-reference
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>&amp;#;&amp;#x;</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

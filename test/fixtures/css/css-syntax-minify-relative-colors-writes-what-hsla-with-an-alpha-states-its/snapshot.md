@@ -25,6 +25,14 @@ Stylesheet[0,37]
         value[10]: Number[32,35] value=0.5 value[32,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: hsla(from #808080 h s l/0.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

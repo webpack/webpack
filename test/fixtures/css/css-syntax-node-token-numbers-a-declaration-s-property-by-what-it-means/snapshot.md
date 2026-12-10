@@ -38,6 +38,26 @@ Stylesheet[0,128]
       value: Number[126,127] value=1 integer value[126,127]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: 1;
+COLOR: 1;
+c\6flor: 1;
+word-wrap: 1;
+overflow-wrap: 1;
+-webkit-transition: 1;
+transition: 1;
+--x: 1;
+\2d-y: 1;
+foo: 1;
+é: 1;
+value: 1;
+gab: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

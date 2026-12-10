@@ -36,7 +36,7 @@ Document[0,257]
       attributes: Attribute[243,249] name="id" value="e" name[243,245] value[247,248]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="a"><circle r="2"/></symbol> 

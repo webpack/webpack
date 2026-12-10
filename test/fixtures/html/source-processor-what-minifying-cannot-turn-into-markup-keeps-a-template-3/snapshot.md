@@ -25,7 +25,7 @@ Document[0,0]
 warning[19,20]:invalid-first-character-of-tag-name
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><p><%= a %> &lt;%= b %&gt;</p><a title="<%= c %> &lt;%= d %&gt;">x</a>

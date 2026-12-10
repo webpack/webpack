@@ -30,6 +30,14 @@ Program[0,67] sourceType="module"
           property: Identifier[63,64] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import a from "b"with{type: "json"};
+let c = `d\n${a}`;
+e?.f();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

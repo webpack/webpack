@@ -21,6 +21,16 @@ Stylesheet[0,52]
         value: Ident[47,50] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports selector(a:nth-of-type(odd)) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

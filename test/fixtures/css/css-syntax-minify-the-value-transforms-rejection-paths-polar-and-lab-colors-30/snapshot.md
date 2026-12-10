@@ -19,6 +19,14 @@ Stylesheet[0,29]
         value[4]: Dimension[22,27] name="deg" value=45 integer name[24,27] value[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: lch(29.2345% 44.2 45deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

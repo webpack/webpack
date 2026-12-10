@@ -14,7 +14,21 @@ Stylesheet[0,12]
       value: Percentage[7,11] value=100 integer value[7,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex: 100%;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{flex:100%}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{flex:100%}

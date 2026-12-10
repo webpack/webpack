@@ -18,6 +18,14 @@ Stylesheet[0,15]
       value: Ident[13,14] value="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+*:::before {
+x: y;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

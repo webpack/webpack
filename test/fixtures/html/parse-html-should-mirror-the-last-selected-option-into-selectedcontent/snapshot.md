@@ -28,6 +28,12 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[33,42]:end-tag-too-early warning[69,69]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<select><button><selectedcontent></selectedcontent></button><option>A</option><option selected>B</option></select>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

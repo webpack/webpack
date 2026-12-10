@@ -17,6 +17,14 @@ Stylesheet[0,28]
         value[2]: Number[21,26] value=1e+300 value[21,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(1e300px*1e300);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

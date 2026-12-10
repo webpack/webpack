@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: AtKeyword[15,23] value="fs10pix" name[16,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size: @fs10pix;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,28]
       value[2]: Percentage[23,27] value=100 integer value[23,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform-origin: 50% 100%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -26,4 +34,10 @@ a{transform-origin:bottom}
 
 ```
 a{-o-transform-origin:50% 100%;transform-origin:50% 100%}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 140"]}}: code
+
+```
+a{transform-origin:bottom}
 ```

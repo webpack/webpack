@@ -22,6 +22,14 @@ Stylesheet[0,22]
       value: Number[20,21] value=1 integer value[20,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is(.s,.s select) {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

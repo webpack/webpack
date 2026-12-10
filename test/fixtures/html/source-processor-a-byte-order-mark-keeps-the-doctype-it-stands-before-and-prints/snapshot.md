@@ -24,16 +24,16 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[1,16]:unexpected-doctype
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-﻿<!doctype html><title>t</title><p>x
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 ﻿<!DOCTYPE html><title>t</title><p>x</p>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+﻿<!doctype html><title>t</title><p>x
 ```
 
 ## prints {"visit":true}: visits

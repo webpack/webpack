@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Ident[17,23] value="BOLDER"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-weight: BOLDER;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

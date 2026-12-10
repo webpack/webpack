@@ -12,6 +12,12 @@ Document[0,29]
     attributes: Attribute[5,22] name="opacity" value="+000.50" name[5,12] value[14,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div opacity="+000.50"></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

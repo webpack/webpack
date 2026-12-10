@@ -23,6 +23,15 @@ Stylesheet[0,62]
         value[6]: Dimension[57,60] name="em" value=2 integer name[58,60] value[57,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: red;
+background: linear-gradient(red 1px,blue 2em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

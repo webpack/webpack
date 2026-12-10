@@ -19,6 +19,15 @@ Program[0,43] sourceType="module"
     expression: Identifier[37,41] name="kept"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+foo();
+})();
+kept;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

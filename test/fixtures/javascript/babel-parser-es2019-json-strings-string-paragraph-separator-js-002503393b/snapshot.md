@@ -12,7 +12,7 @@ Program[0,107] sourceType="module"
     expression: Literal[1,15] value="before after" raw="\"before after\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "before\u2029after";

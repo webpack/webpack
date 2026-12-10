@@ -90,6 +90,30 @@ Program[0,324] sourceType="module"
           argument: Literal[321,322] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+typeof a === "string" && typeof b !== typeof c && a === "s" && "s" === typeof a && "a" !== "b" && typeof a === "s";
+o["key"];
+o?.["if"];
+o["a-b"];
+x = 1["k"];
+o["k"];
+o[1];
+function f() {
+return void 0;
+}
+function g() {
+return undefined;
+}
+function h() {
+return void x();
+}
+function k() {
+return void 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

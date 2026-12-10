@@ -18,6 +18,14 @@ Stylesheet[0,18]
       value[4]: Ident[16,17] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-area: a/c/b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

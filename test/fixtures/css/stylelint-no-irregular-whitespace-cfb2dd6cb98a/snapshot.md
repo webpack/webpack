@@ -16,3 +16,10 @@ Stylesheet[0,28]
       value[2]: String[18,24] value="test" value[19,23]
     prelude[2]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[attr="test"] {
+}
+```

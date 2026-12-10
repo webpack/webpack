@@ -19,6 +19,14 @@ Stylesheet[0,18]
         value[4]: Number[15,16] value=2 integer value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: calc(50% * 2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

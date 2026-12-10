@@ -22,7 +22,7 @@ Program[0,26] sourceType="module"
 warning[18,21]:unexpected-reserved-word warning[18,21]:strict-eval-arguments-binding
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'let' is reserved (1:18)

@@ -31,7 +31,7 @@ Program[0,107] sourceType="module"
 warning[57,59]:var-redeclaration
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'as' has already been declared (3:15)

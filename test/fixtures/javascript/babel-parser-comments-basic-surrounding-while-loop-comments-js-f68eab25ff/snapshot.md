@@ -19,6 +19,15 @@ Program[0,69] sourceType="module"
           id: Identifier[61,65] name="each"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+while (true) {}
+var each;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

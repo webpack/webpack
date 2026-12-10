@@ -13,6 +13,12 @@ Program[0,36] sourceType="module"
     source: Literal[23,34] value="Confucius" raw="\"Confucius\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export * as "忠恕。" from "Confucius";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

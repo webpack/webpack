@@ -134,6 +134,46 @@ Program[0,738] sourceType="module"
       arguments[1]: Identifier[730,735] name="outer"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function set(value) {
+var a;
+return a = value(), a;
+}
+console.log(set(function() {
+return "PASS";
+}));
+function zero() {
+let a;
+return a = 0, a;
+}
+console.log(zero());
+var read;
+function kept() {
+var a = 1;
+read = function() {
+return a;
+};
+return a = 2, a;
+}
+console.log(kept(), read());
+function settled() {
+var a;
+try {
+return a = "set", a;
+} finally {
+console.log(a);
+}
+}
+console.log(settled());
+var outer;
+function global() {
+return outer = 4, outer;
+}
+console.log(global(), outer);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

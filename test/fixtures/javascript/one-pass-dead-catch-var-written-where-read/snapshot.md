@@ -45,6 +45,22 @@ Program[0,149] sourceType="module"
       arguments: Identifier[145,146] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var c = 0;
+var list = [ 1 ];
+(function() {
+try {} catch (error) {
+var value;
+}
+switch (0) {
+case value = list[0]:
+}
+})();
+console.log(c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

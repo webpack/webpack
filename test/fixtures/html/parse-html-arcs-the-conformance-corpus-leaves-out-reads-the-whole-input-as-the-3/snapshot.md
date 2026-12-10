@@ -33,3 +33,9 @@ Document[0,0]
 ```
 warning[16,16]:expected-named-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!--<b>-->
+```

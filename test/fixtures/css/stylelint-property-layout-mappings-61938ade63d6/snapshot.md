@@ -15,6 +15,14 @@ Stylesheet[0,37]
       value: Ident[17,34] value="padding-block-end"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+will-change: padding-block-end;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

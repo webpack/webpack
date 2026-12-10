@@ -18,6 +18,14 @@ Stylesheet[0,44]
       value: Ident[40,43] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[a='b'i] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

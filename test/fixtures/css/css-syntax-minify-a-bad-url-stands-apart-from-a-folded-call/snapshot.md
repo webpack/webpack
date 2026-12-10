@@ -25,6 +25,14 @@ Stylesheet[0,86]
       value[8]: Number[84,85] value=0 integer value[84,85]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin: calc(1px)url(a b}body{display:none) 0 calc(1px)url(a b}body{display:none) 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

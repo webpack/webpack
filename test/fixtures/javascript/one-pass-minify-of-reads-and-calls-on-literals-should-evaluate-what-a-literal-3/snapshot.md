@@ -60,6 +60,16 @@ Program[0,129] sourceType="module"
         arguments[4]: Literal[126,127] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g() {
+return 1;
+}
+var f = console.log;
+f([][-1], void 0, void 0, void 0, "b", void 0), f([ g(), 1 ]["01"], "ab".x, [ 1, 2 ].foo, [ 1, 2 ][NaN], 2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

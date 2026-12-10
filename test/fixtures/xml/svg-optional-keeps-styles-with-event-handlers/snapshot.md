@@ -17,7 +17,7 @@ Document[0,105]
       attributes[1]: Attribute[83,96] name="onclick" value="f()" name[83,90] value[92,95]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style><rect class="a" onclick="f()"/></svg>

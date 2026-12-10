@@ -18,3 +18,10 @@ Stylesheet[0,30]
     prelude[6]: Ident[26,27] value="a"
     prelude[7]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo :-webkit-full-screen a {
+}
+```

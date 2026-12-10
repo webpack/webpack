@@ -30,7 +30,22 @@ Stylesheet[0,55]
         value[8]: Ident[52,53] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #8f5305;
+color: rgb(from oklab(.5 .05 .1) r g b);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#8f5305;color:rgb(from oklab(.5 .05 .1) r g b)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
 a{color:#8f5305;color:rgb(from oklab(.5 .05 .1) r g b)}

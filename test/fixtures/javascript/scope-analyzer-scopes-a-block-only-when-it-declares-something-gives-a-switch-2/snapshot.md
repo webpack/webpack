@@ -16,6 +16,15 @@ Program[0,25] sourceType="module"
         expression: Identifier[21,22] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (x) {
+case 1:
+y;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

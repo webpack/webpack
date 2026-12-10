@@ -20,14 +20,14 @@ Document[0,0]
 warning[0,13]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a.png 480w 2x
-```
-
 ## parses {"entry":"parseSrcset"}: answer
 
 ```
 throws: Invalid srcset descriptor found in 'a.png 480w 2x' at '2x'
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+a.png 480w 2x
 ```

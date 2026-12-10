@@ -17,6 +17,13 @@ Program[0,36] sourceType="module"
       body: Identifier[28,33] name="first"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+() => value;
+first => first;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

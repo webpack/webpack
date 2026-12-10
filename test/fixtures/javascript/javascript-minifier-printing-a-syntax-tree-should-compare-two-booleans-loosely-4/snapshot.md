@@ -22,7 +22,21 @@ Program[0,33] sourceType="module"
             right: Identifier[30,31] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ !x === y ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(x,y,g){return[!x===y]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(x,y,g){return[!x===y]}

@@ -15,6 +15,14 @@ Stylesheet[0,76]
         value: String[17,74] value="data:image/svg+xml,%3csvg%20fill=%27red%27%3e%3c/svg%3e" value[18,73]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url("data:image/svg+xml,%3csvg%20fill=%27red%27%3e%3c/svg%3e");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

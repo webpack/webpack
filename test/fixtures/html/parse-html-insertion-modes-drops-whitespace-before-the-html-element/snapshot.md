@@ -14,6 +14,12 @@ Document[0,0]
     childNodes[1]: Element[0,0] name="body"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

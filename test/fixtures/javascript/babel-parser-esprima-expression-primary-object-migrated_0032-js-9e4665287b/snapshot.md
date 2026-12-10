@@ -23,6 +23,13 @@ Program[0,43] sourceType="module"
             body: BlockStatement[39,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+var x = {i: 42, get i() {}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

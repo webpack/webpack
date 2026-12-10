@@ -61,6 +61,32 @@ Program[0,197] sourceType="module"
           id: Identifier[192,193] name="n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+a;
+}
+{
+let b;
+b;
+}
+function f(c, d) {
+return c + d;
+}
+(function g(h) {
+return h;
+});
+(async function() {});
+(async function i() {});
+async j => j;
+({k: 1, l: l});
+switch (m) {
+case 1:
+let n;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

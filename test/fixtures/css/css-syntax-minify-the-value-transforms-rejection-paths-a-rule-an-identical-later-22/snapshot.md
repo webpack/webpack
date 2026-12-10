@@ -26,6 +26,20 @@ Stylesheet[0,38]
         value: Number[35,36] value=1 integer value[35,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+.x {
+c: 1;
+}
+}@media all {
+.x {
+c: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

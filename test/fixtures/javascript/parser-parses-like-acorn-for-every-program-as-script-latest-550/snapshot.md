@@ -21,6 +21,15 @@ Program[0,40] sourceType="module"
             label: Identifier[36,37] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a: b: while (1) {
+break a;
+continue b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

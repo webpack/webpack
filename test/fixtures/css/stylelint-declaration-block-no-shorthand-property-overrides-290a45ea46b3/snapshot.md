@@ -17,6 +17,15 @@ Stylesheet[0,46]
       value: Ident[37,43] value="hidden"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+overflow: auto;
+overflow-inline: hidden;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

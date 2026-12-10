@@ -13,6 +13,12 @@ Document[0,54]
     childNodes: Text[47,50] value="AB�"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE r [<!ENTITY e "&#65;&#x42;&#1;">]><r>&e;</r>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,7 +25,21 @@ Program[0,52] sourceType="module"
               arguments: Literal[48,49] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(Boolean, Number) {
+a = [ Boolean(b), Number(1) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(Boolean,Number){a=[Boolean(b),Number(1)]}
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
 function f(Boolean,Number){a=[Boolean(b),Number(1)]}

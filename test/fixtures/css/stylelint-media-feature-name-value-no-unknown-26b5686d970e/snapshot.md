@@ -17,3 +17,10 @@ Stylesheet[0,34]
       value[3]: Ident[21,30] value="--bar-baz"
     prelude[2]: Whitespace[31,32] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (color-gamut: --bar-baz) {
+}
+```

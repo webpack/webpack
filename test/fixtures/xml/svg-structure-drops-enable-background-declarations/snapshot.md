@@ -26,7 +26,7 @@ Document[0,273]
     childNodes[4]: Text[265,266] value="\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100;">

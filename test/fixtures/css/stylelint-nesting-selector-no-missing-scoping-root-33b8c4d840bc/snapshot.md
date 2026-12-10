@@ -17,6 +17,15 @@ Stylesheet[0,23]
       prelude[1]: Whitespace[18,19] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@--bar-baz qux {
+& {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

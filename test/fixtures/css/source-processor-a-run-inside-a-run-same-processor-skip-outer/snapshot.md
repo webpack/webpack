@@ -23,6 +23,18 @@ Stylesheet[0,102]
       value: Number[99,100] value=0 integer value[99,100]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+}b {
+background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>");
+}c {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,3 +24,10 @@ Stylesheet[0,36]
       value[10]: Dimension[27,32] name="rem" value=50 integer name[29,32] value[27,29]
     prelude[2]: Whitespace[33,34] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (30rem <= height <= 50rem) {
+}
+```

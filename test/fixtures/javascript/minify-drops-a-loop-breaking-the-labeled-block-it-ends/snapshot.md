@@ -94,6 +94,40 @@ Program[0,418] sourceType="module"
       callee: Identifier[406,414] name="declared"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function ended() {
+block: {
+for (;;) break block;
+}
+console.log("ended");
+}
+function kept() {
+block: {
+for (;;) break block;
+console.log("skipped");
+}
+console.log("kept");
+}
+function joined() {
+block: {
+console.log("first");
+for (;;) break block;
+}
+}
+function declared() {
+block: {
+for (var i = console.log("declared"); ;) break block;
+}
+return [ i, i ];
+}
+ended();
+kept();
+joined();
+declared();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -62,6 +62,24 @@ Program[0,152] sourceType="module"
             arguments: Literal[149,150] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function t(r) {
+return function(y) {
+let a = function(x) {
+if (x) return 7;
+r(x);
+}(y);
+let c = new function(x) {
+if (x) return {b: 9};
+this.b = 0;
+}(y);
+return [ a, c ];
+}(1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

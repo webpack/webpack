@@ -14,7 +14,21 @@ Stylesheet[0,15]
       value: Ident[9,14] value="WHITE"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+\2d -x: WHITE;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:WHITE}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{--x:WHITE}

@@ -21,12 +21,6 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag error[17,17]:eof-in-cdata warning[17,17]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<svg>abc</svg>
-```
-
 ## parses {"entry":"tokenize","options":{"isForeign":true},"visit":true}: tokens
 
 ```
@@ -37,4 +31,10 @@ open[0,5|1,4] error[17,17]:eof-in-cdata comment[5,17|14,17|5,14]<![CDATA[ end=17
 
 ```
 isForeign=true
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<svg>abc</svg>
 ```

@@ -57,6 +57,15 @@ Program[0,201] sourceType="module"
       alternate: Identifier[198,199] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? (x, x) : c => d;
+a ? async(x, x) : c => {};
+a ? b ? async(x, x) : c => d : e;
+o ? {y: a ? (x, x) : c => d} : e;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

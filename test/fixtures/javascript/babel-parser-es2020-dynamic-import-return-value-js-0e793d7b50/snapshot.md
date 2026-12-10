@@ -15,6 +15,12 @@ Program[0,40] sourceType="module"
         source: Literal[28,37] value="test.js" raw="'test.js'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const importResult = import("test.js");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

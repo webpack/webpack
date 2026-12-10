@@ -25,6 +25,15 @@ Program[0,29] sourceType="module"
           arguments: Identifier[26,27] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x) {
+x = x >>> g();
+h(x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

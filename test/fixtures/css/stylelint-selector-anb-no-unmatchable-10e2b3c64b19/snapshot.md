@@ -15,3 +15,10 @@ Stylesheet[0,18]
       value: Dimension[12,14] name="n" value=0 integer name[13,14] value[12,13]
     prelude[3]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:nth-child(0n) {
+}
+```

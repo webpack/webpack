@@ -21,6 +21,14 @@ Stylesheet[0,41]
         value[4]: Dimension[34,39] name="rad" value=0.5 name[36,39] value[34,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-style: oblique calc(.5rad + .5rad);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

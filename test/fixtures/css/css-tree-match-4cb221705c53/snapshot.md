@@ -17,6 +17,14 @@ Stylesheet[0,17]
       value[3]: Number[11,16] value=26 integer value[11,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: u+0025/**/-+0026;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

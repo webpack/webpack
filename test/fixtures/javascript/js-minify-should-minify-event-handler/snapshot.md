@@ -27,6 +27,16 @@ Program[0,70] sourceType="module"
           arguments: Literal[62,66] value="no" raw="\"no\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (window.x) {
+console.log("clicked", event);
+} else {
+alert("no");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

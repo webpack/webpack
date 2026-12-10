@@ -29,6 +29,15 @@ Program[0,51] sourceType="module"
       arguments: Literal[49,50] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function(NaN) {
+eval("");
+console.log(1 * "a", NaN);
+})(5);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

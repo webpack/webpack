@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,34]:expected-doctype-but-got-start-tag warning[34,34]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div contenteditable="ZzCustomZz"></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

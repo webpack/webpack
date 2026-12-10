@@ -24,6 +24,15 @@ Program[0,116] sourceType="module"
       source: Literal[105,114] value="./dd.js" raw="'./dd.js'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import source s from "./s.js";
+import defer * as d from "./d.js";
+import.source("./ds.js");
+import.defer("./dd.js");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

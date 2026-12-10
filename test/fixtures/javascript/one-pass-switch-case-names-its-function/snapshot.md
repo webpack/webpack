@@ -111,6 +111,53 @@ Program[0,778] sourceType="module"
       arguments[1]: Identifier[772,775] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+var log = [];
+function known() {
+let value = 1;
+switch (value) {
+case value:
+async function value() {}
+}
+return value;
+}
+function fallback() {
+switch (1) {
+case named:
+function named() {}
+log.push("named");
+break;
+default:
+log.push("default");
+}
+}
+function later() {
+switch (2) {
+case named:
+function named() {}
+break;
+case 2:
+log.push("two");
+}
+}
+function read() {
+switch (1) {
+case named:
+function named() {}
+break;
+default:
+log.push(typeof named);
+}
+}
+fallback();
+later();
+read();
+console.log(known(), log);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

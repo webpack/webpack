@@ -32,6 +32,14 @@ Program[0,61] sourceType="module"
             alternate: Literal[57,58] value=4 raw="4"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+g(1 || -a ? 1 : 2, 1 || Math.PI ? 3 : 4);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

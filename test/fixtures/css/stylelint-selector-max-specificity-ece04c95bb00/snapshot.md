@@ -17,3 +17,10 @@ Stylesheet[0,13]
       value[1]: Ident[8,9] value="b"
     prelude[4]: Whitespace[10,11] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.a:not(.b) {
+}
+```

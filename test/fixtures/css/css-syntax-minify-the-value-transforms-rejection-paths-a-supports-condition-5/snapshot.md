@@ -26,6 +26,12 @@ Stylesheet[0,61]
           value[6]: Whitespace[56,57] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(a.css) SUPPORTS(selector(a:NTH-CHILD( 2n + 1 )));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -32,6 +32,12 @@ Program[0,51] sourceType="module"
         property: Literal[44,47] value=1.5 raw="1.5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log([ 1, , 2 ][1], [ 1, 2 ][-2], [ 1, 2 ][1.5]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

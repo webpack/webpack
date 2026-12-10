@@ -39,6 +39,16 @@ Program[0,69] sourceType="module"
         arguments[1]: Literal[66,67] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g(a, b) {
+var r = a + b;
+return [ r ][0].toFixed(1);
+}
+console.log(g(1, 2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

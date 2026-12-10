@@ -17,6 +17,15 @@ Stylesheet[0,80]
         value: String[42,76] value="https://www.example.com/file.jpg" value[43,75]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-family: 'foo';
+src: url('https://www.example.com/file.jpg');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Stylesheet[0,22]
         value[4]: Dimension[17,20] name="mm" value=5 integer name[18,20] value[17,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(2.5cm + 5mm);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,16]
       value[1]: Dimension[5,15] name="F00-0FFF" value=0 integer name[7,15] value[5,7]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: U+0F00-0FFF;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

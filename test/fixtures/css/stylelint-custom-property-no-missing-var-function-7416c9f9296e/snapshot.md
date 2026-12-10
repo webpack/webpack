@@ -22,6 +22,15 @@ Stylesheet[0,51]
         value[2]: Ident[41,47] value="bottom"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+}a {
+top: anchor(--foo bottom);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

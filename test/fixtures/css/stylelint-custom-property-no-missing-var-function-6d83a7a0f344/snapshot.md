@@ -15,6 +15,14 @@ Stylesheet[0,28]
       value: Ident[20,25] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+timeline-scope: --foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

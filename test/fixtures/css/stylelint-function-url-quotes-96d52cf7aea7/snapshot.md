@@ -16,6 +16,12 @@ Stylesheet[0,25]
       value[2]: Whitespace[22,23] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url( 'foo.css' );
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

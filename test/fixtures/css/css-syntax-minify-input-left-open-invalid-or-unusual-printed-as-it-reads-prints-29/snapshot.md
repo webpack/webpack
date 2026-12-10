@@ -21,7 +21,25 @@ Stylesheet[0,45]
       value: Ident[43,44] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+a {
+width: 3px;
+}
+}/*! banner */a {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media print{a{width:3px}}/*! banner */a{b:c}
+```
+
+## prints {"mergeDistantRules":true,"mode":"minify"}: code
 
 ```
 @media print{a{width:3px}}/*! banner */a{b:c}

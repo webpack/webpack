@@ -13,7 +13,7 @@ Program[0,28] sourceType="module"
       argument: Identifier[21,26] name="using"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 export default await using;

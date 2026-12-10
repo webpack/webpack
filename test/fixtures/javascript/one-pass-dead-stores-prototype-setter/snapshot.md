@@ -60,6 +60,19 @@ Program[0,308] sourceType="module"
         property: Identifier[305,306] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var hits = 0;
+Object.defineProperty(Object.prototype, "x", {set() {
+hits++;
+}, configurable: true});
+({}).x = 1;
+(function() {}).x = 2;
+console.log(hits);
+delete Object.prototype.x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

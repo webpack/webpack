@@ -26,6 +26,14 @@ Stylesheet[0,47]
       value[11]: Ident[40,44] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: foo 0.8s ease, bar 30ms ease;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

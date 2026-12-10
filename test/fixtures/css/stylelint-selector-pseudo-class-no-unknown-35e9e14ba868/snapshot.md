@@ -28,3 +28,10 @@ Stylesheet[0,61]
           value: Number[53,54] value=6 integer value[53,54]
     prelude[7]: Whitespace[57,58] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+div.sidebar:has(*:nth-child(5)):not(:has(*:nth-child(6))) {
+}
+```

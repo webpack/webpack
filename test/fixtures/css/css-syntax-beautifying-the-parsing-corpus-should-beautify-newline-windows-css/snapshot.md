@@ -35,13 +35,6 @@ Stylesheet[0,174]
         value: String[168,170] value[169,169]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a:before{content:"A really long \
-awesome string";color:#0f0;a24:\123456  B;test:url(./img.png);test:url()}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -62,4 +55,11 @@ test: url(
 test: url("");
 test: url('');
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a:before{content:"A really long \
+awesome string";color:#0f0;a24:\123456  B;test:url(./img.png);test:url()}
 ```

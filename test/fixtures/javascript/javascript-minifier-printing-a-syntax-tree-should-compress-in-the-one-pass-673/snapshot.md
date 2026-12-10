@@ -61,6 +61,16 @@ Program[0,151] sourceType="module"
           arguments: Literal[146,149] value="b" raw="\"b\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.setPrototypeOf(Number.prototype, p);
+g(Math, [ String ], {a: Number});
+Object.keys(Math);
+Object[k](Math);
+x = [ Math.abs(-1), 1..toFixed(1), "a".concat("b") ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

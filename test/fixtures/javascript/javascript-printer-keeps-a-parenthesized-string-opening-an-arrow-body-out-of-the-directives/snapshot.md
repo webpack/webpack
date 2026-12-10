@@ -38,7 +38,30 @@ Program[0,130] sourceType="module"
               right: Literal[121,122] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+;"use strict";
+return this;
+})();
+(async () => {
+;"use strict";
+x = 1;
+})();
+(() => {
+"use strict";
+x = 1;
+})();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(()=>{;"use strict";return this})();(async()=>{;"use strict";x=1})();(()=>{"use strict";x=1})();
+```
+
+## prints {"mode":"print"}: code
 
 ```
 (()=>{;"use strict";return this})();(async()=>{;"use strict";x=1})();(()=>{"use strict";x=1})();

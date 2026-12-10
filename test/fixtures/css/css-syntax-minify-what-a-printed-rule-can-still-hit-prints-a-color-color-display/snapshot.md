@@ -30,6 +30,15 @@ Stylesheet[0,67]
         value[6]: Number[64,65] value=0 integer value[64,65]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color(display-p3 1 0 0);
+background: color(display-p3 0 1 0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

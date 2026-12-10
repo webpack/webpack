@@ -21,7 +21,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[13,23]:unexpected-start-tag-out-of-my-head warning[23,23]:eof-in-template
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <head><template></template></head>

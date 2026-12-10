@@ -22,6 +22,18 @@ Stylesheet[0,98]
         value: Ident[88,93] value="white"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media {
+--custom-property: orange;
+.foo {
+--custom-property: black;
+--custom-property: white;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

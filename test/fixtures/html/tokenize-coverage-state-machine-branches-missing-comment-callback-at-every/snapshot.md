@@ -19,3 +19,9 @@ Document[0,0]
 ```
 warning[4,5]:abrupt-closing-of-empty-comment warning[5,5]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!-->
+```

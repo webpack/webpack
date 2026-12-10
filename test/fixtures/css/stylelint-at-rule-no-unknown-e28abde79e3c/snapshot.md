@@ -20,6 +20,16 @@ Stylesheet[0,89]
       value: String[83,86] value=" " value[84,85]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@counter-style winners-list {
+system: fixed;
+symbols: url(gold-medal.svg);
+suffix: " ";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

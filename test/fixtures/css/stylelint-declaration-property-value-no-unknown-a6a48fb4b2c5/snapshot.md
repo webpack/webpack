@@ -23,6 +23,15 @@ Stylesheet[0,42]
         value[4]: Number[37,38] value=2 integer value[37,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--foo: 2;
+top: calc(var(--foo) * 2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,14 @@ Stylesheet[0,51]
       value[6]: Ident[43,48] value="Arial"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: 'Arial', "Lucida Grande", Arial;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

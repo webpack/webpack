@@ -21,6 +21,12 @@ Document[0,0]
 warning[21,27]:unexpected-start-tag warning[27,27]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><form></form>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,15 @@ Stylesheet[0,58]
       value: Ident[53,56] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+}@import u\72 l(a{b);@namespace "urn:x";div {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

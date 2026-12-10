@@ -75,6 +75,19 @@ Program[0,350] sourceType="module"
             value: Literal[339,344] value="xyz" raw="\"xyz\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var split = "a,b".split(",")[1].length;
+var character = "abc"[0].length;
+var nested = "abc"[1][0];
+var picked = [ [ "ab" ] ][0][0].length;
+function kept(object) {
+return object.name.length;
+}
+console.log(split, character, nested, picked, kept({name: "xyz"}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

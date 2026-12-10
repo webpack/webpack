@@ -56,6 +56,21 @@ Program[0,119] sourceType="module"
     expression: Literal[113,117] raw="/=/g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+() => {};
+/=/;
+a ? b : c => {};
+/=/;
+a ? b : c ? d : e => {};
+/=/;
+a ? b : x = () => {};
+/=/;
+a ? b : x ??= () => {};
+/=/g;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

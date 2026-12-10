@@ -14,6 +14,12 @@ Program[0,13] sourceType="module"
       init: Literal[8,13] value=1000 raw="1_000"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 1e3;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

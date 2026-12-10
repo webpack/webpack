@@ -17,6 +17,16 @@ Program[0,32] sourceType="module"
           test: Literal[28,29] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+switch (d) {
+case 1:
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

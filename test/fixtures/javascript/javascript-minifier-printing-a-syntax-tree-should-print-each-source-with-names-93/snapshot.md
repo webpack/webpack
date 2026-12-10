@@ -14,6 +14,12 @@ Program[0,36] sourceType="module"
       body: BlockStatement[34,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default async function h() {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -49,4 +55,10 @@ export default async function n(){}
 
 ```
 export default async function n(){}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
+
+```
+export default async function h(){}
 ```

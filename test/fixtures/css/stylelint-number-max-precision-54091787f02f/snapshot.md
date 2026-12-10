@@ -22,6 +22,14 @@ Stylesheet[0,54]
         value[4]: Ident[47,50] value="jpg"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(1.123.jpg) url("foo" 1.123.jpg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

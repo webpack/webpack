@@ -27,6 +27,16 @@ Program[0,84] sourceType="module"
           body: BlockStatement[80,82]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+constructor() {}
+static constructor() {}
+async* [Symbol.iterator]() {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

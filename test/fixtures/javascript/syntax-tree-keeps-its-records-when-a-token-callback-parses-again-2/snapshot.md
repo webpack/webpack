@@ -34,6 +34,18 @@ Program[0,71] sourceType="module"
               body: BlockStatement[64,66]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function inner(b, c) {
+({r: 1, s() {}});
+class D {
+g=2;
+h() {}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

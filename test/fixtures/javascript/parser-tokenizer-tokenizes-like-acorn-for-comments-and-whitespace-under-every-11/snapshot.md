@@ -12,7 +12,7 @@ Program[0,21] sourceType="module"
     expression: Identifier[20,21] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 #!/usr/bin/env node

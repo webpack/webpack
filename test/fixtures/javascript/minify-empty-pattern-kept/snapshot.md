@@ -14,7 +14,19 @@ Program[0,12] sourceType="module"
       init: Identifier[9,10] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var [] = x;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var[]=x;
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 var[]=x;

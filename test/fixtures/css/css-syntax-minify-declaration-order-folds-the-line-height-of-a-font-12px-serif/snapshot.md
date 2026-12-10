@@ -18,7 +18,22 @@ Stylesheet[0,36]
       value: Dimension[30,35] name="em" value=1.5 name[33,35] value[30,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 12px serif;
+line-height: 1.5em;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:12px/1.5em serif}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:12px/1.5em serif}

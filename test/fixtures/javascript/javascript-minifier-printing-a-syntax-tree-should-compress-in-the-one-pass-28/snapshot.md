@@ -53,6 +53,23 @@ Program[0,182] sourceType="module"
           callee: Identifier[177,178] name="o"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+g(typeof a !== "undefined", "undefined" == typeof b, typeof d != "object");
+do {
+e();
+} while (a);
+function f(e) {
+let o = new Set(e);
+return o;
+}
+function k() {
+let o = new X;
+return o();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

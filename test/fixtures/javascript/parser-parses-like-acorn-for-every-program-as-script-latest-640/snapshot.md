@@ -14,6 +14,12 @@ Program[0,17] sourceType="module"
       right: Literal[4,16] value="\r\t\b\u000b\f" raw="'\\r\\t\\b\\v\\f'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = "\r\t\b\v\f";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

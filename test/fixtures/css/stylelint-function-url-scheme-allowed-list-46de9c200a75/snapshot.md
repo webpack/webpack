@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: Url[16,22] value=":" value[20,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(:);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

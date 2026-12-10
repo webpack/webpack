@@ -52,6 +52,15 @@ Program[0,130] sourceType="module"
             argument: Literal[128,129] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f(s) {
+return [ "a", "b" ].join(s);
+}
+export const k = Object.keys({b: 1, 4294967295: 2, 4294967294: 3}), j = [ 1, void 0 ].join(void 0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

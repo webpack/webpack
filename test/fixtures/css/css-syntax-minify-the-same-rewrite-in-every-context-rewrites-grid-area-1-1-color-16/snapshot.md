@@ -25,7 +25,25 @@ Stylesheet[0,53]
         value: Number[50,51] value=2 integer value[50,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+grid-area: 1/1;
+color: red;
+grid-row-start: 2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{color:red;grid-area:2/1}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{color:red;grid-area:2/1}}

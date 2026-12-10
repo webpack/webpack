@@ -53,6 +53,17 @@ Program[0,208] sourceType="module"
           arguments: Literal[201,205] value=true raw="true"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const url = import.meta.url;
+export function load(flag) {
+if (!flag) return null;
+return import("./dep.js").then(mod => mod.default || mod.named);
+}
+export const ready = Promise.resolve(true);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

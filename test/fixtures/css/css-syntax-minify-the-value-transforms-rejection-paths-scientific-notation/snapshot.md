@@ -14,6 +14,14 @@ Stylesheet[0,18]
       value: Number[14,17] value=400 value[14,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-weight: 4e2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -31,6 +31,22 @@ Stylesheet[0,105]
         value: Ident[100,103] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+::-webkit-input-placeholder {
+color: red;
+}
+::-moz-placeholder {
+color: red;
+}
+::placeholder {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

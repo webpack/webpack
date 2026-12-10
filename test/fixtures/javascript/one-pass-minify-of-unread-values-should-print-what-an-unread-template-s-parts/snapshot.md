@@ -20,6 +20,12 @@ Program[0,21] sourceType="module"
       expressions[1]: Identifier[18,19] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+`stuff ${x ? 1 : 2} ${y}`;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

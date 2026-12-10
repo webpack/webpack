@@ -19,7 +19,7 @@ Document[0,160]
         attributes[4]: Attribute[134,148] name="additive" value="sum" name[134,142] value[144,147]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg><g transform="translate(5 0) scale(2 2) rotate(30 0 0)"><animateTransform attributeName="transform" type="scale" by="3" dur="2s" additive="sum"/></g></svg>

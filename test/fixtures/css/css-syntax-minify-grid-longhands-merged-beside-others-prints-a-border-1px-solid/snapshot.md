@@ -20,6 +20,16 @@ Stylesheet[0,50]
       value: Dimension[46,49] name="px" value=2 integer name[47,49] value[46,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border: 1px solid;
+color: red;
+border-top-width: 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

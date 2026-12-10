@@ -40,6 +40,15 @@ Program[0,104] sourceType="module"
             property: Identifier[96,102] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
+return [ b, arguments.length ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

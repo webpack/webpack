@@ -18,6 +18,15 @@ Program[0,46] sourceType="module"
     expression: Literal[32,46] raw="/(?<\\u{61}>.)/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/(?<=a)b/;
+/(?<n>x)/;
+/\p{L}/u;
+/(?<\u{61}>.)/;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

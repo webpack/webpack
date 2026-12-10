@@ -12,3 +12,10 @@ Stylesheet[0,9]
     prelude[0]: Ident[0,6] value="HGrOuP"
     prelude[1]: Whitespace[6,7] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+HGrOuP {
+}
+```

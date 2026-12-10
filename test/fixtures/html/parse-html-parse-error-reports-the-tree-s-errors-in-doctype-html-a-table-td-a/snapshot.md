@@ -29,6 +29,12 @@ Document[0,0]
 warning[25,29]:unexpected-cell-in-table-body warning[47,50]:unexpected-start-tag-implies-end-tag warning[50,55]:unexpected-cell-end-tag warning[55,58]:unexpected-start-tag-implies-table-voodoo warning[55,58]:unexpected-start-tag-implies-end-tag warning[55,58]:adoption-agency-4.4
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><a><table><td><a><table></table><a></tr><a></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

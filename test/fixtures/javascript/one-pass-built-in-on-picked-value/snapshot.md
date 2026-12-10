@@ -122,6 +122,19 @@ Program[0,538] sourceType="module"
       arguments[1]: Identifier[532,535] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log({text: "abc"}.text.slice(1), {count: 42}.count.toString());
+console.log({text: "x"}.text.toUpperCase(), {a: 1, a: 2}.a.toFixed(1));
+var log = [];
+console.log({text: "x", other: log.push(1)}.text.repeat(2));
+console.log({get text() {
+return "y";
+}}.text.toUpperCase());
+console.log({text: "ab"}.text.repeat(50).length, log);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

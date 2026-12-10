@@ -18,6 +18,13 @@ Stylesheet[7,14]
 error[14,14]:eof-in-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+}
+```
+
 ## prints {"visit":{"types":["QualifiedRule","Comment"],"fields":["value"],"exit":false}}: visits
 
 ```

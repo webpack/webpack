@@ -17,6 +17,14 @@ Stylesheet[0,23]
       value[2]: String[14,20] value="ruby" value[15,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 1em "ruby";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

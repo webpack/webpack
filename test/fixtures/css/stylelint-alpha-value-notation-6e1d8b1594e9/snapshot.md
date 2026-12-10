@@ -15,6 +15,14 @@ Stylesheet[0,35]
       value: Percentage[30,33] value=50 integer value[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+feDropShadow {
+flood-opacity: 50%;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

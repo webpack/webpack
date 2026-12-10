@@ -25,6 +25,14 @@ Stylesheet[0,46]
         value[10]: Ident[40,44] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in hsl longer arc,red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

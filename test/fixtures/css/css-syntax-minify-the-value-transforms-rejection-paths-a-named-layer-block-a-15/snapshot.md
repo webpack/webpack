@@ -41,6 +41,26 @@ Stylesheet[0,102]
         value: Dimension[97,100] name="px" value=2 integer name[98,100] value[97,98]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer base.support {
+.a {
+top: 0;
+}
+}@layer base {
+@layer support {
+.b {
+top: 1px;
+}
+}
+}@layer base.support {
+.c {
+top: 2px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,13 @@ Program[0,17] sourceType="module"
       arguments: Literal[13,14] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+call(1);
+run(2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

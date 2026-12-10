@@ -15,6 +15,12 @@ Program[0,13] sourceType="module"
       arguments[1]: Identifier[9,12] name="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+foo(bar, baz);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

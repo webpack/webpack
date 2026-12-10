@@ -46,6 +46,19 @@ Program[0,182] sourceType="module"
                 arguments: Literal[162,170] value="second" raw="\"second\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[ {3: function() {
+console.log("called", typeof globalThis);
+}()} ];
+[ function() {
+console.log("first");
+}(), function() {
+console.log("second");
+}() ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,3 +19,9 @@ Document[0,0]
 ```
 error[25,25]:eof-in-comment warning[25,25]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!-- <meta charset=utf-8>-->
+```

@@ -20,6 +20,12 @@ Program[0,22] sourceType="module"
       init: Identifier[20,21] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const {a, b: c} = x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

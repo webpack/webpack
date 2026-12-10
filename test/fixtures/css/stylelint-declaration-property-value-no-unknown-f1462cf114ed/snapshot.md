@@ -21,6 +21,14 @@ Stylesheet[0,35]
         value[4]: Number[30,31] value=2 integer value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+height: calc(var(--foo) * 2);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

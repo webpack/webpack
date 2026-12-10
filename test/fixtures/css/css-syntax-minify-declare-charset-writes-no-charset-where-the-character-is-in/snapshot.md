@@ -14,7 +14,21 @@ Stylesheet[0,18]
       value: String[10,17] value="" value[11,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: "\e900";
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{content:"\e900"}
+```
+
+## prints {"mode":"minify","declareCharset":true}: code
 
 ```
 a{content:"\e900"}

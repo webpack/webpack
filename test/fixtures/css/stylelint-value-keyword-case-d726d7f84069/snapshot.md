@@ -15,6 +15,14 @@ Stylesheet[0,29]
       value: Ident[17,26] value="monospace"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: monospace;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

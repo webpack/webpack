@@ -27,6 +27,16 @@ Program[0,58] sourceType="module"
       callee: Identifier[51,56] name="outer"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function outer() {
+var a = 1, b = 2;
+return a + b;
+}
+outer();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

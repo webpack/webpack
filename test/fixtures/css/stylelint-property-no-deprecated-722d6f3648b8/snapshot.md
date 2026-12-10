@@ -25,6 +25,14 @@ Stylesheet[0,29]
         value[9]: Number[24,25] value=0 integer value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip: rect(0, 0, 0, 0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

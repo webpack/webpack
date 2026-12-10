@@ -29,6 +29,18 @@ Stylesheet[0,80]
           value: Number[76,77] value=0 integer value[76,77]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer u {
+@starting-style {
+.modal-toggle:checked+.modal,.modal:target {
+opacity: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

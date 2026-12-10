@@ -87,7 +87,7 @@ Program[0,274] sourceType="script"
       callee: Identifier[269,270] name="h"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (15:1)

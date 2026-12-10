@@ -62,6 +62,20 @@ Program[0,94] sourceType="module"
       right: Literal[93,94] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a || 0;
+a && 0;
+a ?? 0;
+f() || 1, g();
+x = a || 0;
+(a, b) || 0;
+(function() {}) || 0;
+a() || b || 0;
+(function() {}).call() || 0;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

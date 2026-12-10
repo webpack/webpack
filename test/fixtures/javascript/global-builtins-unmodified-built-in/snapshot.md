@@ -21,7 +21,7 @@ Program[0,27] sourceType="module"
           argument: Literal[22,23] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 console.log(Math.abs(-1));

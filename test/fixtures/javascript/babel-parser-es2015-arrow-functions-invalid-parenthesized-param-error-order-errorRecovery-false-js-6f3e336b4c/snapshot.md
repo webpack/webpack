@@ -16,7 +16,7 @@ undefined
 warning[2,3]:invalid-parenthesized-assignment error[13,14]:invalid-lhs
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Parenthesized pattern (1:2)

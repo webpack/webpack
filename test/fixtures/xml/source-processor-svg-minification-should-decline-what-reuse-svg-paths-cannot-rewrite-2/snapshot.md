@@ -50,7 +50,7 @@ Document[0,502]
       attributes[3]: Attribute[476,494] name="stroke-width" value="1e2" name[476,488] value[490,493]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h1" fill="red" stroke="blue" pathLength="2"/><path d="M0 0h1" fill="red" stroke="blue" pathLength="2"/><path d="M0 1h1" fill="red" stroke="blue" stroke-width="inherit"/><path d="M0 1h1" fill="red" stroke="blue" stroke-width="inherit"/><path d="M0 0X" fill="red" stroke="blue"/><path d="M0 0X" fill="red" stroke="blue"/><path d="M0 2h1" fill="red" stroke="blue" stroke-width="1e2"/><path d="M0 2h1" fill="red" stroke="blue" stroke-width="1e2"/></svg>

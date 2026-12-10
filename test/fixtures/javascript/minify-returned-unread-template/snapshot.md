@@ -127,6 +127,33 @@ Program[0,645] sourceType="module"
       arguments[1]: Identifier[638,642] name="read"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function value(name) {
+return {toString: function() {
+log.push(name);
+return name;
+}};
+}
+(function(first, second) {
+log.push("body");
+return `first ${first} then ${second ? "on" : "off"} and ${second}!`;
+})(value("a"), value("b"));
+(function(part) {
+return log.push("arrow"), `<${part}>`;
+})(value("c"));
+(function(part) {
+if (part) return `kept ${part}`;
+log.push("none");
+})(value("d"));
+var read = function(part) {
+return `read ${part}`;
+}(value("e"));
+console.log(log.join(), read);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

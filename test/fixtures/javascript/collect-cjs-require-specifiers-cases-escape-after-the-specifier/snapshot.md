@@ -18,6 +18,13 @@ Program[0,33] sourceType="module"
       init: Literal[26,32] value="b\tc" raw="\"b\\tc\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+require("./a");
+const s = "b\tc";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

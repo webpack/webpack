@@ -30,6 +30,15 @@ Program[0,176] sourceType="module"
                     value: Literal[161,162] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(function() {
+var unsetName;
+return Object.keys({[unsetName]: 1});
+}());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

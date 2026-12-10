@@ -15,3 +15,10 @@ Stylesheet[0,27]
     prelude[3]: Ident[3,24] value="not-my-pseudo-element"
     prelude[4]: Whitespace[24,25] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a::not-my-pseudo-element {
+}
+```

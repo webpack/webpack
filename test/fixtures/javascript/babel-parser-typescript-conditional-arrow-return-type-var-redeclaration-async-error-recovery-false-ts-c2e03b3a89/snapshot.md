@@ -25,6 +25,14 @@ Program[0,40] sourceType="module"
       alternate: Identifier[37,38] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? b ? async(x) : c => {
+let x;
+} : e;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

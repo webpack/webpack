@@ -13,7 +13,7 @@ Document[0,19]
     attributes[1]: Attribute[12,17] name="z" value="1" name[12,13] value[15,16]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <Root A="2" z="1"/>

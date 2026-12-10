@@ -83,7 +83,7 @@ Program[0,321] sourceType="script"
         arguments: Literal[316,317] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (11:8)

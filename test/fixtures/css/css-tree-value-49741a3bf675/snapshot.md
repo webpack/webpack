@@ -14,6 +14,14 @@ Stylesheet[0,24]
       value: Url[4,23] value="p(1).png" value[10,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: url(  p\(1\).png  );
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

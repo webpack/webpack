@@ -30,7 +30,22 @@ Stylesheet[0,78]
         value[8]: Hash[71,76] value="0000" name[72,76]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #fb2c3680;
+color: color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#fb2c3680;color:color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
 a{color:#fb2c3680;color:color-mix(in srgb,oklch(63.7% .237 25.331) 50%,#0000)}

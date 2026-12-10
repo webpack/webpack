@@ -27,6 +27,14 @@ Stylesheet[0,54]
           value[4]: Dimension[47,51] name="px" value=-2 integer name[49,51] value[47,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: translate(calc(0% + 1px),calc(0% - -2px));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

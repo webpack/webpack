@@ -45,6 +45,25 @@ Stylesheet[0,258]
         value: Ident[244,250] value="yellow"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (animation-name: test) {
+@-custom-keyframe anim {
+from {
+color: black;
+}
+to {
+color: white;
+}
+}
+}@support selector(:focus-visible) {
+a:focus-visible {
+background: yellow;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

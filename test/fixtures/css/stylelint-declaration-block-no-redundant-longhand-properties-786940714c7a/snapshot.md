@@ -17,6 +17,15 @@ Stylesheet[0,68]
       value: Ident[61,65] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+div {
+overscroll-behavior-y: contain;
+overscroll-behavior-x: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

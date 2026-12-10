@@ -26,13 +26,13 @@ Program[0,42] sourceType="module"
 warning[27,34]:multiple-defaults-in-switch
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parse","options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
 
 ```
 throws: Multiple default clauses (1:27)
 ```
 
-## parses {"entry":"parse","options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Multiple default clauses (1:27)

@@ -19,3 +19,11 @@ Stylesheet[0,7]
 ```
 undefined
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a {
+}b {
+}
+```

@@ -20,6 +20,12 @@ Program[0,42] sourceType="module"
         elements[5]: Literal[37,40] value="s" raw="'s'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const a = [ 255, 15, 3, 0, "d", "s" ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

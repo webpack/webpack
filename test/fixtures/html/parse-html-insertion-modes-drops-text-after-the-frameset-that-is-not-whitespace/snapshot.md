@@ -19,7 +19,7 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[21,22]:unexpected-char-after-frameset
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <frameset></frameset>

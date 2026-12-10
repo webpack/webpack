@@ -40,6 +40,13 @@ Program[0,75] sourceType="module"
           callee: Identifier[70,71] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (g(), 1) x(), y();
+if (a) k(); else if (h(), 1) x(), y(); else z();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

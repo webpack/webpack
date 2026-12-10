@@ -83,7 +83,7 @@ Program[0,255] sourceType="script"
           arguments: Identifier[249,250] name="h"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (21:4)

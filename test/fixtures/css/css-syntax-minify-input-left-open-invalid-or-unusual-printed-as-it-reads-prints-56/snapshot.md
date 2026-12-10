@@ -34,6 +34,27 @@ Stylesheet[0,52]
         value: Ident[50,51] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: c;
+}a {
+width:0.50pa {
+b: c;
+}
+a {
+b: c;
+}
+a {
+width: 0.50px;
+}
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,14 +21,14 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-chars warning[22,23]:invalid-first-character-of-tag-name warning[12,22]:unexpected-character-implies-table-voodoo warning[12,22]:unexpected-character-implies-table-voodoo warning[12,22]:unexpected-character-implies-table-voodoo warning[12,22]:unexpected-character-implies-table-voodoo warning[22,33]:unexpected-end-tag-implies-table-voodoo warning[22,33]:unexpected-end-tag warning[33,33]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-&&lt;b><<table></table>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 &amp;&lt;b&gt;&lt;<table></table>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+&&lt;b><<table></table>
 ```

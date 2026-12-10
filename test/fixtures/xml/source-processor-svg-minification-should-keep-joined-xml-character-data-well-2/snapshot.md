@@ -15,7 +15,7 @@ Document[0,59]
     childNodes[2]: Text[52,53] value="b"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">a<metadata/>b</svg>

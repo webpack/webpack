@@ -16,7 +16,34 @@ Stylesheet[0,46]
       value: Dimension[42,45] name="px" value=5 integer name[43,45] value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-border-radius: 5px;
+border-radius: 5px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{-webkit-border-radius:5px;border-radius:5px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","bb 10"]}}: code
+
+```
+a{-webkit-border-radius:5px;border-radius:5px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["op_mini all","chrome"]}}: code
+
+```
+a{-webkit-border-radius:5px;border-radius:5px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":[]}}: code
 
 ```
 a{-webkit-border-radius:5px;border-radius:5px}

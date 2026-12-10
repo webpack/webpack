@@ -22,6 +22,14 @@ Program[0,42] sourceType="module"
       body: ContinueStatement[31,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (var i = 0; i < 10; i++) {
+continue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

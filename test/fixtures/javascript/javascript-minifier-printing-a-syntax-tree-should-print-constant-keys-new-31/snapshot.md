@@ -26,7 +26,24 @@ Program[0,35] sourceType="module"
                   arguments[1]: Identifier[28,29] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+for (;;) {
+var a = g();
+h(a, a);
+}
+})();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(()=>{for(;;){var a=g();h(a,a)}})();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
 (()=>{for(;;){var a=g();h(a,a)}})();

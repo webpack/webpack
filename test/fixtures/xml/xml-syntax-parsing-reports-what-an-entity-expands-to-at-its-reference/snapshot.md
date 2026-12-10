@@ -22,7 +22,7 @@ Document[0,89]
     childNodes[6]: Text[80,83] value="t"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "<!DOCTYPE r [<!ENTITY e \"<x a='1'/>t\"><!ENTITY w \"(&e;)\">]>\r\n<r>a\r\nb\r\n&e;\r\nc&w;d&e;</r>\r\n"

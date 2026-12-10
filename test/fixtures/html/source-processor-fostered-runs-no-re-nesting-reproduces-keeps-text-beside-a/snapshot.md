@@ -30,16 +30,16 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-tag warning[11,36]:unexpected-start-tag-implies-table-voodoo warning[36,41]:unexpected-start-tag-implies-table-voodoo warning[41,52]:unexpected-html-element-in-foreign-content warning[41,52]:unexpected-start-tag-implies-table-voodoo warning[58,63]:unexpected-end-tag-implies-table-voodoo warning[58,63]:unexpected-end-tag warning[63,64]:unexpected-character-implies-table-voodoo warning[64,74]:unexpected-end-tag warning[74,74]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<rt><table><input disabled=disabled><svg></svg><p class=x></p><col> x</table></rt>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <rt><table><input disabled><svg></svg><p class=x></p><col> x</table>
-```
-
-## prints {"mode":"beautify","transforms":{"collapseBooleanAttributes":false}}: code
-
-```
-<rt><table><input disabled=disabled><svg></svg><p class=x></p><col> x</table></rt>
 ```
 
 ## prints {"mode":"minify","transforms":{"collapseBooleanAttributes":false}}: code

@@ -14,6 +14,13 @@ Stylesheet[0,15]
       value: Ident[8,12] value="root"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (root) {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

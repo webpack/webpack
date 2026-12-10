@@ -15,6 +15,14 @@ Stylesheet[0,41]
       value: Ident[20,38] value="geometricprecision"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-rendering: geometricprecision;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

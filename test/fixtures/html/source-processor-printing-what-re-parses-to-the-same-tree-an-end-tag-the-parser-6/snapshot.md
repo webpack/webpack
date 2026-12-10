@@ -27,7 +27,7 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[14,20]:unexpected-end-tag warning[28,35]:unexpected-start-tag-ignored warning[35,42]:expected-one-end-tag-but-got-another warning[42,50]:unexpected-start-tag-after-body warning[50,57]:unexpected-end-tag warning[76,76]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <b id=1><form></div><button><tbody></body><applet></form><h1>&lt;b&gt;<form>

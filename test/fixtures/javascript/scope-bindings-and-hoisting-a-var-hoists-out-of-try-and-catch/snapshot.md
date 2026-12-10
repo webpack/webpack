@@ -30,6 +30,20 @@ Program[0,51] sourceType="module"
     expression: Identifier[49,50] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+let a;
+var b;
+} catch {
+let c;
+var d;
+}
+b;
+d;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

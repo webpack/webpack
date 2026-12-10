@@ -27,7 +27,21 @@ Stylesheet[0,49]
           value[4]: Dimension[42,46] name="px" value=5 integer name[44,46] value[42,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: translate(calc(0% - -5px),calc(0% - +5px));
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:translate(calc(0% - -5px),calc(0% - +5px))}
+```
+
+## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
 
 ```
 a{--x:translate(calc(0% - -5px),calc(0% - +5px))}

@@ -23,6 +23,17 @@ Stylesheet[0,80004]
       value[79998]: Ident[80002,80003] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 80009, sha256 efe22296aad97280
+a {
+b: x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x
+…
+x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

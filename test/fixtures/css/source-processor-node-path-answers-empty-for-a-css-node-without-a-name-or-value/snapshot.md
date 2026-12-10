@@ -13,3 +13,10 @@ Stylesheet[0,6]
     prelude[1]: SimpleBlock[1,4] value="["
       value: Ident[2,3] value="b"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[b] {
+}
+```

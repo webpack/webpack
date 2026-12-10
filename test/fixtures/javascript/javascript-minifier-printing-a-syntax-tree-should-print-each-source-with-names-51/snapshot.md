@@ -31,6 +31,14 @@ Program[0,116] sourceType="module"
         property: Identifier[105,113] name="toString"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = (function() {})``;
+(function() {}) + 1;
+(function() {} || o).toString();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Program[0,49] sourceType="module"
         body: EmptyStatement[45,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+for await (let x of y) ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

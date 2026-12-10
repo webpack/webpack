@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,28]:unexpected-hidden-input-in-table warning[28,47]:unexpected-start-tag-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input type="text"><table><input type="hidden"></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

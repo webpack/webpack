@@ -15,3 +15,10 @@ Stylesheet[0,18]
       value[1]: Delim[13,14] value="+"
     prelude[2]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:nth-child(2n+) {
+}
+```

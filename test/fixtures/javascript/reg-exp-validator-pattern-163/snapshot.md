@@ -12,7 +12,7 @@ Program[0,29] sourceType="module"
     expression: Literal[0,28] raw="/\\p{Extended_Pictographic}/u"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /\p{Extended_Pictographic}/u;

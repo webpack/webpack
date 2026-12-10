@@ -63,6 +63,22 @@ Program[0,170] sourceType="module"
         arguments: Literal[163,166] value="B" raw="\"B\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var q = String(Math.random() < 2);
+console.log(q, q);
+}
+function g(a) {
+f();
+console.log(a, a);
+return a;
+}
+console.log(g("A"));
+console.log(g("B"));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

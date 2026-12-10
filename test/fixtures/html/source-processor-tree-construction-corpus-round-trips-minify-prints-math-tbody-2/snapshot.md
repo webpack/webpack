@@ -22,12 +22,6 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<math><tbody><mo></mo></tbody></math>
-```
-
 ## parses {"options":{"fragmentContext":"tbody","scripting":true}}: tree
 
 ```
@@ -42,4 +36,10 @@ Document[0,0]
 
 ```
 warning[0,6]:unexpected-start-tag-implies-table-voodoo
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<math><tbody><mo></mo></tbody></math>
 ```

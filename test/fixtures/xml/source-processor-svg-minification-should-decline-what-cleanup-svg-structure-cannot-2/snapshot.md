@@ -26,6 +26,13 @@ Document[0,183]
       childNodes: Text[169,170] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><defs><!--c--> <linearGradient id="g"/></defs><defs> text<linearGradient id="h"/></defs><defs><x:y xmlns:x="urn:x"/></defs><defs>
+</defs></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

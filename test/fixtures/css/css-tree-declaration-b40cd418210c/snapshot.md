@@ -17,6 +17,14 @@ Stylesheet[0,28]
         value[2]: Number[24,26] value=60 integer value[24,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+filter: alpha(opacity=60);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

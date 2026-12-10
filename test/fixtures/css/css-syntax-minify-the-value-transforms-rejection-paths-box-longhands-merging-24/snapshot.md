@@ -16,6 +16,15 @@ Stylesheet[0,54]
       value: Ident[50,53] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline;
+text-decoration-color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

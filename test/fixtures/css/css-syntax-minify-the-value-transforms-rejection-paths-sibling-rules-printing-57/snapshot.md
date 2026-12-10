@@ -27,6 +27,22 @@ Stylesheet[0,42]
         value: Number[39,40] value=3 integer value[39,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+@media x {
+c: 1;
+}
+@media x {
+d: 2;
+}
+@media x {
+e: 3;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

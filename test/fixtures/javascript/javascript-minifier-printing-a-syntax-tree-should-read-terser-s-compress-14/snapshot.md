@@ -18,6 +18,13 @@ Program[0,17] sourceType="module"
       arguments: Identifier[10,15] name="DEBUG"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+DEBUG = 1;
+g(DEBUG);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

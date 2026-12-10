@@ -25,6 +25,12 @@ Stylesheet[0,41]
           value[3]: SimpleBlock[38,40] value="{"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((display:grid){.p{.lang-ko {}}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

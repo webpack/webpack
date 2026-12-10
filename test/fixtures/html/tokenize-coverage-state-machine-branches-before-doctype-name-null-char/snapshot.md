@@ -20,6 +20,12 @@ Document[0,0]
 warning[10,11]:unexpected-null-character warning[0,16]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<!DOCTYPE \u0000name>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

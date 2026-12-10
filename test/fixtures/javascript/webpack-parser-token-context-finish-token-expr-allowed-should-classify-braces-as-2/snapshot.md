@@ -15,6 +15,14 @@ Program[0,27] sourceType="module"
         argument: ObjectExpression[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return {};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

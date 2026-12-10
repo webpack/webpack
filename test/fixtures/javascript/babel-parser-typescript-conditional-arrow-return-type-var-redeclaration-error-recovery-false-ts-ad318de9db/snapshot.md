@@ -23,6 +23,14 @@ Program[0,35] sourceType="module"
       alternate: Identifier[32,33] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? b ? x : c => {
+let x;
+} : e;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

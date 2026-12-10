@@ -41,6 +41,19 @@ Program[0,109] sourceType="module"
           property: Identifier[102,105] name="get"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class K {
+#first=1;
+#second=2;
+get() {
+return this.#first + this.#second;
+}
+}
+console.log((new K).get());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

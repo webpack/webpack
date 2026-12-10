@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[5,14]:cdata-in-html-content
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div><![CDATA[<img src='x'>]]></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

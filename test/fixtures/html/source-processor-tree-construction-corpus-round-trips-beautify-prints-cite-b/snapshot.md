@@ -33,7 +33,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[42,46]:adoption-agency-1.3 warning[50,50]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <cite><b><cite><i><cite><i><cite><i></i></cite></i></cite></i></cite></b><i><i><div><b>X</b>TEST</div></i></i></cite>

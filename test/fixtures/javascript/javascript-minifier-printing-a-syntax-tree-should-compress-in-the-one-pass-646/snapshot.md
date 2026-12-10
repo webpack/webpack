@@ -29,6 +29,12 @@ Program[0,52] sourceType="module"
             property: Identifier[41,49] name="toString"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ "ab".toString(), "ab".valueOf(), `${a}`.toString() ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

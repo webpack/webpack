@@ -33,3 +33,10 @@ Stylesheet[0,83]
     prelude[21]: Ident[73,80] value="install"
     prelude[22]: Whitespace[80,81] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+fencedframe, listbox, model, portal, selectlist, geolocation, usermedia, install {
+}
+```

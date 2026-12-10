@@ -32,6 +32,15 @@ Program[0,90] sourceType="module"
               right: Identifier[82,88] name="Object"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function r(g) {
+g(Object);
+return [ Object.keys([ 1 ]), typeof Object, g instanceof Object ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

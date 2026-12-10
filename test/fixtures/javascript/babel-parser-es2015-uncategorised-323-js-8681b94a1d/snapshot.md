@@ -18,6 +18,12 @@ Program[0,33] sourceType="module"
     body: BlockStatement[31,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (var [name, value] in obj) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

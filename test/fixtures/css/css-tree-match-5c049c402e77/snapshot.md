@@ -18,6 +18,14 @@ Stylesheet[0,20]
         value[3]: Dimension[14,18] name="rad" value=2 integer name[15,18] value[14,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: min(1deg, 2rad);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

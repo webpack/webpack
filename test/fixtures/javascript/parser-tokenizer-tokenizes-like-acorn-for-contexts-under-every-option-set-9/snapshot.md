@@ -18,7 +18,7 @@ Program[0,35] sourceType="script"
     expression: Literal[31,35] raw="/re/"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (1:15)

@@ -16,6 +16,14 @@ Stylesheet[0,26]
       value[2]: Ident[20,25] value="round"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+mask-repeat: round round;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

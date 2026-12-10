@@ -19,6 +19,14 @@ Stylesheet[0,53]
         value: Percentage[43,49] value=3.333 value[43,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: ThReE(3.333px) three-percentage(3.333%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

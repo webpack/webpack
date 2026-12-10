@@ -17,6 +17,14 @@ Stylesheet[0,37]
       value[2]: Function[25,34] name="content" name[25,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+h1 {
+string-set: Chapter content();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

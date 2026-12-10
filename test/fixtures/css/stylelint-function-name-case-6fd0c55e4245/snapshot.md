@@ -15,6 +15,14 @@ Stylesheet[0,35]
       value: Function[11,32] name="other-some-function" name[11,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: other-some-function();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

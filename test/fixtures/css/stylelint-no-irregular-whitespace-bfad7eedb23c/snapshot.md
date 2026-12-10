@@ -16,3 +16,10 @@ Stylesheet[0,31]
       value[2]: String[18,27] value="foo bar" value[19,26]
     prelude[2]: Whitespace[28,29] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input[placeholder="foo bar"] {
+}
+```

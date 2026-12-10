@@ -22,6 +22,12 @@ Stylesheet[0,46]
       value[6]: Whitespace[43,44] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(a.css) SUPPORTS( display : grid );
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

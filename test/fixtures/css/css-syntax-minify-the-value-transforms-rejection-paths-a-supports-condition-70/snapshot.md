@@ -20,6 +20,16 @@ Stylesheet[0,49]
         value: Ident[44,47] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports font-tech( color-COLRv1 ) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

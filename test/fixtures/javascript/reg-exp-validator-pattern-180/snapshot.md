@@ -18,7 +18,7 @@ Program[0,17] sourceType="module"
 warning[1,16]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /\P{RGI_Emoji}/: Invalid property name (1:1)

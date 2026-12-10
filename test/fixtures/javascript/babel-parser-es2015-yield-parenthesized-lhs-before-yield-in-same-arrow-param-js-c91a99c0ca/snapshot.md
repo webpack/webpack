@@ -16,7 +16,7 @@ undefined
 warning[18,19]:invalid-parenthesized-assignment error[25,30]:yield-in-parameter
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Parenthesized pattern (1:18)

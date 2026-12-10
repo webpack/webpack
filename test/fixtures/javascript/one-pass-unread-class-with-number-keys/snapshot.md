@@ -66,6 +66,28 @@ Program[0,234] sourceType="module"
       arguments: Literal[225,231] value="done" raw="\"done\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!function() {
+var key = 42;
+(class {
+[key]() {}
+[key + 40]() {}
+});
+}();
+!function() {
+var key = {toString() {
+console.log("converted");
+return "k";
+}};
+(class {
+[key]() {}
+});
+}();
+console.log("done");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,7 +25,19 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<ul><li>a<ul><li>b</li></ul></li></ul>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<ul><li>a<ul><li>b</ul></ul>
+```
+
+## prints {"mode":"minify","collapseWhitespace":"smart","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"removeRedundantAttributes":"all","sortAttributes":true,"sortTokenLists":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <ul><li>a<ul><li>b</ul></ul>

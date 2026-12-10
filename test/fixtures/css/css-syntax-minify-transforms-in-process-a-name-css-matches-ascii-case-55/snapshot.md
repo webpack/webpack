@@ -20,6 +20,18 @@ Stylesheet[0,62]
       value: Ident[58,61] value="RED"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@FONT-FEATURE-VALUES fancy {
+@STYLESET {
+Nice-Name: 1;
+}
+}a {
+COLOR: RED;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

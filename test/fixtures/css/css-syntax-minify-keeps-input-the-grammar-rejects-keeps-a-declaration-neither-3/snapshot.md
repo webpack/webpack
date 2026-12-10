@@ -23,6 +23,17 @@ Stylesheet[0,35]
 warning[23,24]:missing-qualified-rule-block
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+a {
+*zoom:1;
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

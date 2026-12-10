@@ -21,6 +21,48 @@ s[9003]: Declaration[114836,114851] name="margin-left" name[114836,114847] value
       value: Dimension[114848,114851] name="px" value=4 integer name[114849,114851] value[114848,114849]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 132863, sha256 eb6fe172dfe8390f
+.root {
+--v0: 0;
+--v1: 1;
+--v2: 2;
+--v3: 3;
+--v4: 4;
+--v5: 5;
+--v6: 6;
+--v7: 7;
+--v8: 8;
+--v9: 9;
+--v10: 10;
+--v11: 11;
+--v12: 12;
+--v13: 13;
+--v14: 14;
+--v15: 15;
+--v16: 16;
+--v17: 17;
+--v18: 18;
+--v
+…
+991;
+--v8992: 8992;
+--v8993: 8993;
+--v8994: 8994;
+--v8995: 8995;
+--v8996: 8996;
+--v8997: 8997;
+--v8998: 8998;
+--v8999: 8999;
+margin-top: 1px;
+margin-right: 2px;
+margin-bottom: 3px;
+margin-left: 4px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

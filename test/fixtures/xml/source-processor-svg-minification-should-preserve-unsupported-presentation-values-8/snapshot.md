@@ -15,7 +15,7 @@ Document[0,103]
       attributes[1]: Attribute[69,95] name="stroke-dasharray" value="inherit" name[69,85] value[87,94]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path stroke-width="inherit" stroke-dasharray="inherit"/></svg>

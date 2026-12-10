@@ -32,7 +32,31 @@ Stylesheet[0,106]
         value: Ident[100,104] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media screen {
+.aaaaaaaa {
+color: red;
+background: blue;
+}
+.bbbbbbbb {
+margin: 0;
+}
+.aaaaaaaa {
+color: red;
+background: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@media screen{.bbbbbbbb{margin:0}.aaaaaaaa{color:red;background:blue}}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 @media screen{.bbbbbbbb{margin:0}.aaaaaaaa{color:red;background:blue}}

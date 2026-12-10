@@ -63,6 +63,33 @@ Program[0,151] sourceType="module"
             init: Literal[149,150] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (xxx) {
+foo;
+} else if (false) {
+bar;
+}
+if (xxx) {
+foo;
+} else if (false) {
+bar;
+} else {
+baz;
+}
+if (xxx) {
+foo;
+} else if (true) {
+bar;
+} else if (false) {
+baz;
+}
+if (x) a(); else if (0) {
+var q = 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

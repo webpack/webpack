@@ -16,3 +16,10 @@ Stylesheet[0,37]
       value[2]: String[11,33] value=":-webkit-full-screen" value[12,32]
     prelude[2]: Whitespace[34,35] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[data-foo=":-webkit-full-screen"] {
+}
+```

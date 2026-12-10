@@ -25,6 +25,15 @@ Program[0,72] sourceType="module"
       init: Literal[69,70] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let instanceofhello = 1;
+let inhello;
+let in$ = 2;
+let instanceof_ = 3;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

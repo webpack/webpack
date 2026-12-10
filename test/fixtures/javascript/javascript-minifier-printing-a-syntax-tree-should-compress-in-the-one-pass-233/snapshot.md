@@ -111,6 +111,22 @@ Program[0,170] sourceType="module"
         callee: Identifier[167,168] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f((x() || !0) && y());
+f(x() && 0 || y());
+f(x() && 0 && y());
+f(x() && !0 && y);
+f(a && 1 && b);
+f(a || 0 || null);
+f(a && "x" && b);
+f(foo && false ? a() : b());
+f(typeof g() ? a : b);
+x = void 0 || c;
+(x() || !0) && y();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

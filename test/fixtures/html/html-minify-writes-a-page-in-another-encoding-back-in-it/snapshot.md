@@ -25,6 +25,14 @@ Document[0,0]
 warning[0,26]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<meta charset="shift_jis">
+<!-- a comment -->
+<p   title="ú{" >ºÐ &amp; © A</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

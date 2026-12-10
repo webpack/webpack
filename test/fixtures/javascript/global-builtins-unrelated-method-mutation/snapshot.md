@@ -32,6 +32,15 @@ Program[0,78] sourceType="module"
           argument: Literal[73,74] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+globalThis.Math.ceil = function() {
+return 99;
+};
+console.log(Math.abs(-1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

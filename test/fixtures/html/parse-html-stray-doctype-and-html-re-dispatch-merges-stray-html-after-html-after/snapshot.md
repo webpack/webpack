@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[15,30]:non-html-root
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<html lang="z"><p>x</p></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

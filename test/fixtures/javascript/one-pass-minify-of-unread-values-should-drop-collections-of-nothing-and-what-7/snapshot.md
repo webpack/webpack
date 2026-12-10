@@ -15,7 +15,19 @@ Program[0,12] sourceType="module"
         elements: Literal[9,10] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+new Map([ 1 ]);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+new Map([1]);
+```
+
+## prints {"mode":"minify","compress":{"builtinsEcma":2015},"mangle":false}: code
 
 ```
 new Map([1]);

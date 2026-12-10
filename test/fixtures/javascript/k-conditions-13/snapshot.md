@@ -22,6 +22,17 @@ Program[0,62] sourceType="module"
             argument: Identifier[54,55] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+while (x) {
+if (y) throw a;
+throw b;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

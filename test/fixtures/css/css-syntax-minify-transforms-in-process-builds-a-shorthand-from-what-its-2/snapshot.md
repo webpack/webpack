@@ -20,6 +20,17 @@ Stylesheet[0,68]
       value: Dimension[64,67] name="em" value=0 integer name[65,67] value[64,65]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-top: 0em;
+margin-right: 0em;
+margin-bottom: 0em;
+margin-left: 0em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

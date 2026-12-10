@@ -66,6 +66,19 @@ Program[0,222] sourceType="module"
         argument: Identifier[215,219] name="copy"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function show(value) {
+console.log(typeof value === "function" ? "function" : value);
+return value;
+}
+var copy = (1, {value: show}.value);
+show((1, {value: 2}.value));
+show((2, [ copy ][0]));
+console.log(typeof copy);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,7 +23,7 @@ Document[0,0]
 warning[8,9]:unexpected-solidus-in-tag warning[0,19]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <form a/method=get>x</form>

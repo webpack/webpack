@@ -30,6 +30,14 @@ Program[0,88] sourceType="module"
                 property: Identifier[83,84] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const value = function(r) {
+return -r;
+}(0 || (globalThis.a, globalThis.b));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

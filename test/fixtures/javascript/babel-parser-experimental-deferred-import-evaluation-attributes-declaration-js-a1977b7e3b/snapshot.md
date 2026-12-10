@@ -17,6 +17,12 @@ Program[0,51] sourceType="module"
       value: Literal[43,48] value="val" raw="\"val\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import defer * as ns from "x"with{attr: "val"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

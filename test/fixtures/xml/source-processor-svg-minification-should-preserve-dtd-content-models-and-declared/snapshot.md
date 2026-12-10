@@ -17,7 +17,7 @@ Document[0,192]
       attributes[1]: Attribute[169,184] name="e:unused" value="drop" name[169,177] value[179,183]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST g e:label CDATA #FIXED "kept">]><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><g e:label="kept" e:unused="drop"/></svg>

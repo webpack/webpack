@@ -16,6 +16,14 @@ Stylesheet[0,33]
           value: Ident[27,30] value="--x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: TRANSLATEY(var(--x));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

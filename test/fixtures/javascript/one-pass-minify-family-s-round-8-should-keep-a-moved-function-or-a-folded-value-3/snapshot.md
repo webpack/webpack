@@ -31,6 +31,15 @@ Program[0,44] sourceType="module"
           right: Literal[42,43] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g(a, b) {
+var r = a ? b : 1;
+return {k: r}.k * 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

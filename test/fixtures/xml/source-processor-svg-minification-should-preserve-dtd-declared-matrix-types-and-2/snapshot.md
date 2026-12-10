@@ -15,7 +15,7 @@ Document[0,144]
       attributes: Attribute[103,136] name="transform" value="matrix(1 0 0 1 10 20)" name[103,112] value[114,135]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST path transform CDATA #IMPLIED>]><svg xmlns="http://www.w3.org/2000/svg"><path transform="matrix(1 0 0 1 10 20)"/></svg>

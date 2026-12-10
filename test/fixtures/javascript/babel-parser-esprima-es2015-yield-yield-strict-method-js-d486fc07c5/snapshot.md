@@ -18,6 +18,13 @@ Program[0,31] sourceType="module"
           body: BlockStatement[25,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+({yield() {}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,14 @@ Stylesheet[0,32]
         value[4]: Percentage[26,29] value=70 integer value[26,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: HSL(270deg 60% 70%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

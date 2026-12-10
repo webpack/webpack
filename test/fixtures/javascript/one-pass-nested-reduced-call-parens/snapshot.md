@@ -108,6 +108,39 @@ Program[0,670] sourceType="module"
         arguments: Literal[664,665] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 0;
+console.log(function() {
+return function() {
+return !x;
+}();
+}().toString());
+console.log(function() {
+return function() {
+return x + 1;
+}();
+}() * 2);
+console.log(function(a) {
+return function(a) {
+return a === undefined;
+}();
+}(2));
+console.log(function() {
+return function() {
+return function() {
+return typeof console;
+}();
+}();
+}().length);
+console.log(function() {
+return function() {
+return 1.5;
+}();
+}().toFixed(2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

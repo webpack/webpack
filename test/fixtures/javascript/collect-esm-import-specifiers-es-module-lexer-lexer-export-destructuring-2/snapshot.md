@@ -31,7 +31,7 @@ Program[0,62] sourceType="module"
 warning[52,54]:module-export-undefined
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Export 'ok' is not defined (4:15)

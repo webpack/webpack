@@ -121,6 +121,32 @@ Program[0,631] sourceType="module"
       arguments: Identifier[625,628] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function make() {
+const logger = {info: () => {}, quiet: function() {}, log: value => console.log(value)};
+logger.info("ignored");
+logger["quiet"](log.push("argument"));
+logger.log("logged");
+}
+make();
+function kept() {
+const handlers = {run: () => {
+log.push("run");
+}, bind: ({name}) => {}};
+handlers.run();
+try {
+handlers.bind(null);
+} catch (error) {
+log.push(error.name);
+}
+}
+kept();
+console.log(log);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

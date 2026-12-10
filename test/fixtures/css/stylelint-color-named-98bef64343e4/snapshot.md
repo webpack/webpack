@@ -19,6 +19,14 @@ Stylesheet[0,51]
       value[4]: Ident[35,48] value="rebeccapurple"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(red) no-repeat rebeccapurple;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

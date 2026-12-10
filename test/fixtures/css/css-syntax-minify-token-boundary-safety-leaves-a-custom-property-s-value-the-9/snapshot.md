@@ -22,6 +22,14 @@ Stylesheet[0,18]
 error[18,18]:eof-in-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: calc(1px /*!*/);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

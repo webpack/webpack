@@ -21,6 +21,14 @@ Stylesheet[0,45]
       value[6]: Ident[35,42] value="cursive"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: 'Times', "Arial", cursive;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

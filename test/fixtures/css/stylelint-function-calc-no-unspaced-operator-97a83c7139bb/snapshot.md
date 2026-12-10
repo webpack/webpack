@@ -20,6 +20,14 @@ value[2]: Delim[42,43] value="+"
           value: Ident[51,72] value="--some-other-variable"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-top: calc(var(--some-variable) + var(--some-other-variable));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

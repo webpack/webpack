@@ -16,6 +16,12 @@ Program[0,19] sourceType="module"
         callee: Identifier[13,19] name="RegExp"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+RegExp(), new RegExp;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

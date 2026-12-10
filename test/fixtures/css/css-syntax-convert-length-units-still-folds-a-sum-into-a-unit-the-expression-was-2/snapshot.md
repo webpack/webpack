@@ -19,7 +19,21 @@ Stylesheet[0,24]
         value[4]: Dimension[19,22] name="in" value=1 integer name[20,22] value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(2in - 1in);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{width:1in}
+```
+
+## prints {"mode":"minify","convertLengthUnits":false}: code
 
 ```
 a{width:1in}

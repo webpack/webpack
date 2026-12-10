@@ -30,7 +30,23 @@ Stylesheet[0,72]
             value[4]: Dimension[65,68] name="px" value=1 integer name[66,68] value[65,66]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+transform: translateZ(calc(0% + 1px));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@container card (width>=400px){.a{transform:translateZ(calc(0% + 1px))}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @container card (width>=400px){.a{transform:translateZ(calc(0% + 1px))}}

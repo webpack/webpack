@@ -21,7 +21,21 @@ Stylesheet[0,14]
 error[13,14]:eof-in-escape
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: "x\a{b:"x�;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{b:"x\a{b:"x�}
+```
+
+## prints {"mergeDistantRules":true,"mode":"minify"}: code
 
 ```
 a{b:"x\a{b:"x�}

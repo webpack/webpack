@@ -16,3 +16,10 @@ Stylesheet[0,34]
       value[2]: Whitespace[25,26] value=" "
       value[3]: Ident[26,31] value="small"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container STYLE(--cards: small) {
+}
+```

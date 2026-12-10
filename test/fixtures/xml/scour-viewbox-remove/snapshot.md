@@ -17,6 +17,13 @@ Document[0,150]
     childNodes: Text[142,143] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" width="123.456" height="654.321" viewBox="0 0 123.456 654.321">
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -28,4 +35,11 @@ Document[0,150]
 
 ```
 <svg height="654.321" viewBox="0 0 123.456 654.321" width="123.456" xmlns="http://www.w3.org/2000/svg"/>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="123.456" height="654.321" viewBox="0 0 123.456 654.321">
+</svg>
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,33]
       value: String[10,32] value="has 'both' and \"q\"" value[11,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: "has 'both' and \"q\"";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

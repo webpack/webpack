@@ -28,3 +28,10 @@ Stylesheet[0,65]
         value[2]: Ident[58,60] value="md"
     prelude[5]: Whitespace[62,63] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: var(300px)), (min-width: theme(screens.md)) {
+}
+```

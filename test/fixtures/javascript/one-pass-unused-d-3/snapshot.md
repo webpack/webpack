@@ -64,6 +64,27 @@ Program[0,203] sourceType="module"
           elements[1]: Identifier[197,198] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+let t;
+return delete (t = o.f);
+}
+function g() {
+let t;
+return (delete (t = o.f)).x;
+}
+function h() {
+let t;
+return delete (t = 1);
+}
+function k() {
+let t;
+return [ delete (t = o.f), t ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

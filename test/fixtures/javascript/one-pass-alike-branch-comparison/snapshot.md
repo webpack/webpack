@@ -78,6 +78,19 @@ Program[0,336] sourceType="module"
       arguments[1]: Literal[327,333] value="test" raw="\"test\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function compare(value, test, other) {
+console.log(value === (test ? value : value), value !== (test ? value : value), (test ? value : value) === value, value === (test ? value : other), value !== (test ? value : other));
+}
+compare(0, 0, 0);
+compare(0, true, 0);
+compare(1, null, "1");
+compare(NaN);
+compare(NaN, "test");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

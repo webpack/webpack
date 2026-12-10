@@ -25,6 +25,16 @@ Program[0,57] sourceType="module"
             property: Identifier[50,51] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Fails extends class {
+c() {}
+} {
+c=super.c();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

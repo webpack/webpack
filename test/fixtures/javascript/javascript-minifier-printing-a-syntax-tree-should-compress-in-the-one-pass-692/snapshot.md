@@ -41,6 +41,14 @@ Program[0,110] sourceType="module"
           arguments: Literal[107,108] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Reflect.deleteProperty(Array.prototype, "concat");
+Reflect.setPrototypeOf(Math, p);
+x = [ [ 1 ].concat(2), Math.sign(1) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

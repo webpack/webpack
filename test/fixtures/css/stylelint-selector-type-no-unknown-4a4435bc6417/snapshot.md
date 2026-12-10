@@ -15,3 +15,10 @@ Stylesheet[0,30]
     prelude[3]: Ident[14,27] value="color-profile"
     prelude[4]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+animateColor, color-profile {
+}
+```

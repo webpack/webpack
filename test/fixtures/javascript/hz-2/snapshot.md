@@ -32,6 +32,17 @@ Program[0,94] sourceType="module"
                 arguments: Literal[84,85] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+if (0) {
+var a = 1;
+}
+if (typeof a === "undefined") console.log(1);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

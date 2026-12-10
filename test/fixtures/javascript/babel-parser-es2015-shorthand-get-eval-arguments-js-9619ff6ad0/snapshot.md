@@ -23,6 +23,12 @@ Program[0,36] sourceType="module"
           value: Identifier[22,31] name="arguments"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = {get: get, eval: eval, arguments: arguments};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

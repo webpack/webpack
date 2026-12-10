@@ -22,3 +22,12 @@ Stylesheet[0,18]
       prelude[3]: Ident[12,14] value="fg"
       prelude[4]: Whitespace[14,15] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.cd .de {
+& .fg {
+}
+}
+```

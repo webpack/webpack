@@ -16,6 +16,14 @@ Stylesheet[0,22]
       value[2]: Ident[12,21] value="luminance"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+mask: none luminance;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

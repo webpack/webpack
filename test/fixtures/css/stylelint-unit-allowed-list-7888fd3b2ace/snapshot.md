@@ -18,6 +18,14 @@ Stylesheet[0,27]
       value: String[21,26] value="10%" value[22,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+content: "10%";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

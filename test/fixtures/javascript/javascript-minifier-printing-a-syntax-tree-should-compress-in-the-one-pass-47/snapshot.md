@@ -59,6 +59,28 @@ Program[0,174] sourceType="module"
           init: Identifier[171,172] name="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var a = g();
+var b = a;
+}
+function h() {
+var a = g();
+var b = a;
+return b;
+}
+function i() {
+var m = function() {};
+var n = m;
+}
+function j() {
+const k = 1;
+var p = k;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

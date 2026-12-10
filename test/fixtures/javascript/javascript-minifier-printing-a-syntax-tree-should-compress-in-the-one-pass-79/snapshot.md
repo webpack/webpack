@@ -20,6 +20,15 @@ Program[0,42] sourceType="module"
     declaration: Identifier[40,41] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b) {
+return b + 1;
+}
+export default f;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

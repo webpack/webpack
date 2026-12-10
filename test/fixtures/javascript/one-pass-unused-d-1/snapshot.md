@@ -67,6 +67,17 @@ Program[0,137] sourceType="module"
           callee: Identifier[132,133] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(!a || b === c) ?? run();
+x = (a || 1) ?? g();
+y = (a ? 1 : 2) ?? g();
+z = a ?? 1 ?? g();
+w = (a && 1) ?? g();
+v = (a ? 1 : b) ?? g();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

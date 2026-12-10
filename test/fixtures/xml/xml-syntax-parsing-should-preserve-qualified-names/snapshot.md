@@ -14,7 +14,7 @@ Document[0,59]
       attributes: Attribute[37,50] name="x:kind" value="test" name[37,43] value[45,49]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <feed xmlns:x="urn:example"><x:entry x:kind="test"/></feed>

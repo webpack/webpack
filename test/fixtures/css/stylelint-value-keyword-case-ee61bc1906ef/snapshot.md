@@ -16,6 +16,14 @@ Stylesheet[0,37]
         value: Ident[21,33] value="cOuNtEr-NaMe"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: counter(cOuNtEr-NaMe);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

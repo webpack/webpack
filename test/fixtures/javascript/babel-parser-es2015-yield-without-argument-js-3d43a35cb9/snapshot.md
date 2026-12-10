@@ -33,6 +33,21 @@ Program[0,94] sourceType="module"
           expressions[1]: Literal[89,90] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* f() {
+yield;
+[ yield ];
+{
+yield;
+}
+yield;
+true ? yield : 1;
+yield, 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

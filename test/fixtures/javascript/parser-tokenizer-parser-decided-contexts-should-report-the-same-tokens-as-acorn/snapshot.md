@@ -22,6 +22,14 @@ Program[0,56] sourceType="module"
     expression: Literal[52,56] raw="/re/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = async function() {} / 2;
+async function f() {}
+/re/;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

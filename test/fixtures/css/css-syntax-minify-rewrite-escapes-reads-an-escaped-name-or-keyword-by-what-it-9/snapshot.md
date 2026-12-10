@@ -18,7 +18,21 @@ Stylesheet[0,56]
         value[2]: Ident[42,54] value="jump-none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-timing-function: steps(calc(1),j\75 mp-none);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{animation-timing-function:steps(calc(1),jump-none)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{animation-timing-function:steps(calc(1),jump-none)}

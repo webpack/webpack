@@ -30,6 +30,22 @@ Stylesheet[0,53]
           value[4]: Percentage[48,50] value=1 integer value[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+a {
+width: 1px;
+}
+b {
+x: 1;
+}
+a {
+width: calc(1px + 1%);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

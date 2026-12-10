@@ -26,7 +26,7 @@ Document[0,220]
       attributes: Attribute[192,212] name="d" value="M1.5 1.5L1.7 1.7" name[192,193] value[195,211]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0l1e7 1e7"/><path d="M0 0L9e6 9e6"/><path d="M0 0A1 1 0 0 0 0 0"/><path d="m0 0a1 1 0 0 0 0 0"/><path d="M0 0,"/><path d="M0 0,L1 1"/><path d="M1.5 1.5L1.7 1.7"/></svg>

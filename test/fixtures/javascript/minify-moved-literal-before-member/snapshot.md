@@ -57,6 +57,24 @@ Program[0,223] sourceType="module"
                 property: Identifier[209,214] name="label"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+Number.prototype.label = "number";
+function packed() {
+var b = 0;
+b |= 5;
+return b;
+}
+function constant() {
+var value = 7;
+return value;
+}
+console.log(packed().label, constant().label);
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

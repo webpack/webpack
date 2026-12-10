@@ -23,7 +23,7 @@ Program[0,36] sourceType="script"
             property: Identifier[33,34] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'let' is reserved (1:27)

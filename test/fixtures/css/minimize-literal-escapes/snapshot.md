@@ -39,6 +39,20 @@ Stylesheet[27,334]
       value: Ident[328,331] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! Icons 1.0 | MIT */.mdi-a:before {
+content: "\F01C9";
+}.emoji:after {
+content: "\1F600 !";
+}.bmp:before {
+content: "\e900";
+}.\1F600  {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

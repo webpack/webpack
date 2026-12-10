@@ -20,6 +20,16 @@ Program[0,47] sourceType="module"
               body: BlockStatement[41,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* wrap() {
+class A {
+* yield() {}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

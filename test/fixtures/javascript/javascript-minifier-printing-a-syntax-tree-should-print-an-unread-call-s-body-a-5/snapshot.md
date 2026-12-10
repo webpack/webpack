@@ -39,6 +39,14 @@ Program[0,89] sourceType="module"
           property: Identifier[79,86] name="toFixed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log([ 1 ][0].toString(), [ this ][0] === this, [ function() {
+return 2;
+}() ][0].toFixed());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

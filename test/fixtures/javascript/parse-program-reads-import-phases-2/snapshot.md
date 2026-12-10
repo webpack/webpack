@@ -13,12 +13,6 @@ Program[0,17] sourceType="module"
       source: Literal[13,16] value="x" raw="\"x\""
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-import.defer("x");
-```
-
 ## parses {"options":{"sourceType":"script"}}: tree
 
 ```
@@ -26,4 +20,10 @@ Program[0,17] sourceType="script"
   body: ExpressionStatement[0,17]
     expression: ImportExpression[0,17] phase="defer"
       source: Literal[13,16] value="x" raw="\"x\""
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+import.defer("x");
 ```

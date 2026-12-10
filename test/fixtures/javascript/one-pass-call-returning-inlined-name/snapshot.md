@@ -137,6 +137,47 @@ Program[0,745] sourceType="module"
         callee: Identifier[732,740] name="changing"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var greeting = "PASS";
+function read() {
+return greeting;
+}
+(function() {
+var greeting = "FAIL";
+console.log(read(), greeting);
+})();
+var count = 7;
+function many() {
+return count;
+}
+(function() {
+var count = 0;
+console.log(many(), many(), many(), many(), count);
+})();
+function early() {
+return late;
+}
+function caller() {
+var late = "inner";
+return early() + late;
+}
+console.log(caller());
+var late = "set";
+console.log(caller());
+var written = 1;
+function changing() {
+return written;
+}
+(function() {
+var written = 2;
+console.log(changing(), written);
+})();
+written = 3;
+console.log(changing());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

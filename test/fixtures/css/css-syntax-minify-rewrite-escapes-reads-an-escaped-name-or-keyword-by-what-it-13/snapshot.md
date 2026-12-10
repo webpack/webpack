@@ -19,7 +19,23 @@ Stylesheet[0,65]
       value: Hash[57,64] value="FFFFFF" id name[58,64]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --x {
+syntax: "*";
+inherits: false;
+initial-v\61 lue: #FFFFFF;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@property --x{syntax:"*";inherits:false;initial-value:#FFFFFF}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 @property --x{syntax:"*";inherits:false;initial-value:#FFFFFF}

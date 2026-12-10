@@ -17,6 +17,13 @@ Program[0,28] sourceType="module"
         init: Literal[27,28] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import "a";
+export var p = 5;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

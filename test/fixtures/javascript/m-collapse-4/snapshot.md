@@ -37,6 +37,18 @@ Program[0,81] sourceType="module"
                 arguments[2]: Identifier[73,74] name="q"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function m(p) {
+var o = {x: p};
+if (g()) {
+let q = k();
+h(o, q, q);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

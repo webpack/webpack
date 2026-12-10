@@ -31,6 +31,14 @@ Stylesheet[0,68]
       value[10]: Ident[66,67] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: .2s cubic-bezier(.38,0,.24,1) normal forwards running x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

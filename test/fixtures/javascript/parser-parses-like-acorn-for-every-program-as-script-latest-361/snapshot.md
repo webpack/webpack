@@ -14,6 +14,12 @@ Program[0,9] sourceType="module"
       right: Literal[4,9] value="a b" raw="'a b'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = "a\u2028b";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

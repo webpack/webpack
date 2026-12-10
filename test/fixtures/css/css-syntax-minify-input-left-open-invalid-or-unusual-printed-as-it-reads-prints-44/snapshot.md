@@ -22,6 +22,14 @@ Stylesheet[0,36]
         value[4]: Dimension[33,36] name="PX" value=1 integer name[34,36] value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+A {
+--MARGIN: 1PX 1PXA{--MARGIN:1PX 1PX};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

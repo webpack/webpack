@@ -66,6 +66,35 @@ Stylesheet[161,771]
       value: Ident[762,768] value="center"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.clamp {
+display: -webkit-box;
+-webkit-box-orient: vertical;
+flex-direction: column;
+-webkit-line-clamp: 2;
+overflow: hidden;
+}.pack {
+display: -webkit-box;
+-webkit-box-pack: center;
+justify-content: center;
+}.important {
+display: -webkit-box !important;
+display: flex;
+-webkit-box-align: center;
+align-items: center;
+}.flex {
+display: -webkit-box;
+display: flex;
+-webkit-box-pack: center;
+justify-content: center;
+}.utility {
+-webkit-box-pack: center;
+justify-content: center;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

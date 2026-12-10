@@ -14,7 +14,7 @@ Program[0,9] sourceType="script"
       right: Literal[4,9] value="\u00009" raw="'\\09'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Octal literal in strict mode (1:5)

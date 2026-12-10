@@ -15,6 +15,14 @@ Stylesheet[0,41]
       value: Ident[20,38] value="OPTIMIZELEGIBILITY"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-rendering: OPTIMIZELEGIBILITY;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

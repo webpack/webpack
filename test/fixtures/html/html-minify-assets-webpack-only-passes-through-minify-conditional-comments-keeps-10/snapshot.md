@@ -22,7 +22,7 @@ Document[0,0]
 warning[40,46]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!--[if IE]><p class=a>a</p><![endif]--><span>b</span>

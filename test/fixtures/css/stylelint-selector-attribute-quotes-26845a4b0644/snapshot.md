@@ -34,3 +34,10 @@ Stylesheet[59,230]
       value[3]: Ident[221,225] value="text"
     prelude[12]: Whitespace[226,227] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[title=flower], a[class^=top], a[title~=text] {
+}
+```

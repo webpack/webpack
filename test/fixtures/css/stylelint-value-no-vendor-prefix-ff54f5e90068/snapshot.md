@@ -16,6 +16,14 @@ Stylesheet[0,48]
       value: Ident[24,45] value="-moz-hangul-consonant"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+list-style-type: -moz-hangul-consonant;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

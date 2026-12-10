@@ -23,6 +23,16 @@ Program[0,59] sourceType="module"
     body: BlockStatement[56,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+({get a() {
+return 1;
+}});
+function b() {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,12 @@ Program[0,29] sourceType="module"
         alternate: Literal[25,29] raw="/re/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = y ? function() {} : /re/;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

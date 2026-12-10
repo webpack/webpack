@@ -46,6 +46,18 @@ Document[0,358]
     childNodes[10]: Text[350,351] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" height="110" width="100">
+ <text id="text1" x="10" y="20">Text 1</text>
+ <text id="text2" x="10" y="40">Text 2</text>
+ <text id="text3" x="10" y="60">Text 3</text>
+ <text id="text_custom" x="10" y="80">Text custom</text>
+ <text id="my_text1" x="10" y="100">My text</text>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -62,4 +74,16 @@ Document[0,358]
 
 ```
 <svg height="110" width="100" xmlns="http://www.w3.org/2000/svg"><text id="text1" x="10" y="20">Text 1</text><text id="text2" x="10" y="40">Text 2</text><text id="text3" x="10" y="60">Text 3</text><text id="text_custom" x="10" y="80">Text custom</text><text id="my_text1" x="10" y="100">My text</text></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" height="110" width="100">
+ <text id="text1" x="10" y="20">Text 1</text>
+ <text id="text2" x="10" y="40">Text 2</text>
+ <text id="text3" x="10" y="60">Text 3</text>
+ <text id="text_custom" x="10" y="80">Text custom</text>
+ <text id="my_text1" x="10" y="100">My text</text>
+</svg>
 ```

@@ -26,7 +26,7 @@ Document[0,0]
 warning[20,24]:unexpected-start-tag warning[25,29]:unexpected-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><div><rt>a<rt>b</rt></rt>c</div>

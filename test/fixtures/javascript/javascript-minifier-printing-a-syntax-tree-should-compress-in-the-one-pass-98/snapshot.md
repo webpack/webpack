@@ -109,6 +109,14 @@ Program[0,252] sourceType="module"
               argument: Identifier[248,249] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function g(a) {
+var p = 1 + 2, q = "s" + 1, r = -1, s = 1n + 2n, t = 1n + 1, u = `${-1}${"x"}`, v = typeof a + "", w = !a + 1, x = (a, 1) * 2, y = 1 - "2", z = /r/ + "", k = 1n >>> 1n, m = -(a ? 1 : 2), n = (a = 1) + 1, o = (a || "") + 1, l = 1 + ++a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

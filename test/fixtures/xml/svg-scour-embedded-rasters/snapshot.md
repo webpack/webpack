@@ -19,6 +19,17 @@ AAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/
     childNodes[8]: Text[1129,1130] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 1135, sha256 2a50f02e5c094d6f
+<?xml version="1.0" encoding="UTF-8"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink= "http://www.w3.org/1999/xlink" width="170" height="210">
+  <text x="10" y="20">Three different formats</text>
+…
+AAAAAAAAAAAAAACv/EABoQAAEFAQAAAAAAAAAAAAAAAAgABQc3d7j/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/u2aj5z1Fqp7oN4rxx2kn5cPuhV6LkzG7qOyYL2r/9k="/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -38,4 +49,16 @@ length 1083, sha256 c5b092fa0f6b2ce6
 <svg height="210" width="170" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><text x="10" y="20">Three different formats</text><image height="50" width="150" x="10" y="3
 …
 AAAAAAAAAAAAAAACv/EABoQAAEFAQAAAAAAAAAAAAAAAAgABQc3d7j/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/u2aj5z1Fqp7oN4rxx2kn5cPuhV6LkzG7qOyYL2r/9k="/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+length 1096, sha256 3feee685d89b60fd
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="170" height="210">
+  <text x="10" y="20">Three different formats</text>
+  <image id="png" x="10" y="30" width=
+…
+AAAAAAAAAAAAAACv/EABoQAAEFAQAAAAAAAAAAAAAAAAgABQc3d7j/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/u2aj5z1Fqp7oN4rxx2kn5cPuhV6LkzG7qOyYL2r/9k="/>
+</svg>
 ```

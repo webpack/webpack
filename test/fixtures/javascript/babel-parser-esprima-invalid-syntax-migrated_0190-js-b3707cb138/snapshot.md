@@ -25,7 +25,7 @@ Program[0,50] sourceType="module"
 warning[32,41]:strict-eval-arguments
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Assigning to arguments in strict mode (1:32)

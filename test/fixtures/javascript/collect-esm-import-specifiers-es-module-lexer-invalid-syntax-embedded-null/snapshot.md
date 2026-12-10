@@ -30,6 +30,16 @@ Program[0,90] sourceType="module"
       source: Literal[85,88] value="c" raw="'c'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import "a";
+const s = "\0" + "\0";
+const t = `\0${1}\0`;
+import "b";
+import("c");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

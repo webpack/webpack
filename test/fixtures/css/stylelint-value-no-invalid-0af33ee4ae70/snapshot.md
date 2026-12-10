@@ -21,6 +21,14 @@ Stylesheet[0,34]
         value[4]: Semicolon[29,30] value=";"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: if(media(all): red;);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

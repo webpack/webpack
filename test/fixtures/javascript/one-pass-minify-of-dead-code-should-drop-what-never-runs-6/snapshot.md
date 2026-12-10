@@ -22,6 +22,14 @@ Program[0,37] sourceType="module"
           label: Identifier[32,34] name="L1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+L1: for (a(); b(); c()) {
+break L1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -92,6 +92,21 @@ Program[0,131] sourceType="module"
         callee: Identifier[128,129] name="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+v = !(a || !0);
+v = !(a && !1);
+if (!!a || !!b) throw 0;
+x = a || !0;
+if (a && (b ? !0 : c)) d();
+if (a && (x && !0)) f();
+x = a ?? !0;
+if (a ?? !!b) g();
+if (!0) h();
+while (!1) k();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,7 +22,19 @@ Document[0,0]
 warning[0,33]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<script type="unknown&#47;thing">  <div> x </div>  </script>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<script type=unknown/thing>  <div> x </div>  </script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
 
 ```
 <script type=unknown/thing>  <div> x </div>  </script>

@@ -18,6 +18,14 @@ Stylesheet[0,45]
       value: Dimension[38,44] name="em" value=-0.43 name[42,44] value[38,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.opera-only :-o-prefocus {
+word-spacing: -.43em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

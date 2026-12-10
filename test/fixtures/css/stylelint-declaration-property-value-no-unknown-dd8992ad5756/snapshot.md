@@ -19,6 +19,14 @@ Stylesheet[0,26]
         value[3]: Number[21,22] value=1 integer value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+rotate: atan2(1, 1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -11,3 +11,10 @@ Stylesheet[0,13]
   rules: QualifiedRule[10,13] block[11,13]
     prelude: Ident[10,11] value="b"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+b {
+}
+```

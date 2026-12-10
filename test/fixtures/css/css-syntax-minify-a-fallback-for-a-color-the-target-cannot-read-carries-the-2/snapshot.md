@@ -38,6 +38,14 @@ Stylesheet[0,62]
         value[4]: Number[58,60] value=90 integer value[58,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: 0 0 2px lab(50% 20 30),0 0 4px oklch(0.6 0.1 90);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

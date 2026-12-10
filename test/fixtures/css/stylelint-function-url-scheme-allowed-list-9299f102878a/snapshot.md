@@ -15,6 +15,14 @@ Stylesheet[0,50]
       value: Url[16,47] value="ftp://example.com/file.jpg" value[20,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(ftp://example.com/file.jpg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

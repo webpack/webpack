@@ -22,6 +22,12 @@ Program[0,23] sourceType="module"
           right: Identifier[17,18] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(`${(g(), 1) && c}`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

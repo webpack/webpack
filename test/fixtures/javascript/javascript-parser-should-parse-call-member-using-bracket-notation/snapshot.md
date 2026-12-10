@@ -16,7 +16,7 @@ Program[0,70] sourceType="module"
       arguments: Literal[56,68] value="membertest" raw="\"membertest\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 cde["abc"]("membertest");

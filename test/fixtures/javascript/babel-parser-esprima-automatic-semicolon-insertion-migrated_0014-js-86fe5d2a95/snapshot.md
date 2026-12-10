@@ -15,6 +15,15 @@ Program[0,33] sourceType="module"
       expression: Identifier[24,29] name="error"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+throw error;
+error;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,23]
       value: Dimension[8,22] name="em" value=0.05158730159 name[20,22] value[8,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: .05158730159em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

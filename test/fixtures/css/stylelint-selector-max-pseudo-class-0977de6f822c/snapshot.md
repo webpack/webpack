@@ -22,3 +22,10 @@ Stylesheet[0,32]
     prelude[9]: Ident[24,29] value="focus"
     prelude[10]: Whitespace[29,30] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo > bar:nth-child(2):focus {
+}
+```

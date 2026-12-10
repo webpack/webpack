@@ -78,6 +78,23 @@ Program[0,383] sourceType="module"
       arguments: Literal[377,380] raw="/a/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.create(1);
+Object.create(10n);
+Float16Array.of();
+Number.parseInt("1", 10n);
+BigInt64Array.of(1);
+parseInt("1", 10n);
+isNaN(10n);
+RegExp(/\-/, "u");
+RegExp(/a/g, "gg");
+Math.random(...a);
+RegExp.prototype.flags = 1;
+RegExp(/a/);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

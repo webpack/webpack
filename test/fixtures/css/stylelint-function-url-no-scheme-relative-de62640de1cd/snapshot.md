@@ -15,6 +15,14 @@ Stylesheet[0,29]
       value: Function[16,26] name="some-url" name[16,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: some-url();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

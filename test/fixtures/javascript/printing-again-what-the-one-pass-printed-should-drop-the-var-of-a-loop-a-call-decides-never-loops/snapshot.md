@@ -29,6 +29,16 @@ Program[0,63] sourceType="module"
         arguments: Identifier[59,60] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m() {
+g();
+return 0;
+}
+for (var i = 0; m(); ) x(i);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

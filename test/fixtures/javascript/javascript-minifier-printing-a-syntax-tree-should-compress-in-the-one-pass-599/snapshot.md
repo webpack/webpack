@@ -32,6 +32,14 @@ Program[0,40] sourceType="module"
       property: Identifier[39,40] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x(void 0 ?? {});
+x(void f() ?? 1);
+({} ?? g()).x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

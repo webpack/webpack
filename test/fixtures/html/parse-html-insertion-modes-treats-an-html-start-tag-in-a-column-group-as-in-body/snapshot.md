@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[17,23]:non-html-root
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<table><colgroup></colgroup></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

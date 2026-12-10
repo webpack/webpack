@@ -14,6 +14,14 @@ Stylesheet[0,31]
       value: Ident[15,30] value="ultra-condensed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-stretch: ultra-condensed;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

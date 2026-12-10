@@ -14,6 +14,14 @@ Stylesheet[0,19]
       value: Ident[14,18] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+column-rule: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

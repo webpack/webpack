@@ -18,6 +18,14 @@ Program[0,24] sourceType="module"
               expression: YieldExpression[12,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({* foo() {
+yield;
+}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

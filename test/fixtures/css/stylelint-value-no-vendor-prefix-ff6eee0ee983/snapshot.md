@@ -15,6 +15,14 @@ Stylesheet[0,28]
       value: Ident[13,25] value="-wap-marquee"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: -wap-marquee;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

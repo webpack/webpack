@@ -12,7 +12,7 @@ Stylesheet[0,14]
   rules[1]: AtRule[7,13] name="test1" name[8,13]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @test0;@test1;

@@ -18,6 +18,14 @@ Stylesheet[0,69]
         value: String[34,67] value="data:image/svg+xml,<svg>é</svg>" value[35,66]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@charset "utf-8";a {
+background: url("data:image/svg+xml,<svg>é</svg>");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

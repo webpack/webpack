@@ -14,3 +14,10 @@ Stylesheet[0,10]
       value: Ident[2,6] value="href"
     prelude[2]: Whitespace[7,8] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[href] {
+}
+```

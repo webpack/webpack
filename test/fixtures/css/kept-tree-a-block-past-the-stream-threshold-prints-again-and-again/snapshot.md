@@ -23,6 +23,64 @@ Stylesheet[0,163601]
       value: Ident[163599,163600] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 211610, sha256 fab6299d854f2269
+@media (min-width:1px) {
+.a0 {
+margin: 0px;
+}
+.a1 {
+margin: 1px;
+}
+.a2 {
+margin: 2px;
+}
+.a3 {
+margin: 3px;
+}
+.a4 {
+margin: 4px;
+}
+.a5 {
+margin: 5px;
+}
+.a6 {
+margin: 6px;
+}
+.a7 {
+margin: 7px;
+}
+.a8 {
+m
+…
+3993 {
+margin: 3993px;
+}
+.a3994 {
+margin: 3994px;
+}
+.a3995 {
+margin: 3995px;
+}
+.a3996 {
+margin: 3996px;
+}
+.a3997 {
+margin: 3997px;
+}
+.a3998 {
+margin: 3998px;
+}
+.a3999 {
+margin: 3999px;
+}
+}.z {
+a: b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

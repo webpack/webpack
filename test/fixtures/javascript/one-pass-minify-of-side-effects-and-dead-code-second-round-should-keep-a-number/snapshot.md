@@ -33,6 +33,13 @@ Program[0,78] sourceType="module"
         property: Identifier[74,77] name="NaN"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+globalThis.Number = {MIN_VALUE: 1, NaN: 2};
+console.log(Number.MIN_VALUE, Number.NaN);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

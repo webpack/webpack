@@ -16,6 +16,13 @@ Stylesheet[0,19]
       value: Ident[11,16] value="limit"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope to (limit) {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -40,6 +40,23 @@ Stylesheet[0,115]
         value: Hash[106,113] value="ff0000" id name[107,113]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+margin: 0px auto;
+color: #ff0000;
+}.b {
+margin: 0px auto;
+color: #ff0000;
+}@media print {
+.c {
+margin: 0px auto;
+color: #ff0000;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

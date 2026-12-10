@@ -26,7 +26,7 @@ Document[0,0]
 warning[522,522]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 1129, sha256 d4e42f7d80a03926

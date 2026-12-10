@@ -20,7 +20,24 @@ Stylesheet[0,71]
       value: Dimension[67,70] name="px" value=1 integer name[68,70] value[67,68]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+mar\67 in-left: 1px;
+margin-right: 1px;
+margin-top: 1px;
+margin-bottom: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{margin:1px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{margin:1px}

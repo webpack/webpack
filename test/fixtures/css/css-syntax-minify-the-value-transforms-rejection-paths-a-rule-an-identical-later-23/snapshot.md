@@ -34,6 +34,26 @@ Stylesheet[0,51]
           value: Number[47,48] value=1 integer value[47,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer u {
+@layer a {
+.x {
+c: 1;
+}
+.y {
+c: 2;
+}
+}
+@layer a {
+.x {
+c: 1;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

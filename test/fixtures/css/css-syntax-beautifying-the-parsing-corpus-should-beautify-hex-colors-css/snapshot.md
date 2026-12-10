@@ -45,12 +45,6 @@ Stylesheet[0,240]
       value: Hash[231,237] value="aaa" id name[232,237]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a{color:#1;color:#FF;color:#123456789;color:#abc;color:#aa\61}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -72,4 +66,10 @@ color: #123456789;
 color: #abc;
 color: #aa\61;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{color:#1;color:#FF;color:#123456789;color:#abc;color:#aa\61}
 ```

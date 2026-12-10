@@ -25,6 +25,18 @@ Stylesheet[0,94]
         value: Dimension[79,84] name="px" value=100 integer name[82,84] value[79,82]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 10px;
+margin: 0 @width;
+@mixin mobile {
+height: 100px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

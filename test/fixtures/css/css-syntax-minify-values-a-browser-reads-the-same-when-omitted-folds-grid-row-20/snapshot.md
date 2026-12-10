@@ -22,6 +22,14 @@ Stylesheet[0,29]
       value[8]: Number[26,28] value=-1 integer value[26,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-area: span 2/1/auto/-1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

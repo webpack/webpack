@@ -40,7 +40,7 @@ Program[0,90] sourceType="script"
         argument: Identifier[88,89] name="v"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding eval in strict mode (1:11)

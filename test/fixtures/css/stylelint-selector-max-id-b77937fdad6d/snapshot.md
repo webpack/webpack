@@ -20,3 +20,10 @@ Stylesheet[49,169]
     prelude[8]: Hash[162,166] value="baz" id name[163,166]
     prelude[9]: Whitespace[166,167] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+#foo, #bar, #baz {
+}
+```

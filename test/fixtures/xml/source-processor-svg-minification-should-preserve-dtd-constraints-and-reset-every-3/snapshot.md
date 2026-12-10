@@ -18,7 +18,7 @@ Document[0,151]
     childNodes[1]: Element[141,145] name="g" selfClosing name[142,143] content[145,145] startTag[141,145]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg SYSTEM "svg.dtd"><svg xmlns="http://www.w3.org/2000/svg" fill="#ff0000"><path d="M000 000L001 002" transform="scale(001 001)"/><g/></svg>

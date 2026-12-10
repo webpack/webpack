@@ -16,7 +16,7 @@ undefined
 error[19,28]:arguments-in-class
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use arguments in class static initialization block (1:19)

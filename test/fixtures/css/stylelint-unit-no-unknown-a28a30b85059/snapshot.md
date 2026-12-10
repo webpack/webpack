@@ -15,6 +15,14 @@ Stylesheet[0,19]
       value: Dimension[11,16] name="pz" value=10000 name[14,16] value[11,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 1e4pz;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,15 @@ Program[0,48] sourceType="module"
         body: EmptyStatement[44,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (1) {
+case 1:
+for (using x = bar(); ;) ;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

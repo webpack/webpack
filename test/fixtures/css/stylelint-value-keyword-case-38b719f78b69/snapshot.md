@@ -16,6 +16,14 @@ Stylesheet[0,31]
         value: Dimension[22,27] name="deg" value=90 integer name[24,27] value[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: ROTATE(90deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

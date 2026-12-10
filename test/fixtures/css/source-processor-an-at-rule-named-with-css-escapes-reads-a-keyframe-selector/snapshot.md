@@ -17,6 +17,16 @@ Stylesheet[0,32]
         value: Number[29,30] value=0 integer value[29,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@\6b eyframes x {
+from {
+opacity: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

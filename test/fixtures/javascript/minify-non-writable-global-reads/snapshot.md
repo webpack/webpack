@@ -78,6 +78,28 @@ Program[0,269] sourceType="module"
         callee: Identifier[259,264] name="local"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Infinity = 0;
+console.log(Infinity);
+NaN = 0;
+console.log(NaN);
+undefined = 0;
+console.log(undefined);
+function parameter(Infinity) {
+Infinity = 0;
+console.log(Infinity);
+}
+parameter(1);
+function local() {
+var NaN = 1;
+NaN = 0;
+return NaN;
+}
+console.log(local());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

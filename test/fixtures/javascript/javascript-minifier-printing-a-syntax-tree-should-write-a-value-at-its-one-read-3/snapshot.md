@@ -216,7 +216,7 @@ Program[0,647] sourceType="script"
             arguments: Identifier[642,643] name="i"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: for-in loop variable declaration may not have an initializer (7:33)

@@ -18,3 +18,10 @@ Stylesheet[0,26]
     prelude[6]: Ident[22,23] value="a"
     prelude[7]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+body, :-ms-fullscreen a {
+}
+```

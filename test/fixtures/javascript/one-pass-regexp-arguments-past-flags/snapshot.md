@@ -78,6 +78,24 @@ Program[0,466] sourceType="module"
         arguments: Identifier[458,462] name="kept"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function run(label) {
+console.log(label);
+return label;
+}
+new RegExp("x", "g", console.log("extra"));
+new RegExp("y", "i", 1, 2);
+try {
+new RegExp("(", "g", run("before throw"));
+} catch (error) {
+console.log(error.name);
+}
+var kept = new RegExp("z", "g", run("kept"));
+console.log(String(kept));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

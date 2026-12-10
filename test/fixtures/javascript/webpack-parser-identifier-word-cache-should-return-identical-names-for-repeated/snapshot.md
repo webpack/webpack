@@ -18,6 +18,12 @@ Program[0,40] sourceType="module"
       right: Identifier[16,39] name="averyveryLongIdentifier"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+foo + foo + f + averyveryLongIdentifier;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -81,6 +81,30 @@ Program[0,221] sourceType="module"
           argument: Identifier[217,218] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+() => ({}.a);
+() => ({}, 1);
+() => ({}());
+() => ({}`x`);
+() => ({}?.a);
+() => ({} ? 1 : 2);
+() => ({}.a++);
+() => ({} + 1);
+() => ({});
+() => {};
+() => {
+a;
+};
+() => a;
+() => {};
+a => {
+b;
+return a;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,27]
       value: Ident[22,26] value="NONE"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-WEBKIT-USER-SELECT: NONE;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

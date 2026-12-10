@@ -14,7 +14,21 @@ Stylesheet[0,17]
       value: Ident[8,16] value="--red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: --\72 ed;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:--red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{color:--red}

@@ -29,3 +29,10 @@ Stylesheet[0,60]
       value[3]: Dimension[50,55] name="px" value=200 integer name[53,55] value[50,53]
     prelude[10]: Whitespace[56,57] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media all and (min-width: 500px) and (max-width: 200px) {
+}
+```

@@ -24,6 +24,17 @@ Document[0,201]
     childNodes[8]: Text[193,194] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!--#include virtual="/header.svg" --><svg xmlns="http://www.w3.org/2000/svg">
+<!--[if IE]><text>old</text><![endif]-->
+<!-- inert, so dropped -->
+<!--<![endif]-->
+<rect width="1" height="1"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

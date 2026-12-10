@@ -20,6 +20,14 @@ Stylesheet[0,22]
 warning[19,20]:missing-qualified-rule-block
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+*wdth: 100px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

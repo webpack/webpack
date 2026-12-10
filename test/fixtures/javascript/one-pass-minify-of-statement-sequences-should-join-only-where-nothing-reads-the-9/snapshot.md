@@ -27,6 +27,17 @@ Program[0,41] sourceType="module"
               id: Identifier[38,39] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(() => {
+a();
+if (t) return 1;
+return 2;
+var z;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

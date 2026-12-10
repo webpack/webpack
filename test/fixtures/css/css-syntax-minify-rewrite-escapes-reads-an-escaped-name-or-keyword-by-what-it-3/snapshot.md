@@ -14,7 +14,21 @@ Stylesheet[0,18]
       value: Ident[8,17] value="yellow"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: yel\6c ow;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:#ff0}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{color:#ff0}

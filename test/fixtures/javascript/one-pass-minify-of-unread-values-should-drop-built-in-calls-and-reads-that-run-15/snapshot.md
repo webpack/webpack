@@ -18,6 +18,12 @@ Program[0,22] sourceType="module"
           elements: ObjectExpression[18,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.create(...[ {} ]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

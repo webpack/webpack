@@ -41,6 +41,21 @@ Program[0,86] sourceType="module"
       arguments: Literal[84,85] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(p) {
+async function i() {
+var n = !r;
+await p;
+return n;
+}
+var t = i(), r = 1;
+return t;
+}
+f(0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

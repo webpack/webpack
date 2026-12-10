@@ -20,6 +20,12 @@ Document[0,0]
 warning[28,32]:unexpected-end-tag-after-body warning[28,32]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><body></body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

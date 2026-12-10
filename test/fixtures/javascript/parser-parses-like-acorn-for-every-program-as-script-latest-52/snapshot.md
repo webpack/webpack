@@ -24,6 +24,13 @@ Program[0,44] sourceType="module"
     body: BreakStatement[38,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a in b;
+for (var i = (a in b); ;) break;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

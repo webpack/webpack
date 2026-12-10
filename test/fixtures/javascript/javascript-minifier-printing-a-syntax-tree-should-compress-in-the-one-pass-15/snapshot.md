@@ -114,6 +114,28 @@ Program[0,303] sourceType="module"
         callee: Identifier[300,301] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const a = g(), b = 1;
+const {x, y: [z = 1, ...r]} = a;
+const c = 1;
+c = 2;
+const d = 1;
+d++;
+const e = 1;
+[e] = [];
+const k = 1;
+({k} = {});
+const m = 1;
+for (m of a) ;
+export const ex = 1;
+for (const i of a) g(i, x, z, r, b, c, d, e, k, m);
+while (true) g();
+while (true) g();
+while (a) g();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

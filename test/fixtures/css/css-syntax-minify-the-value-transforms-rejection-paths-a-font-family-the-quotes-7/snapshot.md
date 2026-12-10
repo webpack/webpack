@@ -18,6 +18,14 @@ Stylesheet[0,27]
       value[4]: Ident[22,26] value="bold"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 12px "Foo Bar" bold;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

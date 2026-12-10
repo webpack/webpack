@@ -48,6 +48,15 @@ Program[0,185] sourceType="module"
         init: Literal[178,179] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const re = () => /x/g, a = 1;
+export const div = b / c, d = 2;
+export const nw = new Foo(x, y), e = 3;
+export const cm = 4, f = 5;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

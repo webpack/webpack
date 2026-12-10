@@ -17,6 +17,14 @@ Stylesheet[0,29]
           value: Dimension[21,25] name="px" value=50 integer name[23,25] value[21,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: calc(max(50px));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

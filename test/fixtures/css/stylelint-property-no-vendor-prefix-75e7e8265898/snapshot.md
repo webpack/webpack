@@ -15,6 +15,14 @@ Stylesheet[0,34]
       value: Ident[26,31] value="cover"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-moz-background-size: cover;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

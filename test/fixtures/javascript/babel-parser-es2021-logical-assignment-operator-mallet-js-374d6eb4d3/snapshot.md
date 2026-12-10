@@ -20,6 +20,13 @@ Program[0,22] sourceType="module"
       right: Identifier[19,20] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ||= b;
+obj.a ||= b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

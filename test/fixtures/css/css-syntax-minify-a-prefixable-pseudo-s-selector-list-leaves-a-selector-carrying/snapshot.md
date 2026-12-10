@@ -20,7 +20,21 @@ Stylesheet[0,37]
       value: Ident[33,36] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a::placeholder:fullscreen {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a::placeholder:fullscreen{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40","firefox 40"]}}: code
 
 ```
 .a::placeholder:fullscreen{color:red}

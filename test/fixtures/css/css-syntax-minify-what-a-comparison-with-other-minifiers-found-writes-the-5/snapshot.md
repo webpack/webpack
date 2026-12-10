@@ -18,6 +18,14 @@ Stylesheet[0,29]
       value[4]: Ident[22,28] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: 1s normal normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

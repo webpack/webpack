@@ -16,6 +16,14 @@ Stylesheet[0,38]
         value: Ident[19,34] value="--some-fs-10pix"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size: var(--some-fs-10pix);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

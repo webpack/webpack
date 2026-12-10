@@ -40,6 +40,21 @@ Program[0,77] sourceType="module"
       right: Literal[76,77] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export var f;
+var f = 0;
+function d1() {
+console.log(f);
+d2();
+}
+function d2() {
+d1();
+}
+f = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

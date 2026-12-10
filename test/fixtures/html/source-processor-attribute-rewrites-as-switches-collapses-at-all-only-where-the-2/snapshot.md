@@ -22,7 +22,19 @@ Document[0,0]
 warning[0,19]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p checked="false">x</p>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<p checked=false>x
+```
+
+## prints {"mode":"minify","transforms":{"collapseBooleanAttributes":"all"}}: code
 
 ```
 <p checked=false>x

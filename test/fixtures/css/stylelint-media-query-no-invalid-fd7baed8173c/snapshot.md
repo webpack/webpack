@@ -18,3 +18,10 @@ Stylesheet[0,33]
         value: Ident[23,28] value="--foo"
     prelude[2]: Whitespace[30,31] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: var(--foo)) {
+}
+```

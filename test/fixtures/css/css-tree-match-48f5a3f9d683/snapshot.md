@@ -15,6 +15,14 @@ Stylesheet[0,12]
         value: Number[9,10] value=1 integer value[9,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: atan(1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

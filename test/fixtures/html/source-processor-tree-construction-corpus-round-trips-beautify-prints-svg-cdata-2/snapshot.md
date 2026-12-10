@@ -19,7 +19,7 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[14,15]:unexpected-null-character warning[5,18]:invalid-codepoint warning[24,34]:unexpected-start-tag warning[34,34]:eof-in-frameset
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <frameset></frameset>

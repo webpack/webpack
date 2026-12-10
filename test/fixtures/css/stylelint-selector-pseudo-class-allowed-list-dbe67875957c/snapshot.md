@@ -20,3 +20,10 @@ Stylesheet[0,26]
       value: Number[21,22] value=5 integer value[21,22]
     prelude[8]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:hover, a:nth-child(5) {
+}
+```

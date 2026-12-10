@@ -39,6 +39,14 @@ Program[0,89] sourceType="module"
           arguments: Literal[86,87] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Reflect["set"](Math, "sign", f);
+Object["assign"](Number, o);
+x = [ Math.sign(1), Number.isNaN(1) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

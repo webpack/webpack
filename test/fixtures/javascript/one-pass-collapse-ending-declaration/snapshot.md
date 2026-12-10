@@ -96,6 +96,28 @@ Program[0,383] sourceType="module"
       init: Identifier[376,381] name="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var seen = [];
+function load(name) {
+seen.push(name);
+return {default: name, y: name + "!"};
+}
+setTimeout(function() {
+console.log(e, k, l, seen);
+});
+{
+var w = load("w"), z = w.y;
+seen.push(z);
+}
+var k = load("k"), l = k.y;
+var mod = load("x");
+var value;
+value = mod.default;
+var e = value;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

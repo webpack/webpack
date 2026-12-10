@@ -19,3 +19,10 @@ Stylesheet[0,30]
       value[5]: Number[25,26] value=9 integer value[25,26]
     prelude[2]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (aspect-ratio: 16/9) {
+}
+```

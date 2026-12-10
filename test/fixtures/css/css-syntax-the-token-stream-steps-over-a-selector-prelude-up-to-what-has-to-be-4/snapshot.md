@@ -15,3 +15,10 @@ Stylesheet[0,11]
     prelude[3]: Whitespace[8,9] value=" "
     prelude[4]: Ident[9,10] value="b"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a url(x) b {
+}
+```

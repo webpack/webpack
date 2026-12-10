@@ -28,6 +28,12 @@ Document[0,0]
 warning[24,25]:missing-whitespace-between-attributes warning[0,48]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style="color : red ;"{% if x %} a{% endif %}>t</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -44,6 +44,19 @@ Program[0,89] sourceType="module"
             arguments: Identifier[86,87] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+var a = 0;
+for (;a < 9; a++) use(a);
+}
+function h() {
+var a = 0;
+for (;a < 9; a++) use(a);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -56,6 +56,14 @@ Stylesheet[0,270]
       value: Ident[266,269] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[data-weird-foo*="foo2=weirder"][data-weird-bar*="bar2=weirder"],[data-weird-foo^="foo2=weirder"][data-weird-bar^="bar2=weirder"],[data-weird-foo$="foo2=weirder"][data-weird-bar$="bar2=weirder"],[data-weird-foo|="foo2=weirder"][data-weird-bar|="bar2=weirder"] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

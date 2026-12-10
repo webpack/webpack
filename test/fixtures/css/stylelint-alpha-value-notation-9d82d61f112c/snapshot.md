@@ -26,6 +26,14 @@ Stylesheet[0,46]
         value[9]: Percentage[39,42] value=45 integer value[39,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes name {
+color: rgba(0, 0, 0, 45%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

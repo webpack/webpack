@@ -18,7 +18,7 @@ Program[0,36] sourceType="module"
       property: Identifier[30,35] name="Earth"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 universe.milkyway.solarsystem.Earth;

@@ -32,6 +32,12 @@ Document[0,0]
 warning[0,25]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<frameset cols='50%,50%'> <!--c--><frame src='a'><frameset><frame></frameset></frameset> <!--d--> <noframes>n</noframes></html><!--e-->
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

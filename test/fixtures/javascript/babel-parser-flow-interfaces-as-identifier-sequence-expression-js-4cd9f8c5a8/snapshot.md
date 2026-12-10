@@ -14,7 +14,7 @@ Program[0,20] sourceType="script"
       expressions[1]: Literal[12,17] value="foo" raw="\"foo\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'interface' is reserved (1:1)

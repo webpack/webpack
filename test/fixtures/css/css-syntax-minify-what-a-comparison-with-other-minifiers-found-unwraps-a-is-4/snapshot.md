@@ -21,6 +21,14 @@ Stylesheet[0,20]
       value: Number[18,19] value=1 integer value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a:is(:hover)>b {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

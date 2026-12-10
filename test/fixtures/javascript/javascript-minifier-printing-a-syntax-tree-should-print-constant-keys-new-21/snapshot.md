@@ -27,6 +27,14 @@ Program[0,50] sourceType="module"
                 property: Identifier[43,47] name="read"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function q(x, o) {
+return x ? o.read() : o.read();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

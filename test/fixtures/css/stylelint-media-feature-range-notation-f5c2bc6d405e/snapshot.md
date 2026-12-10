@@ -33,3 +33,10 @@ Stylesheet[0,66]
       value[3]: Dimension[59,62] name="px" value=3 integer name[60,62] value[59,60]
     prelude[10]: Whitespace[63,64] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width: 1px) and (max-width: 2px) and (width: 3px) {
+}
+```

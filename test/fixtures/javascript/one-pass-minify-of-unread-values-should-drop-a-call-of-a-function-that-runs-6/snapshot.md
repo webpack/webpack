@@ -14,7 +14,19 @@ Program[0,14] sourceType="module"
         body: Literal[10,11] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(async () => 1)();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(async()=>1)();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 (async()=>1)();

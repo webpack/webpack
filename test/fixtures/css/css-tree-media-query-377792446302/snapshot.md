@@ -22,3 +22,10 @@ Stylesheet[0,27]
       value[1]: Whitespace[22,23] value=" "
       value[2]: Number[23,24] value=2 integer value[23,24]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media foo(1 2) and (1 2) {
+}
+```

@@ -22,7 +22,23 @@ Stylesheet[0,39]
           value[2]: Number[35,36] value=2 integer value[35,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer base {
+.a {
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer base{.a{width:calc(var(--w)*2)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @layer base{.a{width:calc(var(--w)*2)}}

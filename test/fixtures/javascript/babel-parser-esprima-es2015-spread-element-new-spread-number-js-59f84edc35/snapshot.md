@@ -15,7 +15,7 @@ Program[0,14] sourceType="module"
         argument: Literal[9,11] value=0.5 raw=".5"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 new f(....5);

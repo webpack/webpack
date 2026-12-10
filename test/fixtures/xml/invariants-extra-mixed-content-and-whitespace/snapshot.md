@@ -19,7 +19,7 @@ Document[0,112]
     childNodes[4]: Text[92,104] value="\n  trailing\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <root>

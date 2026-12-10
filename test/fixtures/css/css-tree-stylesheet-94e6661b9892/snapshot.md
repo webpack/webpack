@@ -35,6 +35,14 @@ Stylesheet[0,52]
           value[10]: Dimension[47,51] name="px" value=10 integer name[49,51] value[47,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+--x: (;color:green;}.b{color:red;--y:);width:10px});
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,3 +14,10 @@ Stylesheet[0,14]
     prelude[2]: Function[2,11] name="matches" name[2,9]
     prelude[3]: Whitespace[11,12] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:matches() {
+}
+```

@@ -21,6 +21,14 @@ Stylesheet[0,23]
       value: Number[19,20] value=0 integer value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a b :not(d) {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

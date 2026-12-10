@@ -30,6 +30,14 @@ Stylesheet[0,53]
       value: Ident[46,50] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before, a::after, a::first-letter {
+color: pink;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

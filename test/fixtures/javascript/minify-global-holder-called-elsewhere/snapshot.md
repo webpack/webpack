@@ -37,6 +37,19 @@ Program[0,114] sourceType="module"
               property: Identifier[106,107] name="G"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+const f = function() {};
+function G() {
+return f;
+}
+var first = G();
+console.log(first === this.G());
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

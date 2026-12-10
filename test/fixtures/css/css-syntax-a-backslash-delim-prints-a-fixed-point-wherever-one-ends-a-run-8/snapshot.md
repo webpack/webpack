@@ -22,6 +22,15 @@ Stylesheet[0,18]
 warning[5,6]:invalid-escape
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a/**/\
+ {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

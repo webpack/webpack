@@ -13,6 +13,12 @@ Document[0,71]
     attributes: Attribute[38,68] name="b" value="x yA&missing;" name[38,39] value[41,67]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE r [<!ENTITY e "x&#9;y">]><r b="&e;&#x0000000041;&missing;"/>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

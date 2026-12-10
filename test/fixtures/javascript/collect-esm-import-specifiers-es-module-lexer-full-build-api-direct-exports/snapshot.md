@@ -22,6 +22,14 @@ Program[0,68] sourceType="module"
       exported: Identifier[64,65] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const a = 1;
+export default function() {}
+export { a as b };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

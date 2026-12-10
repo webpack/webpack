@@ -41,6 +41,21 @@ Program[0,89] sourceType="module"
         right: Identifier[86,87] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+try {
+fn();
+} catch {
+fn();
+}
+} catch (e) {
+fn(e);
+}
+fn(1 && 2, 0 ?? 3, null ?? x);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

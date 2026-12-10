@@ -24,6 +24,16 @@ Stylesheet[0,31]
       value: Ident[29,30] value="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(10px / *2);
+}b {
+c: d;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

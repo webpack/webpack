@@ -25,6 +25,15 @@ Program[0,51] sourceType="module"
                   body: BlockStatement[41,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var k = {};
+t(function() {
+({get [k]() {}});
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -35,4 +44,10 @@ var k={};t(function(){({get[k](){}})});
 
 ```
 var k={};t(function(){});
+```
+
+## prints {"mode":"minify","compress":{"pure_conversions":false},"mangle":{}}: code
+
+```
+var k={};t(function(){({get[k](){}})});
 ```

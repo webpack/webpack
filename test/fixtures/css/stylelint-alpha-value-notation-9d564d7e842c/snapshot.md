@@ -24,6 +24,14 @@ Stylesheet[0,29]
         value[8]: Number[23,26] value=0.5 value[23,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgb(0 0 0 / 0.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

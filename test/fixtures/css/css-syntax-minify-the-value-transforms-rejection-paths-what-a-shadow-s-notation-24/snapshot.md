@@ -23,6 +23,14 @@ Stylesheet[0,38]
       value[9]: Hash[28,37] value="0000000d" name[29,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: inset 0 0 0 1px#0000000d;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

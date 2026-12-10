@@ -16,6 +16,14 @@ Stylesheet[0,38]
         value: Ident[19,34] value="--some-fs-block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size: vAr(--some-fs-block);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

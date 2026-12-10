@@ -23,6 +23,18 @@ Stylesheet[0,37]
       value: Ident[33,36] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer a {
+.y {
+color: blue;
+}
+}.u {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

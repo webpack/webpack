@@ -15,7 +15,21 @@ Stylesheet[0,19]
       value[1]: Dimension[15,18] name="px" value=2 integer name[16,18] value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: 1px/*!k*/2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{--x:1px/*!k*/2px}
+```
+
+## prints {"mode":"minify","rewriteCustomProperties":true}: code
 
 ```
 a{--x:1px/*!k*/2px}

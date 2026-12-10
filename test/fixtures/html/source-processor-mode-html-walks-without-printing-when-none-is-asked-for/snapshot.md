@@ -26,7 +26,25 @@ Document[0,0]
 warning[0,19]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div   class='a'  >
+  <p>x</p>
+</div>
+
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<div class=a>
+  <p>x</p>
+</div>
+
+```
+
+## prints {"mode":"minify","source":"in.txt"}: code
 
 ```
 <div class=a>

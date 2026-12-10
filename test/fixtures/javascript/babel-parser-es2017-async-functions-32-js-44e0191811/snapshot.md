@@ -24,6 +24,14 @@ Program[0,57] sourceType="module"
               argument: Identifier[49,52] name="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const foo = async ({async = bar}) => {
+await baz;
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

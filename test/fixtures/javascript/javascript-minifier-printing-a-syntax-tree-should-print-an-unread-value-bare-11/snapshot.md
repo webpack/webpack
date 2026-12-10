@@ -77,6 +77,18 @@ Program[0,115] sourceType="module"
     body: EmptyStatement[114,115]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a++ && false && b ? 0 : 0;
+c() && 0 ? 1 : 2;
+(d() || 1) && 2;
+e(), f() && 0 || 2, g();
+void 0 ? h = 1 : 0;
+i(), void 0 ? j = 1 : 0, k();
+for (void 0 ? l = 1 : 0; ;) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

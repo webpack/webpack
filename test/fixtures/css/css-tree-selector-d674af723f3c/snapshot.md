@@ -19,6 +19,14 @@ Stylesheet[0,25]
       value: Ident[21,24] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:matches(.a,,) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

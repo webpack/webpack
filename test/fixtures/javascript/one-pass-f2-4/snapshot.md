@@ -95,6 +95,39 @@ Program[0,313] sourceType="module"
         elements[7]: Identifier[309,310] name="H"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A {
+constructor() {}
+m() {}
+}
+class B {
+constructor(...args) {}
+}
+class C {
+constructor() {}
+}
+class D extends A {
+constructor() {}
+}
+class E {
+constructor(a) {}
+}
+class F {
+constructor() {
+g();
+}
+}
+class G {
+constructor(...[a]) {}
+}
+class H {
+static constructor() {}
+}
+out.l = [ A, B, C, D, E, F, G, H ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

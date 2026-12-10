@@ -52,6 +52,15 @@ Program[0,163] sourceType="module"
           right: Literal[157,159] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log([ void 0 ] + "a", [ null, void 0 ] + "b", [ undefined, 1 ] + "", [ void g() ] + "c", [ (() => {})() ] + "d");
+function f(undefined) {
+return [ undefined ] + "";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

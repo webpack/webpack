@@ -15,6 +15,14 @@ Stylesheet[0,8]
         value: RightSquareBracket[7,8] value="]"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: (]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

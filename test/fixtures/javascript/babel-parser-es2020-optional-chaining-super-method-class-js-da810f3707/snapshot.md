@@ -24,6 +24,16 @@ Program[0,67] sourceType="module"
                   property: Identifier[56,57] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+constructor() {
+super()?.b;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

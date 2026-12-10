@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: Ident[21,24] value="end"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-align-last: end;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

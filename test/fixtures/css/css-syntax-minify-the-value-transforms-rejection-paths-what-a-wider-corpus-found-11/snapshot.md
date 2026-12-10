@@ -18,6 +18,15 @@ Stylesheet[0,36]
       value: Dimension[33,35] name="s" value=0 integer name[34,35] value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s;
+animation-delay: 0s;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

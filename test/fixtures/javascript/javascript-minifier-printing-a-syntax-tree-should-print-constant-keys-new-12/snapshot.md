@@ -28,7 +28,26 @@ Program[0,59] sourceType="module"
                   arguments: Literal[45,56] value="this.#a()" raw="\"this.#a()\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export class C {
+#a() {
+return 1;
+}
+m() {
+return eval("this.#a()");
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+export class C{#a(){return 1}m(){return eval("this.#a()")}}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"module":true}: code
 
 ```
 export class C{#a(){return 1}m(){return eval("this.#a()")}}

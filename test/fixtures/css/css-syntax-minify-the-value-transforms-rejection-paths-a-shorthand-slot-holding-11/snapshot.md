@@ -18,6 +18,14 @@ Stylesheet[0,38]
       value[4]: Ident[30,37] value="stretch"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-image: url(a.png) 30% stretch;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

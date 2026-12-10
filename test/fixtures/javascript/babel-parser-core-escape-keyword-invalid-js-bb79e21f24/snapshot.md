@@ -16,7 +16,7 @@ undefined
 error[12,22]:unexpected-keyword
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected keyword 'break' (2:2)

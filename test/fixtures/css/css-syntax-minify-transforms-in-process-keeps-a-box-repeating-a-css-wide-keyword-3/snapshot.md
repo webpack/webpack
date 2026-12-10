@@ -16,6 +16,14 @@ Stylesheet[0,21]
       value[2]: Ident[15,20] value="unset"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: unset unset;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

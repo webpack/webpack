@@ -33,3 +33,10 @@ Stylesheet[0,48]
       value[19]: Delim[39,40] value="/"
       value[20]: Number[44,45] value=4 integer value[44,45]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (1 / 2 < 1 /**/ / /**/ 3 < 1/**///**/4) {
+}
+```

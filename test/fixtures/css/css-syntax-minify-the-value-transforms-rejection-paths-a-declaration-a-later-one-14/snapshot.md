@@ -16,6 +16,15 @@ Stylesheet[0,30]
       value: Ident[18,29] value="transparent"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+color: transparent;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

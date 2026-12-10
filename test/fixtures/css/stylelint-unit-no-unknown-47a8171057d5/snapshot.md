@@ -30,6 +30,14 @@ Stylesheet[0,105]
         value[2]: Dimension[100,102] name="x" value=1 integer name[101,102] value[100,101]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: url('first.png'), image-set(url('second.png') 1x), image-set(url('third.png') 1x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

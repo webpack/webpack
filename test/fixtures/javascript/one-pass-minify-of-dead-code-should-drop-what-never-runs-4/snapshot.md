@@ -27,6 +27,19 @@ Program[0,60] sourceType="module"
           callee: Identifier[52,55] name="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+true;
+} catch (e) {
+var foo;
+bar();
+} finally {
+baz();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

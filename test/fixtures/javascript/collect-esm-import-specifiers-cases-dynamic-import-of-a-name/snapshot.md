@@ -13,7 +13,7 @@ Program[0,13] sourceType="module"
       source: Identifier[7,11] name="name"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(name);

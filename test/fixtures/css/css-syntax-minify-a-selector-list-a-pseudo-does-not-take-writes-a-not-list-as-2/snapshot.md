@@ -18,7 +18,21 @@ Stylesheet[0,28]
       value: Dimension[24,27] name="em" value=1 integer name[25,27] value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p:not(.lead) {
+margin-top: 1em;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+p:not(.lead){margin-top:1em}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["firefox 80"]}}: code
 
 ```
 p:not(.lead){margin-top:1em}

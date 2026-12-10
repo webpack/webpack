@@ -16,7 +16,7 @@ undefined
 error[3,3]:missing-eq-in-assignment
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Only '=' operator can be used for specifying default value. (1:3)

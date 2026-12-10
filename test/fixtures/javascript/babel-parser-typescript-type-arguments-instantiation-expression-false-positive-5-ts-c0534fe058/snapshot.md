@@ -19,6 +19,12 @@ Program[0,18] sourceType="module"
         right: Identifier[15,16] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn(x < y, x >= y);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

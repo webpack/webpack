@@ -17,7 +17,21 @@ Stylesheet[0,34]
       value: Dimension[30,33] name="px" value=1 integer name[31,33] value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input::-moz-range-thumb {
+width: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+input::-moz-range-thumb{width:1px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
 
 ```
 input::-moz-range-thumb{width:1px}

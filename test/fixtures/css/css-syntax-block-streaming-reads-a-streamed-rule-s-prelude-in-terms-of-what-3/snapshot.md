@@ -23,6 +23,68 @@ Stylesheet[0,57790]
         value: Dimension[57782,57788] name="px" value=3000 integer name[57786,57788] value[57782,57786]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 75792, sha256 a0bfc8d1b45a75fa
+.from {
+& .x0 {
+top: 1px;
+}
+& .x1 {
+top: 2px;
+}
+& .x2 {
+top: 3px;
+}
+& .x3 {
+top: 4px;
+}
+& .x4 {
+top: 5px;
+}
+& .x5 {
+top: 6px;
+}
+& .x6 {
+top: 7px;
+}
+& .x7 {
+top: 8px;
+}
+& .x8 {
+top: 9px;
+}
+& .x9 {
+top:
+…
+{
+top: 2993px;
+}
+& .x2993 {
+top: 2994px;
+}
+& .x2994 {
+top: 2995px;
+}
+& .x2995 {
+top: 2996px;
+}
+& .x2996 {
+top: 2997px;
+}
+& .x2997 {
+top: 2998px;
+}
+& .x2998 {
+top: 2999px;
+}
+& .x2999 {
+top: 3000px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,34]
       value: Url[20,31] value="10vmin" value[24,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-url: uRl(10vmin);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

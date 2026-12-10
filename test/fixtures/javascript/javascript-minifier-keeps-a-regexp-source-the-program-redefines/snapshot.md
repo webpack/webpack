@@ -39,6 +39,13 @@ Program[0,119] sourceType="module"
         property: Identifier[110,116] name="source"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.defineProperty(RegExp.prototype, "source", {value: "changed"});
+console.log(/x/.source, {a: /y/}.a.source);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,24]
       value: String[14,23] value="inherit" value[15,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "inherit";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

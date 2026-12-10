@@ -15,6 +15,14 @@ Stylesheet[0,42]
       value: Url[16,41] value="somefile.swvg#abcdef" value[20,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(somefile.swvg#abcdef);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

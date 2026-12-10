@@ -19,7 +19,7 @@ Document[0,105]
       attributes: Attribute[87,97] name="id" value="alone" name[87,89] value[91,96]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g><symbol id="z"/><symbol id="a"/></g><symbol id="alone"/></svg>

@@ -24,13 +24,13 @@ Program[0,31] sourceType="module"
 warning[20,28]:invalid-private-field-resolution
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parse","options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
 
 ```
 throws: Private field '#missing' must be declared in an enclosing class (1:20)
 ```
 
-## parses {"entry":"parse","options":{"ecmaVersion":"latest","sourceType":"script","comments":false,"allowHashBang":false,"allowReturnOutsideFunction":false,"ranges":true}}: estree
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Private field '#missing' must be declared in an enclosing class (1:20)

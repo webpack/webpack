@@ -58,6 +58,15 @@ Program[0,71] sourceType="module"
               right: Identifier[68,69] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f = c => !(c.e && c.e.u);
+g = a => !({}.a === 1 && b);
+x = !(a || !(b > 0));
+x = !(a || !(b in c));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

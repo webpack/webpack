@@ -14,6 +14,14 @@ Stylesheet[0,10]
       value: Number[4,9] value=0 value[4,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 0.000;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

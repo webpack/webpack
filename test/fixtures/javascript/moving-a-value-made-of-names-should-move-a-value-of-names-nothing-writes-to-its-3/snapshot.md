@@ -45,6 +45,16 @@ Program[0,67] sourceType="module"
         argument: Identifier[65,66] name="t"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o, t) {
+var a = o.w, w = a !== void 0 && a;
+t.x = 1, g(), t.w = w;
+return t;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

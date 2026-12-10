@@ -16,6 +16,12 @@ Program[0,19] sourceType="module"
         body: Identifier[17,18] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var arrow = a => a;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -43,21 +43,6 @@ Document[0,499]
     childNodes[16]: Text[491,492] value="\n"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!DOCTYPE svg [ <!ENTITY ns "http://www.w3.org/2000/svg"> <!ATTLIST svg version CDATA "1.1"> ]><svg xmlns="&ns;" viewBox="0 0 10 10" data-q='say "hi"' data-both='it&apos;s "q"' data-ws="a b&#10;c">
-  <title>A &amp; B &gt; C</title>
-  <g/>
-  <path d="M0 0L10 10"/>
-  <br/>
-  <text>&ns;</text>
-  <style><![CDATA[a > b { fill: red } a < b && c]]></style>
-  <script>x</script>
-  <?render mode="fast"?>
-</svg>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -70,6 +55,21 @@ b&#10;c">
   <text>&ns;</text>
   <style><![CDATA[a > b { fill: red } a < b && c]]></style>
   <script><![CDATA[x]]></script>
+  <?render mode="fast"?>
+</svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!DOCTYPE svg [ <!ENTITY ns "http://www.w3.org/2000/svg"> <!ATTLIST svg version CDATA "1.1"> ]><svg xmlns="&ns;" viewBox="0 0 10 10" data-q='say "hi"' data-both='it&apos;s "q"' data-ws="a b&#10;c">
+  <title>A &amp; B &gt; C</title>
+  <g/>
+  <path d="M0 0L10 10"/>
+  <br/>
+  <text>&ns;</text>
+  <style><![CDATA[a > b { fill: red } a < b && c]]></style>
+  <script>x</script>
   <?render mode="fast"?>
 </svg>
 ```

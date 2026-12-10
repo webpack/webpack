@@ -64,6 +64,28 @@ Program[0,135] sourceType="module"
         callee: Identifier[131,132] name="u"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var foo;
+function w(a) {
+let x = foo;
+a += x;
+return a;
+}
+function v(a) {
+let x = foo;
+a ||= x;
+return a;
+}
+function u(a) {
+let x = g();
+a += x;
+return a;
+}
+w(), v(), u();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

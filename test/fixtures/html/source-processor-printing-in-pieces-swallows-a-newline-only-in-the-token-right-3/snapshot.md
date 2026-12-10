@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[14,29]:unexpected-doctype
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <div><listing>

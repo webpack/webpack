@@ -24,6 +24,14 @@ Program[0,66] sourceType="module"
       right: Literal[63,64] value=8 raw="8"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const n443 = 443;
+const m443 = n443 * 4;
+export default m443 + 8;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

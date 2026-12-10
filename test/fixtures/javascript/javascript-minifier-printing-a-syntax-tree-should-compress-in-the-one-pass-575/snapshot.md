@@ -80,6 +80,17 @@ Program[0,96] sourceType="module"
           expressions[1]: Identifier[94,95] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = f ? !1 : (g(), !0);
+x = f ? (g(), v) : !0;
+x = (f = a === b) ? !1 : v;
+x = (f = a === b) ? v : !0;
+x = (f ? l : r) ? !1 : v;
+x = (a, b) ? !1 : (c, d);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

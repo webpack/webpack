@@ -18,7 +18,7 @@ Program[0,10] sourceType="module"
 warning[1,9]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /(?<=a)+/: Nothing to repeat (1:1)

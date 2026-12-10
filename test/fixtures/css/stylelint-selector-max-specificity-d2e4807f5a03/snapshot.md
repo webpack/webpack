@@ -29,3 +29,16 @@ Stylesheet[0,43]
           prelude[5]: Ident[32,34] value="fg"
           prelude[6]: Whitespace[34,35] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.cd {
+@media print {
+.de {
+& + .fg {
+}
+}
+}
+}
+```

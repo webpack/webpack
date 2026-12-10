@@ -19,7 +19,22 @@ Stylesheet[0,46]
       value: Ident[42,45] value="row"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template: "a"1fr/1fr;
+grid-auto-flow: row;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{grid-template:"a"1fr/1fr;grid-auto-flow:row}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{grid-template:"a"1fr/1fr;grid-auto-flow:row}

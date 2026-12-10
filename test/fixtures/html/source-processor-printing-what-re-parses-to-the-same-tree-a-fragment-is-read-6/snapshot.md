@@ -26,7 +26,7 @@ Document[0,0]
 warning[0,9]:expected-doctype-but-got-start-tag warning[0,9]:unexpected-start-tag-ignored warning[37,47]:unexpected-end-tag warning[55,62]:unexpected-start-tag-ignored warning[66,66]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <math/><h2><a href=x><input><source><mi></mi></a></h2>

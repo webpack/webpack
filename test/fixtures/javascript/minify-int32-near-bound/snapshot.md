@@ -30,7 +30,22 @@ Program[0,82] sourceType="module"
         arguments: Literal[77,78] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x) {
+return (x | 0) + 9007199254740991 - 9007199254740991;
+}
+console.log(f(2));
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(x){return(x|0)+9007199254740991-9007199254740991}console.log(f(2));
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 function f(x){return(x|0)+9007199254740991-9007199254740991}console.log(f(2));

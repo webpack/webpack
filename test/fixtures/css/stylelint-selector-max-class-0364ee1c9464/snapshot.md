@@ -22,3 +22,10 @@ Stylesheet[0,22]
       value[1]: Ident[16,18] value="gh"
     prelude[9]: Whitespace[19,20] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.ab.cd.ef :not(.gh) {
+}
+```

@@ -20,6 +20,15 @@ Stylesheet[0,63]
       value: String[52,59] value="'\"\\" value[53,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+content: ";'@ /**/\"";
+content: '\'"\\';
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

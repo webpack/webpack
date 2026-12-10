@@ -16,6 +16,12 @@ Program[0,16] sourceType="module"
         right: Literal[13,14] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a + 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

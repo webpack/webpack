@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: Ident[17,22] value="reset"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+zOom: reset;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

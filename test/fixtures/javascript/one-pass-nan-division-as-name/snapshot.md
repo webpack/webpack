@@ -68,6 +68,17 @@ Program[0,225] sourceType="module"
           right: Literal[220,221] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a;
+console.log(delete (a = NaN));
+console.log(delete (a = 0 / 0));
+console.log(0 / 0, NaN, typeof (0 / 0), 0 / 0 + "");
+var o = {NaN: 1};
+console.log(o[0 / 0]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

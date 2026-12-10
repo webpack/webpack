@@ -20,6 +20,12 @@ Document[0,0]
 warning[0,50]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

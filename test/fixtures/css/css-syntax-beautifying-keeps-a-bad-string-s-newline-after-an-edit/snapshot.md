@@ -24,13 +24,6 @@ Stylesheet[0,27]
 warning[20,21]:newline-in-string
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a{color:red;--x:"abc
-;b:c}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -40,6 +33,13 @@ color: red;
 ;
 b: c;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{color:red;--x:"abc
+;b:c}
 ```
 
 ## prints {"mode":"beautify","visit":{"types":["Declaration"],"fields":["name"],"at":[{"type":"Declaration","name":"color","do":"replace","with":"color:blue"}]}}: code

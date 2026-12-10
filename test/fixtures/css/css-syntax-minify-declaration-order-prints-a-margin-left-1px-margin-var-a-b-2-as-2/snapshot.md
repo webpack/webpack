@@ -19,6 +19,16 @@ Stylesheet[0,40]
         value: Ident[35,38] value="--a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--b: 2;
+margin-left: 1px;
+margin: var(--a);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,12 @@ Program[0,50] sourceType="module"
       options: Identifier[39,49] name="attributes"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import((() => "foo")(x, y), attributes);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

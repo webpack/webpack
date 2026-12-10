@@ -23,6 +23,12 @@ Program[0,42] sourceType="module"
             body: BlockStatement[37,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const o = {get [k]() {}, set [k](v) {}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

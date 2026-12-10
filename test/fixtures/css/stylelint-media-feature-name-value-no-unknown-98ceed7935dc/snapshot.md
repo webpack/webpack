@@ -24,3 +24,10 @@ Stylesheet[0,53]
       value[6]: Whitespace[48,49] value=" "
     prelude[6]: Whitespace[50,51] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and ( -moz-min-resolution :  2dpcm ) {
+}
+```

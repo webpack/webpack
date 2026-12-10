@@ -52,6 +52,27 @@ Program[0,148] sourceType="module"
                 right: ThisExpression[140,144]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+constructor() {
+super();
+}
+static s() {}
+get g() {}
+set s(v) {}
+#p=1;
+static #q;
+static {
+this.x;
+}
+m() {
+return #p in this;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

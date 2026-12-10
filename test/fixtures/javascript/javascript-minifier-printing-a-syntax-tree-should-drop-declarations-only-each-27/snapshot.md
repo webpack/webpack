@@ -29,6 +29,16 @@ Program[0,71] sourceType="module"
               callee: Identifier[64,65] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+class K {}
+class C extends(null && K || class {}){}
+g();
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

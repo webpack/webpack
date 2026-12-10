@@ -61,6 +61,21 @@ Program[0,210] sourceType="module"
     declaration: Identifier[207,208] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var data = [];
+var a = 1;
+data.push(a);
+a = 2;
+data.push(a);
+var b = 3;
+b = 4;
+console.log(data.join(), b);
+export { a, data };
+export default b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

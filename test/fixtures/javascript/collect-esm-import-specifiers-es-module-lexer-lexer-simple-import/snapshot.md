@@ -20,6 +20,13 @@ Program[0,61] sourceType="module"
       arguments: Identifier[50,54] name="test"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import test from "test";
+console.log(test);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

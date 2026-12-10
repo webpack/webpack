@@ -17,14 +17,14 @@ Stylesheet[0,4]
 error[3,4]:eof-in-escape
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-@ab�;
-```
-
 ## parses {"entry":"parseAListOfComponentValues"}: tree
 
 ```
 AtKeyword[0,4] value="ab�" name[1,4]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+@ab�;
 ```

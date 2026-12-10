@@ -22,6 +22,15 @@ Stylesheet[0,40]
       value[3]: Ident[38,40] value="im"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-row: 1 !imptant;
+grid-row-end: 3 !im;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -10,7 +10,7 @@ comment[0,25|2,23|0,2]/* end=25
 Stylesheet[25,25]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /*! copyright bad-word */

@@ -25,3 +25,10 @@ Stylesheet[0,71]
       value: Ident[56,66] value="inline-end"
     prelude[13]: Whitespace[67,68] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::scroll-marker, ::scroll-marker-group, ::scroll-button(inline-end) {
+}
+```

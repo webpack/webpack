@@ -17,6 +17,16 @@ Stylesheet[0,23]
         value: Ident[20,21] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes k {
+100% {
+a: b;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

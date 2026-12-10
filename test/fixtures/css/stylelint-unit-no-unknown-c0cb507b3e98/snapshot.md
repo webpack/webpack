@@ -16,6 +16,14 @@ Stylesheet[0,34]
         value: Dimension[22,30] name="turn" value=0.25 name[26,30] value[22,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: rotate(0.25turn);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

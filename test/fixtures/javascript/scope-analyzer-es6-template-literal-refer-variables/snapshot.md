@@ -37,6 +37,17 @@ Program[0,152] sourceType="module"
             argument: Identifier[129,137] name="template"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+let i, j, k;
+function testing() {}
+let template = testing`testing ${i} and ${j}`;
+return template;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

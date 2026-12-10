@@ -22,6 +22,17 @@ Stylesheet[0,37]
       value: Number[35,36] value=0 integer value[35,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-area: a\;b;
+color: red;
+}.a {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -32,4 +43,10 @@ Stylesheet[0,37]
 
 ```
 .a{grid-area:a\;b;color:red;top:0}
+```
+
+## prints {"mode":"minify","transforms":{"reorderDeclarations":true}}: code
+
+```
+.a{color:red;grid-area:a\;b;top:0}
 ```

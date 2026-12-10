@@ -27,6 +27,12 @@ Program[0,33] sourceType="module"
               argument: Identifier[29,30] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f({...{a: 1, ...b}}, [ ...[ 1, ...c ] ]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

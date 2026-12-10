@@ -17,6 +17,13 @@ Stylesheet[0,33]
     prelude[1]: String[26,33] value="x.css" value[27,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes foo {
+}@import 'x.css';
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

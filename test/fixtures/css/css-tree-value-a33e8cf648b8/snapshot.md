@@ -17,6 +17,14 @@ Stylesheet[0,32]
         value[2]: Whitespace[15,16] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: var(--name,);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

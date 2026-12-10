@@ -31,6 +31,14 @@ Stylesheet[0,32]
       value: Ident[28,31] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is(.a > .b, .c ~ .d) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

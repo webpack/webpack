@@ -14,3 +14,10 @@ Stylesheet[0,12]
       value: Ident[5,8] value="ltr"
     prelude[2]: Whitespace[9,10] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:dir(ltr) {
+}
+```

@@ -16,6 +16,15 @@ Program[0,33] sourceType="module"
         expression: Identifier[24,29] name="there"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (true) {
+continue;
+there;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

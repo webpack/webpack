@@ -15,6 +15,13 @@ Program[0,29] sourceType="module"
     expression: Literal[23,29] raw="/foo/g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function fn() {}
+/foo/g;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

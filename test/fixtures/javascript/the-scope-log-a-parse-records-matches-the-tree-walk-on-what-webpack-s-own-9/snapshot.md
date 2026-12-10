@@ -35,6 +35,20 @@ Program[0,79] sourceType="module"
                 expression: Identifier[71,72] name="K"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(async x => x, async y => {
+await y;
+});
+(class {});
+(class K {
+m() {
+K;
+}
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

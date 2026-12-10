@@ -18,3 +18,10 @@ Stylesheet[0,23]
       value[4]: Whitespace[16,17] value=" "
       value[5]: Ident[17,20] value="baz"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo: bar baz) {
+}
+```

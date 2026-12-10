@@ -23,6 +23,14 @@ Stylesheet[0,26]
       value[9]: Comma[24,25] value=","
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: 0 0 0 0 red,;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

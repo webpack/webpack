@@ -37,6 +37,19 @@ Program[0,73] sourceType="module"
           elements[1]: Identifier[70,71] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(c) {
+var r = function() {
+var v;
+v = c.push(3);
+return v;
+}();
+return [ r, r ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

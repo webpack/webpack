@@ -13,3 +13,10 @@ Stylesheet[0,9]
     prelude[1]: Function[1,6] name="dir" name[1,4]
     prelude[2]: Whitespace[6,7] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:dir() {
+}
+```

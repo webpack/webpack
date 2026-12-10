@@ -27,6 +27,17 @@ Program[0,58] sourceType="module"
               callee: Identifier[54,55] name="M"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function h(e) {
+function M() {
+return 1 / 3;
+}
+return e / M();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -45,3 +45,10 @@ Stylesheet[0,149]
       value[8]: Number[142,145] value=100 integer value[142,145]
     prelude[14]: Whitespace[146,147] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (min-width: env(some-width-variable)) and (hover: env(some-width-variable)) and (aspect-ratio < env(some-number-variable) / 100) {
+}
+```

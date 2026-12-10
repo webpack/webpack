@@ -23,6 +23,12 @@ Program[0,97] sourceType="module"
           value: Literal[63,66] value="3" raw="'3'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var obj = {a: "1", b: "2", c: "3"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,7 +17,7 @@ Program[0,36] sourceType="script"
     expression: Literal[31,36] value="\u00008" raw="'\\08'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Octal literal in strict mode (2:1)

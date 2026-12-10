@@ -20,7 +20,23 @@ Stylesheet[0,54]
       value: Ident[48,53] value="block"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+max-height: var(--a);
+max-size: var(--b);
+display: block;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{max-height:var(--a);max-size:var(--b);display:block}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{max-height:var(--a);max-size:var(--b);display:block}

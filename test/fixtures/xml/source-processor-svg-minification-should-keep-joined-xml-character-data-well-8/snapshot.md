@@ -15,6 +15,12 @@ Document[0,138]
     childNodes[2]: Text[131,132] value=">"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<metadata/>></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

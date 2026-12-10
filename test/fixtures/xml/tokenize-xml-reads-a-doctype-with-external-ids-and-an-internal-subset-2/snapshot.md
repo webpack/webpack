@@ -11,7 +11,7 @@ Document[0,80]
   childNodes: Doctype[1,80] name="r" publicId[21,22] systemId[25,26]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE r PUBLIC "p" 's' [<!ENTITY e "]"><!ENTITY f ']'><!-- ] --><?pi ]?>] >

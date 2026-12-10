@@ -50,6 +50,15 @@ Program[0,124] sourceType="module"
         arguments: Identifier[120,121] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var u = (() => {})(a), v = function() {}(b(), 1);
+f((() => {})(c));
+w = (() => {})(...d);
+x = function(a = {}) {}(e);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

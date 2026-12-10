@@ -23,7 +23,7 @@ Document[0,186]
       attributes[1]: Attribute[167,177] name="d" value="M0 0h1" name[167,168] value[170,176]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="a"><stop stop-color="red"/></linearGradient><rect width="1" height="1" fill="url(#\61)"/><path id="unused" d="M0 0h1"/></svg>

@@ -20,6 +20,14 @@ Stylesheet[0,39]
         value[4]: Dimension[29,35] name="turn" value=1 integer name[31,35] value[29,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+rotate: rem(10turn, 2turn+1turn);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

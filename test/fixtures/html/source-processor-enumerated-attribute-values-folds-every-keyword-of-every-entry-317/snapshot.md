@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,24]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<track kind="SUBTITLES">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

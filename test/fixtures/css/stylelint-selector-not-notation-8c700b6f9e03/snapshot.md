@@ -26,3 +26,10 @@ Stylesheet[0,34]
       value[2]: Ident[27,30] value="div"
     prelude[4]: Whitespace[31,32] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:not(.foo ,:hover):not(a,div) {
+}
+```

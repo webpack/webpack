@@ -14,7 +14,7 @@ Program[0,8] sourceType="script"
       right: Literal[6,7] value=1 raw="1"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'let' is reserved (1:0)

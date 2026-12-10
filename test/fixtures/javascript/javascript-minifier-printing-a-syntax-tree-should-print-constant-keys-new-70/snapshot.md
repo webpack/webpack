@@ -28,6 +28,16 @@ Program[0,40] sourceType="module"
             arguments[1]: Identifier[37,38] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f(r) {
+var h;
+h = r();
+g(h, h);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

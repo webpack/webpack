@@ -23,6 +23,14 @@ Stylesheet[0,40]
         value[7]: Percentage[33,37] value=100 integer value[33,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: lch(0.5629 19.86 200/ 100%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

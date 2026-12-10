@@ -42,6 +42,12 @@ Program[0,107] sourceType="module"
           arguments: Literal[103,104] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ /a\b/gi.toString(), 1n.toString(), 255n.toString(16), NaN.toString(2), Infinity.toString(3), .5.toString(3) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

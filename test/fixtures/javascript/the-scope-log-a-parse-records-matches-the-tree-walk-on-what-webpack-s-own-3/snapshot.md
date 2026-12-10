@@ -25,6 +25,18 @@ Program[0,55] sourceType="module"
     expression: Identifier[53,54] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (x) {
+case 1:
+let y = 1;
+y;
+function z() {}
+}
+z;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

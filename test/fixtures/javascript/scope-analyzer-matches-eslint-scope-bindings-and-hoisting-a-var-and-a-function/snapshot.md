@@ -18,7 +18,7 @@ Program[0,25] sourceType="script"
     expression: Identifier[23,24] name="a"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Identifier 'a' has already been declared (1:16)

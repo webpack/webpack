@@ -21,6 +21,55 @@ Stylesheet[0,584]
                                                       value: Number[558,559] value=0 integer value[558,559]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 661, sha256 c0935e54df0aa001
+@document url-prefix() {
+@document url-prefix() {
+@document url-prefix() {
+@document url-prefix() {
+@document url-prefix() {
+@document url-prefix() {
+@document url-prefix() {
+@document url-prefix() {
+
+…
+rl-prefix() {
+@document url-prefix() {
+@document url-prefix() {
+@document url-prefix() {
+@document url-prefix() {
+@document url-prefix() {
+a {
+top: 0;
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

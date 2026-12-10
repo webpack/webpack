@@ -22,7 +22,7 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag error[60,60]:eof-in-cdata warning[60,60]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg><style><![CDATA[{{live]]>&#123;{literal<![CDATA[ rect{}]]></style></svg>

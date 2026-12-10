@@ -26,6 +26,13 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>
+<a href="/x?a&amp;b" title=t data-x>y</a></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

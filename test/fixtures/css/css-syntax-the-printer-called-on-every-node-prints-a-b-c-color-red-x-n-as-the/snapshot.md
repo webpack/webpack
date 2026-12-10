@@ -28,6 +28,16 @@ Stylesheet[0,24]
 warning[21,22]:invalid-escape
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a b , c {
+color: red;
+x: \
+;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

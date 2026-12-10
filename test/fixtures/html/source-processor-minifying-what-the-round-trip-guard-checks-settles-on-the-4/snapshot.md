@@ -23,7 +23,19 @@ Document[0,0]
 warning[0,16]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<form action=/a><p>xy</p></form>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<form action=/a><p>xy</form>
+```
+
+## prints {"mode":"minify","collapseWhitespace":"smart","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"removeRedundantAttributes":"all","sortAttributes":true,"sortTokenLists":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <form action=/a><p>xy</form>

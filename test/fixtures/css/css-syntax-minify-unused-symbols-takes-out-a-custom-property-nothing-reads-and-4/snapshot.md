@@ -15,7 +15,21 @@ Stylesheet[0,17]
       value: Ident[13,16] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--a\:b: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+:root{--a\:b:red}
+```
+
+## prints {"mode":"minify","unusedSymbols":["--a�"]}: code
 
 ```
 :root{--a\:b:red}

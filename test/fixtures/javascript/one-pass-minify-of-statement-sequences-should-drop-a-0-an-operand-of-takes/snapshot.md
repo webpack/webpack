@@ -106,6 +106,15 @@ Program[0,199] sourceType="module"
           property: Identifier[192,196] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(v, s, o) {
+return [ (1 | 0) >>> s, (v - 0 | 0) >>> s, (v++ | 0) >>> s, (~v | 0) >>> s, v >>> (1 | 0), (v | 0) >>> s, (+v | 0) >>> s, (o.x | 0) >>> s, v >>> (s | 0), (v | 0) >> s ];
+}
+console.log(f(-1, 0).join(), f(4.7, 33).join(), f("8", 1, {x: 2}).join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,12 @@ Document[0,0]
 warning[35,38]:expected-eof-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><body><p></p>x</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

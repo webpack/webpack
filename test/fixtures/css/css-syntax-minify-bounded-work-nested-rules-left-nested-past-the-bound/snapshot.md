@@ -21,6 +21,41 @@ Stylesheet[0,32599]
         value: Dimension[32591,32597] name="px" value=1023 integer name[32595,32597] value[32591,32595]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 38745, sha256 022d56bf6be85b4d
+.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+…
+5px;
+}
+.c1016 {
+top: 1016px;
+}
+.c1017 {
+top: 1017px;
+}
+.c1018 {
+top: 1018px;
+}
+.c1019 {
+top: 1019px;
+}
+.c1020 {
+top: 1020px;
+}
+.c1021 {
+top: 1021px;
+}
+.c1022 {
+top: 1022px;
+}
+.c1023 {
+top: 1023px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

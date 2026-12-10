@@ -24,6 +24,17 @@ Stylesheet[0,70]
         value[4]: Number[67,68] value=5 integer value[67,68]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-feature-values fancy {
+@styleset {
+MULTI-def2: 2 6;
+multi-def2: 3 4 5;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

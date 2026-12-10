@@ -23,7 +23,7 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <style>@\6e \61 \6d \65 \73 \70 \61 \63 \65  url(x);</style><style>p{color:red}</style>

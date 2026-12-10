@@ -16,6 +16,14 @@ Program[0,41] sourceType="module"
           argument: Identifier[31,36] name="value"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* f() {
+return yield value;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

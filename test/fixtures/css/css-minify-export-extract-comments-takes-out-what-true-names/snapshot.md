@@ -22,6 +22,18 @@ Stylesheet[10,114]
       value: Number[83,84] value=0 integer value[83,84]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! one */a {
+color: red;
+}b {
+color: blue;
+}/*! one *//* @license two */c {
+margin: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

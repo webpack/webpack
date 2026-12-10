@@ -33,6 +33,14 @@ Stylesheet[0,73]
                   value: Number[61,64] value=0.1 value[61,64]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: zero(0, one(1.1, two(2.22, ThReE(3.333, zero(calc(0.1))))));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

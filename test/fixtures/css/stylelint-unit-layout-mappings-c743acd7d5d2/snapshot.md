@@ -15,6 +15,14 @@ Stylesheet[0,22]
       value: Dimension[16,19] name="vh" value=0 integer name[17,19] value[16,17]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+block-size: 0vh;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -64,7 +64,31 @@ Program[0,171] sourceType="module"
       arguments: Literal[167,168] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function h(a, v) {
+console.log(a, v);
+}
+function f(a) {
+var v = arguments[0] = 2;
+h(a, v);
+}
+f(1);
+function k(a) {
+var v = arguments.length = 2;
+h(a, v);
+}
+k(1);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function h(a,v){console.log(a,v)}function f(a){var v=arguments[0]=2;h(a,v)}f(1);function k(a){var v=arguments.length=2;h(a,v)}k(1);
+```
+
+## prints {"mode":"minify","compress":{},"ecma":2020,"mangle":false}: code
 
 ```
 function h(a,v){console.log(a,v)}function f(a){var v=arguments[0]=2;h(a,v)}f(1);function k(a){var v=arguments.length=2;h(a,v)}k(1);

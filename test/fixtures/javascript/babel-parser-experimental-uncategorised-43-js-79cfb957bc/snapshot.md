@@ -16,6 +16,14 @@ Program[0,26] sourceType="module"
         value: Literal[18,23] value="bar" raw="\"bar\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+foo="bar";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

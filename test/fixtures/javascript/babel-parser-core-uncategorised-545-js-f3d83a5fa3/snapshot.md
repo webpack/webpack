@@ -18,7 +18,7 @@ Program[0,26] sourceType="script"
         callee: Identifier[19,22] name="foo"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'public' is reserved (1:8)

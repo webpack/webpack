@@ -20,6 +20,12 @@ Document[0,0]
 warning[6,6]:eof-before-tag-name warning[0,6]:expected-doctype-but-got-chars
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+hello&lt;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

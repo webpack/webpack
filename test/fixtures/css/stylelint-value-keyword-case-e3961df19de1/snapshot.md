@@ -15,6 +15,14 @@ Stylesheet[0,36]
       value: Ident[22,33] value="UPPER-ALPHA"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+ol {
+list-style-type: UPPER-ALPHA;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

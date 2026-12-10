@@ -30,6 +30,14 @@ Stylesheet[0,62]
         value[14]: Number[55,58] value=0.5 value[55,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: CoLoR(from InactiveCaptionText srgb r g b / 0.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

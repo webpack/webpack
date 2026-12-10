@@ -18,6 +18,12 @@ Stylesheet[0,36]
       value[2]: Whitespace[32,34] value="  "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url(test) supports(  2px  );
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

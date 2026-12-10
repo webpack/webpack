@@ -17,6 +17,14 @@ Stylesheet[8,32]
       value: Number[30,31] value=0 integer value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+/*! a */@import "x.css";a {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: String[16,22] value="10px" value[17,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-top: "10px";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

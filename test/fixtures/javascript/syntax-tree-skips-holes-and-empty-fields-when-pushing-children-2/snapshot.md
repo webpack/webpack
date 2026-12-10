@@ -34,6 +34,15 @@ Program[0,132] sourceType="module"
       exported: Identifier[128,129] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { a } from "./a"with{type: "json"};
+export { b } from "./b"with{type: "json"};
+import c from "./c";
+export { c };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

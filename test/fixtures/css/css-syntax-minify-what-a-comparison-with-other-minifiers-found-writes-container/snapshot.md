@@ -30,6 +30,16 @@ Stylesheet[0,62]
         value: Number[59,60] value=1 integer value[59,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container scroll-state(stuck : top) and style(--x: 1) {
+a {
+x: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

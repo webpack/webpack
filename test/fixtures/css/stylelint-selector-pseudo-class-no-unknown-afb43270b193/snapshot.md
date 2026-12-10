@@ -15,6 +15,13 @@ Stylesheet[0,24]
     prelude[3]: Whitespace[20,21] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page :not-my-pseudo {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

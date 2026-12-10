@@ -135,6 +135,58 @@ Stylesheet[0,534]
       value[2]: Function[519,531] name="--duration" name[519,529]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes fadeIn {
+from {
+top: 0;
+}
+}@keyframes LINEAR {
+from {
+top: 0;
+}
+}@keyframes spin {
+from {
+top: 0;
+}
+}@keyframes "spin" {
+from {
+top: 1px;
+}
+}@keyframes slide {
+from {
+top: 0;
+}
+}@keyframes unusedName {
+from {
+top: 0;
+}
+}.a {
+animation-name: "fade\49 n";
+}.b {
+animation: 1s LINEAR;
+}.c {
+animation: spin 1s;
+}.d {
+animation: slide v\61 r(--duration);
+}.e {
+animation: "\61";
+}@\6b eyframes bounceIn {
+from {
+top: 0;
+}
+}.f {
+animation: 1s bounceIn;
+}@keyframes spinX {
+from {
+top: 0;
+}
+}.g {
+animation: spinX --duration();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

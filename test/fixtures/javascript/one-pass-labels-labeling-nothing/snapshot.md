@@ -118,6 +118,42 @@ Program[0,682] sourceType="module"
           elements: Literal[676,677] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function nested(list) {
+outer: inner: break outer;
+first: {
+second: {
+list.push("block");
+break first;
+}
+}
+return list;
+}
+function body(list) {
+let count = 0;
+while (count++ < 2) step: {
+break step;
+}
+for (const item of list) skip: {
+break skip;
+}
+return count;
+}
+function kept(list) {
+outer: {
+inner: {
+if (list.length) break outer;
+list.push("inner");
+}
+console.log(list.length);
+}
+return list;
+}
+console.log(nested([]), body([ 1, 2 ]), kept([]), kept([ 0 ]));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

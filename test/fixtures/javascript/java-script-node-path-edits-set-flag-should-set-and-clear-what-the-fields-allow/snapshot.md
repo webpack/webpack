@@ -46,6 +46,19 @@ Program[0,58] sourceType="module"
           value: Identifier[55,56] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a?.b.c;
+({d: 1});
+x = {e() {}};
+function* f() {
+yield g;
+}
+a++;
+h = {i: i};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

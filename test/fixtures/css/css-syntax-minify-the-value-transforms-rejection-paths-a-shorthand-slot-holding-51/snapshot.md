@@ -21,6 +21,14 @@ Stylesheet[0,38]
         value: Number[35,36] value=4 integer value[35,36]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: opacity 1s ease steps(4);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

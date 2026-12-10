@@ -16,6 +16,14 @@ Stylesheet[0,25]
       value[2]: Ident[17,24] value="inherit"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin: inherit inherit;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

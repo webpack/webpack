@@ -13,6 +13,12 @@ Document[0,20]
     attributes[1]: Attribute[12,17] name="b" value="x" name[12,13] value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg  a="'" b='x' />
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

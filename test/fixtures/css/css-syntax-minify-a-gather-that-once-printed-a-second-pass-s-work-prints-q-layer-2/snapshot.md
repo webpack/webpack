@@ -26,6 +26,21 @@ Stylesheet[0,28]
         value: Ident[25,26] value="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.q {
+@layer x {
+a,e {
+b: c;
+}
+}
+t {
+u: v;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

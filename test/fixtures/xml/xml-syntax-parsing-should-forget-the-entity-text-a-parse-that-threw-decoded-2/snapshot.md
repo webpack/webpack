@@ -14,6 +14,12 @@ Document[0,50]
     childNodes: Text[43,46] value="NEW"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE r [<!ENTITY e "NEW">]><r a="&e;">&e;</r>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

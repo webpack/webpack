@@ -15,6 +15,14 @@ Stylesheet[0,41]
         value: Ident[36,39] value="Foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-variant-alternates: stylistic(Foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,7 @@ undefined
 error[7,8]:declaration-missing-initializer
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Complex binding patterns require an initialization value (1:7)

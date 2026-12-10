@@ -51,6 +51,18 @@ Program[0,129] sourceType="module"
         arguments: Literal[124,125] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var c = 1;
+function run(y) {
+~(0, +(c = 0, 0));
+switch (~(0, +(c += 2, y))) {}
+return c;
+}
+console.log(run(1), run(2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,13 @@ Program[0,42] sourceType="module"
       source: Literal[37,40] value="z" raw="\"z\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = import.defer("y");
+import.source("z");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

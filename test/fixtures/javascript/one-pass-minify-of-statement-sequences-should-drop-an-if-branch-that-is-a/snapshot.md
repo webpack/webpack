@@ -63,6 +63,25 @@ Program[0,158] sourceType="module"
       arguments: Literal[156,157] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function b() {
+console.log("b");
+return 1;
+}
+function c() {
+console.log("c");
+}
+function k(a) {
+if (a) typeof x;
+if (b()) 1; else 2;
+if (a) 1; else c();
+for (;;) if (a) 1; else break;
+}
+k(0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

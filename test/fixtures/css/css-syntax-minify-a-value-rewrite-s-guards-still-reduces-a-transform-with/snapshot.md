@@ -19,7 +19,21 @@ Stylesheet[0,33]
         value[4]: Number[30,31] value=0 integer value[30,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: translate3d(1px,0,0);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{transform:translate(1px)}
+```
+
+## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
 
 ```
 a{transform:translate(1px)}

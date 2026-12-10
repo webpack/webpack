@@ -15,6 +15,14 @@ Stylesheet[0,30]
         value: Number[27,28] value=5 integer value[27,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-perspective: calc(5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

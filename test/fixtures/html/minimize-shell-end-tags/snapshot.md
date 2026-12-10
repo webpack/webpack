@@ -21,6 +21,17 @@ Document[0,0]
       childNodes[1]: Text[120,137] value="\n\n\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><title>shell end tags</title>
+</head>
+<p>the source spelled no shell start tags, only their end tags</p>
+
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

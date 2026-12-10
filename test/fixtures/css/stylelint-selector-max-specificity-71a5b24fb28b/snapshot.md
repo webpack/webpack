@@ -21,3 +21,10 @@ Stylesheet[0,30]
     prelude[9]: Ident[19,27] value="sausages"
     prelude[10]: Whitespace[27,28] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.thing div .thing .sausages {
+}
+```

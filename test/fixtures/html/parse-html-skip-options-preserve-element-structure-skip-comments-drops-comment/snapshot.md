@@ -16,6 +16,12 @@ Document[0,0]
       childNodes: Element[25,32] name="p" name[26,27] content[28,28] startTag[25,28] endTag[28,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><!-- c --><p></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

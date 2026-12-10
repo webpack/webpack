@@ -36,6 +36,14 @@ Program[0,106] sourceType="module"
         arguments: Identifier[102,103] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let s = "PASS";
+if (typeof x == "undefined") console.log(s);
+if (typeof y != "undefined") console.log(y);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

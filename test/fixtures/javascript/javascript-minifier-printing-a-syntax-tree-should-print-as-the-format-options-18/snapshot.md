@@ -30,6 +30,15 @@ Program[0,46] sourceType="module"
       right: Identifier[43,46] name="a𞤀"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var \u{1e900} = 1;
+o["𞤀a"] = \u{1e900};
+var a\u{1e900} = 2;
+o.x = a\u{1e900};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

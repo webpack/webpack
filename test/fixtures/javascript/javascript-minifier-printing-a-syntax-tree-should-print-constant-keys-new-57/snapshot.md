@@ -24,6 +24,14 @@ Program[0,45] sourceType="module"
       source: Literal[41,44] value="x" raw="\"x\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const q = [ "a", 'b"' ];
+g("d'");
+import("x");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

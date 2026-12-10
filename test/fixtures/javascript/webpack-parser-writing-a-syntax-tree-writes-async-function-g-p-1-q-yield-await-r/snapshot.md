@@ -24,6 +24,14 @@ Program[0,51] sourceType="module"
             argument: Identifier[47,48] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function* g(p = 1, {q}) {
+yield* await r;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

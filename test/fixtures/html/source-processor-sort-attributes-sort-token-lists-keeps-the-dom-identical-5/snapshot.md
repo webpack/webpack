@@ -58,6 +58,12 @@ Document[0,0]
         childNodes: Text[398,399] value="l"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><html lang=en><head><meta charset=utf-8><title>t</title></head><body><div class="a b c" data-z=1 hidden id=n1><span class=x>t</span></div><div class="a b c" data-z=1 hidden id=n2><span class=x>t</span></div><div class="a b c" data-z=1 hidden id=n3><span class=x>t</span></div><svg viewBox="0 0 1 1"><rect zz=1 aa=2 /></svg><table><tr><td colspan=2>c</td></tr></table><a href=/x ping="/p1 /p2">l</a></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

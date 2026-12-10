@@ -37,6 +37,22 @@ Stylesheet[0,93]
         value: Ident[87,91] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@\6d edia (min-width:1px) {
+.a {
+color: red;
+}
+}.b {
+margin: 0;
+}@\6d edia (min-width:1px) {
+.c {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

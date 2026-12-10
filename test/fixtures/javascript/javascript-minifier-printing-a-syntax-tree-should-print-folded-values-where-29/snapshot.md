@@ -15,7 +15,21 @@ Program[0,17] sourceType="module"
     test: Identifier[15,16] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+do {
+x();
+} while (y);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+do{x()}while(y);
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"module":true}: code
 
 ```
 do{x()}while(y);

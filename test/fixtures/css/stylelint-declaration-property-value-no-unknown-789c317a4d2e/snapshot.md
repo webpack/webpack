@@ -19,6 +19,15 @@ Stylesheet[0,34]
       value[1]: Ident[29,31] value="px"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--foo: 1;
+top: var(--foo)px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

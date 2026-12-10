@@ -14,6 +14,14 @@ Stylesheet[0,35]
       value: Ident[4,5] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -36,4 +44,34 @@ a{b:c}/*# sourceMappingURL=x.map */
 
 ```
 {"keepNone":[[["# sourceMappingURL=x.map ",1,6],false]]}
+```
+
+## prints {"mode":"minify","transforms":{}}: code
+
+```
+a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"comments":"some"}}: code
+
+```
+a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"comments":false}}: code
+
+```
+a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"comments":{"regexp":"nothing-matches"}}}: code
+
+```
+a{b:c}
+```
+
+## prints {"mode":"minify","transforms":{"comments":{"fixture":"keepNone"}},"check":{"fixture":"check"}}: code
+
+```
+a{b:c}
 ```

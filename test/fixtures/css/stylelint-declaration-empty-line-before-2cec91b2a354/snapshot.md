@@ -19,6 +19,15 @@ alue=15 integer name[13,15] value[11,13]
       value: Dimension[29,32] name="px" value=5 integer name[30,32] value[29,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: 15px;
+bottom: 5px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

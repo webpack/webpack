@@ -49,6 +49,16 @@ Stylesheet[0,106]
         value[10]: Semicolon[101,102] value=";"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--foo: 1;
+--bar: 2;
+color: if(style(--foo: 1): if(style(--bar: 2): red; else: blue;); else: green;);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

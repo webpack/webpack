@@ -31,7 +31,25 @@ Stylesheet[0,61]
       value: Number[59,60] value=1 integer value[59,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+grid-row-start: 1;
+}.b {
+grid-area: 2/2/2/2;
+}.c {
+grid-row-start: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{grid-row-start:1}.b{grid-area:2/2/2/2}.c{grid-row-start:1}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 .a{grid-row-start:1}.b{grid-area:2/2/2/2}.c{grid-row-start:1}

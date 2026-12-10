@@ -22,7 +22,7 @@ Document[0,0]
 warning[22,28]:unexpected-form-in-table warning[28,34]:unexpected-form-in-table warning[34,34]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><table><form></form></table>

@@ -27,6 +27,16 @@ Program[0,44] sourceType="module"
               expressions: Identifier[38,39] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+(function(o) {
+g(o);
+})([ `t${h}` ]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

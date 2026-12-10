@@ -105,6 +105,34 @@ Program[0,430] sourceType="module"
         property: Identifier[426,427] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var made = new (function(a) {
+return function Made() {
+this.a = a;
+};
+}(7));
+console.log(made.a);
+console.log((new (function() {
+return function() {
+this.b = 2;
+};
+}())).b);
+console.log(new (function() {
+return class {
+constructor(c) {
+this.c = c;
+}
+};
+}())(3).c);
+console.log(new (function() {
+return function(d) {
+this.d = d;
+};
+}())(4).d);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

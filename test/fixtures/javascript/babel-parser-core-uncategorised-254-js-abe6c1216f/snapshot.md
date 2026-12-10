@@ -14,6 +14,14 @@ Program[0,22] sourceType="module"
       body: BreakStatement[15,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (true) {
+break;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

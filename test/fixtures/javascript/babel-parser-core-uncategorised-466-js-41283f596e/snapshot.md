@@ -25,7 +25,7 @@ Program[0,43] sourceType="module"
 warning[29,35]:strict-delete
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (1:29)

@@ -63,6 +63,21 @@ Program[0,114] sourceType="module"
         test: Identifier[111,112] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = (() => -a)() ** 2;
+x = (() => !a)().b;
+x = (() => !a)()();
+x = `${(() => !a)()}`;
+x = (() => void a)()``;
+function q() {
+do {
+break;
+} while (e);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,16 @@ Stylesheet[0,50]
       value: Ident[45,49] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-grow: 1;
+flex-shrink: inherit;
+flex-basis: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

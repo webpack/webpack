@@ -17,6 +17,14 @@ Stylesheet[0,32]
       value: Ident[28,31] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:nth-last-child(2n+1) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,22]
       value: Ident[17,21] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:autofill {
+color: blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -45,6 +45,13 @@ Program[0,98] sourceType="module"
               right: Literal[94,95] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a, b;
+x = [ typeof [], typeof {}, typeof (a === b), typeof !a, typeof class {}, typeof {a: f()}, typeof (a = b === 1) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

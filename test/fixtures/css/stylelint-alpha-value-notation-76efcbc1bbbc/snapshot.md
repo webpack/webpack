@@ -15,6 +15,14 @@ Stylesheet[0,20]
       value: Number[13,18] value=0.003 value[13,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+opacity: 0.003;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

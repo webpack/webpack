@@ -19,6 +19,14 @@ Stylesheet[0,30]
       value[5]: Comma[28,29] value=","
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: opacity 1s ease,;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

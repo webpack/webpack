@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[5,24]:unexpected-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<frameset rows="1"> <frameset cols="2"><frame></frameset></frameset>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

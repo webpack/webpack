@@ -189,6 +189,39 @@ Document[0,0]
       childNodes[32]: Text[1900,1909] value="\n\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Cold constructs</title>
+<style>.a{color:red;.b{color:blue}}.c{color:light-dark(#fff,#000)}@layer x{.d{top:0}}@layer x{.e{top:0}}.f{text-decoration:underline;text-decoration:underline dotted}.g{inset:1px 2px}.h{>.i{top:0}}</style>
+</head>
+<body>
+<search><form><fieldset><legend>Legend</legend>
+	<label>Number <input name=n inputmode=numeric enterkeyhint=done autocapitalize=none spellcheck=false writingsuggestions=false list=opts></label>
+	<datalist id=opts><option value=a></option><option value=b></option></datalist>
+	<select><optgroup label=g><option>x</option></optgroup></select>
+	<output name=o for=n>0</output>
+	<progress value=1 max=2></progress><meter value=1 min=0 max=2></meter>
+</fieldset></form></search>
+<hgroup><h1>Title</h1><p>Subhead</p></hgroup>
+<menu><li><button popovertarget=p popovertargetaction=toggle>open</button></li></menu>
+<div id=p popover=auto>popped</div>
+<dialog open><p>dialog</p></dialog>
+<details open><summary>Summary</summary><p>body</p></details>
+<picture><source srcset="a.avif" type="image/avif"><img src=a.png alt="" loading=lazy decoding=async fetchpriority=low referrerpolicy=no-referrer></picture>
+<p><bdi>עברית</bdi> <bdo dir=rtl>rtl</bdo> long<wbr>word <ruby>漢<rt>kan</rt></ruby></p>
+<p draggable=true translate=no accesskey=k contenteditable=true inert>attributes</p>
+<table><caption>Caption</caption><colgroup><col span=2></colgroup><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody><tfoot><tr><td>3</td><td>4</td></tr></tfoot></table>
+<noscript><p>no script</p></noscript>
+<template id=t><slot name=s></slot></template>
+<span is=my-el slot=s part=label exportparts="label: outer">slotted</span>
+<script nomodule type="application/ld+json">{ "a" : 1 }</script>
+<script type="importmap">{ "imports" : { "a" : "./a.js" } }</script>
+<script type="speculationrules">{ "prerender" : [ { "where" : { "href_matches" : "/x" } } ] }</script>
+
+</body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

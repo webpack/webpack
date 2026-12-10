@@ -24,6 +24,14 @@ Stylesheet[0,29]
         value[9]: Delim[26,27] value="/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgb(from red r g b/);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

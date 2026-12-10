@@ -21,7 +21,7 @@ Program[0,97] sourceType="script"
                 right: Literal[87,89] value=42 raw="42"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use keyword 'await' outside an async function (4:8)

@@ -23,6 +23,14 @@ Program[0,32] sourceType="module"
             property: Identifier[29,30] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, g) {
+return [ {x: x}.x ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

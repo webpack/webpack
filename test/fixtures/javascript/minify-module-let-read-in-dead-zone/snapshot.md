@@ -16,7 +16,21 @@ Program[0,21] sourceType="module"
   body[2]: ExportNamedDeclaration[10,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x;
+let x;
+export { };
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+x;let x;export{};
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"module":true}: code
 
 ```
 x;let x;export{};

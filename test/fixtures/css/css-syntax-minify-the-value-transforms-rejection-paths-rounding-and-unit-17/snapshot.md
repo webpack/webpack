@@ -14,6 +14,14 @@ Stylesheet[0,11]
       value: Dimension[4,10] name="pt" value=0.75 name[8,10] value[4,8]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: 0.75pt;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

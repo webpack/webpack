@@ -25,6 +25,14 @@ Stylesheet[0,57]
         value[3]: Dimension[49,53] name="px" value=10 integer name[51,53] value[49,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: rem-calc(10px+ 10px) rem-calc(10px+ 10px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

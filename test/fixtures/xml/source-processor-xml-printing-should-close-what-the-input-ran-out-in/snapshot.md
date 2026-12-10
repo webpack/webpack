@@ -12,14 +12,14 @@ Document[0,12]
     childNodes: Comment[3,12] value=" open"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<r/>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <r><!-- open--></r>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<r/>
 ```

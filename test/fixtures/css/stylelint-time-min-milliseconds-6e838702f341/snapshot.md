@@ -30,6 +30,14 @@ Stylesheet[0,56]
       value[15]: Dimension[49,53] name="ms" value=20 integer name[51,53] value[49,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: foo 0.8s ease 0.2s, bar 0.7s ease 20ms;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

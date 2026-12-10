@@ -39,6 +39,30 @@ Program[0,114] sourceType="module"
       test: Literal[111,112] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (a) {
+default:
+b();
+case 0:
+break;
+}
+switch (a) {
+case 0:
+break;
+default:
+b();
+case 1:
+}
+switch (a) {
+default:
+b();
+break;
+case 1:
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

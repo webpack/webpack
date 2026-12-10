@@ -16,7 +16,22 @@ Stylesheet[0,21]
       value: Dimension[17,20] name="px" value=2 integer name[18,20] value[17,18]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+\74 op: 1px;
+top: 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{top:2px}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{top:2px}

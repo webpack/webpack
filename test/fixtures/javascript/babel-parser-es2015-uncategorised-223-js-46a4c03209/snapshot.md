@@ -16,7 +16,7 @@ undefined
 error[7,8]:pattern-has-accessor
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Object pattern can't contain getter or setter (1:7)

@@ -21,6 +21,14 @@ Stylesheet[0,13]
       value: Number[11,12] value=1 integer value[11,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.b,.a,.b {
+c: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -31,4 +39,64 @@ Stylesheet[0,13]
 
 ```
 .b,.a,.b{c:1}
+```
+
+## prints {"mode":"minify","transforms":{"comments":"all"}}: code
+
+```
+.a,.b{c:1}
+```
+
+## prints {"mode":"minify","transforms":{"mergeLonghands":false}}: code
+
+```
+.a,.b{c:1}
+```
+
+## prints {"mode":"minify","transforms":{"mergeRules":false}}: code
+
+```
+.a,.b{c:1}
+```
+
+## prints {"mode":"minify","transforms":{"normalizeQuotes":false}}: code
+
+```
+.a,.b{c:1}
+```
+
+## prints {"mode":"minify","transforms":{"reduceFunctions":false}}: code
+
+```
+.a,.b{c:1}
+```
+
+## prints {"mode":"minify","transforms":{"removeDeadRules":false}}: code
+
+```
+.a,.b{c:1}
+```
+
+## prints {"mode":"minify","transforms":{"shortenColors":false}}: code
+
+```
+.a,.b{c:1}
+```
+
+## prints {"mode":"minify","transforms":{"shortenMediaQueries":false}}: code
+
+```
+.a,.b{c:1}
+```
+
+## prints {"mode":"minify","transforms":{"shortenNumbers":false}}: code
+
+```
+.a,.b{c:1}
+```
+
+## prints {"mode":"minify","transforms":{"shortenValues":false}}: code
+
+```
+.a,.b{c:1}
 ```

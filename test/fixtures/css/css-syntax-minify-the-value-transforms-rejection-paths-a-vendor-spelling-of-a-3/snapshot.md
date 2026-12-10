@@ -16,6 +16,14 @@ Stylesheet[0,41]
       value[2]: Ident[34,40] value="bottom"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-transform-origin: center bottom;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

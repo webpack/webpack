@@ -18,6 +18,15 @@ Stylesheet[0,48]
       value: Ident[44,47] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+outline: 1px solid !important;
+outline-color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -30,6 +30,18 @@ Program[0,53] sourceType="module"
       callee: Identifier[49,50] name="w"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var foo;
+function w(a) {
+let x = foo;
+slot += x;
+return a;
+}
+w();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Stylesheet[0,8]
 error[8,8]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.f {
+&:is();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

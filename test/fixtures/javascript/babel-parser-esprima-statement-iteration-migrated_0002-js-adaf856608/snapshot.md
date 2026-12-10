@@ -21,6 +21,15 @@ Program[0,32] sourceType="module"
       right: Literal[28,30] value=10 raw="10"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+do {
+x++;
+y--;
+} while (x < 10);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

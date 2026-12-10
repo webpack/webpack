@@ -47,6 +47,23 @@ Program[0,213] sourceType="module"
                         property: Identifier[192,197] name="close"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+async* #readLines(path) {
+let file = await fileOpen(path);
+try {
+while (!file.EOF) {
+yield await file.readLine();
+}
+} finally {
+await file.close();
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

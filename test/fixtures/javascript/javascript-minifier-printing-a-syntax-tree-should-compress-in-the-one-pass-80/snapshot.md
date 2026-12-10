@@ -19,6 +19,13 @@ Program[0,35] sourceType="module"
     declaration: Identifier[33,34] name="B"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const B = () => "b" + v;
+export default B;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

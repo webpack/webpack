@@ -23,6 +23,14 @@ Program[0,68] sourceType="module"
             body: EmptyStatement[53,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+for (var [a, b, c] in array) ;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

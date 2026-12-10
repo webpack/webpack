@@ -14,6 +14,14 @@ Stylesheet[0,30]
       value[1]: Number[26,29] value=26 integer value[26,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+unicode-range: U+26;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -58,6 +58,15 @@ Program[0,126] sourceType="module"
           arguments: Literal[123,124] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(Math, parseInt) {
+x = [ Math.abs(-1), parseInt("1") ];
+}
+x = [ Math?.abs(-1), Math.abs?.(-1), Math.abs(...[ g ]), Math.abs(1) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,15 @@ Stylesheet[0,35]
       value[2]: Number[32,34] value=-1 integer value[32,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-row: span 2;
+grid-column: 1/-1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

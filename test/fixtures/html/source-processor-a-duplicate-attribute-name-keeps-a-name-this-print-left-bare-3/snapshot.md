@@ -25,7 +25,7 @@ Document[0,0]
 warning[20,21]:unexpected-solidus-in-tag warning[0,27]:expected-doctype-but-got-start-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <div {{#if x}} a {{/if}} a></div>

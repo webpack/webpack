@@ -17,6 +17,14 @@ Program[0,44] sourceType="module"
           property: Identifier[37,43] name="source"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return /(?<a>x)|(?<a>y)/.source;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,12 +20,6 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-tag-ignored warning[4,8]:unexpected-start-tag-ignored warning[9,14]:unexpected-end-tag warning[14,19]:unexpected-end-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-ax
-```
-
 ## parses {"options":{"fragmentContext":"table"}}: tree
 
 ```
@@ -42,4 +36,10 @@ Document[0,0]
 
 ```
 warning[19,20]:unexpected-character-implies-table-voodoo
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+ax
 ```

@@ -18,6 +18,15 @@ Stylesheet[0,27]
       value[2]: Number[25,26] value=0 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: #ff0000;
+margin: 0 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -44,4 +53,10 @@ Declaration[2,15] !skipChildren
 /Declaration
 Declaration[16,26] !skipChildren
 /Declaration
+```
+
+## prints {"mode":"minify","visit":{"types":["Declaration","Ident","Hash","Comment"],"exit":true,"at":[{"type":"Declaration","do":"skipChildren"}]}}: code
+
+```
+a{color:red;margin:0}
 ```

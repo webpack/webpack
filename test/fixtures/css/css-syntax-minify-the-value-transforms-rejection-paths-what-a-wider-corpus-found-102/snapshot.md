@@ -34,7 +34,23 @@ Stylesheet[0,72]
       value: Number[70,71] value=1 integer value[70,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a:-webkit-autofill,.b:-webkit-autofill {
+x: 1;
+}.a:autofill,.b:autofill {
+x: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a:-webkit-autofill,.b:-webkit-autofill{x:1}.a:autofill,.b:autofill{x:1}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100","firefox 100","safari 15.4"]}}: code
 
 ```
 .a:-webkit-autofill,.b:-webkit-autofill{x:1}.a:autofill,.b:autofill{x:1}

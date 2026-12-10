@@ -16,6 +16,14 @@ Stylesheet[0,13]
       value[2]: Number[8,12] value=-0.34 value[8,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: u+12-.34;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

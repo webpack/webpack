@@ -16,6 +16,15 @@ Stylesheet[0,48]
       value: Ident[43,47] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: ease;
+animation-timing-function: ease;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,6 +25,20 @@ Stylesheet[0,63]
           value: Ident[51,56] value="black"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: pink;
+ {
+&:hover {
+color: orange;
+color: black;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -33,6 +33,21 @@ Stylesheet[0,47]
       value: Ident[45,46] value="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+d: e;
+.b {
+x: y;
+}
+}@namespace url(x);a {
+d: e;
+}a .b {
+x: y;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

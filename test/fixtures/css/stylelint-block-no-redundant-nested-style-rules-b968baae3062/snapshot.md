@@ -21,6 +21,16 @@ Stylesheet[0,32]
         value: String[25,27] value[26,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+&::before {
+content: "";
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

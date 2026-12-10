@@ -18,6 +18,14 @@ Stylesheet[0,31]
       value[4]: Ident[26,30] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+list-style: disc outside none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

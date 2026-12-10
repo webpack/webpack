@@ -26,6 +26,12 @@ Document[0,0]
 warning[0,26]:expected-doctype-but-got-start-tag warning[66,67]:unexpected-null-character warning[74,75]:unexpected-null-character
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"<iframe srcdoc=\"<b>q</b>\"></iframe><style>a{b:c}</style><p title=\"\u0000&#48;:0\u0000\">t</p>"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

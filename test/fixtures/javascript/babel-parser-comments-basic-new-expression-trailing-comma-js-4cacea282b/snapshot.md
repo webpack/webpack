@@ -15,6 +15,12 @@ Program[0,45] sourceType="module"
       arguments[1]: Identifier[9,10] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+new C(a, b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

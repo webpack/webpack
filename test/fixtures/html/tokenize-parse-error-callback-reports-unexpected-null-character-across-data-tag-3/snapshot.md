@@ -19,3 +19,9 @@ Document[0,0]
 ```
 warning[6,7]:unexpected-null-character warning[12,12]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+"<!-- a\u0000b -->"
+```

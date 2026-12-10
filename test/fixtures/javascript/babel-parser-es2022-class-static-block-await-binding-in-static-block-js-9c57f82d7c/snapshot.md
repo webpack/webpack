@@ -16,7 +16,7 @@ undefined
 error[117,122]:await-binding-identifier-in-static-block
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Cannot use await in class static initialization block (3:21)

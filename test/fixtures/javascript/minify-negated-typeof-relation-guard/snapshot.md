@@ -88,6 +88,28 @@ Program[0,376] sourceType="module"
           value: Identifier[360,372] name="setUpDefined"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function setUp(types, brands) {
+types.avc1 = [];
+if (typeof Uint8Array === "undefined") {
+return;
+}
+brands.push(new Uint8Array(types.avc1));
+brands.ready = true;
+}
+function setUpDefined(types, brands) {
+types.avc1 = [];
+if (typeof Uint8Array !== "undefined") {
+return;
+}
+brands.push(types.avc1);
+brands.ready = false;
+}
+module.exports = {setUp: setUp, setUpDefined: setUpDefined};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

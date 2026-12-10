@@ -16,6 +16,14 @@ Program[0,33] sourceType="module"
           callee: Identifier[18,27] name="getReader"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+using basic = getReader();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

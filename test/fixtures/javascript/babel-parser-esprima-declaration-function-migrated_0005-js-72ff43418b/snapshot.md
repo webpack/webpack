@@ -18,7 +18,7 @@ Program[0,54] sourceType="script"
             expression: Literal[37,49] value="use strict" raw="\"use strict\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding eval in strict mode (1:9)

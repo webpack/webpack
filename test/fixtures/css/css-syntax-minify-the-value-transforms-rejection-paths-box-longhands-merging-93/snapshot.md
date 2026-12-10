@@ -15,7 +15,21 @@ Stylesheet[0,24]
       value: Ident[19,23] value="flex"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.sm\:-flex {
+display: flex;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.sm\:-flex{display:flex}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
 
 ```
 .sm\:-flex{display:flex}

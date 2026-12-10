@@ -31,3 +31,12 @@ Stylesheet[0,81]
         value[2]: String[68,75] value="value" value[69,74]
       prelude[8]: Whitespace[76,77] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[type="text"] {
+&:hover > [data-attribute="value"][data-attribute-2="value"] {
+}
+}
+```

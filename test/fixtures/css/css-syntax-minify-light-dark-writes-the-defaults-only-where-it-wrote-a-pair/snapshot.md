@@ -14,7 +14,21 @@ Stylesheet[0,23]
       value: Ident[18,22] value="dark"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+html {
+color-scheme: dark;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+html{color-scheme:dark}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 html{color-scheme:dark}

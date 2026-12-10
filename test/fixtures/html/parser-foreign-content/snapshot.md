@@ -41,6 +41,19 @@ Document[0,0]
 warning[129,133]:unexpected-html-element-in-foreign-content warning[129,133]:unexpected-end-tag warning[155,162]:unexpected-end-tag warning[155,162]:unexpected-end-tag warning[175,181]:unexpected-end-tag error[216,216]:eof-in-cdata warning[216,216]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><html><body>
+	<svg>a]b</svg>
+	<svg>c]</svg>
+	<svg>d]]e</svg>
+	<svg><circle/></svg><p></p>after-p
+	<div><svg><g>after-end-tag</g></svg></div>
+	<svg>unterminated
+</svg></body></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

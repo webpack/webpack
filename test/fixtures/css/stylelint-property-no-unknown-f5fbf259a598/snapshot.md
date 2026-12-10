@@ -17,6 +17,16 @@ Stylesheet[0,24]
         value: Number[18,19] value=1 integer value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer {
+a {
+foo: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -86,6 +86,37 @@ Program[0,204] sourceType="module"
             callee: Identifier[200,201] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+try {} finally {
+let x = foo();
+}
+for (;;) {
+const x = y;
+}
+}
+function g() {
+if (x) {
+let a = f();
+} else g();
+while (x) {
+let y = z();
+if (1) continue;
+z();
+}
+}
+function h() {
+if (x) {
+let a = 1, b = f();
+} else h();
+if (x) {
+let a = f(), b = 1;
+} else h();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

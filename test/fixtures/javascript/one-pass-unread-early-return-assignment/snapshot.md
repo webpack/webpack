@@ -54,6 +54,24 @@ Program[0,198] sourceType="module"
       arguments: Identifier[189,195] name="target"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var target, n = 0;
+function check() {
+return n++ > 0;
+}
+function arg() {
+return 0;
+}
+(function(unused) {
+if (check()) return;
+var dead = target = 1;
+unused;
+})(arg());
+console.log(target);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

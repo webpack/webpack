@@ -25,7 +25,19 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[0,7]:non-void-html-element-start-tag-with-trailing-solidus warning[19,27]:unexpected-start-tag-implies-table-voodoo warning[27,31]:unexpected-start-tag-implies-table-voodoo warning[31,31]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<body/> <table><tr><option><li>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<body> <table><tr><option><li>
+```
+
+## prints {"mode":"minify","collapseWhitespace":"all","removeImpliedTags":"all"}: code
 
 ```
 <body> <table><tr><option><li>

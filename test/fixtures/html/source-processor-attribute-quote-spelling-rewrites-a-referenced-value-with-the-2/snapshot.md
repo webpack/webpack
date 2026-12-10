@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,39]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input type="&#x54;&#x45;&#x58;&#x54;">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

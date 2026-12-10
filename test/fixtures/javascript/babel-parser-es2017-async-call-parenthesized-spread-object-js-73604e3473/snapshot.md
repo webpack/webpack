@@ -18,6 +18,12 @@ Program[0,30] sourceType="module"
             argument: Identifier[22,25] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var foo = async({...foo});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

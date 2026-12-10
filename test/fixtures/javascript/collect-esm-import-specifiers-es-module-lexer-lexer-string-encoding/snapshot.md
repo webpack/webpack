@@ -29,6 +29,17 @@ Program[0,208] sourceType="module"
         callee: Literal[182,198] value="./𠈄.js" raw="'./\\u{20204}.js'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import "./abc.js";
+import "./𠈄.js";
+import("./𠈄.js");
+import("./𠈄.js" + dyn);
+import("./𠈄.js");
+import("./𠈄.js"());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

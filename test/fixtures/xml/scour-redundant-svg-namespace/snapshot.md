@@ -36,6 +36,19 @@ Document[0,390]
     childNodes[8]: Text[382,383] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:vector="http://www.w3.org/2000/svg">
+	<rect height="300" width="300"/>
+	<svg:rect height="200" width="200">
+		<title>Test</title>
+	</svg:rect>
+	<vector:rect height="100" width="100"/>
+	<svg:text xml:space="preserve">  Hallo World  </svg:text>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -55,4 +68,17 @@ Document[0,390]
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:vector="http://www.w3.org/2000/svg"><rect height="300" width="300"/><svg:rect height="200" width="200">
 		<title>Test</title>
 	</svg:rect><vector:rect height="100" width="100"/><svg:text xml:space="preserve">  Hallo World  </svg:text></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:vector="http://www.w3.org/2000/svg">
+	<rect height="300" width="300"/>
+	<svg:rect height="200" width="200">
+		<title>Test</title>
+	</svg:rect>
+	<vector:rect height="100" width="100"/>
+	<svg:text xml:space="preserve">  Hallo World  </svg:text>
+</svg>
 ```

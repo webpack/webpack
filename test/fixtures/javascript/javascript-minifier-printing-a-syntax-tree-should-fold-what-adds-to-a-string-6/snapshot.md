@@ -30,6 +30,14 @@ Program[0,47] sourceType="module"
         right: Literal[45,47] raw="\"\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const A = Array;
+A.prototype.join = () => "x";
+a = [ 1 ] + "";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

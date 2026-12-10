@@ -26,6 +26,15 @@ Program[0,74] sourceType="module"
           init: Literal[66,71] value="foo" raw="'foo'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+const g = true ? foo => {} : null;
+const foo = "foo";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

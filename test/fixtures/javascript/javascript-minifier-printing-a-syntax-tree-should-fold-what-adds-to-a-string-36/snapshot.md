@@ -23,7 +23,21 @@ Program[0,45] sourceType="module"
             property: Identifier[37,43] name="length"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+return [ ("" + typeof b).length ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(b,c){return[(""+typeof b).length]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
 function f(b,c){return[(""+typeof b).length]}

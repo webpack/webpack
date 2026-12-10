@@ -16,7 +16,7 @@ Program[0,19] sourceType="module"
       arguments: Literal[13,16] value="é" raw="\"é\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 console.log("é");

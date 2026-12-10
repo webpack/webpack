@@ -18,7 +18,22 @@ Stylesheet[0,46]
       value[2]: Ident[40,45] value="start"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+place-items: center;
+place-items: center start;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{place-items:center;place-items:center start}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 80"]}}: code
 
 ```
 a{place-items:center;place-items:center start}

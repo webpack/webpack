@@ -34,6 +34,18 @@ Stylesheet[0,87]
       value: Ident[80,84] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+fill: #FFFFFF;
+}text > tspan {
+stroke: red;
+}a[href="x&y"] {
+fill: blue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

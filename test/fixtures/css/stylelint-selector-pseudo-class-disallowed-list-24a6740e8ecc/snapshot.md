@@ -14,3 +14,10 @@ Stylesheet[0,10]
     prelude[2]: Function[2,7] name="has" name[2,5]
     prelude[3]: Whitespace[7,8] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:has() {
+}
+```

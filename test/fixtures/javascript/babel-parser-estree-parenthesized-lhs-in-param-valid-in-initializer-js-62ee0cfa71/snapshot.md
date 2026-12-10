@@ -55,6 +55,15 @@ Program[0,117] sourceType="module"
     body: BlockStatement[114,116]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(x = (a = 1)) => {};
+({x = ({y: a} = 1)}) => {};
+({[a = 1]: x}) => {};
+function f({x = ({y: a} = 1)}) {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

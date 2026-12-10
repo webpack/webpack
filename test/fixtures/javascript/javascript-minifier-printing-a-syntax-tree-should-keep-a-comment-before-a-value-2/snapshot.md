@@ -38,6 +38,16 @@ Program[0,74] sourceType="module"
         arguments: ObjectExpression[70,72]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function h(c) {
+if (c.x) return c;
+return 2;
+}
+console.log(h({x: 1}).x, h({}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

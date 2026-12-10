@@ -40,7 +40,31 @@ Program[0,89] sourceType="module"
       callee: Identifier[86,87] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 1;
+class C {
+static {
+h(a);
+}
+x=a;
+}
+h();
+var b = 2;
+function q() {
+return b;
+}
+h();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var a=1;class C{static{h(a)}x=a}h();var b=2;function q(){return b}h();
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"toplevel":true}: code
 
 ```
 var a=1;class C{static{h(a)}x=a}h();var b=2;function q(){return b}h();

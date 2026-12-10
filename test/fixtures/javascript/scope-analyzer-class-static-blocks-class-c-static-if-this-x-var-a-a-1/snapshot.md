@@ -26,6 +26,19 @@ Program[0,52] sourceType="module"
                 right: Literal[44,45] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+static {
+if (this.x) {
+var a;
+a = 1;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

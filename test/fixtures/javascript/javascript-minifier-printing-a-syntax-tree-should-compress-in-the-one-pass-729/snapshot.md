@@ -155,7 +155,7 @@ Program[0,514] sourceType="script"
         argument: Identifier[509,510] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (8:16)

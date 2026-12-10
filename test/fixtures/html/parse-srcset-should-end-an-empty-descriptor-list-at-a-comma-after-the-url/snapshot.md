@@ -20,14 +20,14 @@ Document[0,0]
 warning[0,12]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a.png ,b.png
-```
-
 ## parses {"entry":"parseSrcset"}: answer
 
 ```
 [["a.png",0,5],["b.png",7,12]]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+a.png ,b.png
 ```

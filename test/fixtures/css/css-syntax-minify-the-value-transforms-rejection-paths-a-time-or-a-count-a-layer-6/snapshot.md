@@ -21,6 +21,14 @@ Stylesheet[0,23]
       value[7]: Ident[21,22] value="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: 1s x,,2s y;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

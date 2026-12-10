@@ -18,6 +18,14 @@ Stylesheet[0,33]
       value[4]: Ident[28,32] value="ease"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-animation: fade 3s ease;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

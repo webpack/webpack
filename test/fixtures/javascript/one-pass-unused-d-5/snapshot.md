@@ -40,6 +40,20 @@ Program[0,141] sourceType="module"
               callee: Identifier[130,131] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => x)(y, z);
+a();
+(function() {
+return x;
+})(y(), z);
+g()(y);
+(function() {
+g();
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

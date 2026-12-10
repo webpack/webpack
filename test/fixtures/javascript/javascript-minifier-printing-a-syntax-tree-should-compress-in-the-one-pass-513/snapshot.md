@@ -22,6 +22,18 @@ Program[0,50] sourceType="module"
       body: StaticBlock[41,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) {
+if (x) break;
+y();
+}
+class S {
+static {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

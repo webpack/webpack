@@ -14,6 +14,14 @@ Stylesheet[0,34]
       value: String[26,31] value="foo" value[27,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@font-face {
+font-family: "foo";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

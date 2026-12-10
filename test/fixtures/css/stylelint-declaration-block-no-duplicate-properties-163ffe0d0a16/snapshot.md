@@ -19,6 +19,15 @@ Stylesheet[0,52]
       value: Ident[44,49] value="green"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-color: red yellow;
+border-color: green;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

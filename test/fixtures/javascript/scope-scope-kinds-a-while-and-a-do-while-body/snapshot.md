@@ -23,6 +23,17 @@ Program[0,49] sourceType="module"
     test: Identifier[46,47] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (a) {
+let b = a;
+}
+do {
+let c;
+} while (c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

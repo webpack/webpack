@@ -41,6 +41,19 @@ Document[0,0]
 warning[259,259]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><meta charset=utf-8>
+<title>invariants &amp; entities</title>
+<div data-a=one data-b='two "quoted"' data-c="three 'quoted'">
+  A&amp;B &lt; C &gt; D
+  <input type=text value=plain disabled>
+</div>
+<p>Optional end tag for <em>nested emphasis
+</em></p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

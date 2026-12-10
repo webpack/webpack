@@ -11,7 +11,7 @@ Document[0,19]
   childNodes: Doctype[0,19] name="r"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE r [<?open

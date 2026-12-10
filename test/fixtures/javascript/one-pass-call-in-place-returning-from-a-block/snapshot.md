@@ -32,6 +32,19 @@ Program[0,88] sourceType="module"
       arguments[1]: Identifier[84,85] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var a = 1;
+var c = function() {
+{
+return;
+}
+return a++;
+}();
+console.log(a, c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

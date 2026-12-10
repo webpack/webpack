@@ -17,7 +17,22 @@ Stylesheet[0,37]
         value: Ident[34,35] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: red;
+background: paint(x);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{background:red;background:paint(x)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{background:red;background:paint(x)}

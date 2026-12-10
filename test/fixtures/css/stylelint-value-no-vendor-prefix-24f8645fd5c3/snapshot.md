@@ -16,6 +16,14 @@ Stylesheet[0,27]
       value: Ident[14,24] value="-xv-digits"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+speak: -xv-digits;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

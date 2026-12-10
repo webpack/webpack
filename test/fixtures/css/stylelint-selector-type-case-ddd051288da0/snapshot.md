@@ -20,3 +20,10 @@ Stylesheet[52,169]
     prelude[8]: Ident[165,166] value="A"
     prelude[9]: Whitespace[166,167] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+A, A, A {
+}
+```

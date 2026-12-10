@@ -180,7 +180,7 @@ Program[0,1039] sourceType="script"
               right: Identifier[1025,1034] name="TypeError"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (18:8)

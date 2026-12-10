@@ -18,6 +18,15 @@ Stylesheet[0,34]
       value: Ident[32,33] value="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s;
+animation-name: y;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

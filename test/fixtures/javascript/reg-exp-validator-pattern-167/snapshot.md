@@ -18,7 +18,7 @@ Program[0,18] sourceType="module"
 warning[1,17]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /\p{gc=Unknown}/: Invalid property value (1:1)

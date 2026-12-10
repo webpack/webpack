@@ -19,7 +19,7 @@ Document[0,109]
       attributes[1]: Attribute[90,100] name="d" value="M0 0h1" name[90,91] value[93,99]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><marker><a/><use href="#p"/></marker><path id="p" d="M0 0h1"/></svg>

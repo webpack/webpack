@@ -35,6 +35,20 @@ Program[0,75] sourceType="module"
                 arguments: Identifier[69,70] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+const t = g();
+const a = t;
+try {
+h(a);
+} catch (e) {
+h(e);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

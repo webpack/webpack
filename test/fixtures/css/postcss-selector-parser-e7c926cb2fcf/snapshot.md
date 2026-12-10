@@ -21,6 +21,16 @@ Stylesheet[0,18]
 warning[6,7]:unexpected-right-curly-bracket
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+$ {
+Step;
+} {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

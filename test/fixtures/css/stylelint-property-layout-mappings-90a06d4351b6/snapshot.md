@@ -16,6 +16,16 @@ Stylesheet[0,39]
         value: Number[33,34] value=0 integer value[33,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page {
+@top-left {
+margin-left: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

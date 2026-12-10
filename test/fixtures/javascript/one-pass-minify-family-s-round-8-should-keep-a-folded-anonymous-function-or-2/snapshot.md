@@ -17,6 +17,13 @@ Program[0,35] sourceType="module"
     declaration: Identifier[34,35] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var r = function() {};
+export default r;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -18,6 +18,12 @@ Program[0,23] sourceType="module"
         arguments: Literal[14,22] value="unused" raw="\"unused\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+U: console.log("unused");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

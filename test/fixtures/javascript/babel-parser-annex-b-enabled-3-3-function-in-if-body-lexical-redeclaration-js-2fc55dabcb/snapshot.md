@@ -27,7 +27,7 @@ Program[0,64] sourceType="script"
         id: Identifier[59,60] name="g"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Unexpected token (1:7)

@@ -17,7 +17,7 @@ Program[0,13] sourceType="module"
       expressions[1]: Identifier[9,10] name="d"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 `a${b}c${d}e`;

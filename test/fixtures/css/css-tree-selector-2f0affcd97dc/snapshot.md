@@ -25,6 +25,14 @@ Stylesheet[0,39]
       value: Ident[35,38] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:lang('en', de-DE , "es") {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -26,6 +26,14 @@ Stylesheet[0,64]
         value[9]: Whitespace[59,60] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+background: -o-linear-gradient(to bottom, #fff, #000);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

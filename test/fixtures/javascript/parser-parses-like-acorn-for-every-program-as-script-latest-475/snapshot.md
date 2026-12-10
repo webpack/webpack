@@ -16,7 +16,7 @@ undefined
 error[21,26]:unexpected-using-declaration
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Using declaration cannot appear in the top level when source type is `script` or in the bare case statement (1:21)

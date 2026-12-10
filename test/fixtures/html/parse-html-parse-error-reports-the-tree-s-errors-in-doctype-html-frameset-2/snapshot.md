@@ -20,6 +20,12 @@ Document[0,0]
 warning[25,25]:eof-in-frameset
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><frameset></frameset>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

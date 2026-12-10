@@ -48,6 +48,20 @@ Document[0,522]
     childNodes[14]: Text[514,515] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg">
+ <path id="none" d="m0 0 0 0"/>
+ <path id="attr_butt" d="m0 0 0 0" stroke-linecap="butt"/>
+ <path id="attr_round" d="m0 0 0 0" stroke-linecap="round"/>
+ <path id="attr_square" d="m0 0 0 0" stroke-linecap="square"/>
+ <path id="style_butt" d="m0 0 0 0" style="stroke-linecap:butt"/>
+ <path id="style_round" d="m0 0 0 0" style="stroke-linecap:round"/>
+ <path id="style_square" d="m0 0 0 0" style="stroke-linecap:square"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -66,4 +80,18 @@ Document[0,522]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="m0 0v0" id="none"/><path d="m0 0v0" id="attr_butt" stroke-linecap="butt"/><path d="m0 0v0" id="attr_round" stroke-linecap="round"/><path d="m0 0v0" id="attr_square" stroke-linecap="square"/><path d="m0 0v0" id="style_butt" stroke-linecap="butt"/><path d="m0 0v0" id="style_round" stroke-linecap="round"/><path d="m0 0v0" id="style_square" stroke-linecap="square"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+ <path id="none" d="m0 0 0 0"/>
+ <path id="attr_butt" d="m0 0 0 0" stroke-linecap="butt"/>
+ <path id="attr_round" d="m0 0 0 0" stroke-linecap="round"/>
+ <path id="attr_square" d="m0 0 0 0" stroke-linecap="square"/>
+ <path id="style_butt" d="m0 0 0 0" style="stroke-linecap:butt"/>
+ <path id="style_round" d="m0 0 0 0" style="stroke-linecap:round"/>
+ <path id="style_square" d="m0 0 0 0" style="stroke-linecap:square"/>
+</svg>
 ```

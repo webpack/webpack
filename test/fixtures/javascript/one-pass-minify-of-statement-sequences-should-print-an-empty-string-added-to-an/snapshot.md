@@ -53,6 +53,14 @@ Program[0,98] sourceType="module"
       arguments[2]: Identifier[96,97] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 1, y;
+console.log("" + (x += "foo"), (y = "a") + "", x);
+console.log("" + (x += "b") ? 1 : 2, 1 + ("" + (x += "c")), x);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

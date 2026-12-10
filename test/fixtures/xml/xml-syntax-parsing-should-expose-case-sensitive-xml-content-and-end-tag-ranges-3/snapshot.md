@@ -12,15 +12,15 @@ Document[0,16]
     childNodes: Text[7,8] value="x"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<style>x</style>
-```
-
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
 Document[0,16]
   childNodes: Element[0,16] name="style" name[1,6] content[7,8] startTag[0,7] endTag[8,16]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<style>x</style>
 ```

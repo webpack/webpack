@@ -23,12 +23,6 @@ Stylesheet[0,37]
       value: String[33,36] value="y" value[34,35]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-.a{--x:1px /*!k*/ 2px}.b{content:"y"}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -37,4 +31,10 @@ Stylesheet[0,37]
 }.b {
 content: 'y';
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+.a{--x:1px /*!k*/ 2px}.b{content:"y"}
 ```

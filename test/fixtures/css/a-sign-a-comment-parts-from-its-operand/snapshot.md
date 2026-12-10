@@ -54,6 +54,21 @@ Stylesheet[0,152]
       value[4]: Number[149,150] value=1 integer value[149,150]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: calc(1px+/**/2px);
+c: calc(1px +/**/2px);
+d: x(a/**/-/**/1);
+--e: 1/**/+/**/2;
+--f: 1 +/**/2;
+--g: a/**/-/**/1;
+--h: calc(1px +/**/ 2px);
+--i: a/**/ -/**/ 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,15 @@ Program[0,90] sourceType="module"
       callee: Identifier[76,83] name="Derived"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Derived extends Base {
+constructor() {}
+}
+new Derived;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

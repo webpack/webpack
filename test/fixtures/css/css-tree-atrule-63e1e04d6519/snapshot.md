@@ -15,7 +15,7 @@ Stylesheet[0,29]
     prelude[3]: Function[18,28] name="supports" name[18,26]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @import url(test) supports();

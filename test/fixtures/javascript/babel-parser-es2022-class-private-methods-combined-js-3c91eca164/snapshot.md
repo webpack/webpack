@@ -49,6 +49,27 @@ Program[0,160] sourceType="module"
                   property: Identifier[144,150] name="random"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+a=1;
+* #a() {
+yield bar();
+}
+#b=2;
+get b() {
+return 9999;
+}
+set #c(x) {
+return x;
+}
+#d() {
+return Math.random();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

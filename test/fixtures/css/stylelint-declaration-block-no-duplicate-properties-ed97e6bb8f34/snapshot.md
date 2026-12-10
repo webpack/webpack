@@ -29,6 +29,21 @@ Stylesheet[0,86]
           value: Ident[74,79] value="white"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: pink;
+@media {
+color: orange;
+&::before {
+color: black;
+color: white;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

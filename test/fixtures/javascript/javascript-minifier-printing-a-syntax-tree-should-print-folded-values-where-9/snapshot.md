@@ -17,7 +17,7 @@ Program[0,23] sourceType="module"
         property: Identifier[16,21] name="stack"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 f((new Error).stack);

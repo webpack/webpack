@@ -18,6 +18,14 @@ Stylesheet[0,31]
       value[4]: Ident[25,30] value="dense"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-auto-flow: row row dense;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,7 +17,21 @@ Stylesheet[0,21]
       value: Ident[17,20] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:lang(en) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a:lang(en){color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130"]}}: code
 
 ```
 a:lang(en){color:red}

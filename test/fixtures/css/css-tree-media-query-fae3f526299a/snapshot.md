@@ -15,7 +15,7 @@ Stylesheet[0,12]
       value[1]: SimpleBlock[10,12] value="{"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @media (fo{});

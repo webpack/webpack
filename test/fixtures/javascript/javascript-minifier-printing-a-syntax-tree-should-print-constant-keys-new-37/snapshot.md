@@ -32,6 +32,13 @@ Program[0,33] sourceType="module"
         arguments[1]: Literal[31,32] value=5 raw="5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = (a => a * 2)(4);
+y = ((a, b) => a + b)(4, 5);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

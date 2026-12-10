@@ -17,7 +17,19 @@ Program[0,15] sourceType="module"
             body: BlockStatement[12,14]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
++{toString() {}};
+```
+
 ## prints {"mode":"minify"}: code
+
+```
++{toString(){}};
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 +{toString(){}};

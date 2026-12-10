@@ -16,7 +16,22 @@ Stylesheet[0,26]
       value: Number[24,25] value=2 integer value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: menu;
+line-height: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:menu;line-height:2}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:menu;line-height:2}

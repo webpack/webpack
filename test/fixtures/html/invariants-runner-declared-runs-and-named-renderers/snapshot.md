@@ -25,6 +25,12 @@ Document[0,0]
 warning[0,22]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style="color: red">x</p><style>a { b: c }</style><!--keep-->
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -41,12 +47,6 @@ warning[0,22]:expected-doctype-but-got-start-tag
 
 ```
 css/block-contents:"color: red" css/embedded-stylesheet:"a { b: c }"
-```
-
-## prints {"mode":"minify","transforms":{"comments":{"regexp":"keep"}}}: code
-
-```
-<p style="color: red">x</p><style>a { b: c }</style><!--keep-->
 ```
 
 ## prints {"print":"htmlMinify","renderEmbeddedSource":{"name":"answers","options":{"css":"b{c:d}"},"async":true}}: code
@@ -126,4 +126,16 @@ Document[0,0]
 
 ```
 warning[27,34]:expected-doctype-but-got-start-tag
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style="color: red">x</p><style>a { b: c }</style>
+```
+
+## prints {"mode":"minify","visit":{"types":["Element"],"fields":["name"],"at":[{"type":"Element","name":"p","do":"skipChildren"}]}}: code
+
+```
+<p style="color: red">x</p><style>a { b: c }</style>
 ```

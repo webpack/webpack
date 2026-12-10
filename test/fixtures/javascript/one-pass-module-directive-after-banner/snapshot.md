@@ -30,6 +30,17 @@ Program[0,206] sourceType="module"
         arguments: Literal[201,202] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+"use strict";
+function read(value) {
+return value + 1;
+}
+console.log(read(1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

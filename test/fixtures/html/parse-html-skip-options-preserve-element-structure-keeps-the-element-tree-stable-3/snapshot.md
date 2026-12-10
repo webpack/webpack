@@ -22,12 +22,6 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[8,9]:unexpected-character-implies-table-voodoo
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-ab<table></table>c
-```
-
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
@@ -66,4 +60,10 @@ Document[0,0]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[1,17] name="table" name[2,7] content[8,9] startTag[1,8] endTag[9,17]
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+ab<table></table>c
 ```

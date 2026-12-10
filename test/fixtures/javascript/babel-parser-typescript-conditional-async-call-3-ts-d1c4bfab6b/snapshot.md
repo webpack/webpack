@@ -19,6 +19,12 @@ Program[0,24] sourceType="module"
         body: Identifier[21,22] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? async(b) : c => d;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

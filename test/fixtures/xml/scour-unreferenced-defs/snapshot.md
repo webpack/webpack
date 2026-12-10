@@ -64,6 +64,29 @@ Document[0,729]
     childNodes[4]: Text[721,722] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="linearGradient">
+      <stop offset="0"/>
+      <stop offset="1" stop-color="blue"/>
+    </linearGradient>
+    <radialGradient id="radialGradient">
+      <stop offset="0"/>
+      <stop offset="1" stop-color="blue"/>
+    </radialGradient>
+    <pattern id="pattern">
+      <polygon fill="none" points="71.125,-1.896 2.125,-1.896 2.125,-70.896 71.125,-70.896"/>
+    </pattern>
+    <rect id="rect" width="50" height="50"/>
+    <circle id="circle" width="100" height="100"/>
+  </defs>
+  <use x="10" y="10" xlink:href="#rect" fill="url(#linearGradient)"/>
+</svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -91,4 +114,27 @@ Document[0,729]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><linearGradient id="linearGradient"><stop offset="0"/><stop offset="1" stop-color="blue"/></linearGradient><pattern id="pattern"><path d="M71.125-1.896h-69V-70.896h69z" fill="none"/></pattern><radialGradient id="radialGradient"><stop offset="0"/><stop offset="1" stop-color="blue"/></radialGradient><path id="rect" d="M0 0H50V50H0z"/><circle id="circle" height="100" width="100"/></defs><use fill="url(#linearGradient)" x="10" xlink:href="#rect" y="10"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="linearGradient">
+      <stop offset="0"/>
+      <stop offset="1" stop-color="blue"/>
+    </linearGradient>
+    <radialGradient id="radialGradient">
+      <stop offset="0"/>
+      <stop offset="1" stop-color="blue"/>
+    </radialGradient>
+    <pattern id="pattern">
+      <polygon fill="none" points="71.125,-1.896 2.125,-1.896 2.125,-70.896 71.125,-70.896"/>
+    </pattern>
+    <rect id="rect" width="50" height="50"/>
+    <circle id="circle" width="100" height="100"/>
+  </defs>
+  <use x="10" y="10" xlink:href="#rect" fill="url(#linearGradient)"/>
+</svg>
 ```

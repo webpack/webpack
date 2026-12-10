@@ -29,6 +29,16 @@ Program[0,98] sourceType="module"
       exported: Literal[92,95] value="b" raw="\"b\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const e1 = 1;
+export function e2() {}
+export default class {}
+var ea;
+export { ea as "b" };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

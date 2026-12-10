@@ -59,6 +59,20 @@ Program[0,133] sourceType="module"
             value: Identifier[120,129] name="__proto__"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function m(o) {
+var add = g(), b = h();
+function f(a) {
+o.x(a);
+}
+var c = "x";
+var __proto__ = g();
+return {add: add, b: b, f: f, c: c, ["__proto__"]: __proto__};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

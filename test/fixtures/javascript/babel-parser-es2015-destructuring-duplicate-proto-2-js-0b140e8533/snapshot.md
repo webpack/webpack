@@ -22,6 +22,12 @@ Program[0,43] sourceType="module"
         elements: ObjectExpression[37,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[{__proto__: x, __proto__: y}] = [ {} ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

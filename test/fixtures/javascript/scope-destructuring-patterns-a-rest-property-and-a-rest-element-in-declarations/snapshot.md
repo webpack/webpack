@@ -26,6 +26,13 @@ Program[0,55] sourceType="module"
       init: Identifier[51,54] name="arr"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const {a, ...rest} = obj;
+const [b, ...others] = arr;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

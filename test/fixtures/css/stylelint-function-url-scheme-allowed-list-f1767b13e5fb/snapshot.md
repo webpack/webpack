@@ -15,6 +15,14 @@ Stylesheet[0,51]
       value: Url[16,48] value="HTTP://example.com/file.jpg" value[20,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url(HTTP://example.com/file.jpg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

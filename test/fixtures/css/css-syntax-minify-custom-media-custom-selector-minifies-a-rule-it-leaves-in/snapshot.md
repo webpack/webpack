@@ -19,7 +19,19 @@ Stylesheet[0,38]
       value[3]: Dimension[30,36] name="em" value=30 name[34,36] value[30,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@custom-media --m (MAX-WIDTH: 30.0em);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@custom-media --m (width<=30em);
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 @custom-media --m (width<=30em);

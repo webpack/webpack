@@ -18,6 +18,14 @@ Stylesheet[0,28]
       value: Ident[20,25] value="BLOCK"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::other {
+display: BLOCK;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

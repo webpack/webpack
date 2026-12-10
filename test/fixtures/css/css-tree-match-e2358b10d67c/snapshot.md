@@ -19,6 +19,14 @@ Stylesheet[0,28]
         value[4]: Dimension[21,26] name="grad" value=1 integer name[22,26] value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: -moz-calc(1deg + 1grad);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -41,6 +41,16 @@ Program[0,69] sourceType="module"
           property: Identifier[66,67] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+void {a: g()}.b;
+typeof function() {
+return g();
+}().x;
+delete {a: g()}.b.c();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

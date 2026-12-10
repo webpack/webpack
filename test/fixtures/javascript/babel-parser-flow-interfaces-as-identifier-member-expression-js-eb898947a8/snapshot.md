@@ -18,7 +18,7 @@ Program[0,30] sourceType="script"
       property: Identifier[25,28] name="foo"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'interface' is reserved (2:0)

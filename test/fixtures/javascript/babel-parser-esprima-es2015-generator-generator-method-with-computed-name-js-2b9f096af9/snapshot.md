@@ -20,6 +20,14 @@ Program[0,52] sourceType="module"
                 body: BlockStatement[44,46]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function*() {
+return {* [yield iter]() {}};
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

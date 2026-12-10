@@ -21,6 +21,14 @@ Program[0,34] sourceType="module"
         init: Literal[27,31] value=1977 raw="1977"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+const x = 14, y = 3, z = 1977;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

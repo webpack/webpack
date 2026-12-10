@@ -15,6 +15,14 @@ Stylesheet[0,23]
       value: String[17,20] value="ᄀ" value[18,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-family: "ᄀ";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

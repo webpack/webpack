@@ -25,7 +25,24 @@ Program[0,37] sourceType="module"
                   arguments[1]: Identifier[30,31] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(() => {
+if (x) {
+function f() {}
+g(f, f);
+}
+})();
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+(()=>{if(x){function f(){}g(f,f)}})();
+```
+
+## prints {"mode":"minify","compress":{},"mangle":{},"module":false}: code
 
 ```
 (()=>{if(x){function f(){}g(f,f)}})();

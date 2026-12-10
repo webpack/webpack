@@ -73,6 +73,31 @@ Program[0,421] sourceType="module"
       arguments: Literal[412,418] value="done" raw="\"done\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(class {
+static get seen() {
+console.log("own");
+return 1;
+}
+}).seen;
+class Base {
+static get seen() {
+console.log("inherited");
+return 2;
+}
+}
+(class extends Base {}).seen;
+(class {
+static seen() {}
+}).seen;
+(class {
+static set seen(value) {}
+}).seen;
+console.log("done");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

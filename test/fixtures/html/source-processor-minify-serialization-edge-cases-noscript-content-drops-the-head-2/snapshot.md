@@ -31,6 +31,12 @@ Document[0,0]
 warning[41,42]:incorrectly-closed-comment
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><head><noscript><!-- a --!><!----><link rel=a href=b></noscript> <title>t</title></head><p>x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

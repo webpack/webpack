@@ -15,6 +15,14 @@ Stylesheet[0,24]
       value: Ident[15,21] value="larger"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size: larger;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

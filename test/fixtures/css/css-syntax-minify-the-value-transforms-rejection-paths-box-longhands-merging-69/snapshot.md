@@ -22,6 +22,15 @@ Stylesheet[0,49]
       value: Number[47,48] value=4 integer value[47,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: x 1s 2 3;
+animation-iteration-count: 4;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -52,6 +52,26 @@ Program[0,170] sourceType="module"
           arguments: Identifier[164,165] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(y) {
+if (y) return;
+var y;
+}
+function g(x, y) {
+while (x) {
+if (y) continue;
+var y = x();
+}
+}
+function h(y) {
+if (y) return;
+let z = y();
+use(z);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

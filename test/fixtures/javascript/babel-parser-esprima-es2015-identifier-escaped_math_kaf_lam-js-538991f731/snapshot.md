@@ -13,7 +13,7 @@ Program[0,23] sourceType="module"
       id: Identifier[4,22] name="𞸊𞸋"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 var 𞸊𞸋;

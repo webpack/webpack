@@ -16,7 +16,7 @@ undefined
 warning[0,5]:unexpected-reserved-word error[6,8]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (1:0)

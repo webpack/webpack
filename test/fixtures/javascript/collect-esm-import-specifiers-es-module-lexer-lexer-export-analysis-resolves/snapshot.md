@@ -18,6 +18,13 @@ Program[0,34] sourceType="module"
       exported: Identifier[26,31] name="local"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const local = 1;
+export { local };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

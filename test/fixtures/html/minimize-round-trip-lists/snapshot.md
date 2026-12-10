@@ -50,6 +50,27 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<ul>
+	<li>a
+		<ul>
+			<li>b</li>
+		</ul>
+	</li>
+	<li>c</li>
+</ul>
+<dl>
+	<dt>x</dt>
+	<dd>y</dd>
+</dl>
+<ol reversed="reversed">
+	<li>1</li>
+</ol>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

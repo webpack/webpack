@@ -18,6 +18,14 @@ Program[0,17] sourceType="module"
     argument: Identifier[16,17] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x;
+x++;
+throw x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

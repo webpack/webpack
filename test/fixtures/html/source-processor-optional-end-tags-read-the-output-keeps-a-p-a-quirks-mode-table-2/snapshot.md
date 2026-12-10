@@ -22,6 +22,12 @@ Document[0,0]
 warning[22,25]:unexpected-start-tag-implies-table-voodoo warning[25,25]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><p></p><table></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

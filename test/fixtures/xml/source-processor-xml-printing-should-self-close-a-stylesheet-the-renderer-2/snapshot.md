@@ -14,7 +14,7 @@ Document[0,57]
       childNodes: Text[47,51] value=".cut"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.cut</style></svg>

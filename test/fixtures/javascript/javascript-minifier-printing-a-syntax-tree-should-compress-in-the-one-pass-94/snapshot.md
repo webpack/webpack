@@ -27,7 +27,7 @@ Program[0,55] sourceType="script"
           arguments[1]: Identifier[51,52] name="m"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (1:36)

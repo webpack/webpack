@@ -55,6 +55,18 @@ Program[0,162] sourceType="module"
       arguments: Literal[158,159] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function f(a, notCounted = true, ...alsoNotCounted) {
+console.log(f.name.length, f.length);
+})();
+function g(a, b = 2, c) {
+console.log(g.length, a);
+}
+g(1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

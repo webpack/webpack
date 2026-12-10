@@ -25,6 +25,15 @@ Program[0,139] sourceType="module"
       exported: Identifier[129,131] name="ns"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export * from "external";
+import * as ns from "external2";
+export { a as b } from "external3";
+export { ns };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

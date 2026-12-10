@@ -18,7 +18,7 @@ Program[0,24] sourceType="module"
           property: Literal[14,18] value="/}" raw="'/}'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(`a${x["/}"]}b`);

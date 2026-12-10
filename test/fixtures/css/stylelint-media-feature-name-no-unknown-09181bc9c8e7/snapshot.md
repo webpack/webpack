@@ -21,3 +21,10 @@ Stylesheet[0,36]
       value[3]: Dimension[27,31] name="px" value=10 integer name[29,31] value[27,29]
     prelude[6]: Whitespace[32,33] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (CUSTOM: 10px) {
+}
+```

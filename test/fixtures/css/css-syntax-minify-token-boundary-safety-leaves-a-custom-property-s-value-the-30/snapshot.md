@@ -19,6 +19,14 @@ Stylesheet[0,14]
 error[14,14]:eof-in-comment error[14,14]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.f {
+&:is(a /* c*/);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

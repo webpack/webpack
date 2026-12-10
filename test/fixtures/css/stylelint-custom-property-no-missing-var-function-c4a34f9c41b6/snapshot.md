@@ -19,6 +19,15 @@ Stylesheet[0,43]
       value: Ident[35,40] value="--foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo {
+}a {
+transition: --foo;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

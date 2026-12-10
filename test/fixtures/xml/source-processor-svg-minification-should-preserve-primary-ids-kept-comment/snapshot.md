@@ -23,6 +23,12 @@ Document[0,149]
       attributes[3]: Attribute[134,141] name="y2" value="30" name[134,136] value[138,140]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><symbol id="z" xml:id="secondary"/><!-- keep --><symbol id="a"/><line x1="10" y1="20" x2="10" y2="30"/></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

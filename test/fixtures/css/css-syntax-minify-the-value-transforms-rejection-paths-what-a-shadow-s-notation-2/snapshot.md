@@ -22,6 +22,14 @@ Stylesheet[0,32]
       value[8]: Hash[24,31] value="bababc" id name[25,31]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: -1px 0 0 0 #bababc;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

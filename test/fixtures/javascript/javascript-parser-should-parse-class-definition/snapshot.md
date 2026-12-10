@@ -32,6 +32,20 @@ Program[0,121] sourceType="module"
                 callee: Identifier[102,105] name="fgh"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class memberExpr {
+cde() {
+abc("cde");
+}
+static fgh() {
+abc("fgh");
+fgh();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

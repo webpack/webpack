@@ -37,6 +37,18 @@ Stylesheet[0,93]
           value: Ident[80,83] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.tng-button {
+&:where(:not(.is-md, .is-lg)), .is-sm {
+.tng-icon {
+color: red;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

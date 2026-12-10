@@ -22,6 +22,18 @@ Program[0,49] sourceType="module"
         expression: Literal[42,46] value=true raw="true"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {
+true;
+} catch (e) {
+true;
+} finally {
+true;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

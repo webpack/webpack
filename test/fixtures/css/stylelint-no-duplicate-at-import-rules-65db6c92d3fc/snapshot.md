@@ -22,6 +22,12 @@ Stylesheet[0,55]
     prelude[3]: Ident[49,54] value="layer"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("a.css") layer;@import url("a.css") layer;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

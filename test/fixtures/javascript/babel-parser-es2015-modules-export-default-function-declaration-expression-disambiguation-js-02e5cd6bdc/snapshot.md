@@ -15,6 +15,13 @@ Program[0,37] sourceType="module"
     expression: Identifier[31,34] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default function() {}
+foo;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

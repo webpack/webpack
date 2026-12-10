@@ -16,6 +16,12 @@ Stylesheet[0,37]
     prelude[1]: String[27,36] value="bar.css" value[28,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import 'foo.css';@import 'bar.css';
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

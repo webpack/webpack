@@ -25,6 +25,14 @@ Stylesheet[0,36]
         value[9]: Number[31,32] value=1 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgba(255pix, 0, 51, 1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

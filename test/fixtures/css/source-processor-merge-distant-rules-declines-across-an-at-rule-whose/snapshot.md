@@ -27,7 +27,27 @@ Stylesheet[0,56]
       value: Ident[52,55] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: red;
+}@keyframes k {
+from {
+color: #00f;
+}
+}.c {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{color:red}@keyframes k{0%{color:#00f}}.c{color:red}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 .a{color:red}@keyframes k{0%{color:#00f}}.c{color:red}

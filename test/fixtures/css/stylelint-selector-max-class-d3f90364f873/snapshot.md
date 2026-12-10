@@ -19,3 +19,10 @@ Stylesheet[0,18]
       value[5]: Ident[12,14] value="ef"
     prelude[2]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:not(.ab.cd.ef) {
+}
+```

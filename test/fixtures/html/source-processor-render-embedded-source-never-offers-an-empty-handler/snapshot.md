@@ -24,7 +24,25 @@ Document[0,0]
 warning[0,52]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<button onclick="  " onmouseover="" onfocus="&#32;">x</button>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<button onclick="  " onmouseover onfocus=" ">x</button>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"decline"}: code
+
+```
+<button onclick="  " onmouseover onfocus=" ">x</button>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 <button onclick="  " onmouseover onfocus=" ">x</button>

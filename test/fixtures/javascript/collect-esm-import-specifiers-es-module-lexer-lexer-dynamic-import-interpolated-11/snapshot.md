@@ -16,7 +16,7 @@ Program[0,21] sourceType="module"
         expressions: Literal[12,16] raw="/x/g"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(`a${/x/g}b`);

@@ -23,7 +23,23 @@ Stylesheet[0,35]
           value[2]: Number[31,32] value=2 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+width: calc(var(--w)*2);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{width:calc(var(--w)*2)}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{width:calc(var(--w)*2)}}

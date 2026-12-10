@@ -20,6 +20,15 @@ Stylesheet[0,40]
       value: Ident[30,36] value="orange"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.bar {
+}.baz {
+background: orange;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

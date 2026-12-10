@@ -48,6 +48,14 @@ Program[0,83] sourceType="module"
           callee: Identifier[77,79] name="fn"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var {d1 = 2, d2: d3} = await fn();
+({d4, d5} = fn());
+({d6} = ({d7} = fn()));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

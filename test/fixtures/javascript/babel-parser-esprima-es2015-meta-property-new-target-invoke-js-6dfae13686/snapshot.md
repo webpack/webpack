@@ -18,6 +18,14 @@ Program[0,35] sourceType="module"
             property: Identifier[23,29] name="target"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+new.target();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

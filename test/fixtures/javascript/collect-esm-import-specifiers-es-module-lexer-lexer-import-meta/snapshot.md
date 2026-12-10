@@ -25,6 +25,13 @@ Program[0,75] sourceType="module"
         property: Identifier[65,68] name="url"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export var hello = "world";
+console.log(import.meta.url);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

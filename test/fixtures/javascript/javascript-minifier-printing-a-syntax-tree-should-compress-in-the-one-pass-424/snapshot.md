@@ -18,6 +18,16 @@ Program[0,35] sourceType="module"
           body: ContinueStatement[25,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+for (k in o) {
+continue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

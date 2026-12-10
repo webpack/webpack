@@ -46,7 +46,19 @@ Program[0,64] sourceType="module"
           right: Identifier[62,63] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = [ -a === 0, a === 0, (a | b) === 2, `a${b}` === c, -a === -1, (b += 1) === 1, +a === b ];
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+x=[-a===0,a===0,(a|b)===2,`a${b}`===c,-a===-1,(b+=1)===1,+a===b];
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 x=[-a===0,a===0,(a|b)===2,`a${b}`===c,-a===-1,(b+=1)===1,+a===b];

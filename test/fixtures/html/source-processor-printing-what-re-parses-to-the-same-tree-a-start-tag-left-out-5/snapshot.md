@@ -24,6 +24,12 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[36,39]:unexpected-start-tag-implies-table-voodoo warning[39,39]:eof-in-template
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<template><colgroup><col></colgroup><p></p></template>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -29,3 +29,10 @@ Stylesheet[0,69]
         value[2]: String[55,64] value="quality" value[56,63]
     prelude[4]: Whitespace[66,67] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[type="text"][name="message"]:not([type="number"][name="quality"]) {
+}
+```

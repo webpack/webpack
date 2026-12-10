@@ -30,7 +30,26 @@ Stylesheet[0,96]
         value: Number[93,94] value=0 integer value[93,94]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@container card (width>=400px) {
+.a {
+position: relative;
+display: block;
+cursor: pointer;
+line-height: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@container card (width>=400px){.a{cursor:pointer;line-height:0;display:block;position:relative}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @container card (width>=400px){.a{cursor:pointer;line-height:0;display:block;position:relative}}

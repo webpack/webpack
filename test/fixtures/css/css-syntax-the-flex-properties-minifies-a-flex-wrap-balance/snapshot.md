@@ -14,6 +14,14 @@ Stylesheet[0,20]
       value: Ident[12,19] value="balance"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-wrap: balance;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

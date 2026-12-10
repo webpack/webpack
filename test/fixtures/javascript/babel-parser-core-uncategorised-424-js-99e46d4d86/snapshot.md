@@ -16,7 +16,7 @@ undefined
 error[0,4]:strict-with
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:0)

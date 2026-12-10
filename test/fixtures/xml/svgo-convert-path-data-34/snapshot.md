@@ -19,7 +19,7 @@ Document[0,115]
     childNodes[4]: Text[107,108] value="\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg viewBox="0 0 20 20">

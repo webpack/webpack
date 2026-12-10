@@ -14,6 +14,12 @@ Program[0,15] sourceType="module"
       body: Identifier[9,14] name="earth"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+sun => earth;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

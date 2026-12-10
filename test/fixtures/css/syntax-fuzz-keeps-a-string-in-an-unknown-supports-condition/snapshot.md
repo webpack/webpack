@@ -17,6 +17,15 @@ Stylesheet[0,40]
     rules: AtRule[19,40] name="view-transition" name[20,35] block[39,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ([="a"]) {
+@view-transition {
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

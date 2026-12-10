@@ -47,6 +47,17 @@ Program[0,147] sourceType="module"
         arguments: Literal[142,143] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function run(flag) {
+console.log("start", flag);
+for (var unused, other; 0; ) console.log("never");
+return flag;
+}
+console.log(run(1), run(2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

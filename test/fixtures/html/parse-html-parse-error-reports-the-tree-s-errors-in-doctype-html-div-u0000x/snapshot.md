@@ -22,6 +22,12 @@ Document[0,0]
 warning[20,21]:unexpected-null-character warning[20,21]:invalid-codepoint warning[22,22]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><div>x</div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

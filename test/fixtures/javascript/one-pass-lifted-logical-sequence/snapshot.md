@@ -97,6 +97,18 @@ Program[0,284] sourceType="module"
         arguments[1]: Literal[279,280] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function test(a, b) {
+if ((console.log(a), b) && console.log(b)) console.log("then");
+while ((console.log(a), --b) || console.log(0)) console.log(b);
+for (;(console.log(a), b) ?? console.log(1); ) b = null;
+return (console.log(a), b) && a;
+}
+console.log(test(1, 2), test(0, 1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

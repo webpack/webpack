@@ -15,14 +15,14 @@ Document[0,0]
       childNodes: Element[15,37] name="textarea" name[16,24] content[25,26] startTag[15,25] endTag[26,37]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html><textarea></textarea>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE html><textarea></textarea>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html><textarea></textarea>
 ```

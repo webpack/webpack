@@ -13,3 +13,10 @@ Stylesheet[0,10]
     prelude[1]: Ident[1,7] value="global"
     prelude[2]: Whitespace[7,8] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:global {
+}
+```

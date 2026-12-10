@@ -16,6 +16,14 @@ Program[0,40] sourceType="module"
           body: Identifier[28,37] name="arguments"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return () => arguments;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

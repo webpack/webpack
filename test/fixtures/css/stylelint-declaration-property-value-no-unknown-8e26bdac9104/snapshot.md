@@ -15,6 +15,14 @@ Stylesheet[0,29]
       value: Ident[16,27] value="base-select"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+appearance: base-select;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

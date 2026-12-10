@@ -48,6 +48,14 @@ Program[0,104] sourceType="module"
         alternate: Literal[100,101] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var b = 5;
+var n;
+console.log(--b + (1 ? !(n !== 1) : 0), --b + (1 && !(n !== 1)), 1 ? !(n !== 1) : 0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -28,6 +28,14 @@ Program[0,43] sourceType="module"
           arguments: Literal[40,41] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Boolean = f;
+Number = g;
+a = [ Boolean(b), Number(1) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

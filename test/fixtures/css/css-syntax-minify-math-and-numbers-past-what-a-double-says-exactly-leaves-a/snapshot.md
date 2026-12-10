@@ -21,6 +21,14 @@ Stylesheet[0,37]
         value[6]: Number[31,35] value=10000000000 value[31,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(1e300px - 1e300px*1e10);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

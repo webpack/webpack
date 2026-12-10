@@ -16,7 +16,7 @@ Program[0,22] sourceType="module"
       property: Identifier[13,21] name="galaxies"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 universe[42].galaxies;

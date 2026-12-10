@@ -19,7 +19,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[13,28]:unexpected-doctype
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <body></body>

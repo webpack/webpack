@@ -32,6 +32,16 @@ Stylesheet[0,71]
         value: Ident[66,69] value="--a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:root {
+--b: var(--w) var(--s) var(--c);
+--t: var(--a)[x];
+--u: (1px)var(--a);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

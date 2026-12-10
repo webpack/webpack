@@ -30,6 +30,15 @@ Program[0,83] sourceType="module"
               right: Identifier[63,68] name="array"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var obj;
+[obj.a, obj.b, obj.c] = array;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

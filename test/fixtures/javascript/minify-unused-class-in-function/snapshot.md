@@ -31,6 +31,19 @@ Program[0,87] sourceType="module"
             argument: Literal[82,83] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+someFunction(function f() {
+(class Dead extends Unknown {
+m() {
+Dead.x;
+}
+});
+return 0;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

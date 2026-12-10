@@ -16,7 +16,7 @@ undefined
 error[5,10]:unexpected-lexical-declaration
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Using declaration is not allowed in single-statement positions (1:5)

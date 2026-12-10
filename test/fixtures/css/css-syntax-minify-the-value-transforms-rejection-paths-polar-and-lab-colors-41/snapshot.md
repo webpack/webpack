@@ -23,6 +23,14 @@ Stylesheet[0,25]
         value[8]: Number[21,23] value=0.5 value[21,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: hsl(0 100% 50% / .5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

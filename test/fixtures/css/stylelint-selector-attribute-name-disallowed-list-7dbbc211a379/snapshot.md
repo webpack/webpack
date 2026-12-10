@@ -16,3 +16,10 @@ Stylesheet[0,22]
       value[2]: String[9,17] value="_blank" value[10,16]
     prelude[2]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[target="_blank"] {
+}
+```

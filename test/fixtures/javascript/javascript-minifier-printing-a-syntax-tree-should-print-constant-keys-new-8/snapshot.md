@@ -38,6 +38,16 @@ Program[0,107] sourceType="module"
               arguments: Literal[101,104] value="a" raw="\"a\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function r() {
+delete Object["entries"];
+Object.keys.call;
+return [ Object.keys([ 1 ]), Object.entries("a") ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

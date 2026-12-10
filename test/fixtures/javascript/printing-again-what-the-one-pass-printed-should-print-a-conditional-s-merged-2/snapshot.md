@@ -32,6 +32,14 @@ Program[0,57] sourceType="module"
               arguments: Identifier[53,54] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(i, a) {
+return 3 * (0 !== i ? Math.abs(i) : Math.abs(a));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,16 @@ Program[0,29] sourceType="module"
     expression: Literal[25,28] value=1.5 raw="1.5"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+this;
+true;
+false;
+null;
+1.5;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

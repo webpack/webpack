@@ -11,7 +11,7 @@ Stylesheet[0,11]
   rules: AtRule[0,10] name="font-face" name[1,10]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @font-face;

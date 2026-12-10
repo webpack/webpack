@@ -24,14 +24,14 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[17,21]:unexpected-start-tag-implies-table-voodoo warning[21,24]:unexpected-start-tag-implies-table-voodoo warning[24,24]:eof-in-template
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<template><table><li><p></li></table></template>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <template><table><li><p></p></li></table></template>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<template><table><li><p></li></table></template>
 ```

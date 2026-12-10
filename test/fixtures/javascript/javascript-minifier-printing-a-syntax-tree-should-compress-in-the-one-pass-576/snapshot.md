@@ -117,6 +117,22 @@ Program[0,183] sourceType="module"
               argument: Literal[181,182] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function k(a) {
+x = a != null ? a : b;
+x = a == null ? b : a;
+x = a != null ? a.b.c[d](e) : void 0;
+x = a == null ? void 0 : a();
+x = a != null ? a : b || c;
+x = a != null ? a : (b, c);
+x = (a != null ? a : b) || c;
+x = a != null ? a.b : c;
+x = a != null ? b.c : void 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

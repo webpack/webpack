@@ -20,3 +20,10 @@ Stylesheet[0,33]
       value: Ident[24,29] value="color"
     prelude[8]: Whitespace[30,31] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media only screen and (color) {
+}
+```

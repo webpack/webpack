@@ -54,3 +54,10 @@ Stylesheet[0,61]
       value[6]: Whitespace[56,57] value=" "
     prelude[18]: Whitespace[58,59] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:is(a,b), :is(a,b), :is(a ,b), :is(a , b), :is(a , b) {
+}
+```

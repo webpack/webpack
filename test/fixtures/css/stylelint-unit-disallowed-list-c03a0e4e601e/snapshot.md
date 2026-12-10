@@ -18,6 +18,14 @@ Stylesheet[0,27]
         value[2]: Dimension[19,23] name="rem" value=2 integer name[20,23] value[19,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: calc(10em*2rem);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

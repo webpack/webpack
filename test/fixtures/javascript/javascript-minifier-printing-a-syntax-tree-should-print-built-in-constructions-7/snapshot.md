@@ -23,7 +23,20 @@ Program[0,32] sourceType="module"
           callee: Identifier[24,29] name="Array"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var Array;
+x = [ Array(1, 2), Array() ];
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+var Array;x=[Array(1,2),Array()];
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 var Array;x=[Array(1,2),Array()];

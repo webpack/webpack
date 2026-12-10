@@ -36,6 +36,15 @@ Program[0,92] sourceType="module"
     body: EmptyStatement[90,91]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (using in []) ;
+for (using.foo in []) ;
+for (using().foo in []) ;
+for (using``.foo in []) ;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

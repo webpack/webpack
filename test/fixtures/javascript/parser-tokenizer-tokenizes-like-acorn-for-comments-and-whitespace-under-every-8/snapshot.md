@@ -21,6 +21,13 @@ Program[0,15] sourceType="module"
           argument: Identifier[14,15] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a < !b;
+a < !-b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

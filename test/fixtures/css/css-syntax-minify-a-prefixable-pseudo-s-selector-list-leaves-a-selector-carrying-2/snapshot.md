@@ -20,7 +20,21 @@ Stylesheet[0,40]
       value: Ident[36,39] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+input::placeholder::selection {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+input::placeholder::selection{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 40","firefox 40"]}}: code
 
 ```
 input::placeholder::selection{color:red}

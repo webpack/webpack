@@ -18,6 +18,16 @@ Program[0,31] sourceType="module"
         expression: Literal[24,28] raw="/1/g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* f() {
+yield;
+{}
+/1/g;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,6 +24,14 @@ Stylesheet[0,39]
       value: Ident[35,38] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is([data-value="a,b"],.b) c {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,14 @@ Stylesheet[0,42]
       value[6]: Ident[21,41] value="lightgoldenrodyellow"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+box-shadow: 0 0 1px lightgoldenrodyellow;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

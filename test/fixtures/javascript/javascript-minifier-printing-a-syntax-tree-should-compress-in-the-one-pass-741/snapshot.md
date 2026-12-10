@@ -82,6 +82,14 @@ Program[0,288] sourceType="module"
             property: Identifier[275,283] name="toString"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+console.log(typeof function() {}.valueOf(), typeof [].valueOf(), typeof {}.valueOf(), typeof (() => 1).valueOf());
+console.log(typeof [ f() ].valueOf(), typeof a.valueOf(), typeof [].valueOf(f()), typeof "a".valueOf());
+console.log(typeof [].toString(), typeof function() {}.toString());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

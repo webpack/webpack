@@ -18,7 +18,22 @@ Stylesheet[0,38]
       value: Ident[30,37] value="inherit"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 12px serif;
+line-height: inherit;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{font:12px serif;line-height:inherit}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 a{font:12px serif;line-height:inherit}

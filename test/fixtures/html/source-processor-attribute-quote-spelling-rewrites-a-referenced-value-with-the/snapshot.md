@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,25]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a href="&#x20;/a&#x20;">y</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

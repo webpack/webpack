@@ -26,13 +26,6 @@ Stylesheet[0,29]
 warning[10,11]:newline-in-string
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-a{--x:"abc
-;color:red}b{c:d}
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -43,4 +36,11 @@ color: red;
 }b {
 c: d;
 }
+```
+
+## prints {"mode":"minify"}: code
+
+```
+a{--x:"abc
+;color:red}b{c:d}
 ```

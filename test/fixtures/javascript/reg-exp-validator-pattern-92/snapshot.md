@@ -12,7 +12,7 @@ Program[0,10] sourceType="module"
     expression: Literal[0,9] raw="/\\x41\\x4/"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /\x41\x4/;

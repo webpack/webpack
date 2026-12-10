@@ -22,14 +22,14 @@ Document[0,0]
 warning[0,83]:unknown-doctype warning[93,93]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<!doctype html SYSTEM "http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd"><p><table></table>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE html SYSTEM "http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd"><p><table></table></p>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<!doctype html SYSTEM "http://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd"><p><table></table>
 ```

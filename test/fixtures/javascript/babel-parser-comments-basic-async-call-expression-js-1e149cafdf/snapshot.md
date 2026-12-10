@@ -13,7 +13,7 @@ Program[0,32] sourceType="module"
       callee: Identifier[0,5] name="async"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 async();

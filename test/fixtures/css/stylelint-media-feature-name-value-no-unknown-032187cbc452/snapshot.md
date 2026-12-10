@@ -23,3 +23,10 @@ Stylesheet[0,39]
         value: Ident[32,34] value="Pi"
     prelude[2]: Whitespace[36,37] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (aspect-ratio : 1 / calc(Pi)) {
+}
+```

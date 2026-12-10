@@ -22,6 +22,12 @@ Program[0,29] sourceType="module"
       right: Identifier[24,27] name="obj"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({a, b: c, ...rest} = obj);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

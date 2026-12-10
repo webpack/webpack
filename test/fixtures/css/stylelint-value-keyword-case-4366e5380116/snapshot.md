@@ -15,6 +15,14 @@ Stylesheet[0,22]
       value: Ident[13,19] value="iNlInE"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: iNlInE;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

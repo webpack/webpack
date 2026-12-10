@@ -22,14 +22,14 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<table><colgroup><col></colgroup></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <table><col></table>
-```
-
-## prints {"mode":"minify","transforms":{"removeOptionalTags":false}}: code
-
-```
-<table><colgroup><col></colgroup></table>
 ```

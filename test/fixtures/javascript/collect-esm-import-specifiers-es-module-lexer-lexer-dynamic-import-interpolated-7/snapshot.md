@@ -18,7 +18,7 @@ Program[0,25] sourceType="module"
           property: Literal[16,19] value="}" raw="'}'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(`a${obj["}"]}b`);

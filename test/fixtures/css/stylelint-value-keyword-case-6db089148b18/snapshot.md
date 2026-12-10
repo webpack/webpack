@@ -15,6 +15,14 @@ Stylesheet[0,36]
       value: Ident[20,33] value="OptimizeSpeed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-rendering: OptimizeSpeed;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

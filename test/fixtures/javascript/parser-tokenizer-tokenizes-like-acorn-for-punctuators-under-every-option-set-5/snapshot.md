@@ -38,6 +38,18 @@ Program[0,54] sourceType="module"
       right: Identifier[52,53] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a < b;
+a <= b;
+a > b;
+a >= b;
+a << b;
+a >> b;
+a >>> b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

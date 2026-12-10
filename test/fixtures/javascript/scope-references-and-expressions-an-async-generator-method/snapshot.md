@@ -24,6 +24,15 @@ Program[0,47] sourceType="module"
                   argument: Identifier[40,41] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const o = {async* m() {
+await a;
+yield b;
+}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

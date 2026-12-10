@@ -18,3 +18,10 @@ Stylesheet[0,27]
       value[2]: String[15,22] value="place" value[16,21]
     prelude[3]: Whitespace[23,24] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[target][data='place'] {
+}
+```

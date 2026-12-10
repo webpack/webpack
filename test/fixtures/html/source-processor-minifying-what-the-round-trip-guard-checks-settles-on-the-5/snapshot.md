@@ -24,7 +24,19 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[10,14]:unexpected-start-tag-implies-table-voodoo warning[14,18]:unexpected-start-tag-implies-table-voodoo warning[18,19]:unexpected-character-implies-table-voodoo warning[19,24]:unexpected-end-tag-implies-table-voodoo
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p><table><ol><li>x</li></ol></table></p>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<p><table><ol><li>x</ol></table>
+```
+
+## prints {"mode":"minify","collapseWhitespace":"smart","mergeStyles":true,"removeEmptyAttributes":true,"removeEmptyElements":true,"removeRedundantAttributes":"all","sortAttributes":true,"sortTokenLists":true,"renderEmbeddedSource":"builtin"}: code
 
 ```
 <p><table><ol><li>x</ol></table>

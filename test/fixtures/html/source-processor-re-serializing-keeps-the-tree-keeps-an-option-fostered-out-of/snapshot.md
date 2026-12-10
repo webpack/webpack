@@ -22,14 +22,14 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag warning[15,23]:unexpected-start-tag-implies-table-voodoo warning[23,23]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<option><table><option></option></table>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <option><table><option></option></table></option>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<option><table><option></option></table>
 ```

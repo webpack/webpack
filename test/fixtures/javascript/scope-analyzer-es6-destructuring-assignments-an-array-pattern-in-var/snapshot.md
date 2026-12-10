@@ -21,6 +21,14 @@ Program[0,61] sourceType="module"
               init: Identifier[41,46] name="array"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+var [a, b, c] = array;
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,7 +22,7 @@ Document[0,0]
 warning[27,27]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!doctype html><math/><foo></foo>

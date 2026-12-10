@@ -168,6 +168,51 @@ Program[0,841] sourceType="module"
         arguments: Identifier[837,838] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function bumped(count) {
+count++;
+console.log(count * 1);
+}
+bumped(2);
+function added(text, more) {
+text = text + "b";
+more += 1;
+console.log(text, more);
+}
+added("a", 4);
+function outer() {
+function inner(step) {
+step--;
+return step;
+}
+return inner(10);
+}
+console.log(outer());
+function twice(value) {
+value++;
+console.log(value);
+}
+twice(1);
+twice(2);
+function spread(value) {
+value++;
+console.log(value);
+}
+spread.apply(null, [ 5 ]);
+function mapped(value) {
+value++;
+console.log(value, arguments[0]);
+}
+mapped(7);
+function looped(value) {
+value++;
+console.log(value);
+}
+for (var i = 0; i < 2; i++) looped(i);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -13,6 +13,12 @@ Program[0,32] sourceType="module"
       body: BlockStatement[28,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default (function() {});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -25,4 +31,34 @@ export default(function(){});
 /* p */
 export default(function(){})
 
+```
+
+## prints {"mode":"minify","mangle":true,"sourceType":"script"}: code
+
+```
+export default(function(){});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"format":{"comments":"all"},"sourceType":"script"}: code
+
+```
+export default(function(){});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"ecma":2015,"format":{"comments":"all","quote_style":3,"keep_quoted_props":true,"keep_numbers":true,"ascii_only":true},"sourceType":"script"}: code
+
+```
+export default(function(){});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/","ecma":2020},"sourceType":"script"}: code
+
+```
+export default(function(){});
+```
+
+## prints {"mode":"minify","compress":{},"mangle":true,"ecma":2020,"format":{"comments":"/!/"},"sourceType":"script"}: code
+
+```
+export default(function(){});
 ```

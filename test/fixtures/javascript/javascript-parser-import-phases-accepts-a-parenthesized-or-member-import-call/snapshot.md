@@ -16,6 +16,12 @@ Program[0,29] sourceType="module"
         property: Identifier[24,28] name="prop"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+new (import.defer("x").prop);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,7 @@ undefined
 error[37,40]:for-in-of-loop-initializer
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: for-in loop variable declaration may not have an initializer (3:7)

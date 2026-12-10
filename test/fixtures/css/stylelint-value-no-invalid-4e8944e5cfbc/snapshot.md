@@ -21,6 +21,14 @@ Stylesheet[0,45]
           value[2]: Delim[39,40] value=">"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+content: attr(data-foo type(<string>));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

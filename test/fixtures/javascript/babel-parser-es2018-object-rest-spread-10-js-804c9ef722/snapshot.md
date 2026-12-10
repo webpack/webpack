@@ -20,6 +20,12 @@ Program[0,21] sourceType="module"
       init: Identifier[16,19] name="obj"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let {x, y} = obj;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

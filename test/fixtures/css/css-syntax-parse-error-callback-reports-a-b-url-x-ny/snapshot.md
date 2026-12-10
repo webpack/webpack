@@ -20,6 +20,15 @@ Stylesheet[0,14]
 warning[9,10]:invalid-escape
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: url(x\
+y);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

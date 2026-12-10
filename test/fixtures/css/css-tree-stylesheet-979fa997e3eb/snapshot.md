@@ -18,3 +18,10 @@ Stylesheet[0,18]
         value[2]: Ident[12,13] value="x"
     prelude[3]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+body:not([x|x]) {
+}
+```

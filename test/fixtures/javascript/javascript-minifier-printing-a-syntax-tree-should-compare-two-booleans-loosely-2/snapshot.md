@@ -25,6 +25,14 @@ Program[0,36] sourceType="module"
               right: Literal[33,34] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ x < 1 !== y > 2 ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

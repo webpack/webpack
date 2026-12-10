@@ -23,6 +23,14 @@ Stylesheet[0,45]
         value[4]: Number[42,43] value=3 integer value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline solid rgb(1,2,3);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

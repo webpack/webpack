@@ -64,6 +64,34 @@ Program[0,173] sourceType="module"
         alternate: BreakStatement[167,172]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+while (a && b) {
+if (delete x.a) {} else {
+break;
+}
+f();
+}
+while (a) {
+if (c) ; else break;
+f();
+}
+for (;;) {
+if (c) {} else break;
+f();
+}
+while (a) {
+if (c) {
+var q;
+} else break;
+f();
+}
+for (;;) {
+if (x) {} else break;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

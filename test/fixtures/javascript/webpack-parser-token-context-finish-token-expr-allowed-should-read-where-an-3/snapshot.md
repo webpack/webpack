@@ -15,6 +15,14 @@ Program[0,29] sourceType="module"
         argument: Literal[22,26] raw="/re/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return /re/;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

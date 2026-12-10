@@ -12,7 +12,7 @@ Program[0,13] sourceType="script"
     expression: Literal[0,13] value=25257156155 raw="0274134317073"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid number (1:0)

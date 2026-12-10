@@ -30,3 +30,13 @@ Stylesheet[0,30]
       prelude[2]: Ident[24,25] value="c"
       prelude[3]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+:is(a, b) c {
+}a, b {
+& c {
+}
+}
+```

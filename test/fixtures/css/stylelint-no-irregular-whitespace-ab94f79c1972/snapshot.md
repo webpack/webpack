@@ -21,6 +21,12 @@ ue="irregular\u000bwhitespace" value[9,29]
       value: Ident[41,45] value="pink"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"a[title=\"irregular\u000bwhitespace\"] {\ncolor: pink;\n}"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,12 @@ Program[0,134] sourceType="module"
       right: Literal[4,134] value="a\tb\tc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc " raw="'a\\tb\\tc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc '"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = "a	b	c abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc ";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

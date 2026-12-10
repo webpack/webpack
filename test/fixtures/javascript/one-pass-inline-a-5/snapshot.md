@@ -23,6 +23,14 @@ Program[0,42] sourceType="module"
       arguments: Literal[33,39] value="done" raw="\"done\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function a() {}
+a.b;
+console.log("done");
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

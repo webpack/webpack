@@ -15,7 +15,7 @@ Program[0,16] sourceType="script"
         callee: Identifier[11,12] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:0)

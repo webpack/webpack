@@ -18,6 +18,14 @@ Stylesheet[0,36]
       value: Ident[32,35] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+:is(.bar) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

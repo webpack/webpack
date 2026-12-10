@@ -18,6 +18,13 @@ Program[0,40] sourceType="module"
       body: ClassBody[38,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f() {}
+export class C {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

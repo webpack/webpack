@@ -26,6 +26,14 @@ Stylesheet[0,51]
           value[6]: Dimension[43,46] name="px" value=1 integer name[44,46] value[43,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc-size(auto, round(up, size, 1px));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

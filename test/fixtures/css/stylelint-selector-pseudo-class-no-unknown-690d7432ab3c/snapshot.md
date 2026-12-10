@@ -18,3 +18,12 @@ Stylesheet[0,24]
       prelude[2]: Ident[9,19] value="horizontal"
       prelude[3]: Whitespace[19,20] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+&:horizontal {
+}
+}
+```

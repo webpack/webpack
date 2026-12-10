@@ -15,6 +15,14 @@ Stylesheet[0,20]
       value: Function[11,17] name="calc" name[11,15]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -34,6 +34,15 @@ Stylesheet[0,96]
         value[10]: Semicolon[91,92] value=";"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --state {
+}button {
+background-color: if(style(--state: hover): gray; else: white;);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

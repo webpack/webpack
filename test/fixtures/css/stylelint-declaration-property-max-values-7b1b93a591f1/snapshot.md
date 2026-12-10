@@ -19,6 +19,14 @@ Stylesheet[0,46]
       value[4]: Ident[32,43] value="ease-in-out"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition: margin-right 2s ease-in-out;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

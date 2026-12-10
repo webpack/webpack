@@ -22,6 +22,12 @@ Document[0,0]
 warning[0,29]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p style="color:  #ff0000 ;">x</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -50,4 +56,34 @@ css/block-contents:"color:  #ff0000 ;"
 
 ```
 <p style="color:rgb(255 0 0)">x
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
+
+```
+<p style="color:  #ff0000 ;">x
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style="color:  #ff0000 ;">x
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"as-written","async":true}}: code
+
+```
+<p style="color:  #ff0000 ;">x
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style="color:  #ff0000 ;">x
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":{"name":"decline","async":true}}: code
+
+```
+<p style="color:  #ff0000 ;">x
 ```

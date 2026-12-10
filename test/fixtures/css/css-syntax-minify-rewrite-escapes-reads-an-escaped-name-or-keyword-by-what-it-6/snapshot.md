@@ -19,7 +19,21 @@ Stylesheet[0,24]
         value[4]: Number[21,22] value=0 integer value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: \72 gb(255,0,0);
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 a{color:red}

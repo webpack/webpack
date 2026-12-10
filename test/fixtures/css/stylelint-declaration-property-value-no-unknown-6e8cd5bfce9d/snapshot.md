@@ -24,6 +24,16 @@ Stylesheet[0,63]
       value: Dimension[57,60] name="px" value=1 integer name[58,60] value[57,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property --foo, --bar {
+syntax: "<color>";
+}a {
+--bar: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

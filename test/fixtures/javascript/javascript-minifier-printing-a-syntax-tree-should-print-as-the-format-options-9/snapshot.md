@@ -27,6 +27,16 @@ Program[0,88] sourceType="module"
     body: ClassBody[77,88]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f();
+g({});
+h([]);
+function k() {}
+class C {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

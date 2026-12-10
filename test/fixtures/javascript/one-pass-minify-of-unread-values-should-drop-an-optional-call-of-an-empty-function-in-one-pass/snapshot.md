@@ -52,6 +52,16 @@ Program[0,135] sourceType="module"
       arguments: Identifier[131,132] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = 1;
+(() => {})?.(x);
+(() => {})?.(x, console.log("a"), console.log("b"));
+(function() {})?.(console.log("c"));
+console.log(x);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

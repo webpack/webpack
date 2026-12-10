@@ -20,13 +20,13 @@ Program[0,31] sourceType="module"
 warning[7,13]:source-phase-import-requires-default
 ```
 
-## prints {"mode":"minify"}: code
+## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
 
 ```
 throws: 'import source' can only be used with direct identifier specifier imports. (1:7)
 ```
 
-## parses {"entry":"parse","options":{"sourceType":"module","importPhases":true}}: estree
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'import source' can only be used with direct identifier specifier imports. (1:7)

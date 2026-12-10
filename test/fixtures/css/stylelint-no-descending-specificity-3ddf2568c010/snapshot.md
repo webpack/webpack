@@ -42,6 +42,15 @@ Stylesheet[0,69]
     prelude[12]: Whitespace[66,67] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo.bar, .foo.bar:focus {
+@mixin: foo;
+}.baz.bar, .baz.bar:focus {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

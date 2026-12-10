@@ -24,6 +24,45 @@ t[537,549]
       arguments[1]: Literal[545,547] value=39 raw="39"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 527, sha256 568d51d4db9140c6
+var s = "\ud800";
+call(s, 0);
+call(s, 1);
+call(s, 2);
+call(s, 3);
+call(s, 4);
+call(s, 5);
+call(s, 6);
+call(s, 7);
+call(s, 8);
+call(s, 9);
+call(s, 10);
+call(s, 11);
+call(s, 12);
+call(s, 13);
+call(s, 14
+…
+ 24);
+call(s, 25);
+call(s, 26);
+call(s, 27);
+call(s, 28);
+call(s, 29);
+call(s, 30);
+call(s, 31);
+call(s, 32);
+call(s, 33);
+call(s, 34);
+call(s, 35);
+call(s, 36);
+call(s, 37);
+call(s, 38);
+call(s, 39);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -75,4 +114,13 @@ var s="\ud800";call(s,0),call(s,1),call(s,2),call(s,3),call(s,4),call(s,5),call(
 
 ```
 [9384,0]
+```
+
+## prints {"mode":"minify","visit":{"fixture":"countIdentifiers"},"check":{"fixture":"check"}}: code
+
+```
+length 445, sha256 d3effd5b9805bf91
+var s="\ud800";call(s,0);call(s,1);call(s,2);call(s,3);call(s,4);call(s,5);call(s,6);call(s,7);call(s,8);call(s,9);call(s,10);call(s,11);call(s,12);call(s,13);call(s,14);call(s,15);call(s,16);call(s,1
+…
+);call(s,22);call(s,23);call(s,24);call(s,25);call(s,26);call(s,27);call(s,28);call(s,29);call(s,30);call(s,31);call(s,32);call(s,33);call(s,34);call(s,35);call(s,36);call(s,37);call(s,38);call(s,39);
 ```

@@ -16,6 +16,14 @@ Stylesheet[0,45]
         value: String[20,41] value="http://@{host}/path" value[21,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url('http://@{host}/path');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,14 @@ Stylesheet[0,12]
       value: Dimension[8,11] name="q" value=40 integer name[10,11] value[8,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 40q;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

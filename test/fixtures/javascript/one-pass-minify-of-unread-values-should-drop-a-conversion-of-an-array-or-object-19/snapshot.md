@@ -23,6 +23,13 @@ Program[0,42] sourceType="module"
       argument: ArrayExpression[40,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.prototype[Symbol.toPrimitive] = f;
++[];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,6 +24,19 @@ Stylesheet[0,99]
         value: Dimension[79,83] name="px" value=20 integer name[81,83] value[79,81]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-WEBKIT-KEYFRAMES name {
+from {
+top: 10px;
+}
+to {
+top: 20px;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

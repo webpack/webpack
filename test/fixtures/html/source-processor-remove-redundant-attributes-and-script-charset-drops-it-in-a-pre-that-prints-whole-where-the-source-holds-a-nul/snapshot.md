@@ -28,6 +28,15 @@ Document[0,0]
 warning[79,80]:unexpected-null-character
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 1243, sha256 b489031eb688723d
+"<!doctype html><title>t</title><pre><script charset=\"utf-8\" src=\"a.js\" data-x=\"\u0000\"></script></pre><!--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+…
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--><meta charset=\"utf-8\">\n"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

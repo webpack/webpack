@@ -20,6 +20,16 @@ Stylesheet[0,20]
         value: Ident[17,18] value="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@atrule x y {
+s {
+p: v;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

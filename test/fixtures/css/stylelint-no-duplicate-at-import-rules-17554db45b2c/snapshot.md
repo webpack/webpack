@@ -36,6 +36,12 @@ Stylesheet[0,115]
       value[3]: Ident[109,113] value="grid"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("a.css") layer(base) supports(display: grid);@import url("a.css") layer(base) supports(display: grid);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

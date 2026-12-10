@@ -19,3 +19,10 @@ Stylesheet[0,24]
       value[2]: String[17,20] value="1" value[18,19]
     prelude[5]: Whitespace[21,22] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo, [data-auto="1"] {
+}
+```

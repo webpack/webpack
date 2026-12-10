@@ -15,6 +15,14 @@ Stylesheet[0,40]
       value: Dimension[33,37] name="px" value=40 integer name[35,37] value[33,35]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-moz-border-radius-topright: 40px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

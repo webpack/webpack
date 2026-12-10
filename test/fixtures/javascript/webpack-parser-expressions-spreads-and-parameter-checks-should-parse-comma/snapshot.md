@@ -24,6 +24,14 @@ Program[0,29] sourceType="module"
         argument: Identifier[25,27] name="xs"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a, b, c;
+f(...args);
+[ ...xs ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

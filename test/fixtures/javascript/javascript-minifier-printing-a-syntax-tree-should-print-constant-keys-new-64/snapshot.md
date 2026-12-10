@@ -43,6 +43,21 @@ Program[0,81] sourceType="module"
             body: BlockStatement[78,80]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f(o) {
+var e;
+o.a();
+e = o.test;
+e();
+}
+export class C extends B {
+#x;
+#m() {}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

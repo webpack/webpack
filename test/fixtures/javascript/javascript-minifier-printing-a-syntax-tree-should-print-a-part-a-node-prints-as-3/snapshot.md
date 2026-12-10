@@ -34,6 +34,12 @@ Program[0,46] sourceType="module"
               body: Literal[43,44] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {k: 0 || (() => 1), [0 || (() => 1)]: 1}, y = [ 0 || (() => 1) ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

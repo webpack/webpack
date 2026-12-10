@@ -20,7 +20,7 @@ Document[0,143]
       attributes: Attribute[125,134] name="class" value="a" name[125,130] value[132,133]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.a{stroke-dasharray:1 2 3 4 5}</style><rect class="a"/><rect class="a"/><rect class="a"/></svg>

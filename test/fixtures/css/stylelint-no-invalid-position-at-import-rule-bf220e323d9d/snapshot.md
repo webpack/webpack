@@ -19,7 +19,7 @@ Stylesheet[0,52]
       value: Ident[45,50] value="theme"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 @layer default;@import url(theme.css) layer(theme);

@@ -13,3 +13,10 @@ Stylesheet[0,17]
     prelude[1]: Ident[7,14] value="braille"
     prelude[2]: Whitespace[14,15] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media braille {
+}
+```

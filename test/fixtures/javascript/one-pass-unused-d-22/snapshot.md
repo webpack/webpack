@@ -18,7 +18,19 @@ Program[0,48] sourceType="module"
       alternate: Literal[41,45] raw="null"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export default 1 ? function() {}.x : null;
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+export default 1?function(){}.x:null;
+```
+
+## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false,"module":true}: code
 
 ```
 export default 1?function(){}.x:null;

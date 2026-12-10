@@ -21,7 +21,19 @@ Document[0,0]
     childNodes[1]: Element[0,0] name="body"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><head><meta charset="gbk"><title>t</title><script charset="utf-8" src="a.js"></script></head>
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<!doctype html><head><meta charset=gbk><title>t</title><script charset=utf-8 src=a.js></script></head>
+```
+
+## prints {"mode":"minify","removeRedundantAttributes":"smart"}: code
 
 ```
 <!doctype html><head><meta charset=gbk><title>t</title><script charset=utf-8 src=a.js></script></head>

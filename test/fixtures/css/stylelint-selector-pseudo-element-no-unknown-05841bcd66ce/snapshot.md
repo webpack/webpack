@@ -17,3 +17,10 @@ Stylesheet[0,29]
     prelude[5]: Ident[9,25] value="-moz-placeholder"
     prelude[6]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:hover::-moz-placeholder {
+}
+```

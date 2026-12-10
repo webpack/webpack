@@ -16,7 +16,7 @@ undefined
 error[11,20]:label-redeclaration
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Label '__proto__' is already declared (1:11)

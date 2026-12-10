@@ -15,6 +15,14 @@ Stylesheet[0,11]
         value: String[8,11] value="a" value[9,10]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: f("a");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

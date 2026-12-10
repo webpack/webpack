@@ -22,6 +22,73 @@ Ident[51744,51747] value="red"
         value: Number[51756,51757] value=0 integer value[51756,51757]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 71583, sha256 65e009edf8a5b862
+@layer x {
+.f0 {
+margin: 0;
+}
+.f1 {
+margin: 0;
+}
+.f2 {
+margin: 0;
+}
+.f3 {
+margin: 0;
+}
+.f4 {
+margin: 0;
+}
+.f5 {
+margin: 0;
+}
+.f6 {
+margin: 0;
+}
+.f7 {
+margin: 0;
+}
+.f8 {
+margin: 0;
+}
+.f9 {
+margin: 0;
+}
+…
+n: 0;
+}
+.f3295 {
+margin: 0;
+}
+.f3296 {
+margin: 0;
+}
+.f3297 {
+margin: 0;
+}
+.f3298 {
+margin: 0;
+}
+.f3299 {
+margin: 0;
+}
+.a {
+color: red;
+}
+.a {
+padding: 0;
+}
+}@layer x {
+.b {
+color: red;
+padding: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

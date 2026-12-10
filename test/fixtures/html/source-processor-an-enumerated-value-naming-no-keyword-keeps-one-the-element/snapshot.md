@@ -22,7 +22,19 @@ Document[0,0]
 warning[0,35]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<img decoding="ZzCustomZz" alt="a">
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+<img decoding=ZzCustomZz alt=a>
+```
+
+## prints {"mode":"minify","removeRedundantAttributes":"all"}: code
 
 ```
 <img decoding=ZzCustomZz alt=a>

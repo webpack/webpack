@@ -22,6 +22,12 @@ Document[0,0]
 warning[10,11]:missing-whitespace-between-attributes warning[0,14]:expected-doctype-but-got-start-tag warning[14,14]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a foo="x"bar></a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,14 @@ Stylesheet[0,45]
       value[8]: Ident[39,42] value="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: foo blink bar qux baz;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

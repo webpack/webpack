@@ -131,6 +131,35 @@ Program[0,1334] sourceType="module"
           value: Identifier[1316,1330] name="throughClosure"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function multiply(value) {
+return value * ((arguments[0] = 3) * 2);
+}
+function divide(value) {
+return value * ((arguments[0] = 6) / 2);
+}
+function remainder(value) {
+return value * ((arguments[0] = 5) % 3);
+}
+function throughAlias(value) {
+var values = arguments;
+return value * ((values[0] = 3) * 2);
+}
+function throughCall(value, mutate) {
+return value * (mutate(arguments) * 2);
+}
+function throughClosure(value) {
+var values = arguments;
+function mutate() {
+return values[0] = 3;
+}
+return value * (mutate() * 2);
+}
+module.exports = {multiply: multiply, divide: divide, remainder: remainder, throughAlias: throughAlias, throughCall: throughCall, throughClosure: throughClosure};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

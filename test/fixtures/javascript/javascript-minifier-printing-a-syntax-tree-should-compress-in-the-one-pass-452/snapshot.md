@@ -19,6 +19,17 @@ Program[0,47] sourceType="module"
             consequent: ContinueStatement[37,45]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+for (;;) switch (d) {
+case 1:
+continue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

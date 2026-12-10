@@ -15,6 +15,14 @@ Stylesheet[0,10]
       value[1]: Dimension[6,9] name="n" value=2 integer name[8,9] value[6,8]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 2n+2n;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

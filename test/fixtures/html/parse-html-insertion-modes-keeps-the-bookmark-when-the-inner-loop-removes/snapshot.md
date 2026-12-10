@@ -26,7 +26,7 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[23,27]:adoption-agency-1.3 warning[27,32]:unexpected-end-tag warning[32,32]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <b><em><x><y><z></z></y></x></em></b><aside><b></b></aside>

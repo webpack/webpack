@@ -37,6 +37,16 @@ Program[0,63] sourceType="module"
           property: Identifier[59,60] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {h() {
+var e = eval;
+return e("this") === o;
+}};
+console.log(o.h());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

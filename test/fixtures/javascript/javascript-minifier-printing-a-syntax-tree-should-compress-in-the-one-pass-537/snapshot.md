@@ -74,6 +74,21 @@ Program[0,136] sourceType="module"
       right: Identifier[135,136] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!(x === undefined);
+!(typeof x() === "undefined");
+x === void 0;
+a() === b;
+a === b();
+f(a === b, c());
+g(), a() !== b(), h();
+x == void 0;
+({}).a === b();
+({}).a === b;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

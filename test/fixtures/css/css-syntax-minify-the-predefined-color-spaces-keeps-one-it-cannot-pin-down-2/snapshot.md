@@ -21,6 +21,14 @@ Stylesheet[0,32]
         value[6]: Number[29,30] value=0 integer value[29,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color(display-p3 1 0 0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -31,4 +39,10 @@ a{color:color(display-p3 1 0 0)}
 
 ```
 a{color:red;color:color(display-p3 1 0 0)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 111"]}}: code
+
+```
+a{color:color(display-p3 1 0 0)}
 ```

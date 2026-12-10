@@ -27,6 +27,12 @@ Document[0,0]
         childNodes: Text[278,279] value="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!doctype html><body><p title="&#123;{x}}" class="&#36;{y}">&#123;{a}} &#123;{b}} &#123;{c}} &#36;{d} &#123;% e %}</p><svg><style>.b{content:"&lt;%= 3 %&gt;"}</style></svg><p style="content : &quot;&lt;%= 1 %&gt;&quot;">s</p><button onclick="f(&quot;&lt;%= 2 %&gt;&quot;)  ;">b</button></body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

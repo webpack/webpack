@@ -15,6 +15,14 @@ Stylesheet[0,33]
         value: String[17,31] value="http://x/y z" value[18,30]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: url("http://x/y z");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

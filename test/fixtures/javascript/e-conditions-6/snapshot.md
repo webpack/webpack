@@ -116,6 +116,26 @@ Program[0,282] sourceType="module"
             callee: Identifier[275,276] name="u"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(a, b) ? c : d;
+f(), (a(), b) ? c : d;
+x = (a(), b) ? c : d;
+(a(), b = g()) ? c() : d();
+(a(), b ? e : f) ? c() : d();
+(function() {
+g();
+}(), b) ? c() : d();
+function g() {
+return (a(), b) ? c : d;
+}
+if ((a(), b) ? c : d) g();
+function k(n) {
+return (n = x(), n) ? n++ : u();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,6 +25,21 @@ Stylesheet[0,51]
       value: Number[48,49] value=0 integer value[48,49]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media print {
+x {
+color: red;
+}
+y {
+color: blue;
+}
+}z {
+margin: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

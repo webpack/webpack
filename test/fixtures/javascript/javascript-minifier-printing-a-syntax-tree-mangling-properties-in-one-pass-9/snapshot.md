@@ -98,6 +98,21 @@ Program[0,366] sourceType="module"
           alternate: Literal[357,363] value="zIdx" raw="\"zIdx\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {};
+Object.defineProperty(o, "zDef", {value: 1});
+Object["defineProperty"](o, "zIdx", {value: 2});
+console.defineProperty = function() {};
+console.defineProperty(o, "zNot");
+Object?.defineProperty(o, "zOpt", {value: 3});
+(async function() {
+return (await o).zDef;
+})();
+console.log(o.zDef, o.zIdx, o.zOpt, o["zIdx"], o?.zIdx, o[0 ? "zDef" : "zIdx"]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

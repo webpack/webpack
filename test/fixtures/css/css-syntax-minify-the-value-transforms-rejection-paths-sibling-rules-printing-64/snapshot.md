@@ -29,6 +29,18 @@ Stylesheet[0,59]
         value: Ident[54,57] value="--e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a:not(.x) {
+color: var(--e);
+}b {
+color: var(--e);
+}c {
+color: var(--e);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -31,7 +31,7 @@ Program[0,68] sourceType="script"
       id: Identifier[60,67] name="nullish"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (2:0)

@@ -68,6 +68,23 @@ Program[0,152] sourceType="module"
         callee: Identifier[149,150] name="w"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (q) for (;;) {
+if (y) z();
+} else w();
+if (q) for (;;) {
+if (x) break; else if (y) z();
+} else w();
+if (q) l: while (a) {
+if (y) z();
+} else w();
+if (q) while (a) {
+if (y) z(); else v();
+} else w();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

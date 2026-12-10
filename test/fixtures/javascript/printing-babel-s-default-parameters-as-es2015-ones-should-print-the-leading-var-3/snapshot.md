@@ -54,6 +54,18 @@ Program[0,123] sourceType="module"
           arguments[1]: Identifier[120,121] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {m(a) {
+var b = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 5;
+return a + b;
+}};
+function f(a, b) {
+return o.m(a, b);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

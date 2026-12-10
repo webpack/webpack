@@ -44,6 +44,15 @@ Program[0,81] sourceType="module"
       property: Literal[76,79] value="1" raw="'1'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+o = {if: 1, class: 2, "a-b": 3, 1: 4, "01": 5, " ": 7};
+o.if;
+o["a-b"];
+o["1"];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

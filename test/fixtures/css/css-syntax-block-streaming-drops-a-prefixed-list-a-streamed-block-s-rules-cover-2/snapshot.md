@@ -23,6 +23,49 @@ Stylesheet[0,60750]
         value: Ident[60745,60748] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 72668, sha256 e0828fcf34d14e15
+@media screen {
+.c0>d0:hover {
+color: red;
+margin: 1px;
+}
+.c1>d1:hover {
+color: red;
+margin: 2px;
+}
+.c2>d2:hover {
+color: red;
+margin: 3px;
+}
+.c3>d3:hover {
+color: red;
+margin: 4px;
+}
+.c4>d4:hover {
+c
+…
+6px;
+}
+.c1486>d1486:hover {
+color: red;
+margin: 1487px;
+}
+.c1487>d1487:hover {
+color: red;
+margin: 1488px;
+}
+.a::-moz-placeholder,.b::-moz-placeholder {
+opacity: 1;
+}
+.a::placeholder {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,6 +17,13 @@ Program[0,70] sourceType="module"
     declaration: ObjectExpression[66,69]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { foo } from "bar";
+export default {};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

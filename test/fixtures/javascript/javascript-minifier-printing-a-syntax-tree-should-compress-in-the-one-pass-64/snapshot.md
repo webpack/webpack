@@ -30,6 +30,19 @@ Program[0,63] sourceType="module"
           arguments: Identifier[59,60] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+"use strict";
+g();
+}
+function h() {
+x = g();
+k(x);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -23,6 +23,16 @@ Stylesheet[0,53]
       value: Ident[47,50] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p::-moz-focus-inner {
+color: red;
+}p {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

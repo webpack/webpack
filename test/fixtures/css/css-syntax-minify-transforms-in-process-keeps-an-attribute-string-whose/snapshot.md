@@ -18,6 +18,14 @@ Stylesheet[0,20]
       value: Ident[18,19] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a[href="a\\bc"] {
+b: c;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -97,6 +97,24 @@ Program[0,399] sourceType="module"
         arguments: Literal[394,395] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var word = "test";
+console.log(word.indexOf("e"));
+var letter = "s";
+console.log("test".indexOf(letter));
+var text = "abc";
+console.log(text.toUpperCase() + String(Math.random() < 2));
+function inner() {
+var s = "hello";
+return [ s.charAt(1) ];
+}
+console.log(inner());
+var list = [ 1, 2 ];
+console.log(list.indexOf(2));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

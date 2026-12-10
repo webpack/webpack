@@ -29,6 +29,14 @@ Program[0,37] sourceType="module"
         property: Identifier[34,37] name="baz"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+foo?.bar;
+foo?.bar?.baz;
+foo.bar?.baz;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

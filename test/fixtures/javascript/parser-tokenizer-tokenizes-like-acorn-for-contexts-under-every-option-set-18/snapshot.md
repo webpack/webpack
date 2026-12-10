@@ -14,6 +14,14 @@ Program[0,25] sourceType="module"
       test: Literal[18,22] raw="/re/"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (a) {
+case /re/:
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

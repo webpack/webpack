@@ -18,6 +18,14 @@ Stylesheet[0,18]
         value[3]: Number[15,16] value=2 integer value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--x: {a:1/*c*/2};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

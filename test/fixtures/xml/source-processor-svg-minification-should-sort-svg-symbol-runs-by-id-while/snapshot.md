@@ -37,6 +37,13 @@ Document[0,271]
       attributes: Attribute[257,263] name="id" value="d" name[257,259] value[261,262]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><defs><symbol id="z"><path d="M0 0L1 1"/></symbol> 
+<symbol id="a"><circle r="2"/></symbol><symbol id="m"/></defs><use href="#z"/><symbol id="c"/><!-- inert --><symbol id="b"/><text>keep</text><symbol id="e"/><symbol id="d"/></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

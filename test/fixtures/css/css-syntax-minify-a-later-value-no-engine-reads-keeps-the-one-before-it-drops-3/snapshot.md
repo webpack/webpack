@@ -22,6 +22,15 @@ Stylesheet[0,97]
         value[2]: Ident[82,95] value="rebeccapurple"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: linear-gradient(red,blue);
+background-image: linear-gradient(red,rebeccapurple);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

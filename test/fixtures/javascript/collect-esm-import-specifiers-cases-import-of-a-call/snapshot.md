@@ -15,7 +15,7 @@ Program[0,20] sourceType="module"
         arguments: Literal[9,17] value="./nope" raw="\"./nope\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(f("./nope"));

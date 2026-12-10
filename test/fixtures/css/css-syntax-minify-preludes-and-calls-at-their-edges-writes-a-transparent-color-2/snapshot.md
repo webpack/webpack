@@ -21,6 +21,14 @@ Stylesheet[0,44]
         value[6]: Number[41,42] value=0 integer value[41,42]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+-webkit-tap-highlight-color: rgba(0,0,0,0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

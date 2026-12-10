@@ -19,6 +19,12 @@ Program[0,16] sourceType="module"
         callee: Identifier[13,14] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (0 !== (x & 4)) g();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

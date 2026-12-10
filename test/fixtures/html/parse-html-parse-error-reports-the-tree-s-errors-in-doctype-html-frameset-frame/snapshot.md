@@ -15,6 +15,12 @@ Document[0,0]
       childNodes: Element[25,33] name="frame" selfClosing name[26,31] content[33,33] startTag[25,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><frameset><frame/></frameset>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

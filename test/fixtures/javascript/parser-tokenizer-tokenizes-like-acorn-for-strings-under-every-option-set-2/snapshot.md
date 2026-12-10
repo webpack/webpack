@@ -12,7 +12,7 @@ Program[0,27] sourceType="module"
     expression: Literal[0,27] value="AAA😀" raw="'\\x41\\u0041\\u{41}\\u{1F600}'"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 '\x41\u0041\u{41}\u{1F600}';

@@ -27,6 +27,15 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[16,20]:end-tag-too-early warning[21,27]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<dl>
+<dt>a<div>
+</div></dt><dt>b
+</dt></dl>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

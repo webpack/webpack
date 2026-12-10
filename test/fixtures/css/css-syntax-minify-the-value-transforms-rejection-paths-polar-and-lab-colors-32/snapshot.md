@@ -19,6 +19,14 @@ Stylesheet[0,22]
         value[4]: Number[17,20] value=140 integer value[17,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: oklch(90% .4 140);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,13 @@ Program[0,20] sourceType="module"
       right: ArrayExpression[17,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let a;
+[a = 1] = [];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

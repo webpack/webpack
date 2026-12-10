@@ -28,6 +28,16 @@ Program[0,46] sourceType="module"
             elements: Literal[42,43] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+(function(o, p) {
+g(p, o);
+})([ 1 ], [ 2 ]);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

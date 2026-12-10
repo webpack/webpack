@@ -19,6 +19,13 @@ Program[0,38] sourceType="module"
       init: Identifier[33,36] name="foo"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+var {yield: x} = foo;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

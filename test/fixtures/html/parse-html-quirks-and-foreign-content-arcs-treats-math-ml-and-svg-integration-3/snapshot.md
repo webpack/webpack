@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[8,11]:unexpected-html-element-in-foreign-content warning[16,20]:unexpected-end-tag warning[20,26]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg><g></g></svg><p>b</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

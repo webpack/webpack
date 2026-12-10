@@ -42,6 +42,17 @@ Document[0,0]
 warning[0,48]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input type="file" accept=" image/ png , .jpg ">
+<map><area shape="poly" coords=" 1 2 , 3 , 4 5 "></map>
+<img sizes=" (min-width: 1px) and (max-width: 2px) 100px ,  200px " srcset="a.png 1x" alt="media condition keeps its spaces">
+<input type="file" accept="  .png ,  .jpg  ">
+<map><area shape="rect" coords=" 1 , 2 , 3 "></map>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

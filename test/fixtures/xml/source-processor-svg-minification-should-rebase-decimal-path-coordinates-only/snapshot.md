@@ -80,7 +80,7 @@ Document[0,960]
     childNodes[44]: Text[952,953] value="\n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" stroke="#000">

@@ -30,6 +30,16 @@ Program[0,50] sourceType="module"
             right: Identifier[47,48] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!(a == b);
+var v = !(a == b);
+function g() {
+return !(a === b);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

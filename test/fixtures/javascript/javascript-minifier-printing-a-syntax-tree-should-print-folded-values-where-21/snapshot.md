@@ -30,6 +30,16 @@ Program[0,65] sourceType="module"
               arguments: Identifier[61,62] name="e"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f(e) {
+if (a) b(); else (function(e) {
+g(e);
+})(e);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

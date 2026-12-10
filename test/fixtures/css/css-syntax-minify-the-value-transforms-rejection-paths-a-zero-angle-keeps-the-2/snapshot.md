@@ -14,6 +14,14 @@ Stylesheet[0,13]
       value: Dimension[8,12] name="deg" value=0 integer name[9,12] value[8,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 0deg;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

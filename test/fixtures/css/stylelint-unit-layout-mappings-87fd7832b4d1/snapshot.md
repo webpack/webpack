@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: Dimension[25,29] name="svw" value=0 integer name[26,29] value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-inline-start: 0svw;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

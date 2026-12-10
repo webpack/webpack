@@ -15,6 +15,13 @@ Program[0,20] sourceType="module"
   body[1]: BlockStatement[17,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const m = module;
+{}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

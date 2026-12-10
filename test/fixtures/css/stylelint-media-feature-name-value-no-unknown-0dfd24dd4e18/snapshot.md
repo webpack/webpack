@@ -23,3 +23,10 @@ Stylesheet[0,39]
       value[5]: Dimension[28,35] name="khz" value=1000 integer name[32,35] value[28,32]
     prelude[6]: Whitespace[36,37] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (width <= 1000khz) {
+}
+```

@@ -19,6 +19,13 @@ Program[0,41] sourceType="module"
       exported: Identifier[37,38] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import { x } from "./m.js";
+export { x };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

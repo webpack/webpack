@@ -23,6 +23,16 @@ Stylesheet[0,207]
         value[2]: Whitespace[201,202] value=" "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: url(data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7);
+background-image: url("./image (1).jpg");
+background-image: url('./image (1).jpg');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

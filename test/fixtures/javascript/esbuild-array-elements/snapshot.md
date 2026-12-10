@@ -48,6 +48,21 @@ Program[0,66] sourceType="module"
       elements[2]: null
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[];
+[ ,  ];
+[ 1 ];
+[ 1 ];
+[ , 1 ];
+[ 1, 2 ];
+[ , 1, 2 ];
+[ 1, , 2 ];
+[ 1, 2 ];
+[ 1, 2, ,  ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,12 @@ Stylesheet[0,33]
       value: Ident[29,32] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+".\\30 \\30\r\\30\r\n\\30\n\\30\f {\ncolor: red;\n}"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

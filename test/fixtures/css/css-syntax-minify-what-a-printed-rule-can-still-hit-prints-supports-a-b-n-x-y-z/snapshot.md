@@ -28,6 +28,17 @@ Stylesheet[0,27]
 warning[16,17]:newline-in-string
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports ((a:"b
+)) {
+x {
+y: z;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

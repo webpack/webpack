@@ -24,6 +24,12 @@ Document[0,0]
 warning[9,10]:unexpected-solidus-in-tag warning[0,23]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p a="b"/{{x}} c=1 c=1>t</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

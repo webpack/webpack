@@ -21,6 +21,14 @@ Stylesheet[0,59]
         value[6]: Percentage[43,57] value=91.9607843137 value[43,56]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgb(67.2549019608%, 66.862745098%, 91.9607843137%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

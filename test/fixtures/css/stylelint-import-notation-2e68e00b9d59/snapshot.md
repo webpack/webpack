@@ -15,6 +15,12 @@ Stylesheet[0,24]
     prelude[3]: Ident[18,23] value="print"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import 'foo.css' print;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -43,6 +43,24 @@ Program[0,124] sourceType="module"
       body: ClassBody[120,122]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+{
+let a;
+var b;
+class C {}
+if (a) {}
+}
+x: {
+function f() {}
+}
+(function g() {});
+(function() {});
+(class {});
+(class K {});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

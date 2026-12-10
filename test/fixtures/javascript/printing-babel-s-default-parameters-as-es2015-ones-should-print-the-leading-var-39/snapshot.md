@@ -50,6 +50,18 @@ Program[0,119] sourceType="module"
             right: Identifier[117,118] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+return [ ...h(a) ];
+}
+function* h(a) {
+var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : g();
+yield a + b;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,3 +15,10 @@ Stylesheet[0,21]
       value: Ident[10,17] value="unknown"
     prelude[3]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+input:not(unknown) {
+}
+```

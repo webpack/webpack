@@ -64,6 +64,29 @@ Program[0,235] sourceType="module"
         callee: Identifier[227,230] name="run"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var calls = 0;
+function check() {
+calls++;
+return calls > 1;
+}
+function run() {
+var unread;
+check();
+if (check()) {
+unread = 1;
+} else {
+unread = 2;
+}
+check();
+if (check()) {}
+return calls;
+}
+console.log(run(), run());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

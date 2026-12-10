@@ -16,6 +16,14 @@ Stylesheet[0,12]
       value[2]: Dimension[8,11] name="px" value=1 integer name[9,11] value[8,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: foo 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

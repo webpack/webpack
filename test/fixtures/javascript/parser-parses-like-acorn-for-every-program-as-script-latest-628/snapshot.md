@@ -16,7 +16,7 @@ undefined
 error[4,6]:invalid-or-missing-exponent
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid number (1:4)

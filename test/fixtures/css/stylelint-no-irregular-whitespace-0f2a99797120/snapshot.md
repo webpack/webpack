@@ -19,3 +19,10 @@ Stylesheet[15,72]
     prelude[7]: Ident[58,69] value="only screen"
     prelude[8]: Whitespace[69,70] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+ @media   only screen {
+}
+```

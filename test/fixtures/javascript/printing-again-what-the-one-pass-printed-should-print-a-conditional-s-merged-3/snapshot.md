@@ -34,6 +34,14 @@ Program[0,60] sourceType="module"
                 arguments[3]: Literal[56,57] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(e, t, g) {
+x = new (e ? g("aaaa", e, t, 1) : g("bbbb", e, t, 1));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

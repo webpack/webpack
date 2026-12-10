@@ -21,6 +21,14 @@ Stylesheet[0,56]
         value[5]: Url[45,52] value="#a" value[49,51]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-image: svg-load('x.svg', fill=url(#a));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

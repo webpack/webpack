@@ -19,6 +19,14 @@ Stylesheet[0,28]
       value[4]: Number[26,27] value=9 integer value[26,27]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+aspect-ratio: var(--a) / 9;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

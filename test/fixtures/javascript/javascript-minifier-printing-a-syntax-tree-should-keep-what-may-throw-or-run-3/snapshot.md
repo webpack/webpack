@@ -35,6 +35,18 @@ Program[0,66] sourceType="module"
               right: Identifier[60,61] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var y = {};
+t(function() {
+0 == y;
+y < 1;
+y === 1;
+null == y;
+});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,6 +21,14 @@ Stylesheet[0,40]
       value[6]: Ident[33,37] value="thin"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-width: thin thin thin thin;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

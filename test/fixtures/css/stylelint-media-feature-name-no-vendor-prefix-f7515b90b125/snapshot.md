@@ -17,3 +17,10 @@ Stylesheet[0,57]
       value[3]: Number[52,53] value=1 integer value[52,53]
     prelude[2]: Whitespace[54,55] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (/* a comment */MIN--moz-device-pixel-ratio: 1) {
+}
+```

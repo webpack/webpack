@@ -30,6 +30,12 @@ Document[0,0]
 warning[18,19]:missing-whitespace-between-attributes warning[0,79]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input type="text"{% if a %} required{% endif %}{% if b %} disabled{% endif %}>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

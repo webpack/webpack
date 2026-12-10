@@ -20,6 +20,15 @@ Stylesheet[0,7]
 warning[4,5]:invalid-escape
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: \
+;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

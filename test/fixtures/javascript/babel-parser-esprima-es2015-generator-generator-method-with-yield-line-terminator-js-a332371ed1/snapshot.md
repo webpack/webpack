@@ -20,6 +20,15 @@ Program[0,30] sourceType="module"
               expression: Literal[23,24] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({* foo() {
+yield;
+3;
+}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

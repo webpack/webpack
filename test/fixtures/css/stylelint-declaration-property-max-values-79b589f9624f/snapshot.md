@@ -17,6 +17,14 @@ Stylesheet[0,24]
       value[2]: Ident[16,21] value="solid"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border: 1px solid;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

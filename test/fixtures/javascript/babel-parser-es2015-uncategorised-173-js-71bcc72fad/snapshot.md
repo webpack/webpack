@@ -19,6 +19,12 @@ Program[0,19] sourceType="module"
           body: BlockStatement[14,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({x([a, b]) {}});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

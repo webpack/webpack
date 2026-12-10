@@ -16,6 +16,14 @@ Stylesheet[0,12]
       value[2]: Dimension[8,11] name="hz" value=2 integer name[9,11] value[8,9]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 1px 2hz;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

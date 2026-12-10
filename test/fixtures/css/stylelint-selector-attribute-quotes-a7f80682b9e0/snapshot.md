@@ -15,3 +15,10 @@ Stylesheet[0,32]
       value[2]: String[16,27] value="component" value[17,26]
     prelude[1]: Whitespace[28,29] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[data-attribute='component'] {
+}
+```

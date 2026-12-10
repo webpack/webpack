@@ -26,6 +26,15 @@ Stylesheet[0,63]
       value: Number[61,62] value=1 integer value[61,62]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@totally-unknown;@supports (color:red) {
+}@namespace y "u";a {
+b: 1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

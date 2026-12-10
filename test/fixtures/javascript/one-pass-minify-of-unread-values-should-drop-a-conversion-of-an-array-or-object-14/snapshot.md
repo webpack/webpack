@@ -17,7 +17,7 @@ Program[0,15] sourceType="module"
         argument: ObjectExpression[12,14]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 Math.sin(...{});

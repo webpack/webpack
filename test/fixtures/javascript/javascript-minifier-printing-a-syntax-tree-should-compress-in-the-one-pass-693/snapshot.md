@@ -31,6 +31,13 @@ Program[0,63] sourceType="module"
           elements: Literal[60,61] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Array.prototype[Symbol.isConcatSpreadable] = !1;
+x = [ 1 ].concat([ 2 ]);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

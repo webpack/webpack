@@ -15,3 +15,10 @@ Stylesheet[0,19]
     prelude[3]: Ident[3,15] value="first-letter"
     prelude[4]: Whitespace[15,16] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a::first-letter {
+}
+```

@@ -133,6 +133,36 @@ Program[0,521] sourceType="module"
       arguments[3]: Identifier[515,518] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function make(name) {
+log.push(name);
+return name.toUpperCase();
+}
+function pair() {
+let first = make("a"), second = make("b");
+return {first: first, second: second};
+}
+function swapped() {
+let first = make("c"), second = make("d");
+return {second: second, first: first};
+}
+function passed(sink) {
+const value = make("e");
+sink({value: value});
+}
+function twice() {
+let value = make("f");
+return {value: value, copy: value};
+}
+passed(function(object) {
+log.push(object.value);
+});
+console.log(pair(), swapped(), twice(), log);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

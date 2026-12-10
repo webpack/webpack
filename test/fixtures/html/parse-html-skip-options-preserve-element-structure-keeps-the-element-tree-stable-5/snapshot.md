@@ -29,12 +29,6 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[12,16]:unexpected-end-tag warning[22,22]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<p>a<b>b<i>c</i></b></p><b><i>d</i>e</b>
-```
-
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
@@ -89,4 +83,10 @@ Document[0,0]
           childNodes: Element[8,12] name="i" name[9,10] content[11,12] startTag[8,11]
       childNodes[1]: Element[0,0] name="b"
         childNodes: Element[0,21] name="i"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<p>a<b>b<i>c</i></b></p><b><i>d</i>e</b>
 ```

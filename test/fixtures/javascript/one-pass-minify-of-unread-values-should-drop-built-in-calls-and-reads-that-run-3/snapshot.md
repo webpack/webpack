@@ -27,6 +27,12 @@ Program[0,75] sourceType="module"
         property: Identifier[71,75] name="trim"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.prototype.hasOwnProperty, Array.prototype.slice, String.prototype.trim;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

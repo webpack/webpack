@@ -47,6 +47,27 @@ Stylesheet[0,87]
         value: Number[84,85] value=2 integer value[84,85]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer a.b {
+.p {
+c: 1;
+}
+.chk,.rad {
+cursor: not-allowed;
+opacity: .2;
+}
+.r {
+c: 3;
+}
+}@layer a.b.c {
+.q {
+c: 2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

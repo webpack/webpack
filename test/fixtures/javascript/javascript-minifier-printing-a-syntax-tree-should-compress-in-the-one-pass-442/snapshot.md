@@ -24,6 +24,18 @@ Program[0,45] sourceType="module"
               label: Identifier[42,43] name="l"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+l: switch (d) {
+case 1:
+x();
+break l;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

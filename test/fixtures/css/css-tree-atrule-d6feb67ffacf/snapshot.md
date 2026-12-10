@@ -14,3 +14,12 @@ Stylesheet[0,31]
       prelude[0]: Ident[18,26] value="selector"
       prelude[1]: Whitespace[26,27] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@starting-style {
+selector {
+}
+}
+```

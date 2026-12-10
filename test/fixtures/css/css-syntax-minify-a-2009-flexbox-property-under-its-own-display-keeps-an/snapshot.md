@@ -17,7 +17,22 @@ Stylesheet[0,53]
       value: Ident[46,52] value="sticky"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+position: -webkit-sticky !important;
+position: sticky;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a{position:-webkit-sticky!important;position:sticky}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]}}: code
 
 ```
 .a{position:-webkit-sticky!important;position:sticky}

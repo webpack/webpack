@@ -89,6 +89,27 @@ Program[0,304] sourceType="module"
           arguments: Literal[298,299] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function run() {
+return function(x) {
+let a = [ 1, 2 ];
+return function(p, q) {
+return [ p[0], p[1], q ];
+}(a, x);
+}([ 3 ]);
+}
+console.log(String(run()));
+function stable(x) {
+const a = [ 1, 2 ];
+return function(p, q) {
+return [ p[0], p[1], q ];
+}(a, x);
+}
+console.log(String(stable(3)));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,6 +19,14 @@ Program[0,41] sourceType="module"
               body: BlockStatement[35,38]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async () => class {
+[await 42]() {}
+};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

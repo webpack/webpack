@@ -15,6 +15,14 @@ Stylesheet[0,25]
       value: Ident[13,22] value="list-item"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+display: list-item;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

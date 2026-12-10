@@ -19,6 +19,16 @@ Stylesheet[0,40]
       value: Number[38,39] value=2 integer value[38,39]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+margin-left: 1px;
+margin: var(--a);
+--b: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

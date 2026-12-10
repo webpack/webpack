@@ -17,6 +17,12 @@ Document[0,0]
       childNodes[1]: Comment[31,39] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><B>a &amp; b</B><!--c-->
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

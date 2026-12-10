@@ -16,7 +16,7 @@ undefined
 error[5,6]:invalid-rest-assignment-pattern
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Rest elements cannot have a default value (1:5)

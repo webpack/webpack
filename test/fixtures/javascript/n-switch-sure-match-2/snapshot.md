@@ -121,6 +121,52 @@ Program[0,487] sourceType="module"
           property: Identifier[478,482] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function f(v) {
+log.push(v);
+}
+function a(t) {
+switch (true) {
+case t:
+f(1);
+break;
+case false:
+f(2);
+break;
+}
+}
+function b(t) {
+switch (1) {
+case 2:
+f(3);
+case t:
+f(4);
+break;
+case 3:
+f(5);
+default:
+f(6);
+}
+}
+function c(t) {
+switch (1) {
+case 2:
+var v = 1;
+case t:
+f(v);
+}
+}
+a(true);
+a(false);
+b(1);
+b(2);
+c(1);
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

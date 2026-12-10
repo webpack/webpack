@@ -21,6 +21,18 @@ Stylesheet[0,49]
       prelude: String[41,48] value="a.css" value[42,47]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media all {
+@import"a.css";
+b {
+top: 0;
+}
+@import"a.css";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

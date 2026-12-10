@@ -31,6 +31,13 @@ Program[0,32] sourceType="module"
       right: Identifier[31,32] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({}.x.y(), b) + c;
+((class {}).x(), b) + c;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

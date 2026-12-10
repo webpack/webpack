@@ -16,6 +16,13 @@ Program[0,68] sourceType="module"
     declaration: Identifier[60,62] name="ns"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import * as ns from "external";
+export default ns;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

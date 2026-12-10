@@ -16,7 +16,7 @@ Document[0,204]
       attributes: Attribute[165,196] name="style" value="fill: rgba(255,0,0,0.5)" name[165,170] value[172,195]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>g > .b { fill: rgba(0,0,255,0.5) } @media (min-width: 0px) { .e { fill: red } } .p { user-select: none }</style><rect style="fill: rgba(255,0,0,0.5)"/></svg>

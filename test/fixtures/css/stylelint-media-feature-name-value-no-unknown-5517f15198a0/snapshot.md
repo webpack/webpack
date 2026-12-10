@@ -18,3 +18,10 @@ Stylesheet[0,29]
         value: Dimension[19,24] name="deg" value=90 integer name[21,24] value[19,21]
     prelude[2]: Whitespace[26,27] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (hover: sin(90deg)) {
+}
+```

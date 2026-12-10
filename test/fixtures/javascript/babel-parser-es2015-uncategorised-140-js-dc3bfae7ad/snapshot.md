@@ -13,6 +13,12 @@ Program[0,21] sourceType="module"
     body: ClassBody[16,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Semicolon {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

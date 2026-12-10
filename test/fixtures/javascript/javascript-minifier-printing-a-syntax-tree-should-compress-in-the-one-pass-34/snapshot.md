@@ -33,6 +33,17 @@ Program[0,97] sourceType="module"
       exported: Identifier[93,95] name="ex"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var top = 1;
+let t2 = 2;
+export function e() {}
+function unusedTop() {}
+var ex = 1;
+export { ex };
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

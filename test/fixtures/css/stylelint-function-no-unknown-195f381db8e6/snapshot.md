@@ -22,6 +22,14 @@ Stylesheet[0,52]
         value[6]: Number[47,48] value=1 integer value[47,48]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation-timing-function: linear(0, 0.25, 1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

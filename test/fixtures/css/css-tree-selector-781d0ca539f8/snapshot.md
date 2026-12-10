@@ -18,6 +18,14 @@ Stylesheet[0,19]
       value: Ident[15,18] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a/deep/b {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

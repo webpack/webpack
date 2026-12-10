@@ -16,6 +16,14 @@ Stylesheet[0,35]
       value: Ident[29,32] value="bar"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@counter-style foo {
+system: bar;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

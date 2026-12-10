@@ -60,6 +60,27 @@ Program[0,276] sourceType="module"
               arguments: Literal[260,267] value="again" raw="\"again\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(function() {
+function allow(value) {
+return true;
+}
+function report(value) {
+try {
+var allowed = allow(value);
+if (allowed === false) return;
+console.log(value);
+} catch (error) {
+console.log("caught");
+}
+}
+report("logged");
+report("again");
+})();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

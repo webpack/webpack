@@ -38,6 +38,15 @@ Program[0,69] sourceType="module"
       right: Identifier[67,68] name="r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({...j, k: k, [l]: m, n() {}, get o() {
+return 1;
+}});
+[, p, ...q] = r;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

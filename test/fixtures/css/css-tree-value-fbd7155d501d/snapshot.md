@@ -30,6 +30,14 @@ Stylesheet[0,51]
         value[12]: Whitespace[47,49] value="  "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: test(10px , 'test' test(x) , 89%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

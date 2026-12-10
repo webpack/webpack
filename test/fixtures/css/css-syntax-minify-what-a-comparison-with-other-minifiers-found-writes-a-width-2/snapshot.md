@@ -23,6 +23,14 @@ Stylesheet[0,37]
             value: Ident[30,33] value="--r"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: calc(1px*calc(1 - var(--r)));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

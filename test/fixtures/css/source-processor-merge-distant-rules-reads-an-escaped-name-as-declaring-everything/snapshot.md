@@ -52,6 +52,26 @@ Stylesheet[0,140]
       value: Ident[123,126] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+top: 0;
+}.b {
+c\6flor: blue;
+}.a {
+color: red;
+}.d {
+color: red !important;
+}.e {
+top: 0;
+}.d {
+left: 0;
+}.d {
+color: red !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

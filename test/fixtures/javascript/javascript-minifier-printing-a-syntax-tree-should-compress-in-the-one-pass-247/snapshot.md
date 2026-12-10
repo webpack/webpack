@@ -24,6 +24,14 @@ Program[0,44] sourceType="module"
             argument: Literal[42,43] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a, b) {
+return a instanceof b ? !0 : !1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

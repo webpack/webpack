@@ -29,6 +29,25 @@ Stylesheet[0,53]
         value: Ident[50,51] value="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer x {
+a {
+margin: auto;
+}
+a {
+b: c;
+}
+a {
+content: "it's";
+}
+a {
+b: c;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

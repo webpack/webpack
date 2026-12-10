@@ -16,7 +16,7 @@ Document[0,163]
       attributes[1]: Attribute[127,154] name="onmouseover" value=" offered ( ) " name[127,138] value[140,153]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <!DOCTYPE svg [<!ATTLIST rect onclick CDATA #IMPLIED>]><svg xmlns="http://www.w3.org/2000/svg"><rect onclick=" declared ( ) " onmouseover=" offered ( ) "/></svg>

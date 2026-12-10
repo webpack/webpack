@@ -35,6 +35,18 @@ Program[0,110] sourceType="module"
                         property: Identifier[95,99] name="name"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!function() {
+try {
+console.log(missing);
+} catch (error) {
+console.log("caught", error.name);
+}
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

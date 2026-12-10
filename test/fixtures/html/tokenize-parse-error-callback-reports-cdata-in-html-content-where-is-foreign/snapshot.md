@@ -25,3 +25,9 @@ warning[0,9]:cdata-in-html-content warning[13,13]:expected-doctype-but-got-eof
 ```
 isForeign=false
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<![CDATA[a]]>
+```

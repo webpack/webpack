@@ -41,6 +41,15 @@ Program[0,88] sourceType="module"
           property: Identifier[86,87] name="Z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = b + c;
+y = (c, d).e;
+z = f`t`;
+w = (0, j)(F.Z);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -206,7 +206,7 @@ Program[0,1115] sourceType="script"
           property: Identifier[1106,1110] name="join"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (22:10)

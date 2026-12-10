@@ -38,6 +38,12 @@ Program[0,39] sourceType="module"
         alternate: Literal[37,38] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(a ? 1 : b ? 1 : (c = g()) ? 1 : 2, a ? b ? c ?? d ? 1 : 2 : 2 : 2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

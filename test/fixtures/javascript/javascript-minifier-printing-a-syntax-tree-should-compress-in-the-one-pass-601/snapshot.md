@@ -30,6 +30,14 @@ Program[0,37] sourceType="module"
           right: Literal[34,35] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a && (1 && (x = 1));
+const T = 1;
+b && (T && (y = 1));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

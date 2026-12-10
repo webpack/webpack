@@ -81,6 +81,16 @@ Program[0,154] sourceType="module"
           callee: Identifier[149,150] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+!a && !b && !c && !d && !e || f();
+(!a || !b || !c) && (d() || e());
+(!a || b === c || !d) && e();
+!a && x && !c || f();
+x = !a && !b && !c || f();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -24,6 +24,62 @@ ck[70701,70706]
           value: Ident[70704,70705] value="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 86728, sha256 a1acc863570fc4a7
+.p {
+.c0>d0 {
+color: red;
+margin: 1px;
+}
+.c1>d1 {
+color: red;
+margin: 2px;
+}
+.c2>d2 {
+color: red;
+margin: 3px;
+}
+.c3>d3 {
+color: red;
+margin: 4px;
+}
+.c4>d4 {
+color: red;
+margin: 5px;
+}
+.c5>d5 {
+color:
+…
+gin: 1997px;
+}
+.c1997>d1997 {
+color: red;
+margin: 1998px;
+}
+.c1998>d1998 {
+color: red;
+margin: 1999px;
+}
+.c1999>d1999 {
+color: red;
+margin: 2000px;
+}
+@layer x {
+ {
+}
+}
+x {
+}
+@layer x {
+d {
+e: f;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

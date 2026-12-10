@@ -16,6 +16,12 @@ Document[0,148]
       attributes: Attribute[125,139] name="class" value="%22b%22/" name[125,130] value[131,139]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns=%22http://www.w3.org/2000/svg%22><style>.b { fill : %23ff0000 }</style><rect class=%22b%22/></rect></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

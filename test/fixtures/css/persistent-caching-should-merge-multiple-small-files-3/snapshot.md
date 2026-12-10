@@ -19,6 +19,15 @@ Stylesheet[0,55]
         value: String[39,51] value="image1.png" value[40,50]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.class-1 {
+color: red;
+background: url('image1.png');
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

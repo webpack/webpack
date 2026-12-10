@@ -18,6 +18,16 @@ Program[0,27] sourceType="module"
             property: Identifier[21,22] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+static {
+C.x;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

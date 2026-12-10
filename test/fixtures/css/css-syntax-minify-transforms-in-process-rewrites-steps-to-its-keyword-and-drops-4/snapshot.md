@@ -17,6 +17,14 @@ Stylesheet[0,42]
         value[2]: Ident[37,40] value="end"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transition-timing-function: steps(3,end);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

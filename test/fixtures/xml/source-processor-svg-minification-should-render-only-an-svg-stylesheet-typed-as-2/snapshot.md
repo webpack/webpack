@@ -13,7 +13,7 @@ Document[0,59]
     attributes[1]: Attribute[41,56] name="xmlns:p" value="urn:p" name[41,48] value[50,55]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:p"/>

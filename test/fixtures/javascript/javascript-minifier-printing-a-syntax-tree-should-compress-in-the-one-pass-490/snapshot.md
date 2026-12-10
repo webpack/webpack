@@ -22,7 +22,21 @@ Program[0,29] sourceType="module"
               expressions[1]: Identifier[26,27] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = function f() {
+return f = 1, f;
+};
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+x=function f(){return f=1,f};
+```
+
+## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
 x=function f(){return f=1,f};

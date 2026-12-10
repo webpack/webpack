@@ -34,7 +34,33 @@ Stylesheet[0,77]
           value: Number[73,74] value=0 integer value[73,74]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer w {
+@layer inner {
+.b {
+margin: 0;
+}
+}
+.c {
+color: blue;
+}
+@layer inner {
+.d {
+padding: 0;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer w{@layer inner{.b{margin:0}.d{padding:0}}.c{color:blue}}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 @layer w{@layer inner{.b{margin:0}.d{padding:0}}.c{color:blue}}

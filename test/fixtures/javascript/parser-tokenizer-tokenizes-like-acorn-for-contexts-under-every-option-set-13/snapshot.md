@@ -25,7 +25,7 @@ Program[0,51] sourceType="script"
       body: Literal[47,51] raw="/re/"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (1:18)

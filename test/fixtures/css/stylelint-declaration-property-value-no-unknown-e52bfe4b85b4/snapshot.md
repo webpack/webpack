@@ -20,6 +20,14 @@ Stylesheet[0,32]
         value[4]: Dimension[24,28] name="px" value=20 integer name[26,28] value[24,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+height: calc(10px + 20px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

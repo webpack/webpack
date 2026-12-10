@@ -16,7 +16,7 @@ undefined
 warning[6,10]:strict-eval-arguments-binding error[45,50]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding eval in strict mode (1:6)

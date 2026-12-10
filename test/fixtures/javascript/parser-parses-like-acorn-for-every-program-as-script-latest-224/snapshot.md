@@ -28,6 +28,12 @@ Program[0,20] sourceType="module"
         property: Identifier[18,19] name="h"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = a.b.c.d.e.f.g.h;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

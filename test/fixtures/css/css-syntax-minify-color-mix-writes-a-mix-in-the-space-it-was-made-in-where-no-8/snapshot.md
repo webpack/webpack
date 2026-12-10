@@ -35,6 +35,14 @@ Stylesheet[0,81]
           value[6]: Number[77,78] value=1 integer value[77,78]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in display-p3,color(display-p3 1 0 0),color(display-p3 0 0 1));
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,3 +25,10 @@ Stylesheet[0,48]
       value[3]: Dimension[40,44] name="x" value=200 integer name[43,44] value[40,43]
     prelude[6]: Whitespace[45,46] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (resolution: 2x) and (min-width: 200x) {
+}
+```

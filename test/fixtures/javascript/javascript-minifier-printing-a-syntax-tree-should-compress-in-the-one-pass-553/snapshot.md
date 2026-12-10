@@ -63,6 +63,45 @@ Program[0,210] sourceType="module"
         body[1]: ContinueStatement[201,209]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+try {
+return;
+} catch (e) {
+throw 9;
+} finally {
+return;
+}
+}
+function g() {
+try {
+return;
+} finally {
+h();
+return;
+}
+}
+function k() {
+try {
+return;
+} catch (e) {
+var q;
+} finally {
+return;
+}
+}
+for (;;) try {
+continue;
+} catch (e) {
+h();
+} finally {
+g();
+continue;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,6 +20,16 @@ Stylesheet[0,33]
       value: Number[31,32] value=0 integer value[31,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: 0;
+}::-moz-placeholder {
+top: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,6 +14,13 @@ Program[0,15] sourceType="module"
     expression: Literal[14,15] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+0;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

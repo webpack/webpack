@@ -14,6 +14,14 @@ Stylesheet[0,22]
       value: Ident[15,21] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-kerning: normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -30,4 +38,16 @@ a{-webkit-font-kerning:normal;font-kerning:normal}
 
 ```
 a{-webkit-font-kerning:normal;font-kerning:normal}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["ios_saf 12.0"]}}: code
+
+```
+a{font-kerning:normal}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["safari 9.1"]}}: code
+
+```
+a{font-kerning:normal}
 ```

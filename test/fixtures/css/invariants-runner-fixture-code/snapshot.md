@@ -23,6 +23,15 @@ Stylesheet[14,1394]
       value: Dimension[1387,1391] name="px" value=39 integer name[1389,1391] value[1387,1389]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 1512, sha256 85a1d796528bc2b3
+"/*! license */.u::after {\ncontent: \"\ud800\";\n}.r0 {\ncolor: red;\nmargin: 0px;\n}.r1 {\ncolor: red;\nmargin: 1px;\n}.r2 {\ncolor: red;\nmargin: 2px;\n}.r3 {\ncolor: red;\nmargin: 3px;\n}.r4 {\nco
+…
+rgin: 34px;\n}.r35 {\ncolor: red;\nmargin: 35px;\n}.r36 {\ncolor: red;\nmargin: 36px;\n}.r37 {\ncolor: red;\nmargin: 37px;\n}.r38 {\ncolor: red;\nmargin: 38px;\n}.r39 {\ncolor: red;\nmargin: 39px;\n}"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

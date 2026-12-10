@@ -21,6 +21,18 @@ Stylesheet[0,56]
       value: String[34,55] value="*/}.x{color:red}.z{" value[35,54]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+&url(/*) {
+color: red;
+}
+}.w {
+content: "*/}.x{color:red}.z{";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

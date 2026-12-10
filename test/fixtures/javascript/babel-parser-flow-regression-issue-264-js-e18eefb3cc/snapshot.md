@@ -19,6 +19,12 @@ Program[0,45] sourceType="module"
           value: Literal[30,41] value="Too young" raw="'Too young'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const map = {[age <= 17]: "Too young"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

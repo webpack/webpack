@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: Number[28,29] value=0 integer value[28,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-top-left-radius: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

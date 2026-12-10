@@ -59,6 +59,19 @@ Program[0,137] sourceType="module"
       right: Literal[136,137] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.keys(42);
+Object.keys(null);
+Object.create({}, {a: 1});
+Reflect.ownKeys(1);
+RegExp.escape(1);
+String.fromCodePoint(-1);
+decodeURI("a");
+x = 1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

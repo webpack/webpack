@@ -38,6 +38,20 @@ Program[0,134] sourceType="module"
       arguments: Identifier[126,131] name="count"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function identity(value) {
+return value;
+}
+let count = 0;
+function invoke() {
+count += 1;
+}
+identity(invoke)();
+console.log(count);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

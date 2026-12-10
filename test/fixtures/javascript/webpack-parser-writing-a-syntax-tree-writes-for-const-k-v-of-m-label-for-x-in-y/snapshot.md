@@ -24,6 +24,12 @@ Program[0,59] sourceType="module"
           label: Identifier[53,58] name="label"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (const [k, v] of m) label: for (x in y) continue label;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

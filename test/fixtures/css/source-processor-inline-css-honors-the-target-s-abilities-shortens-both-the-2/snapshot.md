@@ -22,6 +22,14 @@ Stylesheet[0,26]
         value[6]: Number[22,24] value=0.5 value[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a {
+color: rgba(255,0,0,.5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -19,7 +19,7 @@ Program[0,15] sourceType="module"
         arguments: Identifier[12,13] name="d"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 a?.b?.[c]?.(d);

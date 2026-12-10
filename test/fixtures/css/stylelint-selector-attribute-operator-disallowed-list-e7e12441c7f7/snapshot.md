@@ -35,3 +35,10 @@ Stylesheet[77,287]
       value[3]: String[277,282] value="foo" value[278,281]
     prelude[12]: Whitespace[283,284] value="\n"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a[class*="foo"], a[id~="foo"], a[data-foo*="foo"] {
+}
+```

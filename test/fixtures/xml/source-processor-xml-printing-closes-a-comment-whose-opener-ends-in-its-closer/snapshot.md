@@ -12,6 +12,12 @@ Document[0,8]
     childNodes: Comment[3,8] value=">"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a><!-->--></a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

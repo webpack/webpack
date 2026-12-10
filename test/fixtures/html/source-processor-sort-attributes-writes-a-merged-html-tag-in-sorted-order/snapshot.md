@@ -30,6 +30,12 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[4,22]:non-html-root warning[29,45]:unexpected-start-tag-implies-table-voodoo warning[49,49]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<html c="3" b="2" a="1"><p>x<b id=2 class=1></b><table><tr></tr></table></p></html>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

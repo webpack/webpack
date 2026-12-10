@@ -29,6 +29,15 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<p>a</p>
+<pre>x</pre><p> é&amp;</p>b<textarea>
+
+</textarea>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,7 +21,7 @@ Document[0,0]
 warning[0,8]:expected-doctype-but-got-start-tag error[22,22]:eof-in-script-html-comment-like-text warning[22,22]:expected-named-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <script><!--<scripts>x</script>

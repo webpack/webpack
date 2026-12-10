@@ -19,6 +19,12 @@ Program[0,27] sourceType="module"
         property: Identifier[26,27] name="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+typeof x !== "undefined" && x.y;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

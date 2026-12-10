@@ -24,7 +24,21 @@ Program[0,40] sourceType="module"
             right: Literal[35,38] value="1" raw="'1'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(x, y, g) {
+return [ `a${x}\0` + "1" ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(x,y,g){return[`a${x}\0`+"1"]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
 function f(x,y,g){return[`a${x}\0`+"1"]}

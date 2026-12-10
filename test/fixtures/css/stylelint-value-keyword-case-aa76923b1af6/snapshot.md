@@ -23,6 +23,14 @@ Stylesheet[0,57]
         value[2]: Ident[44,53] value="linename3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-area: [linename1] 100px [linename2 linename3];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

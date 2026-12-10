@@ -62,6 +62,16 @@ Program[0,158] sourceType="module"
           elements[2]: Identifier[155,156] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
+var c = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : b, d = c;
+return [ b, c, d ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

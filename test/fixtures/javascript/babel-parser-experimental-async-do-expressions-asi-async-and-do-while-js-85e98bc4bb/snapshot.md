@@ -17,6 +17,15 @@ Program[0,33] sourceType="module"
     test: Literal[25,30] value=false raw="false"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async;
+do {
+42;
+} while (false);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

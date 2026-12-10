@@ -21,6 +21,37 @@ Stylesheet[0,198003]
       value: Dimension[197998,198001] name="px" value=4 integer name[197999,198001] value[197998,197999]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 222005, sha256 f17557a519d5f858
+a {
+margin-top: 1px;
+margin-right: 2px;
+margin-bottom: 3px;
+margin-left: 4px;
+margin-top: 1px;
+margin-right: 2px;
+margin-bottom: 3px;
+margin-left: 4px;
+margin-top: 1px;
+margin-right: 2px;
+margin-botto
+…
+-right: 2px;
+margin-bottom: 3px;
+margin-left: 4px;
+margin-top: 1px;
+margin-right: 2px;
+margin-bottom: 3px;
+margin-left: 4px;
+margin-top: 1px;
+margin-right: 2px;
+margin-bottom: 3px;
+margin-left: 4px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -22,6 +22,14 @@ Stylesheet[0,39]
         value[6]: Dimension[32,35] name="px" value=1 integer name[33,35] value[32,33]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: round(nearest, 10px, 1px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

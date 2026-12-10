@@ -56,6 +56,36 @@ Stylesheet[0,81]
       value: Number[69,70] value=0 integer value[69,70]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.t {
+.t {
+top: 0;
+}
+}.t {
+.t {
+top: 0;
+}
+top: 0;
+}.t {
+.t {
+top: 0;
+}
+.t {
+top: 0;
+}
+}.t {
+.t {
+top: 0;
+}
+top: 0;
+.t {
+top: 0;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

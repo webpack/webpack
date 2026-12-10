@@ -20,6 +20,17 @@ Program[0,61] sourceType="module"
           label: Identifier[53,58] name="outer"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+outer: for (;;) {
+for (;;) {
+continue outer;
+}
+break outer;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

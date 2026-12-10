@@ -25,6 +25,14 @@ Stylesheet[0,55]
       value[10]: Ident[47,52] value="unset"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: 2s linear 0s infinite alternate unset;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

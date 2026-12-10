@@ -27,6 +27,17 @@ Program[0,82] sourceType="module"
                   property: Identifier[67,74] name="toFixed"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class Foo {
+static #x=1;
+static test() {
+return Foo?.#x.toFixed;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,7 +16,7 @@ undefined
 warning[0,7]:invalid-escaped-reserved-word error[7,7]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Escape sequence in keyword if (1:0)

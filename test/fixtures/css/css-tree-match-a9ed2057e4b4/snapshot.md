@@ -15,6 +15,14 @@ Stylesheet[0,11]
         value: Semicolon[8,9] value=";"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: foo(;);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

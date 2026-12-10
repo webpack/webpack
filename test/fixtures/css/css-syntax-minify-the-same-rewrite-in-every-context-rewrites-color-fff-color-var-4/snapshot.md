@@ -24,6 +24,17 @@ Stylesheet[0,55]
           value: Ident[49,52] value="--c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+.a {
+color: #fff;
+color: var(--c);
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

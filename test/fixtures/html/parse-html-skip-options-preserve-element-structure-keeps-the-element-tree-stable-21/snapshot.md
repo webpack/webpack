@@ -55,3 +55,9 @@ Document[0,0]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!-- only a comment -->
+```

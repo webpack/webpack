@@ -103,6 +103,43 @@ Program[0,353] sourceType="module"
       callee: Identifier[348,349] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function a() {
+(function() {
+if (p) q();
+return r(), s;
+})();
+x();
+}
+export function b() {
+(function() {
+if (p) q();
+return;
+})();
+x();
+}
+export function c() {
+return function() {
+if (p) q();
+return r();
+}();
+}
+export function d() {
+var k = function() {
+if (p) q();
+return r();
+}();
+x();
+}
+(function() {
+var v = f();
+if (v) g(v);
+})();
+x();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

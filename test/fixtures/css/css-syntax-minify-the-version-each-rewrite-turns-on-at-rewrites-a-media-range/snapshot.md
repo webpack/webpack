@@ -21,6 +21,16 @@ Stylesheet[0,33]
         value: Ident[28,31] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (width>=1px) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -31,4 +41,10 @@ Stylesheet[0,33]
 
 ```
 @media (min-width:1px){a{color:red}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 104"]}}: code
+
+```
+@media (width>=1px){a{color:red}}
 ```

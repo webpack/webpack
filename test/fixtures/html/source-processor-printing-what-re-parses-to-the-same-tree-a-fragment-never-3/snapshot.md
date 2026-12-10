@@ -22,28 +22,16 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<meta> x
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <meta>x
-```
-
-## prints {"mode":"beautify","fragmentContext":"div"}: code
-
-```
-<meta> x
-```
-
-## prints {"mode":"minify","fragmentContext":"div"}: code
-
-```
-<meta> x
-```
-
-## prints {"mode":"minify","transforms":{"comments":true},"fragmentContext":"div"}: code
-
-```
-<meta> x
 ```
 
 ## parses {"options":{"fragmentContext":"div","scripting":true}}: tree

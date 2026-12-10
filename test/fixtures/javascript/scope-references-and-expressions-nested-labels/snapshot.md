@@ -30,6 +30,17 @@ Program[0,88] sourceType="module"
                 label: Identifier[78,83] name="inner"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+outer: for (const a of b) {
+inner: for (const c of d) {
+continue outer;
+break inner;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

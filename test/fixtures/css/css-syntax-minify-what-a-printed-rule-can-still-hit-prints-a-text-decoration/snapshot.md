@@ -20,6 +20,17 @@ Stylesheet[0,117]
       value: Dimension[113,116] name="px" value=1 integer name[114,116] value[113,114]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration-line: underline;
+text-decoration-style: solid;
+text-decoration-color: red;
+text-decoration-thickness: 1px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

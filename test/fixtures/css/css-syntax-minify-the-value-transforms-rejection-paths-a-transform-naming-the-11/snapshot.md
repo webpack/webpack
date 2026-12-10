@@ -15,6 +15,14 @@ Stylesheet[0,25]
         value: Dimension[18,23] name="deg" value=10 integer name[20,23] value[18,20]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+transform: skewX(10deg);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

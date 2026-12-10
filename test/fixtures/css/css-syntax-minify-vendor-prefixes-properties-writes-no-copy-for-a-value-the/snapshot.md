@@ -14,7 +14,21 @@ Stylesheet[0,21]
       value: Ident[14,20] value="normal"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+align-items: normal;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{align-items:normal}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["ie 10"]}}: code
 
 ```
 a{align-items:normal}

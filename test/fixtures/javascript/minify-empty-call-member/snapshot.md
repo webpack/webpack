@@ -36,6 +36,19 @@ Program[0,133] sourceType="module"
         callee: Identifier[124,128] name="rect"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function rect() {
+try {
+return function(element) {}().width;
+} catch (error) {
+return error.name;
+}
+}
+console.log(rect());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

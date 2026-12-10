@@ -36,6 +36,24 @@ Stylesheet[0,85]
       value: Number[83,84] value=2 integer value[83,84]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer url(data:,x{y) {
+.a {
+top: 0;
+}
+}.m {
+top: 1;
+}@layer url(data:,x{z) {
+.b {
+top: 1;
+}
+}.next {
+top: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

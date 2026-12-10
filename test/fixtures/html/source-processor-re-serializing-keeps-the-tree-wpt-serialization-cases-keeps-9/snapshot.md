@@ -21,7 +21,7 @@ Document[0,0]
 warning[0,10]:expected-doctype-but-got-start-tag warning[13,14]:invalid-first-character-of-tag-name warning[10,14]:char-in-head-noscript warning[14,25]:unexpected-end-tag
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <noscript>& <></noscript>

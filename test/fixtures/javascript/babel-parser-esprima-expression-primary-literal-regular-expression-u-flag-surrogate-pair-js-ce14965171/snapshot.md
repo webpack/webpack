@@ -14,6 +14,12 @@ Program[0,42] sourceType="module"
       init: Literal[8,41] raw="/[\\uD834\\uDF06-\\uD834\\uDF08a-z]/u"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = /[\uD834\uDF06-\uD834\uDF08a-z]/u;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

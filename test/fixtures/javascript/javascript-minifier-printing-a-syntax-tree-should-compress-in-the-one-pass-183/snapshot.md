@@ -24,6 +24,15 @@ Program[0,36] sourceType="module"
           alternate: Literal[34,35] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(a) {
+var b = -a;
+return b ? 1 : 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

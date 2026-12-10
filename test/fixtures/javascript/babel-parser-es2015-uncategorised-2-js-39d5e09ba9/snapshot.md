@@ -12,7 +12,7 @@ Program[0,27] sourceType="module"
     expression: Literal[0,27] value="𠮷野家" raw="\"\\u{20BB7}\\u{91CE}\\u{5BB6}\""
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 "\u{20BB7}\u{91CE}\u{5BB6}";

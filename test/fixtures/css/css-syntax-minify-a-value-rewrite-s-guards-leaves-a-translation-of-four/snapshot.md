@@ -20,6 +20,14 @@ Stylesheet[0,28]
       value[6]: Dimension[24,27] name="px" value=4 integer name[25,27] value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+translate: 1px 2px 3px 4px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

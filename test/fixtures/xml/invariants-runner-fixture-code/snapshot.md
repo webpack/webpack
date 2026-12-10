@@ -19,7 +19,7 @@ Document[0,1116]
       attributes[1]: Attribute[1090,1108] name="style" value="fill: blue" name[1090,1095] value[1097,1107]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 length 1116, sha256 baf8e413fded5819

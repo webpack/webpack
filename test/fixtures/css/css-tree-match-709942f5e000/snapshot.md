@@ -21,6 +21,14 @@ Stylesheet[0,29]
         value[6]: Dimension[22,27] name="turn" value=3 integer name[23,27] value[22,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: clamp(1rad, 2deg, 3turn);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

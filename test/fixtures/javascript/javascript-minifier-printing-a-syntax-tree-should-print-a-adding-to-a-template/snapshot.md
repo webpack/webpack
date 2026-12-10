@@ -29,6 +29,12 @@ Program[0,34] sourceType="module"
           expressions: Identifier[27,28] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+f(`a${x}` + `b${y}`, `c${`d${z}`}e`);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

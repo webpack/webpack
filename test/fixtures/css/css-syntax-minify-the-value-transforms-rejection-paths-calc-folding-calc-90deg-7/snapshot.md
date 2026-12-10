@@ -17,6 +17,14 @@ Stylesheet[0,18]
         value[2]: Number[15,16] value=7 integer value[15,16]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+x: calc(90deg/7);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -16,6 +16,14 @@ Program[0,31] sourceType="module"
           argument: YieldExpression[23,28]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* g() {
+yield* yield;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

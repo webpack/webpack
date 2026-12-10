@@ -21,6 +21,12 @@ Program[0,82] sourceType="module"
       value: Literal[72,78] value="true" raw="\"true\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export { default } from "foo.json"with{type: "json",hasOwnProperty: "true"};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

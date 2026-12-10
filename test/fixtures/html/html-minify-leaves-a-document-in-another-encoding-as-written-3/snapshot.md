@@ -20,6 +20,13 @@ Document[0,0]
       childNodes[1]: Text[74,75] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><meta charset="iso-8859-1"><!-- c --><p>é é</p>
+
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

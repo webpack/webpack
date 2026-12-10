@@ -28,6 +28,22 @@ Program[0,60] sourceType="module"
             id: Identifier[54,55] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+let a;
+class C {
+static {
+let a;
+a;
+}
+static {
+a;
+let a;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

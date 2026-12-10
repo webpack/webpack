@@ -19,6 +19,13 @@ Program[0,43] sourceType="module"
     expression: Identifier[41,42] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+import x from "m"with{type: "json"};
+x;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

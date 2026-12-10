@@ -16,7 +16,7 @@ undefined
 error[42,56]:module-export-name-has-lone-surrogate
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: An export name cannot include a lone surrogate. (2:16)

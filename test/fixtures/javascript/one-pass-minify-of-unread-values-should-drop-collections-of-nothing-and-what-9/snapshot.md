@@ -16,6 +16,12 @@ Program[0,17] sourceType="module"
         callee: Identifier[13,14] name="f"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+new Set(null, f());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

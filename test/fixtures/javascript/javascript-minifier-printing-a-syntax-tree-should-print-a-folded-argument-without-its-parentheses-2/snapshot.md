@@ -27,6 +27,14 @@ Program[0,78] sourceType="module"
             alternate: Literal[74,75] value=0 raw="0"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const value = function(r) {
+return -r;
+}(true ? globalThis.a : 0);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

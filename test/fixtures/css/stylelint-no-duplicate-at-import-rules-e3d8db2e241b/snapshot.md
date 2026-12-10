@@ -30,6 +30,12 @@ Stylesheet[0,78]
       value[4]: Whitespace[73,76] value="   "
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import "a.css" (min-width : 500px);@import url(a.css) (  min-width:500px   );
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

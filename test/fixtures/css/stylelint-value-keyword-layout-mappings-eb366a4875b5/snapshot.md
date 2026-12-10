@@ -15,6 +15,14 @@ Stylesheet[0,31]
       value: Ident[16,28] value="-webkit-left"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-align: -webkit-left;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

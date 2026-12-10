@@ -20,3 +20,10 @@ Stylesheet[0,25]
       value[4]: Number[20,21] value=1 integer value[20,21]
     prelude[4]: Whitespace[22,23] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo:nth-child(2n + 1) {
+}
+```

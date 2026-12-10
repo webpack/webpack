@@ -20,6 +20,15 @@ Stylesheet[0,76]
       value: Ident[67,75] value="infinite"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+animation: placeholderShimmer 2s linear;
+animation-iteration-count: infinite;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

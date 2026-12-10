@@ -17,6 +17,14 @@ Stylesheet[0,10]
       value[3]: Delim[8,9] value="?"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: U+4??;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

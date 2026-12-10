@@ -22,14 +22,14 @@ Document[0,0]
 warning[0,3]:expected-doctype-but-got-start-tag warning[8,16]:unexpected-end-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<b>x</b>after
-```
-
 ## parses {"entry":"tokenize","options":{"fragmentContext":"title"}}: tokens
 
 ```
 text[0,8] close[8,16|10,15] text[16,21] end=21
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<b>x</b>after
 ```

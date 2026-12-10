@@ -23,6 +23,12 @@ Document[0,0]
 warning[0,66]:unknown-doctype
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" ""><p>a</p><table></table>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

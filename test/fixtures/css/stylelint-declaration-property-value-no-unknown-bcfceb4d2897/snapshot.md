@@ -19,6 +19,14 @@ Stylesheet[0,28]
         value[3]: Number[22,24] value=50 integer value[22,24]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: random(10, 50);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

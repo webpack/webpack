@@ -15,6 +15,12 @@ Program[0,35] sourceType="module"
     finalizer: BlockStatement[28,34]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+try {} catch {} finally {}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

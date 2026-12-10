@@ -14,7 +14,7 @@ Program[0,15] sourceType="module"
       arguments: Literal[11,14] raw="/a/"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 new RegExp(/a/);

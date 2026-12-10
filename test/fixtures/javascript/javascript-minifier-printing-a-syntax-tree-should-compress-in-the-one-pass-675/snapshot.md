@@ -45,6 +45,18 @@ Program[0,75] sourceType="module"
           argument: Literal[73,74] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(Math) {
+Math.abs = g;
+h(Math);
+}
+Math.prototype.abs = k;
+y = 1;
+x = Math.abs(-1);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

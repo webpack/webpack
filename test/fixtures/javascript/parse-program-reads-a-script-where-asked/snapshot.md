@@ -13,12 +13,6 @@ Program[0,11] sourceType="script"
     body: BlockStatement[9,11]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-throws: 'with' in strict mode (1:0)
-```
-
 ## parses {"options":{}}: tree
 
 ```
@@ -29,4 +23,10 @@ undefined
 
 ```
 error[0,4]:strict-with
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: 'with' in strict mode (1:0)
 ```

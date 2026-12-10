@@ -26,7 +26,23 @@ Stylesheet[0,34]
         value: Ident[29,32] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@scope (.a) to (.b) {
+.c {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@scope(.a) to (.b){.c{color:red}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 @scope(.a) to (.b){.c{color:red}}

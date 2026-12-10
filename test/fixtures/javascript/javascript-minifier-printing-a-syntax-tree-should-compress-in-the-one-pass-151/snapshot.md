@@ -111,6 +111,47 @@ Program[0,471] sourceType="module"
           arguments: Identifier[467,468] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+return [ function() {
+g();
+}(), function() {
+return;
+}(), function() {
+return new.target;
+}(), function() {
+return class {};
+}(), function n() {
+return function() {
+return 1;
+};
+}(), function n() {
+return function() {
+return n;
+};
+}(), function() {
+return function() {
+return 1;
+};
+}() ];
+}
+class A extends B {
+m() {
+return (() => super.m())();
+}
+}
+function h(a, b) {
+throw (() => a + b)();
+}
+function k(a, b) {
+var v = (() => a % b)();
+g(v);
+g(v);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

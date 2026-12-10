@@ -14,6 +14,12 @@ Program[0,8] sourceType="module"
       right: ArrayExpression[6,8]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+日本語 = [];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

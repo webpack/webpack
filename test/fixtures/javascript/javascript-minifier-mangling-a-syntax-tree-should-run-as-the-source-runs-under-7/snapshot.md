@@ -41,6 +41,23 @@ Program[0,128] sourceType="module"
                 callee: Identifier[119,120] name="k"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+result = function() {
+function k() {
+let e = 1;
+const g = () => e;
+try {
+throw 2;
+} catch (e) {
+return g();
+}
+}
+return k();
+}();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

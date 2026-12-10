@@ -91,6 +91,19 @@ Program[0,134] sourceType="module"
           callee: Identifier[131,132] name="d"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+(!a || b === c) && d();
+(!a || !b) && c();
+(a || b === c) && d();
+!a && !b || c();
+(!a || b === c) && (d(), e());
+(!a || !b) && (c || d());
+!a || (b || c());
+x = (!a || b === c) && d();
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

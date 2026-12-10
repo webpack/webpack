@@ -47,6 +47,28 @@ Program[0,163] sourceType="module"
       arguments: Identifier[159,160] name="n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var n = 0;
+function f(z) {
+switch (z) {
+case 0:
+break;
+case 1:
+break;
+case 2:
+{
+while (n++ < 3) ;
+break;
+}
+break;
+}
+}
+f(2);
+console.log(n);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

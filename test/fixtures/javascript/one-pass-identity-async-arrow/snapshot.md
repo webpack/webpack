@@ -84,6 +84,23 @@ Program[0,289] sourceType="module"
           arguments[1]: Identifier[284,285] name="v"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const id = x => x;
+id(async () => {
+console.log("arrow");
+})();
+id(async function() {
+console.log("function");
+})();
+id(async () => 7)().then(v => console.log("value", v));
+function read() {
+return id(async () => typeof this)();
+}
+read.call(1).then(v => console.log("this", v));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

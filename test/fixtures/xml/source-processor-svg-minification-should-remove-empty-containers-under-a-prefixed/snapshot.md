@@ -14,7 +14,7 @@ Document[0,67]
     childNodes[1]: Element[50,59] name="s:defs" selfClosing name[51,57] content[59,59] startTag[50,59]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <s:svg xmlns:s="http://www.w3.org/2000/svg"><s:g/><s:defs/></s:svg>

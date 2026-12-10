@@ -26,6 +26,16 @@ Stylesheet[0,64]
         value[4]: Number[59,60] value=0 integer value[59,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--foo: 1px;
+--bar: 0;
+color: rgb(var(--foo) var(--bar) 0);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

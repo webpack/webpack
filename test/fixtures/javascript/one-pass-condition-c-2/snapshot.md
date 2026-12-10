@@ -73,6 +73,21 @@ Program[0,208] sourceType="module"
         arguments[1]: Identifier[204,205] name="n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var n = 0;
+function inc(s) {
+n++;
+return s;
+}
+function m() {
+return n - 1;
+}
+(inc(","), !(n = m())) ? console.log("a", n) : console.log("b", n);
+(inc('(")'), !n) ? console.log("c", n) : console.log("d", n);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

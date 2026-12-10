@@ -121,7 +121,7 @@ Program[0,220] sourceType="script"
           right: Identifier[216,219] name="NaN"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Deleting local variable in strict mode (1:76)

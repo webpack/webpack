@@ -30,6 +30,12 @@ Document[0,0]
 warning[0,11]:expected-doctype-but-got-start-tag warning[98,102]:adoption-agency-1.3 warning[102,102]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a href=#x></a><div><template shadowrootmode=open></template><a href="#x"><template shadowrootmode=open></template></a></div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

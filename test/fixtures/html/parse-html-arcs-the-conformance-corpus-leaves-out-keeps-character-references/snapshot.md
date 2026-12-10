@@ -22,12 +22,6 @@ Document[0,0]
 warning[0,1]:expected-doctype-but-got-chars warning[17,17]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-x<plaintext>&amp;
-```
-
 ## parses {"options":{"fragmentContext":"tbody"}}: tree
 
 ```
@@ -42,4 +36,10 @@ Document[0,0]
 
 ```
 warning[0,1]:unexpected-character-implies-table-voodoo warning[1,12]:unexpected-start-tag-implies-table-voodoo warning[12,13]:unexpected-character-implies-table-voodoo warning[13,14]:unexpected-character-implies-table-voodoo warning[14,15]:unexpected-character-implies-table-voodoo warning[15,16]:unexpected-character-implies-table-voodoo warning[16,17]:unexpected-character-implies-table-voodoo warning[17,17]:expected-closing-tag-but-got-eof
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+x<plaintext>&amp;
 ```

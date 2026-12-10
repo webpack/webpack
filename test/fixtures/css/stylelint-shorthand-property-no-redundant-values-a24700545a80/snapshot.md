@@ -24,6 +24,14 @@ Stylesheet[0,49]
       value[9]: Dimension[43,46] name="px" value=2 integer name[44,46] value[43,44]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+border-radius: 1px 1px / 2px 2px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

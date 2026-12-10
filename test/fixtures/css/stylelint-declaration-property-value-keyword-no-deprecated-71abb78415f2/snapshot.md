@@ -21,6 +21,14 @@ Stylesheet[0,51]
       value[2]: Ident[44,48] value="menu"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+scrollbar-color: --foo(background, bar) menu;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

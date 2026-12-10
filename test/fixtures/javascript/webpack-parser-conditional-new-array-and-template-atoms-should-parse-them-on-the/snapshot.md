@@ -27,6 +27,15 @@ Program[0,37] sourceType="module"
       elements[2]: Literal[34,35] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a ? b : c;
+new A;
+new B(1);
+[ 1, , 2 ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

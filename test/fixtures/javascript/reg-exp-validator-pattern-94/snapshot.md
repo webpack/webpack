@@ -12,7 +12,7 @@ Program[0,14] sourceType="module"
     expression: Literal[0,13] raw="/\\u0041\\u004/"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 /\u0041\u004/;

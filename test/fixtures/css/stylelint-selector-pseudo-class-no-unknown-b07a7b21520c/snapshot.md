@@ -22,3 +22,10 @@ Stylesheet[0,35]
           value: Ident[25,28] value="img"
     prelude[5]: Whitespace[31,32] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+p:has(img):not(:has(:not(img))) {
+}
+```

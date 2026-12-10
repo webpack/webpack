@@ -22,6 +22,14 @@ Stylesheet[0,48]
       value[7]: Dimension[42,45] name="fr" value=1 integer name[43,45] value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid: "foo " 1fr "bar" 1fr;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

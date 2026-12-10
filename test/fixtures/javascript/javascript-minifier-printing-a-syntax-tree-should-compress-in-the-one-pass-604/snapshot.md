@@ -84,6 +84,30 @@ Program[0,160] sourceType="module"
         alternate: Literal[159,160] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(o) {
+var h = !1;
+for (var i = 0; i < 9; i++) {
+h = o[i] === !0;
+if (h) break;
+}
+return h;
+}
+function g(o) {
+var h;
+h = o.a === 1;
+if (h) return;
+k();
+}
+for (;i--; ) {
+if (x) break;
+y();
+}
+x = !i-- ? 1 : 2;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

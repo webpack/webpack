@@ -24,6 +24,18 @@ Stylesheet[0,42]
           value: Hash[30,37] value="64FFDA" name[31,37]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b {
+&::selection {
+color: #64FFDA;
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

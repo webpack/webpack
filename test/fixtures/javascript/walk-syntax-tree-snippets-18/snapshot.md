@@ -42,6 +42,13 @@ Program[0,75] sourceType="module"
         right: Identifier[71,72] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+using res = fn();
+fn(a = 1, a += 2, a.b = 3, ([a, b] = [ b, a ]), ({a} = x));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

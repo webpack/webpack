@@ -18,7 +18,7 @@ Program[0,11] sourceType="module"
 warning[1,10]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /(?ii:a)/: Duplicate regular expression modifiers (1:1)

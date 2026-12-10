@@ -18,7 +18,7 @@ Program[0,36] sourceType="script"
         right: Identifier[32,35] name="bar"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:17)

@@ -13,6 +13,14 @@ Stylesheet[0,19]
     declarations: Declaration[2,18] name="--var" important name[2,7]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+--var:  !important;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

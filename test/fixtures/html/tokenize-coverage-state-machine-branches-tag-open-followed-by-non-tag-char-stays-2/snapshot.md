@@ -20,7 +20,7 @@ Document[0,0]
 warning[2,3]:invalid-first-character-of-tag-name warning[0,3]:expected-doctype-but-got-chars
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 1<2

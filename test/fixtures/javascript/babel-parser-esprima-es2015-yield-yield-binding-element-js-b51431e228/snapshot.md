@@ -17,7 +17,7 @@ Program[0,24] sourceType="script"
       init: Identifier[19,22] name="foo"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: The keyword 'yield' is reserved (1:9)

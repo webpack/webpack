@@ -20,6 +20,14 @@ Stylesheet[0,39]
         value[1]: Whitespace[34,35] value="\n"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::before {
+content: aTtR(data-foo);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

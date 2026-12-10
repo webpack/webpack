@@ -63,12 +63,6 @@ Program[0,142] sourceType="module"
             elements[1]: Literal[138,139] value=3 raw="3"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-function f(a,b){if(a){return b in a}for(;;)x()}class A{m(){}}switch(x){case 1:y();break;case 2:w();break;default:z()}const o={a:1,b:[2,3]};
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
@@ -92,6 +86,12 @@ default:
 z();
 }
 const o = {a: 1, b: [ 2, 3 ]};
+```
+
+## prints {"mode":"minify"}: code
+
+```
+function f(a,b){if(a){return b in a}for(;;)x()}class A{m(){}}switch(x){case 1:y();break;case 2:w();break;default:z()}const o={a:1,b:[2,3]};
 ```
 
 ## prints {"mode":"beautify","compress":{},"mangle":{}}: code

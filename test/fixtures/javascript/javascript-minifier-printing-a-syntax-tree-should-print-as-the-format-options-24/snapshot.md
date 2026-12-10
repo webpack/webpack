@@ -21,6 +21,12 @@ Program[0,31] sourceType="module"
             body: BlockStatement[27,29]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+x = {a: a, b: function() {}};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -31,4 +37,10 @@ x={a:a,b:function(){}};
 
 ```
 x={a,b:function(){}};
+```
+
+## prints {"mode":"minify","ecma":5,"compress":{}}: code
+
+```
+x={a:a,b:function(){}};
 ```

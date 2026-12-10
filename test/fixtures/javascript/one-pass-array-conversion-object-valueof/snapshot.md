@@ -60,6 +60,18 @@ Program[0,296] sourceType="module"
           arguments: Literal[290,291] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+Object.prototype.valueOf = function() {
+return 7;
+};
+function convert(flag) {
+return [ +[ flag === 1, null ], -[ flag === 1, null ], +[ 0, ...[ flag === 1 ], 1 ] ];
+}
+console.log(JSON.stringify(convert(1)));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

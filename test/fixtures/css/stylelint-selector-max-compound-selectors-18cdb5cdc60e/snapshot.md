@@ -25,3 +25,10 @@ Stylesheet[0,57]
     prelude[13]: Ident[38,54] value="-moz-placeholder"
     prelude[14]: Whitespace[54,55] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo::v-deep :-webkit-full-screen a ::-moz-placeholder {
+}
+```

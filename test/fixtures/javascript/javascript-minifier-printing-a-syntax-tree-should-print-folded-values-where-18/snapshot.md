@@ -24,6 +24,14 @@ Program[0,45] sourceType="module"
               callee: Identifier[40,41] name="g"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function f(o) {
+if (!!("a" in o)) g();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

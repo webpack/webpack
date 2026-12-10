@@ -17,3 +17,10 @@ Stylesheet[0,16]
       value[2]: Ident[8,11] value="img"
     prelude[3]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:has(> img) {
+}
+```

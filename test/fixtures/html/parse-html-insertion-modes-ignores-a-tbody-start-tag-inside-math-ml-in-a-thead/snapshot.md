@@ -22,12 +22,6 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[17,24]:unexpected-start-tag-ignored warning[24,24]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<math><thead><mo></mo></thead></math>
-```
-
 ## parses {"options":{"fragmentContext":"thead"}}: tree
 
 ```
@@ -42,4 +36,10 @@ Document[0,0]
 
 ```
 warning[0,6]:unexpected-start-tag-implies-table-voodoo warning[17,24]:unexpected-start-tag warning[24,24]:expected-closing-tag-but-got-eof
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+<math><thead><mo></mo></thead></math>
 ```

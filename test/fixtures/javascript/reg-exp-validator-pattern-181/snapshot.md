@@ -18,7 +18,7 @@ Program[0,20] sourceType="module"
 warning[1,19]:invalid-regular-expression
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Invalid regular expression: /[^\p{RGI_Emoji}]/: Negated character class may contain strings (1:1)

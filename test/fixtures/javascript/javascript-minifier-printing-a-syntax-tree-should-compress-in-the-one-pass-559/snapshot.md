@@ -50,6 +50,26 @@ Program[0,108] sourceType="module"
           callee: Identifier[104,105] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+for (;;) {
+if (x) break; else ({}).a = 1;
+z();
+}
+for (;;) {
+if (x) break; else {
+y();
+q();
+}
+z();
+}
+for (;;) {
+if (x) break; else y();
+z();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

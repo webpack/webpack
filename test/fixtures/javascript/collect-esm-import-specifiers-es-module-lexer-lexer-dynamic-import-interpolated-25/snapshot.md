@@ -16,7 +16,7 @@ Program[0,18] sourceType="module"
         expressions: Identifier[14,15] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 import(`a\nb${x}`);

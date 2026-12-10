@@ -21,6 +21,12 @@ elude[2]: Delim[17,18] value="."
       value: Number[24,25] value=0 integer value[24,25]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"[b=\"x\\\r\n],.z,[\"],.b {\ntop: 0;\n}"
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

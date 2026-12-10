@@ -22,6 +22,16 @@ Stylesheet[0,40]
         value: Ident[35,38] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@media (aspect-ratio:16/9) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

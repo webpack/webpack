@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,31]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input formmethod="ZzCustomZz">
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

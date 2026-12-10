@@ -15,7 +15,19 @@ Program[0,10] sourceType="module"
       arguments[1]: Identifier[7,8] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a(a, b);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a(a,b);
+```
+
+## prints {"mode":"minify","source":"in.js"}: code
 
 ```
 a(a,b);

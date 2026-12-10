@@ -73,6 +73,32 @@ Program[0,284] sourceType="module"
       arguments[1]: Identifier[278,281] name="log"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var calls = 0;
+function check() {
+calls++;
+return calls > 1;
+}
+function alone() {
+if (check()) return;
+do {
+0;
+} while (0);
+}
+function before(log) {
+if (check()) return;
+do {} while (false);
+log.push(calls);
+}
+var log = [];
+alone();
+alone();
+before(log);
+console.log(calls, log);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -14,7 +14,7 @@ Document[0,246]
     childNodes: Text[238,242] value="tail"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <style>.icon { background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cstyle%3Ea%7Bfill%3Ared%7D%3C%2Fstyle%3E%3Cpath%20d%3D%22M010%20020L010%20030L040%20030%22%2F%3E%3C%2Fsvg%3E") }</style><p>tail</p>

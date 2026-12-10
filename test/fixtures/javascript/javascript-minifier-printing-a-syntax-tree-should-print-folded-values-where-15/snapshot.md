@@ -18,6 +18,12 @@ Program[0,26] sourceType="module"
             right: Literal[23,24] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export const n = ~(1 | 2);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

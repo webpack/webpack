@@ -28,3 +28,10 @@ Stylesheet[0,69]
       value[3]: Ident[61,65] value="true"
     prelude[8]: Whitespace[66,67] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@container card (inline-size > 30em) and style(--responsive: true) {
+}
+```

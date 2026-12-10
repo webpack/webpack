@@ -36,6 +36,12 @@ Program[0,92] sourceType="module"
             property: Identifier[89,90] name="b"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+fn(typeof true, typeof [ 1 ], typeof null, typeof /r/, typeof [ x ], typeof a.b.c, typeof a?.b);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

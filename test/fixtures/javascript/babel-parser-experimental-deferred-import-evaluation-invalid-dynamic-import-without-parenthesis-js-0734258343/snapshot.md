@@ -16,7 +16,7 @@ undefined
 warning[0,6]:unexpected-token error[17,18]:unexpected-token
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'import.defer' can only be used in a dynamic import. (1:0)

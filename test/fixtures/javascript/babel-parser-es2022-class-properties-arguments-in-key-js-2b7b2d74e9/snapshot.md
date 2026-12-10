@@ -19,6 +19,16 @@ Program[0,54] sourceType="module"
             value: Literal[46,47] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function fn() {
+class A {
+[arguments]=2;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

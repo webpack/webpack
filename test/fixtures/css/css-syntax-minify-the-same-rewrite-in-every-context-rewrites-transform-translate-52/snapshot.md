@@ -25,7 +25,23 @@ Stylesheet[0,49]
             value[4]: Dimension[42,45] name="px" value=1 integer name[43,45] value[42,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.p {
+&:hover {
+transform: translateZ(calc(0% + 1px));
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.p{&:hover{transform:translateZ(calc(0% + 1px))}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 130","firefox 130","safari 18"]}}: code
 
 ```
 .p{&:hover{transform:translateZ(calc(0% + 1px))}}

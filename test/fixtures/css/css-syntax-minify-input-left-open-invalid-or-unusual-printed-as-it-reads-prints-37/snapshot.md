@@ -42,7 +42,36 @@ Stylesheet[0,102]
               prelude[2]: Comma[98,99] value=","
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display:grid) {
+@laye x {
+@layer x {
+}
+@layer x {
+@layer x, {
+}
+@laye x {
+@layer x {
+}
+@layer x {
+@layer x, {
+}
+}
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(display:grid){@laye x{@layer x{@layer x,{}@laye x{@layer x{@layer x,{}}}}}}
+```
+
+## prints {"environment":{"browsers":["chrome 40"]},"mode":"minify"}: code
 
 ```
 @supports(display:grid){@laye x{@layer x{@layer x,{}@laye x{@layer x{@layer x,{}}}}}}

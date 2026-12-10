@@ -21,6 +21,14 @@ Stylesheet[0,39]
         value[6]: Ident[34,37] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: color-mix(in srgb,nothing,red);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -17,6 +17,14 @@ Stylesheet[0,29]
         value[2]: Ident[23,27] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: light-dark(red,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -39,4 +47,16 @@ a{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack
 
 ```
 a{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 123"]}}: code
+
+```
+a{color:light-dark(red,blue)}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 87"]}}: code
+
+```
+a{color:light-dark(red,blue)}
 ```

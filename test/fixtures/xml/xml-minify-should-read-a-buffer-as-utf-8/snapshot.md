@@ -13,6 +13,12 @@ Document[0,24]
     childNodes: Text[18,19] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<a  title='café' >x</a>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

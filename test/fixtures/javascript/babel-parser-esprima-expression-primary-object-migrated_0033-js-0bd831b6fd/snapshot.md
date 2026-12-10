@@ -24,6 +24,13 @@ Program[0,44] sourceType="module"
           value: Literal[40,42] value=42 raw="42"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+"use strict";
+var x = {set i(x) {}, i: 42};
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

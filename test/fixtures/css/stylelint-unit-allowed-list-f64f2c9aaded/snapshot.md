@@ -20,6 +20,14 @@ Stylesheet[0,28]
         value[4]: Dimension[21,24] name="em" value=3 integer name[22,24] value[21,22]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+top: calc(10em - 3em);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

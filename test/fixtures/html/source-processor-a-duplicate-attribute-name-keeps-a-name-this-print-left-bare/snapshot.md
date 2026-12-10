@@ -27,6 +27,12 @@ Document[0,0]
 warning[22,23]:missing-whitespace-between-attributes warning[51,52]:missing-whitespace-between-attributes warning[0,63]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<input type="checkbox"{% if on %} checked="checked"{% endif %}>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

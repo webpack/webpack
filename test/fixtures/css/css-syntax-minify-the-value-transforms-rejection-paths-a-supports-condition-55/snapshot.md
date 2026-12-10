@@ -36,6 +36,16 @@ Stylesheet[0,68]
         value: Ident[63,66] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@supports (display: grid) or ( not ( display: flex ) ) {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

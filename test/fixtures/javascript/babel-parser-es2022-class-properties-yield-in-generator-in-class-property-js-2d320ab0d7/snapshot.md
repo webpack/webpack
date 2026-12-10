@@ -21,6 +21,16 @@ Program[0,47] sourceType="module"
                   argument: Literal[39,41] value=42 raw="42"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class C {
+p=function*() {
+yield +42;
+};
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

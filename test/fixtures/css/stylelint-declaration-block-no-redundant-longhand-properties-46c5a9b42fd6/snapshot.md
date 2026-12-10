@@ -32,6 +32,16 @@ Stylesheet[0,176]
       value[4]: String[158,173] value="footer footer" value[159,172]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+grid-template-rows: var(--header-h) 1fr var(--footer-h);
+grid-template-columns: var(--toolbar-w) 1fr;
+grid-template-areas: "header header" "toolbar main" "footer footer";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

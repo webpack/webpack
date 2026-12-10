@@ -20,6 +20,15 @@ Stylesheet[0,76]
       value[2]: Ident[69,75] value="dotted"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline dotted;
+-webkit-text-decoration: underline dotted;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

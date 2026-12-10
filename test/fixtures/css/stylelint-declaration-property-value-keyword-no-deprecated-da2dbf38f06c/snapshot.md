@@ -15,6 +15,14 @@ Stylesheet[0,33]
       value: Ident[11,30] value="InactiveCaptionText"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: InactiveCaptionText;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -21,3 +21,10 @@ Stylesheet[0,51]
       value[3]: Dimension[39,47] name="dpcm" value=10.1 name[43,47] value[39,43]
     prelude[6]: Whitespace[48,49] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media screen and (-webkit-resolution: 10.1dpcm) {
+}
+```

@@ -36,6 +36,13 @@ Program[0,85] sourceType="module"
           property: Identifier[78,83] name="DEBUG"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+if (process.env.NODE_ENV !== "production") x();
+g(env.DEBUG, a.env.DEBUG, delete env.DEBUG);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

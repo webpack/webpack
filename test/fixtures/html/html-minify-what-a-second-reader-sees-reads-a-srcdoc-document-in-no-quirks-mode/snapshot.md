@@ -29,7 +29,7 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[29,34]:unexpected-end-tag warning[71,75]:unexpected-end-tag warning[75,83]:unexpected-end-tag warning[83,90]:unexpected-end-tag warning[90,90]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <math><mi><p>a<table></table><title><a title="</title><b data-x>"></b></p></mi></math>

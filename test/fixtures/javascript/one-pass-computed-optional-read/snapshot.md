@@ -57,6 +57,17 @@ Program[0,184] sourceType="module"
             value: Literal[177,178] value=7 raw="7"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+const options = {key: 42};
+console.log(options?.[null || "key"]);
+function read(object) {
+return object?.[console.log("key"), "key"];
+}
+console.log(read(null), read({key: 7}));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

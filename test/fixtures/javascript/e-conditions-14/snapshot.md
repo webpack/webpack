@@ -68,6 +68,19 @@ Program[0,131] sourceType="module"
           right: Identifier[127,128] name="c"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a + "" == (b | c);
+typeof a != b + "";
+(a | 0) < (b | 0);
+!a == !b;
+f() === (g(), h());
+a == b;
+a + "" < b;
+x = a + "" == (b | c);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

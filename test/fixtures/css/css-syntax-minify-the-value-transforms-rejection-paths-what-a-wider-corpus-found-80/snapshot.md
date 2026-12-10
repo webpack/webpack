@@ -18,6 +18,14 @@ Stylesheet[0,27]
       value[4]: Ident[25,26] value="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font: 14px/1.4285714286 x;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

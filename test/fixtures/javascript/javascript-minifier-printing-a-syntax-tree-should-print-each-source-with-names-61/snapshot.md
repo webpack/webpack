@@ -42,6 +42,19 @@ Program[0,94] sourceType="module"
       right: Identifier[92,93] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+1 in a;
+1.5 in a;
+.5 in a;
+/x/  in a;
+/x/  instanceof a;
+a in b;
+a instanceof b;
+1 instanceof a;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

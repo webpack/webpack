@@ -17,6 +17,16 @@ Stylesheet[0,27]
         value: Ident[22,25] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@MEDIA screen {
+a {
+color: red;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -27,4 +37,10 @@ Stylesheet[0,27]
 
 ```
 @MEDIA screen{a{color:red}}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"foldCase":true}}: code
+
+```
+@media screen{a{color:red}}
 ```

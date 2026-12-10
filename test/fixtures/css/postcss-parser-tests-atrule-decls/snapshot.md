@@ -38,6 +38,22 @@ Stylesheet[0,201]
       value: Dimension[192,197] name="px" value=100 integer name[195,197] value[192,195]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@page :left {
+background: black;
+}@media (min-width: 0) {
+background: white;
+}@font-face {
+family-name: "A;' /**/";
+}@viewport {
+width: 110px;
+}@-ms-viewport {
+width: 100px;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

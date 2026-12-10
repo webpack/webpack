@@ -18,6 +18,14 @@ Stylesheet[0,25]
       value[4]: Url[18,24] value="u" value[22,23]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+b: url(u) url(u) url(u);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -27,6 +27,20 @@ Stylesheet[0,212]
       value: Ident[205,209] value="foo7"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-variant-ligatures: foo1;
+font-variant-position: foo2;
+font-variant-caps: foo3;
+font-variant-numeric: foo4;
+font-variant-alternates: foo5;
+font-variant-east-asian: foo6;
+font-variant-emoji: foo7;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

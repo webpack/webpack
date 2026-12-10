@@ -26,7 +26,7 @@ Program[0,44] sourceType="script"
           argument: Identifier[40,43] name="NaN"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: 'with' in strict mode (1:14)

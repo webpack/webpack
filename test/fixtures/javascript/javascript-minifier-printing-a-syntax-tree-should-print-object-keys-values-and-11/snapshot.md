@@ -76,6 +76,14 @@ Program[0,155] sourceType="module"
           property: Identifier[147,151] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var o = {v: Object.keys};
+console.log(o.v({z: 1}).join());
+console.log(Object.keys({a: 1, b: 2}).join(), Object.values({a: 3}).join(), Object.entries({c: 4}).join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

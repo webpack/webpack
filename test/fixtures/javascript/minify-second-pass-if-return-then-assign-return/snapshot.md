@@ -36,6 +36,18 @@ Program[0,162] sourceType="module"
           argument: Identifier[153,158] name="state"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var state, hasRequiredState;
+export function requireState() {
+if (hasRequiredState) return state;
+hasRequiredState = 1;
+state = {mark: 16};
+return state;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

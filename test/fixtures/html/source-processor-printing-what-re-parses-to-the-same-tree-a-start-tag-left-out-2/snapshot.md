@@ -16,6 +16,12 @@ Document[0,0]
       childNodes[1]: Text[27,28] value="A"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><body><base>A</body>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

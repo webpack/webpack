@@ -31,6 +31,14 @@ Stylesheet[0,57]
         value[9]: Number[50,53] value=0.6 value[50,53]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: rgba(var(--r, 20), var(--g), var(--b), 0.6);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

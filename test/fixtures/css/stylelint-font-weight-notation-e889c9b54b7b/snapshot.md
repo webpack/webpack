@@ -15,6 +15,14 @@ Stylesheet[0,27]
       value: Ident[17,24] value="iNhErIt"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-weight: iNhErIt;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

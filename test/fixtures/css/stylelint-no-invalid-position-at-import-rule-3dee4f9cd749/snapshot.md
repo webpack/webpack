@@ -18,6 +18,13 @@ Stylesheet[0,38]
 error[38,38]:eof-in-qualified-rule
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@my-custom-rule {
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

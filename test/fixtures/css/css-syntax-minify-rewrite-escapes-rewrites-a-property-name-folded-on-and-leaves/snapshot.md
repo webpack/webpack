@@ -14,6 +14,14 @@ Stylesheet[0,15]
       value: Ident[11,14] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+CO\4c OR: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
@@ -24,4 +32,10 @@ a{color:red}
 
 ```
 a{CO\4c OR:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120"]},"transforms":{"rewriteEscapes":true}}: code
+
+```
+a{color:red}
 ```

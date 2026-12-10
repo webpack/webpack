@@ -21,6 +21,59 @@ declarations[1]: Declaration[70723,70736] name="margin" name[70723,70729] value[
             value: Dimension[70730,70736] name="px" value=2000 integer name[70734,70736] value[70730,70734]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+length 86760, sha256 c1f0ba5babad1562
+@supports (a:b) {
+@scope (.x) {
+@layer l {
+}
+ {
+}
+@scope (.x) {
+@layer l {
+}
+ {
+}
+.c0>d0 {
+color: red;
+margin: 1px;
+}
+.c1>d1 {
+color: red;
+margin: 2px;
+}
+.c2>d2 {
+color: red;
+margin: 3px;
+}
+.c3>d3 {
+c
+…
+gin: 1996px;
+}
+.c1996>d1996 {
+color: red;
+margin: 1997px;
+}
+.c1997>d1997 {
+color: red;
+margin: 1998px;
+}
+.c1998>d1998 {
+color: red;
+margin: 1999px;
+}
+.c1999>d1999 {
+color: red;
+margin: 2000px;
+}
+}
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

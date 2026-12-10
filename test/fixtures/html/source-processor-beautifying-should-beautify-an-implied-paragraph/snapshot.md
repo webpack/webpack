@@ -24,14 +24,14 @@ Document[0,0]
 warning[0,26]:expected-doctype-but-got-start-tag warning[30,30]:expected-closing-tag-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<div class=x id=y><p>z</div>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <div   class="x"    id=y ><p>z</p></div>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<div class=x id=y><p>z</div>
 ```

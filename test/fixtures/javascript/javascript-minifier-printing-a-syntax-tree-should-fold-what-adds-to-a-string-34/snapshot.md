@@ -23,7 +23,21 @@ Program[0,41] sourceType="module"
             right: Literal[38,39] value=2 raw="2"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f(b, c) {
+return [ ("" + typeof b) ** 2 ];
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(b,c){return[(""+typeof b)**2]}
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false,"format":{"comments":"some"}}: code
 
 ```
 function f(b,c){return[(""+typeof b)**2]}

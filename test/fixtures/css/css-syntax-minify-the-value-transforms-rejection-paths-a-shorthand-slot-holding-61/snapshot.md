@@ -18,6 +18,14 @@ Stylesheet[0,43]
       value[4]: Ident[34,42] value="overline"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+text-decoration: underline solid overline;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

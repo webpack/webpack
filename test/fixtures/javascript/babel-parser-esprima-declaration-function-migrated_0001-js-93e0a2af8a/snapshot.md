@@ -13,7 +13,7 @@ Program[0,20] sourceType="script"
     body: BlockStatement[16,19]
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Binding eval in strict mode (1:9)

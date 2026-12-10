@@ -18,6 +18,12 @@ Program[0,33] sourceType="module"
         value: Identifier[20,29] name="__proto__"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+({__proto__: null, ["__proto__"]: __proto__});
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

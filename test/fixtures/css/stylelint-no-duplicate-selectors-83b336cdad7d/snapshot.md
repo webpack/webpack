@@ -18,3 +18,11 @@ Stylesheet[0,15]
     prelude[0]: Ident[10,12] value="ul"
     prelude[1]: Whitespace[12,13] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+ul, ol {
+}ul {
+}
+```

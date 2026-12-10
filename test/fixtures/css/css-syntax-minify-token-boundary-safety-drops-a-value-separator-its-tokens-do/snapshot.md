@@ -16,6 +16,14 @@ Stylesheet[0,22]
       value[2]: Dimension[16,21] name="em" value=0.75 name[19,21] value[16,19]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+padding: .35em .75em;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

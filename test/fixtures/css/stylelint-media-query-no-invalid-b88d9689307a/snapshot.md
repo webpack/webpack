@@ -14,3 +14,10 @@ Stylesheet[0,21]
       value: Ident[8,17] value="min-width"
     prelude[2]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (min-width) {
+}
+```

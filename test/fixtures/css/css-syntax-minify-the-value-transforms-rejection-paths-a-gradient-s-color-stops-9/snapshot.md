@@ -29,6 +29,14 @@ Stylesheet[0,75]
         value[14]: Dimension[69,73] name="px" value=20 integer name[71,73] value[69,71]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: repeating-linear-gradient(red 0,red 10px,blue 10px,blue 20px);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

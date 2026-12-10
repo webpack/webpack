@@ -40,6 +40,19 @@ Program[0,103] sourceType="module"
               arguments: Literal[99,100] value=3 raw="3"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function t() {
+function u() {
+return 2;
+}
+return [ new function(x) {
+if (x) return {b: 9};
+}(1), new F(g()), u(3) ];
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

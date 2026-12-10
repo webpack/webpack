@@ -25,7 +25,21 @@ Stylesheet[0,38]
       value: Ident[34,37] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.a:is(:is(.b,::-ms-expand)) {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+.a:is(:is(.b,::-ms-expand)){color:red}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 120","firefox 120","safari 17"]}}: code
 
 ```
 .a:is(:is(.b,::-ms-expand)){color:red}

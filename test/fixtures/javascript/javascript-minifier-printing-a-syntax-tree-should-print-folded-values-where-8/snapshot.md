@@ -23,6 +23,15 @@ Program[0,58] sourceType="module"
             property: Identifier[51,56] name="stack"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export function g() {
+var x = new Error;
+return x.stack;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

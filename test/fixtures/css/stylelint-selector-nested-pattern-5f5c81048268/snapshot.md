@@ -23,3 +23,14 @@ Stylesheet[0,30]
       prelude[2]: Ident[20,25] value="focus"
       prelude[3]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+&:hover {
+}
+&:focus {
+}
+}
+```

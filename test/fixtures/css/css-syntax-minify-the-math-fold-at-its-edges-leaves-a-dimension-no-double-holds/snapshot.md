@@ -16,7 +16,22 @@ Stylesheet[0,44]
       value: Dimension[36,43] name="ms" value=null name[41,43] value[36,41]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 1e999px;
+transition-duration: 1e999ms;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{width:1e999px;transition-duration:1e999ms}
+```
+
+## prints {"mode":"minify","convertLengthUnits":true}: code
 
 ```
 a{width:1e999px;transition-duration:1e999ms}

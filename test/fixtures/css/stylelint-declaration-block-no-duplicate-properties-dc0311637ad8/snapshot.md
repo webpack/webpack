@@ -25,6 +25,16 @@ Stylesheet[0,63]
       value: Number[59,60] value=0 integer value[59,60]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+p {
+margin: 10dvh 10dvw 10dvh;
+margin: 10vw 10vw;
+padding: 0;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

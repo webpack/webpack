@@ -29,6 +29,20 @@ Program[0,80] sourceType="module"
             id: Identifier[75,76] name="z"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+class A extends B {
+static #x=1;
+get y() {
+return super.y;
+}
+static {
+var z;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

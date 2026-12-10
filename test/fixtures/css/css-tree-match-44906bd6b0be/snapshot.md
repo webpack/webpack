@@ -14,6 +14,14 @@ Stylesheet[0,9]
       value: Dimension[4,8] name="svh" value=1 integer name[5,8] value[4,5]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: 1svh;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

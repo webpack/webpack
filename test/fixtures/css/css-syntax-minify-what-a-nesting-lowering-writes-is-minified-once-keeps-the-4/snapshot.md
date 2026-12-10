@@ -28,7 +28,25 @@ Stylesheet[0,39]
       value: Ident[37,38] value="y"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+d: e;
+}@namespace url(x);a {
+d: e;
+}a .b {
+x: y;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{d:e}@namespace url(x);a{d:e}a .b{x:y}
+```
+
+## prints {"mode":"minify","environment":{"browsers":["chrome 100"]}}: code
 
 ```
 a{d:e}@namespace url(x);a{d:e}a .b{x:y}

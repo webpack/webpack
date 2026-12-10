@@ -26,7 +26,25 @@ Stylesheet[0,55]
       value: Ident[51,54] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+::-webkit-scrollbar {
+color: red;
+}.b {
+margin: 0;
+}.c {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+::-webkit-scrollbar{color:red}.b{margin:0}.c{color:red}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 ::-webkit-scrollbar{color:red}.b{margin:0}.c{color:red}

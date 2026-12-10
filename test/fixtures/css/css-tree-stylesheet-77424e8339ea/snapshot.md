@@ -12,3 +12,10 @@ Stylesheet[0,6]
     prelude[0]: Number[0,3] value=100 integer value[0,3]
     prelude[1]: Whitespace[3,4] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+100 {
+}
+```

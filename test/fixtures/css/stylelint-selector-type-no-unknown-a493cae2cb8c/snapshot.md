@@ -26,3 +26,12 @@ Stylesheet[0,55]
       prelude[0]: Ident[43,50] value="unknown"
       prelude[1]: Whitespace[50,51] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media only screen and (min-width: 35em) {
+unknown {
+}
+}
+```

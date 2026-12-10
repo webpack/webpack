@@ -17,3 +17,10 @@ Stylesheet[0,38]
       value[3]: Ident[27,34] value="rec2020"
     prelude[2]: Whitespace[35,36] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (video-color-gamut: rec2020) {
+}
+```

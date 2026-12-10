@@ -17,6 +17,14 @@ Program[0,38] sourceType="module"
             argument: Identifier[35,36] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+async function f() {
+async () => await a;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

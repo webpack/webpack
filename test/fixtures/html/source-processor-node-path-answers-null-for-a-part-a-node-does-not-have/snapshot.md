@@ -26,6 +26,12 @@ Document[0,0]
 warning[0,26]:unknown-doctype warning[34,38]:adoption-agency-1.3
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html PUBLIC "a"><b>1</b><p><b>2</b>3</p>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -15,6 +15,14 @@ Stylesheet[0,32]
       value: Ident[15,29] value="--some-fs-1rem"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size: --some-fs-1rem;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

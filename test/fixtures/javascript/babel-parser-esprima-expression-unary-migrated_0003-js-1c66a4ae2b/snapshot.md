@@ -13,7 +13,7 @@ Program[0,7] sourceType="script"
       argument: Identifier[2,6] name="eval"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Assigning to eval in strict mode (1:2)

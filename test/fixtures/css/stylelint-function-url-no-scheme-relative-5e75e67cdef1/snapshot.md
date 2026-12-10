@@ -24,6 +24,12 @@ Stylesheet[0,71]
       value[3]: Dimension[64,69] name="px" value=768 integer name[67,69] value[64,67]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import url("//www.example.org/foo.css") screen and (min-width: 768px);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

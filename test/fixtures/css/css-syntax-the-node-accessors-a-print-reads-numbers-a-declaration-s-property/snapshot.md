@@ -22,6 +22,18 @@ Stylesheet[0,62]
       value: Ident[57,61] value="none"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+color: red;
+--x: 1;
+foo: 1;
+-webkit-transform: none;
+transform: none;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

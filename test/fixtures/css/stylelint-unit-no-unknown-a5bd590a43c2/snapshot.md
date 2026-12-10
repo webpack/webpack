@@ -15,6 +15,14 @@ Stylesheet[0,17]
       value: Dimension[11,14] name="ic" value=8 integer name[12,14] value[11,12]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+width: 8ic;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

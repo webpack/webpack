@@ -14,3 +14,10 @@ Stylesheet[0,21]
     prelude[2]: Ident[2,18] value="-moz-focus-inner"
     prelude[3]: Whitespace[18,19] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+::-moz-focus-inner {
+}
+```

@@ -31,6 +31,14 @@ Stylesheet[0,28]
         value[16]: Number[25,26] value=5 integer value[25,26]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+p: calc(1 + 2 * 3 / 4 - 5);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

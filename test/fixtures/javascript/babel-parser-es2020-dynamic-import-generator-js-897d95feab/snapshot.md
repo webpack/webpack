@@ -17,6 +17,14 @@ Program[0,42] sourceType="module"
             source: Literal[31,37] value="http" raw="'http'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* a() {
+yield import("http");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -25,6 +25,21 @@ Program[0,64] sourceType="module"
     test: Identifier[60,61] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+do {
+/x/;
+} while (false);
+do {
+1;
+} while (0);
+g();
+do {
+/x/;
+} while (a);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

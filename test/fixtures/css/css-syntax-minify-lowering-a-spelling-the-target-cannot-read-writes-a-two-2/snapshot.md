@@ -25,6 +25,14 @@ Stylesheet[0,61]
         value[10]: Ident[55,59] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background: conic-gradient(from 45deg,red 10deg 20deg,blue);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

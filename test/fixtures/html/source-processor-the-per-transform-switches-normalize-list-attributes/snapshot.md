@@ -22,14 +22,14 @@ Document[0,0]
 warning[0,22]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<div class="  b   a ">x</div>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
 <div class="b a">x</div>
-```
-
-## prints {"mode":"minify","transforms":{"normalizeListAttributes":false}}: code
-
-```
-<div class="  b   a ">x</div>
 ```

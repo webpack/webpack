@@ -17,3 +17,10 @@ Stylesheet[0,31]
       value[3]: Ident[23,27] value="high"
     prelude[2]: Whitespace[28,29] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (dynamic-range: high) {
+}
+```

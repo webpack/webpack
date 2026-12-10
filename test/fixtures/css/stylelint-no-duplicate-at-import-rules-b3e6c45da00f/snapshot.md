@@ -24,6 +24,12 @@ Stylesheet[0,63]
     prelude[3]: Ident[57,62] value="layer"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@import "a.css" supports(display: flex);@import "a.css" layer;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

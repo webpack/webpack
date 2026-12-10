@@ -15,7 +15,19 @@ Stylesheet[0,14]
       value[1]: Colon[13,14] value=":"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@suppo\rts (a:);
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@supports(a:);
+```
+
+## prints {"environment":{"browsers":["firefox 40"]},"transforms":{"foldCase":false},"mode":"minify"}: code
 
 ```
 @supports(a:);

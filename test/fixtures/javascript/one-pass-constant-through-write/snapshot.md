@@ -125,6 +125,31 @@ Program[0,615] sourceType="module"
           property: Identifier[606,610] name="join"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+var first, second = first = "PASS";
+log.push(second);
+var unread;
+var both = unread = 1;
+log.push(both);
+var read, other = read = 2;
+log.push(other, read);
+var holder = {};
+var member = holder.value = 3;
+log.push(member, holder.value);
+var later, then = later = 4;
+later++;
+log.push(then);
+(function() {
+"use strict";
+var inner, value = inner = 5;
+log.push(value);
+})();
+console.log(log.join());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

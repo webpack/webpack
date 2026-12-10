@@ -21,6 +21,14 @@ Stylesheet[0,35]
         value[6]: Percentage[30,33] value=50 integer value[30,32]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+clip-path: circle(50% at 50% 50%);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

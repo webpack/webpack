@@ -19,6 +19,14 @@ Stylesheet[0,38]
       value[5]: Comma[36,37] value=","
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+background-position: left top,right,;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

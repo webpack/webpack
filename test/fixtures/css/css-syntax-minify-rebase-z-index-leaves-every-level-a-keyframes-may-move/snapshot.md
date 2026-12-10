@@ -36,7 +36,30 @@ Stylesheet[0,101]
       value: Number[94,98] value=2000 integer value[94,98]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@keyframes rise {
+from {
+z-index: 1;
+}
+to {
+z-index: 1000;
+}
+}.a {
+z-index: 10;
+}.b {
+z-index: 2000;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@keyframes rise{0%{z-index:1}to{z-index:1000}}.a{z-index:10}.b{z-index:2000}
+```
+
+## prints {"mode":"minify","transforms":{"rebaseZIndex":true}}: code
 
 ```
 @keyframes rise{0%{z-index:1}to{z-index:1000}}.a{z-index:10}.b{z-index:2000}

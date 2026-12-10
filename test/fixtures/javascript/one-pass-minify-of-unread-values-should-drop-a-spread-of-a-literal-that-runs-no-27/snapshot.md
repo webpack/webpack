@@ -24,6 +24,13 @@ Program[0,44] sourceType="module"
         argument: Literal[40,43] value="s" raw="\"s\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+String.prototype[Symbol.iterator] = f;
+[ ..."s" ];
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

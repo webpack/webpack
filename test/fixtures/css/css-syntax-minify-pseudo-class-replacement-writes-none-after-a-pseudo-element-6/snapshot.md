@@ -20,7 +20,21 @@ Stylesheet[0,31]
       value: Ident[27,30] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a::part(label):hover {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a::part(label):hover{color:red}
+```
+
+## prints {"mode":"minify","pseudoClasses":{"focus-visible":"focus-visible","hover":"hovered"}}: code
 
 ```
 a::part(label):hover{color:red}

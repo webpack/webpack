@@ -17,6 +17,14 @@ Stylesheet[0,23]
       value: Ident[19,22] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+[xlink|href] {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

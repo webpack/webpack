@@ -14,6 +14,12 @@ Program[0,16] sourceType="module"
       init: Literal[8,16] value="A b" raw="\"\\x41 b\""
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+var x = "A\u2028b";
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

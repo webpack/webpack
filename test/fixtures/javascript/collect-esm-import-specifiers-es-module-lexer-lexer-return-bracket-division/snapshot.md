@@ -19,6 +19,14 @@ Program[0,35] sourceType="module"
             right: Literal[32,33] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function variance() {
+return s / (a - 1);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

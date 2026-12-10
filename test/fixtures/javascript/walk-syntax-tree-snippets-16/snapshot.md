@@ -41,6 +41,15 @@ Program[0,87] sourceType="module"
         body: Identifier[84,85] name="a"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+require("a").b.c();
+module.exports.x = 1;
+exports.y = require;
+define([ "a" ], a => a);
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

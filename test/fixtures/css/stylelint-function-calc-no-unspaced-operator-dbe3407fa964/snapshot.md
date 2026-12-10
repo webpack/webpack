@@ -23,6 +23,14 @@ Stylesheet[0,47]
         value[7]: Dimension[38,43] name="rem" value=1 integer name[40,43] value[38,40]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+font-size: clamp(1rem, 2.5vw, 1rem+1rem);
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

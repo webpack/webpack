@@ -15,3 +15,10 @@ Stylesheet[0,18]
       value[1]: Whitespace[11,12] value=" "
       value[2]: Number[12,15] value=123 integer value[12,15]
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@media (foo 123) {
+}
+```

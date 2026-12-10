@@ -20,7 +20,24 @@ Program[0,35] sourceType="module"
               callee: Identifier[30,31] name="x"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function f() {
+switch (d) {
+case 1:
+x();
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+function f(){switch(d){case 1:x()}}
+```
+
+## prints {"mode":"minify","compress":{"dead_code":false},"mangle":{"toplevel":false}}: code
 
 ```
 function f(){switch(d){case 1:x()}}

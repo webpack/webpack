@@ -17,6 +17,12 @@ Program[0,31] sourceType="module"
             argument: Literal[28,29] value=1 raw="1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+export var answer = await +1;
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

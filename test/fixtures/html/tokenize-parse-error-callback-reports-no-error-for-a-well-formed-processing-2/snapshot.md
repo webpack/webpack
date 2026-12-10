@@ -21,7 +21,7 @@ Document[0,0]
 warning[13,13]:expected-doctype-but-got-eof
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 <?xmls?><?xm>

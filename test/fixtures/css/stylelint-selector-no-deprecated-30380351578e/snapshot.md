@@ -18,3 +18,10 @@ Stylesheet[0,28]
     prelude[6]: Ident[24,25] value="b"
     prelude[7]: Whitespace[25,26] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+a:focus-ring, b {
+}
+```

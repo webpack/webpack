@@ -22,7 +22,27 @@ Stylesheet[0,47]
         value: Ident[41,45] value="blue"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@layer x {
+.p {
+color: red;
+}
+}@layer x {
+.q {
+color: blue;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+@layer x{.p{color:red}}@layer x{.q{color:blue}}
+```
+
+## prints {"mode":"minify","transforms":{"rewriteEscapes":false}}: code
 
 ```
 @layer x{.p{color:red}}@layer x{.q{color:blue}}

@@ -19,6 +19,14 @@ Program[0,52] sourceType="module"
             label: Identifier[42,49] name="target1"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+target1: target2: while (true) {
+continue target1;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

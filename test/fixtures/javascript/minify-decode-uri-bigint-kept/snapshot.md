@@ -14,7 +14,7 @@ Program[0,16] sourceType="module"
       arguments: Literal[10,13] value=10n raw="10n"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 decodeURI(10n);

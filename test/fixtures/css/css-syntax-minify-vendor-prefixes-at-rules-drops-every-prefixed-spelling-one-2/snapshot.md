@@ -31,6 +31,24 @@ Stylesheet[0,92]
         value: Number[89,90] value=1 integer value[89,90]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@-webkit-keyframes s {
+to {
+opacity: 1;
+}
+}@-o-keyframes s {
+to {
+opacity: 1;
+}
+}@keyframes s {
+to {
+opacity: 1;
+}
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

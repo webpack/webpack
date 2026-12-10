@@ -15,6 +15,14 @@ Stylesheet[0,26]
       value: Function[14,23] name="running" name[14,21]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+position: running();
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

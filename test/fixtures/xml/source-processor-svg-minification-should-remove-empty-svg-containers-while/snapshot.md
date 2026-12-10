@@ -32,6 +32,12 @@ Document[0,246]
         attributes: Attribute[203,222] name="xmlns" value="urn:foreign" name[203,208] value[210,221]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g><g/><!--empty--><defs/></g><g xmlns:p="urn:unused"/><g id="keep"/><use href="#keep"/><g class="keep"/><defs><title>keep</title></defs><g> </g><foreignObject><g xmlns="urn:foreign"/></foreignObject></svg>
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

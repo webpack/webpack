@@ -27,7 +27,7 @@ Program[0,79] sourceType="module"
 warning[63,67]:module-attributes-with-duplicate-keys
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 throws: Duplicate attribute key 'type' (1:63)

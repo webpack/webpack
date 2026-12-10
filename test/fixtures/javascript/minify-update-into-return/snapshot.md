@@ -54,6 +54,18 @@ Program[0,205] sourceType="module"
         arguments[2]: Literal[197,201] value=true raw="true"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function path(dir, type, minified) {
+var result = dir + "/";
+if (!minified) result += "min";
+result += "." + (type || "css");
+return result;
+}
+console.log(path("a", "js", false), path("b", "", true));
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

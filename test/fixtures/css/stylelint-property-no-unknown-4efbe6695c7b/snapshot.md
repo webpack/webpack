@@ -16,6 +16,14 @@ Stylesheet[0,42]
       value: Ident[35,39] value="auto"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.foo {
+-webkit-overflow-scrolling: auto;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

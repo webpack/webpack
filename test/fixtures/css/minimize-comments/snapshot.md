@@ -40,6 +40,22 @@ Stylesheet[55,407]
       value: Ident[401,404] value="red"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+.t01 {
+color: red;
+}/*! a banner the pattern does not name either, so it goes with the rest */.t02 {
+color: red;
+}/* @license which a pattern standing in for the banner rule does not keep */.t03 {
+color: red;
+}.t04 {
+color: red;
+}/*! keep: a banner the pattern does name */.t05 {
+color: red;
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

@@ -20,7 +20,24 @@ Stylesheet[0,59]
       value: Number[57,58] value=2 integer value[57,58]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+a {
+flex-grow: 1;
+flex-shrink: 1;
+flex-basis: 0;
+flex-line-count: 2;
+}
+```
+
 ## prints {"mode":"minify"}: code
+
+```
+a{flex:1 1 0;flex-line-count:2}
+```
+
+## prints {"mode":"minify","mergeDistantRules":true}: code
 
 ```
 a{flex:1 1 0;flex-line-count:2}

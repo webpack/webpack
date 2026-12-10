@@ -20,3 +20,10 @@ Stylesheet[0,32]
     prelude[5]: Ident[28,29] value="l"
     prelude[6]: Whitespace[29,30] value=" "
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+[type="text"]#id.classname l {
+}
+```

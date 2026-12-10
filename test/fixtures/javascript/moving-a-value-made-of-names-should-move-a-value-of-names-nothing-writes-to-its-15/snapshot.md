@@ -70,6 +70,27 @@ Program[0,143] sourceType="module"
         callee: Identifier[139,140] name="i"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+function* o(g, a) {
+g(function() {
+var n = !r;
+a();
+return n;
+});
+yield 0;
+var r = 1;
+}
+let i, t = o(function(f) {
+i = f;
+}, function() {
+t.next();
+});
+t.next();
+console.log(i());
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

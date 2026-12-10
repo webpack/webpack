@@ -20,6 +20,15 @@ Program[0,61] sourceType="module"
           arguments: Literal[39,42] value="1" raw="'1'"
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+switch (x) {
+case 1:
+console.log("1");
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```

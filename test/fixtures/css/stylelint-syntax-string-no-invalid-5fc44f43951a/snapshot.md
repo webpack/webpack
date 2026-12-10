@@ -14,6 +14,14 @@ Stylesheet[0,47]
       value: String[20,44] value="small | medium | large" value[21,43]
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+@property {
+syntax: "small | medium | large";
+}
+```
+
 ## prints {"mode":"minify"}: code
 
 ```
