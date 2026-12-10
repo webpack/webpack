@@ -93,7 +93,7 @@ pnpm add --save-dev webpack webpack-cli
 bun add --dev webpack webpack-cli
 ```
 
-webpack runs on Node.js 10.13 or later. Built-in TypeScript support needs Node.js 22.6 or later.
+webpack runs on Node.js 10.13 or later.
 
 ## Quick start
 
@@ -123,6 +123,19 @@ module.exports = defineConfig({
 });
 ```
 
+```css
+/* src/style.css */
+body {
+	font-family: system-ui, sans-serif;
+}
+```
+
+```ts
+// src/main.ts
+const greeting: string = "Hello webpack";
+document.body.append(greeting);
+```
+
 ```bash
 npx webpack
 ```
@@ -138,12 +151,13 @@ npx webpack
 | JavaScript: ESM, CommonJS, AMD, `import()`, top-level `await`, workers, worklets    | Always on                                                                               |
 | JSON                                                                                | Always on                                                                               |
 | [Assets](https://webpack.js.org/guides/asset-modules/): images, fonts, any file     | `type: "asset"` in a rule, or `new URL("./file.png", import.meta.url)`                  |
-| TypeScript, including non-erasable syntax such as `enum`                            | On by default when no TypeScript loader is registered (`experiments.typescript`)        |
+| TypeScript type annotations (`enum` and other non-erasable syntax need a loader)    | On by default when no TypeScript loader is registered (`experiments.typescript`)        |
 | [CSS and CSS Modules](https://webpack.js.org/guides/native-css/#whats-built-in)     | On by default when no CSS loader is registered (`experiments.css`)                      |
 | [HTML entries and pages](https://webpack.js.org/guides/native-html/#whats-built-in) | On by default when no HTML loader is registered (`experiments.html`)                    |
 | WebAssembly as ES modules, including source phase imports                           | On by default when no WebAssembly loader is registered (`experiments.asyncWebAssembly`) |
 | `.env` files                                                                        | `dotenv: true`                                                                          |
-| Minification of JavaScript, CSS, HTML, SVG, XML and JSON                            | `optimization.minimize`, on in `production` mode                                        |
+| Minification of JavaScript, CSS and HTML                                            | `optimization.minimize`, on in `production` mode                                        |
+| Minification of SVG, XML and JSON                                                   | `optimization.minimizeOptions.xml: {}` and `optimization.minimizeOptions.json: true`    |
 | Build progress in the terminal                                                      | `infrastructureLogging.progress`                                                        |
 
 Preprocessors and template engines (Sass, Less, PostCSS, Pug, Markdown, …) keep their [loaders](#loaders).
