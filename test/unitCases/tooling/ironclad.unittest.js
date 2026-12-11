@@ -2358,7 +2358,13 @@ describe("ironclad/compiled programs", () => {
 
 	it("matches Node.js on class instances a module owns, and refuses writing one not `@mut`", async () => {
 		expect(
-			await differences("instances", callsOf("add", [[1], [2], [5], [1]]))
+			await differences("instances", [
+				...callsOf("add", [[1], [2], [5], [1]]),
+				...callsOf("named", [[3], [4]]),
+				...callsOf("spare", [[3], [5]]),
+				["held", []],
+				["held", []]
+			])
 		).toEqual([]);
 		const { compile } = require("../../../tooling/ironclad/compile");
 		await expect(
@@ -2382,6 +2388,35 @@ describe("ironclad/compiled programs", () => {
 				"fixed-instance.js"
 			)
 		).rejects.toThrow("fixed-instance.js:10:2: error[E0594]");
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"class Box {",
+					"\tconstructor() {",
+					"\t\t/** @type {number} */",
+					"\t\tthis.value = 0;",
+					"\t}",
+					"}",
+					"class Holder {",
+					"\tconstructor() {",
+					"\t\tthis.box = BOX;",
+					"\t}",
+					"}",
+					"/** @returns {number} a holder's box, replaced */",
+					"function replace() {",
+					"\tconst holder = new Holder();",
+					"\tholder.box = new Box();",
+					"\treturn holder.box.value;",
+					"}",
+					"const BOX = new Box();",
+					"module.exports = { replace };"
+				].join("\n"),
+				"static-field.js"
+			)
+		).rejects.toThrow(
+			"static-field.js:16:15: the field `box` holds a static, as Rust's `&'static`: only a static may be stored in it"
+		);
 	});
 
 	it("matches Node.js on records: object literals written in place or named by a `@typedef`", async () => {
@@ -3734,11 +3769,11 @@ describe("ironclad/borrow check", () => {
 				"index.js:293:24: error[E0382]: use of moved value: `list`",
 				"index.js:302:2: error[E0596]: cannot borrow `counts` as mutable, as it is not declared as mutable",
 				"index.js:311:2: error[E0596]: cannot borrow immutable static item `LIMITS` as mutable",
-				"index.js:318:17: error[E0507]: cannot move out of static item `LIMITS`",
-				"index.js:345:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
-				"index.js:354:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
-				"index.js:373:39: error[E0502]: cannot borrow `bundle` as mutable because it is also borrowed as immutable",
-				"index.js:382:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed"
+				"index.js:326:21: error[E0507]: cannot move out of static item `LIMITS`",
+				"index.js:352:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
+				"index.js:361:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
+				"index.js:380:39: error[E0502]: cannot borrow `bundle` as mutable because it is also borrowed as immutable",
+				"index.js:389:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed"
 			].join("\n")
 		);
 	});
