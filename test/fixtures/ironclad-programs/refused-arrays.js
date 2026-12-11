@@ -58,7 +58,7 @@ class Base {
 	}
 }
 
-class Derived extends Error {}
+class Derived extends Map {}
 
 class Holder {
 	constructor() {

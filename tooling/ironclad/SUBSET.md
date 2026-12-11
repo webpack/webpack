@@ -463,10 +463,21 @@ its fields own; any facade reached from it throws once it is released. A
 
 Allowed: `function` declarations, `const` and `let`, `if`, `while`, `do…while`,
 `for`, `for…of`, `switch`, `break`, `continue` (labels too), `return`, `throw`,
-`try`. A compiled `try` has a `finally` and no `catch` yet: a trap cannot be
-caught, so the `finally` runs on a `return`, after the return's value is
-computed, and when the block falls through; leaving it by `break` or
-`continue` is refused for now.
+`try`, `catch` and `finally`. A `finally` runs on a `return`, after the
+return's value is computed, when the block falls through and when an error
+passes through it; leaving it by `break` or `continue` is refused for now.
+
+What is thrown is an instance of `Error` or a class extending it. `Error`,
+`SyntaxError`, `TypeError` and `RangeError` come from `errors.js`, linked into
+every file naming one as Rust's prelude is; each has its `name` and `message`.
+`catch (err)` owns what was caught as an `Error`, and `if (err instanceof C)`
+reads it as a `C` inside. Compiled, `throw` is WebAssembly's, with one tag
+whose payload is the instance: a function that owns values, holds a frame or
+catches runs its body inside one `try`, whose `catch` either resumes at the
+handler of the `try` region running or releases what the function owns and
+throws on. An error leaving an export becomes JavaScript's error of that name
+and message. A trap, such as an index out of range, is not an error and is
+never caught.
 
 | Id             | Rule                             | Instead                                | Rust                         |
 | -------------- | -------------------------------- | -------------------------------------- | ---------------------------- |

@@ -672,6 +672,28 @@ const importOf = (site, declarator, filename) => {
 	};
 };
 
+// The error classes every program may name, as Rust's prelude gives its types.
+const ERRORS_FILE = path.join(__dirname, "errors.js");
+const ERROR_NAME_REGEXP = /\b(?:Error|RangeError|SyntaxError|TypeError)\b/g;
+
+/**
+ * @param {string} code a file's source
+ * @returns {Import | null} the error classes it names without declaring them, from `errors.js`
+ */
+const preludeOf = (code) => {
+	// `errors.js` declares each name it uses, so it links nothing.
+	const names = new Set(code.match(ERROR_NAME_REGEXP));
+	for (const name of names) {
+		if (code.includes(`class ${name} `)) names.delete(name);
+	}
+	return names.size === 0
+		? null
+		: {
+				filename: ERRORS_FILE,
+				names: [...names].sort().map((name) => [name, name])
+			};
+};
+
 /**
  * @returns {Facts} facts with nothing recorded
  */
@@ -938,6 +960,8 @@ const checkNumbers = (code, filename, facts) => {
 			}
 		})
 		.process(code, { sourceType: "script" });
+	const prelude = preludeOf(code);
+	if (prelude !== null) imports.push(prelude);
 	for (const imported of imports) {
 		const theirs = moduleFactsOf(imported.filename);
 		if (theirs === null) continue;
@@ -2091,13 +2115,22 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				case NodeType.UpdateExpression:
 					return of(typeOf(site.field(0, Field.argument, node)).type);
-				case NodeType.BinaryExpression:
+				case NodeType.BinaryExpression: {
+					const operator = /** @type {string} */ (
+						site.textOf(Part.operator, node)
+					);
+					// `value instanceof Class`: a class's instance tested against one of its family.
+					if (operator === "instanceof") {
+						typeOf(site.field(0, Field.left, node));
+						return of("bool");
+					}
 					return typeOfBinary(
-						/** @type {string} */ (site.textOf(Part.operator, node)),
+						operator,
 						typeOf(site.field(0, Field.left, node)),
 						typeOf(site.field(0, Field.right, node)),
 						node
 					);
+				}
 				case NodeType.LogicalExpression: {
 					const left = typeOf(site.field(0, Field.left, node));
 					const right = typeOf(site.field(0, Field.right, node));
@@ -2316,6 +2349,29 @@ const checkNumbers = (code, filename, facts) => {
 			if (operator === "**" && !BIG_INTEGERS.has(type)) return of("f64");
 			if (type === "f32" && operator !== "%") return of("f64");
 			return shared;
+		};
+
+		/**
+		 * @param {number} test a condition
+		 * @returns {Map<string, string | null> | null} the binding it tests with `instanceof`, as the class tested
+		 */
+		const narrowingOf = (test) => {
+			if (
+				site.type(test) !== NodeType.BinaryExpression ||
+				site.textOf(Part.operator, test) !== "instanceof"
+			) {
+				return null;
+			}
+			const left = site.field(0, Field.left, test);
+			const right = site.field(0, Field.right, test);
+			if (
+				site.type(left) !== NodeType.Identifier ||
+				site.type(right) !== NodeType.Identifier ||
+				!classes.has(site.name(right))
+			) {
+				return null;
+			}
+			return new Map([[site.name(left), site.name(right)]]);
 		};
 
 		/**
@@ -2564,27 +2620,37 @@ const checkNumbers = (code, filename, facts) => {
 					break;
 				}
 				case NodeType.ExpressionStatement:
-				case NodeType.ThrowStatement:
-					typeOf(
-						site.field(
-							0,
-							site.type(node) === NodeType.ThrowStatement
-								? Field.argument
-								: Field.expression,
-							node
-						)
-					);
+					typeOf(site.field(0, Field.expression, node));
 					break;
+				case NodeType.ThrowStatement: {
+					const argument = site.field(0, Field.argument, node);
+					const thrown = typeOf(argument);
+					// What is thrown is an error: an instance of `Error` or a class extending it.
+					if (thrown.type !== null && !extendsClass(thrown.type, "Error")) {
+						report(
+							"mismatched-types",
+							site.start(argument),
+							`expected \`Error\`, found ${describe(thrown)}`
+						);
+					}
+					break;
+				}
 				case NodeType.ReturnStatement: {
 					const argument = site.field(0, Field.argument, node);
 					if (argument !== 0) returnOf(argument);
 					break;
 				}
-				case NodeType.IfStatement:
-					condition(site.field(0, Field.test, node));
+				case NodeType.IfStatement: {
+					const test = site.field(0, Field.test, node);
+					condition(test);
+					// `if (value instanceof Class)` reads the value as that class inside.
+					const narrowed = narrowingOf(test);
+					if (narrowed !== null) scopes.push(narrowed);
 					check(site.field(0, Field.consequent, node));
+					if (narrowed !== null) scopes.pop();
 					check(site.field(0, Field.alternate, node));
 					break;
+				}
 				case NodeType.WhileStatement:
 				case NodeType.DoWhileStatement:
 					condition(site.field(0, Field.test, node));
@@ -2654,7 +2720,19 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.TryStatement: {
 					check(site.field(0, Field.block, node));
 					const handler = site.field(0, Field.handler, node);
-					if (handler !== 0) check(site.field(0, Field.body, handler));
+					if (handler !== 0) {
+						// What is caught is an error, as only errors are thrown.
+						const param = site.field(0, Field.param, handler);
+						/** @type {Map<string, string | null>} */
+						const caught = new Map();
+						if (param !== 0 && site.type(param) === NodeType.Identifier) {
+							caught.set(site.name(param), "Error");
+							if (facts) facts.types.set(rangeKey(site, param), "Error");
+						}
+						scopes.push(caught);
+						check(site.field(0, Field.body, handler));
+						scopes.pop();
+					}
 					check(site.field(0, Field.finalizer, node));
 					break;
 				}
@@ -2789,6 +2867,7 @@ module.exports = {
 	ARRAY_ELEMENTS,
 	CALLBACK_METHODS,
 	CLOSURE,
+	ERRORS_FILE,
 	MATCH,
 	MODULE_EXPORT,
 	RULES,
@@ -2803,6 +2882,7 @@ module.exports = {
 	listElement,
 	mapTypes,
 	optionalBase,
+	preludeOf,
 	setElement,
 	unwrapped
 };
