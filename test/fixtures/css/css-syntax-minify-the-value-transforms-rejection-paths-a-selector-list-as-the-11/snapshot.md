@@ -33,3 +33,9 @@ a[title="x,y"],b {
 ```
 a[title="x,y"],b{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[title="x,y"],b{top:0}
+```

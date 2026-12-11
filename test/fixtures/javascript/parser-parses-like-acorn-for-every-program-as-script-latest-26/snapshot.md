@@ -35,3 +35,9 @@ class A {
 ```
 class A{static async method(){await 1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static async method() { await 1 } }
+```

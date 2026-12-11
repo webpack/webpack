@@ -37,3 +37,9 @@ Stylesheet[0,45]
 ```
 @starting-style{.a{border-inline-start:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{border-inline-start:none}}
+```

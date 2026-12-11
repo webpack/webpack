@@ -53,3 +53,9 @@ switch(b){case 2:switch(a){case 2:foo();break;case 3:g()}}
 ```
 if(b===2)switch(a){case 2:foo();break;case 3:g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(b){case 2:switch(a){case 2:foo();break;case 3:g()}}
+```

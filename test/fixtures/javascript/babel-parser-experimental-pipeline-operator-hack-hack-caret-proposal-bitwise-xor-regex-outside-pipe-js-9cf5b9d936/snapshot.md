@@ -25,3 +25,10 @@ Program[0,10] sourceType="module"
 ```
 5^/3/g;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+5 ^ /3/g;
+
+```

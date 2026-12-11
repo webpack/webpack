@@ -26,3 +26,9 @@ Program[0,24] sourceType="module"
 ```
 (...values)=>values;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(...values) => (values);
+```

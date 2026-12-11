@@ -26,3 +26,10 @@ while (x) a();
 ```
 while(x)a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (x) a();
+
+```

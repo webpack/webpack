@@ -29,3 +29,10 @@ Stylesheet[0,22]
 ```
 .foo{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { color: pink; }
+
+```

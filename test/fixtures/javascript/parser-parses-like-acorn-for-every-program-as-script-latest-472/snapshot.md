@@ -32,3 +32,9 @@ function f() {
 ```
 function f(){using[x]=a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { using [x] = a; }
+```

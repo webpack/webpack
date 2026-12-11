@@ -26,3 +26,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[8,9]:unexpected-null-cha
 ```
 <style>a�b</style>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<style>a\u0000b</style>"
+```

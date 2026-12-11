@@ -58,3 +58,9 @@ function s(w,x,y){switch(w(),x(),42){case 42:y();break;default:x()}}
 ```
 function s(a,c,e){a(),c(),e()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function s(w,x,y){switch((w(),x(),42)){case 42:y();break;default:x()}}
+```

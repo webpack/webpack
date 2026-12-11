@@ -35,3 +35,9 @@ Program[0,12] sourceType="module"
 ```
 ({a:g()}).a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({a:g()}).a;
+```

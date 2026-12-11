@@ -45,3 +45,9 @@ Array.prototype.concat=f;x=[1].concat(2);
 ```
 Array.prototype.concat=f,x=[1].concat(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype.concat=f;x=[1].concat(2)
+```

@@ -36,3 +36,9 @@ Stylesheet[0,26]
 ```
 :not(:autofill){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not(:autofill){color:red}
+```

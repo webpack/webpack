@@ -51,3 +51,9 @@ Reflect["get"](Math,"abs");Object[1](Math);x=Math.abs(-1);
 ```
 Reflect.get(Math,"abs"),Object[1](Math),x=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Reflect["get"](Math,"abs");Object[1](Math);x=Math.abs(-1)
+```

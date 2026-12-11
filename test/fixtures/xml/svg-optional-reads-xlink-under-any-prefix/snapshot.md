@@ -50,3 +50,10 @@ Document[0,298]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" xmlns:other="urn:other"><path id="long" d="M1 1h1"/><use uwu:href="#long"/><use href="o.svg#long"/><a uwu:href="a.html" uwu:show="new" uwu:type="simple"><rect width="1" height="1"/></a><use other:href="#long"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" xmlns:other="urn:other"><path id="long" d="M1 1h1"/><use uwu:href="#long"/><use href="o.svg#long"/><a uwu:href="a.html" uwu:show="new" uwu:type="simple"><rect width="1" height="1"/></a><use other:href="#long"/></svg>
+
+```

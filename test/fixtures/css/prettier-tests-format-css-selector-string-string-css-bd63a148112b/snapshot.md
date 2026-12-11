@@ -20,3 +20,11 @@ Stylesheet[0,39]
 ```
 :not(".public/basics/positioning") {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not(".public/basics/positioning") {
+}
+
+```

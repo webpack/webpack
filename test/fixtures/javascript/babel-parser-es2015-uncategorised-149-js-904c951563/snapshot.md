@@ -37,3 +37,9 @@ var x =
 ```
 var x={*[test](){yield*v}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = {*[test]() { yield *v; }}
+```

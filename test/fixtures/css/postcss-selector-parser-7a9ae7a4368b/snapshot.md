@@ -15,3 +15,9 @@ Stylesheet[18,18]
 ```
 error[18,18]:eof-in-comment
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* oops{color:red}
+```

@@ -50,3 +50,9 @@ Stylesheet[0,68]
 ```
 @media ((--nope) and (hover)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m screen;@media ((--nope) and (hover)){a{color:red}}
+```

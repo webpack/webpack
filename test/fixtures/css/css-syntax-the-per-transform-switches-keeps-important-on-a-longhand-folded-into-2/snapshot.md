@@ -30,3 +30,9 @@ a {
 ```
 a{grid-row:1/3!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-row:1 !important;grid-row-end:3 !important}
+```

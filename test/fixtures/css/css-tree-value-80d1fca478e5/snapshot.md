@@ -30,3 +30,9 @@ a {
 ```
 a{p:url(http://test.com)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:url(  'http://test.com'  )}
+```

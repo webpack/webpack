@@ -28,3 +28,9 @@ a {
 ```
 a{p:log(100)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:log(100)}
+```

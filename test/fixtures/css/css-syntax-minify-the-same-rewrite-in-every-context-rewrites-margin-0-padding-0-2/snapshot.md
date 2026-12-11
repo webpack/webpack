@@ -52,3 +52,9 @@ Stylesheet[0,79]
 ```
 @media (width>=600px){.a{margin:0 0 0-15px;padding:0;list-style:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>=600px){.a{margin:0;padding:0;list-style:none;margin-left:-15px}}
+```

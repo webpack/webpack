@@ -23,3 +23,9 @@ import "./a";
 ```
 import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* import "./nope" */ import "./a";
+```

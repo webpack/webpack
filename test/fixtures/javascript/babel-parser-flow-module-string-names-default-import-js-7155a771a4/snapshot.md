@@ -26,3 +26,10 @@ import { "default" as quotation } from "Confucius";
 ```
 import{"default"as quotation}from"Confucius";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import {"default" as quotation} from "Confucius";
+
+```

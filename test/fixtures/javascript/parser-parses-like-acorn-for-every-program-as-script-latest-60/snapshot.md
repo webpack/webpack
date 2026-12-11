@@ -34,3 +34,9 @@ x = class A extends B {};
 ```
 x=class{};x=class A extends B{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = class {}; x = class A extends (B) {};
+```

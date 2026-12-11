@@ -31,3 +31,9 @@ a {
 ```
 a{padding:var(--a)var(--b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{padding:var(--a) var(--b)}
+```

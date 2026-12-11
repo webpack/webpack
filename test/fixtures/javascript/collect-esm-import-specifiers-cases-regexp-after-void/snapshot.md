@@ -27,3 +27,9 @@ import "./a";
 ```
 void/"/;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+void /"/; import "./a";
+```

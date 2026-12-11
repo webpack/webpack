@@ -38,3 +38,9 @@ function f(a = b, b = 1) {
 ```
 function f(a=b,b=1){let c;return a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a = b, b = 1) { let c; return a; }
+```

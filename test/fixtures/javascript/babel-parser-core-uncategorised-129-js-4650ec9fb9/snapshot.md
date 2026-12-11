@@ -19,3 +19,9 @@ Program[0,13] sourceType="module"
 ```
 universe.true;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+universe.true
+```

@@ -78,3 +78,9 @@ f()
 ```
 'use\x20strict';"a\\b";'x\x20<\/script>--\x3e';"y\\\x3c!--";f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'use\x20strict'; "a\\b"; 'x\x20</script>-->'; "y\\<!--"; f()
+```

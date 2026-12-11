@@ -44,3 +44,9 @@ console.log(1);console.warn(2);g();
 ```
 console.warn(2),g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(1);console.warn(2);g();
+```

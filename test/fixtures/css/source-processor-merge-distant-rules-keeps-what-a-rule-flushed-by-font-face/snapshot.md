@@ -56,3 +56,9 @@ Stylesheet[0,82]
 ```
 .a{color:red}.b{color:blue}@font-face{font-family:x;src:url(a.woff2)}.c{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red}.b{color:blue}@font-face{font-family:x;src:url(a.woff2)}.c{color:red}
+```

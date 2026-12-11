@@ -38,3 +38,9 @@ a {
 ```
 a{border-block:1px solid;border-inline-width:2px;border:1px solid}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-block: 1px solid; border-inline-width: 2px; border: 1px solid; }
+```

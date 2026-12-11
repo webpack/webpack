@@ -40,3 +40,9 @@ Program[0,51] sourceType="module"
 ```
 ({...{},...[],..."s",...null,...1,...{set a(v){}}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({...{},...[],...'s',...null,...1,...{set a(v){}}})
+```

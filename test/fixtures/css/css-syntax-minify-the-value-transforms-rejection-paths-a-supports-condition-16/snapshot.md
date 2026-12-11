@@ -37,3 +37,9 @@ Stylesheet[0,51]
 ```
 @supports selector(a:nth-child(2n+0)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(a:nth-child(2n+0)){a{color:red}}
+```

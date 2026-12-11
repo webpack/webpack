@@ -21,3 +21,9 @@ Program[0,23] sourceType="module"
 ```
 Function.prototype.call;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Function.prototype.call
+```

@@ -42,3 +42,9 @@ function f(x,g){return[{[null]:1}.a]}
 ```
 function f(x,g){return[void 0]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({[null]:1}).a]}
+```

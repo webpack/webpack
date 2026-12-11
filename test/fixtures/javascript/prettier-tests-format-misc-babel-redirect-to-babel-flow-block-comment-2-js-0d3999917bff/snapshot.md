@@ -28,3 +28,12 @@ foo = { 1: bar };
 ```
 foo={1:bar};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*                     @noflow */
+
+foo = {"1":bar} // "1" should quoted
+
+```

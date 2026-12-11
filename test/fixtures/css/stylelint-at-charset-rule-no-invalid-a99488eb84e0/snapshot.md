@@ -22,3 +22,10 @@ Stylesheet[0,35]
 ```
 @charset "utf-8" @import "foo.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "utf-8"
+@import "foo.css";
+```

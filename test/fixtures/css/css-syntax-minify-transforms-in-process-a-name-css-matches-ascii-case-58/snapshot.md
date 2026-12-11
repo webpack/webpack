@@ -30,3 +30,9 @@ Stylesheet[0,28]
 ```
 a{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "iso-8859-1";a{b:c}
+```

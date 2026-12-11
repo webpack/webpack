@@ -32,3 +32,13 @@ function x() {
 ```
 function x(){let x;/wow/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function x() {
+  let x
+  /wow/;
+}
+
+```

@@ -30,3 +30,10 @@ assert(x);
 ```
 import x from"x";assert(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import x from "x"
+assert(x);
+```

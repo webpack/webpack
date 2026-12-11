@@ -50,3 +50,9 @@ Stylesheet[0,60]
 ```
 .p{@media (width>=600px){width:calc(var(--w)*2)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media (width>=600px){width:10px;width:calc(var(--w)*2)}}
+```

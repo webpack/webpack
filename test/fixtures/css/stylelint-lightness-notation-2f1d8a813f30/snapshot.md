@@ -33,3 +33,9 @@ a {
 ```
 a{color:oklab(5% -100% .4)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklab(5% -100% 0.4) }
+```

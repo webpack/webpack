@@ -29,3 +29,9 @@ export { a } from "b"with{ type: "json" };
 ```
 export{a}from"b"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { a } from 'b' with { type: 'json' };
+```

@@ -25,3 +25,9 @@ export function parse() {}
 ```
 export function parse(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function parse() { }
+```

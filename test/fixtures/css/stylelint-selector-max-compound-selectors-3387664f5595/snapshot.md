@@ -41,3 +41,9 @@ a b > c:not(d e) {
 ```
 a b>c:not(d e){top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a b > c:not( d e ) { top: 0; }
+```

@@ -20,3 +20,9 @@ Stylesheet[0,13]
 ```
 a:uNkNoWn {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:uNkNoWn { }
+```

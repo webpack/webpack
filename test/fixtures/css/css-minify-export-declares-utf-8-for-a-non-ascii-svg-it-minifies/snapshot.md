@@ -31,3 +31,9 @@ Stylesheet[0,69]
 ```
 a{background:url(data:image/svg+xml,<svg>é</svg>)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "utf-8";a{background:url("data:image/svg+xml,<svg>é</svg>")}
+```

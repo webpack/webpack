@@ -55,3 +55,9 @@ function f(){(function(o){g(o)})({a:[1,{b:-1}]})}
 ```
 function f(){g({a:[1,{b:-1}]})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){g(o)})({a:[1,{b:-1}]})}
+```

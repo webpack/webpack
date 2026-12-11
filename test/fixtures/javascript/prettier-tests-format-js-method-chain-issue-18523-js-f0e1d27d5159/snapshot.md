@@ -38,3 +38,17 @@ this.bla();
 ```
 a.bla();abc.bla();this.bla();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a //
+  .bla()
+
+abc //
+  .bla()
+
+this //
+  .bla()
+
+```

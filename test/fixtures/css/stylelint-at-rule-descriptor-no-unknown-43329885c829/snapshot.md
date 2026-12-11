@@ -33,3 +33,9 @@ Stylesheet[0,50]
 ```
 @font-feature-values foo{@styleset{bar:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-feature-values foo { @styleset { bar: 1; } }
+```

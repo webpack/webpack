@@ -33,3 +33,9 @@ input::placeholder,:fullscreen {
 ```
 :fullscreen,input::placeholder{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::placeholder,:fullscreen{color:red}
+```

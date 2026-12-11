@@ -31,3 +31,9 @@ a {
 ```
 a{width:2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc(sqrt(4)*1px)}
+```

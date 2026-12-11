@@ -59,3 +59,16 @@ warning[78,79]:newline-in-string warning[83,84]:newline-in-string warning[160,16
 "; }
 }}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      /* stylelint-disable string-no-newline */
+      .foo { content: "horse 
+"; }
+      /* stylelint-enable string-no-newline */
+      .foo { content: "horse 
+"; }
+    
+```

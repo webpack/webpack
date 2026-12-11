@@ -31,3 +31,9 @@ a::before {
 ```
 a:before{content:"BLOCK"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { content: "BLOCK"}
+```

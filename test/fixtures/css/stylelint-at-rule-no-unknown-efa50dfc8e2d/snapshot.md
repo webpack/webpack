@@ -44,3 +44,9 @@ Stylesheet[0,84]
 ```
 @supports(perspective:10px) or (-webkit-perspective:10px){font-size:10pt}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ( (perspective: 10px) or (-webkit-perspective: 10px) ) { font-size: 10pt }
+```

@@ -26,3 +26,10 @@ l: var a;
 ```
 l:var a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+l: var a;
+
+```

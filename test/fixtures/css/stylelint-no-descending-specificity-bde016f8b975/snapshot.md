@@ -39,3 +39,9 @@ Stylesheet[0,51]
 ```
 .burger,.menu:hover{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.menu:hover { color: red; } .burger { color: red; }
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{transition:background-color.6s ease-in-out 0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: background-color 0.6s ease-in-out 0; }
+```

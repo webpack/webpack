@@ -34,3 +34,9 @@ a {
 ```
 a{font-family:Times,Arial,fantasy}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Times", "Arial", fantasy; }
+```

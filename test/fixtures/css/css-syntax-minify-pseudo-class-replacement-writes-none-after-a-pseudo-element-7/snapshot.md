@@ -39,3 +39,9 @@ a::slotted(b):hover{color:red}
 ```
 a::slotted(b):hover{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::slotted(b):hover{color:red}
+```

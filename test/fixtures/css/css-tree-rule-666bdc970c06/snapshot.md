@@ -45,3 +45,12 @@ Stylesheet[0,144]
 ```
 .test{filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src="images/transparent-border.png",sizingMethod="scale");color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.test {
+    filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='images/transparent-border.png',sizingMethod='scale');
+    color:red
+}
+```

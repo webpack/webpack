@@ -44,3 +44,21 @@ Root[0,60]
 
 * hello6
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+* hello1
+
+* hello2
+
+
+* hello3
+
+* hello4
+
+
+* hello5
+
+* hello6
+```

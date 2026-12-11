@@ -43,3 +43,9 @@ a {
 ```
 a{@media (width>=960px){body{font-size:13em}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media (min-width: 960px) { body { font-size: 13em } } }
+```

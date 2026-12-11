@@ -43,3 +43,13 @@ export * as ns2 from "foo";
 ```
 import foo,{bar}from"foo";import*as ns from"foo";export{quux}from"foo";export*as ns2 from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import foo, { bar } from "foo" with {};
+import * as ns from "foo" with {};
+export { quux } from "foo" with {};
+export * as ns2 from "foo" with {};
+
+```

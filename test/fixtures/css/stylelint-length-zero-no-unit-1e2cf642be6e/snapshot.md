@@ -15,3 +15,9 @@ Stylesheet[0,63]
 ```
 error[63,63]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+padding: min(1vw, 0in) max(1vw, 0px) clamp(0em, 1vw, 10px) 0px;
+```

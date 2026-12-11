@@ -49,3 +49,9 @@ Stylesheet[0,53]
 ```
 .a{color:inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red}.a{color:rgb(1 2 3/.5)}.a{color:inherit}
+```

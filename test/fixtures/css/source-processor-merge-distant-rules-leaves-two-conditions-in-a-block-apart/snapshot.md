@@ -65,3 +65,9 @@ Stylesheet[0,78]
 ```
 @layer w{@media print{.b{margin:0}}.c{margin:1px}@media print{.d{margin:2px}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer w{@media print{.b{margin:0}}.c{margin:1px}@media print{.d{margin:2px}}}
+```

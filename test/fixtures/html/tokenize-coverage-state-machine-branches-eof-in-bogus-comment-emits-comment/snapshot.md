@@ -32,3 +32,9 @@ a<!x>
 ```
 a
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a<!x
+```

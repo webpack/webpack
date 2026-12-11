@@ -100,3 +100,28 @@ var b=2;if(b++===b)var c=1;console.log(1,b,c);function down(n){if(--n===1)return
 ```
 var a=1,b=2;if(b++===b)var c=a;console.log(a,b,c);function down(n){if(--n===1)return"one";return"other"}console.log(down(2),down(5));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// A `switch` of one case testing an update prints as an `if`, which
+// evaluates the update, then the test, as the `switch` does.
+var a = 1,
+	b = 2;
+switch (b++) {
+	case b:
+		var c = a;
+		var a;
+		break;
+}
+console.log(a, b, c);
+function down(n) {
+	switch (--n) {
+		case 1:
+			return "one";
+	}
+	return "other";
+}
+console.log(down(2), down(5));
+
+```

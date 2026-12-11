@@ -28,3 +28,12 @@ function test() {
 ```
 function test(){throw 1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function test() {
+  throw 1;
+}
+
+```

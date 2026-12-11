@@ -49,3 +49,9 @@ function f(){debugger;g()}
 ```
 function f(){debugger;g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { debugger; g() }
+```

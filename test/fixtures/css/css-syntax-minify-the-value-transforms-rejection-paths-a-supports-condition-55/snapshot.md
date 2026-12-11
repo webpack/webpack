@@ -51,3 +51,9 @@ Stylesheet[0,68]
 ```
 @supports(display:grid) or (not (display:flex)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display: grid) or ( not ( display: flex ) ){a{color:red}}
+```

@@ -21,3 +21,9 @@ Stylesheet[0,27]
 ```
 input::-moz-placeholder {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::-moz-placeholder { }
+```

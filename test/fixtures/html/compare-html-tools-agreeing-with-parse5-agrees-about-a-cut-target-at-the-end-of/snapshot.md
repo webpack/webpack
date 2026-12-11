@@ -32,3 +32,9 @@ warning[0,3]:expected-doctype-but-got-start-tag error[11,11]:eof-in-processing-i
 ```
 <p>a
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a</p><?x
+```

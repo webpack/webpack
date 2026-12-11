@@ -32,3 +32,15 @@ Document[0,89]
   </g>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg>
+  <g fill="red">
+    <rect fill="blue" />
+    <circle fill="blue" />
+  </g>
+</svg>
+
+```

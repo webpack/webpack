@@ -37,3 +37,9 @@ a() < b;
 ```
 a==b;c()!=d;a()<b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a==b;c()!=d;a()<b;
+```

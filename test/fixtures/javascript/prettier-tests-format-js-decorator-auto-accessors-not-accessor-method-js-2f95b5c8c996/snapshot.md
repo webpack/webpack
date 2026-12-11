@@ -30,3 +30,12 @@ class Foo {
 ```
 class Foo{accessor(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  accessor() {}
+}
+
+```

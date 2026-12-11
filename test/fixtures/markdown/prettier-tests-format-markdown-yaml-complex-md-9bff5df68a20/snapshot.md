@@ -54,3 +54,15 @@ Root[0,53]
 
 # something
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+- hello:    world
+-         123
+---
+
+# something
+
+```

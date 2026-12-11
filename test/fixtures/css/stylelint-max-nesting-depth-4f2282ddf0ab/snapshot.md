@@ -54,3 +54,9 @@ a {
 ```
 a{b{&:hover{&:focus{&:otherone{top:0}}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { &:hover { &:focus { &:otherone { top: 0; }}}}}
+```

@@ -26,3 +26,9 @@ Stylesheet[0,28]
 ```
 "a{background:url(\"a\u0001b.png\")}"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{background:url(\"a\u0001b.png\")}"
+```

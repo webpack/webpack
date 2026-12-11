@@ -29,3 +29,9 @@ a {
 ```
 a{font-size:var(--some-fs-BLOCK)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: var(--some-fs-BLOCK); }
+```

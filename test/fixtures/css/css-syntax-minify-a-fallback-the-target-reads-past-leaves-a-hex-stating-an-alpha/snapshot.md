@@ -39,3 +39,9 @@ a{color:red;color:light-dark(#0000,#000)}
 ```
 a{color:red;color:light-dark(#0000,#000)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;color:light-dark(transparent,#000)}
+```

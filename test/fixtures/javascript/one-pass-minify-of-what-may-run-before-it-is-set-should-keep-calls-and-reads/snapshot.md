@@ -46,3 +46,9 @@ function f(){var s=function(){};eval("s=g");s()}
 ```
 function f(){var s=function(){};eval("s=g"),s()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){/*#__NO_SIDE_EFFECTS__*/var s=function(){};eval("s=g");s()}
+```

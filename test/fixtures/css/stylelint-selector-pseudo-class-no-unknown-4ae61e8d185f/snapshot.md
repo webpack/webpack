@@ -19,3 +19,9 @@ Stylesheet[0,16]
 ```
 :has-slotted {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:has-slotted { }
+```

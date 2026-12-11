@@ -30,3 +30,9 @@ f(a, async(1, 2), b);
 ```
 f(a,async(1,2),b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(a, async(1, 2), b)
+```

@@ -36,3 +36,10 @@ a {
 ```
 a{font-weight:bolder}@font-face{font-weight:100 200}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-weight: bolder; }
+@font-face { font-weight: 100 200; }
+```

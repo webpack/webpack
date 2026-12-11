@@ -41,3 +41,9 @@ a {
 ```
 a{padding:calc(1px + 1em)0 0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{padding-top:calc(1px + 1em);padding-right:0;padding-bottom:0;padding-left:0}
+```

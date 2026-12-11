@@ -29,3 +29,9 @@ var a;
 ```
 export{a as"😀"};var a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { a as '\uD83D\uDE00' }; var a;
+```

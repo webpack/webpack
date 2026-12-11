@@ -63,3 +63,16 @@ Document[0,267]
     <rect style="fill:url(#fill); stroke: url(#stroke)" x="10" y="10" width="100" height="100"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="fill"/>
+        <linearGradient id="stroke"/>
+    </defs>
+    <rect style="fill:url(#fill); stroke: url(#stroke)" x="10" y="10" width="100" height="100"/>
+</svg>
+
+```

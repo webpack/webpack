@@ -39,3 +39,16 @@ Stylesheet[0,115]
 ```
 .foo{padding :  1px 2px calc(5px + 6px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+	/* a comment */
+	padding : /* a comment */
+	  /* a comment */
+	1px 2px
+	/* a comment */
+	calc(5px + 6px);
+}
+```

@@ -27,3 +27,11 @@ foo;
 ```
 export default function(){}foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default function () {}
+(foo);
+
+```

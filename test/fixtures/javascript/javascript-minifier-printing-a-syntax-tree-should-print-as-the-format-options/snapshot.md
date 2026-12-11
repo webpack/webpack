@@ -40,3 +40,9 @@ a();b();
 ```
 /* keep */a();b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* keep */ a(); /* drop */ b()
+```

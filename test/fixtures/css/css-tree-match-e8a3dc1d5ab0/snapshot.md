@@ -28,3 +28,9 @@ a {
 ```
 a{p:pow(1%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:pow(1%)}
+```

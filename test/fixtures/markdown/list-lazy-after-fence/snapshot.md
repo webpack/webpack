@@ -27,3 +27,12 @@ outside
 ```
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+- ```
+outside
+```
+
+````

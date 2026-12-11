@@ -34,3 +34,9 @@ Stylesheet[0,48]
 ```
 :before:after:first-letter:first-line{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:BEFORE:AFTER:FIRST-LETTER:FIRST-LINE{color:red}
+```

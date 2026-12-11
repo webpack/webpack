@@ -31,3 +31,9 @@ a {
 ```
 a{font-variant-caps:small-caps;font-variant:normal}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-variant-caps: small-caps; font-variant: normal; }
+```

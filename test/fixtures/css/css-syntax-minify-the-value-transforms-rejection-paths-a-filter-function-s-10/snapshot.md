@@ -29,3 +29,9 @@ a {
 ```
 a{filter:grayscale(var(--x))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:grayscale(var(--x))}
+```

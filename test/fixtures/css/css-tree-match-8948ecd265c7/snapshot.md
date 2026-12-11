@@ -32,3 +32,9 @@ a {
 ```
 a{p:-webkit-calc(1deg + 1grad)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-webkit-calc(1deg + 1grad)}
+```

@@ -38,3 +38,14 @@ Stylesheet[0,77]
 ```
 @media (width>=0px){a{color:pink}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+			/* comment */ @media
+			(min-width: 0px) {
+				a { color: pink; }
+			}
+		
+```

@@ -53,3 +53,9 @@ function f(){d();function c(){x()}function d(){c()}}
 ```
 function f(){x()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){d();function c(){x()}function d(){c()}}
+```

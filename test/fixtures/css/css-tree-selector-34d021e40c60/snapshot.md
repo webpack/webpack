@@ -30,3 +30,9 @@ Stylesheet[0,34]
 ```
 :nth-last-of-type(odd){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:Nth-Last-Of-Type(2n+1){color:red}
+```

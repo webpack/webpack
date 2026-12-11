@@ -55,3 +55,9 @@ function f(b){return[!(0||(a=b))?c:d,!(0||(x(),b)())?c:d]}
 ```
 function f(b){return[(a=b)?d:c,(x(),b)()?d:c]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b){return[!(0||(a=b))?c:d,!(0||(x(),b)())?c:d]}
+```

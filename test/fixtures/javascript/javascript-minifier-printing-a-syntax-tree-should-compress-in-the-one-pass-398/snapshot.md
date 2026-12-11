@@ -50,3 +50,9 @@ function f(){g();{h();k()}m()}
 ```
 function f(){g(),h(),k(),m()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){g();{h();k()}m()}
+```

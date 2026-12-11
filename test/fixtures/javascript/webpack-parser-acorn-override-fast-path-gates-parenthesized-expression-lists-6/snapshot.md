@@ -30,3 +30,9 @@ Program[0,33] sourceType="module"
 ```
 ({first=value})=>first;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ first = (value) }) => (first);
+```

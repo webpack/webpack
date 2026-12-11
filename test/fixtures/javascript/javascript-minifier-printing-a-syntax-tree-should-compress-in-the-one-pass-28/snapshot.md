@@ -81,3 +81,9 @@ g(typeof a!=="undefined","undefined"==typeof b,typeof d!="object");do{e()}while(
 ```
 g(typeof a<"u",typeof b>"u","object"!=typeof d);do{e()}while(a);function f(e){return new Set(e)}function k(){return(new X)()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+g(typeof a !== "undefined", "undefined" == typeof b, typeof d != "object"); do e(); while (a); function f(e){ let o = new Set(e); return o } function k(){ let o = new X; return o() }
+```

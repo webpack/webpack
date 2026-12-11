@@ -66,3 +66,9 @@ g > .b {
 ```
 g>.b{fill:#0000ff80}@media (width>=0px){.e{fill:red}}.p{user-select:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+g > .b { fill: rgba(0,0,255,0.5) } @media (min-width: 0px) { .e { fill: red } } .p { user-select: none }
+```

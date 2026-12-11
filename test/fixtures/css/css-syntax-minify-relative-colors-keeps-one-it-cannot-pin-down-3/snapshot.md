@@ -41,3 +41,9 @@ a {
 ```
 a{color:lch(from #6a5acd calc(l*1.1) c h)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:lch(from slateblue calc(l * 1.1) c h)}
+```

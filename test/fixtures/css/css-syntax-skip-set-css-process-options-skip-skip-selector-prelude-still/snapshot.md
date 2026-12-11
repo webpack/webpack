@@ -35,3 +35,9 @@ Stylesheet[0,25]
 ```
 Url[3,13] value="p.png"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:x(url(p.png)){color:red}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{cursor:-webkit-grab}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { cursor: -webkit-grab; }
+```

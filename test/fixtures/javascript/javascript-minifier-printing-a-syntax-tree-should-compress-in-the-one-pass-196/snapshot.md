@@ -42,3 +42,9 @@ function f(){var x=1;if(x)g()}
 ```
 function f(){g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var x=(1);if(x)g()}
+```

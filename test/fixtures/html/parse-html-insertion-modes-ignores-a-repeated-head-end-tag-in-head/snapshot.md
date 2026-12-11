@@ -32,3 +32,9 @@ warning[27,33]:two-heads-are-not-better-than-one
 ```
 <!doctype html><meta></head></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><HTML><META><HEAD></HEAD></HTML>
+```

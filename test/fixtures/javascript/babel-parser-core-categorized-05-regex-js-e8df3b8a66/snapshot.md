@@ -31,3 +31,10 @@ function foo() {}
 ```
 test();function foo(){}/42/i;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+test(); function foo() {} /42/i
+
+```

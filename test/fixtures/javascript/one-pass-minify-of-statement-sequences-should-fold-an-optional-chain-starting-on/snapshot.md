@@ -102,3 +102,9 @@ var n=0;function f(){n++;return 1}console.log(null?.[f()],(void 0)?.a.b(f()),(nu
 ```
 var n=0;function f(){return n++,1}console.log(void 0,void 0,void 0,typeof void 0,void 0),console.log(n);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var n=0;function f(){n++;return 1}console.log(null?.[f()],(void 0)?.a.b(f()),(null?.a)?.b,typeof null?.a,(1,null)?.a);null?.[f()];console.log(n)
+```

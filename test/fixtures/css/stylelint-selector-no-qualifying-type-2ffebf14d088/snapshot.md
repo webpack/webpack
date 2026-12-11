@@ -22,3 +22,9 @@ Stylesheet[0,17]
 ```
 ul.list:hover {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ul.list:hover { }
+```

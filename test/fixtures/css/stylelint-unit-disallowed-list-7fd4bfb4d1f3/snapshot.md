@@ -23,3 +23,9 @@ Stylesheet[0,56]
 ```
 @media (width: 960px) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width: 960px) { /* body { font-size: 13em } */ }
+```

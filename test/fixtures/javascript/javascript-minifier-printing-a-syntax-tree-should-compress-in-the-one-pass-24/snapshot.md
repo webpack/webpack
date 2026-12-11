@@ -112,3 +112,9 @@ function f(){var a=g(),b=1,c=h(),d=k();var e=function(){}.call(),o={x:1}.x,q=m()
 ```
 function f(){g(),h();var n=k();(function(){}).call(),m();return 1+n}function u(){g(),h();return[1,function(){return 2}]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = g(), b = 1, c = h(), d = k(); var e = function(){}.call(), o = {x: 1}.x, q = m(); return b + d } function u(){ let x = g(); var y = h(); var z = 1, w = 2; function k(){ return w } return [z, k] }
+```

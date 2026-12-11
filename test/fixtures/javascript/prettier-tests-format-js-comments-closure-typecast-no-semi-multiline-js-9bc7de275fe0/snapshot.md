@@ -23,3 +23,14 @@ Program[0,62] sourceType="module"
 ```
 foo.bar.forEach(doStuff);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+@type {{
+  bar: string[]
+}}
+*/ (foo).bar.forEach(doStuff)
+
+```

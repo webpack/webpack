@@ -20,3 +20,10 @@ Program[0,18] sourceType="module"
 ```
 markdown`# hello`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+markdown`# hello`
+
+```

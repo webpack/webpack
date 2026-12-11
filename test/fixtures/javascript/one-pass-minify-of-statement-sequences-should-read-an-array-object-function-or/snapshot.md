@@ -83,3 +83,9 @@ function x(){console.log("x");return 7}console.log([1]&&2,[]&&x(),/a/||x(),[x()]
 ```
 function x(){return console.log("x"),7}console.log(2,x(),/a/,[x()]&&3,4,[],5);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function x(){console.log("x");return 7}console.log([1]&&2,[]&&x(),/a/||x(),[x()]&&3,(()=>1)&&4,[]||x(),{}&&5)
+```

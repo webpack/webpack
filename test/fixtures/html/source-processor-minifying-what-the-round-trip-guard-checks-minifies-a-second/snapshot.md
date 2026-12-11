@@ -43,3 +43,10 @@ warning[0,18]:expected-doctype-but-got-start-tag warning[23,41]:unexpected-start
 ```
 <form action=/a><p>xy</form>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form action="/a">
+<p>x<form action="/b">y
+```

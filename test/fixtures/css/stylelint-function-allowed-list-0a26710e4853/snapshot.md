@@ -38,3 +38,9 @@ a {
 ```
 a{background:red,-moz-linear-gradient(45deg,blue,red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: red, -moz-linear-gradient(45deg, blue, red); }
+```

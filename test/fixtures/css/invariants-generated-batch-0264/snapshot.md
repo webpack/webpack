@@ -54,3 +54,11 @@ Stylesheet[0,97]
 ```
 :root{--v-264:70}.x264{color:#091b3f;border-radius:3px;margin:4px;padding:12px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root{--v-264:70;}
+.x264{margin:4px;padding:calc(6px * 2);border-radius:3px;color:rgb(9 27 63);}
+
+```

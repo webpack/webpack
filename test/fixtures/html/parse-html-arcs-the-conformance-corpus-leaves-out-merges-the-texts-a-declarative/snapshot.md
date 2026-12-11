@@ -37,3 +37,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[53,57]:adoption-agency-1
 ```
 <b></b><div><template shadowrootmode=open></template><b>ab</b></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<b><div>a<template shadowrootmode="open"></template>b</b>
+```

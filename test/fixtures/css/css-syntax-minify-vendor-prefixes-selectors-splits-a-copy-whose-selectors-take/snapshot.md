@@ -39,3 +39,9 @@ input::placeholder,:fullscreen {
 ```
 input::-webkit-input-placeholder{color:red}:-webkit-full-screen{color:red}:fullscreen,input::placeholder{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::placeholder,:fullscreen{color:red}
+```

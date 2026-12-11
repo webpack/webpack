@@ -101,3 +101,9 @@ Stylesheet[0,166]
 ```
 @media print{.a{color:red}.a,.b{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{.a{color:red}.b{color:blue}}@media print{.a{color:blue}.b{color:blue}}@media print{.a{color:red}.b{color:blue}}@media print{.a{color:blue}.b{color:blue}}
+```

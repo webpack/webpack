@@ -39,3 +39,11 @@ a {
 ```
 a{x:1}b{y:blue}/*! k */c{z:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1}
+b{y:blue}
+/*! k */c{z:blue}
+```

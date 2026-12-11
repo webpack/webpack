@@ -39,3 +39,9 @@ Stylesheet[0,73]
 ```
 @import url(a.css) layer(base) tv;@import url(a.css) layer(base) tv;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("a.css") layer(base) tv; @import url("a.css") layer(base) tv;
+```

@@ -29,3 +29,12 @@ import { a, b } from "./a";
 ```
 import{a,b}from"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import {
+	a, // c
+	b
+} from "./a";
+```

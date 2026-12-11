@@ -33,3 +33,9 @@ require("./b");
 ```
 require(`./${x}`);require("./b");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+require(`./${x}`); require('./b');
+```

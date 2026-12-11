@@ -64,3 +64,19 @@ obj.a?.[true];
 ```
 obj?.[expr];obj?.[expr]?.[other];obj?.[true];obj?.[true]?.[true];obj.a?.[expr];obj.a?.[true];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+obj?.[expr]
+
+obj?.[expr]?.[other]
+
+obj?.[true]
+
+obj?.[true]?.[true]
+
+obj.a?.[expr]
+
+obj.a?.[true]
+```

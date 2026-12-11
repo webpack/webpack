@@ -40,3 +40,9 @@ a{--v:1;color:var(--v);display:block}
 ```
 a{--v:1;color:var(--v);display:block}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:block;--v:1;color:var(--v)}
+```

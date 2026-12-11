@@ -31,3 +31,9 @@ p {
 ```
 p{content:"foo";content:"bar"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { content: "foo"; content: "bar"; }
+```

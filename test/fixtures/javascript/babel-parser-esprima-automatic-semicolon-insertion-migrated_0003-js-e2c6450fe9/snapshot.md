@@ -34,3 +34,11 @@ Program[0,25] sourceType="module"
 ```
 {var x=14,y=3;z}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ var x = 14, y = 3
+z; }
+
+```

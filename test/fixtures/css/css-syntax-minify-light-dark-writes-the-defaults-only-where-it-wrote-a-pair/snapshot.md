@@ -33,3 +33,9 @@ html{color-scheme:dark}
 ```
 html{color-scheme:dark}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+html{color-scheme:dark}
+```

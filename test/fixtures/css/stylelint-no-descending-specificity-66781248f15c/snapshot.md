@@ -53,3 +53,9 @@ a {
 ```
 a{.foo.bar &{color:red}}b{.foo &{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { .foo.bar & { color: red; } } b { .foo & { color: red; } }
+```

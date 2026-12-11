@@ -37,3 +37,9 @@ warning[0,27]:expected-doctype-but-got-start-tag warning[69,70]:unexpected-null-
 ```
 <meta charset=iso-8859-1><p title=a>café</p><script>var a = "�"</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<meta charset=\"iso-8859-1\">\n<p   title=\"a\" >café</p><script>var a = \"\u0000\"</script>"
+```

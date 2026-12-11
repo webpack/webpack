@@ -36,3 +36,9 @@ Program[0,38] sourceType="module"
 ```
 (function(){var async;async=10});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function() { var async; async = 10 })
+```

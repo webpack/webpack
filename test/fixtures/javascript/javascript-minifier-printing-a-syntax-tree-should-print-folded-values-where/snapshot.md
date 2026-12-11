@@ -37,3 +37,9 @@ var a=1;a.toLocaleString();
 ```
 1..toLocaleString();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 1; a.toLocaleString();
+```

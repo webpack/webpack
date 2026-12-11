@@ -37,3 +37,9 @@ function f(){var a=g()}
 ```
 function f(){g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = /*#__PURE__*/ g(); }
+```

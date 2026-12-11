@@ -33,3 +33,9 @@ Stylesheet[0,47]
 ```
 @media (width = 1px) {}@media (width = 2px) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width = 1px) {} @media (width = 2px) {}
+```

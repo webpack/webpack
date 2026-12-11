@@ -26,3 +26,9 @@ warning[7,8]:absence-of-digits-in-numeric-character-reference warning[0,8]:expec
 ```
 <a a=&#></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a a=&#>
+```

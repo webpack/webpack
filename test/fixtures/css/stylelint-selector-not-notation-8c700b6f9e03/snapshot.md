@@ -32,3 +32,9 @@ Stylesheet[0,34]
 ```
 :not(.foo ,:hover):not(a,div) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not( .foo ,:hover ):not(a,div) {}
+```

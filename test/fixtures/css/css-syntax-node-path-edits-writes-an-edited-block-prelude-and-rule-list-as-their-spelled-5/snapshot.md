@@ -28,3 +28,9 @@ a {
 ```
 a{--y:{blue
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--y:{blue
+```

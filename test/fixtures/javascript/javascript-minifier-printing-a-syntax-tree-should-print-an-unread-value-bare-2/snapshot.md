@@ -65,3 +65,9 @@ typeof i.j === k;
 ```
 a(),b,f(),c(),x,g(),h(),d,e(),y,i.j,k;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+!a()===b;f(),void c()===x,g();h(),!(d,e())===y;typeof i.j===k;
+```

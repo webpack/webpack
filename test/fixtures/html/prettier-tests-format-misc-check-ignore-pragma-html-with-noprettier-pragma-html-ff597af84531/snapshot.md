@@ -37,3 +37,13 @@ warning[22,40]:expected-doctype-but-got-start-tag
 <div>  ABC             </div>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- @noprettier -->
+
+<div
+            >  ABC             </div>
+
+```

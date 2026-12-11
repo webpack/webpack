@@ -63,3 +63,9 @@ Stylesheet[0,83]
 ```
 .a:not(.b) .c:matches(.d,.e) .f:unknown(.g,.h){color:red}.a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:not(.b) .c:matches(.d, .e) .f:unknown(.g, .h) { color: red; } .a { color: red; }
+```

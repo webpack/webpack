@@ -39,3 +39,9 @@ a {
 ```
 a{@my_at_rule print{b{top:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @my_at_rule print { b { top: 0; }}}
+```

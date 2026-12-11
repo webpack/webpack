@@ -25,3 +25,10 @@ import * as foo from "foo";
 ```
 import*as foo from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import * as foo from "foo";
+
+```

@@ -19,3 +19,9 @@ Program[0,26] sourceType="module"
 ```
 import(`./aAB\n`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`./a\x41\u{42}\n`);
+```

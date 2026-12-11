@@ -51,3 +51,9 @@ Stylesheet[0,91]
 ```
 ::placeholder{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::-webkit-input-placeholder{color:red}::-moz-placeholder{color:red}::placeholder{color:red}
+```

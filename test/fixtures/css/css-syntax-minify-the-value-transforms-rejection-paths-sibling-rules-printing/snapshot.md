@@ -39,3 +39,9 @@ Stylesheet[0,41]
 ```
 :local(.x){color:red;margin:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:local(.x){color:red}:local(.x){margin:0}
+```

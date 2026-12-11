@@ -32,3 +32,9 @@ warning[0,28]:expected-doctype-but-got-start-tag warning[28,28]:expected-closing
 ```
 <div translate=ZzCustomZz></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div translate="ZzCustomZz">
+```

@@ -34,3 +34,9 @@ f();g();
 ```
 f();/*! late */g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(); /*! late */ g();
+```

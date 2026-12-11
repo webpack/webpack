@@ -28,3 +28,9 @@ a {
 ```
 a{transform:rotate(45deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:rotateZ(45deg)}
+```

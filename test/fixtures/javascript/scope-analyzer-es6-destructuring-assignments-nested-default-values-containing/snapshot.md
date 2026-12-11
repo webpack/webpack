@@ -42,3 +42,13 @@ Program[0,75] sourceType="module"
 ```
 (function(){var[a,b,[c,d=e]=f]=array})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					var [a, b, [c, d = e] = f ] = array;
+				}());
+			
+```

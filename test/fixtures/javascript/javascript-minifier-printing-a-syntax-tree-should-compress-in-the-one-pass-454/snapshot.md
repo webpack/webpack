@@ -51,3 +51,9 @@ function f(){switch(d){case 1:x();break;case 2:y()}}
 ```
 function f(){switch(d){case 1:x();break;case 2:y()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(d){case 1:x();break;case 2:y()}}
+```

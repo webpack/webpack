@@ -84,3 +84,14 @@ var result=[];var named=function foo(){result.push(foo)};[0,1].map(()=>named());
 ```
 var result=[],named=function foo(){result.push(foo)};[0,1].map(()=>named()),[0,1].map(()=>function(){result.push(1)}());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var result = [];
+var named = function foo() { result.push(foo); };
+[0, 1].map(() => named());
+var bare = function () { result.push(1); };
+[0, 1].map(() => bare());
+
+```

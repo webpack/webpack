@@ -32,3 +32,18 @@ slug: home
 
 Hello world!
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---yaml
+  
+title: Hello
+slug: home
+
+...
+
+Hello world!
+
+
+```

@@ -95,11 +95,20 @@ Program[0,337] sourceType="module"
 ```
 var log = [];
 function step(name) {
-log.push(name);
-return name;
+  log.push(name);
+  return name;
 }
-var o = {a: 1};
-log.push(delete (step("binary") + 1), delete !step("unary"), delete (step("conditional") ? 1 : 2), delete step("call"), delete new Object(step("new")), delete (step("left") && step("right")), delete o.a, "a" in o);
+var o = { a: 1 };
+log.push(
+  delete (step("binary") + 1),
+  delete !step("unary"),
+  delete (step("conditional") ? 1 : 2),
+  delete step("call"),
+  delete new Object(step("new")),
+  delete (step("left") && step("right")),
+  delete o.a,
+  "a" in o
+);
 console.log(log.join());
 ```
 
@@ -119,4 +128,27 @@ var log=[];function step(name){return log.push(name),name}var o={a:1};log.push((
 
 ```
 var log=[];function step(name){return log.push(name),name}var o={a:1};log.push((step(`binary`)+1,!0),(step(`unary`),!0),(step(`conditional`),!0),(step(`call`),!0),(step(`new`),!0),(step(`left`)&&step(`right`),!0),delete o.a,`a`in o),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function step(name) {
+	log.push(name);
+	return name;
+}
+var o = { a: 1 };
+log.push(
+	delete (step("binary") + 1),
+	delete !step("unary"),
+	delete (step("conditional") ? 1 : 2),
+	delete step("call"),
+	delete new Object(step("new")),
+	delete (step("left") && step("right")),
+	delete o.a,
+	"a" in o
+);
+console.log(log.join());
+
 ```

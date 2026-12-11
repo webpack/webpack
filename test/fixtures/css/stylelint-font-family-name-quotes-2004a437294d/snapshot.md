@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:snake_case}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: 'snake_case'; }
+```

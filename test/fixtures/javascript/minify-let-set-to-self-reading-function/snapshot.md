@@ -58,3 +58,15 @@ function selfReader(){let reader;reader=()=>reader;console.log(reader()===reader
 ```
 function selfReader(){let reader=()=>reader;console.log(reader()===reader,reader.name)}selfReader();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function selfReader() {
+	let reader;
+	reader = () => reader;
+	console.log(reader() === reader, reader.name);
+}
+selfReader();
+
+```

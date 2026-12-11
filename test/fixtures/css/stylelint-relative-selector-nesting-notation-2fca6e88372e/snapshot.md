@@ -33,3 +33,9 @@ a {
   & .foo, & .baz {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { & .foo, /* bar */ & .baz {} }
+```

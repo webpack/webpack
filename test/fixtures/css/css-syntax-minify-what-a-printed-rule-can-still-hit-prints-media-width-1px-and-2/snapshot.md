@@ -42,3 +42,9 @@ Stylesheet[0,42]
 ```
 @media (1px<width<2px){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>1px) and (width<2px){a{b:c}}
+```

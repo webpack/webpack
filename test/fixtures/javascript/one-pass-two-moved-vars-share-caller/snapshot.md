@@ -119,3 +119,25 @@ function f(){var q=String(Math.random()<2);console.log(q,q)}function h(){var r=S
 ```
 function o(r){var o=String(Math.random()<2);console.log(o,o);var n=String(Math.random()>2);console.log(n,n),console.log(r,r);return r}console.log(o("A")),console.log(o("B"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+	var q = String(Math.random() < 2);
+	console.log(q, q);
+}
+function h() {
+	var r = String(Math.random() > 2);
+	console.log(r, r);
+}
+function g(a) {
+	f();
+	h();
+	console.log(a, a);
+	return a;
+}
+console.log(g("A"));
+console.log(g("B"));
+
+```

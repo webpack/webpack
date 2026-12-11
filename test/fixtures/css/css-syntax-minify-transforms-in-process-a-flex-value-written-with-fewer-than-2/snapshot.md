@@ -29,3 +29,9 @@ a {
 ```
 a{flex:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex:1 1}
+```

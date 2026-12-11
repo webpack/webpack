@@ -40,3 +40,9 @@ Stylesheet[0,40]
 ```
 :is(h1){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:--h{color:red}@custom-selector :--h h1;
+```

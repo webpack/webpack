@@ -37,3 +37,13 @@ Stylesheet[0,48]
 ```
 @scope(.foo){@media all{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.foo) {
+	@media all {
+		color: red;
+	}
+}
+```

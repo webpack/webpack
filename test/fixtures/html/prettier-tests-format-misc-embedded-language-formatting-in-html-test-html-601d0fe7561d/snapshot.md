@@ -37,3 +37,14 @@ Document[0,79]
 ```
 <!doctype html><head><style>a {}</style><script>1  + 2</script></head>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<head>
+  <style>a {}</style>
+  <script>1  + 2</script>
+</head>
+
+```

@@ -30,3 +30,9 @@ a {
 ```
 a{text-decoration:underline red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline;text-decoration-color:red}
+```

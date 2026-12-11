@@ -35,3 +35,9 @@ Stylesheet[0,20]
 ```
 @atrule x y{s{p:v}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule x y {s{p:v}}
+```

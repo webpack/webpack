@@ -28,3 +28,9 @@ function f({ [x]: y }) {}
 ```
 function f({[x]:y}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f({[x]: y}) {}
+```

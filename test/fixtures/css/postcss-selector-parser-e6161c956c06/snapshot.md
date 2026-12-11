@@ -31,3 +31,9 @@ Stylesheet[0,36]
 ```
 .bar{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.bar /* comment 3 */){color:red}
+```

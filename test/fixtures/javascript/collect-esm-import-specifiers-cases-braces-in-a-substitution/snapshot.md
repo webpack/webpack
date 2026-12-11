@@ -37,3 +37,9 @@ import "./a";
 ```
 const s=`x${{a:()=>1}}y import("./nope")`;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = `x${{ a: () => { return 1; } }}y import("./nope")`; import "./a";
+```

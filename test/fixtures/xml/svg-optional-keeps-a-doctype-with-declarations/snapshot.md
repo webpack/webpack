@@ -31,3 +31,11 @@ Document[0,93]
 ```
 <!DOCTYPE svg [<!ENTITY name "value">]><svg xmlns="http://www.w3.org/2000/svg">value</svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE svg [<!ENTITY name "value">]>
+<svg xmlns="http://www.w3.org/2000/svg">&name;</svg>
+
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{rotate:45deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{rotate:45deg}
+```

@@ -30,3 +30,9 @@ foo, bar {
   & > foo {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo, bar { & > foo {} }
+```

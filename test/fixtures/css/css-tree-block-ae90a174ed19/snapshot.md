@@ -30,3 +30,9 @@ a {
 ```
 a{p0:v0;p1:v1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{/*test*/p0:v0/*test*/;/*test*/p1:v1/*test*/}
+```

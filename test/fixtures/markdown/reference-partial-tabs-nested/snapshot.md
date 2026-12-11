@@ -24,3 +24,14 @@ Root[0,37]
 >   bar
 >   ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+> -		foo
+>
+>   ```js
+>   bar
+>   ```
+
+````

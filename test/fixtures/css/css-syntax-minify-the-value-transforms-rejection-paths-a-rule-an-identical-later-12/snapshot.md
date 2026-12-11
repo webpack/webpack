@@ -39,3 +39,9 @@ Stylesheet[0,40]
 ```
 @layer{a{color:red}}@layer{a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer{a{color:red}}@layer{a{color:red}}
+```

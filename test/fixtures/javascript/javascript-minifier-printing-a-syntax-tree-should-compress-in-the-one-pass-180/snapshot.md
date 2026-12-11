@@ -45,3 +45,9 @@ function f(a){var b=function(){};b.x=a}
 ```
 function f(n){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var b=function(){};b.x=a}
+```

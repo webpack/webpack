@@ -47,3 +47,9 @@ function f(){a:{g();break a}h()}
 ```
 function f(){g(),h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){a:{g();break a}h()}
+```

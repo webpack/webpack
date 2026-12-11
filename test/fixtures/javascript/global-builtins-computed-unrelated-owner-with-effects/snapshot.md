@@ -70,3 +70,10 @@ console.log(Math.abs(-1));
 ```
 globalThis.holder={};function key(){console.log("key");return"holder"}globalThis[key()].abs=function(){return 99};console.log(Math.abs(-1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.holder = {}; function key() { console.log('key'); return 'holder'; } globalThis[key()].abs = function () { return 99; }; console.log(Math.abs(-1));
+
+```

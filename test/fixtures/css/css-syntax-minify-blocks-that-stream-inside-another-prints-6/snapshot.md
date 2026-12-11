@@ -73,3 +73,12 @@ length 70739, sha256 7b688a71b3be0d02
 …
 6{color:red;margin:1997px}.c1997>d1997{color:red;margin:1998px}.c1998>d1998{color:red;margin:1999px}.c1999>d1999{color:red;margin:2000px}::-moz-placeholder{x:1}::-moz-selection{y:1}::placeholder{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 70739, sha256 7b688a71b3be0d02
+.p{.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;margin:6px}.c6>d6{color:red;margin:7px}.
+…
+6{color:red;margin:1997px}.c1997>d1997{color:red;margin:1998px}.c1998>d1998{color:red;margin:1999px}.c1999>d1999{color:red;margin:2000px}::-moz-placeholder{x:1}::-moz-selection{y:1}::placeholder{x:1}}
+```

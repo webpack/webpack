@@ -27,3 +27,9 @@ Stylesheet[0,25]
 ```
 #\.fake\-class{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#\.fake\-class{color:red}
+```

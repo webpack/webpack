@@ -42,3 +42,9 @@ Stylesheet[0,62]
 ```
 @keyframes k{0%{padding:env(safe-area-inset-top)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{padding:1px;padding:env(safe-area-inset-top)}}
+```

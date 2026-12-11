@@ -48,3 +48,9 @@ function f(){switch(foo){case 1:baz();break}h()}
 ```
 function f(){foo===1&&baz(),h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(foo){case 1:baz();break;}h()}
+```

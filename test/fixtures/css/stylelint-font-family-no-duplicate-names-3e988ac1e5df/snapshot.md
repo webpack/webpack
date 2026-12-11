@@ -34,3 +34,9 @@ pre {
 ```
 pre{font-family:monospace,Roberto Mono,monospace}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+pre { font-family: monospace, "Roberto Mono", monospace}
+```

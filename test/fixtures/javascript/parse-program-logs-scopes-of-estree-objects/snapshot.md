@@ -94,3 +94,18 @@ switch (m) {
 ```
 {a}{let b;b}function f(c,d){return c+d}(function g(h){return h});(async function(){});(async function i(){});async j=>j;({k:1,l:l});switch(m){case 1:let n}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ a; }
+{ let b; b; }
+function f(c, d) { return c + d; }
+(function g(h) { return h; });
+(async function () {});
+(async function i() {});
+(async j => j);
+({ k: 1, l });
+switch (m) { case 1: let n; }
+
+```

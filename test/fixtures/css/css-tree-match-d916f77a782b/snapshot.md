@@ -28,3 +28,9 @@ a {
 ```
 a{p:attr(foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:attr(foo)}
+```

@@ -94,3 +94,9 @@ Stylesheet[0,16]
 ```
 .a{width:.5px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{width:0.50px}
+```

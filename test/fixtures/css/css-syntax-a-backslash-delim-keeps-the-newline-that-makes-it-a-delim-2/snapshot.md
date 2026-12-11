@@ -27,3 +27,10 @@ warning[8,9]:invalid-escape
 @foo bar \
 ;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@foo bar\
+
+```

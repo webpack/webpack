@@ -31,3 +31,9 @@ a {
 ```
 a{top:6vh}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(2vh*3); }
+```

@@ -30,3 +30,9 @@ Stylesheet[0,49]
 ```
 @viewport{min-width:640px;max-width:800px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@viewport { min-width: 640px; max-width: 800px; }
+```

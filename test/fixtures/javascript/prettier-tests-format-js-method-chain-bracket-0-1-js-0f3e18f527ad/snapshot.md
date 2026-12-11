@@ -41,3 +41,11 @@ const thingamabobMetaAlias =
 ```
 const thingamabobMetaAlias=path.scope.getProgramParent().path.get("body")[0].node;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const thingamabobMetaAlias =
+path.scope.getProgramParent().path.get("body")[0].node;
+
+```

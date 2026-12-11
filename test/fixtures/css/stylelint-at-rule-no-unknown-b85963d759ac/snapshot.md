@@ -34,3 +34,9 @@ Stylesheet[0,88]
 ```
 @font-face{font-family:MyHelvetica;src:local("Helvetica"),url(MgOpenModern.ttf)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-family: MyHelvetica; src: local("Helvetica"), url(MgOpenModern.ttf); }
+```

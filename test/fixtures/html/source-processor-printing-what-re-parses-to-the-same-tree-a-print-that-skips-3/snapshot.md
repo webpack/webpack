@@ -50,3 +50,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[3,7]:non-void-html-eleme
 ```
 Document[0,11] Element(a)[0,11] Element(b)[3,7] /Element /Element /Document
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a><b/></a>
+```

@@ -31,3 +31,9 @@ Stylesheet[0,22]
 ```
 :where(,.b){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:where(,.b){color:red}
+```

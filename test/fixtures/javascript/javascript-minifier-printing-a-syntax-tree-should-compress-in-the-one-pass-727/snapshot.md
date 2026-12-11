@@ -495,3 +495,26 @@ function a(){var{x:r}={x:1,y:2};return r}function b(){let{p:r}={p:1};return r}fu
 ```
 function a(){var{x:r,y:n}={x:1,y:2};return r}function b(){let{p:r,q:n=1,r:t=function(){}}={p:1};return r}function c(r){var{x:n,y:t}=r;return n}function d(){var{x:r,y:n,...t}={x:1,y:2};return[r,t]}function e(){var{[k()]:r,y:n}={y:1};return n}function f(){var{x:r,y:n}={get y(){return g()},x:1};return r}function h(){var{x:r,y:n=g()}={x:1};return r}function i(){var{x:r,y:n}={__proto__:o,x:1};return r}function j(){var{x:r,/*! keep */y:n}={x:1};return r}function m(){var{x:r,y:{z:n,w:t}}={x:1,y:{z:2}};return[r,n]}function n(){var{x:r,y:n}={x:1,...s,[k]:2};return r}function p(){var{x:r,y:{z:n,w:t}}={x:1,y:{z:2},...s};return[r,n]}function q(){var{[s]:r,y:n}={y:1};return n}function r(){var{[s]:{a:r,b:n}}={s:{a:1}};return r}function t(){var{__proto__:{a:r,b:n}}={};return r}function u(){var{y:{z:r,w:n}}={y:{z:2},x:1};return r}function v(){var{q:{a:r,b:n}}={x:1};return r}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { var { x: l, y } = { x: 1, y: 2 }; return l; }
+function b() { let { p, q = 1, r = function () {} } = { p: 1 }; return p; }
+function c(o) { var { x, y } = o; return x; }
+function d() { var { x, y, ...r } = { x: 1, y: 2 }; return [x, r]; }
+function e() { var { [k()]: x, y } = { y: 1 }; return y; }
+function f() { var { x, y } = { get y() { return g(); }, x: 1 }; return x; }
+function h() { var { x, y = g() } = { x: 1 }; return x; }
+function i() { var { x, y } = { __proto__: o, x: 1 }; return x; }
+function j() { var { x, /*! keep */ y } = { x: 1 }; return x; }
+function m() { var { x, y: { z, w } } = { x: 1, y: { z: 2 } }; return [x, z]; }
+function n() { var { x, y } = { x: 1, ...s, [k]: 2 }; return x; }
+function p() { var { x, y: { z, w } } = { x: 1, y: { z: 2 }, ...s }; return [x, z]; }
+function q() { var { [s]: x, y } = { y: 1 }; return y; }
+function r() { var { [s]: { a, b } } = { s: { a: 1 } }; return a; }
+function t() { var { __proto__: { a, b } } = {}; return a; }
+function u() { var { y: { z, w } } = { y: { z: 2 }, x: 1 }; return z; }
+function v() { var { q: { a, b } } = { x: 1 }; return a; }
+
+```

@@ -33,3 +33,9 @@ warning[41,51]:unexpected-end-tag warning[51,51]:expected-closing-tag-but-got-eo
 ```
 <!doctype html><table><caption></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><table><caption></caption></caption>
+```

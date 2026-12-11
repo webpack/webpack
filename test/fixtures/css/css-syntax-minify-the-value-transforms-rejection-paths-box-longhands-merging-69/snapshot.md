@@ -36,3 +36,9 @@ a {
 ```
 a{animation:x 1s 2 3;animation-iteration-count:4}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s 2 3;animation-iteration-count:4}
+```

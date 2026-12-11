@@ -36,3 +36,9 @@ a{overflow:hidden;overflow-x:sideways}
 ```
 a{overflow:hidden;overflow-x:sideways}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow:hidden;overflow-x:sideways}
+```

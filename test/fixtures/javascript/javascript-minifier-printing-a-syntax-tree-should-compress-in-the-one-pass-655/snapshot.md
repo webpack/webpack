@@ -42,3 +42,9 @@ Array.of=f;x=Array.of(1);
 ```
 Array.of=f,x=Array.of(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.of=f;x=Array.of(1)
+```

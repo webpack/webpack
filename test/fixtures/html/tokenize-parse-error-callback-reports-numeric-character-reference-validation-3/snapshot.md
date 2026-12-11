@@ -25,3 +25,9 @@ warning[1,9]:surrogate-character-reference warning[0,10]:expected-doctype-but-go
 ```
 a�b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a&#xD800;b
+```

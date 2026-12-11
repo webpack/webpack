@@ -32,3 +32,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,25]:unexpected-docty
 ```
 <html lang=a><frameset><frame></frameset></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset><!DOCTYPE html><html lang='a'><frame></frameset><!DOCTYPE html><html lang='b'></html><!DOCTYPE html><html lang='c'>
+```

@@ -32,3 +32,9 @@ warning[0,22]:expected-doctype-but-got-start-tag warning[22,22]:expected-closing
 ```
 <form target=_BLANK></form>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form target="_BLANK">
+```

@@ -56,3 +56,18 @@ Document[0,340]
 ```
 <svg height="120" width="120" xmlns="http://www.w3.org/2000/svg"><linearGradient id="MyGradient"><stop offset="5%" stop-color="green"/><stop offset="95%" stop-color="gold"/></linearGradient><path d="M10 10H110V110H10z" fill="url(#MyGradient)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg width="120" height="120" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="MyGradient">
+            <stop offset="5%" stop-color="green"/>
+            <stop offset="95%" stop-color="gold"/>
+        </linearGradient>
+    </defs>
+    <rect fill="url(#MyGradient)" x="10" y="10" width="100" height="100"/>
+</svg>
+
+```

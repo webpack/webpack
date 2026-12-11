@@ -42,3 +42,10 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,13]:unexpected-start-t
 ```
 <link><body><base><p>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<link><tfoot>
+<base><p>
+```

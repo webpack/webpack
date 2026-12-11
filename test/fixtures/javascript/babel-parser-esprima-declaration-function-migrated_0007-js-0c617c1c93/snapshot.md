@@ -31,3 +31,10 @@ function hello(a, b) {
 ```
 function hello(a,b){sayHi()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function hello(a, b) { sayHi(); }
+
+```

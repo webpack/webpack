@@ -342,3 +342,54 @@ var show=function(value){if(typeof value==="function")return"[function]";try{ret
 ```
 var show=function(value){if("function"==typeof value)return"[function]";try{return String(JSON.stringify(value,function(key,one){return"bigint"==typeof one?one+"n":"function"==typeof one?"[function]":"number"==typeof one&&(one!=one||one===1/0||one===-1/0||one===0&&1/one==-1/0)?(one===0?"-0":String(one))+" (number)":one}))}catch(error){return String(value)}},it=function(title,body){console.log("it",title);try{body(function(){})}catch(error){console.log("throws",error&&error.name)}},expect=function(value){var matchers=new Proxy({},{get:function(target,name){return name==="not"||name==="resolves"||name==="rejects"?matchers:function(){if(!/Snapshot$/.test(name)){if(/^toThrow/.test(name)&&"function"==typeof value){try{console.log(name,"returns",show(value()))}catch(error){console.log(name,"throws",error&&error.name)}return}console.log(name,show(value))}}}});return matchers};it("should keep a hole a spread printing nothing follows",()=>{expect(2).toBe(2),expect(1).toBe(1)});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// The config case's `it` and `expect`, logging what each assertion reads,
+// so a print that changes a value or a throw runs otherwise.
+var show = function (value) {
+	if (typeof value === "function") return "[function]";
+	try {
+		return String(JSON.stringify(value, function (key, one) {
+			return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (one !== one || one === Infinity || one === -Infinity || (one === 0 && 1 / one === -Infinity)) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+		}));
+	} catch (error) {
+		return String(value);
+	}
+};
+var it = function (title, body) {
+	console.log("it", title);
+	try {
+		body(function () {});
+	} catch (error) {
+		console.log("throws", error && error.name);
+	}
+};
+var expect = function (value) {
+	var matchers = new Proxy({}, {
+		get: function (target, name) {
+			if (name === "not" || name === "resolves" || name === "rejects") return matchers;
+			return function () {
+				if (/Snapshot$/.test(name)) return;
+				if (/^toThrow/.test(name) && typeof value === "function") {
+					try {
+						console.log(name, "returns", show(value()));
+					} catch (error) {
+						console.log(name, "throws", error && error.name);
+					}
+					return;
+				}
+				console.log(name, show(value));
+			};
+		}
+	});
+	return matchers;
+};
+
+it("should keep a hole a spread printing nothing follows", () => {
+	expect([1, , ...[]].length).toBe(2);
+	expect([, ...[]].length).toBe(1);
+});
+
+```

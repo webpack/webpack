@@ -26,3 +26,14 @@ Root[0,81]
       <img alt="example">
     </p>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+1. Enable images:
+
+        <p align="center">
+      <img alt="example">
+    </p>
+
+```

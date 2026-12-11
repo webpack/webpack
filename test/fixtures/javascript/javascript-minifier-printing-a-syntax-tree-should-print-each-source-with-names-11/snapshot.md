@@ -67,3 +67,9 @@ export default function(){}
 ```
 export default function(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default function(){}
+```

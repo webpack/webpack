@@ -22,3 +22,14 @@ Root[0,19]
 
 > `a 	b`
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`a
+	b`
+
+> `a
+> 	b`
+
+```

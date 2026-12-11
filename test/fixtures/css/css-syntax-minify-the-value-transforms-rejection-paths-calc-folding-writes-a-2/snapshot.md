@@ -31,3 +31,9 @@ a {
 ```
 a{filter:brightness(.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:brightness(calc(1/2))}
+```

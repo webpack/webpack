@@ -30,3 +30,9 @@ a {
 ```
 a{unicode-range:U+100-24F}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { unicode-range: U+0100-024F; }
+```

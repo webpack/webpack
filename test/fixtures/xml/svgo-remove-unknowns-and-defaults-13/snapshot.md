@@ -29,3 +29,12 @@ Document[0,68]
 ```
 <svg role="img" xmlns="http://www.w3.org/2000/svg"/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" role="img">
+    <g/>
+</svg>
+
+```

@@ -25,3 +25,10 @@ Document[0,45]
 ```
 <!doctype html SYSTEM "about:legacy-compat">
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html SYSTEM "about:legacy-compat">
+
+```

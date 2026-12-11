@@ -28,3 +28,9 @@ html {
 ```
 html{--custom-property-set:{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+html { --custom-property-set: {} }
+```

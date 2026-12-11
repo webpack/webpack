@@ -37,3 +37,11 @@ true ? async(a) : true;
 ```
 true?async(()=>{}):true;true?async(a):true;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+true ? async(() => {}) : true;
+true ? async(a): true;
+
+```

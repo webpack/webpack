@@ -43,3 +43,9 @@ function f(){{class y{}h(y)}}
 ```
 function f(){h(class{})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){{class y{}h(y)}}
+```

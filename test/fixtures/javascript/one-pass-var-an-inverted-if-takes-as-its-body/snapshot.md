@@ -99,3 +99,21 @@ var seen=[];function y(f){return f(),0}function g(){var p=seen.push.bind(seen);i
 ```
 var seen=[];function y(n){return n(),0}function g(){var n=seen.push.bind(seen);if(!y(function(){n(e++)}))var e}g(),console.log(seen);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var seen = [];
+function y(f) {
+	f();
+	return 0;
+}
+function g() {
+	var p = seen.push.bind(seen);
+	if (y(function () { p(a++); })) return;
+	var a;
+}
+g();
+console.log(seen);
+
+```

@@ -40,3 +40,9 @@ import "./a";
 ```
 const returned=1;returned/2/1;const s="/";import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const returned = 1; returned / 2 / 1; const s = "/"; import "./a";
+```

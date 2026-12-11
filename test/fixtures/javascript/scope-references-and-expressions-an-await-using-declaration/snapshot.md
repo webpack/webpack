@@ -33,3 +33,9 @@ async function f() {
 ```
 async function f(){{await using c=d}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { { await using c = d; } }
+```

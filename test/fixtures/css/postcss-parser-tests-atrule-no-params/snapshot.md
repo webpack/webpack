@@ -22,3 +22,10 @@ Stylesheet[0,9]
 ```
 @page{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@page{ }
+
+```

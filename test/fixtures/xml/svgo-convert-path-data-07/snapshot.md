@@ -53,3 +53,18 @@ Document[0,270]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="m0 0"/><path d="M0 0"/><path d="M0 0"/><path d="M0 0"/><path d="M0 0"/><path d="M0 0"/><path d="M0 0"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path d="m 0,0"/>
+    <path d="m 0,0l 0,0"/>
+    <path d="m 0,0h 0"/>
+    <path d="m 0,0v 0"/>
+    <path d="m 0,0c 0,0 0,0 0,0 s 0,0 0,0"/>
+    <path d="m 0,0q 0,0 0,0 t 0,0"/>
+    <path d="m 0,0a 25,25 -30 0,1 0,0"/>
+</svg>
+
+```

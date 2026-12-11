@@ -36,3 +36,16 @@ async function fn() {
 ```
 async function fn(){{await using i=42;i}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				async function fn() {
+					{
+						await using i = 42;
+						i;
+					}
+				}
+			
+```

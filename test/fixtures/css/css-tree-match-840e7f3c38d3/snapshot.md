@@ -28,3 +28,9 @@ a {
 ```
 a{p:pow(1deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:pow(1deg)}
+```

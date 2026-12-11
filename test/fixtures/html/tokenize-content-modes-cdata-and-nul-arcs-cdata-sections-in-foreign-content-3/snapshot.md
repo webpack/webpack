@@ -38,3 +38,9 @@ open[0,5|1,4] error[17,17]:eof-in-cdata comment[5,17|14,17|5,14]<![CDATA[ end=17
 ```
 isForeign=true
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><![CDATA[abc
+```

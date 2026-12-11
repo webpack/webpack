@@ -28,3 +28,9 @@ a {
 ```
 a{container-type:scroll-state}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container-type: scroll-state }
+```

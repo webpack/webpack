@@ -38,3 +38,9 @@ import defer*as ns from"./x.js";console.log(ns);
 ```
 import defer*as o from"./x.js";console.log(o);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import defer * as ns from './x.js'; console.log(ns)
+```

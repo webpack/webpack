@@ -21,3 +21,12 @@ Root[0,25]
 
 [x]: url "a&amp;amp;b"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[x]
+
+[x]: url "a\&amp;b"
+
+```

@@ -46,3 +46,9 @@ Stylesheet[0,74]
 ```
 @supports(display:grid){.a{padding:env(safe-area-inset-top)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{padding:1px;padding:env(safe-area-inset-top)}}
+```

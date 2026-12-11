@@ -23,3 +23,9 @@ Stylesheet[0,20]
 ```
 [frame=hsides i] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[frame=hsides i] { }
+```

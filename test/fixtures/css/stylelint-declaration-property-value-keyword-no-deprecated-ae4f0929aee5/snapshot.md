@@ -31,3 +31,9 @@ a {
 ```
 a{overflow:hidden overlay}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow: hidden /* comment */ overlay; }
+```

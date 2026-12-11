@@ -78,3 +78,9 @@ Document[0,12]
       childNodes[1]: Element[4,11] name="a" name[5,6] content[7,11] startTag[4,7]
       childNodes[2]: Element[8,12] name="a" name[9,10] content[11,12] startTag[8,11]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a>1<a>2<a>3
+```

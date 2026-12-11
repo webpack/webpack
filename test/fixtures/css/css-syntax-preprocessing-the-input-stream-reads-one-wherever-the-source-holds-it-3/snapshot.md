@@ -21,3 +21,9 @@ error[8,8]:eof-in-qualified-rule
 ```
 Url[0,8] value="a�b" value[4,7]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"url(a\u0000b)"
+```

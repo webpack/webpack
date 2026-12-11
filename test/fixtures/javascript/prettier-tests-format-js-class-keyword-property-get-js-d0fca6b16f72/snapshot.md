@@ -47,3 +47,18 @@ class B {
 ```
 class A{get;foo(){}}class B{get=1;foo(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  get;
+  foo() {}
+}
+
+class B {
+  get = 1;
+  foo() {}
+}
+
+```

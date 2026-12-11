@@ -46,3 +46,9 @@ Stylesheet[0,81]
 ```
 @starting-style{.a{cursor:pointer;line-height:0;display:block;position:relative}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{position:relative;display:block;cursor:pointer;line-height:0}}
+```

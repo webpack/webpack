@@ -19,3 +19,9 @@ Program[0,19] sourceType="module"
 ```
 export var document;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export var document
+```

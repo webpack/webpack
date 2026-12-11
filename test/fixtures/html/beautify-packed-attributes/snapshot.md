@@ -113,3 +113,13 @@ warning[0,125]:expected-doctype-but-got-start-tag
     exactly here</pre>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<section id=example class="one two" data-first=alpha data-second=beta data-third=gamma data-note="keep these words together">first <b>bold</b> last</section>
+<svg><rect x=1 y=2 width=30 height=40 data-first=alpha data-second=beta /></svg>
+<pre>  keep this text
+    exactly here</pre>
+
+```

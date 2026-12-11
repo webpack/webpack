@@ -58,3 +58,9 @@ warning[22,23]:unexpected-right-curly-bracket
 ```
 @scope(.x){${ne}a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.x){a{b:c}${ne}a{b:c}}
+```

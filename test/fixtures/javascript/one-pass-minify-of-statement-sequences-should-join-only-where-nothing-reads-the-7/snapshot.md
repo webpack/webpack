@@ -38,3 +38,9 @@ function f(){a();return b}
 ```
 function f(){a();/*c*/return b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){a();/*c*/return b}
+```

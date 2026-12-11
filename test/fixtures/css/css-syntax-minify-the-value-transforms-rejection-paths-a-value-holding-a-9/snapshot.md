@@ -30,3 +30,9 @@ a {
 ```
 a{background:var(--a)url("a b.png")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:var(--a)url("a b.png")}
+```

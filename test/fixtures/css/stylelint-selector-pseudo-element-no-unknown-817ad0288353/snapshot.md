@@ -20,3 +20,9 @@ Stylesheet[0,17]
 ```
 ::search-text {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::search-text { }
+```

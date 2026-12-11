@@ -21,3 +21,9 @@ Program[0,19] sourceType="module"
 ```
 Object.prototype[k];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype[k]
+```

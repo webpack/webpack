@@ -38,3 +38,9 @@ a {
 ```
 a{padding:rem-calc(10px+ 10px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: rem-calc(10px+ 10px) rem-calc(10px+ 10px); }
+```

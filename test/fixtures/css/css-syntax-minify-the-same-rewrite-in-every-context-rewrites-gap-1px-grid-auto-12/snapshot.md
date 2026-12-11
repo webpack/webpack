@@ -43,3 +43,9 @@ Stylesheet[0,40]
 ```
 @keyframes k{0%{gap:1px;grid:auto/auto}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{gap:1px;grid:auto/auto}}
+```

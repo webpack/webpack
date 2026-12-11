@@ -83,3 +83,9 @@ a="PASS";console.log({a:"FAIL",b:function(){return function(c){return c.a}((Stri
 ```
 a="PASS",console.log((String,function(){return this}()).a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a="PASS";console.log({a:"FAIL",b:function(){return function(c){return c.a}((String,(Object,function(){return this}())))}}.b())
+```

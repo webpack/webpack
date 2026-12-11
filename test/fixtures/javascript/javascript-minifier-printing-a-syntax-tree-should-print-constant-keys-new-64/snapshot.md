@@ -69,3 +69,9 @@ export function f(o){var e;o.a();e=o.test;e()}export class C extends B{#x;#m(){}
 ```
 export function f(e){e.a(),(0,e.test)()}export class C extends B{#e;#o(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(o){var e;o.a();e=o.test;e()}export class C extends B{#x;#m(){}}
+```

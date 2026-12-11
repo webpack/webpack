@@ -35,3 +35,10 @@ while (x < 10) {
 ```
 while(x<10){x++;y--}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (x < 10) { x++; y--; }
+
+```

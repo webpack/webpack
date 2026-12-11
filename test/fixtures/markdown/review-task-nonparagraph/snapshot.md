@@ -63,3 +63,16 @@ Root[0,50]
 - [ ] heading
   ---
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- [x] a | b
+  --- | ---
+
+***
+
+- [ ] heading
+  ---
+
+```

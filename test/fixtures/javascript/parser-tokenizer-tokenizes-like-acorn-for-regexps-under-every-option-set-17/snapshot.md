@@ -32,3 +32,9 @@ Program[0,46] sourceType="module"
 ```
 /(?<=a)b/;/(?<n>x)/;/\p{L}/u;/(?<\u{61}>.)/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/(?<=a)b/; /(?<n>x)/; /\p{L}/u; /(?<\u{61}>.)/
+```

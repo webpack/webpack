@@ -30,3 +30,9 @@ a {
 ```
 a{width:min(25vw 25vw)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: min(25vw+25vw); }
+```

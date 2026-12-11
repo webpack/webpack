@@ -45,3 +45,9 @@ var ゛ = 5;
 ```
 var abc=1;var b=2;var ℮=3;var 𝓑=4;var ゛=5;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var \u0061bc = 1; var \u{62} = 2; var ℮ = 3; var \u{1d4d1} = 4; var ゛ = 5;
+```

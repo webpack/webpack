@@ -51,3 +51,9 @@ Stylesheet[0,65]
 ```
 @media print{a{color:red}::-webkit-input-placeholder{color:blue}::placeholder{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{a{color:red}}@media print{::placeholder{color:blue}}
+```

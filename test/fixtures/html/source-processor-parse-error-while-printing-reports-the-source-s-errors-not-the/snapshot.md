@@ -36,3 +36,9 @@ x<table><tr><td>a</td></tr></table>
 ```
 x<table><tr><td>a</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table>x<tr><td>a</table>
+```

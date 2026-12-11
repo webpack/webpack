@@ -35,3 +35,9 @@ import "./b";
 ```
 const s=`${`${import("./a")}`}import("./nope")`;import"./b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = `${`${import("./a")}`}import("./nope")`; import "./b";
+```

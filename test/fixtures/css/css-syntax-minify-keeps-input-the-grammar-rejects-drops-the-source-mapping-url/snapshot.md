@@ -28,3 +28,10 @@ Stylesheet[33,47]
 ```
 .v{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*# sourceMappingURL=a.css.map */
+.v{color:red}
+```

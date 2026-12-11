@@ -39,3 +39,9 @@ var foo=1;foo;g(foo);
 ```
 var foo=1;g(foo);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo=1;foo;g(foo);
+```

@@ -55,3 +55,12 @@ length 59759, sha256 aed6be2da0e2ccb1
 …
 .c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{color:light-dark(color(display-p3 1 0 0),blue)}})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 59757, sha256 36eac6a23570a79a
+@layer x{a{b:c}op:auto;left:auto}op:auto;right:0;bottom:0;left:auto}op:auto;left:auto}op:auto;right:0;bottom:0;left:auto}a{b(:1}a{b:c}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{col
+…
+x}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{color:light-dark(color(display-p3 1 0 0),blue)}}
+```

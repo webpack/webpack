@@ -58,3 +58,9 @@ function f(){try{g(()=>later)}catch(e){}let later=1;return later}it(f());
 ```
 function f(){try{g(()=>t)}catch(t){}let t=1;return 1}it(f());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ try { g(() => later) } catch (e) {} let later = 1; return later } it(f())
+```

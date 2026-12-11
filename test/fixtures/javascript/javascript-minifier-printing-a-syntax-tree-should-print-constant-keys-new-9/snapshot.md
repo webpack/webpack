@@ -52,3 +52,9 @@ export function r(g){g(Object);return[Object.keys([1]),typeof Object,g instanceo
 ```
 export function r(e){e(Object);return[Object.keys([1]),typeof Object,e instanceof Object]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function r(g){g(Object);return[Object.keys([1]),typeof Object,g instanceof Object]}
+```

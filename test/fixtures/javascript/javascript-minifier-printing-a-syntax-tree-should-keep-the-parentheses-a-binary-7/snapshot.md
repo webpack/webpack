@@ -41,3 +41,9 @@ function f(e,t){return!!!(e+t)}
 ```
 function f(e,t){return!(e+t)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(e,t){return !!(!(e+t))}
+```

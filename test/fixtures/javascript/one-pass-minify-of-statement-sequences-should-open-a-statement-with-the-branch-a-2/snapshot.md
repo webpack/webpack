@@ -34,3 +34,9 @@ if({}?x:y);else;
 ```
 x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if({}?x:y);else;
+```

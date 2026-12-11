@@ -24,3 +24,14 @@ Root[0,87]
 
 some content some content some content some content
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- something -->
+
+# hello world
+
+some content some content some content some content
+
+```

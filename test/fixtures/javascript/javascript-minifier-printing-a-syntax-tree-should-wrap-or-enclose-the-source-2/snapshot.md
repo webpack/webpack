@@ -40,3 +40,9 @@ var x=1;window.v=x+y;
 ```
 window.v=8;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 1; window.v = x + y;
+```

@@ -28,3 +28,10 @@ export default (function templ() {})`foo`;
 ```
 export default(function templ(){})`foo`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (function templ() {})`foo`;
+
+```

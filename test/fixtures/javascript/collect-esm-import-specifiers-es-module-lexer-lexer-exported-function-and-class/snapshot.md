@@ -30,3 +30,16 @@ export class Q {}
 ```
 export function a𓀀(){}export class Q{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      export function a𓀀 () {
+
+      }
+      export class Q{
+
+      }
+    
+```

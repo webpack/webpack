@@ -33,3 +33,9 @@ d {
 ```
 d{e:f}g{h:i}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+d{e:f}g{h:i}
+```

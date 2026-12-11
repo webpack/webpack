@@ -22,3 +22,9 @@ Stylesheet[0,11]
 ```
 #id > p {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#id > p { }
+```

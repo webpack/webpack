@@ -32,3 +32,9 @@ a {
 ```
 a{transition:all 0 ease}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: all 0 ease; }
+```

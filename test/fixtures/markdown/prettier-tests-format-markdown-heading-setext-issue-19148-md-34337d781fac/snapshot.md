@@ -21,3 +21,12 @@ Foo
 Bar
 ---
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Foo
+Bar
+---
+
+```

@@ -30,3 +30,9 @@ Stylesheet[0,10]
 ```
 [| a]{c:d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[| a]{c:d}
+```

@@ -33,3 +33,11 @@ a:after{content:"café"}
   content: "café";
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "UTF-8";
+a:after { content: "café"; }
+
+```

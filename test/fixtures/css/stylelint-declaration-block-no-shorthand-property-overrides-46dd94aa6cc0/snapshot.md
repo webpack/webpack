@@ -42,3 +42,9 @@ a {
 ```
 a{padding-left:10px;{b{padding-top:10px;padding:20px}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding-left: 10px; { b { padding-top: 10px; padding: 20px; }}}
+```

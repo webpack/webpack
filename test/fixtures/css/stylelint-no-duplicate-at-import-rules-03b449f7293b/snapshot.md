@@ -29,3 +29,9 @@ Stylesheet[0,43]
 ```
 @import url(a.css);@import url(a.css);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("a.css"); @import url("a.css");
+```

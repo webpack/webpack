@@ -28,3 +28,9 @@ var { get } = obj;
 ```
 var{get}=obj;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var {get} = obj;
+```

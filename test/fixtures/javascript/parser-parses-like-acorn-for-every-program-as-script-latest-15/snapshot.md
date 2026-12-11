@@ -37,3 +37,9 @@ function* g() {
 ```
 function*g(){yield;yield 1;yield*h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() { yield; yield 1; yield* h(); }
+```

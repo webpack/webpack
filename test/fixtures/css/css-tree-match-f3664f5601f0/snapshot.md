@@ -32,3 +32,9 @@ a {
 ```
 a{p:6}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(2 * 3)}
+```

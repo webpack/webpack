@@ -39,3 +39,10 @@ Document[0,73]
 ```
 <svg a="" b="" cx="" cy="" r="" x="" x1="" x2="" y="" y1="" y2=""/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg r="" b="" x2="" cx="" y1="" a="" y="" y2="" x1="" cy="" x=""></svg>
+
+```

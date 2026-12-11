@@ -27,3 +27,9 @@ a {
 ```
 a{shape-image-threshold:.125}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{shape-image-threshold:12.5%}
+```

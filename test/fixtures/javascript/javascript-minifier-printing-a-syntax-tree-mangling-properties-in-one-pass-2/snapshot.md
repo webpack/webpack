@@ -247,3 +247,9 @@ class Base{constructor(e){this.zValue=e}get zDoubled(){return this.zValue*2}set 
 ```
 class Base{constructor(e){this.o=e}get u(){return this.o*2}set u(e){this.o=e/2}i(){return this.o+1}static C(e){return new Base(e)}}class Child extends Base{v=3;static B=0;["zComputed"](){return this.v}#e=4;get V(){return this.#e+this.v}}const c=new Child(4);c.u=20,console.log(c.o,c.u,c.i(),c.D(),Child.B,Base.C(2).i(),c.V);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Base { constructor(v) { this.zValue = v; } get zDoubled() { return this.zValue * 2; } set zDoubled(v) { this.zValue = v / 2; } zMethod() { return this.zValue + 1; } static zCreate(v) { return new Base(v); } } class Child extends Base { zField = 3; static zCount = 0; ["zComputed"]() { return this.zField; } #zSecret = 4; get zBoth() { return this.#zSecret + this.zField; } } const c = new Child(4); c.zDoubled = 20; console.log(c.zValue, c.zDoubled, c.zMethod(), c.zComputed(), Child.zCount, Base.zCreate(2).zMethod(), c.zBoth);
+```

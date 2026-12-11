@@ -17,3 +17,10 @@ Root[0,28]
 ```
 I     will      format   !!
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+I     will      format   !!
+
+```

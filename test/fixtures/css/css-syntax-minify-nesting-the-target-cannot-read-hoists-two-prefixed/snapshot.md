@@ -48,3 +48,9 @@ a{&:fullscreen{top:0}&:autofill{top:0}}
 ```
 a:-webkit-full-screen{top:0}a:fullscreen{top:0}a:-webkit-autofill{top:0}a:autofill{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{&:fullscreen{top:0}&:autofill{top:0}}
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{p:clamp(50%,60%,70%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:clamp(50%, 60%, 70%)}
+```

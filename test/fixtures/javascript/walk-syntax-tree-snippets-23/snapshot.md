@@ -47,3 +47,9 @@ fn(
 ```
 fn(typeof function(){},typeof"s",typeof`${x}`,typeof undefined,typeof 1,typeof 1n);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fn(typeof function () {}, typeof "s", typeof `${x}`, typeof undefined, typeof 1, typeof 1n);
+```

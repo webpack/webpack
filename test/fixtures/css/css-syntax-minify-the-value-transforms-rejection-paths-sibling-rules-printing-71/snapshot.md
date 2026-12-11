@@ -36,3 +36,9 @@ body {
 ```
 body{top:0}:local(.x){top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+body{top:0}:local(.x){top:0}
+```

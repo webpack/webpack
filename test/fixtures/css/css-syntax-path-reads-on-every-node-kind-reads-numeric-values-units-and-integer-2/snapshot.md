@@ -39,3 +39,9 @@ a{b:1p�}
 ```
 Dimension[4,7] name="p�"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:1p\
+```

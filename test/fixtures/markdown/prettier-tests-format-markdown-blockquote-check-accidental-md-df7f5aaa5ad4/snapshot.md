@@ -17,3 +17,10 @@ Root[0,101]
 ```
 long long long long long long long long long long long long long long long > > > > this is not quote
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+long long long long long long long long long long long long long long long > > > > this is not quote
+
+```

@@ -59,3 +59,9 @@ function f(){{let y=g();h(y)}{let y=k();h(y)}}
 ```
 function f(){h(g()),h(k())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){{let y=g();h(y)}{let y=k();h(y)}}
+```

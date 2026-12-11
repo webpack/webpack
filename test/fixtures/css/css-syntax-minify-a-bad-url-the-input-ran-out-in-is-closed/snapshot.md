@@ -46,3 +46,9 @@ warning[37,38]:unexpected-character-in-url error[38,38]:eof-in-qualified-rule
 ```
 .p{url(x")}.p .q{content:")}.x{color:red}"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.q{content:")}.x{color:red}"}url(x"
+```

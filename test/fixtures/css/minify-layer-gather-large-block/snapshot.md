@@ -75,3 +75,20 @@ length 59092, sha256 b1b8aa546a9c7f78
 …
 3393{top:3394px}.f3394{top:3395px}.f3395{top:3396px}.f3396{top:3397px}.f3397{top:3398px}.f3398{top:3399px}.f3399{top:3400px}.last{bottom:0}}}@layer solo{.kept{left:0}}@layer other{.elsewhere{right:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 59534, sha256 6ccd42130a45a4ce
+/* One layer, written twice. The second block is big enough to stream its own
+   body, which is where the gather used to lose it — the two then printed as two
+   blocks of one layer, which a second pa
+…
+a second one gathers with
+   nothing however big it is. */
+@layer solo { .kept { left: 0 } }
+
+/* A block naming another layer is left where it was written. */
+@layer other { .elsewhere { right: 0 } }
+
+```

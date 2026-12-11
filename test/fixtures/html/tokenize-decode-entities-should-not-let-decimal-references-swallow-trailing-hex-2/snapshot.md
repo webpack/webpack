@@ -25,3 +25,9 @@ warning[3,4]:missing-semicolon-after-character-reference warning[0,3]:control-ch
 ```
 "\u0001f"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&#1f
+```

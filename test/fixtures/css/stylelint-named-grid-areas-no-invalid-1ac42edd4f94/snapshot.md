@@ -34,3 +34,9 @@ a {
 ```
 a{grid:""200px"b"min-content}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid: "" 200px "b" min-content; }
+```

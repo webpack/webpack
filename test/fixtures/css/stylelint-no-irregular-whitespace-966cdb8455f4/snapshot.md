@@ -39,3 +39,10 @@ a {
 a{content:"foo 	 
 bar"; }"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: "foo 	 
+  bar"; }
+```

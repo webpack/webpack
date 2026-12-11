@@ -29,3 +29,9 @@ a {
 ```
 a{display:t(fLeX)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: t(fLeX); }
+```

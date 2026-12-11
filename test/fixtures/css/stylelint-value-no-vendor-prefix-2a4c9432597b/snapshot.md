@@ -29,3 +29,9 @@ Stylesheet[0,34]
 ```
 .foo{white-space:-o-pre-wrap}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { white-space: -o-pre-wrap; }
+```

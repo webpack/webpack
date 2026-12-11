@@ -88,3 +88,25 @@ const foo2 = foo;
 ```
 myObject.property.someProp=true;myObject.property.someProp=true;const prop=myObject.property.someProp;const test=goog.partial(NewThing.onTemplateChange,rationaleField,typeField);const foo1=goog.partial(NewThing.onTemplateChange,rationaleField,typeField);const model=model;const foo=bar;const foo2=foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/** @type {Object} */(myObject.property).someProp = true;
+(/** @type {Object} */(myObject.property)).someProp = true;
+
+const prop = /** @type {Object} */(myObject.property).someProp;
+
+const test = /** @type (function (*): ?|undefined) */
+      (goog.partial(NewThing.onTemplateChange, rationaleField, typeField));
+
+const foo1 = /** @type (function (*): ?|undefined) */ (goog.partial(NewThing.onTemplateChange, rationaleField, typeField));
+
+const model = /** @type {?{getIndex: Function}} */ (model);
+
+const foo = /** @type {string} */
+  (bar);
+
+const foo2 = /** @type (function (*): ?|undefined) */ (foo);
+
+```

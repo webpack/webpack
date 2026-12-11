@@ -33,3 +33,9 @@ a {
 ```
 a{b:"open"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:"open
+```

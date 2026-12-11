@@ -38,3 +38,9 @@ import.source("./d");
 ```
 import defer*as a from"./a";import source b from"./b";import.defer("./c");import.source("./d");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import defer * as a from "./a"; import source b from "./b"; import.defer("./c"); import.source("./d");
+```

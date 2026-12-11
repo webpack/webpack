@@ -36,3 +36,9 @@ a:is(*.g,*.h) {
 ```
 a:is(.g,.h){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:is(*.g,*.h){b:c}
+```

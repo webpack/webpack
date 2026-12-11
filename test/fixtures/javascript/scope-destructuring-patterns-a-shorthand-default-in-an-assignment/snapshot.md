@@ -42,3 +42,9 @@ var a;
 ```
 var a;({a}=b);({a=c}=d);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a; ({ a } = b); ({ a = c } = d);
+```

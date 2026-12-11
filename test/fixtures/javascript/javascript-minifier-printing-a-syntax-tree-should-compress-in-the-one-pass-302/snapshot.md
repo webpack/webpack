@@ -75,3 +75,9 @@ function k(a,p){function A(x,y){x.push(1);x.push(2)}if(p){a.push(3);A(a,p)}retur
 ```
 function k(p,u){if(u)p.push(3),p.push(1),p.push(2);return p}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function k(a,p){function A(x,y){x.push(1);x.push(2)}if(p){a.push(3);A(a,p)}return a}
+```

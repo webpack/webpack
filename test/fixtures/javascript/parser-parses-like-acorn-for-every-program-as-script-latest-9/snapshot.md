@@ -38,3 +38,9 @@ try {
 ```
 try{a}catch{b}finally{c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { a } catch { b } finally { c }
+```

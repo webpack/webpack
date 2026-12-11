@@ -36,3 +36,9 @@ class C {
 ```
 class C{static{function f(){}f()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { static { function f(){} f(); } }
+```

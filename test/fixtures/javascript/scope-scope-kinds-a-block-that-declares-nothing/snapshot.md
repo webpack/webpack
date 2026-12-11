@@ -36,3 +36,9 @@ Program[0,29] sourceType="module"
 ```
 {}{debugger}{l:m}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ ; } { debugger; } { l: m; }
+```

@@ -21,3 +21,9 @@ error[19,19]:eof-in-qualified-rule
 ```
 color:red
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+color:red;color:red
+```

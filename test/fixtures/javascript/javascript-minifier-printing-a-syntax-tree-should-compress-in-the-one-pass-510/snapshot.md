@@ -102,3 +102,9 @@ var c;(c?foo:foo)("x");(c()?foo:foo)("y");(c?eval:eval)("z");(c?o.f:o.f)("w");(c
 ```
 var c;foo("x"),(c(),foo)("y"),(0,eval)("z"),(0,o.f)("w"),foo`t`,(c(),foo)`v`,new(c?F:F),(c?a:b)`u`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var c;(c?foo:foo)("x");(c()?foo:foo)("y");(c?eval:eval)("z");(c?o.f:o.f)("w");(c?foo:foo)`t`;(c()?foo:foo)`v`;new(c?F:F);(c?a:b)`u`
+```

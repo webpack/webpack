@@ -51,3 +51,9 @@ f(()=>{a();if(t)return 1;return 2;var z});
 ```
 f(()=>{a();return t?1:2});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(()=>{a();if(t)return 1;return 2;var z})
+```

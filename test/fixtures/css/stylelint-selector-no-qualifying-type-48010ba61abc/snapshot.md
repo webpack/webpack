@@ -23,3 +23,9 @@ Stylesheet[0,19]
 ```
 ul.list::before {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ul.list::before { }
+```

@@ -29,3 +29,9 @@ a {
 ```
 a{p:red red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:red red}
+```

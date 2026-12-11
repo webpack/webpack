@@ -25,3 +25,9 @@ var x = "";
 ```
 var x="";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = ""
+```

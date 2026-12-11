@@ -25,3 +25,9 @@ warning[0,18]:expected-doctype-but-got-chars
 ```
 ABC
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&#X41;&#X42;&#X43;
+```

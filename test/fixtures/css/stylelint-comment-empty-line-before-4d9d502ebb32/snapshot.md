@@ -9,3 +9,9 @@ whitespace[0,4] comment[4,18|6,16|4,6]/* end=18
 ```
 Stylesheet[0,18]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"\r\n\r\n/** comment */"
+```

@@ -41,3 +41,9 @@ Stylesheet[0,49]
 ```
 .bar.foo,.foo.bar{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo.bar { color: red; } .bar.foo { color: red; }
+```

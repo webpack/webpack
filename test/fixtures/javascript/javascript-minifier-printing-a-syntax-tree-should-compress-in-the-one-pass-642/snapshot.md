@@ -73,3 +73,9 @@ function f(){if(t?.has(x))return;y()}for(;;){if(t?.has(x))continue;y()}x=t?.a?!1
 ```
 function f(){t?.has(x)||y()}for(;;)t?.has(x)||y();x=!t?.a&&y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(t?.has(x))return;y()}for(;;){if(t?.has(x))continue;y()}x=t?.a?!1:y
+```

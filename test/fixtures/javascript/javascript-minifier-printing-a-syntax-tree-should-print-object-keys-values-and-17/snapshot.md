@@ -82,3 +82,9 @@ console.log(delete Object.zz);console.log(Object.keys({a:1,b:2}).join(),Object.v
 ```
 console.log(delete Object.zz),console.log("a,b",Object.values({a:3}).join(),Object.entries({c:4}).join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(delete Object.zz);console.log(Object.keys({a:1,b:2}).join(), Object.values({a:3}).join(), Object.entries({c:4}).join());
+```

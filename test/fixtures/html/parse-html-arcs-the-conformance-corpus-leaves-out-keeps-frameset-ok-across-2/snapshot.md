@@ -24,3 +24,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,6]:unexpected-null-cha
 ```
 <frameset></frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<svg>\u0000</svg><frameset>"
+```

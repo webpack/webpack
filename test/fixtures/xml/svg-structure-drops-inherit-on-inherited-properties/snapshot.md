@@ -39,3 +39,10 @@ Document[0,227]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" opacity="inherit" fill="red"/><use href="#r"/><rect id="r" width="1" height="1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g fill="red"><rect width="1" height="1" fill="INHERIT" stroke=" inherit " opacity="inherit"/></g><use href="#r" fill="inherit"/><rect id="r" width="1" height="1" color="inherit"/></svg>
+
+```

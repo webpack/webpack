@@ -32,3 +32,9 @@ Stylesheet[0,43]
 ```
 @property --foo{}a{transition:--foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo {} a { transition: --foo; }
+```

@@ -40,3 +40,9 @@ Stylesheet[0,39]
 ```
 @media print{a{margin:;margin-top:2px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{a{margin:;margin-top:2px}}
+```

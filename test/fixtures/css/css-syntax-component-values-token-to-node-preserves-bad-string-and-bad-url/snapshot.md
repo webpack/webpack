@@ -29,3 +29,10 @@ Ident[3,4] value="b"
 ```
 warning[2,3]:newline-in-string
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a
+b
+```

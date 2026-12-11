@@ -54,3 +54,9 @@ v=function(a,b){"a"+ +b;"a"+ ++b;b+++"a"};
 ```
 v=function(a,b){+b,""+ ++b,b+++""};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+v=function(a,b){"a"+ +b;"a"+ ++b;b+++"a"}
+```

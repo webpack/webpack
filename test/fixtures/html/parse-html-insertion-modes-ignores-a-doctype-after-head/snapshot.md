@@ -30,3 +30,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[19,34]:unexpected-doctyp
 ```
 <head></head>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html><head></head><!DOCTYPE html>
+```

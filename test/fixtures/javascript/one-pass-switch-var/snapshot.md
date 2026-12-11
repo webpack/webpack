@@ -213,3 +213,50 @@ var a=100,b=10,y;function f(){b=a++;return++b;var b}f(),console.log(a,b);functio
 ```
 var a=100;function f(){b=a++;return++b;var b}f(),console.log(a,10);function h(){return 3}console.log(h()),console.log("effect"),console.log(void 0);if(Math.random()<2)console.log("kept");else console.log(3);console.log(void 0);if(1===(console.log("labeled"),2))var w;console.log(w);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 100,
+	b = 10;
+function f() {
+	switch (1) {
+		case 1:
+			b = a++;
+			return ++b;
+			var b;
+	}
+}
+f();
+console.log(a, b);
+function h() {
+	switch (1) {
+		case 1:
+			x = 3;
+			break;
+		case 2:
+			var x;
+	}
+	return x;
+}
+console.log(h());
+switch (1) {
+	case (console.log("effect"), 2):
+		var y;
+}
+console.log(y);
+var c = Math.random() < 2;
+if (c)
+	switch (1) {
+		case (console.log("kept"), 2):
+			var z;
+	}
+else console.log(3);
+console.log(z);
+label: switch (1) {
+	case (console.log("labeled"), 2):
+		var w;
+}
+console.log(w);
+
+```

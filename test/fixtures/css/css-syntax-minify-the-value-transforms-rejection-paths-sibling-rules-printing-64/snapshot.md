@@ -46,3 +46,9 @@ a:not(.x) {
 ```
 a:not(.x){color:var(--e)}b,c{color:var(--e)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(.x){color:var(--e)}b{color:var(--e)}c{color:var(--e)}
+```

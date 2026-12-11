@@ -64,3 +64,9 @@ x=[new("abc".concat(1,"def")),new(Math.min(-1,2)),new(Math.min(1,2))(3),new(g(1)
 ```
 x=[new"abc1def",new(-1),new 1(3),new(g(1))];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[new("abc".concat(1,"def")),new(Math.min(-1,2)),new(Math.min(1,2))(3),new(g(1))]
+```

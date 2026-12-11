@@ -39,3 +39,9 @@ Stylesheet[0,50]
 ```
 @supports(display:grid!important){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid ! important){a{color:red}}
+```

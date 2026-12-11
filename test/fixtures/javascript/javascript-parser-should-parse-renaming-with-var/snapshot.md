@@ -30,3 +30,10 @@ xyz("test");
 ```
 const xyz=abc;xyz("test");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const xyz = abc;
+				xyz("test");
+```

@@ -46,3 +46,9 @@ h1{color:red}h3{color:blue}.c{color:red}
 ```
 h1{color:red}h3{color:blue}.c{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1{color:red}h3{color:blue}.c{color:red}
+```

@@ -56,3 +56,33 @@ export { foo as bar };
 ```
 import foo from"foo";({});export default{};({});export{foo};({});export*from"foo";({});export{foo as bar};({});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// #10870
+import foo from "foo"
+
+;({}) /* Should preserve line before */
+
+////////////////////////////////////////
+export default {}
+
+;({}) /* Should preserve line before */
+
+////////////////////////////////////////
+export {foo}
+
+;({}) /* Should preserve line before */
+
+////////////////////////////////////////
+export * from 'foo'
+
+;({}) /* Should preserve line before */
+
+////////////////////////////////////////
+export {foo as bar} // 1
+// 2
+;/*3*/({})
+
+```

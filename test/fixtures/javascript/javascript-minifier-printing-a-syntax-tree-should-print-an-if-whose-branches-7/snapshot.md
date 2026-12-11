@@ -40,3 +40,9 @@ function f(y){if(g())return 1;else return 1}
 ```
 function f(y){return g(),1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(y){if(g())return 1;else return 1}
+```

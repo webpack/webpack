@@ -20,3 +20,9 @@ Stylesheet[0,11]
 ```
 ul.list {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ul.list { }
+```

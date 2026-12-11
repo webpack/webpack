@@ -43,3 +43,11 @@ function Bar() {
 ```
 function Foo(x=new.target){}function Bar(){(x=new.target)=>{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function Foo(x = new.target) {}
+function Bar() { (x = new.target) => {} }
+
+```

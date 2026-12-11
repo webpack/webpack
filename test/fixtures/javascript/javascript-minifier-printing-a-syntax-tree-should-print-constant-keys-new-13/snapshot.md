@@ -49,3 +49,9 @@ export class C{#a(){}m(o){return#a in o}}
 ```
 export class C{#a(){}m(a){return#a in a}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export class C{#a(){}m(o){return #a in o}}
+```

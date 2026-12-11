@@ -30,3 +30,9 @@ a {
 ```
 a{--custom-prop:value;top:10px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{\n top: 10px;\n\r\n --custom-prop: value;}"
+```

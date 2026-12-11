@@ -83,3 +83,14 @@ function someFunctionName() {
 ```
 function someFunctionName(){return isEqual(a?.map(([t,_])=>t?.id),b?.map(([t,_])=>t?.id));return isEqual(a.map(([t,_])=>t?.id),b.map(([t,_])=>t?.id))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function someFunctionName(
+) {
+  return isEqual(a?.map(([t, _]) => t?.id), b?.map(([t, _]) => t?.id));
+  return isEqual(a.map(([t, _]) => t?.id), b.map(([t, _]) => t?.id));
+}
+
+```

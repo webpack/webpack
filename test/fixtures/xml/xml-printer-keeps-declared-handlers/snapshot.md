@@ -21,3 +21,11 @@ Document[0,163]
 ```
 <!DOCTYPE svg [<!ATTLIST rect onclick CDATA #IMPLIED>]><svg xmlns="http://www.w3.org/2000/svg"><rect onclick=" declared ( ) " onmouseover=" offered ( ) "/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE svg [<!ATTLIST rect onclick CDATA #IMPLIED>]>
+<svg xmlns="http://www.w3.org/2000/svg"><rect onclick=" declared ( ) " onmouseover=" offered ( ) "/></svg>
+
+```

@@ -67,3 +67,9 @@ Stylesheet[0,82]
 ```
 .p{::placeholder{x:1}::selection{y:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{::-moz-placeholder{x:1}::-moz-selection{y:1}::placeholder{x:1}::selection{y:1}}
+```

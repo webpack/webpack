@@ -41,3 +41,9 @@ function m(){var t=class{};return new t}
 ```
 function m(){return new class{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(){var t=class{};return new t}
+```

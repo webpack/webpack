@@ -32,3 +32,12 @@ true ? .3 : 0;
 ```
 true?.3:0;true?.3:0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+true?.3:0
+
+true ? .3 : 0
+
+```

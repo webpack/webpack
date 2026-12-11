@@ -61,3 +61,9 @@ function f(a,b){if(a!==b)return;h(a==b?x:!0,a===b?!1:x,!(a==b))}
 ```
 function f(a,b){a!==b||h(a!=b||x,a!==b&&x,a!=b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){if(a!==b)return;h(a==b?x:!0,a===b?!1:x,!(a==b))}
+```

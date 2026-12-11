@@ -33,3 +33,9 @@ Stylesheet[8,16]
 ```
 @charset "UTF-8";/*! 中 */a{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! 中 */a{top:0}
+```

@@ -29,3 +29,9 @@ foo| {
 ```
 foo|{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo| {color:red}
+```

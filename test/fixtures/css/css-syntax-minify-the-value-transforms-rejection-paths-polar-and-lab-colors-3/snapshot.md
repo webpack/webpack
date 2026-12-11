@@ -34,3 +34,9 @@ a {
 ```
 a{x:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:hsla(0,100%,50%,1)}
+```

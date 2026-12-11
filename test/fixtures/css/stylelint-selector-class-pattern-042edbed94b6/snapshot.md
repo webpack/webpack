@@ -35,3 +35,14 @@ Stylesheet[15,73]
 ```
 a .foo, a .bar, a .foo {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+a .foo, /* a comment */
+a .bar,
+/* a comment */
+a .foo
+{}
+```

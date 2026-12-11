@@ -32,3 +32,9 @@ warning[0,24]:expected-doctype-but-got-start-tag warning[24,24]:expected-named-c
 ```
 <iframe loading=eager></iframe>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<iframe loading="EAGER">
+```

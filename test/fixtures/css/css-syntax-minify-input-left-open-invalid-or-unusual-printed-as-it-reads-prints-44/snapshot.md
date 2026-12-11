@@ -35,3 +35,9 @@ A {
 ```
 A{--MARGIN:1PX 1PXA{--MARGIN:1PX 1PX
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+A{--MARGIN:1PX 1PXA{--MARGIN:1PX 1PX
+```

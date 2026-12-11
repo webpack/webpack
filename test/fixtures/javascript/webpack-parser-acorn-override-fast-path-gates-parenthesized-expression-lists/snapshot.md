@@ -26,3 +26,9 @@ other;
 ```
 value;other;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(((value))); (other);
+```

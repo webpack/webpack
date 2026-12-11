@@ -25,3 +25,10 @@ async () => await 1;
 ```
 async()=>await 1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async () => await
+1
+```

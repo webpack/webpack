@@ -78,3 +78,9 @@ a{color:rgba(0,0,0,.5);top:0;right:0;bottom:0;left:0}@media (min-width:100px){b{
 ```
 a{color:rgba(0,0,0,.5);top:0;right:0;bottom:0;left:0}@media (min-width:100px){b{c:d}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgba(0,0,0,.5);top:0;right:0;bottom:0;left:0}@media (min-width:100px){b{c:d}}
+```

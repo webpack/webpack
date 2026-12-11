@@ -38,3 +38,10 @@ function* g() {
 ```
 function*g(){yield/re/g;yield;/re/;yield}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() { yield /re/g; yield
+/re/; yield }
+```

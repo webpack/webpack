@@ -30,3 +30,9 @@ error[27,27]:eof-in-qualified-rule
 ```
 @media (--bar), (--baz) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (--bar), (--baz) {};
+```

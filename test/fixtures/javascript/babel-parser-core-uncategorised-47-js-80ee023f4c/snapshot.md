@@ -17,3 +17,9 @@ Program[0,21] sourceType="module"
 ```
 42;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+42 /*The*/ /*Answer*/
+```

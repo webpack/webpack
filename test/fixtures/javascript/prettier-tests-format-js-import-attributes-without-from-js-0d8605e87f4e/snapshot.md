@@ -26,3 +26,10 @@ import "foo"with{ type: "json" };
 ```
 import"foo"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import "foo" with { type: "json" }
+
+```

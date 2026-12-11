@@ -25,3 +25,11 @@ a = 1;
 ```
 a=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// prettier-ignore
+(a = 1);
+
+```

@@ -33,3 +33,10 @@ Document[0,75]
 <!doctype html><meta charset=iso-8859-1><p>é é</p>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><meta charset="iso-8859-1"><!-- c --><p>&#233; &eacute;</p>
+
+```

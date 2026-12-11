@@ -31,3 +31,9 @@ a.foo = 0;
 ```
 let a;a.foo=0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; a.foo = 0;
+```

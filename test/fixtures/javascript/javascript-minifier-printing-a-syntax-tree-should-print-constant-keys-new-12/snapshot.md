@@ -52,3 +52,9 @@ export class C{#a(){return 1}m(){return eval("this.#a()")}}
 ```
 export class C{#a(){return 1}m(){return eval("this.#a()")}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export class C{#a(){return 1}m(){return eval("this.#a()")}}
+```

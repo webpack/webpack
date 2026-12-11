@@ -33,3 +33,9 @@ a.b++;
 ```
 a.b+=c;a.b++;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.b += c; a.b++;
+```

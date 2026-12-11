@@ -31,3 +31,9 @@ a {
 ```
 a{--custom-property:1;--cUstOm-prOpErtY:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --custom-property: 1; --cUstOm-prOpErtY: 1 }
+```

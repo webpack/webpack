@@ -79,3 +79,9 @@ x="a'bc\"de\nf\u2028\0<\/script>\x3c!----\x3e";
 ```
 x="a'bc\"de\nf\u2028\0<\/script>\x3c!----\x3e";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = "a'b" + 'c"d' + 'e\nf' + '\u2028' + '\0' + '</script>' + '<!--' + '-->';
+```

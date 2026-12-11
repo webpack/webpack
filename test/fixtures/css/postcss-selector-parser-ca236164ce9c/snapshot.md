@@ -28,3 +28,9 @@ Stylesheet[0,26]
 ```
 "[x=\"\\000061\u000bb\"]{color:red}"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"[x=\"\\000061\u000bb\"]{color:red}"
+```

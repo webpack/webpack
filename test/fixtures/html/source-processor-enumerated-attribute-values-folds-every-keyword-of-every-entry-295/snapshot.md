@@ -35,3 +35,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[27,27]:expected-closing-
 ```
 <table><tr><td scope=row></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><tr><td scope="row">
+```

@@ -32,3 +32,11 @@ last();
 ```
 first();second();last();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! @license first */ first();
+/* ordinary */ second();
+/*! @license last */ last();
+```

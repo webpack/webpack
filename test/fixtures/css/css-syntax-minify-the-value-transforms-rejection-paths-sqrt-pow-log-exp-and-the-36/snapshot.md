@@ -30,3 +30,9 @@ a {
 ```
 a{x:hypot(15e307,15e307)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:hypot(15e307,15e307)}
+```

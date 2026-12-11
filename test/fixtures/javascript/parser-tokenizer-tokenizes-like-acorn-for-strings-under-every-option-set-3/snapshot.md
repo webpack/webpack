@@ -17,3 +17,9 @@ Program[0,22] sourceType="module"
 ```
 '\n\r\t\b\v\f\0\'\\\a';
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'\n\r\t\b\v\f\0\'\\\a'
+```

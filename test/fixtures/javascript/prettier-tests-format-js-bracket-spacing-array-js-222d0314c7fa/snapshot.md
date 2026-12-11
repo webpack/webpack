@@ -38,3 +38,11 @@ const arr2 = [1, 2, 3, 4];
 ```
 const arr1=[1,2,3,4];const arr2=[1,2,3,4];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const arr1 = [1,2,3,4];
+const arr2 = [1, 2, 3, 4];
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{flex-line-count:calc(NaN)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-line-count:calc(NaN)}
+```

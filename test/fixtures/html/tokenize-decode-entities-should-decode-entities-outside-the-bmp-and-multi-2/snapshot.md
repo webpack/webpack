@@ -25,3 +25,9 @@ warning[0,15]:expected-doctype-but-got-chars
 ```
 ≂̸
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&NotEqualTilde;
+```

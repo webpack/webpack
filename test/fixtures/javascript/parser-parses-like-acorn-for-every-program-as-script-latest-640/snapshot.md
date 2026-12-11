@@ -25,3 +25,9 @@ x = "\r\t\b\v\f";
 ```
 x="\r\t\b\v\f";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = '\r\t\b\v\f';
+```

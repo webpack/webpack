@@ -40,3 +40,9 @@ Stylesheet[0,22]
 ```
 .p{.a{color:var(--c)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{color:var(--c)}}
+```

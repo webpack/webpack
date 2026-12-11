@@ -42,3 +42,9 @@ function f(x){switch(x){default:g()}}
 ```
 function f(x){switch(x/*! c */){}g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){switch(x/*! c */){default:g()}}
+```

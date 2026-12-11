@@ -39,3 +39,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[49,49]:expected-closing-
 ```
 <select><option>a<optgroup><option>b</optgroup><hr><option>c</select>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><option>a<optgroup><option>b<hr><option>c
+```

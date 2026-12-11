@@ -40,3 +40,9 @@ import("x", { with: { type: "json" } });
 ```
 import.meta;import("x");import("x",{with:{type:"json"}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.meta; import('x'); import('x', { with: { type: 'json' } });
+```

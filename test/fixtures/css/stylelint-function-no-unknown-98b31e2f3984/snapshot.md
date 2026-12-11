@@ -54,3 +54,9 @@ a {
 ```
 a{background:-webkit-gradient(linear,0 50%,0 100%,from(white),color-stop(.5,yellow),to(red))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: -webkit-gradient(linear, 0 50%, 0 100%, from(white), color-stop(0.5, yellow), to(red)); }
+```

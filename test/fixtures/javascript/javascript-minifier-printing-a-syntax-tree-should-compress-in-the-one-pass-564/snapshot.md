@@ -73,3 +73,9 @@ a.y!=null||(a={},a.y=3);a.y==null&&(b(),a.y=3);a.q!=null||(b?c():d());
 ```
 a.y??(a={},a.y=3),a.y??(b(),a.y=3),a.q??(b?c():d());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.y!=null||(a={},a.y=3);a.y==null&&(b(),a.y=3);a.q!=null||(b?c():d())
+```

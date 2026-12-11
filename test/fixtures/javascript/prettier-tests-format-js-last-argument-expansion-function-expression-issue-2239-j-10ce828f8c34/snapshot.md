@@ -35,3 +35,12 @@ someFunctionCallWithBigArgumentsAndACallback(
 ```
 someFunctionCallWithBigArgumentsAndACallback(thisArgumentIsQuiteLong,function(cool){return cool});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+someFunctionCallWithBigArgumentsAndACallback(thisArgumentIsQuiteLong, function(cool) {
+  return cool
+})
+
+```

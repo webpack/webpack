@@ -43,3 +43,9 @@ QualifiedRule[0,31] name="" value=""
 Url[9,19] name="" value="p.png"
 Declaration[21,30] name="color" value=""
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a .b :x(url(p.png)){color:red}
+```

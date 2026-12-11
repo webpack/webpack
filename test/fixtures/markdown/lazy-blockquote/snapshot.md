@@ -21,3 +21,11 @@ Root[0,10]
 > foo
 > bar
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+> foo
+bar
+
+```

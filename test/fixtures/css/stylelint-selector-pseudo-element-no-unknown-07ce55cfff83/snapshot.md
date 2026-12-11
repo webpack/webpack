@@ -20,3 +20,9 @@ Stylesheet[0,11]
 ```
 a:focus {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:focus { }
+```

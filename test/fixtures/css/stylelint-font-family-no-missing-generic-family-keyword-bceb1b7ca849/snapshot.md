@@ -37,3 +37,9 @@ a {
 ```
 a{font:14px/32px -apple-system,BlinkMacSystemFont}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: normal 14px/32px -apple-system, BlinkMacSystemFont; }
+```

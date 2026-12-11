@@ -30,3 +30,10 @@ veryLongCall(
 ```
 veryLongCall(VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_LONG_CONSTANT,()=>{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+veryLongCall(VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_LONG_CONSTANT, () => {})
+
+```

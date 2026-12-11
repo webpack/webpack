@@ -24,3 +24,17 @@ const a = 1;
 <div>foo</div>;
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```jsx
+<div>foo</div>
+```
+
+```jsx
+const a = 1;
+<div>foo</div>;
+```
+
+````

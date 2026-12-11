@@ -27,3 +27,11 @@ a ^ function f() {};
 ```
 a^function f(){};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ^
+function f() {}
+
+```

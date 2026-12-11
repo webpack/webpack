@@ -53,3 +53,10 @@ Stylesheet[0,124]
 ```
 [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!]{& .c{color:red}}[-=----------------------------------------!]{& .c{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!]{& .c{color:red}} [-=----------------------------------------!]{& .c{color:red}}
+
+```

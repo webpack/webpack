@@ -31,3 +31,9 @@ p {
 ```
 p{width:100vw}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: 100vw ; width: 100vw; }
+```

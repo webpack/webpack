@@ -47,3 +47,10 @@ Program[0,72] sourceType="module"
 ```
 ({0:0,1(){},get 2(){},set 3(_){},async 4(){},*5(){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ 0n: 0, 1n() {}, get 2n(){}, set 3n(_){}, async 4n() {}, *5n() {} });
+
+```

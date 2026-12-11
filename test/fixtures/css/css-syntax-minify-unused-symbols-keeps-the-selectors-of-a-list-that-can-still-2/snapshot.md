@@ -44,3 +44,9 @@ Stylesheet[0,38]
 ```
 .other{margin:0}.kept{padding:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.gone,.other{margin:0}.kept{padding:0}
+```

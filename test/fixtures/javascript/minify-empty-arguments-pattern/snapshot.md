@@ -36,3 +36,10 @@ function f(){var[]=arguments}
 ```
 function f(){var[]=arguments}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var [] = arguments }
+
+```

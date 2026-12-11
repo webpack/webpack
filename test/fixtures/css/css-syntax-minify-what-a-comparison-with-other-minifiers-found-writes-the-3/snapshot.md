@@ -38,3 +38,9 @@ a {
 ```
 a{animation:.2s steps(2)forwards x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:.2s steps(2) normal forwards running x}
+```

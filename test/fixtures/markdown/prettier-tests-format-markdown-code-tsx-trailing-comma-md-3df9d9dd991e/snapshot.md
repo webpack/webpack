@@ -18,3 +18,12 @@ Root[0,46]
 const test = <T,>(value: T) => {};
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```tsx
+const test = <T,>(value: T) => {};
+```
+
+````

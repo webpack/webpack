@@ -30,3 +30,9 @@ a {
 ```
 a{z-index:calc(2.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{z-index:calc(10/4)}
+```

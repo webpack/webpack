@@ -83,3 +83,23 @@ Document[0,318]
     </g>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <pattern id="a">
+            <rect/>
+        </pattern>
+        <pattern xlink:href="url(#a)" id="b"/>
+    </defs>
+    <g>
+        <marker>
+            <a/>
+        </marker>
+        <path d="..."/>
+    </g>
+</svg>
+
+```

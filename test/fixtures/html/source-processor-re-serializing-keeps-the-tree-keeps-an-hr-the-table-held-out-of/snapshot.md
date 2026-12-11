@@ -28,3 +28,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[19,23]:unexpected-start-
 ```
 <select><dt><table><hr></table></dt></select>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><dt><table><hr>
+```

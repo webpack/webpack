@@ -37,3 +37,10 @@ export function f(){var[]=arguments}
 ```
 export function f(){var[]=arguments}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(){ var [] = arguments }
+
+```

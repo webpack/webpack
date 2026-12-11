@@ -25,3 +25,9 @@ for ((async) of x) {}
 ```
 for((async)of x){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (\u0061sync of x) {}
+```

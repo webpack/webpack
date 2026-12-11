@@ -30,3 +30,9 @@ a {
 ```
 a{container:a/size}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{container-type:size;container-name:a}
+```

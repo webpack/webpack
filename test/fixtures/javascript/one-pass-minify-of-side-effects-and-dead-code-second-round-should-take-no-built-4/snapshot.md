@@ -56,3 +56,9 @@ Object.getPrototypeOf([]).join=function(){return"j"};console.log([1,2].join("-")
 ```
 Object.getPrototypeOf([]).join=function(){return"j"},console.log([1,2].join("-"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.getPrototypeOf([]).join=function(){return"j"};console.log([1,2].join("-"))
+```

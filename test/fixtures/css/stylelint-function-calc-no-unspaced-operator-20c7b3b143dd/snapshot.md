@@ -28,3 +28,9 @@ a {
 ```
 a{padding:calc()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: calc(); }
+```

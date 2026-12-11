@@ -30,3 +30,9 @@ Stylesheet[0,33]
 ```
 :-moz-any(var(--test)){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:-moz-any(var(--test)){color:red}
+```

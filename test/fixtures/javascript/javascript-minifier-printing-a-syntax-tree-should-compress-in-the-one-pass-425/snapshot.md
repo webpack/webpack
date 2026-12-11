@@ -41,3 +41,9 @@ function f(){for(;;){x();continue}}
 ```
 function f(){for(;;){x();continue;/*! c */}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(;;){x();continue/*! c */}}
+```

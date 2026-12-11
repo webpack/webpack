@@ -62,3 +62,9 @@ function f(b,c,d){var t=b&&c;return t??d}console.log(f(1,2,3),f(0,null,1));
 ```
 function f(n,c,f){return(n&&c)??f}console.log(f(1,2,3),f(0,null,1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c,d){var t=b&&c;return t??d}console.log(f(1,2,3),f(0,null,1))
+```

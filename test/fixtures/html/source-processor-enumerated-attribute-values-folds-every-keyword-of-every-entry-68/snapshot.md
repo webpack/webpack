@@ -32,3 +32,9 @@ warning[0,24]:expected-doctype-but-got-start-tag warning[24,24]:expected-closing
 ```
 <div inputmode=search></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div inputmode="search">
+```

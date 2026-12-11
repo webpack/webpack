@@ -18,3 +18,9 @@ Document[0,23]
 ```
 error[23,23]:eof-in-processing-instruction warning[23,23]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?x <meta charset=utf-8
+```

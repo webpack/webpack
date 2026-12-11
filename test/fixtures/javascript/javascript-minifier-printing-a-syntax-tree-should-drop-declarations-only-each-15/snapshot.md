@@ -51,3 +51,9 @@ Program[0,64] sourceType="module"
 ```
 !function(){(class extends B{});var B=class{};g()}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var C = class extends B{}; var B = class {}; g()})()
+```

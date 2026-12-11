@@ -28,3 +28,9 @@ a {
 ```
 a{color:getcolor()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: GetColor(); }
+```

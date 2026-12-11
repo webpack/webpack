@@ -30,3 +30,9 @@ Stylesheet[0,26]
 ```
 ,.selector{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.selector, { color: red; }
+```

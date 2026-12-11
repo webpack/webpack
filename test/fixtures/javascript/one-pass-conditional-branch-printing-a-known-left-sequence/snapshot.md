@@ -90,3 +90,14 @@ var b=10,p=function(x){return--b+(b?(x&&((0).c=0),0):0)}(-3);console.log(b,p);
 ```
 var b=10,p=function(n){return--b+(b?(n&&((0).c=0),0):0)}(-3);console.log(b,p);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var b = 10;
+var p = (function (a, x) {
+	return --b + ((0 ? a : b) ? (-0 != 0) < -0 + 3 && ((x && (0..c = 0)) || 0) : 0);
+})(0, -3);
+console.log(b, p);
+
+```

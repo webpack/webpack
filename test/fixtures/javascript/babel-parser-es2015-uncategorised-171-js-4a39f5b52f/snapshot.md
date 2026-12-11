@@ -29,3 +29,9 @@ Program[0,27] sourceType="module"
 ```
 (function x(...[a,b]){});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function x(...[ a, b ]){})
+```

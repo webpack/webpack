@@ -47,3 +47,19 @@ Root[0,119]
     > > > heading
     > > > ===
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+>>> bar
+>>> ===
+
+- in list
+    - in list
+      heading
+      =======
+    - in list
+      >>> heading
+      >>> =======
+
+```

@@ -40,3 +40,18 @@ class B {
 ```
 class A{constructor(){}}class B{constructor(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// Literal
+class A {
+  "constructor"() { }
+}
+
+// Identifier
+class B {
+  constructor() { }
+}
+
+```

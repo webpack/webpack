@@ -36,3 +36,9 @@ a {
 ```
 a{animation:x.8s infinite alternate -.2s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x .8s infinite alternate;animation-delay:-.2s}
+```

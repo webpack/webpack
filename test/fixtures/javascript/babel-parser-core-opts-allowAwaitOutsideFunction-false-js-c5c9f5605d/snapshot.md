@@ -27,3 +27,10 @@ for await (const i of imports) {}
 ```
 for await(const i of imports){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for await (const i of imports) {}
+
+```

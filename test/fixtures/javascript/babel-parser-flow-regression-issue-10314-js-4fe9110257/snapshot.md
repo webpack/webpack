@@ -29,3 +29,12 @@ true ? async.waterfall() : null;
 ```
 true?async.waterfall():null;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// @flow
+
+true ? async.waterfall() : null;
+
+```

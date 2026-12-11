@@ -40,3 +40,9 @@ class A {
 ```
 class A{a(){}1(){}[2](){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { 'a'() {} 1() {} [2]() {} }
+```

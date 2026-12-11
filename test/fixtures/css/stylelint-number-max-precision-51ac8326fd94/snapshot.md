@@ -41,3 +41,9 @@ a {
 ```
 a{color:zero(0,one(1.1,two(2.22%,three(3.333px))))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: zero(0, one(1.1, two(2.22%, three(3.333px)))); }
+```

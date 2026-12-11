@@ -44,3 +44,9 @@ function f(n){if(n>1)return!0;return!1}
 ```
 function f(n){return n>1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(n){if(n>1)return!0;return!1}
+```

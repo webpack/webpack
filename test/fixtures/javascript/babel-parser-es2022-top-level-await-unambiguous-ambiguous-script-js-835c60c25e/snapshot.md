@@ -79,3 +79,17 @@ Program[0,66] sourceType="script"
         right: Literal[61,62] value=0 raw="0"
       right: Identifier[64,65] name="u"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+await
+0
+
+await + 0
+await - 0
+await ( 0 )
+await [ 0 ]
+await / 0 /u
+
+```

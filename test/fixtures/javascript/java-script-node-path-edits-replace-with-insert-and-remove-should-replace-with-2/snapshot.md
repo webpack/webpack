@@ -26,3 +26,9 @@ f(a, b);
 ```
 f(a,b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(a,b);
+```

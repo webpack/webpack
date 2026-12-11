@@ -52,3 +52,18 @@ k(
 ```
 k((()=>{if(g(),f(),0){return x()}else{return y()}})());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+k(
+	(() => {
+		if ((g(), f(), 0)) {
+			return x();
+		} else {
+			return y();
+		}
+	})()
+);
+
+```

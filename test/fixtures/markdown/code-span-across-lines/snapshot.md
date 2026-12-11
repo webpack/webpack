@@ -17,3 +17,11 @@ Root[0,10]
 ```
 `one two`
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`one
+two`
+
+```

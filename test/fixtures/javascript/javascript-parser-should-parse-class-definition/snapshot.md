@@ -51,3 +51,18 @@ class memberExpr {
 ```
 class memberExpr{cde(){abc("cde")}static fgh(){abc("fgh");fgh()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class memberExpr {
+					cde() {
+						abc("cde");
+					}
+
+					static fgh() {
+						abc("fgh");
+						fgh();
+					}
+				}
+```

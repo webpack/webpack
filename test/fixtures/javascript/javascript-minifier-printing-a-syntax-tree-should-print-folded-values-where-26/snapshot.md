@@ -38,3 +38,9 @@ g(new(1?a.b():c));
 ```
 g(new(a.b()));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+g(new (1 ? a.b() : c))
+```

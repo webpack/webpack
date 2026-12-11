@@ -45,3 +45,9 @@ function f(x,y,g){return[(`a${x}`+1).length]}
 ```
 function f(x,y,g){return[`a${x}1`.length]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[(`a${x}`+1).length]}
+```

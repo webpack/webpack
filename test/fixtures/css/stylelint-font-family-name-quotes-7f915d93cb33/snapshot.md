@@ -34,3 +34,9 @@ a {
 ```
 a{font-family:"Hawaii 5-0",Arial,cursive}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: 'Hawaii 5-0', "Arial", cursive; }
+```

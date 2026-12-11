@@ -26,3 +26,13 @@ categories: {
 }
 }) }}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{{ rule({
+    categories: {
+    }
+}) }}
+
+```

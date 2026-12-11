@@ -40,3 +40,9 @@ function f(){if(0&&x())g()}
 ```
 function f(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(0&&x())g()}
+```

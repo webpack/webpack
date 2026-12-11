@@ -43,3 +43,9 @@ a {
 ```
 a{color:color(from InactiveCaptionText srgb r g b / .5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: CoLoR(from InactiveCaptionText srgb r g b / 0.5); }
+```

@@ -18,3 +18,9 @@ Document[0,4]
 ```
 warning[0,4]:expected-doctype-but-got-end-tag warning[0,4]:unexpected-end-tag-before-html
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</p>
+```

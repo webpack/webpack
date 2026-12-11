@@ -121,3 +121,33 @@ ANSWER(svg/foreign-element)
 ```
 {"asserted":[["css/embedded-stylesheet","json","javascript/script","css/block-contents","javascript/event-handler","svg/foreign-element","html/srcdoc","html/srcdoc"],"<!doctype html><html lang=en><head><title>   every embedded body   </title><style>ANSWER(css/embedded-stylesheet)</style><script type=application/json>ANSWER(json)</script><script>ANSWER(javascript/script)</script></head><body>\n<p style=ANSWER(css/block-contents) onclick=ANSWER(javascript/event-handler)>styled</p>\nANSWER(svg/foreign-element)\n<iframe srcdoc=\"ANSWER(html/srcdoc)\"></iframe>\n<iframe srcdoc=\"ANSWER(html/srcdoc)\"></iframe>\n\n</body></html>"]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<html lang="en">
+<head>
+<title>   every embedded body   </title>
+<style>
+  /* a comment */
+  .a { color : #ff0000 ; margin : 10px 10px 10px 10px }
+  .svg { background : url("data:image/svg+xml,<svg>   <rect  fill='red' />   </svg>") }
+  .css { background : url("data:text/css,.i {  color : #ff0000  }") }
+  .html { background : url("data:text/html,<div>  <!-- x -->  <p>hi</p>  </div>") }
+  .json { background : url('data:application/json,{ "a" :  1 }') }
+  .js { background : url("data:text/javascript,var  a  =  1 ;") }
+  .b64 { background : url("data:text/css;base64,LmlubmVyIHsgIGNvbG9yIDogI2ZmMDAwMCAgfQ==") }
+  .png { background : url("data:image/png;base64,AAAA") }
+</style>
+<script type="application/json">  { "a" :  1 , "b" : [ 1 , 2 ] }  </script>
+<script>  var  a  =  1 ;  function  f ( ) { return  a }  </script>
+</head>
+<body>
+<p style="  COLOR : #ff0000 ;  margin : 10px 10px 10px 10px  " onclick="  f( 1 )  ;  g( 2 )  ;  h( 3 )  ">styled</p>
+<svg viewBox="0 0 2 2">   <rect  fill="red"  />   </svg>
+<iframe srcdoc="&lt;!-- c --&gt;&lt;style&gt;.s{ color : #ff0000 }&lt;/style&gt;&lt;p&gt;   deep   &lt;/p&gt;"></iframe>
+<iframe srcdoc=&lt;p&gt;bare&lt;/p&gt;></iframe>
+</body>
+</html>
+```

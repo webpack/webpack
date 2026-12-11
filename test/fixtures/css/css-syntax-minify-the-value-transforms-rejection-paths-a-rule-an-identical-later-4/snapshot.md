@@ -47,3 +47,9 @@ Stylesheet[0,33]
 ```
 @layer{.x{y:1}.a{c:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer{.a{c:red}.x{y:1}.a{c:red}}
+```

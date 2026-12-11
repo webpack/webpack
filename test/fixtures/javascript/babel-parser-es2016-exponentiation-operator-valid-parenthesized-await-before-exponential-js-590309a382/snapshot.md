@@ -27,3 +27,10 @@ async () => (await 5) ** 6;
 ```
 async()=>(await 5)**6;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async () => (await 5) ** 6;
+
+```

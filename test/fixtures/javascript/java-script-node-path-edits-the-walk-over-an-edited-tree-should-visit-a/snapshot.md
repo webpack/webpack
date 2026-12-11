@@ -30,3 +30,9 @@ g(h);
 ```
 f(a);g(h);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(a);g(h);
+```

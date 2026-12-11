@@ -40,3 +40,9 @@ export default function f(){g()}f();
 ```
 export default function f(){g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*#__NO_SIDE_EFFECTS__*/ export default function f() { g(); } f();
+```

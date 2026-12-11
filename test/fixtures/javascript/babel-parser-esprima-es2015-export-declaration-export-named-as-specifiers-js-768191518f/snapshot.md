@@ -34,3 +34,11 @@ var foo, bar;
 ```
 export{foo as default,bar};var foo,bar;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export {foo as default, bar};
+var foo, bar;
+
+```

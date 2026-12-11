@@ -33,3 +33,9 @@ Stylesheet[0,25]
 ```
 @foo{.foo{bar:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@foo { .foo { bar: 0; } }
+```

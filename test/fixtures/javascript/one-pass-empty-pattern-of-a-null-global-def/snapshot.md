@@ -63,3 +63,17 @@ try{(function(){const{}=Object;console.log("no throw")})()}catch(e){console.log(
 ```
 try{let{}=null;console.log("no throw")}catch(e){console.log(e.name)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+	(function () {
+		const {} = Object;
+		console.log("no throw");
+	})();
+} catch (e) {
+	console.log(e.name);
+}
+
+```

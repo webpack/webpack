@@ -28,3 +28,9 @@ a {
 ```
 a{font:icon}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: icon; }
+```

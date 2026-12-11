@@ -42,3 +42,16 @@ Document[0,179]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0H64V64H0z" fill="url(#a)"/><linearGradient id="a"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <rect fill="url(#a)" width="64" height="64"/>
+    <defs>
+        <linearGradient id="a">
+        </linearGradient>
+    </defs>
+</svg>
+
+```

@@ -37,3 +37,9 @@ a {
 ```
 a{transition-delay:.5s;-webkit-transition-duration:2s;-webkit-transition-property:top;-webkit-transition-timing-function:ease}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-delay: 0.5s; -webkit-transition-duration: 2s; -webkit-transition-property: top; -webkit-transition-timing-function: ease; }
+```

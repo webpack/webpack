@@ -47,3 +47,9 @@ function f(){!function(){g()}()?a():b()}
 ```
 function f(){!function(){g()}()?a():b()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){!function(){g()}()?a():b()}
+```

@@ -41,3 +41,9 @@ switch(x()){default:if(a)break;g()}
 ```
 switch(x()){default:if(a)break;g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(x()){default:if(a)break;g()}
+```

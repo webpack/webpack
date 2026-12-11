@@ -29,3 +29,9 @@ Stylesheet[0,33]
 ```
 a:hover:focus {}a:focus:hover {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover:focus {} a:focus:hover {}
+```

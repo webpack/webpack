@@ -37,3 +37,10 @@ label2: fn(2);
 ```
 fn(1);export function ef(){}label2:fn(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a */ // b
+fn(1); /*c*/ export /* d */ function ef() {} label2: /* e */ fn(2);
+```

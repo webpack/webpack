@@ -33,3 +33,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[12,28]:unexpected-start-
 ```
 <body class=x><div>a</div></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div>a</div><body class="x">
+```

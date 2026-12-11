@@ -28,3 +28,9 @@ a {
 ```
 a{z-index:calc(1.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{z-index:calc(1.5)}
+```

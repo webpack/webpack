@@ -25,3 +25,10 @@ class Foo extends Bar {}
 ```
 class Foo extends Bar{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo extends /** @type {string} */ (Bar) {}
+
+```

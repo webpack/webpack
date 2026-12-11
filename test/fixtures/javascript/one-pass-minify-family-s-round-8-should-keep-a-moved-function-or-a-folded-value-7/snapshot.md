@@ -40,3 +40,9 @@ function g(a, b) {
 ```
 function g(a,b){var r=a+b;throw[r][0]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(a,b){var r=a+b;throw[r][0]}
+```

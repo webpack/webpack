@@ -62,3 +62,15 @@ function getLanguageByInterpreter(languages, file) {
 ```
 function getLanguageByInterpreter(languages,file){return languages.find(language=>language.interpreters?.includes(interpreter));return languages.find(language=>language.interpreters.includes(interpreter))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function getLanguageByInterpreter(languages, file) {
+  return languages.find((language) => language.interpreters?.includes(interpreter),
+  );
+  return languages.find((language) =>language.interpreters.includes(interpreter),
+  );
+}
+
+```

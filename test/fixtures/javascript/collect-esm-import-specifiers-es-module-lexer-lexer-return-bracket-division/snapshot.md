@@ -32,3 +32,9 @@ function variance() {
 ```
 function variance(){return s/(a-1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function variance(){return s/(a-1)}
+```

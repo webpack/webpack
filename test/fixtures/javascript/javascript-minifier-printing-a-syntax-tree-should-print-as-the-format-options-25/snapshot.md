@@ -27,3 +27,9 @@ x = [/a/gi, /b/dgimsy];
 ```
 x=[/a/gi,/b/dgimsy];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = [/a/ig, /b/ymgsid]
+```

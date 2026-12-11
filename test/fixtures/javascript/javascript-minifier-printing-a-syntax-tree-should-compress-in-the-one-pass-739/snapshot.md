@@ -149,3 +149,13 @@ console.log(a+"",(a+b)+"",(a-b)+"",(a*b)+"",(a||b)+"",(a?b:c)+"",String(a,b),Str
 ```
 console.log(String(a),String(a+b),String(a-b),String(a*b),String(a||b),String(a?b:c),String(a,b),String(...a),""),x=String(a).length+String(a)+typeof String(a),y=`${String(a)}`+(1-String(a))+(String(a!=b)==b)+String(a)**2,z=c?String(a):String(b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(String(a), String(a + b), String(a - b), String(a * b), String(a || b), String(a ? b : c), String(a, b), String(...a), String());
+x = String(a).length + String(a) + typeof String(a);
+y = `${String(a)}` + (1 - String(a)) + (String(!(a == b)) == b) + String(a) ** 2;
+z = c ? String(a) : String(b);
+
+```

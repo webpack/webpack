@@ -31,3 +31,9 @@ a {
 ```
 a{p:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:rem(1px, 2px)}
+```

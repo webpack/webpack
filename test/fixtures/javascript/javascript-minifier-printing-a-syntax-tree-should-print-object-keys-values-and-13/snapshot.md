@@ -95,3 +95,9 @@ console.log(
 ```
 ({v:Object.keys}={v:function(){return["w"]}}),console.log(Object.keys({a:1,b:2}).join(),Object.values({a:3}).join(),Object.entries({c:4}).join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({v:Object.keys}={v:function(){return ['w']}});console.log(Object.keys({a:1,b:2}).join(), Object.values({a:3}).join(), Object.entries({c:4}).join());
+```

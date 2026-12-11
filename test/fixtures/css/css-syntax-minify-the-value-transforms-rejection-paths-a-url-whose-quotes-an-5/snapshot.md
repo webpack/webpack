@@ -28,3 +28,9 @@ a {
 ```
 a{background:url(http://x/y\ z)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url("http://x/y z")}
+```

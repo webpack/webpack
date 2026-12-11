@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:fangsong}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: fangsong; }
+```

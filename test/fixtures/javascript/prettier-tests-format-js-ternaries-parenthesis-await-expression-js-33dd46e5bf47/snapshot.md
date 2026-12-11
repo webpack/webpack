@@ -42,3 +42,12 @@ stopDirectory =
 ```
 stopDirectory=await(useCache?memoizedFindProjectRoot:findProjectRootWithoutCache)(path.dirname(path.resolve(filePath)));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+stopDirectory = await (useCache
+  ? memoizedFindProjectRoot
+  : findProjectRootWithoutCache)(path.dirname(path.resolve(filePath)));
+
+```

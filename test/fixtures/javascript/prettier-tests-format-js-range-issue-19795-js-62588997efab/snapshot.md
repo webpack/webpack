@@ -33,3 +33,13 @@ beforeEach(
 ```
 beforeEach(()=>{a()});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+beforeEach(() => {
+  // c
+  a();
+});
+
+```

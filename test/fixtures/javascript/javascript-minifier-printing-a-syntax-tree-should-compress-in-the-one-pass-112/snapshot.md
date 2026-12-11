@@ -86,3 +86,9 @@ function f(a,b){const T=1;if(a)for(;;)g();else y();if(h(),b)x();else y();if(0){l
 ```
 function f(f,e){if(f)for(;;)g();else y();h(),e?x():y(),g([f])}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b){ const T = 1; if (a) for (;;) g(); else y(); if ((h(), b)) x(); else y(); if (0) { let w = () => { var z } } g([T ? a : 2]) }
+```

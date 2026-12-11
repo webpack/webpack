@@ -32,3 +32,9 @@ a {
 ```
 a{p:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:rgb(255,0,0)}
+```

@@ -32,3 +32,9 @@ import "./a";
 ```
 const o={export(){}};import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const o = { export() {} }; import "./a";
+```

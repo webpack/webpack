@@ -49,3 +49,21 @@ Document[0,134]
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+    blink{
+
+        display:  none ;}
+    </style>
+</head>
+<body></body>
+</html>
+
+
+```

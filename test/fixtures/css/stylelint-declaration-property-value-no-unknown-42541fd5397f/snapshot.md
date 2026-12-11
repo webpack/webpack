@@ -30,3 +30,9 @@ a {
 ```
 a{font-family:serif sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: serif sans-serif; }
+```

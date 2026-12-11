@@ -40,3 +40,9 @@ a{background:u\72 l("a")}
 ```
 a{background:url(a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:u\72 l("a")}
+```

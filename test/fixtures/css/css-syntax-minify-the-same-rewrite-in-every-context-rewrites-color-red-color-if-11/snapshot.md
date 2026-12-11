@@ -56,3 +56,9 @@ Stylesheet[0,73]
 ```
 .p{@media (width>=600px){color:red;color:if(style(--x:1):red;else:blue)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media (width>=600px){color:red;color:if(style(--x:1):red;else:blue)}}
+```

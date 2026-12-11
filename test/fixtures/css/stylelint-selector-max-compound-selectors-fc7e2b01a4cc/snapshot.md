@@ -29,3 +29,9 @@ Stylesheet[0,18]
   .de > & {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.cd { .de > & {} }
+```

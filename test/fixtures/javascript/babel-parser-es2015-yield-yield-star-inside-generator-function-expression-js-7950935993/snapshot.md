@@ -31,3 +31,9 @@ Program[0,27] sourceType="module"
 ```
 (function*(){yield*v});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function* () { yield *v })
+```

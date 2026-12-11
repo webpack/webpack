@@ -21,3 +21,9 @@ error[11,11]:eof-in-qualified-rule
 ```
 content:"a"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+content:'a'
+```

@@ -26,3 +26,10 @@ const importResult = import("test.js");
 ```
 const importResult=import("test.js");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const importResult = import('test.js');
+
+```

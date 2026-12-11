@@ -33,3 +33,9 @@ warning[25,26]:unexpected-null-character warning[20,26]:invalid-codepoint warnin
 ```
 <!doctype html><div>&</div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<!DOCTYPE html><div>&amp;\u0000"
+```

@@ -29,3 +29,9 @@ warning[0,8]:expected-doctype-but-got-start-tag
 <script>a()</script><script>// c
 "use strict";b()</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<script>a()</script><script>// c\r\"use strict\";b()</script>"
+```

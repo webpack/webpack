@@ -26,3 +26,9 @@ Stylesheet[0,24]
 ```
 @page :not-my-pseudo{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@page :not-my-pseudo { }
+```

@@ -29,3 +29,9 @@ a {
 ```
 a{stroke-dasharray:1 2em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{stroke-dasharray:1 2em}
+```

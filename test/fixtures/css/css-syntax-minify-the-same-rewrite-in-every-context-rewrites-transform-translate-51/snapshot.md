@@ -45,3 +45,9 @@ Stylesheet[0,44]
 ```
 .p{.a{transform:translateZ(calc(0% + 1px))}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{transform:translateZ(calc(0% + 1px))}}
+```

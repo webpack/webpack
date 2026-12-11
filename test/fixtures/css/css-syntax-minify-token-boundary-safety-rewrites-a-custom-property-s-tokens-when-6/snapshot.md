@@ -36,3 +36,9 @@ a{--x:max(1px,0.0625rem)}
 ```
 a{--x:max(1px,.0625rem)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:max(1px,0.0625rem)}
+```

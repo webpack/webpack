@@ -31,3 +31,10 @@ for ({ x, y } of z) ;
 ```
 for({x,y}of z);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for ({x, y} of z);
+
+```

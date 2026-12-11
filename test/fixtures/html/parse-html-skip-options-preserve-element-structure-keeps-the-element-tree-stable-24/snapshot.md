@@ -92,3 +92,9 @@ Document[0,42]
           childNodes: Element[12,28] name="tr" name[13,15] content[16,28] startTag[12,16]
             childNodes: Element[16,28] name="td" name[17,19] content[20,23] startTag[16,20] endTag[23,28]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a<table>\r\n  <tr><td>b\u0000c</td></tr></table>d"
+```

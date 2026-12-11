@@ -50,3 +50,9 @@ Stylesheet[0,67]
 ```
 @media x{@font-face{font-family:x}}.b{top:0}@media x{.a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media x{@font-face{font-family:x}}.b{top:0}@media x{.a{color:red}}
+```

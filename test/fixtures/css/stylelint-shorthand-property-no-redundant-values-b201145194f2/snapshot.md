@@ -34,3 +34,9 @@ a {
 ```
 a{border-color:#fff}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-color: #fff #fff #fff #fff; }
+```

@@ -37,3 +37,9 @@ a {
 ```
 a{top:calc(30vh + 15px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(0.3 * 100vh + 15px); }
+```

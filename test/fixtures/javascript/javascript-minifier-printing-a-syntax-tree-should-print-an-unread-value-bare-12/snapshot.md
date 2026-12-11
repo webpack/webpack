@@ -67,3 +67,9 @@ Program[0,73] sourceType="module"
 ```
 f(),g(),e(),h;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({[1?'foo':b]:1});({['a']:f()});({[1+1]:g()});({['c']:1,d:e()});({[h]:1})
+```

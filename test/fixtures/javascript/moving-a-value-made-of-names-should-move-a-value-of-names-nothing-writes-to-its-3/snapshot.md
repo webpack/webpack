@@ -60,3 +60,9 @@ function f(o, t) {
 ```
 function f(o,t){var a=o.w,w=a!==void 0&&a;t.x=1,g(),t.w=w;return t}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,t){var a=o.w,w=a!==void 0&&a;t.x=1,g(),t.w=w;return t}
+```

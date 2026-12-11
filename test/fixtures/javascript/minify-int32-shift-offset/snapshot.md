@@ -72,3 +72,10 @@ const SIZE=4;const SIZE_SHIFT=2;const START_OFFSET=0;const TYPE_OFFSET=1;export 
 ```
 export let start=buffer[index<<2];export let previousType=buffer[(index<<2)-3];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const SIZE = 4; const SIZE_SHIFT = 2; const START_OFFSET = 0; const TYPE_OFFSET = 1; export let start = buffer[(index << SIZE_SHIFT) + START_OFFSET]; export let previousType = buffer[(index << SIZE_SHIFT) - SIZE + TYPE_OFFSET];
+
+```

@@ -59,3 +59,15 @@ import second from "second"with{ type: "css" };
 ```
 import first from"first"with{type:"json"};import("dynamic",{with:{type:"json"}});import.meta.url;import noAttrs from"no-attrs";import second from"second"with{type:"css"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      import first from 'first' with { type: 'json' }
+      import('dynamic', { with: { type: 'json' } })
+      import.meta.url
+      import noAttrs from 'no-attrs'
+      import second from 'second' with { type: 'css' }
+    
+```

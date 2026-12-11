@@ -33,3 +33,9 @@ foo {
   bar > & baz ~ quux {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo { bar > & baz ~ quux {} }
+```

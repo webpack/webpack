@@ -36,3 +36,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[50,50]:expected-closing-
 ```
 <select><option><span><style>/*a*/</style></span>a</select>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><option><span><style>/*a*/</style></span>a
+```

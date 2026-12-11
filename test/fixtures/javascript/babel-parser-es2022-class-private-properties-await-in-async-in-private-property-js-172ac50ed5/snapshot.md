@@ -31,3 +31,12 @@ class C {
 ```
 class C{#p=async()=>await 42}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  #p = async () => await 42;
+}
+
+```

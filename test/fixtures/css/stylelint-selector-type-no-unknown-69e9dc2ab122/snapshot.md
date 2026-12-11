@@ -32,3 +32,9 @@ Stylesheet[0,45]
   100% {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media keyframes { 0.0% {} 49.1% {} 100% {} }
+```

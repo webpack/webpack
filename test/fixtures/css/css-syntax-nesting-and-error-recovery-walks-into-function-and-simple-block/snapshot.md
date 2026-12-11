@@ -44,3 +44,9 @@ a{grid:[x]3px;width:3}
 ```
 QualifiedRule[0,33] Ident[0,1] /Ident Declaration(width)[2,19] Function(calc)[8,19] Number[13,14] /Number Whitespace[14,15] /Whitespace Delim[15,16] /Delim Whitespace[16,17] /Whitespace Number[17,18] /Number /Function /Declaration Declaration(grid)[20,32] SimpleBlock[25,28] Ident[26,27] /Ident /SimpleBlock Whitespace[28,29] /Whitespace Dimension(px)[29,32] /Dimension /Declaration /QualifiedRule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc(1 + 2);grid:[x] 3px}
+```

@@ -35,3 +35,9 @@ Stylesheet[0,89]
 ```
 @counter-style winners-list{system:fixed;symbols:url(gold-medal.svg);suffix:" "}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@counter-style winners-list { system: fixed; symbols: url(gold-medal.svg); suffix: " "; }
+```

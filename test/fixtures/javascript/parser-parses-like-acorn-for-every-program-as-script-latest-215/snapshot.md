@@ -30,3 +30,9 @@ function f(a = 1) {}
 ```
 "use strict";function f(a=1){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'use strict'; function f(a = 1) {}
+```

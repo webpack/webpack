@@ -20,3 +20,9 @@ Stylesheet[0,22]
 ```
 a:-moz-placeholder {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:-moz-placeholder { }
+```

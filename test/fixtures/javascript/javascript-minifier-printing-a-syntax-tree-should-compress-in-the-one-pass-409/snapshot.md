@@ -42,3 +42,9 @@ function f(){{if(a)return 1}return 2}
 ```
 function f(){return a?1:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){{if(a)return 1}return 2}
+```

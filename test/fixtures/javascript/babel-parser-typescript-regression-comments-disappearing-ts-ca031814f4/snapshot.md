@@ -28,3 +28,15 @@ let fun = () => 1;
 ```
 let fun=()=>1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let fun = () => {
+    // one
+    // two
+    // three
+    return (1);
+}
+
+```

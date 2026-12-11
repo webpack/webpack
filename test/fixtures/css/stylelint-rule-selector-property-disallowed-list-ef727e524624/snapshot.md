@@ -35,3 +35,9 @@ b {
 ```
 b{& a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b { & a { color: red; } }
+```

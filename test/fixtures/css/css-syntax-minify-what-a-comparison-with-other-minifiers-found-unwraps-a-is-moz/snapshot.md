@@ -32,3 +32,9 @@ Stylesheet[0,21]
 ```
 .a:is(:-moz-foo){x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is(:-moz-foo){x:1}
+```

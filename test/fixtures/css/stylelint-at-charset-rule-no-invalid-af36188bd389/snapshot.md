@@ -31,3 +31,10 @@ Stylesheet[0,36]
 ```
 @charset "utf-8"{}a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "utf-8"{}
+a { color: red; }
+```

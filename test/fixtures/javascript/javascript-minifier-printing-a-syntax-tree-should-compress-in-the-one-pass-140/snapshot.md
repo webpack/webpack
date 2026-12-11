@@ -81,3 +81,9 @@ function f(){function r(){return a()}function a(){return arguments.callee}functi
 ```
 function f(){function n(){return r()}function r(){return arguments.callee}function t(){return()=>1}return[n(),n(),t(),t()]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { function r() { return a() } function a() { return arguments.callee } function s() { return b(1) } function b(n) { return () => n } return [r(), r(), s(), s()] }
+```

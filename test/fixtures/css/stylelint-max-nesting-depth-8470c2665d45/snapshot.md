@@ -47,3 +47,9 @@ a {
 ```
 a{b{&:nest{&:nest-lvl2{top:0}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { &:nest { &:nest-lvl2 { top: 0; }}}}
+```

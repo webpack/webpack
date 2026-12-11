@@ -31,3 +31,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,8]:incorrectly-opened-
 ```
 <body></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<body><!\u0000>"
+```

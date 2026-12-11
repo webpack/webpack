@@ -48,3 +48,11 @@ g([1].concat(2).length);[1].concat(2).length;
 ```
 g(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+g([1].concat(2).length);
+[1].concat(2).length;
+
+```

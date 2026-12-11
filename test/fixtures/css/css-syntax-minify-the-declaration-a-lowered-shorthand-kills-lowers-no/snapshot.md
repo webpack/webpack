@@ -37,3 +37,9 @@ a{text-decoration:overline;text-decoration:var(--x)}
 ```
 a{text-decoration:var(--x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:overline;text-decoration:var(--x)}
+```

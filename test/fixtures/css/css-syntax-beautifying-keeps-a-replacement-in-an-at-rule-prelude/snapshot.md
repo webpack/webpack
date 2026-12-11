@@ -74,3 +74,9 @@ Dimension[53,56] !replace
 Dimension[119,122]
 /Dimension
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width:1px){a{color:red}}@container style(--a:1px){a{color:red}}
+```

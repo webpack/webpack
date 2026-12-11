@@ -56,3 +56,21 @@ Stylesheet[0,162]
 ```
 @mixin --qux-baz(@contents){@supports(overflow-anchor:auto){@contents}}body{@apply --qux-baz{@font-face{ascent-override:foo}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@mixin --qux-baz(@contents) {
+	@supports (overflow-anchor: auto) {
+		@contents;
+	}
+}
+
+body {
+	@apply --qux-baz {
+		@font-face {
+		  ascent-override: foo;
+		}
+	}
+}
+```

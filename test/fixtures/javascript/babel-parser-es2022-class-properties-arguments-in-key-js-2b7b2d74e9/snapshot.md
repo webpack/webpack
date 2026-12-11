@@ -34,3 +34,13 @@ function fn() {
 ```
 function fn(){class A{[arguments]=2}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function fn() {
+  class A {
+    [arguments] = 2;
+  }
+}
+```

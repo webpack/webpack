@@ -33,3 +33,9 @@ a{color:#f000}
 ```
 a{color:rgba(255,0,0,0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#ff000000}
+```

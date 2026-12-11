@@ -30,3 +30,12 @@ class c {
 ```
 class c{["i"](){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class c {
+  ["i"]() {}
+}
+
+```

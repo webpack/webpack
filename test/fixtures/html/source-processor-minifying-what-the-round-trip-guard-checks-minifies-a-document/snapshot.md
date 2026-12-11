@@ -81,3 +81,13 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[9,32]:unexpected-start-t
 ```
 svg/foreign-element:"<svg viewBox=\"0 0 8 8\">   <circle cx=4 cy=4 r=3 />   </svg>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table>
+	<svg viewBox="0 0 8 8">   <circle cx="4" cy="4" r="3"/>   </svg>
+	<tr><td class="a  b">y</td></tr>
+</table>
+
+```

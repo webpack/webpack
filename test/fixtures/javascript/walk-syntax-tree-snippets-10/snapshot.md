@@ -62,3 +62,9 @@ class K {
 ```
 function f({a=1},[b],...c){return a}function g(){"use strict"}class K{#x;static{fn(1)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f({ a = 1 }, [b], ...c) { return a; } function g() { 'use strict'; } class K { #x; static { fn(1); } }
+```

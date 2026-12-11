@@ -28,3 +28,9 @@ Program[0,13] sourceType="module"
 ```
 [...[],1][0];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[...[], 1][0]
+```

@@ -29,3 +29,10 @@ new f(g, ...h = i);
 ```
 new f(g,...h=i);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new f(g, ...h = i);
+
+```

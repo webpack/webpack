@@ -28,3 +28,9 @@ import "./a";
 ```
 importScripts("./nope");import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+importScripts("./nope"); import "./a";
+```

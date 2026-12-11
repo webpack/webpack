@@ -29,3 +29,9 @@ a {
 ```
 a{color:VAR(--baz)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: VAR(--baz); }
+```

@@ -26,3 +26,10 @@ Program[0,32] sourceType="module"
 ```
 ({"この事はつもり素晴らしいことさ":"35jL9V"});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({'この事はつもり素晴らしいことさ': '35jL9V'})
+
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{--var:{foo:bar;baz:{}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--var:{foo:bar;baz:{}}}
+```

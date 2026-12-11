@@ -70,3 +70,9 @@ export function r(){Object.keys=()=>["k"];[Object.values]=[()=>1];return[Object.
 ```
 export function r(){Object.keys=()=>["k"],[Object.values]=[()=>1];return[Object.keys([1]),Object.values("a"),[["0","a"]]]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function r(){Object.keys=()=>["k"];[Object.values]=[()=>1];return[Object.keys([1]),Object.values("a"),Object.entries("a")]}
+```

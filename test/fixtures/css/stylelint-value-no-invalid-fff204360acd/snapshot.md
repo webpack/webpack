@@ -31,3 +31,9 @@ a {
 ```
 a{content:attr(data-foo))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: attr(data-foo) ); }
+```

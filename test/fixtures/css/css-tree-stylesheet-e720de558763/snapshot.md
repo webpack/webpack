@@ -45,3 +45,12 @@ warning[17,18]:newline-in-string
 .first{color:red"
 }.thisAndAllFollowingRulesGetSwallowed{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.first{color:red"
+}.thisAndAllFollowingRulesGetSwallowed {
+  color: red
+}
+```

@@ -19,3 +19,10 @@ Root[0,93]
 ```
 - This is a long long long long long long long long long long long long long long paragraph.
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- This is a long long long long long long long long long long long long long long paragraph.
+
+```

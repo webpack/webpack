@@ -27,3 +27,9 @@ Stylesheet[0,37]
 ```
 @viewport{orientation:landscape}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@VIEWPORT { orientation: landscape; }
+```

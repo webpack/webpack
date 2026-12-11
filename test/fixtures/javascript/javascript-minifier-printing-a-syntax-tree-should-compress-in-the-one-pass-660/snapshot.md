@@ -78,3 +78,9 @@ function f(Math,parseInt){x=[Math.abs(-1),parseInt("1")]}x=[Math?.abs(-1),Math.a
 ```
 function f(a,t){x=[a.abs(-1),t("1")]}x=[Math?.abs(-1),Math.abs?.(-1),Math.abs(g),Math.abs(/*! c */1)];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(Math,parseInt){x=[Math.abs(-1),parseInt("1")]}x=[Math?.abs(-1),Math.abs?.(-1),Math.abs(...[g]),Math.abs(/*! c */1)]
+```

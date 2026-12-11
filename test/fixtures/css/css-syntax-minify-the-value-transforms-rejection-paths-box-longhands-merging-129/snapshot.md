@@ -36,3 +36,9 @@ a {
 ```
 a{margin:.2em 2em.2em.4em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin:.2em 0 .2em .4em;margin-right:2em}
+```

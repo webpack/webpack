@@ -40,3 +40,9 @@ a {
 ```
 a{&:visited{b{top:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:visited { b { top: 0; } } }
+```

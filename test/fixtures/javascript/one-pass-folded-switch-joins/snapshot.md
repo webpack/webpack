@@ -134,3 +134,31 @@ var log=[];function run(flag){log.push("start"),log.push("one"),log.push("middle
 ```
 var log=[];function run(o){log.push("start"),log.push("one"),log.push("middle"),log.push("two"),log.push("three"),log.push("end",o)}run(1),run(0),console.log(log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function run(flag) {
+	log.push("start");
+	if (1)
+		switch (1) {
+			case 1:
+				log.push("one");
+		}
+	log.push("middle");
+	switch (2) {
+		case 1:
+			log.push("skipped");
+			break;
+		case 2:
+			log.push("two");
+			log.push("three");
+	}
+	log.push("end", flag);
+}
+run(1);
+run(0);
+console.log(log.join());
+
+```

@@ -36,3 +36,14 @@ expect(() => {}).toTriggerReadyStateChanges([]);
 ```
 expect(()=>{}).toTriggerReadyStateChanges([]);[1,2,3];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+expect(() => {}).toTriggerReadyStateChanges([
+  // Nothing.
+]);
+
+[1 /* first comment */, 2 /* second comment */, 3];
+
+```

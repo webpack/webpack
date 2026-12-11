@@ -53,3 +53,9 @@ b a {
 ```
 b a{color:red}@media print{#c a,a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b a { color: red; } @media print { #c a { color: red; } a { color: red; } }
+```

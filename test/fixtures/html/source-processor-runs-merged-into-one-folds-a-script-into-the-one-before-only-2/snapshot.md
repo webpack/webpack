@@ -42,3 +42,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p><script>a()</script><!--x--><script>b()</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><script>a()</script><!--x--><script>b()</script>
+```

@@ -32,3 +32,16 @@ async function foo() {
 ```
 async function foo(){(await thing()).blah}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function foo() {
+(
+  	// prettier-ignore
+  	// b
+	await thing()
+).blah
+}
+
+```

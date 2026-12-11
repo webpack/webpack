@@ -34,3 +34,14 @@ const obj = { a: true, b: true, "𐊧": true };
 ```
 const obj={a:true,b:true,"𐊧":true};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const obj = {
+ 'a': true,
+ b: true,
+ "𐊧": true,
+}
+
+```

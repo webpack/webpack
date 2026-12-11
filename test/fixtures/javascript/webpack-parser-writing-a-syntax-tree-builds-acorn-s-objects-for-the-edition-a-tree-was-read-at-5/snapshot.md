@@ -38,3 +38,10 @@ async function d() {
 ```
 export*from"a";import b from"c";async function d(){for await(e of f);}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * from "a"; import b from "c"; async function d() { for await (e of f); }
+
+```

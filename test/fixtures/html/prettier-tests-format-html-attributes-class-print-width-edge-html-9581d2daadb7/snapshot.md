@@ -42,3 +42,11 @@ warning[0,104]:expected-doctype-but-got-start-tag
 </div>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div aria-hidden="true" class="border rounded-1 flex-shrink-0 bg-gray px-1 loooooooooooooooooooooooong">
+</div>
+
+```

@@ -30,3 +30,9 @@ a {
 ```
 a{clip-path:ellipse()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:ellipse(closest-side closest-side)}
+```

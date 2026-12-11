@@ -39,3 +39,9 @@ console.log(delete Number.POSITIVE_INFINITY,Number.POSITIVE_INFINITY);
 ```
 console.log(delete Number.POSITIVE_INFINITY,1/0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(delete Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY)
+```

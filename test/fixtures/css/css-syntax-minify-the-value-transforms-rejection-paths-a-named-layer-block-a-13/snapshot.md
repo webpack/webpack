@@ -45,3 +45,9 @@ Stylesheet[0,52]
 ```
 @media all{@layer{a{color:red}}@layer{b{color:red}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{@layer{a{color:red}}@layer{b{color:red}}}
+```

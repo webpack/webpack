@@ -42,3 +42,11 @@ class x {
 ```
 const y=1;class x{static{var x=42;var y}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const y = 1;
+class x { static { var x = 42; var y; } }
+
+```

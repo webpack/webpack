@@ -28,3 +28,9 @@ root {
 ```
 root{--margin:10pix}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+root { --margin: 10pix; }
+```

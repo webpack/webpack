@@ -31,3 +31,9 @@ li::marker {
 ```
 li::marker{font-variant-numeric:tabular-nums}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+li::marker { font-variant-numeric: tabular-nums; }
+```

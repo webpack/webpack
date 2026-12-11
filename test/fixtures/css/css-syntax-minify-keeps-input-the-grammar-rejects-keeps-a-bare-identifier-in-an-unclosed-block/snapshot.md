@@ -30,3 +30,9 @@ error[2,2]:eof-in-qualified-rule
 ```
 {a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{a
+```

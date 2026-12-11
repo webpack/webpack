@@ -52,3 +52,17 @@ Stylesheet[0,88]
 ```
 --- title: Title description: Description # This is a comment --- a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+title: Title
+description: Description
+# This is a comment
+---
+
+a {
+    color: red;
+}
+```

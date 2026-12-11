@@ -51,3 +51,9 @@ function f(){let later=1;g(()=>later);return later}it(f());
 ```
 function f(){return g(()=>1),1}it(f());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ let later = 1; g(() => later); return later } it(f())
+```

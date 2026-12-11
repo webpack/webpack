@@ -35,3 +35,9 @@ Stylesheet[0,45]
 ```
 @--bar-baz qux{@media all{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@--bar-baz qux { @media all { color: red; } }
+```

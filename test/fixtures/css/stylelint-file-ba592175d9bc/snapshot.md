@@ -18,3 +18,11 @@ Stylesheet[38,44]
 ```
 a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable block-no-empty */
+a {}
+
+```

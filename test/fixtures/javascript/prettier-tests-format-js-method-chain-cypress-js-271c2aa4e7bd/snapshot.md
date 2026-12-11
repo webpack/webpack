@@ -54,3 +54,16 @@ cy.get(".ready").should("have.text", "FOO").should("have.css", "color", "#aaa");
 ```
 cy.get("option:first").should("be.selected").and("have.value","Metallica");cy.get(".ready").should("have.text","FOO").should("have.css","color","#aaa");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+cy.get('option:first')
+  .should('be.selected')
+  .and('have.value', 'Metallica')
+
+cy.get(".ready")
+  .should("have.text", "FOO")
+  .should("have.css", "color", "#aaa");
+
+```

@@ -35,3 +35,9 @@ A<table><td></td></table>
 ```
 A<table><td></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><td></tbody>A
+```

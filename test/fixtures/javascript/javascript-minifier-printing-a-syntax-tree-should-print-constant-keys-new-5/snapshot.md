@@ -60,3 +60,9 @@ export function late(g){function first(){return limit}const limit=3;g(first);ret
 ```
 export function late(t){function i(){return r}let r=3;t(i);return[i(),6,r]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function late(g){ function first(){return limit} const limit = 3; g(first); return [first(), limit*2, limit] }
+```

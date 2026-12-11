@@ -25,3 +25,9 @@ var x = /[a-z]/u;
 ```
 var x=/[a-z]/u;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = /[a-z]/u
+```

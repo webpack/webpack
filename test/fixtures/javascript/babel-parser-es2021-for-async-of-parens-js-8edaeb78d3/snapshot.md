@@ -25,3 +25,10 @@ for ((async) of x) ;
 ```
 for((async)of x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for ((async) of x);
+
+```

@@ -36,3 +36,12 @@ class C {
 ```
 class C{p=function*(){yield+42}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  p = function* () { yield + 42 };
+}
+
+```

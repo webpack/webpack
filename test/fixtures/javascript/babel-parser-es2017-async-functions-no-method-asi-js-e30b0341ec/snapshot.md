@@ -33,3 +33,12 @@ class A {
 ```
 class A{async;a(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  async
+  a(){}
+}
+```

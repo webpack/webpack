@@ -38,3 +38,9 @@ QualifiedRule[0,16] block[2,16]
   declarations: Declaration[4,15] name="color" name[4,9] value[11,14]
     value: Ident[11,14] value="red"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: red }
+```

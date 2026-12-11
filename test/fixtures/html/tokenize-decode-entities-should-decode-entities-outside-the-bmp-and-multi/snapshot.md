@@ -25,3 +25,9 @@ warning[0,7]:expected-doctype-but-got-chars
 ```
 Æ
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&AElig;
+```

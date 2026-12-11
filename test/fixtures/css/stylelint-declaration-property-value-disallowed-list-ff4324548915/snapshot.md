@@ -28,3 +28,9 @@ a {
 ```
 a{animation-timing-function:linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-timing-function: linear; }
+```

@@ -51,3 +51,9 @@ x=[parseInt("z",36),parseInt("123456789012345678901234"),parseFloat("1.234567890
 ```
 x=[parseInt("z",36),parseInt("123456789012345678901234"),parseFloat("1.23456789012345678901234"),255];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[parseInt("z",36),parseInt("123456789012345678901234"),parseFloat("1.23456789012345678901234"),parseInt("ff",16)]
+```

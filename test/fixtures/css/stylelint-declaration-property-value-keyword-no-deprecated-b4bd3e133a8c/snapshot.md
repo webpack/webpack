@@ -28,3 +28,9 @@ a {
 ```
 a{overflow-x:overlay}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow-x: overlay; }
+```

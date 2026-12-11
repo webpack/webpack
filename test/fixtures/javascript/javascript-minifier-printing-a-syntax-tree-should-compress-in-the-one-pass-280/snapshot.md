@@ -46,3 +46,9 @@ f=x=>{a();return b;g()};
 ```
 f=r=>{return a(),b;g()};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f=x=>{a();return b;g()}
+```

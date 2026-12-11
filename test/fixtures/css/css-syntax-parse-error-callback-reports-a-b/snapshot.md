@@ -25,3 +25,9 @@ warning[1,2]:unexpected-right-curly-bracket
 ```
 a}b {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a}b{}
+```

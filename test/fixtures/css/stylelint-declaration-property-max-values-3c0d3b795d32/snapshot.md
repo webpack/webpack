@@ -29,3 +29,9 @@ a {
 ```
 a{-webkit-transform:scale(1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-transform: scale(1); }
+```

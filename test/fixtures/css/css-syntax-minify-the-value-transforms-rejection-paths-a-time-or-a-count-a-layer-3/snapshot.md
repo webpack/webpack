@@ -35,3 +35,9 @@ a {
 ```
 a{animation:1s x,2s y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:1s x,2s 0s y}
+```

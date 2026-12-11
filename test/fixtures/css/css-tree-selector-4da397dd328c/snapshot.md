@@ -28,3 +28,9 @@ Stylesheet[0,18]
 ```
 :before{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:bEfOrE{color:red}
+```

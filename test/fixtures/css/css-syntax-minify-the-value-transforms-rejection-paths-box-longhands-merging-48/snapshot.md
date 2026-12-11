@@ -30,3 +30,9 @@ a {
 ```
 a{-ms-flex:1;-ms-flex-basis:auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-ms-flex:1;-ms-flex-basis:auto}
+```

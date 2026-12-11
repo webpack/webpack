@@ -26,3 +26,9 @@ x =
 ```
 x="a	b	c abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc ";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = 'a\tb\tc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc '
+```

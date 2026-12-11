@@ -20,3 +20,11 @@ Stylesheet[33,42]
 ```
 a {}b {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line */
+a{}
+b {}
+```

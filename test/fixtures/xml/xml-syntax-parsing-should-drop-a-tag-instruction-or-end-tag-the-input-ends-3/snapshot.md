@@ -17,3 +17,9 @@ Document[0,7]
 ```
 <r>x</r>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<r>x</r
+```

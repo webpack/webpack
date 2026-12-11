@@ -38,3 +38,10 @@ var x=(()=>1)();use(x);
 ```
 var x=1;use(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = /* @__PURE__ */ (() => 1)(); use(x);
+
+```

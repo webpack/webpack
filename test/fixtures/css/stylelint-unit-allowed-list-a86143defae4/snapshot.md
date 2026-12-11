@@ -28,3 +28,9 @@ a10rem {
 ```
 a10rem{margin:10em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a10rem { margin: 10em; }
+```

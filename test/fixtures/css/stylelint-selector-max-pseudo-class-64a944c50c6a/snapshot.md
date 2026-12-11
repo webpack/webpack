@@ -23,3 +23,10 @@ Stylesheet[0,19]
 ```
 a, a:first-child {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a,
+a:first-child {}
+```

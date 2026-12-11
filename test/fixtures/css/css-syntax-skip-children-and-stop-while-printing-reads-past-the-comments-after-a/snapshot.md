@@ -51,3 +51,9 @@ Comment[0,5] !stop
 ```
 x{y:1}z{w:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*a*/x{/*b*/y:1;/*c*/}/*d*/z{w:2}
+```

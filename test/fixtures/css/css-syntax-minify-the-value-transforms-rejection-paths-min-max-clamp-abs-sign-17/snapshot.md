@@ -30,3 +30,9 @@ a {
 ```
 a{x:5px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:hypot(3px,4px)}
+```

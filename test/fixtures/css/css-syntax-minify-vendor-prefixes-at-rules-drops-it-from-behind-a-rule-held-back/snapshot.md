@@ -55,3 +55,9 @@ i{top:0}@-webkit-keyframes s{to{opacity:1}}@keyframes s{to{opacity:1}}
 ```
 i{top:0}@keyframes s{to{opacity:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+i{top:0}@-webkit-keyframes s{to{opacity:1}}@keyframes s{to{opacity:1}}
+```

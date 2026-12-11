@@ -35,3 +35,9 @@ if(y)f();else f();
 ```
 if(y)f();else/*! c */f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(y)f();else/*! c */f()
+```

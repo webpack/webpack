@@ -35,3 +35,11 @@ import("foo.json", { with: { type: "json" } });
 ```
 import("foo.js");import("foo.json",{with:{type:"json"}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import("foo.js",);
+import("foo.json", { with: { type: "json" } },);
+
+```

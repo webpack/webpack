@@ -45,3 +45,10 @@ Stylesheet[0,156]
 ```
 @custom-media --small (width<=30em);@media (--small){a{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>")}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --small (max-width: 30em);
+@media (--small) { a { background : url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27/%3E") } }
+```

@@ -31,3 +31,9 @@ x;
 ```
 import x from"m"with{type:"json"};x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import x from 'm' with { type: 'json' }; x;
+```

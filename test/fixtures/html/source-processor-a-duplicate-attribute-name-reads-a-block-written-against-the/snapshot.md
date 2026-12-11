@@ -38,3 +38,9 @@ warning[25,26]:missing-whitespace-between-attributes warning[0,37]:expected-doct
 ```
 <span{% if x %} title=a {% endif %}>t</span{%>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<span{% if x %} title="a"{% endif %}>t</span>
+```

@@ -32,3 +32,9 @@ Stylesheet[0,31]
 ```
 @atrule{s{p:v}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule  {  s  {  p  :  v  }  }
+```

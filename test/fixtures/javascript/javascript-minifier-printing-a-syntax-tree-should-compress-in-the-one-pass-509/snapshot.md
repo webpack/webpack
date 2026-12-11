@@ -42,3 +42,9 @@ x=!(a==b);if(a&&true)b();
 ```
 x=!(/*c*/a==b);if(a&&/*k*/1)b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=!(/*c*/a==b);if(a&&/*k*/true)b()
+```

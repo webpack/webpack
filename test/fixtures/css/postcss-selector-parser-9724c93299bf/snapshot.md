@@ -39,3 +39,9 @@ Stylesheet[0,42]
 ```
 :target:before,a:after{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ *:target::before ,   a:after  {color:red}
+```

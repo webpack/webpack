@@ -31,3 +31,12 @@ async function f() {
 ```
 async function f(){await using basic=getReader()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using basic = getReader();
+}
+
+```

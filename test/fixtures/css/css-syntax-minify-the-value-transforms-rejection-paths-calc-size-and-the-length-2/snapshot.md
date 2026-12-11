@@ -34,3 +34,9 @@ a {
 ```
 a{transform:translate3d(0,1em,2em)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:translate3d(0px, 1em, 2em)}
+```

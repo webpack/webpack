@@ -32,3 +32,9 @@ warning[0,35]:expected-doctype-but-got-start-tag warning[35,35]:expected-named-c
 ```
 <script fetchpriority=ZzCustomZz></script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script fetchpriority="ZzCustomZz">
+```

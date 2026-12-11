@@ -29,3 +29,11 @@ x = a / b / /c/;
 ```
 x=a/b/ /c/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = a
+/b/
+/c/
+```

@@ -25,3 +25,10 @@ Document[0,131]
 <!doctype html><head><style>.a::before{content:"a\a
 b"}</style><style>.hint::after{content:"{} p{color:red}"}</style></head><body>x</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><style>.a::before{content:"a\a
+b"}</style><style>.hint::after{content:"{} p{color:red}"}</style></head><body>x
+```

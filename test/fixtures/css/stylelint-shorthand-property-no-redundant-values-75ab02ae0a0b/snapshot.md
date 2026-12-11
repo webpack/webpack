@@ -40,3 +40,9 @@ a {
 ```
 a{border-radius:var(--foo)var(--foo)/var(--foo)var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-radius: var(--foo) var(--foo) / var(--foo) var(--foo); }
+```

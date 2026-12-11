@@ -38,3 +38,9 @@ console.log(void 0,void 0,void 0);
 ```
 console.log(void 0,void 0,void 0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(void 0,void 0,void 0);
+```

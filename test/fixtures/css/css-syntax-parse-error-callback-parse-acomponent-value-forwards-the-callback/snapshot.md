@@ -39,3 +39,9 @@ String[0,2] value="x" value[1,2]
 ```
 error[2,2]:eof-in-string
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"x
+```

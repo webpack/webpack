@@ -28,3 +28,9 @@ a {
 ```
 a{display:-wap-marquee}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: -wap-marquee; }
+```

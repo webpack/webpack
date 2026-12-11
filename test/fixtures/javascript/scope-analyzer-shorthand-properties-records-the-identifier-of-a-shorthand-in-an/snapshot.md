@@ -37,3 +37,9 @@ const a = 1;
 ```
 const a=1;({a:a,b:a,[a]:a});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = 1; ({ a, b: a, [a]: a });
+```

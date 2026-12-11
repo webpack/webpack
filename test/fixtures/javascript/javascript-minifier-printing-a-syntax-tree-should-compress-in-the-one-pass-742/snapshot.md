@@ -46,3 +46,11 @@ Object.prototype.valueOf=g;console.log(typeof[].valueOf());
 ```
 Object.prototype.valueOf=g,console.log(typeof[].valueOf());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype.valueOf = g;
+console.log(typeof [].valueOf());
+
+```

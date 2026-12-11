@@ -39,3 +39,9 @@ Stylesheet[0,37]
 ```
 .a::placeholder:fullscreen{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a::placeholder:fullscreen{color:red}
+```

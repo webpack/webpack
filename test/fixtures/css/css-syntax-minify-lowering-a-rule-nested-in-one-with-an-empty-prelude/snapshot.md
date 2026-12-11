@@ -48,3 +48,11 @@ Stylesheet[0,50]
 ```
 @media print{{y z{color:red}}}{a{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{{y z{color:red}}}
+x{}{a{color:blue}}
+
+```

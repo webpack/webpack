@@ -29,3 +29,9 @@ export { a as "str" };
 ```
 var a;export{a as"str"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a; export { a as 'str' };
+```

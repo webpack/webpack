@@ -47,3 +47,9 @@ Stylesheet[0,53]
 ```
 @supports(display:grid){.a{color:red;grid-area:2/1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{color:red;grid-area:2/1}}
+```

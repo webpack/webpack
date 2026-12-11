@@ -39,3 +39,9 @@ u();function u(){return g()}
 ```
 g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+u(); function u() { return g() }
+```

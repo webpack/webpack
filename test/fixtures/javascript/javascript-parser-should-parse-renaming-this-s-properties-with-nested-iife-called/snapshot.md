@@ -45,3 +45,17 @@ Program[0,187] sourceType="module"
 ```
 !function(){!function(){this.sub}.call(this)}.call(ijk);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// @ts-expect-error
+				!function () {
+					// @ts-expect-error
+					!function () {
+						// @ts-expect-error
+						this.sub;
+						// @ts-expect-error
+					}.call(this);
+				}.call(ijk);
+```

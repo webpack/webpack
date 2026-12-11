@@ -43,3 +43,9 @@ Stylesheet[0,41]
 ```
 :-moz-dir(rtl){color:red}:dir(rtl){color:red}:-moz-dir(ltr){color:blue}:dir(ltr){color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:dir(rtl){color:red}:dir(ltr){color:blue}
+```

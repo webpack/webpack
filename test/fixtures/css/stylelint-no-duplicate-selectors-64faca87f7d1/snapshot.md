@@ -60,3 +60,9 @@ Stylesheet[0,61]
 ```
 :is(a,b), :is(a,b), :is(a ,b), :is(a , b), :is(a , b) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(a,b), :is( a,b), :is( a ,b), :is( a , b), :is( a , b ) {}
+```

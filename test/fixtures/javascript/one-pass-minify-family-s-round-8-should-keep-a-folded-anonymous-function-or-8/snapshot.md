@@ -55,3 +55,9 @@ function f(y) {
 ```
 function f(y){var x;switch(y){case 1:x=function(){};break;default:x=2}return x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(y){var x;switch(y){case 1:x=function(){};break;default:x=2}return x}
+```

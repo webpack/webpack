@@ -27,3 +27,9 @@ a {
 ```
 a{opacity:.3333}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{opacity:33.33%}
+```

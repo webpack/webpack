@@ -38,3 +38,9 @@ Stylesheet[0,60]
 ```
 @media (max-width <= 50em) and (10em < min-width < 50em) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (max-width <= 50em) and (10em < min-width < 50em) { }
+```

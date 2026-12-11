@@ -26,3 +26,9 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[12,13]:unexpected-null-
 ```
 <plaintext>a�b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<plaintext>a\u0000b"
+```

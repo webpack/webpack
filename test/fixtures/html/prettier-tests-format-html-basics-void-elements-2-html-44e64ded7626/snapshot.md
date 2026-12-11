@@ -75,3 +75,24 @@ warning[0,28]:expected-doctype-but-got-start-tag
 <span><img src=1.png><img src=1.png></span>1
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<video controls width="250">
+    <source src="/media/examples/flower.webm"
+            type="video/webm">
+    <source src="/media/examples/flower.mp4"
+            type="video/mp4"
+></video>text after
+
+<!-- #8626 -->
+<object data="horse.wav"><param name="autoplay" value="true"
+><param name="autoplay" value="true"
+></object>1
+
+<span><img  src="1.png"
+><img src="1.png"
+></span>1
+
+```

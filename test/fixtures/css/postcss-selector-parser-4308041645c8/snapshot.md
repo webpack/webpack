@@ -33,3 +33,9 @@ Stylesheet[0,30]
 ```
 .icon.is-$(network){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.icon.is-$(network){color:red}
+```

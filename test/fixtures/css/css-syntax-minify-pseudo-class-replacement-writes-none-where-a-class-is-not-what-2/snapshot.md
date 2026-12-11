@@ -38,3 +38,9 @@ a:not(::hover){color:red}
 ```
 a:not(::hover){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(::hover){color:red}
+```

@@ -35,3 +35,9 @@ f(1, [2, 3]);
 ```
 const s=(a,b);f(1,[2,3]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = (a, b); f(1, [2, 3]);
+```

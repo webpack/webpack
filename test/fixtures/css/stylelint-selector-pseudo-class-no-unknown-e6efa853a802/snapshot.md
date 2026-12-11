@@ -29,3 +29,14 @@ Stylesheet[66,232]
 ```
 :unknown, :unknown, :unknown {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:unknown, /* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:unknown,
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+:unknown
+{}
+```

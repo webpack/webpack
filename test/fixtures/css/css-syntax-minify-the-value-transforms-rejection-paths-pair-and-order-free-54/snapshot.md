@@ -33,3 +33,9 @@ a {
 ```
 a{flex:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-grow:1;flex-shrink:1;flex-basis:0%}
+```

@@ -34,3 +34,10 @@ color: red; a {
 ```
 color: red;a{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+color: red;
+a { color: blue; }
+```

@@ -35,3 +35,9 @@ a {
 ```
 a{opacity:progress(50,0,100)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { opacity: progress(50, 0, 100); }
+```

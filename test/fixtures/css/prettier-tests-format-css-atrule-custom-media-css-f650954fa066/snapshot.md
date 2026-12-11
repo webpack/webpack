@@ -318,3 +318,113 @@ max-width
 ```
 @custom-media --small-viewport (width<=30em);@custom-media --small-viewport (width<=30em);@custom-media --small-viewport (width<=30em);@custom-media --small-viewport (width<=30em);@custom-media --small-viewport (width<=30em);@custom-media --small-viewport (width<=30em);@custom-media --small-viewport (width<=30em);@custom-media --none not all;@custom-media --none not all;@custom-media --none not all;@custom-media --none not all;@custom-media --none not all;@custom-media --none not all;@custom-media --tablet (768px<=width<=1279px);@custom-media --tablet (768px<=width<=1279px);@custom-media --tablet (768px<=width<=1279px);@custom-media --tablet (768px<=width<=1279px);@custom-media --tablet (768px<=width<=1279px);@custom-media --tablet (768px<=width<=1279px);@custom-media --tablet (768px<=width<=1279px);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --small-viewport (max-width: 30em);
+@custom-media --small-viewport (max-width:30em);
+@custom-media  --small-viewport  (  max-width  :  30em  )  ;
+@custom-media --small-viewport
+    (max-width: 30em);
+@custom-media
+    --small-viewport
+    (
+        max-width: 30em
+    );
+@custom-media
+--small-viewport
+(
+max-width
+:
+30em
+)
+;
+@custom-media
+
+--small-viewport
+
+(
+
+max-width
+
+:
+
+30em
+
+)
+
+;
+@custom-media --none not all;
+@custom-media  --none  not  all  ;
+@custom-media  --none
+    not all;
+@custom-media  --none
+    not
+    all;
+@custom-media
+--none
+not
+all
+;
+@custom-media
+
+--none
+
+not
+
+all
+
+;
+@custom-media --tablet (min-width: 768px) and (max-width: 1279px);
+@custom-media --tablet (min-width:768px) and (max-width:1279px);
+@custom-media  --tablet  (  min-width  :  768px  )  and  (  max-width  :  1279px  )  ;
+@custom-media --tablet
+    (min-width: 768px) and (max-width: 1279px);
+@custom-media
+    --tablet
+    (min-width: 768px) and
+    (max-width: 1279px);
+@custom-media
+--tablet
+(
+min-width
+:
+768px
+)
+and
+(
+max-width
+:
+1279px
+)
+;
+@custom-media
+
+--tablet
+
+(
+
+min-width
+
+:
+
+768px
+
+)
+
+and
+
+(
+
+max-width
+
+:
+
+1279px
+
+)
+
+;
+
+```

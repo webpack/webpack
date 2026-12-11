@@ -49,3 +49,9 @@ Stylesheet[0,77]
 ```
 @media (width<=10px){a{color:color(#000 lightness(50%))}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (max-width: 10px) { a { color: Color(rgb(0, 0, 0) lightness(50%)); } }
+```

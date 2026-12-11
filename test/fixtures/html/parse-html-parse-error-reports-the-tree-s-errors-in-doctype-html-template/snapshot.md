@@ -37,3 +37,9 @@ warning[44,54]:unexpected-end-tag warning[63,70]:unexpected-end-tag warning[75,7
 ```
 <!doctype html><template><caption><caption><colgroup><col></template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><template><caption></caption></caption><caption></body><col>
+```

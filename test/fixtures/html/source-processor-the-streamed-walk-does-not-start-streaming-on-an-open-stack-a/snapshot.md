@@ -61,3 +61,12 @@ aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 -body
 -html
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 200020, sha256 59e891c210d19fd9
+<form><div>a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!--
+…
+<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->a<!---->b</form>c
+```

@@ -85,3 +85,19 @@ Document[0,530]
 ```
 <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><defs><style/><linearGradient gradientUnits="userSpaceOnUse" id="file-name_svg__file-name_svg__original-id" x1="12" x2="33" y1="-1" y2="46"><stop offset="0" stop-color="#6b5aed" stop-opacity="0"/><stop offset="1" stop-color="#6b5aed"/></linearGradient></defs><path d="M46 24a21.9 21.9" fill="url(#file-name_svg__file-name_svg__original-id)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 48 48">
+    <defs>
+        <style></style>
+        <linearGradient id="file-name_svg__file-name_svg__original-id" x1="12" y1="-1" x2="33" y2="46" gradientUnits="userSpaceOnUse">
+            <stop offset="0" stop-color="#6b5aed" stop-opacity="0" />
+            <stop offset="1" stop-color="#6b5aed" />
+        </linearGradient>
+    </defs>
+    <path d="M46 24a21.9 21.9" fill="url(#file-name_svg__file-name_svg__original-id)"/>
+</svg>
+
+```

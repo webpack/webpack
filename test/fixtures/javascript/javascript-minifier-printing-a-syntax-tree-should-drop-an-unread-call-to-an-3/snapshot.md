@@ -38,3 +38,9 @@ export const f=()=>g();f();
 ```
 export const f=()=>g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export /*#__NO_SIDE_EFFECTS__*/ const f = () => g(); f();
+```

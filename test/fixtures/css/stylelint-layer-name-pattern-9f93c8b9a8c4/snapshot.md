@@ -21,3 +21,9 @@ Stylesheet[0,28]
 ```
 @import "bar.css" layer(foo);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "bar.css" layer(foo)
+```

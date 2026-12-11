@@ -18,3 +18,11 @@ Program[0,22] sourceType="module"
 ```
 `\n\r\b\v\t\f`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`\n\r\b\v\t\f\
+\
+\ \ `
+```

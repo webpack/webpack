@@ -36,3 +36,9 @@ $ {
 ```
 ${Step}{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+${Step}{color:red}
+```

@@ -35,3 +35,9 @@ a{text-decoration:underline inherit}
 ```
 a{text-decoration:underline inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline inherit}
+```

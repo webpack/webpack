@@ -33,3 +33,9 @@ switch (s) {
 ```
 switch(s){case 1:t();default:}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (s) { case 1: t(); default: }
+```

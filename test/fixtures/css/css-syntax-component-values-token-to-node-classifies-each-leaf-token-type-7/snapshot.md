@@ -22,3 +22,9 @@ error[6,6]:eof-in-qualified-rule
 Function[0,6] name="foo" name[0,3]
   value: Number[4,5] value=1 integer value[4,5]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo(1)
+```

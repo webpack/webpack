@@ -323,3 +323,12 @@ p
 -body
 -html
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 320073, sha256 4d660748c585f1c7
+<!DOCTYPE html><html><body><form><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p
+…
+<p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><p>x</p><div></form><p>y</p></div></body></html>
+```

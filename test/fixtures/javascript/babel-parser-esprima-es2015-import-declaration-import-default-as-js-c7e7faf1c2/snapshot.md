@@ -26,3 +26,10 @@ import { default as foo } from "foo";
 ```
 import{default as foo}from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import {default as foo} from "foo";
+
+```

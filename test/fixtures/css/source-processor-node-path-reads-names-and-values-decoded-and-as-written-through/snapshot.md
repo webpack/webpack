@@ -35,3 +35,9 @@ Stylesheet[0,43]
 ```
 @media x{a{color:red;content:"\41 b"}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@m\65 dia x{a{co\6cor:red;content:"\41 b"}}
+```

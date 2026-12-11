@@ -21,3 +21,12 @@ Root[0,22]
 
 [old]: /target
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[old]
+
+[old]: /target
+
+```

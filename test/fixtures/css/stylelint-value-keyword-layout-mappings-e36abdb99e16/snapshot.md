@@ -28,3 +28,9 @@ a {
 ```
 a{resize:horizontal}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { resize: horizontal; }
+```

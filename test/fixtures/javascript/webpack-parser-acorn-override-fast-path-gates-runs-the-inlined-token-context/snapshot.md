@@ -38,3 +38,9 @@ while (c) {
 ```
 if(a)b;while(c){d}(function(){})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) (b); while (c) { d } (function () {})();
+```

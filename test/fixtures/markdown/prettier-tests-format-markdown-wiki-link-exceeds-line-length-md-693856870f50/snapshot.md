@@ -17,3 +17,10 @@ Root[0,100]
 ```
 [[Here is an incredibly long wiki-style link that overflows the standard wrap width for markdown]].
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[[Here is an incredibly long wiki-style link that overflows the standard wrap width for markdown]].
+
+```

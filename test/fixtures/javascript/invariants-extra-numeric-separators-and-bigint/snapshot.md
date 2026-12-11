@@ -63,3 +63,17 @@ export { big, bits, summary };
 ```
 const dec=1234567;const hex=65535;const big=9223372036854775807n;const summary=`${dec}:${hex}:${big}`;const bits=2579;export{big,bits,summary};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const dec = 1_234_567;
+const hex = 0xff_ff;
+const big = 9_223_372_036_854_775_807n;
+
+const summary = `${dec}:${hex}:${big}`;
+const bits = 0b1010_0001_0011;
+
+export { big, bits, summary };
+
+```

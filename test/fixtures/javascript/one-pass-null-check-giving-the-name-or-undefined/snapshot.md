@@ -124,3 +124,28 @@ function kept(e){return e??void 0}function swapped(e){return e??void 0}function 
 ```
 function kept(value){return value!=null?value:void 0}function swapped(value){return value==null?void 0:value}function member(value){return value!=null?value.length:void 0}console.log(kept(null),kept(void 0),kept(0),kept(""),swapped(null),swapped(!1),member("ab"),member(null));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function kept(value) {
+	return value != null ? value : void 0;
+}
+function swapped(value) {
+	return value == null ? undefined : value;
+}
+function member(value) {
+	return value != null ? value.length : void 0;
+}
+console.log(
+	kept(null),
+	kept(void 0),
+	kept(0),
+	kept(""),
+	swapped(null),
+	swapped(false),
+	member("ab"),
+	member(null)
+);
+
+```

@@ -19,3 +19,9 @@ Program[0,58] sourceType="module"
 ```
 import(`asdf`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(/* comment */ `asdf` /* comment */ /* comment 2 */)
+```

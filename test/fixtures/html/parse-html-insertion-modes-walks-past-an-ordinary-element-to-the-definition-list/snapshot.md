@@ -28,3 +28,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[11,17]:unexpected-end-ta
 ```
 <foo>1<dd>2</dd></foo>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<foo>1<dd>2</foo>
+```

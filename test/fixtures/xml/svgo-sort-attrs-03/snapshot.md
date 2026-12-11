@@ -51,3 +51,12 @@ Document[0,160]
   <rect editor1:a="" editor1:b="" editor2:a="" editor2:b=""/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns:editor2="link" fill="" b="" xmlns:xlink="" xmlns:editor1="link" xmlns="" d="">
+  <rect editor2:b="" editor1:b="" editor2:a="" editor1:a="" />
+</svg>
+
+```

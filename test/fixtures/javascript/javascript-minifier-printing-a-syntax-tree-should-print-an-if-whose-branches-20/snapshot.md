@@ -45,3 +45,9 @@ function f(v){if(v)({}).a();else({}).a()}
 ```
 function f(v){v?{}.a():{}.a()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(v){if(v)({}).a();else({}).a()}
+```

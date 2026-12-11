@@ -35,3 +35,9 @@ function reset() {
 ```
 var a=5;function reset(){a=6}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 5; function reset() { a = 6 }
+```

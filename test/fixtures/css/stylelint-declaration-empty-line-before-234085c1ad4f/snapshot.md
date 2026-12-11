@@ -28,3 +28,13 @@ a {
 ```
 a{top3:15px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+/* comment */ 
+ top3: 15px; 
+
+ }
+```

@@ -38,3 +38,15 @@ class C {
 ```
 class C{static foo(){}static{const C={}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  static foo() {}
+  static {
+    const C = {};
+  }
+}
+
+```

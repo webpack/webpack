@@ -41,3 +41,9 @@ function f(){return(o=>o)({a:1})}
 ```
 function f(){return{a:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return(o=>o)({a:1})}
+```

@@ -18,3 +18,9 @@ Document[0,59]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:p"/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a<svg xmlns="http://www.w3.org/2000/svg" xmlns:p="urn:p"/>b
+```

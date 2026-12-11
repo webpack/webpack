@@ -53,3 +53,21 @@ Root[0,56]
 
 </x>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- a
+  - b
+</x>
+
+- a
+  - # heading
+</x>
+
+- a
+  - b
+
+</x>
+
+```

@@ -29,3 +29,12 @@ warning[0,5]:expected-doctype-but-got-start-tag
 
 x</pre></pre>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<pre>
+<pre>
+
+x</pre></pre>
+```

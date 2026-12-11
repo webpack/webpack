@@ -133,3 +133,41 @@ editTitle += `${iconHTML({ class: "reply-to-glyph" })}`;
 ```
 this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest}`);this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest}`);this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest}`);this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest} but that's long`);this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest} but that's long`);this._pipe.write(`\n  \n\n Pattern matches ${total} ${pluralizeTest} but that's long\n`);()=>`\n  a\n`;()=>`\n    a\n  `;editTitle+=`${iconHTML({class:"reply-to-glyph"})}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest}`);
+this._pipe.write(
+  `\n\n Pattern matches ${total} ${pluralizeTest}`
+);
+this._pipe
+  .write(
+    `\n\n Pattern matches ${total} ${pluralizeTest}`
+  );
+
+this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest} but that's long`);
+
+this._pipe.write(
+  `\n\n Pattern matches ${total} ${pluralizeTest} but that's long`
+);
+
+this._pipe.write(`
+  \n\n Pattern matches ${total} ${pluralizeTest} but that's long
+`);
+
+
+() => `
+  a
+`;
+
+() =>
+  `
+    a
+  `;
+
+
+// https://github.com/prettier/prettier/issues/5529
+editTitle += `${iconHTML({ class: "reply-to-glyph" })}`;
+
+```

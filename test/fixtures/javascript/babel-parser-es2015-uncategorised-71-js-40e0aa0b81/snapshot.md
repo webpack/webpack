@@ -28,3 +28,9 @@ var { a: b } = {};
 ```
 var{a:b}={};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var {a:b} = {}
+```

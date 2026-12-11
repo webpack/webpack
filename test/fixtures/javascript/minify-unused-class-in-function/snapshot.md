@@ -59,3 +59,10 @@ someFunction(function f(){(class Dead extends Unknown{m(){Dead.x}});return 0});
 ```
 someFunction(function(){return class Dead extends Unknown{m(){Dead.x}},0});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+someFunction(function f(){ (class Dead extends Unknown { m(){ Dead.x } }); return 0 })
+
+```

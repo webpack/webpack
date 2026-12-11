@@ -28,3 +28,9 @@ a {
 ```
 a{width:100vmin}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: 100vMiN; }
+```

@@ -20,3 +20,9 @@ Stylesheet[0,18]
 ```
 a:pseudo-class {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:pseudo-class { }
+```

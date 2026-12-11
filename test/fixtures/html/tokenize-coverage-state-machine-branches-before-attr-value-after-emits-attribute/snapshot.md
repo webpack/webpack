@@ -32,3 +32,9 @@ warning[7,8]:missing-attribute-value warning[0,8]:expected-doctype-but-got-start
 ```
 <a foo></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a foo=>
+```

@@ -26,3 +26,9 @@ import { "'" as a } from "./a";
 ```
 import{"'"as a}from"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { "'" as a } from './a';
+```

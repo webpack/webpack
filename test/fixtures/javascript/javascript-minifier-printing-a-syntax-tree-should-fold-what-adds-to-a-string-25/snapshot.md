@@ -42,3 +42,9 @@ function f(b,c){return[`${b}`+[]]}
 ```
 function f(b,c){return[`${b}`]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[`${b}`+[]]}
+```

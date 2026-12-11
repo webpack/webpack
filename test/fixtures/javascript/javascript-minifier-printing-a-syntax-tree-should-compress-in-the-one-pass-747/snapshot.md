@@ -350,3 +350,17 @@ function a(){const{a:v,b:t=Object.defineProperty(v,"x",{get(){throw 1}}),a:{x:un
 ```
 function a(){let{a:n,b:t=Object.defineProperty(n,"x",{get(){throw 1}}),a:{x:u,y:e}}={a:{x:0,y:1}};return[t,e]}function b(){let{b:t=1,a:{y:e}}={a:{x:0,y:1}};return[t,e]}function c(){let[,t=g(),[u,e]]=[1,2,[3,4]];return[t,e]}function d(){let{[g()]:n,a:{x:t,y:u}}={a:{x:0,y:1}};return[n,u]}function e(n=(()=>{n=n})()){return 1}function h(n=1,t=(()=>{n=n})()){return t}function i(){let[,[,t]]=[1,[3,4]];return t}function j(n){let{a:t,b:{x:u,y:e}}={get a(){return this.b={get x(){n("x")},y:2},1},b:{x:0,y:1}};return[t,e]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { const { a: v, b: t = Object.defineProperty(v, "x", { get() { throw 1; } }), a: { x: unused, y: used } } = { a: { x: 0, y: 1 } }; return [t, used]; }
+function b() { const { a: v, b: t = 1, a: { x: unused, y: used } } = { a: { x: 0, y: 1 } }; return [t, used]; }
+function c() { const [p, q = g(), [r, s]] = [1, 2, [3, 4]]; return [q, s]; }
+function d() { const { [g()]: k, a: { x: unused, y: used } } = { a: { x: 0, y: 1 } }; return [k, used]; }
+function e(x = (() => { x = x; })()) { return 1; }
+function h(x = 1, y = (() => { x = x; })()) { x = x; return y; }
+function i() { const [, [r, s]] = [1, [3, 4]]; return s; }
+function j(record) { const { a, b: { x: unused, y } } = { get a() { this.b = { get x() { record("x"); }, y: 2 }; return 1; }, b: { x: 0, y: 1 } }; return [a, y]; }
+
+```

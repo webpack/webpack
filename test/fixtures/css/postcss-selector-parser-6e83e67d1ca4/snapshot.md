@@ -42,3 +42,12 @@ length 180010, sha256 9407758d55a5910f
 …
  .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 180011, sha256 489bb00bbde2bc84
+.a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a
+…
+.a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a {color:red}
+```

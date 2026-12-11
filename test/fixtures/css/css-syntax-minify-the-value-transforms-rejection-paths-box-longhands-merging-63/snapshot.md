@@ -32,3 +32,9 @@ a {
 ```
 a{animation:x 1s;animation-fill-mode:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s;animation-fill-mode:none}
+```

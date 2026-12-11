@@ -49,3 +49,9 @@ export function h(e){function M(){return 1/3}return e/M()}
 ```
 export function h(n){return n/(1/3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function h(e){function M(){return 1/3}return e/M()}
+```

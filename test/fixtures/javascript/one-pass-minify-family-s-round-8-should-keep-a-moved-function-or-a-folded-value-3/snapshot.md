@@ -45,3 +45,9 @@ function g(a, b) {
 ```
 function g(a,b){var r=a?b:1;return{k:r}.k*2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(a,b){var r=a?b:1;return{k:r}.k*2}
+```

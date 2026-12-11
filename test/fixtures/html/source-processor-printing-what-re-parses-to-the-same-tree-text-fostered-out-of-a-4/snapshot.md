@@ -32,3 +32,9 @@ warning[0,11]:expected-doctype-but-got-chars
 ```
 &&lt;b><<table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&&lt;b>&lt;<table></table>
+```

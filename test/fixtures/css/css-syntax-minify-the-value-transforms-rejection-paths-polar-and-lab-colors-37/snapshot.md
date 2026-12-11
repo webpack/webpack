@@ -30,3 +30,9 @@ a {
 ```
 a{x:paint(w,#ffffff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:paint(w,#ffffff)}
+```

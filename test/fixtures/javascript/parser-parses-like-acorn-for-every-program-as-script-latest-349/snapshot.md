@@ -28,3 +28,9 @@ x = tag`\08`;
 ```
 x=tag`\08`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = tag`\08`
+```

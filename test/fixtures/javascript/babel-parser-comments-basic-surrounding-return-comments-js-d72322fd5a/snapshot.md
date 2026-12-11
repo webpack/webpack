@@ -27,3 +27,14 @@ function a() {
 ```
 function a(){return}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+    /* before */
+    return;
+    /* after */
+}
+
+```

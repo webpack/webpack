@@ -32,3 +32,9 @@ x?x:y;
 ```
 x||y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x?x:y
+```

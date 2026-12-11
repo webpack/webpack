@@ -23,3 +23,11 @@ Root[0,29]
 - [ ] # heading
 - [x]    foo
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- [ ] # heading
+- [x]    foo
+
+```

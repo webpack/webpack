@@ -32,3 +32,9 @@ a {
 ```
 a{margin:10pix+ 10px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: 10pix + 10px; }
+```

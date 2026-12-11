@@ -61,3 +61,9 @@ Stylesheet[0,56]
 ```
 @media all{.a{c:1}.b{c:2}.dup{c:9}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{.a{c:1}.dup{c:9}.b{c:2}}@media all{.dup{c:9}}
+```

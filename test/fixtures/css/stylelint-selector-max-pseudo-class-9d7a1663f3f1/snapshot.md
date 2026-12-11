@@ -27,3 +27,10 @@ Stylesheet[0,26]
 ```
 .foo:hover, .bar:hover {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo:hover, 
+.bar:hover {}
+```

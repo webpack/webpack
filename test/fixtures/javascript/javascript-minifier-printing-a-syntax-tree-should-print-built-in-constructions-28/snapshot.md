@@ -101,3 +101,9 @@ function k(c){(c?eval:eval)("x");(c?o.f:o.f)("y");(c?o.f:o.f)`y`}(c()?eval:eval)
 ```
 function k(f){(0,eval)("x"),(0,o.f)("y"),(0,o.f)`y`}(c(),eval)("x"),(c,o[f()])(1),(c,o.f)?.(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function k(c){(c?eval:eval)("x");(c?o.f:o.f)("y");(c?o.f:o.f)`y`}(c()?eval:eval)("x");(c?o[f()]:o[f()])(1);(c?o.f:o.f)?.(1)
+```

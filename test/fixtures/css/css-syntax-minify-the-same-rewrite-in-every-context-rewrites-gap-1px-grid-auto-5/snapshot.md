@@ -44,3 +44,9 @@ Stylesheet[0,39]
 ```
 @layer base{.a{gap:1px;grid:auto/auto}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{gap:1px;grid:auto/auto}}
+```

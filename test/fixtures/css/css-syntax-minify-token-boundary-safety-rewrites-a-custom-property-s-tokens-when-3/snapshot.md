@@ -33,3 +33,9 @@ a{--x:0.5rem}
 ```
 a{--x:.5rem}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:0.5rem}
+```

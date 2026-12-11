@@ -43,3 +43,9 @@ a{b:1;c:2}
 ["Declaration",[".index",[],1]]
 ["QualifiedRule",[".index",[],0]]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:1;c:2;d{}}
+```

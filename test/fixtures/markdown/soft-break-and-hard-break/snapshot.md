@@ -27,3 +27,14 @@ world
 Hard\
 break
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Hello
+world
+
+Hard  
+break
+
+```

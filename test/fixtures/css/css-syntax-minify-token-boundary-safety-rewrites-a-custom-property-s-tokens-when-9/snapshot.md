@@ -34,3 +34,9 @@ a{--x:some-fn(#ffffff)}
 ```
 a{--x:some-fn(#ffffff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:some-fn(#ffffff)}
+```

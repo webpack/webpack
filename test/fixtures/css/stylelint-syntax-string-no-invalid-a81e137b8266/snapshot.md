@@ -27,3 +27,9 @@ Stylesheet[0,29]
 ```
 @property{syntax:"<foo>"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property { syntax: "<foo>" }
+```

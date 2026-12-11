@@ -60,3 +60,9 @@ Stylesheet[0,68]
 ```
 @media (((a:1) or (b:2)) and (c:3)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m (a:1),(b:2);@media ((--m) and (c:3)){a{color:red}}
+```

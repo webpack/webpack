@@ -63,3 +63,9 @@ Stylesheet[0,38]
 ```
 @layer x{.a{x:1}.b{y:2}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer x{.a{x:1}.b{y:2}.a{x:1}.b{y:2}}
+```

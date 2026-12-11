@@ -38,3 +38,9 @@ Stylesheet[0,20]
 Declaration[10,19] name="color" value=""
 Ident[16,19] name="" value="red"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo .bar{color:red}
+```

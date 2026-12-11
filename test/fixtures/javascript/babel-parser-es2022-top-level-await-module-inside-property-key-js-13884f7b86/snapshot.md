@@ -31,3 +31,12 @@ class C {
 ```
 class C{[await 0]=()=>{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  [await 0] = () => {}
+}
+
+```

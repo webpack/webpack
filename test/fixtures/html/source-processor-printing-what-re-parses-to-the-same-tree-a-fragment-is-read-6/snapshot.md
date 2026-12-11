@@ -65,3 +65,9 @@ Document[0,66]
 ```
 warning[37,47]:expected-one-end-tag-but-got-another warning[47,55]:unexpected-start-tag-implies-table-voodoo warning[62,66]:unexpected-start-tag-implies-table-voodoo warning[66,66]:expected-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<caption><math/><h2><a href=x><input></caption><source><thead><mi>
+```

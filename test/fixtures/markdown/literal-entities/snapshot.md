@@ -33,3 +33,13 @@ Root[0,62]
 > &#42;x&#42;
 > next
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&#42;x&#42; &lt;https://example.com&gt;
+
+> &#42;x&#42;
+> next
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{top:unknown}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: unknown; }
+```

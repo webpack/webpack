@@ -46,3 +46,9 @@ x=["ab".toString(),"ab".valueOf(),`${a}`.toString()];
 ```
 x=["ab","ab",`${a}`.toString()];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=["ab".toString(),"ab".valueOf(),`${a}`.toString()]
+```

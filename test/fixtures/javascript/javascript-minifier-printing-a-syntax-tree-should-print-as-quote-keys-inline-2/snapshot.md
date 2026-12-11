@@ -34,3 +34,9 @@ console.log(15e-8,2.25e30);
 ```
 console.log(15e-8,2.25e30);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(1.5e-7, 2.25e30)
+```

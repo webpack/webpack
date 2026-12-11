@@ -35,3 +35,15 @@ class A {
 ```
 class A{m(){a()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  m() {
+    // c
+    a();
+  }
+}
+
+```

@@ -106,3 +106,9 @@ a?.b,a?.[b],a?.(),(a?.b).c;function t(){}import("x"),import("y",{with:{}});
 ```
 a?.b,a?.[b],a?.(),(a?.b).c;function t(){}import("x"),import("y",{with:{}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a?.b; a?.[b]; a?.(); (a?.b).c; function t() { new.target } import('x'); import('y', {with: {}});
+```

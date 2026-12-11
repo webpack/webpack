@@ -27,3 +27,9 @@ a {
 ```
 a{x:540deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1.5turn}
+```

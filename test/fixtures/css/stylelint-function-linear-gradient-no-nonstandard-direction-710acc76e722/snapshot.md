@@ -36,3 +36,9 @@ Stylesheet[0,54]
 ```
 .foo{background:linear-gradient(top,#fff,#000)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { background: linear-gradient(top, #fff, #000); }
+```

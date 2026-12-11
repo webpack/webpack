@@ -86,3 +86,16 @@ const name=1,foo={name:1},flag=!0,bar={a:!0};var pattern;({a:pattern}=bar),conso
 ```
 let bar={a:!0};var pattern;({a:pattern}=bar),console.log(1,bar.a,pattern);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const name = 1,
+	foo = { name };
+const flag = !0,
+	bar = { a: flag };
+var pattern;
+({ a: pattern } = bar);
+console.log(foo.name, bar.a, pattern);
+
+```

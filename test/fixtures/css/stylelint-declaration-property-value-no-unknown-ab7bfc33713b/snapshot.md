@@ -28,3 +28,9 @@ a {
 ```
 a{z-index:sibling-index()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { z-index: sibling-index(); }
+```

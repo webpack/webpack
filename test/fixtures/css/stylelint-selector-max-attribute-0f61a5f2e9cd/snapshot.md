@@ -39,3 +39,9 @@ Stylesheet[0,67]
   & > [data-attribute="value"] {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"], [name="message"] { & > [data-attribute="value"] {} }
+```

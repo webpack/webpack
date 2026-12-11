@@ -30,3 +30,9 @@ Stylesheet[0,22]
 ```
 [x="\61	b"]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[x="\61	b"]{color:red}
+```

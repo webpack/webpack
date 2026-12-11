@@ -38,3 +38,9 @@ a {
 ```
 a{right:calc(clamp(50rem,50vw,0rem))))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { right: calc(clamp(50rem, 50vw, 0rem)))); }
+```

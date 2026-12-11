@@ -36,3 +36,9 @@ x =
 ```
 x={get width(){return m_width}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get width() { return m_width } }
+```

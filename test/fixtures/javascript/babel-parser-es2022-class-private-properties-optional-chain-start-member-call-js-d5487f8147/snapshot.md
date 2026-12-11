@@ -45,3 +45,16 @@ class Foo {
 ```
 class Foo{static#x=1;static test(){return Foo?.#x.toFixed(2)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  static #x = 1;
+
+  static test() {
+    return Foo?.#x.toFixed(2);
+  }
+}
+
+```

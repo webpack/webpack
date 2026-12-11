@@ -28,3 +28,9 @@ x = tag`\u{`;
 ```
 x=tag`\u{`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = tag`\u{`
+```

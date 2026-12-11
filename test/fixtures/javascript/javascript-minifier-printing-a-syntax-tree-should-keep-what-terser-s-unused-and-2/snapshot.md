@@ -47,3 +47,9 @@ Program[0,22] sourceType="module"
 ```
 g(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(a){g(a)})(1)
+```

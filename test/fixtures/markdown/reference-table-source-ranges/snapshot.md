@@ -30,3 +30,9 @@ Root[0,77]
 ```
 "> | [one](/first \"title\") | `a\\|b` |\r\n> | - | - |\r\n> | [two](/second) | x |"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"> | [one](/first \"title\") | `a\\|b` |\r\n> | - | - |\r\n> | [two](/second) | x |\r\n"
+```

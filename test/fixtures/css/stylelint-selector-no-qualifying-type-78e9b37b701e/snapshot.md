@@ -22,3 +22,9 @@ Stylesheet[0,28]
 ```
 .class:is(a) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.class/* comment */:is(a) {}
+```

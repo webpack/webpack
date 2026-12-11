@@ -30,3 +30,9 @@ await using y = b;
 ```
 using x=a;await using y=b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+using x = a; await using y = b;
+```

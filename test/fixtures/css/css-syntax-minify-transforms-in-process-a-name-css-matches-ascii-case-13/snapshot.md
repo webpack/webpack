@@ -34,3 +34,9 @@ Stylesheet[0,26]
 ```
 @media only screen{a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media ONLY SCREEN{a{b:c}}
+```

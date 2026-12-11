@@ -27,3 +27,9 @@ a {
 ```
 a{scale:.166666667}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{scale:16.66666667%}
+```

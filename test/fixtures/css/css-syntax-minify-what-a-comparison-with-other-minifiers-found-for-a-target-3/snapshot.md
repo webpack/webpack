@@ -43,3 +43,9 @@ a{color:var(--b)}
 ```
 a{color:#fff;color:var(--b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#fff;color:var(--b)}
+```

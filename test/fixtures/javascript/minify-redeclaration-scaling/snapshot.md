@@ -58,3 +58,16 @@ Program[0,248] sourceType="module"
 ```
 !function(){var u,a,l,v;u=1,a=2,l=3,v=4,console.log(u,a,l,v)}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function (update) {
+			var value0,value1,value2,value3;
+			update(function (value) { value0 = value + 0;
+value1 = value + 1;
+value2 = value + 2;
+value3 = value + 3; });
+			console.log(value0,value1,value2,value3);
+		})(function (set) { set(1); });
+```

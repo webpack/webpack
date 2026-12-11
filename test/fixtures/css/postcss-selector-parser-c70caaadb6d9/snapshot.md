@@ -39,3 +39,9 @@ h1:not(.food)::before, a:first-child {
 ```
 a:first-child,h1:not(.food):before{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1:not(.food)::before, a:first-child{color:red}
+```

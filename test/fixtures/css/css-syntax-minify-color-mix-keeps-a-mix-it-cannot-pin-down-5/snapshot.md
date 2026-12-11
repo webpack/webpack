@@ -38,3 +38,9 @@ a {
 ```
 a{color:color-mix(in oklch,red 37%,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in oklch, red 37%, blue)}
+```

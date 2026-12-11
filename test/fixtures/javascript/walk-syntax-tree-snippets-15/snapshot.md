@@ -58,3 +58,9 @@ Program[0,93] sourceType="module"
 ```
 (function(){fn(this)})();(()=>fn(arguments))();(function(a){fn(a)}).call(x,1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { fn(this); })(); (() => fn(arguments))(); (function (a) { fn(a); }).call(x, 1);
+```

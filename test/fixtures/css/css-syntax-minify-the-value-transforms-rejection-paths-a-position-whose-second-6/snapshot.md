@@ -29,3 +29,9 @@ a {
 ```
 a{object-position:25%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{object-position:25% 50%}
+```

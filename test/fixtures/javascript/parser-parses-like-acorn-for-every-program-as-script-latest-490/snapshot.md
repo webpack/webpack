@@ -33,3 +33,10 @@ function f() {
 ```
 function f(){using;x=1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { using
+x = 1; }
+```

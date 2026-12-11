@@ -28,3 +28,10 @@ function* g({ yield: y }) {}
 ```
 function*g({yield:y}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function *g({yield: y}){}
+
+```

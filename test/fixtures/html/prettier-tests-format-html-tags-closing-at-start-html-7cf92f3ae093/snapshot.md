@@ -66,3 +66,24 @@ warning[0,5]:expected-doctype-but-got-start-tag
 </div>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div>
+    aaaaaaaaaa
+    <a
+      href="longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong"
+      >bbbbbbbbbb</a
+    >
+    cccccccccc
+</div>
+<div>
+    aaaaaaaaaa
+    <a
+      href="longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong"
+      >bbbbbbbbbb</a
+    >cccccccccc
+</div>
+
+```

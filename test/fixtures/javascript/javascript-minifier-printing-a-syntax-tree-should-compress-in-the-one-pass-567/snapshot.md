@@ -59,3 +59,9 @@ f(
 ```
 g(),h(),g(),h(),g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+!/*@__PURE__*/f(g(),h());!/*@__PURE__*/f((g(),h()));/*@__PURE__*/f(function(){g()}())
+```

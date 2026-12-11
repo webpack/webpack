@@ -32,3 +32,9 @@ warning[34,35]:expected-eof-but-got-char
 ```
 <!doctype html><body>x</body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><html><body></html>x
+```

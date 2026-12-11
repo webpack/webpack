@@ -21,3 +21,9 @@ error[4,4]:eof-in-qualified-rule
 ```
 Dimension[0,4] name="px" value=10 integer name[2,4] value[0,2]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+10px
+```

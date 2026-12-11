@@ -33,3 +33,9 @@ a{width:fit-content}
 ```
 a{width:-webkit-fit-content;width:fit-content}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:fit-content}
+```

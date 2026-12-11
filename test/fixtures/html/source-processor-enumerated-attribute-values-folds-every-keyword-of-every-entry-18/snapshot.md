@@ -32,3 +32,9 @@ warning[0,38]:expected-doctype-but-got-start-tag warning[38,38]:expected-closing
 ```
 <div contenteditable=plaintext-only></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div contenteditable="PLAINTEXT-ONLY">
+```

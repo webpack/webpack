@@ -29,3 +29,9 @@ a {
 ```
 a{content:attr(value-string)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: attr(value-string); }
+```

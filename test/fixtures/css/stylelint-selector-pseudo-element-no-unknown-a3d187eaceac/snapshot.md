@@ -21,3 +21,9 @@ Stylesheet[0,16]
 ```
 div::content {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div::content { }
+```

@@ -46,3 +46,9 @@ function f(){switch(1){case 1:a()}}f();
 ```
 function f(){a()}f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(1){/* drop */case 1:a()}}f()
+```

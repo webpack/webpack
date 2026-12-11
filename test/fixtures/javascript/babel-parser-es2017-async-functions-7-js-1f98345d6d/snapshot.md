@@ -28,3 +28,10 @@ foo({ async: async });
 ```
 foo({async:async});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo({ async });
+
+```

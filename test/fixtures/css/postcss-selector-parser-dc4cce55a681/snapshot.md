@@ -29,3 +29,9 @@ button:: {
 ```
 button::{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+button::{color:red}
+```

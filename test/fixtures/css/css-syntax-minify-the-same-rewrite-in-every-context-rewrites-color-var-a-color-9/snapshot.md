@@ -40,3 +40,9 @@ Stylesheet[0,31]
 ```
 @layer base{.a{color:var(--b)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{color:var(--b)}}
+```

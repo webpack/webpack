@@ -37,3 +37,9 @@ a {
 ```
 a{background:url(http://$(host)/path)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url(http://$(host)/path); }
+```

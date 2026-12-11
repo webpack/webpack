@@ -29,3 +29,9 @@ a {
 ```
 a{transform:theme-custom(1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: theme-custom(1px); }
+```

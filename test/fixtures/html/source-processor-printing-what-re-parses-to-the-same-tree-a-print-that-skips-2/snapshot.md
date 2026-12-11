@@ -79,3 +79,9 @@ Element[48,52] name="p"
 /Element
 /Document
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><b>x</b><template><i>t</i></template></div><p>y
+```

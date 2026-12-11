@@ -59,3 +59,9 @@ Object.create({},null);Object.create({},"ab");Object.create({},void 0);Object.cr
 ```
 Object.create({},null),Object.create({},"ab"),Object.create({},1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.create({},null);Object.create({},"ab");Object.create({},void 0);Object.create({},1)
+```

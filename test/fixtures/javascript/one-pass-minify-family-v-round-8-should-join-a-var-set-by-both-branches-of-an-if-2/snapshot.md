@@ -50,3 +50,9 @@ g(x, y ? a + b : a + b);
 ```
 var x;if(y)x=1+1;else x=2;g(x,y?a+b:a+b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x;if(y)x=1+1;else x=2;g(x,y?a+b:a+b)
+```

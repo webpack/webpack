@@ -156,3 +156,18 @@ var v=!!(a==b||c==d);var w=!!(a==b&&(c<d||e in f));var x=!!(a==b?c==d:!e);var y=
 ```
 var v=a==b||c==d,w=a==b&&(c<d||e in f),x=a==b?c==d:!e,y=!!(a==b||c),z=[!!(g(a,b)==b||c==d)],u=p&&!!(a==b||c==d),t=a==b||c==d,s=!!(a==b||c==d)+1;console.log(v,w,x,y,z,u,t,s);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var v = !!(a == b || c == d);
+var w = !!(a == b && (c < d || e in f));
+var x = !!(a == b ? c == d : !e);
+var y = !!(a == b || c);
+var z = [!!(g(a, b) == b || c == d)];
+var u = p && !!(a == b || c == d);
+var t = Boolean(a == b || c == d);
+var s = !!(a == b || c == d) + 1;
+console.log(v, w, x, y, z, u, t, s);
+
+```

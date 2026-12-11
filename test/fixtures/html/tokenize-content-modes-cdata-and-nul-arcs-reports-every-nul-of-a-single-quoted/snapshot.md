@@ -32,3 +32,9 @@ warning[6,7]:unexpected-null-character warning[8,9]:unexpected-null-character wa
 ```
 "<a x=\u0000b\u0000c></a>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<a x='\u0000b\u0000c'>"
+```

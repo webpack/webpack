@@ -54,3 +54,16 @@ Stylesheet[0,93]
 ```
 .tng-button{&:where(:not(.is-md,.is-lg)),.is-sm{.tng-icon{color:red}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.tng-button {
+	&:where(:not(.is-md, .is-lg)),
+	.is-sm {
+		.tng-icon {
+			color: red;
+		}
+	}
+}
+```

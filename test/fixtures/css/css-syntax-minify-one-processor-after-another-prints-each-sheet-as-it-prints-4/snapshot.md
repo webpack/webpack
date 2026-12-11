@@ -53,3 +53,9 @@ a{&:hover{b:c}}d{e:f}a:hover{b:c}
 ```
 d{e:f}a:hover{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{&:hover{b:c}}d{e:f}a:hover{b:c}
+```

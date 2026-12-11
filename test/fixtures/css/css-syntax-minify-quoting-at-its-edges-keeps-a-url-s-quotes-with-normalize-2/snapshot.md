@@ -34,3 +34,9 @@ a{background:url(data:image/svg+xml,<svg>)}
 ```
 a{background:url('data:image/svg+xml,<svg>')}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url('data:image/svg+xml,%3Csvg%3E')}
+```

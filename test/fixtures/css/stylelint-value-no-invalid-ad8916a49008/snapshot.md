@@ -36,3 +36,9 @@ a {
 ```
 a{top:3px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: min(1px + 2px, 5px); }
+```

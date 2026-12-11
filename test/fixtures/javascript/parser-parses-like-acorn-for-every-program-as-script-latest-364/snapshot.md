@@ -25,3 +25,9 @@ x = "ab";
 ```
 x="ab";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"x = 'a\\\rb'"
+```

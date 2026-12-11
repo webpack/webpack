@@ -21,3 +21,9 @@ Program[0,15] sourceType="module"
 ```
 import.meta.url;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.meta.url
+```

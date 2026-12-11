@@ -65,3 +65,9 @@ Stylesheet[0,117]
 ```
 @media screen{.aaaaaaaa{color:red;background:blue}@keyframes k{0%{color:#0f0}}.cccccccc{color:red;background:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{.aaaaaaaa{color:red;background:blue}@keyframes k{from{color:#0f0}}.cccccccc{color:red;background:blue}}
+```

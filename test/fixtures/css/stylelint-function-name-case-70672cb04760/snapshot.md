@@ -29,3 +29,9 @@ a {
 ```
 a{transform:scaleX(0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: scaleX(0); }
+```

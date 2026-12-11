@@ -28,3 +28,10 @@ for (x in list) process(x);
 ```
 for(x in list)process(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(x in list) process(x);
+
+```

@@ -29,3 +29,9 @@ Stylesheet[0,30]
 ```
 .foo{my-other-property:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { my-other-property: 1; }
+```

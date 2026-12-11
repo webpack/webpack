@@ -24,3 +24,9 @@ Document[0,24]
 ```
 <a title="café">x</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a  title='café' >x</a >
+```

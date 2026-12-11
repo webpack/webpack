@@ -25,3 +25,9 @@ warning[1,2]:unexpected-null-character warning[0,3]:expected-doctype-but-got-cha
 ```
 ab
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a\u0000b"
+```

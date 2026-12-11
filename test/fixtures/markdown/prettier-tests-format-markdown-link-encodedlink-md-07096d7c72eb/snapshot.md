@@ -114,3 +114,38 @@ Root[0,749]
 
 [link]: <	>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[link](https://www.google.fr/()foo->bar)
+[link](https://www.google.fr/foo->bar)
+[link](https://www.google.fr/foo-%3Ebar)
+[link](https://www.google.fr/foo-<bar)
+[link](https://www.google.fr/foo-%3Cbar)
+[link](\<)
+[link](\()
+[link](\\)
+[link](<	>)
+
+![link](https://www.google.fr/()foo->bar)
+![link](https://www.google.fr/foo->bar)
+![link](https://www.google.fr/foo-%3Ebar)
+![link](https://www.google.fr/foo-<bar)
+![link](https://www.google.fr/foo-%3Cbar)
+![link](\<)
+![link](\()
+![link](\\)
+![link](<	>)
+
+[link]: https://www.google.fr/()foo->bar
+[link]: https://www.google.fr/foo->bar
+[link]: https://www.google.fr/foo-%3Ebar
+[link]: https://www.google.fr/foo-<bar
+[link]: https://www.google.fr/foo-%3Cbar
+[link]: \<
+[link]: \(
+[link]: \\
+[link]: <	>
+
+```

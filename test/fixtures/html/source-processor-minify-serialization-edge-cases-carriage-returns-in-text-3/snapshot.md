@@ -36,3 +36,9 @@ b</p>
 
 b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<p>a\r\rb</p>"
+```

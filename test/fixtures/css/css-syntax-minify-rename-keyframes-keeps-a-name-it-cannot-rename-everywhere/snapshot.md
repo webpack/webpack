@@ -204,3 +204,24 @@ Stylesheet[0,534]
 ```
 @keyframes fadeIn{0%{top:0}}@keyframes LINEAR{0%{top:0}}@keyframes spin{0%{top:0}}@keyframes "spin"{0%{top:1px}}@keyframes slide{0%{top:0}}.b{animation:1s LINEAR}.c{animation:spin 1s}.d{animation:slide var(--duration)}.e{animation:"\61"}@keyframes b{0%{top:0}}.f{animation:1s b}@keyframes spinX{0%{top:0}}.g{animation:spinX --duration()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes fadeIn { from { top: 0 } }
+@keyframes LINEAR { from { top: 0 } }
+@keyframes spin { from { top: 0 } }
+@keyframes "spin" { from { top: 1px } }
+@keyframes slide { from { top: 0 } }
+@keyframes unusedName { from { top: 0 } }
+.a { animation-name: "fade\49 n" }
+.b { animation: 1s LINEAR }
+.c { animation: spin 1s }
+.d { animation: slide v\61 r(--duration) }
+.e { animation: "\61" }
+@\6b eyframes bounceIn { from { top: 0 } }
+.f { animation: 1s bounceIn }
+@keyframes spinX { from { top: 0 } }
+.g { animation: spinX --duration() }
+
+```

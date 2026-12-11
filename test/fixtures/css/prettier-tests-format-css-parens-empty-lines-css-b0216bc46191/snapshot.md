@@ -15,3 +15,21 @@ Stylesheet[0,158]
 ```
 error[158,158]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+$colours: (
+    "text": $light-100,
+    "background-primary": $dark-300,
+
+
+
+
+
+
+    "background-secondary": $dark-200,
+    "background-tertiary": $dark-100
+);
+
+```

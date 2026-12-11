@@ -49,3 +49,9 @@ a {
 ```
 a{box-shadow:inset 0 0 0 1px red,inset 0 0 blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{box-shadow:0px 0px 0px 1px red inset,0px 0em 0px 0px blue inset}
+```

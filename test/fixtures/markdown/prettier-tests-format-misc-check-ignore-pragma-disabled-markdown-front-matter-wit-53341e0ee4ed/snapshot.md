@@ -52,3 +52,16 @@ something
 
 I     should      be      formatted       !!
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+something
+---
+
+<!-- @noformat -->
+
+I     should      be      formatted       !!
+
+```

@@ -39,3 +39,9 @@ Stylesheet[0,62]
 ```
 @media{color:orange;.foo{color:#fff}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media { color: orange; .foo { color: black; color: white; } }
+```

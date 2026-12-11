@@ -31,3 +31,9 @@ a {
 ```
 a{transform:scale(2)rotate(45deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:scale(2) rotate(45deg)}
+```

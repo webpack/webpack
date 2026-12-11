@@ -36,3 +36,9 @@ warning[26,29]:unexpected-start-tag-implies-table-voodoo warning[29,30]:unexpect
 ```
 <!doctype html><b>x y</b><table><tr></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><table><tr><b>x y</b>
+```

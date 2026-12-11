@@ -33,3 +33,9 @@ a{column-gap:10px}
 ```
 a{-webkit-column-gap:10px;column-gap:10px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-gap:10px}
+```

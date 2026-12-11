@@ -52,3 +52,9 @@ function f(){if(c){switch(d){case 1:if(a)b()}}else e()}
 ```
 function f(){if(c){if(d===1)if(a)b()}else e()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(c){switch(d){case 1:if(a)b()}}else e()}
+```

@@ -55,3 +55,10 @@ f({a:foo(),b:5}.__proto__);f({a:foo(),b:bar()}.invalid);
 ```
 f((foo(),{}.__proto__)),f((foo(),void bar()));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f({a: foo(), b: 5}.__proto__);f({a: foo(), b: bar()}.invalid);
+
+```

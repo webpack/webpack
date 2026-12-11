@@ -28,3 +28,9 @@ a {
 ```
 a{transition-duration:0s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-duration: 0ms; }
+```

@@ -41,3 +41,9 @@ Stylesheet[0,35]
 ```
 @supports(mask-image:none){a{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (mask-image:none){a{x:1}}
+```

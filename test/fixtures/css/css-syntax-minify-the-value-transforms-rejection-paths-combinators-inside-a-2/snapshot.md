@@ -30,3 +30,9 @@ a:not() {
 ```
 a:not(){top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not( ){top:0}
+```

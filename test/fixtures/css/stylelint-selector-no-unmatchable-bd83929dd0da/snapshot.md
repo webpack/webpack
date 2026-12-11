@@ -27,3 +27,9 @@ a::before {
   .foo {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { .foo {} }
+```

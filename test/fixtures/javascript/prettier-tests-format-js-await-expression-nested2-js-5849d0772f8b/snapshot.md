@@ -54,3 +54,15 @@ async function f() {
 ```
 async function f(){await Promise.all((await readdir("src")).map(async path=>{import(`./${path}`)}))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+await Promise.all(
+  (await readdir("src")).map(async (path) => {
+    import(`./${path}`);
+  })
+);}
+
+```

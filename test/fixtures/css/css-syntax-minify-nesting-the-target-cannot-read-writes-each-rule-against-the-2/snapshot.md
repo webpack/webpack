@@ -51,3 +51,9 @@ x{& a{color:red}}y{& b{color:blue}}
 ```
 x a{color:red}y b{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x{& a{color:red}}y{& b{color:blue}}
+```

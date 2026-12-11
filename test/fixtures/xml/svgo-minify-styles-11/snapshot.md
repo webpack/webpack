@@ -38,3 +38,17 @@ Document[0,232]
 ```
 <svg viewBox="0 0 113.9 130.4" xmlns="http://www.w3.org/2000/svg"><style>.st1{fill:#453624;stroke:#453624;stroke-width:.7495;stroke-miterlimit:10}.st2{fill:#fff}.st3{fill:#fcbf2a}</style><path/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 113.9 130.4">
+  <style>
+  .st1{fill:#453624;stroke:#453624;stroke-width:0.7495;stroke-miterlimit:10;}
+  .st2{fill:#FFFFFF;}
+  .st3{fill:#FCBF2A;}
+  </style>
+  <path d=""/>
+</svg>
+
+```

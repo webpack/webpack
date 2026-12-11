@@ -30,3 +30,9 @@ a {
 ```
 a{p:(x+/**/1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:(/*test*/x/*test*/+/*test*/1/*test*/)}
+```

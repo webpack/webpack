@@ -32,3 +32,10 @@ woop woop"] {
 [class="woop \
 woop woop"]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[class="woop \
+woop woop"]{color:red}
+```

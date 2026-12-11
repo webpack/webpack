@@ -26,3 +26,10 @@ Program[0,18] sourceType="module"
 ```
 1;2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+1;/*a*///b /*c*/2
+
+```

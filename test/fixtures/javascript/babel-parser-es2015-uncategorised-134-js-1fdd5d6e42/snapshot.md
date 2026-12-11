@@ -35,3 +35,9 @@ class A {
 ```
 class A{static get foo(){}static get bar(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static get foo() {} static get bar() {} }
+```

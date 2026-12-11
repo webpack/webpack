@@ -29,3 +29,12 @@ Stylesheet[42,76]
 ```
 .class{display:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/** @noprettier -- reason to not format */
+
+.class {    display: none;    }
+
+```

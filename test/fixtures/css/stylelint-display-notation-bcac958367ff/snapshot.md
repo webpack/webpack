@@ -32,3 +32,9 @@ a {
 ```
 a{display:block flow list-item}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: block flow list-item; }
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{white-space:pre-wrap}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{white-space:PRE-WRAP}
+```

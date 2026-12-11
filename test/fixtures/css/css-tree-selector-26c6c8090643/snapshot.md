@@ -30,3 +30,9 @@ Stylesheet[0,29]
 ```
 :nth-of-type(odd){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-of-type(2n+1){color:red}
+```

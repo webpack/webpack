@@ -32,3 +32,11 @@ Program[0,37] sourceType="module"
 ```
 (function(){return;x});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){ return // Comment
+x; })
+
+```

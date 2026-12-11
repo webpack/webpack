@@ -34,3 +34,9 @@ a {
 ```
 a{font-family:"Comic"Sans,serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Comic" /* foo */ Sans, serif; }
+```

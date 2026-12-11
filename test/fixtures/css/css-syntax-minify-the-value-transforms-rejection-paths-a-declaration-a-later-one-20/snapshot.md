@@ -49,3 +49,9 @@ Stylesheet[0,75]
 ```
 @layer{#t{color:red}}@layer{#t{color:green}#t{color:red;color:revert-rule}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer{#t{color:red}}@layer{#t{color:green}#t{color:red;color:revert-rule}}
+```

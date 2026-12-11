@@ -54,3 +54,9 @@ for(;;){if(x)break;else{function f(){}}}for(;;){if(y){function g(){}}else break}
 ```
 for(;!x;){function f(){}}for(;y;){function g(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;){if(x)break;else{function f(){}}}for(;;){if(y){function g(){}}else break}
+```

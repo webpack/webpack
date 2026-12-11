@@ -40,3 +40,9 @@ Stylesheet[0,38]
 ```
 @media print{::-webkit-input-placeholder{color:red}::placeholder{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{::placeholder{color:red}}
+```

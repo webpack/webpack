@@ -37,3 +37,9 @@ C;
 ```
 {class C{}var v}v;C;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ class C {} var v; } v; C;
+```

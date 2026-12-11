@@ -31,3 +31,13 @@ a {
 ```
 a{color:#000;background:#fff}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+    color: black;
+    background: white;
+}
+
+```

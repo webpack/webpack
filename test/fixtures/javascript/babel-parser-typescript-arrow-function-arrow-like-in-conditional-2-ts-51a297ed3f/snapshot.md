@@ -32,3 +32,10 @@ Program[0,29] sourceType="module"
 ```
 0?v=>sum=v:v=>0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+0 ? v => (sum = v) : v => 0;
+
+```

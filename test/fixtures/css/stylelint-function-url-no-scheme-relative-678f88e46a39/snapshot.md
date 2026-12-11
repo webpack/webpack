@@ -35,3 +35,9 @@ a {
 ```
 a{background:no-repeat center/80%url(//www.example.org/file.jpg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: no-repeat center/80% url('//www.example.org/file.jpg'); }
+```

@@ -29,3 +29,9 @@ f(a, async promise => await promise);
 ```
 f(a,async promise=>await promise);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(a, async promise => await promise)
+```

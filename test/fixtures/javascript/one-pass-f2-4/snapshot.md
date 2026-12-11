@@ -139,3 +139,18 @@ class A{constructor(){}m(){}}class B{constructor(...args){}}class C{constructor(
 ```
 class A{m(){}}class B{}class C{}class D extends A{constructor(){}}out.l=[A,B,C,D,class{constructor(a){}},class{constructor(){g()}},class{constructor(...[a]){}},class{static constructor(){}}];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { constructor() {} m() {} }
+class B { constructor(...args) {} }
+class C { constructor() { ; } }
+class D extends A { constructor() {} }
+class E { constructor(a) {} }
+class F { constructor() { g(); } }
+class G { constructor(...[a]) {} }
+class H { static constructor() {} }
+out.l = [A, B, C, D, E, F, G, H];
+
+```

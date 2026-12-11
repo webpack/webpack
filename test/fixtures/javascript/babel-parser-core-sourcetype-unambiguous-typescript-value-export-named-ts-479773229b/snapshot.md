@@ -26,3 +26,10 @@ export { Foo } from "bar";
 ```
 export{Foo}from"bar";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { Foo } from "bar";
+
+```

@@ -25,3 +25,9 @@ new (new foo);
 ```
 new(new foo);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new new foo()
+```

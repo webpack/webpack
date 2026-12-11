@@ -50,3 +50,9 @@ result=function f(){return class{static value=eval("typeof f")}}().value;
 ```
 result=function f(){return class{static value=eval("typeof f")}}().value;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function f() { return class { static value = eval("typeof f") } })().value;
+```

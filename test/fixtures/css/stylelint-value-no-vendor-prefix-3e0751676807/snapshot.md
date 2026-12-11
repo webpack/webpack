@@ -32,3 +32,9 @@ a {
 ```
 a{-webkit-transform:translate(0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -wEbKiT-tRaNsFoRm: translate(0, 0); }
+```

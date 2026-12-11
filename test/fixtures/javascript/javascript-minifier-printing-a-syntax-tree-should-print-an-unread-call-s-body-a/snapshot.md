@@ -63,3 +63,9 @@ function f(){var t=function(){return{a:1}};t().a++}f();console.log(1);
 ```
 function f(){({a:1}).a++}f(),console.log(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var t=function(){return {a:1}};t().a++}f();console.log(1)
+```

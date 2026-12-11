@@ -40,3 +40,18 @@ Root[0,61]
   <!-- comment -->
   - d
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- a
+
+  <!-- comment -->
+
+  - b
+
+- c
+  <!-- comment -->
+  - d
+
+```

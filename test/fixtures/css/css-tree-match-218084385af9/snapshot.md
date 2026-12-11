@@ -28,3 +28,9 @@ a {
 ```
 a{p:func(b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:func(b)}
+```

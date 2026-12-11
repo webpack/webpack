@@ -45,3 +45,9 @@ switch(a){case 1:var x=1}console.log(x);
 ```
 if(a===1)var x=1;console.log(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(a){case 1:var x=1}console.log(x)
+```

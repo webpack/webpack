@@ -28,3 +28,9 @@ import source s from "x"with{ attr: "val" };
 ```
 import source s from"x"with{attr:"val"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import source s from "x" with { attr: "val" };
+```

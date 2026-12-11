@@ -34,3 +34,11 @@ Stylesheet[0,50]
 ```
 input, div {}; textarea, section {}; textarea {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input, div {};
+ textarea, section {};
+ textarea {}
+```

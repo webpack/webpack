@@ -30,3 +30,10 @@ function f() {
 ```
 function f(){return;{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return
+{}; }
+```

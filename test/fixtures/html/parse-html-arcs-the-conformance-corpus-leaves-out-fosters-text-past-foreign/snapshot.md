@@ -28,3 +28,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[27,28]:unexpected-charac
 ```
 <svg><foreignObject>x<table></table></foreignObject></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><foreignObject><table>x</table></foreignObject></svg>
+```

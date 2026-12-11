@@ -60,3 +60,16 @@ Stylesheet[0,148]
 ```
 .foo{--bar:var(--baz1,--baz2,)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+	--bar: var(--baz,);
+  --bar: var(--baz     ,);
+  --bar: var(--baz     ,    );
+  --bar: var(--baz,);
+	--bar: var(   --baz1, --baz2    , );
+}
+
+```

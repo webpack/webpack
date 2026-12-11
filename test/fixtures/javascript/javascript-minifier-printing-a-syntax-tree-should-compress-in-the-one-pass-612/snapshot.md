@@ -104,3 +104,9 @@ function f(){var x=a||b;if(x)if(c)d()}function g(){if(c)if((()=>a||b)())d()}func
 ```
 function f(){if(a||b)if(c)d()}function g(){if(c)if(a||b)d()}function h(){if(!y&&(a||b))d()}function k(){for(;(a||b)&&!x;)g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var x=a||b;if(x)if(c)d()}function g(){if(c)if((()=>a||b)())d()}function h(){if(y)return;if((()=>a||b)())d()}function k(){while((()=>a||b)()){if(x)break;g()}}
+```

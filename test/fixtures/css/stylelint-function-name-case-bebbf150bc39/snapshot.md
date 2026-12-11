@@ -35,3 +35,9 @@ a {
 ```
 a{background:-webkit-radial-gradient(red,green,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: -WEBKIT-RADIAL-GRADIENT(red, green, blue); }
+```

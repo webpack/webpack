@@ -28,3 +28,9 @@ a {
 ```
 a{grid-auto-columns:0fr}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-Auto-cOlUmns: 0fr; }
+```

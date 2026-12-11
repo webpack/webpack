@@ -117,3 +117,20 @@ try{console.log((void 0)[1]+1)}catch(error){console.log(error.name)}try{console.
 ```
 try{console.log((void 0)[1]+1)}catch(o){console.log(o.name)}try{console.log((void 0).x)}catch(o){console.log(o.name)}console.log(void 0,void 0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+	console.log([[1, 2], , [3, 4]][1][1] + 1);
+} catch (error) {
+	console.log(error.name);
+}
+try {
+	console.log([1, , 3][1].x);
+} catch (error) {
+	console.log(error.name);
+}
+console.log([1, , 3][1], [, 1][0]);
+
+```

@@ -26,3 +26,9 @@ Stylesheet[0,17]
 ```
 "a{--x:\\31\r\n c}"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{--x:\\31\r\n/**/c}"
+```

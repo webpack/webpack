@@ -35,3 +35,9 @@ function* g() {
 ```
 function*g(){if(!(a(),yield))c()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function*g(){if(!(a(),yield))c()}
+```

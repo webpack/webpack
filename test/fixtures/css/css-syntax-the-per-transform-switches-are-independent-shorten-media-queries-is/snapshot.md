@@ -102,3 +102,9 @@ Stylesheet[0,31]
 ```
 @media (width>=1px){.a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width:1px){.a{b:c}}
+```

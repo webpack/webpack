@@ -28,3 +28,9 @@ a {
 ```
 a{text-rendering:optimizespeed}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-rendering: OPTIMIZESPEED; }
+```

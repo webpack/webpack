@@ -20,3 +20,9 @@ Stylesheet[0,13]
 ```
 a[target] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[target] { }
+```

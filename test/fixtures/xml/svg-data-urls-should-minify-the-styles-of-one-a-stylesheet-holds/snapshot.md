@@ -27,3 +27,9 @@ Document[0,148]
 ```
 <svg xmlns="%22http://www.w3.org/2000/svg%22"><style>.b { fill : %23ff0000 }</style><rect class="%22b%22/"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+background : url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22><style>.b { fill : %23ff0000 }</style><rect class=%22b%22/></svg>')
+```

@@ -26,3 +26,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[9,22]:end-tag-with-attri
 ```
 <script>a</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script>a</script foo>
+```

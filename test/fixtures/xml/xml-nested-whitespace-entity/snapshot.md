@@ -24,3 +24,10 @@ Document[0,87]
 ```
 <!DOCTYPE r [<!ENTITY e "x&#9;y"><!ENTITY nested "&e;">]><r b="😀A&amp;&nested;"/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE r [<!ENTITY e "x&#9;y"><!ENTITY nested "&e;">]><r b="😀&#65;&amp;&nested;"/>
+
+```

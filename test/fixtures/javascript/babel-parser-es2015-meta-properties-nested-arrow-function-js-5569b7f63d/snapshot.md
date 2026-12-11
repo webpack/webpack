@@ -31,3 +31,10 @@ function A() {
 ```
 function A(){return()=>new.target}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function A() { return () => new.target }
+
+```

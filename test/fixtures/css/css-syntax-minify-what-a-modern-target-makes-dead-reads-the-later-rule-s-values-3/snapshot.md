@@ -54,3 +54,9 @@ a{color:var(--a)}b{x:1}a{foo;color:var(--b)}
 ```
 a{color:var(--a)}b{x:1}a{foo;color:var(--b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:var(--a)}b{x:1}a{foo;color:var(--b)}
+```

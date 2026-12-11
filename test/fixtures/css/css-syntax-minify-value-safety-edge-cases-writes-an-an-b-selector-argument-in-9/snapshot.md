@@ -31,3 +31,9 @@ a:nth-child(2n+2) {
 ```
 a:nth-child(2n){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(2n+2){b:c}
+```

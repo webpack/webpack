@@ -36,3 +36,9 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[15,19]:adoption-agency-
 ```
 <b a='x"y'></b><p><b a='x"y'>t</b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<b a='x"y'><p>t</b>
+```

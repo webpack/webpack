@@ -37,3 +37,9 @@ a{font:var(--f);line-height:2}
 ```
 a{font:var(--f);line-height:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:var(--f);line-height:2}
+```

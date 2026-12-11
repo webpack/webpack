@@ -32,3 +32,9 @@ warning[0,33]:expected-doctype-but-got-start-tag warning[33,33]:expected-named-c
 ```
 <script crossorigin=ZzCustomZz></script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script crossorigin="ZzCustomZz">
+```

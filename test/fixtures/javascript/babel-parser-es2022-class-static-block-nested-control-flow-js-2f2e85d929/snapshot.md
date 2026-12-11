@@ -66,3 +66,26 @@ class C {
 ```
 class C{static foo(){}static{while(this.foo){if(this.foo){break}else{continue}}class C2{bar(){return}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  static foo() {}
+  static {
+    while (this.foo) {
+      if (this.foo) {
+        break;
+      } else {
+        continue;
+      }
+    }
+    class C2 {
+      bar() {
+        return;
+      }
+    }
+  }
+}
+
+```

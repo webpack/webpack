@@ -35,3 +35,9 @@ warning[27,28]:unexpected-equals-sign-before-attribute-name warning[28,29]:unexp
 ```
 <!doctype html><p class="" ="="">" title="a">x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><p class="" =">" title="a">x
+```

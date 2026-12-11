@@ -30,3 +30,9 @@ a {
 ```
 a{p:u 0f00??}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:u+0f00??}
+```

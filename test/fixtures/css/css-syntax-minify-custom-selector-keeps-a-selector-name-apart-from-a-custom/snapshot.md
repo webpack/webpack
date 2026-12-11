@@ -54,3 +54,9 @@ Stylesheet[0,78]
 ```
 @media (x:1){:is(h1){color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--m h1;@custom-media --m (x:1);@media (--m){:--m{color:red}}
+```

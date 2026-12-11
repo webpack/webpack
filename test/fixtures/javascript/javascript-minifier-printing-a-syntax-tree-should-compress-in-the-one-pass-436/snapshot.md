@@ -50,3 +50,9 @@ function f(){switch(a){case 1:b();break;default:c()}}
 ```
 function f(){a===1?b():c()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(a){case 1:b();break;default:c()}}
+```

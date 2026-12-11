@@ -29,3 +29,9 @@ a {
 ```
 a{background:URL(A.PNG)var(--x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:URL(A.PNG)var(--x)}
+```

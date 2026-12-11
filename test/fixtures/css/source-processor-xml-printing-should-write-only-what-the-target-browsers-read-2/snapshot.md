@@ -15,3 +15,9 @@ Stylesheet[0,23]
 ```
 error[23,23]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fill: rgba(255,0,0,0.5)
+```

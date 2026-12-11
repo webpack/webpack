@@ -9,3 +9,9 @@ text[0,84] end=84
 ```
 Document[0,84]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&xt; &lx; &gx; &amq; &xmp; &quo1; &1uot; &apo1; &1pos; &LT; &Amp; &amp2; &l; &quot2;
+```

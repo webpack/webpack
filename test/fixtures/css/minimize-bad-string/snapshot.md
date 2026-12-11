@@ -83,3 +83,25 @@ color:red}.t2:after{content:"x\"
 }.t3{background:url("
 )}.ok{color:green}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* A newline ends a string as a bad-string token, so each declaration below is
+   invalid and an engine drops it. Collapsing that newline would revive it. */
+
+.t1::before {
+	content: "tes
+t";
+	color: red;
+}
+
+.t2::after { content: "x\"
+}
+
+.t3 { background: url("
+) }
+
+.ok { color: green; }
+
+```

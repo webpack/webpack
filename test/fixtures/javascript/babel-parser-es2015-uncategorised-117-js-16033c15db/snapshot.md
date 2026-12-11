@@ -31,3 +31,9 @@ class A {
 ```
 class A{set a(v){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {set a(v) {}}
+```

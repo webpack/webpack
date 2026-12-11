@@ -9,3 +9,9 @@ text[0,30] end=30
 ```
 Document[0,30]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&#65;&#x41;&#x6a;&#x6A;&#0065;
+```

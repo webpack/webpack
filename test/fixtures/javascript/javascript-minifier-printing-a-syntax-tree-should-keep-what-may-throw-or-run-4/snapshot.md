@@ -53,3 +53,9 @@ var k={};t(function(){});
 ```
 var k={};t(function(){({get[k](){}})});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var k = {}; t(function () { ({ get [k]() {} }); });
+```

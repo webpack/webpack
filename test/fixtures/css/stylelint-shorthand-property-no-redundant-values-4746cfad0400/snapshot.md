@@ -32,3 +32,9 @@ a {
 ```
 a{border-color:#fff#0000#0000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-color: #FFFFFF transparent transparent; }
+```

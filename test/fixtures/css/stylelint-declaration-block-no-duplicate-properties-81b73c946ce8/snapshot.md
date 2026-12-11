@@ -35,3 +35,9 @@ a {
 ```
 a{color:pink;@media{color:orange}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: pink; @media { color: orange; } }
+```

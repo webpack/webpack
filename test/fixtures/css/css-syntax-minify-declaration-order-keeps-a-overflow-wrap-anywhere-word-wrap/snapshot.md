@@ -36,3 +36,9 @@ a{overflow-wrap:anywhere;word-wrap:break-word}
 ```
 a{overflow-wrap:anywhere;word-wrap:break-word}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow-wrap:anywhere;word-wrap:break-word}
+```

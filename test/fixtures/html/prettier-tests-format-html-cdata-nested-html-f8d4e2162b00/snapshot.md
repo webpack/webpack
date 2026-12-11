@@ -75,3 +75,25 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[14,23]:cdata-in-html-con
 <pre>beforeafter</pre>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div>
+  <span><![CDATA[
+  keep   this indentation
+    <b>and these spaces</b>
+]]></span>
+</div>
+<div>
+  <div><![CDATA[
+  keep   this indentation
+    <b>and these spaces</b>
+]]></div>
+</div>
+
+<pre>before<![CDATA[
+  keep   this indentation
+]]>after</pre>
+
+```

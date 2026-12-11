@@ -33,3 +33,9 @@ function* g() {
 ```
 function*g(){function f(){}yield/re/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() { function f() {} yield /re/; }
+```

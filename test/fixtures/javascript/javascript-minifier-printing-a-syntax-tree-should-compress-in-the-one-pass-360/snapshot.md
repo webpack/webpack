@@ -37,3 +37,9 @@ function f(){while(x)g()}
 ```
 function f(){for(;x;)g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){while(x)g()}
+```

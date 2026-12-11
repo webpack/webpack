@@ -68,3 +68,9 @@ function f(){"use asm";return function(n){n=n|0;b=b|0;return n|0}}
 ```
 function f(){"use asm";return function(n){n=n|0;b=b|0;return n|0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){"use asm";function g(a){a=a|0;b=b|0;return a|0}return g}
+```

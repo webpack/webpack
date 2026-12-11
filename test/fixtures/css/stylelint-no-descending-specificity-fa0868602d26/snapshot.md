@@ -44,3 +44,9 @@ a::before {
 ```
 a:before{color:red}a:not(.foo):hover{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { color: red; } a:not(.foo):hover { color: red; } 
+```

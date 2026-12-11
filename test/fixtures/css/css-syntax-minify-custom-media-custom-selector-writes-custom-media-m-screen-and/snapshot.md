@@ -54,3 +54,9 @@ Stylesheet[0,75]
 ```
 @media screen and (hover) and (color){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m screen and (hover);@media (--m) and (color){a{color:red}}
+```

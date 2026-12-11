@@ -28,3 +28,12 @@ Root[0,19]
   * nested
 * b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+* a
+  * nested
+* b
+
+```

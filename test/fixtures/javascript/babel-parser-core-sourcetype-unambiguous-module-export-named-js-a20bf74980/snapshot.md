@@ -25,3 +25,10 @@ export function fn() {}
 ```
 export function fn(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function fn(){}
+
+```

@@ -32,3 +32,9 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[9,9]:expected-closing-ta
 ```
 <a b=v></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a b="v">
+```

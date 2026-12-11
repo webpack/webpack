@@ -34,3 +34,9 @@ f(new(new Error)(1));
 ```
 f(new(Error())(1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(new (new Error())(1));
+```

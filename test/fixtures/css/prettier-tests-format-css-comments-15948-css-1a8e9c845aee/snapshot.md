@@ -45,3 +45,21 @@ h1 {
 ```
 h1{--OFF:}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1 {
+  --OFF: /* OFF */;
+  --OFF:  /* OFF */;
+  --OFF:   /* OFF */;
+  --OFF:    /* OFF */;
+  --OFF:     /* OFF */;
+  --OFF:      /* OFF */;
+  --OFF:       /* OFF */;
+  --OFF:        /* OFF */;
+  --OFF:         /* OFF */;
+  --OFF:          /* OFF */;
+}
+
+```

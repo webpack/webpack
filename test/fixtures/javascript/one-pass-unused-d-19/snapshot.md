@@ -51,3 +51,13 @@ o.__proto__=p;[]instanceof Date;Array.prototype[k]=q;after();
 ```
 o.__proto__=p,[]instanceof Date,Array.prototype[k]=q,after();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+o.__proto__ = p;
+[] instanceof Date;
+Array.prototype[k] = q;
+after();
+
+```

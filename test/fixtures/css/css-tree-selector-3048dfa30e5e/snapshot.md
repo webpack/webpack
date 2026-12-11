@@ -31,3 +31,9 @@ x:not([ABC]) {
 ```
 x:not([ABC]){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x:not([ABC]){color:red}
+```

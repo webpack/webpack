@@ -33,3 +33,9 @@ class A {
 ```
 class A{a;b(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { a; b() {} }
+```

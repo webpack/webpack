@@ -65,3 +65,9 @@ a {
 ```
 a{i{color:red;&:hover{color:red}}}b{i{color:red;&:hover{color:red}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { i { color: red; &:hover { color: red; } } } b { i { color: red; &:hover { color: red; } } }
+```

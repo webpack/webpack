@@ -39,3 +39,9 @@ warning[0,12]:expected-doctype-but-got-start-tag warning[49,49]:expected-closing
 ```
 <b id=&><b id=&><b id=&><b id=&>c</b></b></b></b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<b id=&amp;><b id=&amp;><b id=&amp;><b id=&amp;>c
+```

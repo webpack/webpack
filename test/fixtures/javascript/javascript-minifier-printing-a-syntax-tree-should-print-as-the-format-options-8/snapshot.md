@@ -43,3 +43,11 @@ a=/* x */b/* y */,c=// l
 d;e=
 /* z */f;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a = ( /* x */ b /* y */ ) ; c = ( // l
+ d); e = (
+/* z */ f)
+```

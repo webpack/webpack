@@ -19,3 +19,9 @@ Stylesheet[0,17]
 ```
 @media screen {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"@media screen {\f}"
+```

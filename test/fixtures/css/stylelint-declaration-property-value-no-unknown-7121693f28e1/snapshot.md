@@ -32,3 +32,9 @@ a {
 ```
 a{background:rgba(255,255)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: rgba(255, 255); }
+```

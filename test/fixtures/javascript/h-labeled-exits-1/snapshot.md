@@ -76,3 +76,12 @@ x:for(;;){for(;;){if(a)continue x;if(b)continue x;g()}}y:for(;;){z:for(;;){if(c)
 ```
 x:for(;;)for(;;){if(a||b)continue x;g()}y:for(;;)for(;;){if(c)break y;if(d)break;h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x: for (;;) { for (;;) { if (a) continue x; if (b) continue x; g(); } }
+// Leaving by other labels, the two stay apart.
+y: for (;;) { z: for (;;) { if (c) break y; if (d) break z; h(); } }
+
+```

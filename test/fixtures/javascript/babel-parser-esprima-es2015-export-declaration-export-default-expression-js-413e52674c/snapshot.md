@@ -25,3 +25,10 @@ export default 1 + 2;
 ```
 export default 1+2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (1 + 2);
+
+```

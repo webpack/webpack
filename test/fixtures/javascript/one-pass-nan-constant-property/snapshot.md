@@ -126,3 +126,14 @@ console.log("number",!1,!1,!0,!0),console.log(NaN,1,NaN),console.log(NaN,2,!0);
 ```
 var o={n:NaN,m:1};console.log(typeof o.n,o.n==o.n,o.n===o.n,o.n!=o.n,o.n!==o.n),console.log(o.n,o.m,o.n+o.m);var list=[NaN,2];console.log(list[0],list[1],list[0]!==list[0]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { n: NaN, m: 1 };
+console.log(typeof o.n, o.n == o.n, o.n === o.n, o.n != o.n, o.n !== o.n);
+console.log(o.n, o.m, o.n + o.m);
+var list = [NaN, 2];
+console.log(list[0], list[1], list[0] !== list[0]);
+
+```

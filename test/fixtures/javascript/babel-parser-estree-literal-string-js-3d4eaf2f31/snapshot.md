@@ -25,3 +25,10 @@ var a = "string";
 ```
 var a="string";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = "string";
+
+```

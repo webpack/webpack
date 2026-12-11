@@ -41,3 +41,9 @@ function g(){using x=f()}g();
 ```
 function g(){using g=f()}g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(){ using x = f(); } g();
+```

@@ -47,3 +47,9 @@ f(()=>{if(s)a();else b();return x});
 ```
 f(()=>(s?a():b(),x));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(()=>{if(s)a();else b();return x})
+```

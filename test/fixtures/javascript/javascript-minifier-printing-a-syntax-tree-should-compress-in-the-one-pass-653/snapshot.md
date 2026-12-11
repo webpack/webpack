@@ -47,3 +47,9 @@ x=[parseFloat("x"),"xy".charCodeAt(5),+"a","a"*2,parseInt("")];
 ```
 x=[NaN,NaN,NaN,NaN,NaN];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[parseFloat("x"),"xy".charCodeAt(5),+"a","a"*2,parseInt("")]
+```

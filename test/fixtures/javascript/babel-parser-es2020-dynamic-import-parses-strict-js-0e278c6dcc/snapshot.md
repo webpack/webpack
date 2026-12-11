@@ -27,3 +27,12 @@ import("test.js");
 ```
 "use strict";import("test.js");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+
+import('test.js');
+
+```

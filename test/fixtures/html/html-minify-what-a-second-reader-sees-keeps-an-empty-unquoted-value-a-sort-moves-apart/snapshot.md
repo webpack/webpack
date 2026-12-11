@@ -39,3 +39,9 @@ warning[50,51]:unexpected-character-in-attribute-name warning[52,53]:missing-att
 ```
 <!doctype html><body><p title="<b data-x>" a"="">x<p title="<b data-x>" class>y</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><body><p title="&lt;b data-x&gt;" a"=>x</p><p title="&lt;b data-x&gt;" class=>y</p>
+```

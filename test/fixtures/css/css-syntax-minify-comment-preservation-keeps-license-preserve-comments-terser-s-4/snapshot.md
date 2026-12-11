@@ -27,3 +27,9 @@ a {
 ```
 a{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* just a note */a{x:1}
+```

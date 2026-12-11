@@ -44,3 +44,9 @@ function f(x,y,g){return[`a${`b${x}`}c`]}
 ```
 function f(x,y,g){return[`a${/*! c */`b${x}`}c`]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[`a${/*! c */`b${x}`}c`]}
+```

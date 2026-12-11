@@ -54,3 +54,9 @@ Stylesheet[0,66]
 ```
 @scope(.card){.a{color:red;color:if(style(--x:1):red;else:blue)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.card){.a{color:red;color:if(style(--x:1):red;else:blue)}}
+```

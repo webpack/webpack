@@ -36,3 +36,9 @@ Stylesheet[0,41]
 ```
 @supports((display:grid){.p{.lang-ko{}}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((display:grid){.p{.lang-ko {}}
+```

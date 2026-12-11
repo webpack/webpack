@@ -28,3 +28,12 @@ for (using; reader = getReader();) ;
 ```
 for(using;reader=getReader(););
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (
+  using;
+  reader = getReader(););
+
+```

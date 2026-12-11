@@ -29,3 +29,10 @@ Stylesheet[0,23]
 ```
 a, b > .foo::before {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a,
+b > .foo::before { }
+```

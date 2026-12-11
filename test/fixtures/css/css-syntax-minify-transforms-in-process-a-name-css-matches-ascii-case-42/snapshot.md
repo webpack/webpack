@@ -30,3 +30,9 @@ a {
 ```
 a{text-decoration-line:UNDERLINE var(--x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration-line:UNDERLINE var(--x)}
+```

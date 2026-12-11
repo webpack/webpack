@@ -33,3 +33,9 @@ x=function*(){}();
 ```
 x=function*(){}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=(function*(){})()
+```

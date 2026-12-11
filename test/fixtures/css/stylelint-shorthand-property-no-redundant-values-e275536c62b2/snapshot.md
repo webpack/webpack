@@ -40,3 +40,9 @@ a {
 ```
 a{margin:some-function(1px + 1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: some-function(1px + 1px) some-function(1px + 1px); }
+```

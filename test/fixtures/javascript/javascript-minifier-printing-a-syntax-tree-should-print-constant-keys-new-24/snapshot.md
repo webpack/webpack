@@ -44,3 +44,9 @@ Program[0,21] sourceType="module"
 ```
 it(1),it(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{it(1);it(2)})()
+```

@@ -381,3 +381,80 @@ var count=0;function bits(c){return log(c|=3/c-7)}function log(v){return console
 ```
 var count=0,counted={valueOf:function(){return count++,4}};function bits(c){var b=3/c-7;return log(c|=b)}function sum(c){var b=2;return log(b+=3/c)}function after(c){var b=get();return log(b+=3/c)}function closed(c){return c=100,c+=3}function written(c){return c=5,c+=3}function aliased(c){return arguments[0]=9,c+=2}function dead(){try{var b=get();x+=b;let x=1}catch(e){console.log(e.name)}}function looped(list){for(var total=0,i=0;i<list.length;i++)total+=list[i]*2;return total}function log(v){return console.log(v),v}function get(){return console.log("get"),1}bits(2),sum(3),after(4),console.log(bits(counted),count),console.log(closed(1),written(1),aliased(1)),dead(),console.log(looped([1,2,3]));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var count = 0;
+var counted = {
+	valueOf: function () {
+		count++;
+		return 4;
+	}
+};
+function bits(c) {
+	var b = 3 / c - 7;
+	return log(c |= b);
+}
+function sum(c) {
+	var b = 2;
+	var a = 3 / c;
+	return log(b += a);
+}
+function after(c) {
+	var b = get();
+	var a = 3 / c;
+	return log(b += a);
+}
+function closed(c) {
+	var set = function () {
+		c = 100;
+	};
+	var b = (set(), 3);
+	c += b;
+	return c;
+}
+function written(c) {
+	var b = ((c = 5), 3);
+	c += b;
+	return c;
+}
+function aliased(c) {
+	var b = ((arguments[0] = 9), 2);
+	c += b;
+	return c;
+}
+function dead() {
+	try {
+		var b = get();
+		x += b;
+		let x = 1;
+	} catch (e) {
+		console.log(e.name);
+	}
+}
+function looped(list) {
+	var total = 0;
+	for (var i = 0; i < list.length; i++) {
+		var item = list[i] * 2;
+		total += item;
+	}
+	return total;
+}
+function log(v) {
+	console.log(v);
+	return v;
+}
+function get() {
+	console.log("get");
+	return 1;
+}
+bits(2);
+sum(3);
+after(4);
+console.log(bits(counted), count);
+console.log(closed(1), written(1), aliased(1));
+dead();
+console.log(looped([1, 2, 3]));
+
+```

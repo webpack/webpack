@@ -30,3 +30,9 @@ sink(longName);
 ```
 var longName=1;sink(longName);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var longName = 1; sink(longName);
+```

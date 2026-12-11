@@ -27,3 +27,9 @@ a {
 ```
 a{grid-template-areas:". . a"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-areas:"... ... a"}
+```

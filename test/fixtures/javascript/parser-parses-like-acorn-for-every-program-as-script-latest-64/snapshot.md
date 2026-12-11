@@ -42,3 +42,9 @@ Program[0,62] sourceType="module"
 ```
 (function(){"use strict"})();(()=>{"use strict"})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { 'use strict'; })(); (() => { 'use strict' })();
+```

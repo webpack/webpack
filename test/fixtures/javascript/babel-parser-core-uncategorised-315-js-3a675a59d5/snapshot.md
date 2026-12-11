@@ -29,3 +29,10 @@ Program[0,44] sourceType="module"
 ```
 {throw error;error}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ throw error/* Multiline
+Comment */error; }
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{filter:drop-shadow(0 0 1px red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:drop-shadow(0 0 1px red)}
+```

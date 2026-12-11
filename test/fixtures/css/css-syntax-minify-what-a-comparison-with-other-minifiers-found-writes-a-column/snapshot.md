@@ -27,3 +27,9 @@ a {
 ```
 a{column-rule:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-rule:none}
+```

@@ -39,3 +39,9 @@ x =
 ```
 x={set false(w){m_false=w}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { set false(w) { m_false = w } }
+```

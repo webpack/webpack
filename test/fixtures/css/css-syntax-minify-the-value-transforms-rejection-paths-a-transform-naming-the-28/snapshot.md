@@ -34,3 +34,9 @@ a {
 ```
 a{transform:rotate3d(1,1,0,37deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:rotate3d(1,1,0,37deg)}
+```

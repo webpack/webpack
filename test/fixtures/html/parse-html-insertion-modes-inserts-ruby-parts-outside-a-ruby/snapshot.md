@@ -38,3 +38,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 ```
 <rb>a<rtc>b<rp>c<rt>d</rtc></rb>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<rb>a<rtc>b<rp>c<rt>d
+```

@@ -18,3 +18,9 @@ Stylesheet[0,11]
 ```
 selector {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+selector { 
+```

@@ -38,3 +38,12 @@ a {}b {
 ```
 b,c{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+/* stylelint-disable-next-line color-named */
+b { color: red; }
+c { color: red; }
+```

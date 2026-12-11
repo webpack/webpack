@@ -42,3 +42,9 @@ Stylesheet[0,43]
 ```
 @starting-style{.a{gap:1px;grid:auto/auto}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{gap:1px;grid:auto/auto}}
+```

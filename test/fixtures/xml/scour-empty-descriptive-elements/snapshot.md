@@ -54,3 +54,14 @@ Document[0,106]
   <metadata/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+  <title></title>
+  <desc></desc>
+  <metadata></metadata>
+</svg>
+
+```

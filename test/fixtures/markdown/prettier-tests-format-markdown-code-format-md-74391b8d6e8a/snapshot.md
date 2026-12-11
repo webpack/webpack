@@ -22,3 +22,16 @@ const foo      = 'bar'
    console     .log(    213    )
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```js
+const foo      = 'bar'
+
+
+
+   console     .log(    213    )
+```
+
+````

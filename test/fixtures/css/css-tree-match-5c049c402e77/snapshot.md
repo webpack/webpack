@@ -31,3 +31,9 @@ a {
 ```
 a{p:min(1deg,2rad)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:min(1deg, 2rad)}
+```

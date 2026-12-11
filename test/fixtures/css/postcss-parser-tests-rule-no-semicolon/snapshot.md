@@ -27,3 +27,10 @@ a {
 ```
 a{color:#000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:black}
+
+```

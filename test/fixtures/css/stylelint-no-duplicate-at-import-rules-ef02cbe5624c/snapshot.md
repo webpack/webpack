@@ -51,3 +51,9 @@ Stylesheet[0,121]
 ```
 @import url(a.css) layer(base) supports(display:grid) tv;@import url(a.css) layer(base) supports(display:grid) tv;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("a.css") layer(base) supports(display: grid) tv; @import url("a.css") layer(base) supports(display: grid) tv;
+```

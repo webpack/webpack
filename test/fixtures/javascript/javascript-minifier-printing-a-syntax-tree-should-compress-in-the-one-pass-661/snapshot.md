@@ -40,3 +40,9 @@ x=[Math.abs(-1),parseInt("1")];
 ```
 x=[1,1];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Math.abs(-1),parseInt("1")]
+```

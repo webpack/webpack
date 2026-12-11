@@ -36,3 +36,15 @@ Document[0,129]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="a"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="a">
+        </linearGradient>
+    </defs>
+</svg>
+
+```

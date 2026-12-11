@@ -28,3 +28,9 @@ a {
 ```
 a{x:--my-fn(#ffffff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:--my-fn(#ffffff)}
+```

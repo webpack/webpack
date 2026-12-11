@@ -85,3 +85,9 @@ function x(){console.log("x");return 7}console.log({}?1:2,[]?3:x(),function(){}?
 ```
 function x(){return console.log("x"),7}console.log(1,3,4,x(),(x(),7),9);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function x(){console.log("x");return 7}console.log({}?1:2,[]?3:x(),function(){}?4:5,(()=>1)?x():6,[x()]?7:8,/a/?9:x())
+```

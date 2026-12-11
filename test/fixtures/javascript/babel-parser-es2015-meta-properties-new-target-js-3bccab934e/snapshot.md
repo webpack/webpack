@@ -30,3 +30,10 @@ function foo() {
 ```
 function foo(){new.target}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo() { new.target }
+
+```

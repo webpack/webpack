@@ -37,3 +37,9 @@ Stylesheet[0,53]
 ```
 .a{position:-webkit-sticky!important;position:sticky}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{position:-webkit-sticky!important;position:sticky}
+```

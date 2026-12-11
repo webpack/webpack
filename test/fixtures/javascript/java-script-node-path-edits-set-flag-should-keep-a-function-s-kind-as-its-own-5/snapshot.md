@@ -30,3 +30,9 @@ async function f() {
 ```
 async function f(){async()=>await a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f(){(async()=>await a)}
+```

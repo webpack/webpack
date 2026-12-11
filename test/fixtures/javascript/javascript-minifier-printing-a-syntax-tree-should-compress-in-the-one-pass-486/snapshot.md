@@ -65,3 +65,9 @@ function f(){if(x){let a=f(),b=g()}else h();for(;;){let q=f();g(q,q)}}
 ```
 function f(){if(x)f(),g();else h();for(;;){let e=f();g(e,e)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(x){let a=f(),b=g()}else h();for(;;){let q=f();g(q,q)}}
+```

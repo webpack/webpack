@@ -25,3 +25,9 @@ warning[3,4]:missing-end-tag-name warning[0,1]:expected-doctype-but-got-chars
 ```
 ab
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a</>b
+```

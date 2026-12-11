@@ -49,3 +49,9 @@ Stylesheet[0,73]
 ```
 .p{&:hover{cursor:pointer;line-height:0;display:block;position:relative}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{position:relative;display:block;cursor:pointer;line-height:0}}
+```

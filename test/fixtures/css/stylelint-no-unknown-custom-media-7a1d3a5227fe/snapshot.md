@@ -30,3 +30,9 @@ error[68,68]:eof-in-qualified-rule
 ```
 @media screen and (--bar) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen and (--bar) {}; @custom-media --bar (max-width: 30em);
+```

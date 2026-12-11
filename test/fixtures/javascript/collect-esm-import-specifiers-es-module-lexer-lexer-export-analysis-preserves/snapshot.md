@@ -31,3 +31,12 @@ export { local as exposed };
 ```
 import{original as local}from"./facade";export{local as exposed};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      import { original as local } from './facade';
+      export { local as exposed };
+    
+```

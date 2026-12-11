@@ -25,3 +25,10 @@ const myVar = aFunction;
 ```
 const myVar=aFunction;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const myVar = aFunction;
+
+```

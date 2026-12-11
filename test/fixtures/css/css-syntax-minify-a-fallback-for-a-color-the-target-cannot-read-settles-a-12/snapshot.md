@@ -47,3 +47,9 @@ a{color:rgb(from lab(50 20 30) r g b)}
 ```
 a{color:#a16945;color:rgb(from lab(50 20 30) r g b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from lab(50 20 30) r g b)}
+```

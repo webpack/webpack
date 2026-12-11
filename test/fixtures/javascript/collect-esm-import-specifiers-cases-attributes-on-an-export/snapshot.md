@@ -28,3 +28,9 @@ export * from "./a.json"with{
 ```
 export*from"./a.json"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * from "./a.json" with { type: "json" };
+```

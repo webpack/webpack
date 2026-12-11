@@ -50,3 +50,9 @@ a:lang(en,fr){color:red}
 ```
 a:lang(en,fr){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:lang(en,fr){color:red}
+```

@@ -17,3 +17,11 @@ Program[0,39] sourceType="module"
 ```
 "use strict";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// Ensure no regression.
+"use strict";
+
+```

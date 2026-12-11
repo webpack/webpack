@@ -49,3 +49,13 @@ Program[0,69] sourceType="module"
 ```
 !function(){var o=5;console.log(o)}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	for (var start = 5; 0; );
+	console.log(start);
+})();
+
+```

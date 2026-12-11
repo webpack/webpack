@@ -21,3 +21,9 @@ error[1,1]:eof-in-qualified-rule
 ```
 Semicolon[0,1] value=";"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+;
+```

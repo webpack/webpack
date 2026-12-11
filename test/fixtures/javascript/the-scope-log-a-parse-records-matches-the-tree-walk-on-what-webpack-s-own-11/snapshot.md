@@ -54,3 +54,9 @@ switch (y) {
 ```
 {let x}{x;class D{}}switch(y){case 1:;case 2:let z}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ ; let x; } { x; class D {} } switch (y) { case 1: ; case 2: let z; }
+```

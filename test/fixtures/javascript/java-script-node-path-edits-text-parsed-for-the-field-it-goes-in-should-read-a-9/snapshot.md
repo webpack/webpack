@@ -28,3 +28,9 @@ function f() {
 ```
 function f(){x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){x}
+```

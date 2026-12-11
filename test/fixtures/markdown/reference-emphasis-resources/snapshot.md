@@ -38,3 +38,16 @@ Root[0,64]
 
 *<x title="*">a*
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*![x](a*b "c*d")*
+
+*[x](a*b*
+
+***[x](/a*b)***
+
+*<x title="*">a*
+
+```

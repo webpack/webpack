@@ -31,3 +31,9 @@ a {
 ```
 a{transition:height.35s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:height .35s ease}
+```

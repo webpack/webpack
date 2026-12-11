@@ -45,3 +45,9 @@ function f(){var a=1;g(a);h()}
 ```
 function f(){/* keep */g(1);h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = 1; /* keep */ g(a); /* drop */ h(); } // tail
+```

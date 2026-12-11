@@ -30,3 +30,12 @@ async function f() {
 ```
 async function f(){await using ab=c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using \u0061b = c;
+}
+
+```

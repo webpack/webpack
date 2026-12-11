@@ -88,3 +88,9 @@ export function run(f){"use strict";f=eval;return f("this")}export function t(f)
 ```
 export function run(f){return(0,eval)("this")}export function t(f){return g(),typeof(0,missing)}export function d(){return g(),x=1;let x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function run(f){"use strict";f=eval;return f("this")}export function t(f){g();f=missing;return typeof f}export function d(){g();x=1;return x;let x}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{font-weight:iNhErIt}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-weight: iNhErIt; }
+```

@@ -41,3 +41,9 @@ a {
 ```
 a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red,blue),-webkit-linear-gradient(red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red,blue),-webkit-linear-gradient(red,blue)}
+```

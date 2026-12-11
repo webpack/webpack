@@ -39,3 +39,9 @@ if(!!(obj.y=foo()))use();
 ```
 (obj.y=foo())&&use();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(!!(obj.y=foo()))use();
+```

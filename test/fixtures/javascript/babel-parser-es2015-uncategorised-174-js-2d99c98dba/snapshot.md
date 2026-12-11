@@ -31,3 +31,9 @@ Program[0,22] sourceType="module"
 ```
 ({x(...[a,b]){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ x(...[ a, b ]){} })
+```

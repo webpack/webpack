@@ -35,3 +35,9 @@ Stylesheet[0,33]
 ```
 .x{}@namespace y "u";a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.x{}@namespace y "u";a{color:red}
+```

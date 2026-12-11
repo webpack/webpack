@@ -46,3 +46,9 @@ export const picked = await (flag ? Promise.resolve(4) : Promise.resolve(5));
 ```
 const flag=typeof Promise==="function";export const picked=await(flag?Promise.resolve(4):Promise.resolve(5));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const flag=typeof Promise==="function";export const picked=await(flag?Promise.resolve(4):Promise.resolve(5));
+```

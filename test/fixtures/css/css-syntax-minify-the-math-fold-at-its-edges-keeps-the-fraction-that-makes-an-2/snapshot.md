@@ -35,3 +35,9 @@ Stylesheet[0,31]
 ```
 @supports(z-index:.0){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (z-index:0.0){a{b:c}}
+```

@@ -19,3 +19,10 @@ Root[0,10]
 ```
 *[x](ab)*
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*[x](ab)*
+
+```

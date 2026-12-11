@@ -26,3 +26,9 @@ let [a] = [];
 ```
 let[a]=[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let [a] = []
+```

@@ -39,3 +39,9 @@ a{-o-background-size:cover;background-size:cover}
 ```
 a{background-size:cover}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-size:cover}
+```

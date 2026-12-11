@@ -40,3 +40,9 @@ Stylesheet[0,50]
 ```
 @starting-style{.a{transform:translate(1px,-2vw)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{transform:translate(1px,-2vw)}}
+```

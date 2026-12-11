@@ -28,3 +28,10 @@ Stylesheet[0,33]
 ```
 @keyframes foo{}@import "x.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {}
+@import 'x.css'
+```

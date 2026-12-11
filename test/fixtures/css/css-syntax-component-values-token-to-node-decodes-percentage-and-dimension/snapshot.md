@@ -21,3 +21,9 @@ error[4,4]:eof-in-qualified-rule
 ```
 Percentage[0,4] value=-50 integer value[0,3]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+-50%
+```

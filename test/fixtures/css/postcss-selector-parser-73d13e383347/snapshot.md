@@ -29,3 +29,9 @@ h1, {
 ```
 ,h1{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1, {color:red}
+```

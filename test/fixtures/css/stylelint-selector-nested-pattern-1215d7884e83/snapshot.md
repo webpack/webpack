@@ -26,3 +26,9 @@ Stylesheet[0,19]
   &:focus {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { &:focus {} }
+```

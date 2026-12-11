@@ -25,3 +25,9 @@ warning[1,9]:noncharacter-character-reference warning[0,10]:expected-doctype-but
 ```
 a￾b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a&#xFFFE;b
+```

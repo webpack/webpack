@@ -44,3 +44,10 @@ function f(a) {
 ```
 function f(a){function k(){return}if(a)k();g(a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ function k(){ return } if (a) k(); g(a); }
+
+```

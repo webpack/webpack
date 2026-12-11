@@ -27,3 +27,9 @@ asd\30 \a -asd {
 ```
 asd0\a-asd{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+asd\30 \a -asd{color:red}
+```

@@ -73,3 +73,9 @@ Program[0,117] sourceType="module"
 ```
 !function(){function b(){same_name()}console.log(void 0),b()}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){function $(same_name){console.log(same_name);a()}function a(){return b()}function b(){same_name()}$()})()
+```

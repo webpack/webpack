@@ -30,3 +30,9 @@ a {
 ```
 a{filter:chroma(color=red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter: chroma(color=red)}
+```

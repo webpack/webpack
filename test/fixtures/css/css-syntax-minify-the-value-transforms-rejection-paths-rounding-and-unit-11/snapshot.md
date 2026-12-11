@@ -42,3 +42,9 @@ Stylesheet[0,42]
 ```
 @supports(color:rgba(0,0,0,.5)){a{x:1px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (color:rgba(0,0,0,.5)){a{x:1px}}
+```

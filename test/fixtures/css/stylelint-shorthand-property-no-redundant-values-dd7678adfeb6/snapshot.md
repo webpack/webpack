@@ -35,3 +35,9 @@ a {
 ```
 a{transition:opacity.35s,transform.35s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: opacity 0.35s, transform 0.35s; }
+```

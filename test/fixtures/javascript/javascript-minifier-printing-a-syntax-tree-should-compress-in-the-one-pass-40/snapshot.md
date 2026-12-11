@@ -44,3 +44,9 @@ function q(){const a=b;const b=a;return a}
 ```
 function q(){let n=n;return n}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function q() { const a = b; const b = a; return a }
+```

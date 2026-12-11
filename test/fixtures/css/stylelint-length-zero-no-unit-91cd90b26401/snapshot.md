@@ -38,3 +38,9 @@ a {
 ```
 a{font:400 16px/0 cursive}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: normal normal 400 16px/0 cursive; }
+```

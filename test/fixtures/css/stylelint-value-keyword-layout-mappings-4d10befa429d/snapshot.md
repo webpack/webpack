@@ -28,3 +28,9 @@ a {
 ```
 a{float:right}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { float: right; }
+```

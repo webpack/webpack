@@ -44,3 +44,9 @@ a {
 ```
 a{p:calc(-2.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(1 + 2 * 3 / 4 - 5)}
+```

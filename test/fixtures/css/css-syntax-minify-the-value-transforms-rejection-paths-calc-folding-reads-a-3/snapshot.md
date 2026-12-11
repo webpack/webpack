@@ -32,3 +32,9 @@ a {
 ```
 a{x:steps(calc(1),var(--pos))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:steps(calc(1),var(--pos))}
+```

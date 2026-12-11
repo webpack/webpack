@@ -36,3 +36,9 @@ Boolean=g;Boolean(1);
 ```
 (Boolean=g)(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Boolean=g;Boolean(1)
+```

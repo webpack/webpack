@@ -51,3 +51,9 @@ a{font-kerning:normal}
 ```
 a{font-kerning:normal}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-kerning:normal}
+```

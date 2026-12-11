@@ -44,3 +44,9 @@ Stylesheet[0,52]
 ```
 @media (width>=600px){.a{transform:translate(1rem)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>=600px){.a{transform:translate(1rem)}}
+```

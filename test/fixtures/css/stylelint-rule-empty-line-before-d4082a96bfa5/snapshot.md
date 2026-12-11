@@ -35,3 +35,17 @@ a {
   d {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+ @media {
+
+   b {}
+ }
+
+ c {}
+ d {}
+}
+```

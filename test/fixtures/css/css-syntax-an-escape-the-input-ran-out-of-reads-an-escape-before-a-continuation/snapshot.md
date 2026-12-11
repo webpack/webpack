@@ -21,3 +21,10 @@ error[8,8]:eof-in-qualified-rule
 ```
 String[0,8] value="Ab" value[1,7]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"\41\
+b"
+```

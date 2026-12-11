@@ -218,3 +218,39 @@ var c=0;function log(value){return console.log("log",value),value}c+=1,c=1+c,con
 ```
 var c=0;function log(value){return console.log("log",value),value}c+=1,c=1+c,console.log(c),log(c),log("extra"),c++,console.log(c),function(){c+=3;c>10||(c*=2)}(log(1),log(2)),console.log(c),function(){console.log(arguments.length)}(log(4));for(var i=0;i<2;log(i),i++);log("before"),log("first"),log("second"),log("body"),log("after");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var c = 0;
+function log(value) {
+	console.log("log", value);
+	return value;
+}
+(function () {
+	c = 1 + c;
+})((c += 1));
+console.log(c);
+!(function (unused) {
+	c++;
+})(log(c), log("extra"));
+console.log(c);
+(function (b, d) {
+	c += d;
+	if (c > 10) return;
+	c *= 2;
+})(log(1), 3, log(2));
+console.log(c);
+(function () {
+	console.log(arguments.length);
+})(log(4));
+for (var i = 0; i < 2; (function () {
+	i++;
+})(log(i)));
+log("before");
+(function () {
+	log("body");
+})((log("first"), log("second")), 1);
+log("after");
+
+```

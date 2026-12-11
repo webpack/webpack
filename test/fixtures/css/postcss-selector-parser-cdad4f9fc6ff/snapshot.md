@@ -31,3 +31,9 @@ button:not([disabled]) {
 ```
 button:not([disabled]){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+button:not([disabled]){color:red}
+```

@@ -25,3 +25,9 @@ e => "test";
 ```
 e=>"test";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+e => "test"
+```

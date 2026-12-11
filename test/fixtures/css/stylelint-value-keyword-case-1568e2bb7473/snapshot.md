@@ -29,3 +29,9 @@ a {
 ```
 a{color:camelcase(value)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: camelCase(value); }
+```

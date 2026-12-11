@@ -26,3 +26,9 @@ Stylesheet[0,39]
 ```
 a[target="_blank"], a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[target="_blank"], /* comment */ a { }
+```

@@ -44,3 +44,9 @@ function f(x,g){return[x**{a:true}.a]}
 ```
 function f(x,g){return[x**!0]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[x**({a:true}).a]}
+```

@@ -26,3 +26,11 @@ Stylesheet[17,28]
 ```
 {color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+ * Hello!
+ */{color:red}
+```

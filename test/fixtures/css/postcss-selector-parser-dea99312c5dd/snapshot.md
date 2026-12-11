@@ -36,3 +36,9 @@ Stylesheet[0,33]
 ```
 [href] :not(.green){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*[href] *:not(*.green){color:red}
+```

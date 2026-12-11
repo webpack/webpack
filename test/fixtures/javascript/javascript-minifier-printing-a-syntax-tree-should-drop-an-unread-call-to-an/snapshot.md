@@ -40,3 +40,9 @@ export function f(){g()}f();
 ```
 export function f(){g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*#__NO_SIDE_EFFECTS__*/ export function f() { g(); } f();
+```

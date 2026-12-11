@@ -37,3 +37,10 @@ c?longName():(g(),longName());
 ```
 c||g(),longName();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+c?longName():(g(),longName());
+
+```

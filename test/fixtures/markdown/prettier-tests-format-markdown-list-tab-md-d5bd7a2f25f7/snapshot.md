@@ -71,3 +71,32 @@ Root[0,118]
   
   `foo`
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+* Text
+
+ 	[title](link)
+
+* Text
+
+ 	- foo
+ 	- foo
+ 	- bar
+
+* Text
+
+ 	# foo
+
+* Text
+
+ 	```
+ 	foo
+ 	```
+
+* Text
+
+ 	`foo`
+
+````

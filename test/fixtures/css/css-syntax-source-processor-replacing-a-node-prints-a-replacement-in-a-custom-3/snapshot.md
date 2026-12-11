@@ -51,3 +51,9 @@ Whitespace[20,21]
 Whitespace[9,10] !remove
 Whitespace[11,12] !remove
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x: a, b c;b:x}
+```

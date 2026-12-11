@@ -25,3 +25,14 @@ const test = "💖";
 ```
 const test="💖";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* #2091 */
+
+const test = '💖'
+// This comment
+// should not get collapsed
+
+```

@@ -35,3 +35,12 @@ export { type as "b c" } from "m";
 ```
 var type;export{type as"a"};export{type as"b c"}from"m";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var type;
+export { type as "a" };
+export { type as "b c" } from "m";
+
+```

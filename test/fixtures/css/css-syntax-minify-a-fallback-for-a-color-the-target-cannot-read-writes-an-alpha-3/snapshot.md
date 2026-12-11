@@ -42,3 +42,9 @@ a{color:lch(70% 40 20 / .999)}
 ```
 a{color:#ef8f94;color:lch(70% 40 20 / .999)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:lch(70% 40 20 / .999)}
+```

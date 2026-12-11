@@ -21,3 +21,9 @@ Program[0,21] sourceType="module"
 ```
 import(`a${/x/g}b`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`a${ /x/g }b`)
+```

@@ -31,3 +31,9 @@ function f() {
 ```
 function f(){()=>new.target}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { () => new.target }
+```

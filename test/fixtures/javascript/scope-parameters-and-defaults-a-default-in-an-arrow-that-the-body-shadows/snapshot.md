@@ -38,3 +38,9 @@ const g =
 ```
 const g=(a=b)=>{let b;return a};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const g = (a = b) => { let b; return a; };
+```

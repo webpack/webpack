@@ -18,3 +18,9 @@ Stylesheet[0,15]
 ```
 @mEdiA screen {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@mEdiA screen{}
+```

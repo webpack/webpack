@@ -47,3 +47,9 @@ x=[Number(+"0b1"),-"0o7","0b1"*1,"0b1"==="0b1",typeof"0b1",!"0b1"];
 ```
 x=[Number(+"0b1"),-"0o7","0b1"*1,!0,"string",!1];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Number(+"0b1"),-"0o7","0b1"*1,"0b1"==="0b1",typeof "0b1",!"0b1"]
+```

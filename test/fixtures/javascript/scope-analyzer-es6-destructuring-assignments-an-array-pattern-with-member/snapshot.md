@@ -46,3 +46,14 @@ Program[0,83] sourceType="module"
 ```
 (function(){var obj;[obj.a,obj.b,obj.c]=array})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					var obj;
+					[obj.a, obj.b, obj.c] = array;
+				}());
+			
+```

@@ -42,3 +42,9 @@ warning[41,42]:incorrectly-closed-comment
 ```
 <!doctype html><head><noscript><!-- a --!><!----><link rel=a href=b></noscript><title>t</title></head><p>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><noscript><!-- a --!><!----><link rel=a href=b></noscript> <title>t</title></head><p>x
+```

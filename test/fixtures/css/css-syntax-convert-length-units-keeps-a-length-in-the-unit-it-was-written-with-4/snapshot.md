@@ -39,3 +39,9 @@ a{width:1cm}
 ```
 a{width:10mm}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:10mm}
+```

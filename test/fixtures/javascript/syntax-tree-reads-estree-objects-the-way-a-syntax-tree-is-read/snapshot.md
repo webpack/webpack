@@ -32,3 +32,9 @@ async () => {};
 ```
 x=[,a,"b"];async()=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = [, a, 'b']; async () => {}
+```

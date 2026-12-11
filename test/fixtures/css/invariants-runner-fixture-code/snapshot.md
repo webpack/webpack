@@ -86,3 +86,12 @@ rgin:32px}.r33{color:red;margin:33px}.r34{color:red;margin:34px}.r35{color:red;m
 ```
 [19837,0]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 1446, sha256 d336d1fa9af2dda7
+"/*! license */\n/* plain */\n.u::after { content: \"\ud800\" }\n.r0 { color: red; margin: 0px }\n.r1 { color: red; margin: 1px }\n.r2 { color: red; margin: 2px }\n.r3 { color: red; margin: 3px }\n.r4
+…
+r: red; margin: 34px }\n.r35 { color: red; margin: 35px }\n.r36 { color: red; margin: 36px }\n.r37 { color: red; margin: 37px }\n.r38 { color: red; margin: 38px }\n.r39 { color: red; margin: 39px }\n"
+```

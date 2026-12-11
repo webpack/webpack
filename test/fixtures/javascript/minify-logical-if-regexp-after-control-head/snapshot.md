@@ -109,18 +109,30 @@ Program[0,498] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis.run = function(flag, register, fallback, loop, text, numerator, denominator) {
-if (flag) register(() => {
-while (loop) /a?/.test(text);
-}) || fallback(numerator / denominator);
-};
+globalThis.run =
+  function(flag, register, fallback, loop, text, numerator, denominator) {
+    if (flag) register(
+        () => {
+          while (loop) /a?/.test(text);
+        }
+      ) ||
+      fallback(numerator / denominator);
+  };
 function check(flag, handled) {
-const calls = [];
-globalThis.run(flag, () => {
-calls.push("register");
-return handled;
-}, value => calls.push(value), false, "", 8, 2);
-console.log(JSON.stringify(calls));
+  const calls = [];
+  globalThis.run(
+    flag,
+    () => {
+      calls.push("register");
+      return handled;
+    },
+    value => calls.push(value),
+    false,
+    "",
+    8,
+    2
+  );
+  console.log(JSON.stringify(calls));
 }
 check(false, false);
 check(true, false);
@@ -137,4 +149,37 @@ globalThis.run=function(flag,register,fallback,loop,text,numerator,denominator){
 
 ```
 globalThis.run=function(l,e,a,t,r,s,c){if(l)e(()=>{for(;t;)/a?/.test(r)})||a(s/c)};function check(l,e){let a=[];globalThis.run(l,()=>(a.push("register"),e),l=>a.push(l),!1,"",8,2),console.log(JSON.stringify(a))}check(!1,!1),check(!0,!1),check(!0,!0);
+```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.run = function (flag, register, fallback, loop, text, numerator, denominator) {
+	if (flag)
+		register(() => {
+			while (loop) /a?/.test(text);
+		}) || fallback(numerator / denominator);
+};
+
+function check(flag, handled) {
+	const calls = [];
+	globalThis.run(
+		flag,
+		() => {
+			calls.push("register");
+			return handled;
+		},
+		(value) => calls.push(value),
+		false,
+		"",
+		8,
+		2
+	);
+	console.log(JSON.stringify(calls));
+}
+
+check(false, false);
+check(true, false);
+check(true, true);
+
 ```

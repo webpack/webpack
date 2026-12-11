@@ -64,3 +64,9 @@ function f(){return{}}console.log(["a"],["b"]),console.log(Object.keys({__proto_
 ```
 function f(){return{}}console.log(["a"],["b"]),console.log(Object.keys({__proto__:f(),c:3}),["__proto__"]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return{}}console.log(["a"],["b"]),console.log(Object.keys({__proto__:f(),c:3}),["__proto__"]);
+```

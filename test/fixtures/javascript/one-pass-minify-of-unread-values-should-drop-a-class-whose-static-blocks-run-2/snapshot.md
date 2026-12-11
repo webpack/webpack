@@ -50,3 +50,9 @@ Program[0,66] sourceType="module"
 ```
 (class{["x"]=alert(1);static["y"]=2;[1](){}static[1n];[null](){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{["x"]=alert(1);static["y"]=2;[1](){}static[1n];[null](){}})
+```

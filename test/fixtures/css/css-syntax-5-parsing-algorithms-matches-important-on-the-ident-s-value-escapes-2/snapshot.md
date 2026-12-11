@@ -22,3 +22,9 @@ error[17,17]:eof-in-qualified-rule
 Declaration[0,17] name="a" important name[0,1] value[2,3]
   value: Ident[2,3] value="b"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:b !imp\6f rtant
+```

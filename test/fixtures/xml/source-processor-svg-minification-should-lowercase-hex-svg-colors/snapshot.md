@@ -24,3 +24,10 @@ Document[0,125]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path fill="#FFF" stroke="#C8102E" d="M0 0"/><path fill="#ABCDEF80" d="M0 0"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path fill="#FFF" stroke="#C8102E" d="M0 0"/><path fill="#ABCDEF80" d="M0 0"/></svg>
+
+```

@@ -33,3 +33,9 @@ Stylesheet[0,28]
 ```
 [lang=#{$locale}]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[lang=#{$locale}]{color:red}
+```

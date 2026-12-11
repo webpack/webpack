@@ -38,3 +38,9 @@ function f(){for(;;)break;h()}
 ```
 function f(){for(;;)break;h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(;;)break;h()}
+```

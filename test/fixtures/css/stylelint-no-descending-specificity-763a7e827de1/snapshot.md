@@ -51,3 +51,14 @@ a {
 ```
 a,b,b:hover,c{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {color: red }
+/* a comment */
+b:hover { color: red; }
+c { color: red; }
+/* b comment */
+b { color: red; }
+```

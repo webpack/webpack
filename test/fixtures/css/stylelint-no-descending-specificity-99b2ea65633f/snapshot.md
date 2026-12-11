@@ -56,3 +56,9 @@ a:hover::before {
 ```
 a,a:before,a:hover:before{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover::before { color: red; } a::before { color: red; } a { color: red; } a:hover 
+```

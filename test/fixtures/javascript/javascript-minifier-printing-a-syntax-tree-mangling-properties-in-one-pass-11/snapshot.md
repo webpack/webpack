@@ -46,3 +46,9 @@ var o=read();Object.defineProperty(o);sink(o.zKey);
 ```
 var o=read();Object.defineProperty(o),sink(o.o);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = read(); Object.defineProperty(o); sink(o.zKey);
+```

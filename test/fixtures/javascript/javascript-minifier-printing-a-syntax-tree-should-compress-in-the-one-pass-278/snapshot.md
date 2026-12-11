@@ -50,3 +50,9 @@ function f(x){if(x){if(!a)b();else c()}else d()}
 ```
 function f(e){e?a?c():b():d()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){if(x){if(!a)b();else c()}else d()}
+```

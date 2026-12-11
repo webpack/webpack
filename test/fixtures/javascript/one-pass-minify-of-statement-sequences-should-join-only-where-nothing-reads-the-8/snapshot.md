@@ -45,3 +45,9 @@ Program[0,40] sourceType="module"
 ```
 c||a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){if(c)return;a();return 1})()
+```

@@ -55,3 +55,9 @@ Stylesheet[0,74]
 ```
 a{color:red}@keyframes s{to{opacity:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes s{to{opacity:1}}a{color:red}@keyframes s{to{opacity:1}}
+```

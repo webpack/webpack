@@ -30,3 +30,9 @@ Stylesheet[0,30]
 ```
 :where(var(--test)){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:where(var(--test)){color:red}
+```

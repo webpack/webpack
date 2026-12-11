@@ -26,3 +26,9 @@ export { default } from "x";
 ```
 export{default}from"x";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export {default} from "x";
+```

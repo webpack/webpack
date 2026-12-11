@@ -28,3 +28,9 @@ a {
 ```
 a{animation-timeline:scroll()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-timeline: scroll(); }
+```

@@ -36,3 +36,9 @@ a{top:2px}
 ```
 a{top:2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{\74 op:1px;top:2px}
+```

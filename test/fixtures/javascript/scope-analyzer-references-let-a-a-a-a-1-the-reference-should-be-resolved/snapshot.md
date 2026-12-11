@@ -37,3 +37,9 @@ let { a: { a } } = { a: { a: 1 } };
 ```
 let{a:{a}}={a:{a:1}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let {a: {a}} = {a: {a: 1}};
+```

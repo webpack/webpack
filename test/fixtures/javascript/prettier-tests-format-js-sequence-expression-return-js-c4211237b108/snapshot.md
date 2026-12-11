@@ -35,3 +35,13 @@ function a() {
 ```
 function a(){return a,b;return a,b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+  return (a, b);
+  return a, b;
+}
+
+```

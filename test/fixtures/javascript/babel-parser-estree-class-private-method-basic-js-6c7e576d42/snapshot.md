@@ -41,3 +41,13 @@ class A {
 ```
 class A{#foo(arg,...others){}static#bar(arg,...others){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  #foo(arg, ...others) {}
+  static #bar(arg, ...others) {}
+}
+
+```

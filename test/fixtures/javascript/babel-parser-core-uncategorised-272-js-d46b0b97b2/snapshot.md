@@ -27,3 +27,9 @@ start: while (true) break start;
 ```
 start:while(true)break start;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+start: while (true) break start
+```

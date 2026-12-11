@@ -21,3 +21,9 @@ Stylesheet[0,11]
 ```
 a url(x) b {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a url(x) b{
+```

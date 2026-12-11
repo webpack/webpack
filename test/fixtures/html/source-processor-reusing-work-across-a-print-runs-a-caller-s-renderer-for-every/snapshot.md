@@ -46,3 +46,9 @@ warning[0,22]:expected-doctype-but-got-start-tag warning[44,44]:expected-closing
 ```
 {"asserted":[2,"<p style=--call:1><b style=--call:2></b>"]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="color: red"><b style="color: red">
+```

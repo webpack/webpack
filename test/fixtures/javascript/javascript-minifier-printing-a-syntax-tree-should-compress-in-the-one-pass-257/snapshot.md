@@ -45,3 +45,9 @@ function f(a,b){if(a)return;if(b)return 1;else g()}
 ```
 function f(e,f){if(!e){if(f)return 1;g()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){if(a)return;if(b)return 1;else g()}
+```

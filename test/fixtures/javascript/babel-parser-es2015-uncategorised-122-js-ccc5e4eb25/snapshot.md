@@ -36,3 +36,9 @@ class A {
 ```
 class A{static*gen(v){yield v}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static *gen(v) { yield v; }}
+```

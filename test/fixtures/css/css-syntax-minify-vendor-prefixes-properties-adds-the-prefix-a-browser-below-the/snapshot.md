@@ -93,3 +93,9 @@ a{user-select:none}
 ```
 a{user-select:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{user-select:none}
+```

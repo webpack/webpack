@@ -35,3 +35,9 @@ warning[0,96]:expected-doctype-but-got-start-tag
 ```
 <p class="ab axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb abcb axxb">t
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p class='ab axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb abcb axxb abcb'>t
+```

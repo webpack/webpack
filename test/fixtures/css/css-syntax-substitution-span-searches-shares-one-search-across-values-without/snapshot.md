@@ -33,3 +33,9 @@ a {
 ```
 a{one:1;two:2;three:3}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{one:1;two:2;three:3}
+```

@@ -26,3 +26,9 @@ thisWillBeFormatted(2, 3);
 ```
 thisWillBeFormatted(2,3);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+     thisWillBeFormatted    (2  ,3,   )
+```

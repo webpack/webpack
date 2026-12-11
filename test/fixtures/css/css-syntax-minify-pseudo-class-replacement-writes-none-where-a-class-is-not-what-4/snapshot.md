@@ -39,3 +39,9 @@ a:not([data-x=":hover"]){color:red}
 ```
 a:not([data-x=":hover"]){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not([data-x=":hover"]){color:red}
+```

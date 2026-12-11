@@ -223,3 +223,38 @@ someObject.someFunction().then(
 ```
 someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){return someObject.someFunction().then(function(){anotherFunction()})})})})})})})})})})})})})});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+someObject.someFunction().then(function() {
+  return someObject.someFunction().then(function() {
+    return someObject.someFunction().then(function() {
+      return someObject.someFunction().then(function() {
+        return someObject.someFunction().then(function() {
+          return someObject.someFunction().then(function() {
+            return someObject.someFunction().then(function() {
+              return someObject.someFunction().then(function() {
+                return someObject.someFunction().then(function() {
+                  return someObject.someFunction().then(function() {
+                    return someObject.someFunction().then(function() {
+                      return someObject.someFunction().then(function() {
+                        return someObject.someFunction().then(function() {
+                          return someObject.someFunction().then(function() {
+                            anotherFunction();
+                          });
+                        });
+                      });
+                    });
+                  });
+                });
+              });
+            });
+          });
+        });
+      });
+    });
+  });
+});
+
+```

@@ -32,3 +32,9 @@ x = { f: function(a = 1) {} };
 ```
 x={f:function(a=1){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { f: function(a=1) {} }
+```

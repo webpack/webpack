@@ -29,3 +29,9 @@ a {
 ```
 a{--x:f(1px
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:f(1px /*a*/
+```

@@ -31,3 +31,9 @@ Stylesheet[0,33]
 ```
 @page{@top-center{bar:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { @top-center { bar: 0; } }
+```

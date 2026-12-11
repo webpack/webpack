@@ -30,3 +30,10 @@ void async function fn() {} / foo / g;
 ```
 void async function fn(){}/foo/g;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+void async function fn() {}
+/foo/g
+```

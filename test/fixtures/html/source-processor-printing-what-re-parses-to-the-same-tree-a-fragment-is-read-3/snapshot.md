@@ -59,3 +59,9 @@ Document[0,55]
 ```
 warning[0,11]:unexpected-html-element-in-foreign-content warning[15,20]:unexpected-end-tag warning[55,55]:expected-named-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p class=x><mo><xmp><input></i></caption>&amp;<listing>
+```

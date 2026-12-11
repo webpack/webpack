@@ -244,3 +244,9 @@ for(x of y){if(false){a();continue}else;b();continue}function f(){if(x)return;if
 ```
 for(x of y)b();function f(){x||y}function g(){try{a()}catch(n){b()}}function h(){try{a()}finally{return}}function i(){a()}for(;;)a();n:for(;;)for(;;){a();continue n}function j(){a?b():c()}function k(){a()}function m(){}for(;;)a();for(;;){a();break}function n(){for(;;){a();return}}function*o(){a()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(x of y){if(false){a();continue}else;b();continue}function f(){if(x)return;if(y)return}function g(){try{a();return}catch(e){b();return}}function h(){try{a()}finally{return}}function i(){l:{a();break l}}l:for(;;){a();continue l}x:for(;;)for(;;){a();continue x}function j(){if(a){b();return}else{c();return}}function k(){if(a()){return}else{return}}function m(){return void 0}do{a()}while(true);for(;;){a();break}function n(){for(;;){a();return}}function*o(){a();return}
+```

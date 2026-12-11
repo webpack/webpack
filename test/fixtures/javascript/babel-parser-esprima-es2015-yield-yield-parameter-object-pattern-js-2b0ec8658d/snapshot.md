@@ -28,3 +28,10 @@ function f({ yield: y }) {}
 ```
 function f({yield:y}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f({yield: y}){}
+
+```

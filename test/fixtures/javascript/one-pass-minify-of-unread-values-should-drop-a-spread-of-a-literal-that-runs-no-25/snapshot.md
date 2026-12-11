@@ -29,3 +29,9 @@ Math.sin(...[a]);
 ```
 Math.sin(a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Math.sin(...[a])
+```

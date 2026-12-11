@@ -30,3 +30,15 @@ class C {
 ```
 class C{m(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C
+{
+    m()
+    {
+    }
+}
+
+```

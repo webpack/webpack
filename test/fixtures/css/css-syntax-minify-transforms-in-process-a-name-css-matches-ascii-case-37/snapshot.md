@@ -28,3 +28,9 @@ a {
 ```
 a{font-variant-alternates:stylistic(Foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-variant-alternates:stylistic(Foo)}
+```

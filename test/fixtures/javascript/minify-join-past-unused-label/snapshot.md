@@ -57,3 +57,14 @@ function countTo(limit){var index=0;outer:for(;index<limit;index++)console.log(i
 ```
 function countTo(limit){for(var index=0;index<limit;index++)console.log(index)}countTo(3);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function countTo(limit) {
+	var index = 0;
+	outer: for (; index < limit; index++) console.log(index);
+}
+countTo(3);
+
+```

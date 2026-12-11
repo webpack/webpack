@@ -28,3 +28,9 @@ a {
 ```
 a{width:calc(())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc(())}
+```

@@ -25,3 +25,10 @@ import type from "foo";
 ```
 import type from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import type from 'foo';
+
+```

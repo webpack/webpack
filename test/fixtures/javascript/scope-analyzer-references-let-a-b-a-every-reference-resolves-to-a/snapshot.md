@@ -32,3 +32,9 @@ let a;
 ```
 let a;({b:a}={});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; ({b: a} = {});
+```

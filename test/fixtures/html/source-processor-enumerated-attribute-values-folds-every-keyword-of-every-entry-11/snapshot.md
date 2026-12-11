@@ -32,3 +32,9 @@ warning[0,33]:expected-doctype-but-got-start-tag warning[33,33]:expected-closing
 ```
 <div autocapitalize=characters></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div autocapitalize="CHARACTERS">
+```

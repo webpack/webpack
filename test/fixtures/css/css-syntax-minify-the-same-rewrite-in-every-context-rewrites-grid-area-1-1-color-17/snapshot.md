@@ -45,3 +45,9 @@ Stylesheet[0,36]
 ```
 .p{&:hover{color:red;grid-area:2/1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{color:red;grid-area:2/1}}
+```

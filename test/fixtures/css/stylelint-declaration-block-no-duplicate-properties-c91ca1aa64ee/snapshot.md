@@ -31,3 +31,9 @@ p {
 ```
 p{padding-left:auto;padding-left:1rem}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { padding-left: auto; padding-left: 1rem; }
+```

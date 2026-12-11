@@ -30,3 +30,9 @@ for (let x = 0, y = 1; ;) ;
 ```
 for(let x=0,y=1;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(let x = 0, y = 1;;);
+```

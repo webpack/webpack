@@ -39,3 +39,10 @@ a {
 ```
 a{color:red;.y{a:b}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{.x{}color:red;.y{a:b}}
+
+```

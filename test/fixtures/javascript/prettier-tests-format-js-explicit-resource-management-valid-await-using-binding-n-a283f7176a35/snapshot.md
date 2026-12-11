@@ -31,3 +31,12 @@ async function f() {
 ```
 async function f(){await using 𠮷=foo()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using 𠮷 = foo();
+}
+
+```

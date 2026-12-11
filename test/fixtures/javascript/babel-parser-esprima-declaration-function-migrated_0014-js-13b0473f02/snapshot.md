@@ -30,3 +30,10 @@ function test() {
 ```
 function test(){"use strict"+42}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function test() { "use strict" + 42; }
+
+```

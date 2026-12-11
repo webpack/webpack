@@ -19,3 +19,9 @@ Stylesheet[0,13]
 ```
 @import boom!;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import boom!
+```

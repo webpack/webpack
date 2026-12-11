@@ -46,3 +46,9 @@ a:not(.x .y){& b{color:red}}
 ```
 a:not(.x .y) b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(.x .y){& b{color:red}}
+```

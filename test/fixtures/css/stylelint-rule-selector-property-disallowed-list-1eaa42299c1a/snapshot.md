@@ -30,3 +30,9 @@ html[data-foo] {
 ```
 html[data-foo]{font-size:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+html[data-foo] { font-size: 1px; }
+```

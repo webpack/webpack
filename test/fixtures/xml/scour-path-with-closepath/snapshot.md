@@ -48,3 +48,13 @@ Document[0,162]
 <path fill="none" stroke="#000" d="M10,10h100v100h-100z"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+<path fill="none" stroke="#000" d="M10,10h100v100h-100z"/>
+</svg>
+
+```

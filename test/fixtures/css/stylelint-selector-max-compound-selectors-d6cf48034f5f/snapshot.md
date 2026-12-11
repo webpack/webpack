@@ -34,3 +34,9 @@ a b :not(d) {
 ```
 a b :not(d){top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a b :not(d) { top: 0; }
+```

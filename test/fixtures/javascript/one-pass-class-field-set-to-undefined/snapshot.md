@@ -170,3 +170,40 @@ var log=[];class Base{plain;voided;static shared;#hidden;get;computed;effect=voi
 ```
 var log=[];class Base{plain;voided;static shared;#e;get;computed;effect=void log.push("effect");read(){return this.#e}}function shadowed(e){return class{value=e}}var made=new Base,Shadowed=shadowed(5);console.log(Object.keys(made),"plain"in made,made.voided,Object.prototype.hasOwnProperty.call(Base,"shared"),made.read(),made.get,made.computed,(new Shadowed).value,log);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+class Base {
+	plain = undefined;
+	voided = void 0;
+	static shared = void 0;
+	#hidden = undefined;
+	get = void 0;
+	["computed"] = void 0;
+	effect = void log.push("effect");
+	read() {
+		return this.#hidden;
+	}
+}
+function shadowed(undefined) {
+	return class {
+		value = undefined;
+	};
+}
+var made = new Base();
+var Shadowed = shadowed(5);
+console.log(
+	Object.keys(made),
+	"plain" in made,
+	made.voided,
+	Object.prototype.hasOwnProperty.call(Base, "shared"),
+	made.read(),
+	made.get,
+	made.computed,
+	new Shadowed().value,
+	log
+);
+
+```

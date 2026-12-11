@@ -70,3 +70,9 @@ function f(l) {
 ```
 function f(l){var o=[];(function(){var n=l.length;l.forEach(function(i){o.push(i+n)})})();return o}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(l){var o=[];(function(){var n=l.length;l.forEach(function(i){o.push(i+n)})})();return o}
+```

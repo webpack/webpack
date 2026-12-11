@@ -32,3 +32,9 @@ warning[0,25]:expected-doctype-but-got-start-tag warning[25,25]:expected-closing
 ```
 <div inputmode=decimal></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div inputmode="decimal">
+```

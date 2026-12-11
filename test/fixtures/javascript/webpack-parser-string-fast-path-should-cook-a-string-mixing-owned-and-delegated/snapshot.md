@@ -25,3 +25,9 @@ var x = "a\nA\t\\z";
 ```
 var x="a\nA\t\\z";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = "a\n\x41\t\\z"
+```

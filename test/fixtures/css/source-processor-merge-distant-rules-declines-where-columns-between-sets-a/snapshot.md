@@ -50,3 +50,9 @@ Stylesheet[0,54]
 ```
 .a{column-count:2}.b{columns:3 auto}.c{column-count:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{column-count:2}.b{columns:3 auto}.c{column-count:2}
+```

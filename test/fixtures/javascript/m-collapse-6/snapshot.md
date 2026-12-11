@@ -57,3 +57,12 @@ var c={a:function(){return b()}};var d=[b];export{c,d as e};
 ```
 var c={a:function(){return b()}},e=[b];export{c,e};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var c = { a: function () { return b(); } };
+var d = [b];
+export { c, d as e };
+
+```

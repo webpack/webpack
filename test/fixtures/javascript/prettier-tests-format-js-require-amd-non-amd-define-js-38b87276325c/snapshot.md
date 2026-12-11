@@ -30,3 +30,14 @@ const someVariable =
 ```
 const someVariable=define("some string literal",anotherVariable,yetAnotherVariable);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const someVariable = define(
+  "some string literal",
+  anotherVariable,
+  yetAnotherVariable
+);
+
+```

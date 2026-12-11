@@ -26,3 +26,9 @@ x = `a\nb`;
 ```
 x=`a\nb`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"x = `a\r\nb`;"
+```

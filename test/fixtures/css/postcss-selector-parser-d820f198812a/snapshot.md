@@ -49,3 +49,9 @@ Stylesheet[0,62]
 ```
 [href$=test],[href*=test],[href^=test],[href|=test]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[href*=test],[href^=test],[href$=test],[href|=test]{color:red}
+```

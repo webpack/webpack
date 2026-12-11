@@ -30,3 +30,9 @@ h1#one.two {
 ```
 h1#one.two{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1#one.two{color:red}
+```

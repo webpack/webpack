@@ -51,3 +51,9 @@ function m(){f();var contraction="(?:d|ll|m|re|s|t|ve)?";g("x"+contraction,"y"+c
 ```
 function m(){f(),g("x(?:d|ll|m|re|s|t|ve)?","y(?:d|ll|m|re|s|t|ve)?","(?:d|ll|m|re|s|t|ve)?")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(){f();var contraction="(?:d|ll|m|re|s|t|ve)?";g("x"+contraction,"y"+contraction,contraction)}
+```

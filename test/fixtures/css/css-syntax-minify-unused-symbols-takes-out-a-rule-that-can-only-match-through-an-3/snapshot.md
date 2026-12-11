@@ -44,3 +44,9 @@ Stylesheet[0,39]
 ```
 .kept{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo .child{color:red}.kept{color:blue}
+```

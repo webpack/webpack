@@ -47,3 +47,9 @@ a{--x:blue "open
 ```
 Hash[6,10] !replace
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:#f00 "open
+```

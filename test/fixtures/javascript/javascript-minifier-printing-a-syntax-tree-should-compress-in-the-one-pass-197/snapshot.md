@@ -44,3 +44,9 @@ function f(a,b){if(a)return 1;else if(b)return 2;else return 3}
 ```
 function f(e,r){return e?1:r?2:3}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){if(a)return 1;else if(b)return 2;else return 3}
+```

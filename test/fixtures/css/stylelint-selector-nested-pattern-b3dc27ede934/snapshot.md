@@ -31,3 +31,9 @@ Stylesheet[0,28]
   &:hover, &:focus {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { &:hover, &:focus {} }
+```

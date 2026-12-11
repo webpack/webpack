@@ -36,3 +36,9 @@ input::-webkit-slider-thumb{width:1px}
 ```
 input::-webkit-slider-thumb{width:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::-webkit-slider-thumb{width:1px}
+```

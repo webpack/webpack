@@ -51,3 +51,9 @@ Program[0,49] sourceType="module"
 ```
 [a,b]=[b,a];({a,b}=c);[a.b,c[d]]=e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[a, b] = [b, a]; ({ a, b } = c); [a.b, c[d]] = e;
+```

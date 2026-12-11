@@ -43,3 +43,9 @@ Stylesheet[0,42]
 ```
 .p{&:hover{transform:translate(1px,-2vw)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{transform:translate(1px,-2vw)}}
+```

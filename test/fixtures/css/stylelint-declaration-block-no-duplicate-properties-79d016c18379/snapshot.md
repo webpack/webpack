@@ -31,3 +31,9 @@ p {
 ```
 p{animation-name:red;animation-name:black}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { animation-name: red; animation-name: black; }
+```

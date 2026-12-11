@@ -21,3 +21,14 @@ Stylesheet[0,86]
 ```
 a {}a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      /* stylelint-disable */
+      a {}
+      /* stylelint-enable */
+      a {}
+    
+```

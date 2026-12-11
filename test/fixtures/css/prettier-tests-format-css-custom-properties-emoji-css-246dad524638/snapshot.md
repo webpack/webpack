@@ -9,3 +9,15 @@ comment[0,44|2,42|0,2]/* whitespace[44,46] ident[46,51] colon[51,52] whitespace[
 ```
 Stylesheet[44,118]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* 😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄 */
+
+--foo: {
+  color: red;
+  /* 😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄😄 */
+}
+
+```

@@ -48,3 +48,9 @@ function f(){L:for(;;)break;for(;;)break;for(;;g())break;h()}
 ```
 function f(){for(;;)/*! c */break;for(;;/*! c */g())break;h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){L:for(;;)break;for(;;)/*! c */break;for(;;/*! c */g())break;h()}
+```

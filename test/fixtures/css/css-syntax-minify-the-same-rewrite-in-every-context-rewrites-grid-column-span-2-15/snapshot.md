@@ -41,3 +41,9 @@ Stylesheet[0,23]
 ```
 .p{.a{grid-column:1/3}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{grid-column:1/3}}
+```

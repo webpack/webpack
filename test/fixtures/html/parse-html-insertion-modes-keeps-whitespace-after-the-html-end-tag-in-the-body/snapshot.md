@@ -25,3 +25,9 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[8,14]:expected-eof-but-got
 ```
 <body> </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</html> <head>
+```

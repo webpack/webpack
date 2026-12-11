@@ -32,3 +32,9 @@ warning[0,25]:expected-doctype-but-got-start-tag warning[25,25]:expected-closing
 ```
 <form autocomplete=off></form>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form autocomplete="OFF">
+```

@@ -31,3 +31,9 @@ p {
 ```
 p{width:-MOZ-fit-content;width:fit-content}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: -MOZ-fit-content; width: fit-content; }
+```

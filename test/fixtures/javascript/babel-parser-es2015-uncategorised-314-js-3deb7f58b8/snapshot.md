@@ -30,3 +30,9 @@ class A {
 ```
 class A{static(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static() {} }
+```

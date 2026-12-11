@@ -26,3 +26,9 @@ function f(a, b) {}
 ```
 function f(a,b){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b,) {}
+```

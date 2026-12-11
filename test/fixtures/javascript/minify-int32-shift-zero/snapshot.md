@@ -41,3 +41,10 @@ console.log((3&1)>>0,~2|0);
 ```
 console.log(1,-3);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log((3&1)>>0,~2|0);
+
+```

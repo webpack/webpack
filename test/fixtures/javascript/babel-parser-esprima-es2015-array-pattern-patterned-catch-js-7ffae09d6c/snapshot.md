@@ -47,3 +47,10 @@ try {} catch ([a, b, { c, d: e = 0, [f]: g = 0, h = i }]) {}
 ```
 try{}catch([a,b,{c,d:e=0,[f]:g=0,h=i}]){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {} catch ([a,b, {c, d:e=0, [f]:g=0, h=i}]) {}
+
+```

@@ -25,3 +25,14 @@ Root[0,97]
 
 ***
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- placeholder for continuous thematic breaks not being treated as yaml -->
+
+ ***
+  ***
+   ***
+
+```

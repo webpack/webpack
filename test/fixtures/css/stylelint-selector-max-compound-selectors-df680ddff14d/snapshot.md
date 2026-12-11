@@ -26,3 +26,9 @@ div:hover {
   .de {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div:hover { .de {} }
+```

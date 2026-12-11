@@ -25,3 +25,10 @@ var a = null;
 ```
 var a=null;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = null;
+
+```

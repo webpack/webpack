@@ -30,3 +30,9 @@ a {
 ```
 a{x:calc(100%/3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(100%/3)}
+```

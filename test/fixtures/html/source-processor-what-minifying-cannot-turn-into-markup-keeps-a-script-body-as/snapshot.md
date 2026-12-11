@@ -53,3 +53,9 @@ warning[0,8]:expected-doctype-but-got-start-tag
 ```
 javascript/script:"x=\"<!-\"+\"-<scr\"+\"ipt>\""
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script>x="<!-"+"-<scr"+"ipt>"</script><p data-x=MARK>x
+```

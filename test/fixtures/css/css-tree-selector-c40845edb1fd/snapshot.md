@@ -27,3 +27,9 @@ x\:y {
 ```
 x\:y{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x\:y{color:red}
+```

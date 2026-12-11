@@ -46,3 +46,9 @@ Stylesheet[0,49]
 ```
 @scope(.card){.a{color:var(--b)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.card){.a{color:var(--a);color:var(--b)}}
+```

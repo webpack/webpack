@@ -39,3 +39,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[39,45]:no-end-tag
 ```
 <table><col span=2><tr><td>x</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><colgroup><!--c--><col span='2'></col></colgroup><tr><td>x</table>
+```

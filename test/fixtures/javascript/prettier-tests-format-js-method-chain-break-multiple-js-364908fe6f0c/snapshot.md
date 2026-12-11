@@ -51,3 +51,14 @@ foo().bar.baz();
 ```
 object.foo().bar().baz();foo().bar().baz();foo().bar.baz();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+object.foo().bar().baz();
+
+foo().bar().baz();
+
+foo().bar.baz();
+
+```

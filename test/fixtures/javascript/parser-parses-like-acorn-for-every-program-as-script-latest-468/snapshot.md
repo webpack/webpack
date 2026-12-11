@@ -38,3 +38,9 @@ function f() {
 ```
 function f(){using x=a;using y=b,z=c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { using x = a; using y = b, z = c; }
+```

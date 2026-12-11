@@ -47,3 +47,9 @@ function m(){f();var greeting="hello";g(greeting+"!")}
 ```
 function m(){f(),g("hello!")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(){f();var greeting="hello";g(greeting+"!")}
+```

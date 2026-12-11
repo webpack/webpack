@@ -38,3 +38,9 @@ a{width:38.7952756px}
 ```
 a{width:38.7952756px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc(1cm + 1px)}
+```

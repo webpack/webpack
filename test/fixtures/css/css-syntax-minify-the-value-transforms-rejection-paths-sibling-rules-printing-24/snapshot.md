@@ -37,3 +37,9 @@ a:hover {
 ```
 a:hover,b:hover{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover{top:0}b:hover{top:0}
+```

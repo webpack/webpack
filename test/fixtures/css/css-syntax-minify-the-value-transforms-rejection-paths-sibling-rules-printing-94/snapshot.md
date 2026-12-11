@@ -42,3 +42,9 @@ a {
 ```
 a{color:red;&:hover{top:0}}a{margin:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;&:hover{top:0}}a{margin:0}
+```

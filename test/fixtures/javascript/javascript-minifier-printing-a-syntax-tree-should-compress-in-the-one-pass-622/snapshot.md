@@ -122,3 +122,9 @@ function f(){use(()=>x);return 1;var x=g()}function k(){g();return;var x=h(),y=k
 ```
 function f(){return use(()=>{}),1}function k(){g()}function m(){return function(){}}function p(){return;var[n,r]=g()}function q(){if(!x)do{}while(y)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){use(()=>x);return 1;var x=g()}function k(){g();return;var x=h(),y=k()}function m(){return n;var x=5;function n(){return x}}function p(){return;var [a,b]=g();use(()=>a)}function q(){if(x)return;do{}while(y)}
+```

@@ -34,3 +34,9 @@ warning[0,32]:expected-doctype-but-got-start-tag warning[66,66]:expected-closing
 ```
 <e referrerpolicy=SaME-ORIGIN><img referrerpolicy=same-origin></e>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<e referrerpolicy="SaME-ORIGIN"><img referrerpolicy="SaME-ORIGIN">
+```

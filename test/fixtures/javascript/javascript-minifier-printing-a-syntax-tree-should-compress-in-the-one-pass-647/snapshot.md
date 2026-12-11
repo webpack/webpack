@@ -42,3 +42,9 @@ x=[Number("0b1"),Math.abs(" 0O7"),Number("0x1")];
 ```
 x=[Number("0b1"),Math.abs(" 0O7"),1];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Number("0b1"),Math.abs(" 0O7"),Number("0x1")]
+```

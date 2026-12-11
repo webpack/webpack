@@ -41,3 +41,10 @@ a{color:red}b{--x:f(g)}
 ```
 a{color:red}b{--x:f(g)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}
+b{--x:f( g)}
+```

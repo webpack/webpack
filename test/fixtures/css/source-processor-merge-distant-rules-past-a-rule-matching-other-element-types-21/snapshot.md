@@ -49,3 +49,9 @@ h1{color:red}p[title="a h2"]{color:blue}h2{color:red}
 ```
 h1,h2{color:red}p[title="a h2"]{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1{color:red}p[title="a h2"]{color:blue}h2{color:red}
+```

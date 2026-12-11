@@ -37,3 +37,9 @@ Stylesheet[0,47]
 ```
 @media screen and/**/(width>=1px){a{c:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen/**/and/**/(min-width:1px){a{c:1}}
+```

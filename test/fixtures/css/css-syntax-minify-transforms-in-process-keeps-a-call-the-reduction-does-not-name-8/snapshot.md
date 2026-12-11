@@ -34,3 +34,9 @@ a {
 ```
 a{transform:matrix3d(1,0,0,1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:matrix3d(1,0,0,1)}
+```

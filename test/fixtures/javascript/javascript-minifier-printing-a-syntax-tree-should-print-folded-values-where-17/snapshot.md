@@ -58,3 +58,9 @@ export const h=(e,t)=>{const y=t?.get("type");y&&(o=o.push(1))};
 ```
 export const h=(t,e)=>{e?.get("type")&&(o=o.push(1))};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const h = (e, t) => { const y = t?.get("type"); y && (o = o.push(1)) };
+```

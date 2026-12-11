@@ -39,3 +39,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 ```
 <body><!--c--><p>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<tr><!--c--><p>x
+```

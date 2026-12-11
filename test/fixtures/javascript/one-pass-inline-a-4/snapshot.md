@@ -59,3 +59,15 @@ var e=Math.round(f());console.log(e);function f(){console.log=function(){};retur
 ```
 var e=Math.round((console.log=function(){},1));console.log(e);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var e = Math.round(f());
+console.log(e);
+function f() {
+	console.log = function () {};
+	return 1;
+}
+
+```

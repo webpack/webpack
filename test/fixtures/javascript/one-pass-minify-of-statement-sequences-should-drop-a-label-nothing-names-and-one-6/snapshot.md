@@ -65,3 +65,9 @@ L:{for(var i=0;i<3;i++){if(i==1)break L;console.log(i)}console.log("after")}
 ```
 o:{for(var i=0;i<3;i++){if(i==1)break o;console.log(i)}console.log("after")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+L:{for(var i=0;i<3;i++){if(i==1)break L;console.log(i)}console.log("after")}
+```

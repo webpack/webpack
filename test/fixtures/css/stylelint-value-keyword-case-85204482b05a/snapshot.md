@@ -44,3 +44,9 @@ a {
 ```
 a{background-image:linear-gradient(90deg,#fff calc(100% - 50em),SILVER)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: linear-gradient(TO Right, WHITE calc(100% - 50em), SILVER); }
+```

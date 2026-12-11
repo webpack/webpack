@@ -29,3 +29,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 "<i></i>\n<i></i>\n\f<i></i>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<i></i>\r<i></i>\r\f<i></i>"
+```

@@ -18,3 +18,10 @@ Program[0,8] sourceType="module"
 ```
 await 1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+await 1
+
+```

@@ -37,3 +37,9 @@ p:not(.lead){margin-top:1em}
 ```
 p:not(.lead){margin-top:1em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p:not(.lead){margin-top:1em}
+```

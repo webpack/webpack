@@ -36,3 +36,9 @@ a{abcdefghijklmnopqrstuvwxyzabcdefgh:1;margin:0}
 ```
 a{abcdefghijklmnopqrstuvwxyzabcdefgh:1;margin:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{abcdefghijklmnopqrstuvwxyzabcdefgh:1;margin:0}
+```

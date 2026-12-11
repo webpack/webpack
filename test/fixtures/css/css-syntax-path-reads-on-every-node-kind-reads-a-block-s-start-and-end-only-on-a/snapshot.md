@@ -33,3 +33,9 @@ AtRule[0,2] startOf:block=-1 endOf:block=-1
 AtRule[3,7] startOf:block=5 endOf:block=7
 QualifiedRule[7,10] startOf:block=8 endOf:block=10
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@x;@y{}a{}
+```

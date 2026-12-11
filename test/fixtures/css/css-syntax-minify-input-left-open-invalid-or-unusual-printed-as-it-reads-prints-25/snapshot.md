@@ -61,3 +61,9 @@ warning[30,31]:unexpected-right-curly-bracket warning[42,43]:unexpected-right-cu
 ```
 @media print{a{!x/* c */}a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{a{b:c}a{!x/* c */}a{!x/* c */}a{b:c}}
+```

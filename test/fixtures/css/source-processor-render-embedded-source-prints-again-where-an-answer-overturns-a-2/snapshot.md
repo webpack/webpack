@@ -28,3 +28,9 @@ Stylesheet[0,9]
 ```
 .a{--x:f(
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{--x:f(
+```

@@ -41,3 +41,9 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ```
 <dl><dt>a<dt>b</dt></dl>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<dl><dt>a<dt>b</dt></dl>
+```

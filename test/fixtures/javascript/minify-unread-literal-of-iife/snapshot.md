@@ -77,3 +77,24 @@ Program[0,182] sourceType="module"
 ```
 console.log("called",typeof globalThis),console.log("first"),console.log("second");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[
+	{
+		3: (function () {
+			console.log("called", typeof globalThis);
+		})()
+	}
+];
+[
+	(function () {
+		console.log("first");
+	})(),
+	(function () {
+		console.log("second");
+	})()
+];
+
+```

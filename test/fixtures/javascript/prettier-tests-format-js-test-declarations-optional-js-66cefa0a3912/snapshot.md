@@ -32,3 +32,10 @@ describe?.(
 ```
 describe?.("some string some string some string some string some string some string some string some string",done=>{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+describe?.("some string some string some string some string some string some string some string some string", (done) => {})
+
+```

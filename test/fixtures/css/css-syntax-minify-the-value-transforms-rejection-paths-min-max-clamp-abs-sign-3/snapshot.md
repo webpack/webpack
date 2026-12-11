@@ -36,3 +36,9 @@ a{x:1in}
 ```
 a{x:6pc}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:min(1in,100px)}
+```

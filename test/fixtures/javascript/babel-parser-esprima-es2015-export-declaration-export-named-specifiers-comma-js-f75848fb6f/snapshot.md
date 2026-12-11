@@ -36,3 +36,12 @@ var foo;
 ```
 var bar;export{foo,bar};var foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var bar;
+export {foo, bar,};
+var foo;
+
+```

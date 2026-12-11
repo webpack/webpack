@@ -37,3 +37,9 @@ a {
 ```
 a{grid-template:"a"1px"b"2px/3px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-rows:1px 2px;grid-template-columns:3px;grid-template-areas:"a" "b"}
+```

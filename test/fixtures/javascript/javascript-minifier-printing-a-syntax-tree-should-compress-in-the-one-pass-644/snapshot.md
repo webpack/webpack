@@ -62,3 +62,9 @@ x=[Math.min(-1,2),Math.min(-1,2).x,-Math.abs(-3),Math.min(-1,2)()];
 ```
 x=[-1,(-1).x,-3,(-1)()];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Math.min(-1,2),Math.min(-1,2).x,-Math.abs(-3),Math.min(-1,2)()]
+```

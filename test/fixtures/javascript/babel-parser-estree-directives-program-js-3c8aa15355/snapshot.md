@@ -31,3 +31,12 @@ var a = 1;
 ```
 "use strict";var a=1;"use strict";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+var a = 1;
+"use strict";
+
+```

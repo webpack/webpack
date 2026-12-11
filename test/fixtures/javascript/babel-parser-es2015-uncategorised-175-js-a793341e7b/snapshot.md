@@ -47,3 +47,9 @@ Program[0,51] sourceType="module"
 ```
 ({x({a:{w,x},b:[y,z]},...[a,b,c]){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ x({ a: { w, x }, b: [y, z] }, ...[a, b, c]){} })
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{-webkit-user-select:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-WEBKIT-USER-SELECT:NONE}
+```

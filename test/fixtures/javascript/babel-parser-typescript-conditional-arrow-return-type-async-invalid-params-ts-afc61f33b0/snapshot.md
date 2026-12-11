@@ -63,3 +63,12 @@ a ? b ? async({ c: d = 1 }) : e => f : g;
 ```
 a?async(b=1):c=>d;a?async([b=1]):c=>d;a?b?async({c:d=1}):e=>f:g;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? async((b) = 1) : c => d;
+a ? async([(b) = 1]) : c => d;
+a ? b ? async({ c: (d) = 1 }) : e => f : g;
+
+```

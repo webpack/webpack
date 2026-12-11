@@ -30,3 +30,9 @@ a {
 ```
 a{background:image-set(url(a.png) 100%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:image-set(url(a.png) 100%)}
+```

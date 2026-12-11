@@ -31,3 +31,10 @@ export { x };
 ```
 import{x}from"./m.js";export{x};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { x } from './m.js';
+export { x };
+```

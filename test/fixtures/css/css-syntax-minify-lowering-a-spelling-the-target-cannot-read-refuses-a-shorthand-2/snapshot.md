@@ -35,3 +35,9 @@ a{place-items:left center}
 ```
 a{place-items:left center}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{place-items:left center}
+```

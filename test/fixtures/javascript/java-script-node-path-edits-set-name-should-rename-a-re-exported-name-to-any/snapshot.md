@@ -26,3 +26,9 @@ export { a as b } from "x";
 ```
 export{a as b}from"x";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export {a as b} from "x";
+```

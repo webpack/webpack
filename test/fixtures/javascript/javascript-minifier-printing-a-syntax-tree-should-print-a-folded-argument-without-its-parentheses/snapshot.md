@@ -45,3 +45,10 @@ export const value =
 ```
 export const value=function(r){return r===URL}(true?URL:await Promise.resolve(0));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const value = (function (r) { return r === URL; })(true ? URL : await Promise.resolve(0));
+
+```

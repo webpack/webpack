@@ -31,3 +31,9 @@ a: b: for (;;) {
 ```
 a:b:for(;;){x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:b:for(;;){x;}
+```

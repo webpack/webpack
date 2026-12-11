@@ -35,3 +35,9 @@ Program[0,23] sourceType="module"
 ```
 [a,{b:{c=1}}]=arr;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[a, {b: {c = 1}}] = arr
+```

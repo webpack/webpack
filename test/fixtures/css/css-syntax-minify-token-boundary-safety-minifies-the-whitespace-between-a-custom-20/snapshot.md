@@ -30,3 +30,9 @@ a {
 ```
 a{--x:foo(/*!k*/ a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:foo(  /*!k*/  a)}
+```

@@ -26,3 +26,9 @@ warning[3,4]:unexpected-character-in-attribute-name warning[0,6]:expected-doctyp
 ```
 <a "x></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a "x>
+```

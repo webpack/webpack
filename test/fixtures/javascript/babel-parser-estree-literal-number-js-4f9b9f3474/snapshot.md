@@ -25,3 +25,10 @@ var a = 1;
 ```
 var a=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 1;
+
+```

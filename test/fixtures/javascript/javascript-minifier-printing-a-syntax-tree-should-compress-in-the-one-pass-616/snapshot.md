@@ -120,3 +120,9 @@ while(x){if(y)continue;z();w()}g();for(;;){if(y)continue;z();if(q)continue;w();v
 ```
 while(x)if(!y)z(),w();for(g();;)if(!y){z();if(!q)w(),v()}for(g();;)if(!y)z(),a={};g();if(a)for(;;){if(!y)z(),w()}else q();for(;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while(x){if(y)continue;z();w()}g();for(;;){if(y)continue;z();if(q)continue;w();v()}g();for(;;){if(y)continue;z();a={}}g();if(a)for(;;){if(y)continue;z();w()}else q();for(;;){}
+```

@@ -57,3 +57,9 @@ a{font-family:system-ui}
 ```
 a{font-family:system-ui}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:system-ui}
+```

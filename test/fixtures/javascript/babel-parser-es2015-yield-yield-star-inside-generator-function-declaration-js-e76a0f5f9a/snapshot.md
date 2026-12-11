@@ -29,3 +29,9 @@ function* test() {
 ```
 function*test(){yield*v}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* test () { yield *v }
+```

@@ -59,3 +59,12 @@ length 74903, sha256 5c5d0f3a3c52a9d9
 …
 }.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 74903, sha256 5c5d0f3a3c52a9d9
+@media m0{@media m1{@media m2{@media m3{@media m4{@media m5{@media m6{@media m7{@media m8{@media m9{@media m10{@media m11{@media m12{@media m13{@media m14{@media m15{@media m16{@media m17{@media m18{@
+…
+}.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}
+```

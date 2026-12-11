@@ -51,3 +51,34 @@ condition ? ifTrue : [1];
 ```
 condition?ifTrue:[];condition?[]:ifFalse;condition?ifTrue:{};condition?{}:ifFalse;condition?ifTrue:[1];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+condition ? ifTrue
+: [
+      // Hello, world!
+  ];
+
+condition ? [
+      // Hello, world!
+  ]
+: ifFalse;
+
+condition ? ifTrue
+: {
+      // Hello, world!
+  };
+
+condition ? {
+    // Hello, world!
+  }
+: ifFalse;
+
+condition ? ifTrue
+: [
+      // Hello, world!
+    1,
+  ];
+
+```

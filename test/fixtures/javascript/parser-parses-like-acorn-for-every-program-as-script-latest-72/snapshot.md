@@ -33,3 +33,9 @@ Program[0,42] sourceType="module"
 ```
 (async function*(){yield await 1})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(async function* () { yield await 1; })();
+```

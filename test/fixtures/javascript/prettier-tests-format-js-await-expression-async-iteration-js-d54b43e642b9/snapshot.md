@@ -46,3 +46,19 @@ class X {
 ```
 async function*a(){yield*b()}class X{async*b(){yield*a()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+async function * a() {
+    yield* b();
+}
+
+class X {
+    async * b() {
+        yield* a();
+    }
+}
+
+```

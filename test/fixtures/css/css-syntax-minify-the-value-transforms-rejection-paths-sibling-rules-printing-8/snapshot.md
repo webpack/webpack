@@ -58,3 +58,9 @@ Stylesheet[0,35]
 ```
 .a{x:1;z:3;.b{y:2}w:4}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{x:1}.a{.b{y:2}z:3}.a{.b{y:2}w:4}
+```

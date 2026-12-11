@@ -63,3 +63,9 @@ console.log(typeof function c(){c=6;return c}(),function c(){c=6;return typeof c
 ```
 console.log(typeof function c(){return c=6,c}(),function c(){return c=6,typeof c}());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(typeof function c(){c=6;return c}(),function c(){c=6;return typeof c}())
+```

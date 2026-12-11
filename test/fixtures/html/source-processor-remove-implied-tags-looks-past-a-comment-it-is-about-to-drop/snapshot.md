@@ -40,3 +40,9 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <title>t</title>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html><head><title>t</title></head><!--c--><body>x</body>
+```

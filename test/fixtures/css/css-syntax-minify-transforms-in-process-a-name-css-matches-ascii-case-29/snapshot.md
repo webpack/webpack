@@ -28,3 +28,9 @@ a {
 ```
 a{transform:scaleZ(2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:SCALEZ(2)}
+```

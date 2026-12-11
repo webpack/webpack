@@ -23,3 +23,9 @@ Stylesheet[0,17]
 ```
 @your-at-rule{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@your-at-rule { }
+```

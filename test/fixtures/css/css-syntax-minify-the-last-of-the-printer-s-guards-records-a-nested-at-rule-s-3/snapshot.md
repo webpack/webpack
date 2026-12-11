@@ -51,3 +51,9 @@ Stylesheet[0,68]
 ```
 .p{@media print{-webkit-user-select:none;user-select:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media print{user-select:none}}.p{@media print{user-select:none}}
+```

@@ -41,3 +41,16 @@ class Foo {
 ```
 class Foo{static#x=1;static test(){return Foo?.#x}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  static #x = 1;
+
+  static test() {
+    return Foo?.#x;
+  }
+}
+
+```

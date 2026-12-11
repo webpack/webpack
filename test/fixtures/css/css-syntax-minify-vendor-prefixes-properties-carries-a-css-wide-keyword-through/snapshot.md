@@ -33,3 +33,9 @@ a{align-items:inherit}
 ```
 a{-ms-flex-align:inherit;align-items:inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{align-items:inherit}
+```

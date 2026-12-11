@@ -29,3 +29,9 @@ first => second => (first, second);
 ```
 first=>second=>(first,second);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(first) => (second) => (first, second);
+```

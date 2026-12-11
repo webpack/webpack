@@ -26,3 +26,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[8,17]:end-tag-with-trail
 ```
 <title>a</title>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<title>a</title/>
+```

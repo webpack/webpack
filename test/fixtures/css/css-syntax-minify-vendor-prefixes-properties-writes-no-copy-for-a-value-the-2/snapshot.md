@@ -34,3 +34,9 @@ a{justify-content:var(--x)}
 ```
 a{justify-content:var(--x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{justify-content:var(--x)}
+```

@@ -25,3 +25,9 @@ a {
   &.class {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &.class {} }
+```

@@ -38,3 +38,13 @@ Document[0,129]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><circle cx="10" cy="10" r="5"/><circle cx="10" cy="10" r="5"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <circle cx="10" cy="10" r="5"/>
+    <ellipse cx="10" cy="10" rx="5" ry="5"/>
+</svg>
+
+```

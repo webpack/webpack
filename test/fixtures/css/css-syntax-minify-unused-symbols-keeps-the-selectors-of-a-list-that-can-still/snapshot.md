@@ -37,3 +37,9 @@ Stylesheet[0,21]
 ```
 .kept{margin:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.gone,.kept{margin:0}
+```

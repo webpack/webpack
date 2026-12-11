@@ -50,3 +50,9 @@ a{background-image:linear-gradient(red,blue);background-image:linear-gradient(re
 ```
 a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red to,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(red to,blue)}
+```

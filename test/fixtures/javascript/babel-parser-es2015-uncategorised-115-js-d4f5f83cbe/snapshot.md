@@ -31,3 +31,9 @@ class A extends B {
 ```
 class A extends B{get foo(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B {get foo() {}}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{grid-template-columns:1fr 1fr}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-columns:1fr/*c*/1fr}
+```

@@ -38,3 +38,9 @@ a {
 ```
 a{@media (color){background-repeat:no-repeat;background:url(lion.png)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media (color) { background-repeat: no-repeat; background: url(lion.png); }}
+```

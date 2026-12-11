@@ -39,3 +39,9 @@ j;
 ```
 for(const i of x){let k;var j}j;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (const i of x) { let k; var j; } j;
+```

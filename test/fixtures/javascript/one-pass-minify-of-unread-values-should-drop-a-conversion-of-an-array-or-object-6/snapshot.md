@@ -34,3 +34,9 @@ Program[0,15] sourceType="module"
 ```
 +{toString(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
++{toString(){}}
+```

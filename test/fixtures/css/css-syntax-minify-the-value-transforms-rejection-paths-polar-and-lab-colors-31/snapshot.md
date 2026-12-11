@@ -32,3 +32,9 @@ a {
 ```
 a{x:oklch(70% .1 200)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:oklch(70% .1 200)}
+```

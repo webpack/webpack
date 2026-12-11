@@ -43,3 +43,9 @@ a {
 ```
 a{transition:foo.8s.2s,bar.8s 20ms}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: foo 0.8s ease 200ms, bar 0.8s ease 20ms; }
+```

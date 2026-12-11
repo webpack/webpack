@@ -30,3 +30,9 @@ a {
 ```
 a{x:45deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:atan2(1,1)}
+```

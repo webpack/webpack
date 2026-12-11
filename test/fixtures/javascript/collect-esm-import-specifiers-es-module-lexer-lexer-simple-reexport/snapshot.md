@@ -26,3 +26,11 @@ export { hello as default } from "test-dep";
 ```
 export{hello as default}from"test-dep";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      export { hello as default } from "test-dep";
+    
+```

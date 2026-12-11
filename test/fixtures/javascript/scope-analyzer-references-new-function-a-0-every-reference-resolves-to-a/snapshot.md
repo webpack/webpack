@@ -28,3 +28,9 @@ new function(a = 0) {};
 ```
 new function(a=0){};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new function(a = 0) {}
+```

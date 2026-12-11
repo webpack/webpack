@@ -63,3 +63,9 @@ html/srcdoc:"<p>a"
 ```
 html/srcdoc:"<p>a"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><iframe srcdoc=&lt;p&gt;a></iframe>
+```

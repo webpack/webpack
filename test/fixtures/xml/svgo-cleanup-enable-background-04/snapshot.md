@@ -36,3 +36,14 @@ Document[0,143]
         test
     </mask></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <mask width="100" height="50" enable-background="new 0 0 100 50">
+        test
+    </mask>
+</svg>
+
+```

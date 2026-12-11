@@ -44,3 +44,17 @@ Document[0,169]
         test
     </g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="title">
+    <title id="title">
+        Title
+    </title>
+    <g aria-label="foo">
+        test
+    </g>
+</svg>
+
+```

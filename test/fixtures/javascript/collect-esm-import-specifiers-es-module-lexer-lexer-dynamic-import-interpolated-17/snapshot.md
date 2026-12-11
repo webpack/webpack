@@ -32,3 +32,9 @@ import(`a${x}` + `b${y}`);
 ```
 import(`a${x}`+`b${y}`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`a${x}` + `b${y}`)
+```

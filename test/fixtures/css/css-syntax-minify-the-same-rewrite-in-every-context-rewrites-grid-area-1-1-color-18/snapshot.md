@@ -51,3 +51,9 @@ Stylesheet[0,67]
 ```
 .p{@media (width>=600px){color:red;grid-area:2/1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media (width>=600px){grid-area:1/1;color:red;grid-row-start:2}}
+```

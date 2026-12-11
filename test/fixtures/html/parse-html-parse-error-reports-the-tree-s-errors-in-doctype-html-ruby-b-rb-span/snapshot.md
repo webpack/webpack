@@ -36,3 +36,9 @@ warning[24,28]:unexpected-start-tag warning[34,38]:unexpected-start-tag warning[
 ```
 <!doctype html><ruby><b><rb><span><rt></span></rb></b></ruby>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><ruby><b><rb><span><rt>
+```

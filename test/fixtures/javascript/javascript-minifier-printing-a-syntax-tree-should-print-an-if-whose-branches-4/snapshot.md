@@ -50,3 +50,9 @@ function f(){var x;if(c())x=1;else x=1;return x}
 ```
 function f(){var x;return x=(c(),1),x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var x;if(c())x=1;else x=1;return x}
+```

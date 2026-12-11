@@ -34,3 +34,9 @@ Stylesheet[0,61]
 ```
 div.sidebar:has(*:nth-child(5)):not(:has(*:nth-child(6))) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div.sidebar:has(*:nth-child(5)):not(:has(*:nth-child(6))) { }
+```

@@ -27,3 +27,11 @@ let [a] = [1];
 ```
 let[a]=[1];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let
+    [a] = [1];
+
+```

@@ -30,3 +30,13 @@ function outer() {
 ```
 function outer(){x=20}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				function outer() {
+					x = 20;
+				}
+			
+```

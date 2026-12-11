@@ -30,3 +30,10 @@ __proto__: while (true) {
 ```
 __proto__:while(true){break __proto__}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+__proto__: while (true) { break __proto__; }
+
+```

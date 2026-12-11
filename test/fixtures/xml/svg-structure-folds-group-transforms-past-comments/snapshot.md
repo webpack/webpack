@@ -41,3 +41,10 @@ Document[0,160]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"> <!-- kept -->  <rect width="1" height="1" transform="scale(2)"/> </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g transform="scale(2)"> <!-- kept --> <linearGradient><stop/></linearGradient> <rect width="1" height="1"/> </g></svg>
+
+```

@@ -33,3 +33,9 @@ warning[10,11]:missing-whitespace-between-attributes warning[0,14]:expected-doct
 ```
 <a foo=x bar></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a foo="x"bar>
+```

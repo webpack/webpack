@@ -43,3 +43,12 @@ a()(b)()[c]
 d`x`
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a()
+(b)()
+[c]
+d`x`
+```

@@ -64,3 +64,19 @@ Hello, world
 
 text
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+---
+
+# Title 1
+
+Hello, world
+
+---
+
+text
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{color:inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: inherit; }
+```

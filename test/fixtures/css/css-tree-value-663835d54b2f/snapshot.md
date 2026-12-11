@@ -28,3 +28,9 @@ a {
 ```
 a{p:var(--name)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:var(--name)}
+```

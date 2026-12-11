@@ -64,3 +64,30 @@ switch (5) {
 ```
 switch(1){default:}switch(2){default:}switch(3){default:break}switch(4){default:break}switch(5){default:foo();bar();break}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(1){default: // comment1
+}
+
+switch(2){default: // comment2
+//comment2a
+}
+
+switch(3){default: // comment3
+break;// comment3a
+}
+
+switch(4){default: // comment4
+// comment4a
+break;// comment4b
+}
+
+switch(5){default: // comment5
+// comment5a
+foo();bar();//comment5b
+break;// comment5c
+}
+
+```

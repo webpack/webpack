@@ -45,3 +45,9 @@ warning[22,26]:unexpected-cell-in-table-body warning[33,36]:unexpected-start-tag
 ```
 <!doctype html><table><td><i>a</i><div><i>b<b>c</b></i><b>d</b></div><table></table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><table><td><table><i>a<div>b<b>c</i>d
+```

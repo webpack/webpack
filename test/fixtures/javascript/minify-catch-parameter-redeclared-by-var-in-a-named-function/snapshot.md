@@ -96,3 +96,23 @@ var o=10;(function(){try{--o;throw 0}catch(e){var e=1;console.log(e)}})();consol
 ```
 var o=10;(function(){try{--o;throw 0}catch(n){var n=1;console.log(n)}})();console.log(o);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var b = 10;
+function x() {
+	return 1;
+}
+var q = (function e() {
+	try {
+		--b;
+		throw 0;
+	} catch (e) {
+		var e = x();
+		console.log(e);
+	}
+})();
+console.log(b);
+
+```

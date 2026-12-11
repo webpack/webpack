@@ -31,3 +31,9 @@ warning[21,36]:unexpected-doctype warning[36,42]:non-html-root warning[42,48]:un
 ```
 <!doctype html><body></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><body><!DOCTYPE html><html><body><frameset>
+```

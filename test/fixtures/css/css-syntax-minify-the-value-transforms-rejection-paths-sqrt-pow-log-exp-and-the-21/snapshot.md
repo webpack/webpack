@@ -30,3 +30,9 @@ a {
 ```
 a{x:atan2(0,0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:atan2(0,0)}
+```

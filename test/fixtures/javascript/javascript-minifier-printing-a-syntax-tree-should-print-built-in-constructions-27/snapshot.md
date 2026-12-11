@@ -49,3 +49,9 @@ class C{["constructor"](){}static["constructor"]=1;get["constructor"](){return 1
 ```
 class C{["constructor"](){}static["constructor"]=1;get["constructor"](){return 1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C{['constructor'](){}static['constructor']=1;get['constructor'](){return 1}}
+```

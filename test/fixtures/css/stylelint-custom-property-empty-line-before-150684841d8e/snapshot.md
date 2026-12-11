@@ -31,3 +31,11 @@ a {
 ```
 a{color:pink;--custom-prop2:value}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+color: pink; /* I am a comment */
+--custom-prop2: value;}
+```

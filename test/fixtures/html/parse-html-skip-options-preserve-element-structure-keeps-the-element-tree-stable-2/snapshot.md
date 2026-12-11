@@ -112,3 +112,9 @@ Document[0,30]
 ```
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,10]:unexpected-character-implies-table-voodoo warning[10,14]:unexpected-cell-in-table-body
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table>foo<td>bar</td></table>
+```

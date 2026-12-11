@@ -73,3 +73,9 @@ export function f(s){return["a","b"].join(s)}export const k=Object.keys({b:1,429
 ```
 export function f(o){return["a","b"].join(o)}export const k=["4294967294","b","4294967295"],j="1,";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(s){return["a","b"].join(s)}export const k=Object.keys({b:1,4294967295:2,4294967294:3}),j=[1,void 0].join(void 0)
+```

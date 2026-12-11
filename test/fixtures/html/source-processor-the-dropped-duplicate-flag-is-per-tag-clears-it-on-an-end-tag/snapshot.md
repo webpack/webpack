@@ -51,3 +51,12 @@ length 911020, sha256 af74c78186d55a81
 …
 data-659-86=1 data-659-87=1 data-659-88=1 data-659-89=1 data-659-90=1 data-659-91=1 data-659-92=1 data-659-93=1 data-659-94=1 data-659-95=1 data-659-96=1 data-659-97=1 data-659-98=1 data-659-99=1></i>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 1043044, sha256 d12aa3fdf7d49cdd
+<i data-0-0="1" data-0-1="1" data-0-2="1" data-0-3="1" data-0-4="1" data-0-5="1" data-0-6="1" data-0-7="1" data-0-8="1" data-0-9="1" data-0-10="1" data-0-11="1" data-0-12="1" data-0-13="1" data-0-14="
+…
+-659-89="1" data-659-90="1" data-659-91="1" data-659-92="1" data-659-93="1" data-659-94="1" data-659-95="1" data-659-96="1" data-659-97="1" data-659-98="1" data-659-99="1"></i></b class="c" class="d">
+```

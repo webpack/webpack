@@ -34,3 +34,9 @@ export const q=["a","c`"];
 ```
 export const q=["a","c`"];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const q=["a","c`"]
+```

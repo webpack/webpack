@@ -33,3 +33,12 @@ function loadImport(file) {
 ```
 function loadImport(file){return import(`test/${file}.js`)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function loadImport(file) {
+  return import(`test/${file}.js`);
+}
+
+```

@@ -52,3 +52,10 @@ console.log(Math.abs(-1));
 ```
 globalThis["Reflect"]["set"](Math,"abs",function(){return 99});console.log(Math.abs(-1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis['Reflect']['set'](Math, 'abs', function () { return 99; }); console.log(Math.abs(-1));
+
+```

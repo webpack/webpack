@@ -32,3 +32,9 @@ a[href="#"] {
 ```
 a[href="#"]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[href="#"] { color: red; }
+```

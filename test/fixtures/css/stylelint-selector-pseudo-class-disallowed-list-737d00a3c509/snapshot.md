@@ -27,3 +27,9 @@ Stylesheet[0,19]
 ```
 @page qux:first{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@page  qux:first {}
+```

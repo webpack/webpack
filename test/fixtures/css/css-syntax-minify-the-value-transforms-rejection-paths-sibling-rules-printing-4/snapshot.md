@@ -73,3 +73,9 @@ Stylesheet[0,49]
 ```
 .a{top:0}.z{t:0}.a{.b{.c{q:1}.d{w:1}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{.b{.c{q:1}}top:0}.z{t:0}.a{.b{.c{q:1}.d{w:1}}}
+```

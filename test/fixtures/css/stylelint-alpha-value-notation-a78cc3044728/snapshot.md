@@ -34,3 +34,9 @@ a {
 ```
 a{color:hsl(var(--hsl) / 50%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsl(var(--hsl) / 50%) }
+```

@@ -47,3 +47,9 @@ Program[0,49] sourceType="module"
 ```
 g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){class K{} class C extends K{} g()})()
+```

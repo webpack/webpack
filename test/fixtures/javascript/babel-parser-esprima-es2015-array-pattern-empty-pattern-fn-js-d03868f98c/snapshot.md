@@ -25,3 +25,10 @@ function a([]) {}
 ```
 function a([]){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a([]) {}
+
+```

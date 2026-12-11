@@ -31,3 +31,9 @@ for (let t of /[0-9]+/g.exec(e)) {}
 ```
 for(let t of/[0-9]+/g.exec(e)){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(let t of/[0-9]+/g.exec(e)){}
+```

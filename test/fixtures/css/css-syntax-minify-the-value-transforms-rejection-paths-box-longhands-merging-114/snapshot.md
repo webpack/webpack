@@ -30,3 +30,9 @@ a {
 ```
 a{overflow:auto;overflow-y:hidden}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow:auto;overflow-y:hidden}
+```

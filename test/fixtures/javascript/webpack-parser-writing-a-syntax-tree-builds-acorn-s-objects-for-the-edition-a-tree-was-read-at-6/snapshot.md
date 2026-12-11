@@ -31,3 +31,10 @@ a?.b();
 ```
 export*as a from"b";a?.b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * as a from "b"; a?.b();
+
+```

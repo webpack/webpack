@@ -40,3 +40,9 @@ Document[0,198]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://ns.adobe.com/AdobeIllustrator/10.0/"><metadata><g a="1"/><g a="1"/></metadata><e:view a="1"/><g a="1" e:label="editor" z="1"/><g z="2"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://ns.adobe.com/AdobeIllustrator/10.0/"><metadata><g a="1"/><g a="1"/></metadata><e:view a="1"/><g a="1" e:label="editor" z="1"/><g z="2"/></svg>
+```

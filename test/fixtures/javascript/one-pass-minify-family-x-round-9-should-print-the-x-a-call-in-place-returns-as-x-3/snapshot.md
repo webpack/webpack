@@ -53,3 +53,9 @@ function f(t) {
 ```
 function f(t){function h(t){return!!(t.a||t.b)}if(c||h(t))k()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t){function h(t){return !!(t.a||t.b)}if(c||h(t))k()}
+```

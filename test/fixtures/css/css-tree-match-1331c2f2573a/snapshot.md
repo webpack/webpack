@@ -29,3 +29,9 @@ a {
 ```
 a{p:1"string"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1 'string'}
+```

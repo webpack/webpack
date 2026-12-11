@@ -48,3 +48,9 @@ Stylesheet[0,61]
 ```
 @media print and (--m){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m screen;@media print and (--m){a{color:red}}
+```

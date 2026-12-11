@@ -49,3 +49,16 @@ class Query {
 ```
 class Query{async*queryAll(ids){for(const id of ids){yield await this.query(id)}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Query {
+    async *queryAll(ids) {
+        for (const id of ids) {
+            yield await this.query(id);
+        }
+    }
+}
+
+```

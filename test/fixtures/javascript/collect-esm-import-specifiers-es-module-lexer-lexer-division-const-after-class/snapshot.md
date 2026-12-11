@@ -31,3 +31,9 @@ const Ti = a / yi;
 ```
 class a{}const Ti=a/yi;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class a{}const Ti=a/yi;
+```

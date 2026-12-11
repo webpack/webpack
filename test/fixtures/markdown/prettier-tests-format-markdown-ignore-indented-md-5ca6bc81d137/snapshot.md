@@ -40,3 +40,16 @@ Root[0,118]
     long long long long
     long long paragraph.
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- 123
+- 456
+- 789
+  <!-- prettier-ignore -->
+  - This is a long long
+    long long long long
+    long long paragraph.
+
+```

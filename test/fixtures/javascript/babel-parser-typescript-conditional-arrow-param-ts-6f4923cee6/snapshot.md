@@ -32,3 +32,10 @@ a ? b = c => d : e => f;
 ```
 a?b=c=>d:e=>f;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? (b = (c) => d) : e => f;
+
+```

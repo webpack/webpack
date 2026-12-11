@@ -30,3 +30,10 @@ x {
 ```
 x{margin:0;padding:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x{margin:0;padding:0}
+
+```

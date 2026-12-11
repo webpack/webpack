@@ -42,3 +42,9 @@ a{grid-area:1/3/2/4;grid-auto-flow:row}
 ```
 a{grid-area:1/3/2/4;grid-auto-flow:row}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-area:1/3/2/4;grid-auto-flow:row}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{counter-reset:inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { counter-reset: inherit; }
+```

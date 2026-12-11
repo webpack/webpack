@@ -122,3 +122,26 @@ var log=[];function run(runtime){runtime&&runtime("ran")}function pair(runtime){
 ```
 var log=[];function run(runtime){runtime&&runtime(`ran`)}function pair(runtime){if(runtime)runtime(`a`),runtime(`b`)}function push(v){return log.push(v),v}run(push),run(0),pair(push),pair(null),console.log(log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function run(runtime) {
+	var value = runtime;
+	if (value) var result = value("ran");
+}
+function pair(runtime) {
+	if (runtime) var first = (runtime("a"), runtime("b"));
+}
+function push(v) {
+	log.push(v);
+	return v;
+}
+run(push);
+run(0);
+pair(push);
+pair(null);
+console.log(log.join());
+
+```

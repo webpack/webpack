@@ -42,3 +42,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[52,56]:unexpected-end-ta
 ```
 <div><b>b</b><a>a</a><span>s</span><li>l</li><p><b>z</b></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><b>b</b><a>a</a><span>s</span><li>l</li><p><b>z</p></div>
+```

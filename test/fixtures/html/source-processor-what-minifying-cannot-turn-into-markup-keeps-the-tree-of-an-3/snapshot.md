@@ -34,3 +34,9 @@ warning[15,26]:non-void-html-element-start-tag-with-trailing-solidus
 ```
 <!doctype html><textarea></textarea><p title="</textarea><img>">
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><textarea/></textarea><p title="</textarea><img>">
+```

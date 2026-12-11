@@ -19,3 +19,10 @@ Program[0,16] sourceType="module"
 ```
 export var bar;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export var bar;
+
+```

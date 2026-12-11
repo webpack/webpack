@@ -56,3 +56,15 @@ a {
 ```
 a{background-image:linear-gradient(90deg,hwb(270 60% 70% / 10%) lch(56.29% 19.86 236.62 / 40%))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	background-image: linear-gradient(
+		to right,
+		hwb(270 60% 70% / 10%)
+		lch(56.29% 19.86 236.62 / 40%)
+	);
+}
+```

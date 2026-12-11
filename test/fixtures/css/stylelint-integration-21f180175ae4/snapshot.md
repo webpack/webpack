@@ -33,3 +33,9 @@ a {
 ```
 a{border:1px solid var(--bar)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: 1px solid var(--bar); }
+```

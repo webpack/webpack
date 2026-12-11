@@ -9,3 +9,9 @@ text[0,12] end=12
 ```
 Document[0,12]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a&b&amp;c&lt
+```

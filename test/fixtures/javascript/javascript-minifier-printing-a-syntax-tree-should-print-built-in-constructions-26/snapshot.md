@@ -45,3 +45,9 @@ class C{static["constructor"](){}static get["constructor"](){return 1}}
 ```
 class C{static constructor(){}static get constructor(){return 1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C{static['constructor'](){}static get['constructor'](){return 1}}
+```

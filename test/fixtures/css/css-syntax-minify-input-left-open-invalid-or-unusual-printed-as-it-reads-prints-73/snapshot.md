@@ -41,3 +41,9 @@ b,;a,b {
 ```
 ;a,b{c:1};b,b{c:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b,;a,b{c:1}b,;b{c:1}
+```

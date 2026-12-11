@@ -27,3 +27,9 @@ a {
 ```
 a{transition-property:all}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition-property:all}
+```

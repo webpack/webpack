@@ -33,3 +33,9 @@ Stylesheet[9,31]
 ```
 .foo>.bar{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* foo */.foo > .bar{color:red}
+```

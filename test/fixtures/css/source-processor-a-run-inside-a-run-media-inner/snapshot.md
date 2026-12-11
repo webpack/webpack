@@ -45,3 +45,10 @@ Stylesheet[0,51]
 ```
 @media print{x{color:red}y{color:blue}}z{margin:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{x{color:red}y{color:blue}}z{margin:0}
+
+```

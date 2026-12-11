@@ -29,3 +29,13 @@ state = { hoverColumn: -1 };
 ```
 state={hoverColumn:-1};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+state = {
+  // students
+  hoverColumn: -1
+};
+
+```

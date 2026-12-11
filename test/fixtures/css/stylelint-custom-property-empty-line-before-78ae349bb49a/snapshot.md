@@ -28,3 +28,9 @@ a {
 ```
 a{--custom-prop2:value}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a {\r\n /* I am a comment */ \r\n --custom-prop2: value;}"
+```

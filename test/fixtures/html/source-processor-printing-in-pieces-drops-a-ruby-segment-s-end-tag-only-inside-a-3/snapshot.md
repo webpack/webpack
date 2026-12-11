@@ -39,3 +39,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[21,25]:unexpected-start-
 ```
 <ruby><table><tr><td><rt>a</rt><rt>b</table></ruby>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<ruby><table><tr><td><rt>a</rt><rt>b</rt></table></ruby>
+```

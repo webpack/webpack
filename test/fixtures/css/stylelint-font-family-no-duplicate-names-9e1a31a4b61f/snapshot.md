@@ -31,3 +31,9 @@ pre {
 ```
 pre{font-family:monospace,monospace}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+pre { font-family: monospace, monospace }
+```

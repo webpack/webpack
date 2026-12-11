@@ -46,3 +46,9 @@ Program[0,53] sourceType="module"
 ```
 {class C extends(1){}g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){class C extends (1 || class {}){} g()})()
+```

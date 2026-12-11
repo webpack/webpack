@@ -59,3 +59,9 @@ x=[[1].concat(y,...[2,3]),[1].concat(y,...[],z),[1].concat(...[2],y)];
 ```
 x=[[1].concat(y,2,3),[1].concat(y,z),[1].concat(2,y)];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[[1].concat(y,...[2,3]),[1].concat(y,...[],z),[1].concat(...[2],y)]
+```

@@ -50,3 +50,9 @@ a {
 ```
 a{padding:calc(2em/3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: calc(calc(1em * 2) / 3) calc(calc(1em * 2) / 3); }
+```

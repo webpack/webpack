@@ -31,3 +31,9 @@ a {
 ```
 a{color:pink;--webkit-transform:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: pink; --webkit-transform: 1px; }
+```

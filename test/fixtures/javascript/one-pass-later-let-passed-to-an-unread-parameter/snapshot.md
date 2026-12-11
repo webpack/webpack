@@ -128,3 +128,12 @@ function sink(){console.log("sink")}try{(()=>sink())(later);let later=1}catch(e)
 ```
 function sink(){console.log("sink")}try{(()=>sink())(later);let later=1}catch(e){console.log(e.name)}try{later,sink();let later=1}catch(e){console.log(e.name)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function sink(){console.log("sink")}
+try{(function(){ (input=>sink(input))(later); const later=1; })()}catch(e){console.log(e.name)}
+try{(function(){ (function(input){return sink(input)})(later); let later=1; })()}catch(e){console.log(e.name)}
+
+```

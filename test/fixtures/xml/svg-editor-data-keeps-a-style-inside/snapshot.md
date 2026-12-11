@@ -40,3 +40,10 @@ Document[0,213]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"><inkscape:data><style>rect{fill:red}</style></inkscape:data><inkscape:other/><rect width="1" height="1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"><inkscape:data><style>rect{fill:red}</style></inkscape:data><inkscape:other/><rect width="1" height="1"/></svg>
+
+```

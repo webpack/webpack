@@ -31,3 +31,9 @@ Stylesheet[0,22]
 ```
 @charset "UTF-8";a{content:"😀x"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{content:\"\\1F600\r\nx\"}"
+```

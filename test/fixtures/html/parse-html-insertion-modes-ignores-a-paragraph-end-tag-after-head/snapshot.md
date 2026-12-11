@@ -32,3 +32,9 @@ warning[28,32]:unexpected-end-tag
 ```
 <!doctype html><head></head>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head></head></p><!--foo-->
+```

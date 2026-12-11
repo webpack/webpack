@@ -39,3 +39,9 @@ Stylesheet[0,43]
 ```
 .b,.m:hover{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.m:hover { color: red; } .b { color: red; }
+```

@@ -22,3 +22,17 @@ Root[0,65]
 -
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```markdown
+<!-- comment -->
+<!-- another comment -->
+-
+-
+-
+```
+
+
+````

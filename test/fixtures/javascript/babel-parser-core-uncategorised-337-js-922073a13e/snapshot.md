@@ -32,3 +32,10 @@ switch (a) {
 ```
 switch(a){case 1:{}/foo/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(a) { case 1: {}
+/foo/ }
+```

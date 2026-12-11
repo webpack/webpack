@@ -20,3 +20,10 @@ Root[0,12]
 ```
 *a&bsol;*b*
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*a&bsol;*b*
+
+```

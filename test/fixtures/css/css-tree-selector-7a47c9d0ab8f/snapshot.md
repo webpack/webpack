@@ -35,3 +35,9 @@ Stylesheet[0,35]
 ```
 :unknown([{}()[{[()]}]]){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:unknown([{}()[{[()]}]]){color:red}
+```

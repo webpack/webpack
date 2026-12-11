@@ -22,3 +22,9 @@ AtKeyword[0,4] value="a\ud800b" name[1,4]
 ```
 "@a\ud800b;"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"@a\ud800b"
+```

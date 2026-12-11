@@ -51,3 +51,9 @@ var zKey=read();var{zOther}=zKey;sink({zKey:zKey,zOther:zOther});
 ```
 var zKey=read(),{K:zOther}=zKey;sink({v:zKey,K:zOther});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var zKey = read(); var { zOther } = zKey; sink({ zKey, zOther });
+```

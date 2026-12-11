@@ -36,3 +36,14 @@ Document[0,147]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0l10 20" stroke="blue"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g vector-effect="non-scaling-stroke" stroke="blue">
+        <path d="M0 0 L 10 20"/>
+    </g>
+</svg>
+
+```

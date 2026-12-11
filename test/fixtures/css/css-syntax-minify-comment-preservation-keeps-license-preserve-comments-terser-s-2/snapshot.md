@@ -27,3 +27,9 @@ Stylesheet[13,19]
 ```
 /*@preserve*/a{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*@preserve*/a{x:1}
+```

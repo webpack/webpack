@@ -29,3 +29,9 @@ x = { get false() {} };
 ```
 x={get false(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get false() {} }
+```

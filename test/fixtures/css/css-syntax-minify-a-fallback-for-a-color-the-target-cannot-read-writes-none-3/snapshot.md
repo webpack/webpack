@@ -52,3 +52,9 @@ a{color:color-mix(in oklch,oklch(.7 .1 20),color(--my 1 0 0))}
 ```
 a{color:color-mix(in oklch,oklch(.7 .1 20),color(--my 1 0 0))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in oklch,oklch(0.7 0.1 20),color(--my 1 0 0))}
+```

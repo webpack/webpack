@@ -62,3 +62,9 @@ function g(){var a=f();var b=a}function h(){var x;x=f();var b=x}
 ```
 function g(){f()}function h(){f()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g() { var a = f(); var b = a } function h() { var x; x = f(); var b = x }
+```

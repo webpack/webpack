@@ -22,3 +22,9 @@ Stylesheet[0,21]
 ```
 a[data-foo="bar"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[data-foo="bar"] { }
+```

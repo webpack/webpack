@@ -42,3 +42,14 @@ a {
 ```
 a{--foo:10px}@property --foo{syntax:not-a-string;inherits:false;initial-value:#c0ffee}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 10px; }
+@property --foo {
+	syntax: not-a-string;
+	inherits: false;
+	initial-value: #c0ffee;
+}
+```

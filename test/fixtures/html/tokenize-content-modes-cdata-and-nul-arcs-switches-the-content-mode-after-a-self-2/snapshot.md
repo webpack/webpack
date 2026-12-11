@@ -44,3 +44,9 @@ open[0,8|1,6|6,7]/ open[8,11|9,10] end=11
 ```
 vetoesContentMode(title)=true
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<title/><b>
+```

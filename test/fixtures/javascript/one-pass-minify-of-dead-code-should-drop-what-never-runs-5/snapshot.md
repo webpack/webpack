@@ -37,3 +37,10 @@ L1:while(x()){break L1}
 ```
 x();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+L1: while (x()) { break L1 }
+
+```

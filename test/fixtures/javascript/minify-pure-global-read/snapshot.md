@@ -32,3 +32,11 @@ fetch;kept;
 ```
 kept;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fetch;
+kept;
+
+```

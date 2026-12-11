@@ -25,3 +25,9 @@ Program[0,7] sourceType="module"
 ```
 ⅣⅡ=[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ⅣⅡ = []
+```

@@ -33,3 +33,9 @@ a {
 ```
 a{background:url(x)}c{color:#00f}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url(x)}c{color:#00f}
+```

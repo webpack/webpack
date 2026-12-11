@@ -39,3 +39,9 @@ Stylesheet[0,34]
 ```
 @layer base{.a{border-block:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{border-block:none}}
+```

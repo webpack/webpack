@@ -33,3 +33,9 @@ a {
 ```
 a{margin-top:calc(var(--some-variable) + var(--some-other-variable))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a { margin-top: calc(var(--some-variable)\r\n\t+ var(--some-other-variable)); }"
+```

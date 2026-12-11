@@ -28,3 +28,9 @@ Stylesheet[0,22]
 ```
 @layer{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer { selector {} }
+```

@@ -35,3 +35,9 @@ warning[22,41]:unexpected-hidden-input-in-table warning[41,47]:unexpected-form-i
 ```
 <!doctype html><table><input type=hidden><form></form></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><table><input type=hidden><form><form>
+```

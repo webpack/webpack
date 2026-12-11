@@ -69,3 +69,9 @@ Document[0,67]
     childNodes[0]: Element[10,18] name="head" name[11,15] content[16,18] startTag[10,16]
     childNodes[1]: Element[27,67] name="body" name[28,32] content[33,67] startTag[27,33]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+  <html>  <head>  </head>  <body> a &amp; b &#60; c </body> </html>
+```

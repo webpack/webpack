@@ -31,3 +31,12 @@ Root[0,12]
 
 * c
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- a
++ b
+* c
+
+```

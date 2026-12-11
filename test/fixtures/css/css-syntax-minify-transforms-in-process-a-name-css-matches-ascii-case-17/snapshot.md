@@ -29,3 +29,9 @@ A:HOVER {
 ```
 A:hover{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+A:HOVER{b:c}
+```

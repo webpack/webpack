@@ -33,3 +33,9 @@ warning[0,38]:expected-doctype-but-got-start-tag warning[38,38]:eof-in-template
 ```
 <template shadowrootmode=ZzCustomZz></template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<template shadowrootmode="ZzCustomZz">
+```

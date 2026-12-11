@@ -35,3 +35,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[47,53]:unexpected-end-ta
 ```
 <math><annotation-xml encoding=text/html><b>xy</b></annotation-xml></math>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<math><annotation-xml encoding="text/html"><b>x</foo>y</b></annotation-xml></math>
+```

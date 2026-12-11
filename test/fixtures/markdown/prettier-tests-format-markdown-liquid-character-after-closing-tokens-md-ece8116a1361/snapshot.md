@@ -36,3 +36,18 @@ if user
 %} Hello, {{ user }}!
 {% endif %}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{{ page.title
+}} a
+
+---
+
+{%
+ if user
+%} Hello, {{ user }}!
+{% endif %}
+
+```

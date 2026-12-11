@@ -18,3 +18,10 @@ Program[0,28] sourceType="module"
 ```
 export default await using;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default await using;
+
+```

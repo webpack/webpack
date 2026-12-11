@@ -36,3 +36,9 @@ a {
 ```
 a{text-decoration:#123 10%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration-line:none;text-decoration-style:solid;text-decoration-color:#123;text-decoration-thickness:10%}
+```

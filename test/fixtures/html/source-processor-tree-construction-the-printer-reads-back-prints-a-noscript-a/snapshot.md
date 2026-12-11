@@ -53,3 +53,9 @@ Document[0,50]
 ```
 warning[0,6]:expected-doctype-but-got-start-tag
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<head><noscript><p>x</p></noscript></head> <body>y
+```

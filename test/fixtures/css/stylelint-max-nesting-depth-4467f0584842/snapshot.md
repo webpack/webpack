@@ -45,3 +45,9 @@ a {
 ```
 a{b{.my-selector{.some-selector{top:0}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { .my-selector { .some-selector { top: 0; }}}}
+```

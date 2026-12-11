@@ -38,3 +38,9 @@ const [b, ...others] = arr;
 ```
 const{a,...rest}=obj;const[b,...others]=arr;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const { a, ...rest } = obj; const [b, ...others] = arr;
+```

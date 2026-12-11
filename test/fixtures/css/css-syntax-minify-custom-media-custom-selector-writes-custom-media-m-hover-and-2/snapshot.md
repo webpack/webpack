@@ -51,3 +51,9 @@ Stylesheet[0,71]
 ```
 @media not ((hover) and/**/(color)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m (hover) and/**/(color);@media not (--m){a{color:red}}
+```

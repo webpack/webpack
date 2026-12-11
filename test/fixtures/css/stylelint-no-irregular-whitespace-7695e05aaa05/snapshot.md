@@ -15,3 +15,9 @@ Stylesheet[0,21]
 ```
 error[21,21]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not([data-id="a b"])
+```

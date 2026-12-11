@@ -35,3 +35,14 @@ function foo() {
 ```
 class A{}function foo(){let b=new A}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				class A {}
+				function foo() {
+					let b = new A();
+				}
+			
+```

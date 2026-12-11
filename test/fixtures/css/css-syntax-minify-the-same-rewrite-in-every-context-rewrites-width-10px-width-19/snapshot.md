@@ -47,3 +47,9 @@ Stylesheet[0,49]
 ```
 .p{@media (width>=600px){width:calc(var(--w)*2)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media (width>=600px){width:calc(var(--w)*2)}}
+```

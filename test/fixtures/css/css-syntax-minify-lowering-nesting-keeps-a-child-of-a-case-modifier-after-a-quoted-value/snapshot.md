@@ -38,3 +38,10 @@ Stylesheet[0,32]
 ```
 [a="x y"i]{& .child{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[a="x y"i]{& .child{color:red}}
+
+```

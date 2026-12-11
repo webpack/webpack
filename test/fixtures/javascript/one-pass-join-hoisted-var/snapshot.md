@@ -114,3 +114,26 @@ console.log(void 0,void 0,8,void 0,7),console.log(function(){var hidden;return["
 ```
 var seven=7,eight=8,a,x,z;console.log(a,x,eight,z,seven);function inner(){var hidden;return["3",void 0,typeof hidden]}console.log(inner());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var seven = 7,
+	eight = 8;
+if (0) {
+	var a = 1,
+		[x, eight, z] = [2, 3, 4],
+		seven = 5;
+}
+console.log(a, x, eight, z, seven);
+function inner() {
+	var value = String(3);
+	if (false) {
+		var unset = 1;
+		function hidden() {}
+	}
+	return [value, unset, typeof hidden];
+}
+console.log(inner());
+
+```

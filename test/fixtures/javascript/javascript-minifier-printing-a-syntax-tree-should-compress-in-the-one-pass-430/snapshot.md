@@ -41,3 +41,9 @@ function f(){switch(foo){default:baz()}}
 ```
 function f(){foo,baz()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(foo){default:baz()}}
+```

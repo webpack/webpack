@@ -15,3 +15,9 @@ Stylesheet[0,22]
 ```
 warning[12,13]:newline-in-string error[22,22]:eof-in-string error[22,22]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a[href^='foo\r\nbar'] {}"
+```

@@ -33,3 +33,9 @@ a{order:1}
 ```
 a{-webkit-box-ordinal-group:2;order:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{order:1}
+```

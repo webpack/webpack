@@ -39,3 +39,9 @@ a{-webkit-line-clamp:2;line-clamp:2}
 ```
 a{line-clamp:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{line-clamp:2}
+```

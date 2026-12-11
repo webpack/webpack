@@ -36,3 +36,9 @@ a {
 ```
 a{grid-row:1!imptant;grid-row-end:3!im}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-row:1 !imptant;grid-row-end:3 !im
+```

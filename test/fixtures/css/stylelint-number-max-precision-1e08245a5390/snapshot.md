@@ -28,3 +28,9 @@ a {
 ```
 a{my-string:"1.2345"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { my-string: "1.2345"; }
+```

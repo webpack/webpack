@@ -33,3 +33,9 @@ export { a };
 ```
 import a from"x";export*from"y";export{a};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from "x"; export * from "y"; export { a };
+```

@@ -35,3 +35,9 @@ Stylesheet[0,28]
 ```
 @supports(--x:a\(b){a{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (--x:a\(b){a{x:1}}
+```

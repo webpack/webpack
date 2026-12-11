@@ -58,3 +58,10 @@ function h(c){if(c){return 1}else{return 2}}console.log(h(0),h(1));
 function h(e){//c
 return e?1:2}console.log(h(0),h(1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function h(c){if(//c
+c){return 1}else{return 2}}console.log(h(0),h(1))
+```

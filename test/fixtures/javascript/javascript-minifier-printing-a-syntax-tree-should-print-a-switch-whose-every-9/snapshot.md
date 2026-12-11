@@ -43,3 +43,9 @@ switch(x()){default:var v=1;g(v)}
 ```
 x();var v=1;g(v);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(x()){default:var v=1;g(v)}
+```

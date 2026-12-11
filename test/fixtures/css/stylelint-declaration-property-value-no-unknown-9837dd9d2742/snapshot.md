@@ -34,3 +34,9 @@ a {
 ```
 a{view-timeline:--qux inline 1px 2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { view-timeline: --qux inline 1px 2px; }
+```

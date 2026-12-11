@@ -39,3 +39,9 @@ Program[0,23] sourceType="module"
 ```
 !function(){g(this)}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){g(this)})()
+```

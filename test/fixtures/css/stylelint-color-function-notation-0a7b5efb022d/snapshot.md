@@ -56,3 +56,15 @@ a {
 ```
 a{background-image:linear-gradient(90deg,#1e4b73,hsl(255,255,255))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	background-image: linear-gradient(
+		to right,
+		rgba(30, 75, 115, 1),
+		hsl(255, 255, 255)
+	);
+}
+```

@@ -83,3 +83,9 @@ Program[0,133] sourceType="module"
 ```
 !function(){var l=[];console.log(function(){l.push(1)}(),function(){l.push(2)}(),l.length)}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var l=[];function t(){return void l.push(1)}function u(){return function(){l.push(2)}()}console.log(t(),u(),l.length)})()
+```

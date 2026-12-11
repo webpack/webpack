@@ -31,3 +31,9 @@ Stylesheet[0,54]
 ```
 @media (min-width: 700px) and (UNKNOWN: landscape) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width: 700px) and (UNKNOWN: landscape) { }
+```

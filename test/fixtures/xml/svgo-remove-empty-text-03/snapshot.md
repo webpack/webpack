@@ -34,3 +34,14 @@ Document[0,90]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><tref>...</tref></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g>
+        <tref>...</tref>
+    </g>
+</svg>
+
+```

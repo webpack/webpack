@@ -30,3 +30,9 @@ a {
 ```
 a{x:4q}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(1q*4)}
+```

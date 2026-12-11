@@ -23,3 +23,14 @@ Root[0,40]
 
 # heading
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--
+--!>
+# still comment
+-->
+# heading
+
+```

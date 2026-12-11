@@ -33,3 +33,9 @@ a{b:url(x)}
 ```
 Url[4,10] startOf:value=8 endOf:value=9
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:url(x)}
+```

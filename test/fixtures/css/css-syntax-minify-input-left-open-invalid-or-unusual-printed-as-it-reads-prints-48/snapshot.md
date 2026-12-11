@@ -49,3 +49,9 @@ a{b:c}a[href="ab\\"]{b:ca{b:c}}
 ```
 a{b:c}a[href="ab\\"] b:ca{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}a[href="ab\\"]{b:ca{b:c}
+```

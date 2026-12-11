@@ -195,3 +195,9 @@ var o={toString:()=>"custom",valueOf:()=>42,length:3,o:4,innerHTML:5},base={i:1}
 ```
 var o={toString:()=>"custom",valueOf:()=>42,length:3,zLen:4,innerHTML:5},base={zInherited:1},p={__proto__:base,zOwn:2};console.log(String(o),o+1,o.length,o.zLen,o.innerHTML,[1,2].map(function(e){return e*2}).join(),p.zInherited,p.zOwn,Object.getPrototypeOf(p)===base);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { toString() { return "custom"; }, valueOf() { return 42; }, length: 3, zLen: 4, innerHTML: 5 }; var base = { zInherited: 1 }; var p = { __proto__: base, zOwn: 2 }; console.log(String(o), o + 1, o.length, o.zLen, o.innerHTML, [1, 2].map(function (v) { return v * 2; }).join(), p.zInherited, p.zOwn, Object.getPrototypeOf(p) === base);
+```

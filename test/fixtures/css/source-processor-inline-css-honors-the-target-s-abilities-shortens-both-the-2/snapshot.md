@@ -35,3 +35,9 @@ Stylesheet[0,26]
 ```
 .a{color:#ff000080}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:rgba(255,0,0,.5)}
+```

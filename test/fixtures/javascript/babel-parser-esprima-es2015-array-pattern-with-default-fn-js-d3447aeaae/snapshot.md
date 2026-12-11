@@ -28,3 +28,10 @@ function a([a = 0]) {}
 ```
 function a([a=0]){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a([a=0]) {}
+
+```

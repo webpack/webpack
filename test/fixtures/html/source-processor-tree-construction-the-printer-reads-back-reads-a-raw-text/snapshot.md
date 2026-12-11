@@ -31,3 +31,9 @@ ab
 ```
 "a</style>\u0000b"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a</style>\u0000b"
+```

@@ -35,3 +35,9 @@ Program[0,12] sourceType="module"
 ```
 a(),b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`${a()===b}`
+```

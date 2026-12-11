@@ -29,3 +29,9 @@ x = { async* m() {} };
 ```
 x={async*m(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { async *m() {} }
+```

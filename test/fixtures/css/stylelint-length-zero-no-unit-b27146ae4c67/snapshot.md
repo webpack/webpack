@@ -34,3 +34,9 @@ a {
 ```
 a{grid-auto-columns:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-auto-columns: 0px };
+```

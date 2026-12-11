@@ -28,3 +28,9 @@ a {
 ```
 a{display:list-item}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: list-item; }
+```

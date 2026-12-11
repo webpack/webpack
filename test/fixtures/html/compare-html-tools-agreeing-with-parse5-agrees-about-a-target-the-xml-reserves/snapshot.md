@@ -27,3 +27,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[10,13]:disallowed-proces
 ```
 <p>a</p><?xml v>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a</p><?xml v
+```

@@ -31,3 +31,9 @@ a {
 ```
 a{stroke-dasharray:1 0 0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{stroke-dasharray:1 0 0}
+```

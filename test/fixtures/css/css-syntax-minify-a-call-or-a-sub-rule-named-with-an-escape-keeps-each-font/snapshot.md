@@ -47,3 +47,9 @@ Stylesheet[0,84]
 ```
 @font-feature-values F{@swash{a:1}@styleset{a:1}}@font-feature-values G{@swash{a:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-feature-values F{@swash{a:1}@styleset{a:1}}@font-feature-values G{@swash{a:1}}
+```

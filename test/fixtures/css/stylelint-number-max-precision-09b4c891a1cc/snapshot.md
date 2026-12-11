@@ -28,3 +28,9 @@ a {
 ```
 a{my-prop:3.1%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { my-prop: 3.1%; }
+```

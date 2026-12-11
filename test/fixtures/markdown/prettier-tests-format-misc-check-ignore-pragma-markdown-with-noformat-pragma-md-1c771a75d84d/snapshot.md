@@ -20,3 +20,13 @@ Root[0,55]
 
 I     won't       format       !!
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- @noformat -->
+
+I     won't       format       !!
+
+
+```

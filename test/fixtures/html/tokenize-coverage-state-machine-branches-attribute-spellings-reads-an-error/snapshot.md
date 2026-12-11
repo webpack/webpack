@@ -32,3 +32,9 @@ warning[6,7]:unexpected-character-in-attribute-name warning[0,13]:expected-docty
 ```
 <div a"b=1></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div a"b="1">
+```

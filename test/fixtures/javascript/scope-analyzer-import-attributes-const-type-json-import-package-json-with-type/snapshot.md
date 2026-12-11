@@ -36,3 +36,9 @@ import("./package.json", { with: { type: type } });
 ```
 const type="json";import("./package.json",{with:{type:type}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const type = "json"; import("./package.json", { with: { type } });
+```

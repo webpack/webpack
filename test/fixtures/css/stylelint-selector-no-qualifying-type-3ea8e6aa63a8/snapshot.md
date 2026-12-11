@@ -20,3 +20,9 @@ Stylesheet[0,12]
 ```
 a:active {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:active { }
+```

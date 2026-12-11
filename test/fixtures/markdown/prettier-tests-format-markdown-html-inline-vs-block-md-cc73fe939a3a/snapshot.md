@@ -25,3 +25,11 @@ Root[0,70]
 - <div>html</div>            text
 - <span>html</span>            text
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- <div>html</div>            text
+- <span>html</span>            text
+
+```

@@ -26,3 +26,14 @@ x
 body
 ---
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+x
+--- 
+body
+---
+
+```

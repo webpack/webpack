@@ -43,3 +43,9 @@ Document[0,24]
 ```
 warning[0,6]:unexpected-start-tag-implies-table-voodoo warning[17,24]:unexpected-start-tag warning[24,24]:expected-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<math><tbody><mo><tfoot>
+```

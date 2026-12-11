@@ -69,3 +69,21 @@ Stylesheet[0,108]
 ```
 .foo{color:#}.foo{color:+}.foo{color:-}.foo{color:<}.foo{color:>}.foo{color:@}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+color: #;
+}.foo {
+color: +;
+}.foo {
+color: -;
+}.foo {
+color: <;
+}.foo {
+color: >;
+}.foo {
+color: @;
+}
+```

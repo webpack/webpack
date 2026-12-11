@@ -41,3 +41,9 @@ function f(t){if(t)g();else g()}
 ```
 function f(t){t/*! c */?g():g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t){if(t/*! c */)g();else g()}
+```

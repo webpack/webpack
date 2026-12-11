@@ -53,3 +53,9 @@ Document[0,88]
 ```
 warning[56,64]:unexpected-start-tag-implies-table-voodoo warning[79,83]:unexpected-start-tag-implies-table-voodoo warning[83,88]:unexpected-end-tag-implies-table-voodoo
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<caption><math/><h2><a href=x><input></a></h2></caption><source><thead></thead><mi></mi>
+```

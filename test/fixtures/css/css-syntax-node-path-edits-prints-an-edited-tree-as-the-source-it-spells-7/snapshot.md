@@ -39,3 +39,9 @@ a {
 ```
 a{b:c;&:hover{d:e}f:g}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c;&:hover{d:e}f:g}
+```

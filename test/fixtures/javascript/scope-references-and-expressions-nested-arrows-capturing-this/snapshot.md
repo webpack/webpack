@@ -30,3 +30,9 @@ function f() {
 ```
 function f(){return()=>()=>this}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return () => () => this; }
+```

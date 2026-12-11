@@ -65,3 +65,9 @@ foo(1);a.b.c(2);a.b.d(3);a[b].c(4);(0,foo)(5);
 ```
 a.b.d(3),a[b].c(4),foo(5);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo(1);a.b.c(2);a.b.d(3);a[b].c(4);(0,foo)(5);
+```

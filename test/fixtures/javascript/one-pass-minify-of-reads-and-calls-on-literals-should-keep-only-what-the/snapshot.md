@@ -45,3 +45,9 @@ Program[0,50] sourceType="module"
 ```
 ({[a]:x(),[b()]:1,get[c()](){},set d(v){},e:f()});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({[a]:x(),[b()]:1,get[c()](){},set d(v){},e:f()});
+```

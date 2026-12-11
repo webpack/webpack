@@ -46,3 +46,9 @@ export function g(){(function(){return c?1:2})()}
 ```
 export function g(){c?1:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function g(){ (function(){ return c ? 1 : 2 })() }
+```

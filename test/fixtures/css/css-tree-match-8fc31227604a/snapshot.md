@@ -27,3 +27,9 @@ a {
 ```
 a{p:url(test)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:url(test)}
+```

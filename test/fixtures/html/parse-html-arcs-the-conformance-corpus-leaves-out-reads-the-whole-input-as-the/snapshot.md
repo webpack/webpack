@@ -47,3 +47,9 @@ Document[0,22]
 ```
 warning[1,2]:unexpected-null-character warning[22,22]:expected-named-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a\u0000</textarea>\u0000<b>&amp;"
+```

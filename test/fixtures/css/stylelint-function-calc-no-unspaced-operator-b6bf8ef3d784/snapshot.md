@@ -40,3 +40,9 @@ a {
 ```
 a{padding:.5px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: calc(1px / 2) calc(1px / 2); }
+```

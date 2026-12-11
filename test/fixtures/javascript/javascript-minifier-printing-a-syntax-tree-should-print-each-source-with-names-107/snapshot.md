@@ -92,3 +92,10 @@ return 1.50}function g(){return 1.50}
 ```
 "use asm";x="17.5a\nb";function f(){"use asm";return 1.50}function g(){return 1.50}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'use asm'; x = 1.50 + 0x10 + `a
+b`; function f() { 'use asm'; return 1.50 } function g() { return 1.50 }
+```

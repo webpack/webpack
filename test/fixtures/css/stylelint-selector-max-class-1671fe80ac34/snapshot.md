@@ -33,3 +33,9 @@ Stylesheet[0,23]
   & > .ef {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.ab, .cd { & > .ef {} }
+```

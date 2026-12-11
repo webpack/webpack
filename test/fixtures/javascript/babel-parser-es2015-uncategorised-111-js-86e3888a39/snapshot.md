@@ -27,3 +27,9 @@ var A = class extends B {};
 ```
 var A=class extends B{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var A = class extends B {}
+```

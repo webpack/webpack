@@ -34,3 +34,9 @@ warning[0,84]:unknown-doctype
 ```
 <!doctype html SYSTEM "https://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd"><p>x<table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html SYSTEM "https://www.ibm.com/data/dtd/v11/ibmxhtml1-transitional.dtd"><p>x<table></table>
+```

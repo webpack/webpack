@@ -46,3 +46,9 @@ log(many, many, many);
 ```
 const foo=1;log(foo,{foo:foo});const many=2;log(many,many,many);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo=1;log(foo,{foo});const many=2;log(many,many,many)
+```

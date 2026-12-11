@@ -41,3 +41,9 @@ Document[0,29]
 ```
 warning[0,10]:unexpected-start-tag warning[20,29]:unexpected-start-tag
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<textarea><!--c-->  <bgsound>
+```

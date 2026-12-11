@@ -28,3 +28,9 @@ a {
 ```
 a{-webkit-animation-delay:.2s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation-delay: 0.2s; }
+```

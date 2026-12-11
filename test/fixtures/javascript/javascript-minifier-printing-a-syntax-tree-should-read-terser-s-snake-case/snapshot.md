@@ -76,3 +76,9 @@ function f(){function foo(){return h()}g(foo,foo)}
 ```
 function f(){function foo(){return h()}g(foo,foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { function foo() { return h() } g(foo, foo) }
+```

@@ -31,3 +31,9 @@ let x = 14, y = 3, z = 1977;
 ```
 let x=14,y=3,z=1977;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let x = 14, y = 3, z = 1977
+```

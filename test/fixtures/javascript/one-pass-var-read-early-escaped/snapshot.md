@@ -66,3 +66,10 @@ function register(f) {
 ```
 function register(f){console.log(f())}(function(){register(function(){return A});var A=4;console.log(A)})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function register(f){console.log(f())}(function(){register(function(){return A});var A=4;console.log(A)})();
+
+```

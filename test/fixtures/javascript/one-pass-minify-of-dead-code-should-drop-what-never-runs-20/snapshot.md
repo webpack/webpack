@@ -46,3 +46,10 @@ for(;;){if(a()){b();continue}c()}
 ```
 for(;;)a()?b():c();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (;;) { if (a()) { b(); continue; } c(); }
+
+```

@@ -23,3 +23,10 @@ Root[0,24]
 ```
 ***foo*** and ___bar___
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+***foo*** and ___bar___
+
+```

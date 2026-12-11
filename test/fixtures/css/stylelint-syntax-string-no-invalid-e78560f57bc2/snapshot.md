@@ -27,3 +27,9 @@ Stylesheet[0,40]
 ```
 @property{syntax:"<length> | auto"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property { syntax: "<length> | auto"; }
+```

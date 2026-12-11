@@ -42,3 +42,9 @@ a{display:flex}
 ```
 a{display:-ms-flexbox;display:flex}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:-ms-flexbox;display:flex}
+```

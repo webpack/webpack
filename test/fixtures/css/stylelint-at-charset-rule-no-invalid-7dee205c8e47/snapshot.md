@@ -28,3 +28,9 @@ a {
 ```
 a{content:"@charset 'utf-8';"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: "@charset 'utf-8';"; }
+```

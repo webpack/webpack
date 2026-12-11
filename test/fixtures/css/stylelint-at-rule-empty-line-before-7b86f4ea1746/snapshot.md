@@ -27,3 +27,9 @@ Stylesheet[0,45]
 ```
 @keyframes foo{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"@keyframes foo {}\r\n/* comment */\r\n\r\n@media {}"
+```

@@ -39,3 +39,17 @@ outside
 > a
 > lazy
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+> # Title
+outside
+
+> ```
+outside
+
+> a
+lazy
+
+````

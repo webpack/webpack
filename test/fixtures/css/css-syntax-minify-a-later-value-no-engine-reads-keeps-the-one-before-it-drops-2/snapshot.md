@@ -52,3 +52,9 @@ a{background-image:linear-gradient(90deg,red,blue)}
 ```
 a{background-image:linear-gradient(90deg,red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(to right,red,blue)}
+```

@@ -45,3 +45,9 @@ import("c");
 ```
 import"a";const s="\0"+"\0";const t=`\0${1}\0`;import"b";import("c");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"import 'a';\nconst s = \"\u0000\" + '\u0000';\n/* \u0000 */ // \u0000\nconst t = `\u0000${1}\u0000`;\nimport 'b';\nimport('c');"
+```

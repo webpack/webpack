@@ -24,3 +24,9 @@ export * as "string name" from "x";
 ```
 export*as"string name"from"x";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * as 'string name' from 'x';
+```

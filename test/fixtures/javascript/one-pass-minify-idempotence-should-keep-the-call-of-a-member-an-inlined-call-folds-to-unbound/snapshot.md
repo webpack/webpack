@@ -79,3 +79,9 @@ var a={b:function(){return this===a}},c={d:function(){return 1}};console.log((x=
 ```
 var a={b:function(){return this===a}},c={d:function(){return 1}};console.log((0,a.b)());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a={b:function(){return this===a}},c={d:function(){return 1}};console.log((x=>!x?a.b:c.d)(0)())
+```

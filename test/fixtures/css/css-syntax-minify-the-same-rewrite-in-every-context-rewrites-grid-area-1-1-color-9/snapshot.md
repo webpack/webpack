@@ -44,3 +44,9 @@ Stylesheet[0,40]
 ```
 @layer base{.a{color:red;grid-area:2/1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{color:red;grid-area:2/1}}
+```

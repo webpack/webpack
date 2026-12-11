@@ -126,3 +126,38 @@ Document[0,1331]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50m10 10"/><path d="M10 50l10 10"/><path d="M10 50l10-20 20 30"/><path d="M10 50l10-20 20 30"/><path d="M10 50c10-20 30 0 50 20-20-30-10-10 10 10"/><path d="M10 50c10-20 30 0 50 20-20-30-10-10 10 10"/><path d="M10 50c10-20 30 0 50 20s-30-40-20-20 20 20 40 50"/><path d="M10 50c10-20 30 0 50 20s-30-40-20-20 20 20 40 50"/><path d="M10 50q20 10 20 20 10 0 20 20"/><path d="M10 50q20 10 20 20 10 0 20 20"/><path d="M10 50q20 10 20 20t10 0 10 20"/><path d="M10 50q20 10 20 20t10 0 10 20"/><path d="M10 50a20 60 45 0130 20 30 50-30 1110 0"/><path d="M10 50a20 60 45 0130 20 30 50-30 1110 0"/><style>.marker-mid{marker-mid:url(#)}</style><path d="M0 0v5 5" class="marker-mid"/><path d="M0 0v5 5" marker-mid="url(#)"/><style>.linecap-round{stroke:#000;stroke-linecap:round}.linecap-butt{stroke:#000;stroke-linecap:butt}</style><path d="M0 0v0" stroke="#000" stroke-linecap="round"/><path d="M0 0v0" class="linecap-round"/><path d="M0 0v0" stroke="#000" stroke-linecap="butt"/><path d="M0 0v0" class="linecap-butt"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path d="M 10,50 M 20,60"/>
+    <path d="M 10,50 20,60"/>
+    <path d="M 10,50 L 20,30 L 40,60"/>
+    <path d="M 10,50 L 20,30 40,60"/>
+    <path d="M 10,50 C 20,30 40,50 60,70 C 40,40 50,60 70,80"/>
+    <path d="M 10,50 C 20,30 40,50 60,70 40,40 50,60 70,80"/>
+    <path d="M 10,50 C 20,30 40,50 60,70 S 30,30 40,50 S 60,70 80,100"/>
+    <path d="M 10,50 C 20,30 40,50 60,70 S 30,30 40,50 60,70 80,100"/>
+    <path d="M 10,50 Q 30,60 30,70 Q 40,70 50,90"/>
+    <path d="M 10,50 Q 30,60 30,70 40,70 50,90"/>
+    <path d="M 10,50 Q 30,60 30,70 T 40,70 T 50,90"/>
+    <path d="M 10,50 Q 30,60 30,70 T 40,70 50,90"/>
+    <path d="M 10,50 A 20,60 45 0,1 40,70 A 30,50 -30 1,1 50,70"/>
+    <path d="M 10,50 A 20,60 45 0,1 40,70 30,50 -30 1,1 50,70"/>
+    <style>
+      .marker-mid { marker-mid: url(#); }
+    </style>
+    <path d="M0,0 0,5 0,10" class="marker-mid"/>
+    <path d="M0,0 0,5 0,10" marker-mid="url(#)"/>
+    <style>
+      .linecap-round { stroke: black; stroke-linecap: round; }
+      .linecap-butt { stroke: black; stroke-linecap: butt; }
+    </style>
+    <path d="M0,0 0,0" stroke="black" stroke-linecap="round"/>
+    <path d="M0,0 0,0" class="linecap-round"/>
+    <path d="M0,0 0,0" stroke="black" stroke-linecap="butt"/>
+    <path d="M0,0 0,0" class="linecap-butt"/>
+</svg>
+
+```

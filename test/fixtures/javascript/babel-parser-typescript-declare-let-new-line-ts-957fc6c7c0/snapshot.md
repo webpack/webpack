@@ -27,3 +27,11 @@ let x;
 ```
 declare;let x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+declare
+let x;
+
+```

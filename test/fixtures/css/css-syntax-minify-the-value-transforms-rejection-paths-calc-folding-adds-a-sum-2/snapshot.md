@@ -32,3 +32,9 @@ a {
 ```
 a{x:90deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(45deg + .125turn)}
+```

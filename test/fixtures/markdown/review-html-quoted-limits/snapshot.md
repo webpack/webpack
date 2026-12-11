@@ -36,3 +36,15 @@ title='>'>x</a>*
 
 *<a title="unterminated <b>x</b>*
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*<a title=">">x</a>*
+
+*<a
+ title='>'>x</a>*
+
+*<a title="unterminated <b>x</b>*
+
+```

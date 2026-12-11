@@ -25,3 +25,9 @@ warning[0,15]:expected-doctype-but-got-chars
 ```
 ABC
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&#65;&#66;&#67;
+```

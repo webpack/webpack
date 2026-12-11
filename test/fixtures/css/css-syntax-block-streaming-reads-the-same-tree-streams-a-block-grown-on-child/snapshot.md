@@ -82,3 +82,12 @@ a {
 ```
 a{d:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 30006, sha256 30d77dc2285626be
+a{b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c
+…
+}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}b c{}d:1}
+```

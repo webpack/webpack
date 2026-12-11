@@ -28,3 +28,9 @@ a {
 ```
 a{--background:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --background: 0; }
+```

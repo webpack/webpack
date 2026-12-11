@@ -31,3 +31,12 @@ Document[0,131]
 ```
 <svg viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg"><path d="m1 1a10.567 10.567 0 001 0" stroke="#000"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">
+    <path d="m 1 1 a 10.567 10.567 0 0 0 1 0" stroke="black"/>
+</svg>
+
+```

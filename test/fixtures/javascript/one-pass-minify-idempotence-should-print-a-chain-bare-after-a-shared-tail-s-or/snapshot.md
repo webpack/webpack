@@ -37,3 +37,9 @@ x = a ? longName : (f(1)(2, 3)[4], longName);
 ```
 x=a?longName:(f(1)(2,3)[4],longName);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=a?longName:(f(1)(2,3)[4],longName);
+```

@@ -29,3 +29,9 @@ Program[0,25] sourceType="module"
 ```
 "undefined"!=typeof x?x:0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"undefined"!=typeof x?x:0
+```

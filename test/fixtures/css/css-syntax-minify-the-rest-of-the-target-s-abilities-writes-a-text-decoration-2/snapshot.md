@@ -42,3 +42,9 @@ a{text-decoration:underline#010203}
 ```
 a{text-decoration:underline;text-decoration-style:solid;text-decoration-color:#010203}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline solid rgb(1,2,3)}
+```

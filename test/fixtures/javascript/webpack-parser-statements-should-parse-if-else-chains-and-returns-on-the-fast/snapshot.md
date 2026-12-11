@@ -46,3 +46,9 @@ function f() {
 ```
 if(a)b();else if(c){d()}function f(){if(x)return y;return}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) b(); else if (c) { d(); } function f(){ if (x) return y; return; }
+```

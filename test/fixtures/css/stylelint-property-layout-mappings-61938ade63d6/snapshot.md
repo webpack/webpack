@@ -28,3 +28,9 @@ a {
 ```
 a{will-change:padding-block-end}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { will-change: padding-block-end; }
+```

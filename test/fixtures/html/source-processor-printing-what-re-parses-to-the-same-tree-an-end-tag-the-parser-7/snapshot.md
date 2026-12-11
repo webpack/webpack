@@ -28,3 +28,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[11,18]:end-tag-too-early
 ```
 <form><div></form><form>x</form></div></form>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form><div></form><form>x
+```

@@ -38,3 +38,9 @@ async(1, 2);
 ```
 const f=async(a,b=1)=>a+b;async(1,2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const f = async (a, b = 1) => a + b; async(1, 2);
+```

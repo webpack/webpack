@@ -52,3 +52,9 @@ var foo=1,bar=2;
 ```
 var foo=1,bar=2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo=1,bar=2;
+```

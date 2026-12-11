@@ -37,3 +37,9 @@ e ??= f;
 ```
 a=b=c;d**=2;e??=f;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a = b = c; d **= 2; e ??= f;
+```

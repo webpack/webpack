@@ -32,3 +32,9 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[11,11]:expected-closing
 ```
 <div a=1></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div a='1'>
+```

@@ -135,3 +135,32 @@ function moved(){return 2}function keep(){return 2}function read(){return 3}cons
 ```
 function keep(){return 2}var y=3;console.log(2,keep(),y);function twice(){return 4}console.log(twice(),twice()),console.log(function(){return 5}());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function moved() {
+	return x;
+}
+function keep() {
+	return x;
+}
+function read() {
+	return y;
+}
+var x = 2,
+	y = 3;
+console.log(moved(), keep(), read());
+function twice() {
+	return x * 2;
+}
+console.log(twice(), twice());
+function written() {
+	return 1;
+}
+written = function () {
+	return 5;
+};
+console.log(written());
+
+```

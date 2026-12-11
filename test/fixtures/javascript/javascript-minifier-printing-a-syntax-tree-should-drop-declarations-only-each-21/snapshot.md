@@ -68,3 +68,9 @@ Program[0,70] sourceType="module"
 ```
 {class A{m(){return new class{n(){return A}}}}g(A)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){class A{m(){class B{n(){return A}} return new B}} g(A)})()
+```

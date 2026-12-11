@@ -73,3 +73,9 @@ Document[0,66]
 ```
 warning[20,39]:unexpected-input-in-select warning[66,66]:expected-named-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg/><select><ruby><input type=hidden><p class=x><math/><noembed>
+```

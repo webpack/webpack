@@ -32,3 +32,9 @@ warning[0,29]:expected-doctype-but-got-start-tag warning[29,29]:expected-closing
 ```
 <div contenteditable=false></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div contenteditable="FALSE">
+```

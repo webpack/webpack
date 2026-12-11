@@ -32,3 +32,9 @@ a {
 ```
 a{p:expression(a = 5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:expression(a = 5)}
+```

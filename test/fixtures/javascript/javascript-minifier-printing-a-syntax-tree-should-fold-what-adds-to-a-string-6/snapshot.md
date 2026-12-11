@@ -49,3 +49,9 @@ const A=Array;A.prototype.join=()=>"x";a=[1]+"";
 ```
 const A=Array;A.prototype.join=()=>"x",a=[1]+"";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const A=Array;A.prototype.join=()=>"x";a=[1]+""
+```

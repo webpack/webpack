@@ -37,3 +37,12 @@ let fn =
 ```
 let fn=a(x=>{quux()});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let fn =a((x ) => {
+  quux (); //
+});
+
+```

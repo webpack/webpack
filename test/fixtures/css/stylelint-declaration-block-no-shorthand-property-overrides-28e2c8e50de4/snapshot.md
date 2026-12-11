@@ -31,3 +31,9 @@ a {
 ```
 a{background-repeat:no-repeat;background:url(lion.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-repeat: no-repeat; background: url(lion.png); }
+```

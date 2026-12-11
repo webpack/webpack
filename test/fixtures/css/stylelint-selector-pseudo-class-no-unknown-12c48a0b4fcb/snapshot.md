@@ -20,3 +20,9 @@ Stylesheet[0,13]
 ```
 a:Unknown {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:Unknown { }
+```

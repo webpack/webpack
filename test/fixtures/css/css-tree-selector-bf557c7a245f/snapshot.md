@@ -29,3 +29,9 @@ Stylesheet[0,27]
 ```
 :nth-child(2n){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-child(even){color:red}
+```

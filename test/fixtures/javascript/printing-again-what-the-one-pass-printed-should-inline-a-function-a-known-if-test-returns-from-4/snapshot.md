@@ -48,3 +48,15 @@ k(h());
 ```
 function h(){if(g(),1)return 1;return 2}k(h());k(h());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function h() {
+	if ((g(), 1)) return 1;
+	return 2;
+}
+k(h());
+k(h());
+
+```

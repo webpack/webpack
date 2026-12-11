@@ -41,3 +41,9 @@ a{color:color-mix(in oklch,var(--x),red)}
 ```
 a{color:color-mix(in oklch,var(--x),red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in oklch,var(--x),red)}
+```

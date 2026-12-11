@@ -28,3 +28,9 @@ a {
 ```
 a{display:fixed}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: fixed }
+```

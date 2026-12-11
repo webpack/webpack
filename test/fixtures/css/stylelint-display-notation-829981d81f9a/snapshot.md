@@ -34,3 +34,9 @@ a {
 ```
 a{display:block var(--foo,flow)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: block var(--foo, flow); }
+```

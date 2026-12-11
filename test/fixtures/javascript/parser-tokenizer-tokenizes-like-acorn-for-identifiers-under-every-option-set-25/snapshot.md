@@ -26,3 +26,9 @@ abcdefghijklmnopqrstuvwxyz;
 ```
 abcdefghijklm;abcdefghijklmnopqrstuvwxyz;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+abcdefghijklm;abcdefghijklmnopqrstuvwxyz
+```

@@ -35,3 +35,9 @@ var[x=void 0]=[];
 ```
 var[x=void 0]=[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var[x=void 0]=[]
+```

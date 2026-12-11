@@ -40,3 +40,9 @@ try {
 ```
 try{u()}catch({v}){}finally{w()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { u() } catch ({ v }) {} finally { w() }
+```

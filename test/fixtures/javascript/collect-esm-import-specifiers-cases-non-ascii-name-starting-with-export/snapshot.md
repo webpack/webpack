@@ -28,3 +28,9 @@ import "./a";
 ```
 const exporté=1;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const exporté = 1; import "./a";
+```

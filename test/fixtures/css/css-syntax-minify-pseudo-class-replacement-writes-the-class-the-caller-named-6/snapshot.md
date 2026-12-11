@@ -40,3 +40,9 @@ a:is(:hover,.x){color:red}
 ```
 a:is(.hovered,.x){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:is(:hover,.x){color:red}
+```

@@ -39,3 +39,9 @@ Program[0,51] sourceType="module"
 ```
 (function(){var[a,b,c,d=20]=array})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { var [a, b, c, d = 20] = array; }());
+```

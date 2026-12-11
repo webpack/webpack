@@ -27,3 +27,9 @@ a {
 ```
 a{p:inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:inherit}
+```

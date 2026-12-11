@@ -59,3 +59,9 @@ function m(){f();var rangeChars="abcdefghijklmnopq";new RegExp("["+rangeChars+"]
 ```
 function m(){f()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(){f();var rangeChars="abcdefghijklmnopq";new RegExp("["+rangeChars+"]");new RegExp("["+rangeChars+"0-9]","g")}
+```

@@ -36,3 +36,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <table><colgroup>
 	<col></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<table><colgroup>\r\n\t<col></colgroup></table>"
+```

@@ -93,3 +93,9 @@ x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=j(F/*! d */.Z);
 ```
 x=/*! a */b+c,y=/*! b */(c,d).e,z=/*! c */f`t`,w=j(F/*! d */.Z);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = /*! a */ b + c; y = /*! b */ (c, d).e; z = (/*! c */ f)`t`; w = (0, j)(F /*! d */.Z)
+```

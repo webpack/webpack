@@ -30,3 +30,15 @@ Root[0,106]
 
 The above should be reformatted because it isn't parsed as json front matter.
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---json
+{
+    "a": 1 }
+...
+
+The above should be reformatted because it isn't parsed as json front matter.
+
+```

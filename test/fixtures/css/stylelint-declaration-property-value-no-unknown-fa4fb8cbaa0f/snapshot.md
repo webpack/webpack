@@ -42,3 +42,15 @@ a {
 ```
 a{--foo:red}@property --foo{syntax:"<color>";inherits:false;initial-value:#c0ffee}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: red; }
+
+@property --foo {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: #c0ffee;
+}
+```

@@ -30,3 +30,10 @@ a ? async(b) : c => d;
 ```
 a?async(b):c=>d;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? async (b) : c => d;
+
+```

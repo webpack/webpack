@@ -30,3 +30,9 @@ a:nth-child(n-5) {
 ```
 a:nth-child(n){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(n-5){b:c}
+```

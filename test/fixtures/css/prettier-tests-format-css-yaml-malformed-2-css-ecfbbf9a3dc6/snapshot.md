@@ -47,3 +47,21 @@ Stylesheet[0,57]
 ```
 --- foo: bar --- a{color:blue}--- .b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+foo: bar
+---
+
+a {
+color:blue
+}
+
+---
+
+.b {
+color:red
+}
+```

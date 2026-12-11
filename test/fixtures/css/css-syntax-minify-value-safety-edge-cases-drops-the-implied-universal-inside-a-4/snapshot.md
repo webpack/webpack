@@ -30,3 +30,9 @@ a:not(*) {
 ```
 a:not(*){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(*){b:c}
+```

@@ -27,3 +27,10 @@ function foo() {}
 ```
 function foo(){}/42/i;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo() {} /42/i
+
+```

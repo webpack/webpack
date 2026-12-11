@@ -126,3 +126,10 @@ Stylesheet[0,211]
 ```
 .a,.b,.c{color:red;margin:0;padding:0}.x{top:1px}.y{top:2px}.z{top:3px}.w{top:4px}.b,.c{color:red;margin:0;padding:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin:0;padding:0;color:red}.x{top:1px}.b{margin:0;padding:0;color:red}.y{top:2px}.c{margin:0;padding:0;color:red}.z{top:3px}.a,.c{margin:0;padding:0;color:red}.w{top:4px}.b,.c{margin:0;padding:0;color:red}
+
+```

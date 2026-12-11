@@ -36,3 +36,9 @@ input {
 ```
 input{& .foo{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input { & .foo { color: red; } }
+```

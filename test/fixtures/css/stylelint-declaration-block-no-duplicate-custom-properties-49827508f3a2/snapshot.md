@@ -38,3 +38,9 @@ a {
 ```
 a{--custom-property:pink;@media{--custom-property:black}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --custom-property: pink; @media { --custom-property: orange; --custom-property: black; } }
+```

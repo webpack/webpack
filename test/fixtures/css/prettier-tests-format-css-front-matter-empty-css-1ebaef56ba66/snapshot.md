@@ -24,3 +24,14 @@ Stylesheet[0,36]
 ```
 --- --- .something {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+---
+/* comment */
+.something
+{}
+
+```

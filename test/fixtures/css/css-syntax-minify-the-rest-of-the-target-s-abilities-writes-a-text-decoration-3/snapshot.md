@@ -44,3 +44,9 @@ a{text-decoration:underline solid color-mix(in oklch,red,blue)}
 ```
 a{text-decoration:underline;text-decoration-style:solid;text-decoration-color:#ba00c2;text-decoration-color:color-mix(in oklch,red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline solid color-mix(in oklch,red,blue)}
+```

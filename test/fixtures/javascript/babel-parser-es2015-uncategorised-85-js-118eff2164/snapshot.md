@@ -23,3 +23,9 @@ export * from "crypto";
 ```
 export*from"crypto";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * from "crypto"
+```

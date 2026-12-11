@@ -25,3 +25,10 @@ abcdefghijklmnopé = abcdefghijklmnop;
 ```
 abcdefghijklmnopé=abcdefghijklmnop;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+abcdefghijklmnopé = abcdefghijklmnop;
+
+```

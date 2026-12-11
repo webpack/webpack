@@ -48,3 +48,9 @@ function f(t, u) {
 ```
 function f(t,u){function h(t){return!!(t===u)}if(h(t))k()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t,u){function h(t){return !!(t===u)}if(h(t))k()}
+```

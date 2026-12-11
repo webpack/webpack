@@ -27,3 +27,12 @@ if (true) {}
 ```
 if(true){}/foo/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (true) {
+}
+
+/foo/
+```

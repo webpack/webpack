@@ -69,3 +69,9 @@ Stylesheet[0,110]
 ```
 @layer base{@layer support{.a{top:0}}}@layer base.support{.b{top:1px}}@layer base{@layer support{.c{top:2px}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{@layer support{.a{top:0}}}@layer base.support{.b{top:1px}}@layer base{@layer support{.c{top:2px}}}
+```

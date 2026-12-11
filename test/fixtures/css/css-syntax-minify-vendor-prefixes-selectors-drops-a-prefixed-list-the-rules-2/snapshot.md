@@ -59,3 +59,9 @@ Stylesheet[0,94]
 ```
 .a::placeholder,.b::placeholder{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a::-moz-placeholder,.b::-moz-placeholder{opacity:1}.a::placeholder,.b::placeholder{color:red}
+```

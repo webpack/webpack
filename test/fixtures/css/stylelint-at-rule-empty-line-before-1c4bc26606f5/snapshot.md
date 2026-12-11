@@ -23,3 +23,12 @@ error[45,45]:eof-in-qualified-rule
 ```
 @media {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @media {};
+      @import 'x.css';
+    
+```

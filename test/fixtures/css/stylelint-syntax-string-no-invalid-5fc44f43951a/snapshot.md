@@ -27,3 +27,9 @@ Stylesheet[0,47]
 ```
 @property{syntax:"small | medium | large"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property { syntax: "small | medium | large"; }
+```

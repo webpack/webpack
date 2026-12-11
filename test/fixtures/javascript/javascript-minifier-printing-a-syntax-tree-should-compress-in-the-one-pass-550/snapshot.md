@@ -74,3 +74,9 @@ switch(a){default:b();case 0:break}switch(a){case 0:break;default:b();case 1:}sw
 ```
 a!==0&&b();switch(a){case 0:break;default:b();case 1:}a===1||b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(a){default:b();case 0:break}switch(a){case 0:break;default:b();case 1:}switch(a){default:b();break;case 1:}
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{x:lab(20% 40 0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:lab(20% 40 0)}
+```

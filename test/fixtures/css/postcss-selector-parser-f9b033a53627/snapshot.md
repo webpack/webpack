@@ -15,3 +15,9 @@ Stylesheet[0,14]
 ```
 warning[13,14]:unexpected-right-curly-bracket error[14,14]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1\{color:red}
+```

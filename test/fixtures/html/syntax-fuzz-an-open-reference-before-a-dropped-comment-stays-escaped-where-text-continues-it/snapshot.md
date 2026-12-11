@@ -68,3 +68,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[7,9]:incorrectly-opened-
 ```
 <p>a&amp;amp;<p>a&amp;#1<p>a&amp;#xa<p>a&amp;#1<p>a&amp;#x1<p>&amp;#1<p>a&amp;amp;<p>&amp;CounterClockwiseContourIntegral;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a&am<!>p;<p>a&#<!>1<p>a&#x<!>a<p>a&<!>#1<p>a&#<!>x1<p>&<!>#<!>1<p>a&am<!>p<!>;<p>&<!>Counter<!>ClockwiseContourIntegral;
+```

@@ -25,3 +25,10 @@ import someCoolUtilWithARatherLongName from "../../../../utils/someCoolUtilWithA
 ```
 import someCoolUtilWithARatherLongName from"../../../../utils/someCoolUtilWithARatherLongName";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import someCoolUtilWithARatherLongName from '../../../../utils/someCoolUtilWithARatherLongName';
+
+```

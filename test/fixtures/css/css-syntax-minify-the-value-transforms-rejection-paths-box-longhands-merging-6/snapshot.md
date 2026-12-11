@@ -42,3 +42,9 @@ a {
 ```
 a{animation:x 1s steps(2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s cubic-bezier(0,0,1,1);animation-timing-function:steps(2)}
+```

@@ -21,3 +21,13 @@ Document[0,123]
     test
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--!Icon Font v1 by @iconfont - Copyright 2023 Icon Font CIC.-->
+<svg xmlns="http://www.w3.org/2000/svg">
+    test
+</svg>
+
+```

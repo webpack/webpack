@@ -54,3 +54,19 @@ a {
 ```
 a{color:#000}aaa{b:c}a{b:cc};a{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {;;
+    color: black;
+    ; ;
+}
+
+aaa{b:c;}
+a{b:cc};
+a{b:c} ;
+@a bbbb;
+/*     ^ */
+
+```

@@ -33,3 +33,9 @@ Program[0,14] sourceType="module"
 ```
 +{__proto__:p};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
++{__proto__:p}
+```

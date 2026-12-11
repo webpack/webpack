@@ -32,3 +32,9 @@ y;
 ```
 x;y;x;y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"x /* a */\ry; x /* a */\ry"
+```

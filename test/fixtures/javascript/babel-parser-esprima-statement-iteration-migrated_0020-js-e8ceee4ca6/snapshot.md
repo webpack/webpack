@@ -30,3 +30,10 @@ for (let x in list) process(x);
 ```
 for(let x in list)process(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let x in list) process(x);
+
+```

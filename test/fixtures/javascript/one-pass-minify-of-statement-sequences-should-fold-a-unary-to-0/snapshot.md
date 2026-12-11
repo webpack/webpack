@@ -65,3 +65,9 @@ var a=1;console.log(+-"",1/+-"",a-+-"",a-+-"",- -0,~-"",typeof+-"");
 ```
 var a=1;console.log(-0,1/-0,a- -0,a- -0,0,-1,"number");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a=1;console.log(+-"",1/+-"",a- +-"",a-+-"",-(-0),~-"",typeof +-"")
+```

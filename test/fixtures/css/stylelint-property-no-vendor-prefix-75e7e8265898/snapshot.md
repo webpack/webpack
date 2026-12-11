@@ -28,3 +28,9 @@ a {
 ```
 a{-moz-background-size:cover}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-background-size: cover; }
+```

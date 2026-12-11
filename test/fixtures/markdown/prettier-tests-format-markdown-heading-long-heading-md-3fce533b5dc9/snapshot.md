@@ -17,3 +17,10 @@ Root[0,91]
 ```
 # this is a long long long long long long long long long long long long long long heading.
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+# this is a long long long long long long long long long long long long long long heading.
+
+```

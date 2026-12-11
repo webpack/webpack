@@ -34,3 +34,9 @@ a {
 ```
 a{font-style:oblique calc(1rad)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-style:oblique calc(.5rad + .5rad)}
+```

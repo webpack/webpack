@@ -48,3 +48,9 @@ function f(){L:"use strict";return this}console.log(typeof f());
 ```
 function f(){return this}console.log(typeof f());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){L:"use strict";return this}console.log(typeof f())
+```

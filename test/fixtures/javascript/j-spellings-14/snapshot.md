@@ -51,3 +51,13 @@ console.log(2);
 ```
 (function(){console.log(1)}).call(this);console.log(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	console.log(1);
+}).call(this);
+console.log(2);
+
+```

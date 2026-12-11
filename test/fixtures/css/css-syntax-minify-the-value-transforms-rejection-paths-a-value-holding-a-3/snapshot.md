@@ -30,3 +30,9 @@ a {
 ```
 a{font-family:var(--x),"Foo Bar"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:var(--x),"Foo Bar"}
+```

@@ -27,3 +27,9 @@ Stylesheet[0,29]
 ```
 @media all and (color: 8) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all and (color: 8) {} 
+```

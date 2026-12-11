@@ -18,3 +18,9 @@ Stylesheet[0,29]
 ```
 a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { /* stylelint-disable */ }
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{padding:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: 1px 1px 1px 1px; }
+```

@@ -32,3 +32,10 @@ for (let i = 0; i < n; i++) {}
 ```
 for(let i=0;i<n;i++){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let i = 0; i < n; i++) {}
+
+```

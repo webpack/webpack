@@ -47,3 +47,22 @@ if (cond) stuff; else stuff;
 ```
 if(cond){stuff}else if(cond){stuff}else{stuff}if(cond)stuff;else stuff;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (cond) {
+  stuff;
+} /* comment */ else if (cond) {
+  stuff;
+}
+// comment
+else {
+  stuff;
+}
+
+if (cond) stuff;
+// comment
+else stuff;
+
+```

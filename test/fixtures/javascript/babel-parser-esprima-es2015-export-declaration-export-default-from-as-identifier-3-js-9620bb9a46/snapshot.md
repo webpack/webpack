@@ -25,3 +25,10 @@ export default from ?? 42;
 ```
 export default from??42;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default from ?? 42;
+
+```

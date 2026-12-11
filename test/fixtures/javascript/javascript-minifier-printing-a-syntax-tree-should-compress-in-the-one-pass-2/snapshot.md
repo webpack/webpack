@@ -88,3 +88,9 @@ if(a){if(b)c()}else d();if(a){for(;;)if(b)c()}else d();if(a){if(b)c();else e()}e
 ```
 if(a){if(b)c()}else d();if(a){for(;;)if(b)c()}else d();a?b?c():e():d();if(a){e:if(b)for(;;)break e}else d();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) { if (b) c(); } else d(); if (a) { for (;;) if (b) c(); } else d(); if (a) { if (b) c(); else e(); } else d(); if (a) { l: if (b) for (;;) break l; } else d();
+```

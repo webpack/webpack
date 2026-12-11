@@ -29,3 +29,13 @@ s {
 ```
 s{p:v}@test;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+s {
+    p:v
+}
+
+@test;
+```

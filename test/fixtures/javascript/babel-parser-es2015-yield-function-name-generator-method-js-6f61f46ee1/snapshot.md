@@ -30,3 +30,11 @@ class A {
 ```
 class A{*yield(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  *yield() {}
+}
+```

@@ -158,3 +158,14 @@ async function a(f){var v=g();let n=await h();f(v,n)}function b(f){var v=g();let
 ```
 async function a(n){n(g(),await h())}function b(n){n(g(),h(),k())}function c(n){var f=g();n(h(),f)}function d(n){let f=g();n(f,h(),f)}function e(n){var f=g();n(f,h(),void 0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function a(f) { var v = g(); let n = await h(); f(v, n) }
+function b(f) { var v = g(); let n = h(); let z = k(); f(v, n, z) }
+function c(f) { var v = g(); let n = h(); f(n, v) }
+function d(f) { let v = g(); let n = h(); f(v, n, v) }
+function e(f) { var v = g(); let n = h(), m; f(v, n, m) }
+
+```

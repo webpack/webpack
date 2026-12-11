@@ -31,3 +31,9 @@ a {
 ```
 a{flex-flow:wrap row balance}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-flow:wrap row balance}
+```

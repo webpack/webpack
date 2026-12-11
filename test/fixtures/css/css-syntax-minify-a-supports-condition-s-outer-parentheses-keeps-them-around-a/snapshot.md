@@ -35,3 +35,9 @@ Stylesheet[0,34]
 ```
 @supports((display:grid){a{b:c}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((display:grid) {a{b:c}}
+```

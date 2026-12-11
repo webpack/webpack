@@ -39,3 +39,9 @@ Stylesheet[0,30]
 ```
 .foo,a:not(a = b){foo:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo, a:not(a = b) { foo: 1; }
+```

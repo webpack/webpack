@@ -38,3 +38,9 @@ Stylesheet[0,68]
 ```
 @import url(a.css) tv,projection;@import "a.css" projection,tv;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url('a.css') tv, projection; @import 'a.css' projection, tv;
+```

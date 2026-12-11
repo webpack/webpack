@@ -39,3 +39,10 @@ while(false){var x=1}x;
 ```
 var x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while(false){var x=1}x
+
+```

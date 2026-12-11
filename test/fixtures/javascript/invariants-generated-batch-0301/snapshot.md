@@ -37,3 +37,12 @@ export default m301 + 11;
 ```
 const n301=301;const m301=n301*5;export default m301+11;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n301 = 301;
+const m301 = n301 * 5;
+export default m301 + 11;
+
+```

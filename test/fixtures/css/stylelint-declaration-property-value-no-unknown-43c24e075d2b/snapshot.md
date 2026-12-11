@@ -28,3 +28,9 @@ a {
 ```
 a{word-break:auto-phrase}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { word-break: auto-phrase; }
+```

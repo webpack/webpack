@@ -26,3 +26,9 @@ warning[0,19]:expected-doctype-but-got-start-tag warning[19,19]:expected-closing
 ```
 <a href="?x&amp=y"></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href="?x&amp=y">
+```

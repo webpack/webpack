@@ -38,3 +38,9 @@ Stylesheet[0,59]
 ```
 @keyframes foo{}a{animation:linear foo 2s backwards}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {} a { animation: linear foo 2s backwards; }
+```

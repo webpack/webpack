@@ -29,3 +29,10 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[10,25]:unexpected-doctyp
 
 keep</pre></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><pre><!DOCTYPE html>
+keep</pre></div>
+```

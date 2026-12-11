@@ -34,3 +34,9 @@ a {
 ```
 a{transition-timing-function:ease-in}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition-timing-function:cubic-bezier(.42,0,1,1)}
+```

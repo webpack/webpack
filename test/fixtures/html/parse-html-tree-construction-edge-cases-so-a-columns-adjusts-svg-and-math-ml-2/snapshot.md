@@ -32,3 +32,9 @@ warning[0,24]:expected-doctype-but-got-start-tag warning[24,24]:expected-closing
 ```
 <math definitionurl=u></math>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<math definitionurl="u">
+```

@@ -86,3 +86,10 @@ function f(){return a+b}function g(){throw Error()}h(/*! a */x,y);
 ```
 function f(){return a+b}function g(){throw Error()}h(/*! a */x,y);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return ( // c
+ a + b ) } function g() { throw /*x*/ new Error() } h(/*! a */ x, /* b */ y)
+```

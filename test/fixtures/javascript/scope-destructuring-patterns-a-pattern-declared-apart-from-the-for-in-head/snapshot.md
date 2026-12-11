@@ -46,3 +46,9 @@ Program[0,63] sourceType="module"
 ```
 (function(){var a,b,c;for([a,b,c=d]in array);})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { var a, b, c; for ([a, b, c = d] in array); }());
+```

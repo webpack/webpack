@@ -40,3 +40,9 @@ Stylesheet[0,75]
 ```
 .foo{background:-o-linear-gradient(bottom,#fff,#000),url(foo.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { background: -o-linear-gradient(bottom, #fff, #000 ), url(foo.png); }
+```

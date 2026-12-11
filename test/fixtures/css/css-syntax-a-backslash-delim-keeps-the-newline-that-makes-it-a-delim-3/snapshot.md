@@ -41,3 +41,10 @@ a[x=y/**/\
 a[x=y \
 ]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[x=y\
+]{color:red}
+```

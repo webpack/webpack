@@ -28,3 +28,9 @@ a {
 ```
 a{text-wrap:foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-wrap: foo; }
+```

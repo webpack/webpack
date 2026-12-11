@@ -60,3 +60,16 @@ function g(c){if(c)return(()=>{})(a());return(()=>{})(b())}function k(){return((
 ```
 function g(c){return c?void a():void b()}function k(){a()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(c) {
+	if (c) return (() => {})(a());
+	return (() => {})(b());
+}
+function k() {
+	return (() => {})(a());
+}
+
+```

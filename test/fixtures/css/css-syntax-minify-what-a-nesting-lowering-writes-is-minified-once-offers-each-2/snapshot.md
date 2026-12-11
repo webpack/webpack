@@ -55,3 +55,9 @@ a{width:1px}.mid{color:teal}a{height:2px}a .x{color:red}
 ```
 a{width:1px}.mid{color:teal}a{height:2px}a .x{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:1px}.mid{color:teal}a{height:2px}a .x{color:red}
+```

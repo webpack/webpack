@@ -31,3 +31,9 @@ a {
 ```
 a{x:70.71067812px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(cos(50grad)*100px)}
+```

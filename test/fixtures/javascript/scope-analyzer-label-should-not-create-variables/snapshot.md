@@ -34,3 +34,9 @@ function bar() {
 ```
 function bar(){q:for(;;){break q}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function bar() { q: for(;;) { break q; } }
+```

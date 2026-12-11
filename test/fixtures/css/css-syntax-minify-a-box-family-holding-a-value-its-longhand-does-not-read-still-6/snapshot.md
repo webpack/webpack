@@ -43,3 +43,9 @@ a {
 ```
 a{border-color:color(display-p3 1 0 0)red red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-top-color:color(display-p3 1 0 0);border-right-color:red;border-bottom-color:red;border-left-color:red}
+```

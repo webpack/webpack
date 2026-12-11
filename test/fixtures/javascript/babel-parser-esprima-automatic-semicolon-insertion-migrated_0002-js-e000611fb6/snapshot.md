@@ -18,3 +18,10 @@ Program[0,21] sourceType="module"
 ```
 var x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x /* comment */;
+
+```

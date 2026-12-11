@@ -25,3 +25,10 @@ Program[0,17] sourceType="module"
 ```
 (class eval{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class eval {});
+
+```

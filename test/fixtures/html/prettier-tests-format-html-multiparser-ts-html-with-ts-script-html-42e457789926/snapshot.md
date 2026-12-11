@@ -66,3 +66,29 @@ Document[0,264]
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script lang="ts">
+    type X = { [
+        K in keyof Y
+    ]: Partial < K >  } ;
+
+    class   Foo< T >{
+
+        constructor ( private foo: keyof Apple ){
+
+
+        }
+    }
+    </script>
+</head>
+<body></body>
+</html>
+
+
+```

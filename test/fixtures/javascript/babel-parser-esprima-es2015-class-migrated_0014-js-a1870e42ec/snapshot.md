@@ -35,3 +35,10 @@ class A {
 ```
 class A{static[a](){}static[b](){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {static[a](){}; static[b](){}}
+
+```

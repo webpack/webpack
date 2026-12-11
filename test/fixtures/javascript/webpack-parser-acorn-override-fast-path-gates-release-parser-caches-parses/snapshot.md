@@ -39,3 +39,9 @@ export function repeatedName(repeatedParameter) {
 ```
 const value=123;export function repeatedName(repeatedParameter){return repeatedParameter+value+.5}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const value = 123; export function repeatedName(repeatedParameter) { return repeatedParameter + value + 0.5; }
+```

@@ -52,3 +52,9 @@ Stylesheet[0,55]
 ```
 .a{color:red}@keyframes k{0%{opacity:0}}.c{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red}@keyframes k{from{opacity:0}}.c{color:red}
+```

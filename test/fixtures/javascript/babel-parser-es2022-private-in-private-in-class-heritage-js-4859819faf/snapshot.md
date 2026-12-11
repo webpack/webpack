@@ -43,3 +43,15 @@ class Foo {
 ```
 class Foo{#x=1;test(){class X extends(#x in{}){}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  #x = 1;
+  test() {
+    class X extends (#x in {}) {};
+  }
+}
+
+```

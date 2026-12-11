@@ -36,3 +36,16 @@ Program[0,30] sourceType="module"
 	a
 `;()=>`\n\ta\n`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+() => a`
+	a
+`;
+
+() => `
+	a
+`;
+
+```

@@ -89,3 +89,16 @@ Stylesheet[0,140]
 ```
 .a,.e{top:0}.b{color:blue}.a{color:red}.d{color:red!important}.d{color:red!important;left:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a { top: 0 }
+.b { c\6flor: blue }
+.a { color: red }
+.d { color: red !important }
+.e { top: 0 }
+.d { left: 0 }
+.d { color: red !important }
+
+```

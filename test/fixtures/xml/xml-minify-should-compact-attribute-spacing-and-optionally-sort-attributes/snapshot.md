@@ -46,3 +46,9 @@ Document[0,117]
 ```
 <svg viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg"><path a="2" style="fill:red" z="1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg  xmlns = "http://www.w3.org/2000/svg" viewBox = "0 0 1 1"><path z = "1" style = "fill: #ff0000" a = "2" /></svg>
+```

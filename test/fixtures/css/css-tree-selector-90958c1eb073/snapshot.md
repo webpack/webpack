@@ -33,3 +33,9 @@ a /deep/ b {
 ```
 a /deep/ b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a  /deep/  b{color:red}
+```

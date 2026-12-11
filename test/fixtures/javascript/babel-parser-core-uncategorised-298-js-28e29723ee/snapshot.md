@@ -33,3 +33,9 @@ var hello =
 ```
 var hello=function hi(){sayHi()};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var hello = function hi() { sayHi() };
+```

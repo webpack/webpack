@@ -30,3 +30,10 @@ function* bar() {
 ```
 function*bar(){yield class{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* bar() { yield class {} }
+
+```

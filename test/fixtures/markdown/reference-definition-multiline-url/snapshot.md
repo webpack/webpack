@@ -21,3 +21,13 @@ Root[0,14]
 
 [a]: /u
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[a]
+
+[a]:
+ /u
+
+```

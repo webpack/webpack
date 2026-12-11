@@ -20,3 +20,15 @@ Root[0,152]
 mask-image: image(url(mask.png), skyblue),                          linear-gradient(rgb(0 0 0 / 100%), transparent);
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+
+```css
+
+/* Multiple values */
+mask-image: image(url(mask.png), skyblue),                          linear-gradient(rgb(0 0 0 / 100%), transparent);
+```
+
+````

@@ -38,3 +38,9 @@ a {
 ```
 a{grid-template-columns:repeat(3,1fr);grid-template-rows:auto;grid-template-areas:"left center right"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-template-columns: repeat(3, 1fr); grid-template-rows: auto; grid-template-areas: "left center right"; }
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{color:color(prophoto-rgb .5 .2 .1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color(prophoto-rgb .5 .2 .1)}
+```

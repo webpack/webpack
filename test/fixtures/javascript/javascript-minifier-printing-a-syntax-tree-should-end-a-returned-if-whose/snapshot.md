@@ -76,3 +76,9 @@ function f(a){if(g(a))return 1;else return 1;h()}function g(x){return x}function
 ```
 function f(a){return g(a),1;h()}function g(x){return x}function h(){}console.log(f(0),f(1),f(0));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(g(a))return 1;else return 1;h()}function g(x){return x}function h(){}console.log(f(0,0),f(1,0),f(0,1))
+```

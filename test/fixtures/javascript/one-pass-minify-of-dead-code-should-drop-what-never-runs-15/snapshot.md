@@ -41,3 +41,10 @@ switch(a){case 3:while(x)if(y)z()}
 ```
 if(a===3)for(;x;)y&&z();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case 3: while (x) if (y) z(); }
+
+```

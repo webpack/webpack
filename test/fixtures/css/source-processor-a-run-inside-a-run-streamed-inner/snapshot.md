@@ -69,3 +69,12 @@ ul {
 ```
 ul{gap:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 144006, sha256 be4fe6ca35bad420
+ul { gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap
+…
+ 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; gap : 1px ; }
+```

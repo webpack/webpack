@@ -58,3 +58,9 @@ Stylesheet[0,65]
 ```
 @layer L{.a{color:red}.c{color:blue}}.b{margin:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@\6c ayer L{.a{color:red}}.b{margin:0}@\6c ayer L{.c{color:blue}}
+```

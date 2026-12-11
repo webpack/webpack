@@ -34,3 +34,9 @@ warning[32,47]:unexpected-doctype warning[47,53]:no-end-tag warning[53,54]:unexp
 ```
 <!doctype html>x<table><colgroup></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><table><colgroup><!DOCTYPE html></col>x
+```

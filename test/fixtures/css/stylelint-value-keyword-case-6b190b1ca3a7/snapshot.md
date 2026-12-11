@@ -31,3 +31,9 @@ a {
 ```
 a{display:block!import}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: block !iMpOrT; }
+```

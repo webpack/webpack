@@ -27,3 +27,9 @@ Document[0,13]
 ```
 <a b="" c="" d="" e="" f=""/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a b"c'd[e?f>
+```

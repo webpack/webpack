@@ -45,3 +45,29 @@ const foo5 = value;
 ```
 const foo1=value;const foo2=value;const foo3=value;const foo4=value;const foo5=value;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo1 = /** @type {string} */
+  (value);
+
+const foo2 =
+  /** @type {string} */
+  (value);
+
+const foo3 =
+
+  /** @type {string} */
+  (value);
+
+
+const foo4 =
+  /** @type {string} */(value);
+
+const foo5 =
+  /** @type {string} */ (
+    value
+  );
+
+```

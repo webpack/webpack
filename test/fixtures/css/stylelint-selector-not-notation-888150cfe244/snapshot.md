@@ -41,3 +41,14 @@ Stylesheet[15,91]
 ```
 :not(a, div), :not(a, div), :not(a, div) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+:not(a, div), /* a comment */
+:not(a, div),
+/* a comment */
+:not(a, div)
+{}
+```

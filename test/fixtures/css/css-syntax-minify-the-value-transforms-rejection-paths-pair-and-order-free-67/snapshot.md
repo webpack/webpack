@@ -36,3 +36,9 @@ a{overflow:auto}
 ```
 a{overflow:auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow-x:auto;overflow-y:auto}
+```

@@ -64,3 +64,9 @@ Stylesheet[0,67]
 ```
 @scope([b=c]){d{e:f}}a[b=c]{d:e}@media ([="a"]){a[b=c]{d:e}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope ([b="c"]){d{e:f}}a[b="c"]{d:e}@media ([="a"]){a[b="c"]{d:e}}
+```

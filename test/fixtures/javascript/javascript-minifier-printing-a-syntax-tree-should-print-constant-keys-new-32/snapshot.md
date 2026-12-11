@@ -41,3 +41,9 @@ Program[0,26] sourceType="module"
 ```
 (()=>{"use strict";g()})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{"use strict";g()})()
+```

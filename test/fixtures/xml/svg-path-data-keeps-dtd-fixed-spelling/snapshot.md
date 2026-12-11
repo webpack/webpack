@@ -36,3 +36,13 @@ Document[0,130]
 ```
 <!DOCTYPE svg [<!ATTLIST path d CDATA #FIXED "M0-1l-1-1">]><svg xmlns="http://www.w3.org/2000/svg"><path d="M0-1l-1-1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE svg [<!ATTLIST path d CDATA #FIXED "M0-1l-1-1">]>
+<svg xmlns="http://www.w3.org/2000/svg">
+<path d="M0-1l-1-1"/>
+</svg>
+
+```

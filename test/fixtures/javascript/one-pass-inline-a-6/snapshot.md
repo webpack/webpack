@@ -44,3 +44,12 @@ var a=function(){};a.b;console.log("done");
 ```
 console.log(`done`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = function () {};
+a.b;
+console.log("done");
+
+```

@@ -33,3 +33,9 @@ a {
 ```
 a{p:b b/c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:b b / c}
+```

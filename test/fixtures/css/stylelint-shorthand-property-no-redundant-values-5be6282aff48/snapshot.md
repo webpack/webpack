@@ -31,3 +31,9 @@ a {
 ```
 a{background:url(img.gif),url(img.gif)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url(img.gif), url(img.gif); }
+```

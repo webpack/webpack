@@ -39,3 +39,9 @@ a{width:0;flex:1;all:unset}
 ```
 a{width:0;flex:1;all:unset}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:0;flex:1;all:unset}
+```

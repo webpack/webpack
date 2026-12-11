@@ -35,3 +35,9 @@ a {
 ```
 a{@extends .class;top:15px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{\n @extends .class;\n\r\n top: 15px;}"
+```

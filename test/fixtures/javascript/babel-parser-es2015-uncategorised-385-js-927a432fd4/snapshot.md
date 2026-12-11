@@ -25,3 +25,10 @@ export async function foo() {}
 ```
 export async function foo(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export async function foo() {}
+
+```

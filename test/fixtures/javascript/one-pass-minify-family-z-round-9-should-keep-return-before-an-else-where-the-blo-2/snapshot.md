@@ -42,3 +42,9 @@ function f() {
 ```
 function f(){if(x)return;else z();w();if(q)v()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(x)return;else z();w();if(q)v()}
+```

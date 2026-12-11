@@ -64,3 +64,9 @@ h = { i: i };
 ```
 a?.b.c;({d:1});x={e(){}};function*f(){yield g}a++;h={i:i};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a?.b.c;({d:1});x={e(){}};function*f(){yield g}a++;h={i:i};
+```

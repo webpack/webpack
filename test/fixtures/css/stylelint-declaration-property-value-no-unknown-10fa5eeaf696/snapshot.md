@@ -37,3 +37,9 @@ a {
 ```
 a{background-color:color-mix(in unknown,red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-color: color-mix(in unknown, red, blue); }
+```

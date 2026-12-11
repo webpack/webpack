@@ -34,3 +34,9 @@ do{x()}while(y);
 ```
 do{x()}while(y);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+do x(); while (y)
+```

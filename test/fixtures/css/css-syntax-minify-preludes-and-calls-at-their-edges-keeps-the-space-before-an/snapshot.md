@@ -32,3 +32,9 @@ a {
 ```
 a{content:attr(data-x string )}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:attr( data-x string )}
+```

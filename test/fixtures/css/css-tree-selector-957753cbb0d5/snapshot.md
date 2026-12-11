@@ -32,3 +32,9 @@ Stylesheet[0,37]
 ```
 {color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-child(var(--test)) {}{color:red}
+```

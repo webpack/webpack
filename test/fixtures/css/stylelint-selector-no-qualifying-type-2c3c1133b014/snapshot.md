@@ -20,3 +20,9 @@ Stylesheet[0,15]
 ```
 ::selection {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::selection { }
+```

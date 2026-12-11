@@ -30,3 +30,9 @@ a:first-letter {
 ```
 a:first-letter{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:first-letter { color: pink; }
+```

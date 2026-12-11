@@ -46,3 +46,9 @@ function f(){var b={}.x=1;b,g()}
 ```
 function f(){({}.x=1),g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var b={}.x=1;b,g()}
+```

@@ -29,3 +29,10 @@ function f() {}
 ```
 x=async;function f(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = \u0061sync
+function f() {}
+```

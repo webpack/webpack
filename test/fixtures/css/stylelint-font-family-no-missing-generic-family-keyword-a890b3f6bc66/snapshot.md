@@ -38,3 +38,9 @@ a {
 ```
 a{font:1em Lucida Grande,Arial,custom-font}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: 1em Lucida Grande, Arial, custom-font }
+```

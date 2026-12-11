@@ -26,3 +26,10 @@ start: for (;;) break start;
 ```
 start:for(;;)break start;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+start: for (;;) break start
+
+```

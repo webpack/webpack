@@ -27,3 +27,9 @@ a {
 ```
 a{x:calc()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc()}
+```

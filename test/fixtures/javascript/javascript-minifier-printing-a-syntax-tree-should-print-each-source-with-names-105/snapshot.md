@@ -67,3 +67,9 @@ y;
 ```
 y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+('x'); 'use strict'; y;
+```

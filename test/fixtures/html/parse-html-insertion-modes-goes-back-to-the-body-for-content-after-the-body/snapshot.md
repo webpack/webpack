@@ -25,3 +25,9 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[7,8]:unexpected-char-after
 ```
 x</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</body>x
+```

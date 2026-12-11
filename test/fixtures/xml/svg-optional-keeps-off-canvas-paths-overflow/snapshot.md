@@ -35,3 +35,10 @@ Document[0,109]
 ```
 <svg viewBox="0 0 100 100" overflow="visible" xmlns="http://www.w3.org/2000/svg"><path d="M-90 10h1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg viewBox="0 0 100 100" overflow="visible" xmlns="http://www.w3.org/2000/svg"><path d="M-90 10h1"/></svg>
+
+```

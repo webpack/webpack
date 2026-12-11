@@ -47,3 +47,9 @@ css:"a{color:red}"
 ```
 .a{background:url(data:text/css,a{color:red})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url("data:text/css,a{color:red}")}
+```

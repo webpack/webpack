@@ -87,3 +87,12 @@ console.log({a:1,...void 0},{...null,b:2},{...1},{...void f()},{..."ab"},{c:3,..
 ```
 console.log({a:1},{b:2},{},{...void f()},{...`ab`},{c:3}),out.g=function(undefined){return{...undefined}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log({ a: 1, ...(void 0) }, { ...(null), b: 2 }, { ...(1) }, { ...(void f()) }, { ...("ab") }, { c: 3, ...undefined });
+function g(undefined) { return { ...undefined }; }
+out.g = g;
+
+```

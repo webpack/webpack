@@ -19,3 +19,9 @@ Stylesheet[0,10]
 ```
 :modal {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:modal { }
+```

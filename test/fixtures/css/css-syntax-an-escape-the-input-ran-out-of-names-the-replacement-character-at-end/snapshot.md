@@ -27,3 +27,9 @@ Ident[0,3] value="ab�"
 ```
 error[2,3]:eof-in-escape
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ab\
+```

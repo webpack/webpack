@@ -41,3 +41,9 @@ warning[0,1]:expected-doctype-but-got-chars warning[1,16]:unexpected-doctype
 ```
 Document[0,36] Doctype(html)[1,16] /Doctype Element(html)[0,0] Element(head)[0,0] Element(title)[16,32] Text[23,24] /Text /Element /Element Element(body)[0,0] Element(p)[32,36] Text[35,36] /Text /Element /Element /Element /Document
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+﻿<!DOCTYPE html><title>t</title><p>x
+```

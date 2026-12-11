@@ -52,3 +52,13 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 Document[0,60] Element(html)[0,0] Element(head)[0,0] /Element Element(body)[0,0] Element(p)[0,8] /Element Element(pre)[9,22] /Element Element(p)[22,36] /Element Element(textarea)[37,60] /Element /Element /Element /Document
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a</p>
+<pre>
+x</pre><p> é&amp;</p>b<textarea>
+
+</textarea>
+```

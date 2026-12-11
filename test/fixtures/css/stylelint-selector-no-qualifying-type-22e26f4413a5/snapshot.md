@@ -23,3 +23,9 @@ Stylesheet[0,29]
 ```
 div#thing:nth-child(2n+1) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div#thing:nth-child(2n+1) { }
+```

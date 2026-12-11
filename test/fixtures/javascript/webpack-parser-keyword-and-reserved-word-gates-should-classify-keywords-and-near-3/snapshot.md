@@ -30,3 +30,9 @@ let doX = 2;
 ```
 const instanceofX=1;let doX=2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const instanceofX = 1; let doX = 2;
+```

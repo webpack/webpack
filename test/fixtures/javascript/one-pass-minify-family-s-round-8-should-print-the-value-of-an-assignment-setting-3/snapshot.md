@@ -47,3 +47,9 @@ var o;
 ```
 export function r(){var i;o=i=function(){};return o.name}var o;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function r(){var i;o=i=function(){};return o.name}var o;
+```

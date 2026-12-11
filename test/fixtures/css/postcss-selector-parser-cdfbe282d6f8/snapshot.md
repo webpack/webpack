@@ -36,3 +36,11 @@ Stylesheet[0,35]
 ```
 #one,.two,h1:after{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+	#one,
+	h1:after,
+		.two{color:red}
+```

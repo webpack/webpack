@@ -30,3 +30,9 @@ a {
 ```
 a{-webkit-text-stroke:2px red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-text-stroke: 2px red; }
+```

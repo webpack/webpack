@@ -41,3 +41,9 @@ input::placeholder,textarea::placeholder{color:red}
 ```
 input::-webkit-input-placeholder,textarea::-webkit-input-placeholder{color:red}input::-moz-placeholder,textarea::-moz-placeholder{color:red}input::placeholder,textarea::placeholder{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::placeholder,textarea::placeholder{color:red}
+```

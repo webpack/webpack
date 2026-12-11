@@ -31,3 +31,10 @@ import "./a";
 ```
 function f(){return/"/}import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return /"/; }
+import "./a";
+```

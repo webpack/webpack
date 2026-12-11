@@ -42,3 +42,9 @@ class A {
 ```
 class A{static#a(){}static m(){A.#a()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static #a() {} static m() { A.#a(); } }
+```

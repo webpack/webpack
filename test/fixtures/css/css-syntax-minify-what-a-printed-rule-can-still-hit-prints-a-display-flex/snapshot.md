@@ -36,3 +36,9 @@ a{display:flex!important;display:-webkit-box!important}
 ```
 a{display:flex!important;display:-webkit-box!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:flex!important;display:-webkit-box!important}
+```

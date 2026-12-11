@@ -52,3 +52,9 @@ Stylesheet[0,59]
 ```
 @media (a:1){a{color:red}}@layer x{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (--m){a{color:red}}@layer x{@custom-media --m (a:1)}
+```

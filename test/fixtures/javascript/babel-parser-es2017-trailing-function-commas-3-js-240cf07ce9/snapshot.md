@@ -31,3 +31,9 @@ class Foo {
 ```
 class Foo{bar(a){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo { bar(a,) { } }
+```

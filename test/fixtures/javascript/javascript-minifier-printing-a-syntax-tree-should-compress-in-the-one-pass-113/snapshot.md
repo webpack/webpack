@@ -74,3 +74,9 @@ function f(a){"use strict";1,2;Math.PI;a;"x"+1;a.b;g;3;try{window}catch(e){}}
 ```
 function f(t){"use strict";t.b;g;/*! c */try{window}catch(t){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ "use strict"; 1, 2; Math.PI; a; "x" + 1; a.b; g; /*! c */ 3; try { window } catch (e) {} }
+```

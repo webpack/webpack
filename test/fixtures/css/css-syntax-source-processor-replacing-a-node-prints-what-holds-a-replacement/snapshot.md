@@ -51,3 +51,9 @@ a,b{margin:1px 0 0}
 ```
 Hash[22,26] !replace
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin:0;margin-top:#f00}b{margin:0;margin-top:1px}
+```

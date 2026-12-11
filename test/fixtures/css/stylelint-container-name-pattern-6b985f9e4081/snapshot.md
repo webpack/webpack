@@ -28,3 +28,9 @@ a {
 ```
 a{container-name:bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container-name: bar; }
+```

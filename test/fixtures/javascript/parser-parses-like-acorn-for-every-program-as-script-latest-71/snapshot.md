@@ -30,3 +30,9 @@ async () => {
 ```
 async()=>{for await(x of y){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async () => { for await (x of y) {} }
+```

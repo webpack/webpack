@@ -175,3 +175,42 @@ Stylesheet[0,508]
 ```
 @supports(--element(".minwidth",{"minWidth": 300})){[--self]{background:#adff2f}}@supports({"example": 1}){*{background:red}}@supports("example":1){*{background:red}}@supports(func("example": 1)){*{background:red}}@supports(--var){*{background:red}}@supports([]){*{background:red}}@supports([color: red]){*{background:red}}@supports([[[[[{--func(color:{red})}]]]]]){*{background:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (--element(".minwidth", { "minWidth": 300 })) {
+  [--self] {
+    background: greenyellow;
+  }
+}
+
+@supports ({"example": 1}) {
+  * { background: red; }
+}
+
+@supports (("example": 1)) {
+  * { background: red; }
+}
+
+@supports (func("example": 1)) {
+  * { background: red; }
+}
+
+@supports (--var) {
+  * { background: red; }
+}
+
+@supports ([]) {
+  * { background: red; }
+}
+
+@supports ([color: red]) {
+  * { background: red; }
+}
+
+@supports ([[[[[{ --func(color: { red }) }]]]]]) {
+  * { background: red; }
+}
+
+```

@@ -33,3 +33,11 @@ export * from "./b";
 ```
 import a from"./a";var plain=1;export*from"./b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from './a';
+var plain = 1;
+export * from './b';
+```

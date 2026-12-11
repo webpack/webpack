@@ -38,3 +38,13 @@ class evaluate {}
 ```
 class Eval{}class evaluate{}(class _arguments{});(class argumentz{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Eval {}
+class evaluate {}
+(class _arguments {});
+(class argumentz {});
+
+```

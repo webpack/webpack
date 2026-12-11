@@ -30,3 +30,12 @@ const map = { [age <= 17]: "Too young" };
 ```
 const map={[age<=17]:"Too young"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const map = {
+  [age <= 17] : 'Too young'
+};
+
+```

@@ -45,3 +45,11 @@ Stylesheet[0,118]
 ```
 @custom-media --narrow-window (width<=30em);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --narrow-window (max-width: 30em);
+@media (--narrow-windows) {}
+@media (--narrow-window) and (script) {}
+```

@@ -48,3 +48,9 @@ a{background-image:linear-gradient(#f00a,blue)}
 ```
 a{background-image:linear-gradient(#f00a,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(#f00a,blue)}
+```

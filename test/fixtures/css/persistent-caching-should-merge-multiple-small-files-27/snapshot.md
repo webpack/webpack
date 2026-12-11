@@ -33,3 +33,9 @@ Stylesheet[0,56]
 ```
 .class-25{color:red;background:url(image1.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.class-25 { color: red; background: url('image1.png'); }
+```

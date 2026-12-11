@@ -46,3 +46,12 @@ length 2377, sha256 3880f1d0abf9d74f
 …
 5);@custom-media --m27 (--m26) and (--m26);@custom-media --m28 (--m27) and (--m27);@custom-media --m29 (--m28) and (--m28);@custom-media --m30 (--m29) and (--m29);:--s30{top:0}@media (--m30){a{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 2380, sha256 0cadb9abeb42e89a
+@custom-selector :--s0 .a;@custom-selector :--s1 :--s0 :--s0;@custom-selector :--s2 :--s1 :--s1;@custom-selector :--s3 :--s2 :--s2;@custom-selector :--s4 :--s3 :--s3;@custom-selector :--s5 :--s4 :--s4
+…
+5);@custom-media --m27 (--m26) and (--m26);@custom-media --m28 (--m27) and (--m27);@custom-media --m29 (--m28) and (--m28);@custom-media --m30 (--m29) and (--m29);:--s30{top:0}@media (--m30){a{top:0}}
+```

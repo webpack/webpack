@@ -25,3 +25,9 @@ a {
   &:hover {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:hover {}}
+```

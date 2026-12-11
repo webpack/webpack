@@ -61,3 +61,9 @@ function f(o){return[typeof function(){return undeclaredX}(),delete(()=>o.p)(),(
 ```
 function f(e){return[typeof(0,undeclaredX),(e.p,!0),(0,e.m)()]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o) { return [typeof (function () { return undeclaredX })(), delete (() => o.p)(), ((x) => x.m)(o)()] }
+```

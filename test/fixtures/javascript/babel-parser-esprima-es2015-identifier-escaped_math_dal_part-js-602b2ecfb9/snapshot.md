@@ -18,3 +18,10 @@ Program[0,15] sourceType="module"
 ```
 var _𞸃;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var _\u{1EE03}
+
+```

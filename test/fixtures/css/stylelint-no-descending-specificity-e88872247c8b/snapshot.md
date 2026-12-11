@@ -65,3 +65,27 @@ nav {
 ```
 nav{a{color:green;&:hover{background-color:#ccc}}}aside{a{color:blue;&:hover{text-decoration:underline}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+nav {
+	a {
+		color: green;
+
+		&:hover {
+			background-color: #ccc;
+		}
+	}
+}
+
+aside {
+	a {
+		color: blue;
+
+		&:hover {
+			text-decoration: underline;
+		}
+	}
+}
+```

@@ -26,3 +26,9 @@ export default class extends Base {}
 ```
 export default class extends Base{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default class extends Base {};
+```

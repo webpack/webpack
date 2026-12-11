@@ -30,3 +30,10 @@ const foo = function({ async: bar }) {};
 ```
 const foo=function({async:bar}){};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = function({ async: bar }) {};
+
+```

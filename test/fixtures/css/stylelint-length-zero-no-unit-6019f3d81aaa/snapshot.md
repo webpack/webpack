@@ -28,3 +28,9 @@ a {
 ```
 a{top:.01em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: 0.01em; }
+```

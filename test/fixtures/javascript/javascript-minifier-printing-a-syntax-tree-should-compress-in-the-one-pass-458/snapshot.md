@@ -47,3 +47,9 @@ function f(){switch(g()){case 2:debugger;h();default:}}
 ```
 function f(){g()===2&&h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(g()){case 2:debugger;h();default:}}
+```

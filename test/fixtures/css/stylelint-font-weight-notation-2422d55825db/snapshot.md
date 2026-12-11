@@ -28,3 +28,9 @@ a {
 ```
 a{font-weight:INHERIT}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-weight: INHERIT; }
+```

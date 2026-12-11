@@ -21,3 +21,9 @@ Stylesheet[0,17]
 ```
 a::first-line {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::first-line { }
+```

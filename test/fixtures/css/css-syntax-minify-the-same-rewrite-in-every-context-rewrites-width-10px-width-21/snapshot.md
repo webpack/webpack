@@ -42,3 +42,9 @@ Stylesheet[0,40]
 ```
 @keyframes k{0%{width:calc(var(--w)*2)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{width:calc(var(--w)*2)}}
+```

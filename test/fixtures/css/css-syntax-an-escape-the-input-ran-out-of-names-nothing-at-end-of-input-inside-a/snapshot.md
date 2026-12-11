@@ -27,3 +27,9 @@ String[0,5] value="ab\"" value[1,5]
 ```
 error[5,5]:eof-in-string
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"ab\"
+```

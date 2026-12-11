@@ -19,3 +19,10 @@ Root[0,35]
 ```
 [1][Test Text](http://example.com)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[1][Test Text](http://example.com)
+
+```

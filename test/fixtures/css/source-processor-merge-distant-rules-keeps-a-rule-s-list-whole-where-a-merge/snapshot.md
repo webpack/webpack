@@ -77,3 +77,9 @@ Stylesheet[0,137]
 ```
 .z{margin:2px 3px;display:block;top:2px}.z,h2.y{all:unset;border:1px solid red}span{border-top-color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.z{top:2px;display:block;margin:2px 3px}.z{all:unset;border:1px solid red}span{border-top-color:blue}h2.y{all:unset;border:1px solid red}
+```

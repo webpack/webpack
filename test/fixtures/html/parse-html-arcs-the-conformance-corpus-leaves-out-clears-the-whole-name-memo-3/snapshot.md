@@ -34,3 +34,12 @@ length 265216, sha256 a0b5f1b60928d69b
 …
 zzzzzzzzzzzzzzz></zzzzzzzzzzzzzzzz></zzzzzzzzzzzzzzz></zzzzzzzzzzzzzz></zzzzzzzzzzzzz></zzzzzzzzzzzz></zzzzzzzzzzz></zzzzzzzzzz></zzzzzzzzz></zzzzzzzz></zzzzzzz></zzzzzz></zzzzz></zzzz></zzz></zz></z>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 132352, sha256 0ed2c1c8cdf1b8da
+<z><zz><zzz><zzzz><zzzzz><zzzzzz><zzzzzzz><zzzzzzzz><zzzzzzzzz><zzzzzzzzzz><zzzzzzzzzzz><zzzzzzzzzzzz><zzzzzzzzzzzzz><zzzzzzzzzzzzzz><zzzzzzzzzzzzzzz><zzzzzzzzzzzzzzzz><zzzzzzzzzzzzzzzzz><zzzzzzzzzzzz
+…
+zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz>
+```

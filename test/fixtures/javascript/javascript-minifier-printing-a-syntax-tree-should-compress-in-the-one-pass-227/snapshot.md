@@ -86,3 +86,9 @@ function f(o,p){if(typeof o=="object"&&o!==null)g();return[typeof o==="object"&&
 ```
 function f(o,t){return"object"==typeof o&&o&&g(),["object"==typeof o&&!!o,"object"!=typeof o||!o,"object"==typeof o&&t!==null,"function"==typeof o&&o!==null]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,p){if(typeof o=="object"&&o!==null)g();return[typeof o==="object"&&null!=o,typeof o!="object"||o===null,typeof o=="object"&&p!==null,typeof o=="function"&&o!==null]}
+```

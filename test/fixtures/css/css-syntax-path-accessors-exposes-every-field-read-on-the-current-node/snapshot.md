@@ -78,3 +78,9 @@ Stylesheet[0,126]
 ["Declaration",["flag",[1],false]]
 ["SimpleBlock",["value",[],"["]]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen { .a { co\6cor: red !important; background: url(x.png) var(--v, calc(1 + 2)); } } /* note */ .b { grid: [x] 1; }
+```

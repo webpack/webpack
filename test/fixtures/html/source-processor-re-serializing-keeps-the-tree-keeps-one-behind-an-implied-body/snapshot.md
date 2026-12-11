@@ -32,3 +32,9 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[15,29]:unexpected-start-ta
 ```
 <body class=b></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</body><!--x--><body class=b>
+```

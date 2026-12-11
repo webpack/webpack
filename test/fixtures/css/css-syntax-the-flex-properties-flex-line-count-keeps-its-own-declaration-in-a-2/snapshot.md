@@ -39,3 +39,9 @@ a{flex-flow:column wrap;flex-line-count:2}
 ```
 a{flex-flow:column wrap;flex-line-count:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-direction:column;flex-wrap:wrap;flex-line-count:2}
+```

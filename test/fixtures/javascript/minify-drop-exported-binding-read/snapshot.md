@@ -44,3 +44,12 @@ export const make=()=>"made";make;console.log(make());
 ```
 export const make=()=>"made";console.log(make());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const make = () => "made";
+make;
+console.log(make());
+
+```

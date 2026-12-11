@@ -44,3 +44,10 @@ a {
 a{--x:"abc
 ;color:red}b{c:d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:"abc
+;color:red} b{c:d}
+```

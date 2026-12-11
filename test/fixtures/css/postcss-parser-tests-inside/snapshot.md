@@ -30,3 +30,10 @@ a {
 ```
 a{@import "a.css"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @import "a.css" }
+
+```

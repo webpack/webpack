@@ -53,3 +53,9 @@ function f(){try{g()}catch{h()}}
 ```
 function f(){try{g()}catch(c){h()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){try{g()}catch(r){h()}}
+```

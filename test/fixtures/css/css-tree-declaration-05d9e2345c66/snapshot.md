@@ -28,3 +28,9 @@ a {
 ```
 a{property:!ie}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{property:!ie}
+```

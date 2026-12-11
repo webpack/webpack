@@ -34,3 +34,9 @@ Stylesheet[0,124]
 ```
 @test x,y x(1+/**/2){p:v}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@test/*test*/x/*test*/,/*test*/y/*test*/ x(/*test*/1/*test*/+/*test*/2/*test*/)/*test*/{/*test*/p/*test*/:/*test*/v/*test*/}
+```

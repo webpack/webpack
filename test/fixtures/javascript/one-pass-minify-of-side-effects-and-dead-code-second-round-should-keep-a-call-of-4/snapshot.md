@@ -63,3 +63,9 @@ globalThis.Object.keys=function(){console.log("r");return["z"]};console.log(Obje
 ```
 globalThis.Object.keys=function(){console.log("r");return["z"]},console.log(Object.keys({a:1}));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.Object.keys=function(){console.log("r");return["z"]};console.log(Object.keys({a:1}))
+```

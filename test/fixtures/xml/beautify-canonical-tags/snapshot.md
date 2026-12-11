@@ -75,3 +75,17 @@ second"
   <plain />
 </root>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<root xmlns:code="urn:code">
+  <code:item key="a/" other='b "quoted"'/>
+  <item alpha = "a"  beta = 'b' />
+  <item data-lines="first
+second"/>
+  <plain/>
+  <plain />
+</root>
+
+```

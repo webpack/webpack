@@ -45,3 +45,11 @@ Stylesheet[0,103]
 ```
 @property --foo{syntax:"<length>"}@property --bar{syntax:"<color>"}a{--bar:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: "<length>"; }
+@property --bar { syntax: "<color>"; }
+a { --bar: var(--foo); }
+```

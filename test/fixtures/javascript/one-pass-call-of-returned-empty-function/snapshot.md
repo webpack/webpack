@@ -140,3 +140,33 @@ console.log(void 0),console.log(void 0,(async()=>{})()instanceof Promise);var la
 ```
 var a,c,later;console.log(function(){if(a)return b;if(c)return d}()),console.log(void 0,(async()=>{})()instanceof Promise),console.log((later=function(){})(),typeof later);function keep(){var f;return[(f=function(){})(),typeof f]}console.log(keep());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a, c;
+console.log(
+	(function () {
+		return function () {
+			if (a) return b;
+			if (c) return d;
+		};
+	})()()
+);
+console.log(
+	(function () {
+		return () => {};
+	})()(),
+	(function () {
+		return async () => {};
+	})()() instanceof Promise
+);
+var later;
+console.log((later = function () {})(), typeof later);
+function keep() {
+	var f;
+	return [(f = function () {})(), typeof f];
+}
+console.log(keep());
+
+```

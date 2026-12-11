@@ -41,3 +41,9 @@ g((name = a.x) == null ? void 0 : name.y);
 ```
 var name;g((name=a.x)==null?void 0:name.y);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var name;g((name=a.x)==null?void 0:name.y);
+```

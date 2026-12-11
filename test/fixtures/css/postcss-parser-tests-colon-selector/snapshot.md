@@ -19,3 +19,10 @@ Stylesheet[0,15]
 ```
 :fullscreen {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:fullscreen {}
+
+```

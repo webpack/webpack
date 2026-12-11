@@ -29,3 +29,9 @@ a {
 ```
 a{overflow:hidden}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow:hidden hidden}
+```

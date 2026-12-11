@@ -38,3 +38,9 @@ import.meta;
 ```
 export const{f,g:[h]}=i;import.meta;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const { f, g: [h] } = i; import.meta;
+```

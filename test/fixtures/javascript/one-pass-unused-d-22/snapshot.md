@@ -35,3 +35,10 @@ export default 1?function(){}.x:null;
 ```
 export default 1?function(){}.x:null;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (1 ? (function () {}).x : null);
+
+```

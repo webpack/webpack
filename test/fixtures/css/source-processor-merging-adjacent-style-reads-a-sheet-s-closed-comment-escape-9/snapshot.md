@@ -27,3 +27,9 @@ Ident[0,2] value="a�"
 ```
 error[1,2]:eof-in-escape
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a\
+```

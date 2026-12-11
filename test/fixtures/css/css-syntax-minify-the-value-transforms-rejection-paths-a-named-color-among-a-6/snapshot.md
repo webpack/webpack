@@ -30,3 +30,9 @@ a {
 ```
 a{--x:linear-gradient(black,white)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:linear-gradient(black,white)}
+```

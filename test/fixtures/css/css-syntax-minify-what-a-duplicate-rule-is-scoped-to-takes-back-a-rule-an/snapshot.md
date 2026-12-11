@@ -49,3 +49,9 @@ Stylesheet[0,54]
 ```
 @media print{.b{color:#00f}.a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{.a{color:red}.b{color:#00f}.a{color:red}}
+```

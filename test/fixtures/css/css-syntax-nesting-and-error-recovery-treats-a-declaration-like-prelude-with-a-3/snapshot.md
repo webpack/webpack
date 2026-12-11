@@ -30,3 +30,9 @@ a {
 ```
 a{--custom:{a:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{ --custom: {a:1} }
+```

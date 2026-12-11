@@ -31,3 +31,14 @@ foo {
 ```
 foo{thing:foo;-ms-thing:foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo {
+  /* prettier-ignore */
+  thing:     foo;
+  -ms-thing: foo;
+}
+
+```

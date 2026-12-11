@@ -30,3 +30,9 @@ a {
 ```
 a{x:1s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:max(1s,500ms)}
+```

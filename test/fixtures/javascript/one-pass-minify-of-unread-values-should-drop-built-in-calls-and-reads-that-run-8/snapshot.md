@@ -19,3 +19,9 @@ Program[0,15] sourceType="module"
 ```
 new RegExp(/a/);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new RegExp(/a/)
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{color:#000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsl(0,0%, 0%) }
+```

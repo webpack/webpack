@@ -31,3 +31,9 @@ a {
 ```
 a{x:calc(sin(1%)*1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(sin(1%)*1px)}
+```

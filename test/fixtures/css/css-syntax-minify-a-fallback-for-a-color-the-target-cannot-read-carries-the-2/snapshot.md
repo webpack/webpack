@@ -57,3 +57,9 @@ a{box-shadow:0 0 2px lab(50% 20 30),0 0 4px oklch(.6 .1 90)}
 ```
 a{box-shadow:0 0 2px#a16945,0 0 4px#977d30;box-shadow:0 0 2px lab(50% 20 30),0 0 4px oklch(.6 .1 90)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{box-shadow:0 0 2px lab(50% 20 30),0 0 4px oklch(0.6 0.1 90)}
+```

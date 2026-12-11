@@ -47,3 +47,18 @@ class C {
 ```
 class B{[get];foo(){}}class C{[set];foo(v){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class B {
+  [get];
+  foo() {}
+}
+
+class C {
+  [set];
+  foo(v) {}
+}
+
+```

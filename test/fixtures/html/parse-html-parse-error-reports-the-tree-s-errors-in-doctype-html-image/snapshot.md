@@ -32,3 +32,9 @@ warning[15,22]:unexpected-start-tag-treated-as
 ```
 <!doctype html><img>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><image>
+```

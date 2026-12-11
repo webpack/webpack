@@ -25,3 +25,9 @@ Stylesheet[0,19]
 ```
 #Abc{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"#\\41\r\nbc{color:red}"
+```

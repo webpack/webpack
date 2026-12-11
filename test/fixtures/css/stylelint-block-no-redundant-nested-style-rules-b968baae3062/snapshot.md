@@ -36,3 +36,9 @@ a {
 ```
 a{&:before{content:""}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &::before { content: ""; } }
+```

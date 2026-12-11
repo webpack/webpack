@@ -35,3 +35,9 @@ Stylesheet[0,33]
 ```
 :nth-child(0n+3 of .a){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-child(0n+3 of .a){color:red}
+```

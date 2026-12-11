@@ -28,3 +28,9 @@ a {
 ```
 a{caption-side:block-end}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { caption-side: block-end; }
+```

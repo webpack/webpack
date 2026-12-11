@@ -40,3 +40,9 @@ warning[3,4]:unexpected-right-curly-bracket warning[7,8]:unexpected-right-curly-
 ```
 #{a}{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#{a}#{a}{color:red}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{display:flex}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: FLEX; }
+```

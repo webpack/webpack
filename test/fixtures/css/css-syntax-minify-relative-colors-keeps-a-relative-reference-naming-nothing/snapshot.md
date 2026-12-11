@@ -30,3 +30,9 @@ a {
 ```
 a{color:rgb(from red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from red)}
+```

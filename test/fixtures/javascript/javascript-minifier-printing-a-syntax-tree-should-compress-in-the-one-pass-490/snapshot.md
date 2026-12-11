@@ -42,3 +42,9 @@ x=function f(){return f=1,f};
 ```
 x=function f(){return f=1,f};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=function f(){return(f=1,f)}
+```

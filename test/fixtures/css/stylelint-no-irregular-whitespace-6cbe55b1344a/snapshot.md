@@ -32,3 +32,9 @@ a {
 ```
 a{cursor:url("pointer.cur "),pointer}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { cursor: url("pointer.cur "), pointer; }
+```

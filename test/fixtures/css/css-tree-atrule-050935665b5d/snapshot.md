@@ -50,3 +50,9 @@ Stylesheet[0,79]
 ```
 @-webkit-keyframes pulsate{0%{opacity:.5}50%{opacity:1}to{opacity:.5}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes pulsate {0% {opacity: .5}50% {opacity: 1}100% {opacity: .5}}
+```

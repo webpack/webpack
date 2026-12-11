@@ -32,3 +32,9 @@ warning[0,37]:expected-doctype-but-got-start-tag warning[37,37]:expected-closing
 ```
 <div writingsuggestions=ZzCustomZz></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div writingsuggestions="ZzCustomZz">
+```

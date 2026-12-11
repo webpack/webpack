@@ -28,3 +28,9 @@ a {
 ```
 a{bada:boom?}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{bada: boom? }
+```

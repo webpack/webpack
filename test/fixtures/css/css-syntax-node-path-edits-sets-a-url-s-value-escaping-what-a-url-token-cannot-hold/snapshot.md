@@ -31,3 +31,9 @@ a {
 ```
 a{b:url(u)url(u)url(u)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:url(u) url(u) url(u)}
+```

@@ -37,3 +37,10 @@ Stylesheet[0,61]
 ```
 @property --foo{syntax:"<color>"}a{top:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: "<color>"; }
+a { top: var(--foo); }
+```

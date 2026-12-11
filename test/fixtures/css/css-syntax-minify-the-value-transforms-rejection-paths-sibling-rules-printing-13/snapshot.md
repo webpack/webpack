@@ -35,3 +35,9 @@ Stylesheet[0,25]
 ```
 .b,.sm\:flex{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.sm\:flex{top:0}.b{top:0}
+```

@@ -94,3 +94,16 @@ import{make as e}from"./make";let t=e(1),h=e(2);export function size(e){return{w
 ```
 import{make}from"./make";let width=make(1),height=make(2);export function size(depth){return{width:width,height:height,depth:depth,area:width*height}}export const named={make:make,size:size};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { make } from "./make";
+const width = make(1);
+const height = make(2);
+export function size(depth) {
+	return { width: width, height: height, depth: depth, area: width * height };
+}
+export const named = { make: make, size };
+
+```

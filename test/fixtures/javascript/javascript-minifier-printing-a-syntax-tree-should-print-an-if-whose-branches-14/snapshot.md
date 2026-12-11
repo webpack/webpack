@@ -50,3 +50,9 @@ function f(a,b){if(a){if(g(b))return 2;else return 2}return 3}
 ```
 function f(a,b){if(a)return g(b),2;return 3}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){if(a){if(g(b))return 2;else return 2}return 3}
+```

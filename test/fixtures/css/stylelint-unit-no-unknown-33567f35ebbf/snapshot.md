@@ -36,3 +36,9 @@ a {
 ```
 a{background-image:image-set("img1x.png" 1pix,"img2x.png" 2x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: image-set('img1x.png' 1pix, 'img2x.png' 2x); }
+```

@@ -30,3 +30,9 @@ Stylesheet[0,38]
 ```
 @page{padding:.5cm;margin:1cm}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { padding: 0.5cm; margin: 1cm; }
+```

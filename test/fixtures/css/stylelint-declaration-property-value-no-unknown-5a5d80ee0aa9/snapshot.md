@@ -34,3 +34,9 @@ a {
 ```
 a{@media screen{top:unknown}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media screen { top: unknown; } }
+```

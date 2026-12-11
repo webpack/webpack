@@ -39,3 +39,9 @@ function f(){for(k in o){continue}}
 ```
 function f(){for(k in o);}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(k in o){continue}}
+```

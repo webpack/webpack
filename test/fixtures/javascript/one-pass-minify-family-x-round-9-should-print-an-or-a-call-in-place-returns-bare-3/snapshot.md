@@ -48,3 +48,9 @@ function f(e) {
 ```
 function f(e){function h(e){return e.a||e.b}return c&&h(e)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(e){function h(e){return e.a||e.b}return c&&h(e)}
+```

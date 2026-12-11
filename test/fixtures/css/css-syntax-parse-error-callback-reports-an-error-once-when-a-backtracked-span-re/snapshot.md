@@ -32,3 +32,10 @@ warning[7,8]:newline-in-string
  {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.x{a:"q
+{}}
+```

@@ -18,3 +18,10 @@ Program[0,24] sourceType="module"
 ```
 let in𝐬𝐭𝐚𝐧𝐜𝐞𝐨𝐟;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let in𝐬𝐭𝐚𝐧𝐜𝐞𝐨𝐟;
+
+```

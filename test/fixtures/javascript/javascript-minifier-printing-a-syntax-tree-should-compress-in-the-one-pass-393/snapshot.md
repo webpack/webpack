@@ -41,3 +41,9 @@ function f(a,b){x(a?a:b)}
 ```
 function f(a,b){x(a||b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){x(a?a:b)}
+```

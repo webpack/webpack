@@ -36,3 +36,9 @@ Stylesheet[0,34]
   & ::v-deep > .bar .baz {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { & ::v-deep > .bar .baz {} }
+```

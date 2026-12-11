@@ -35,3 +35,10 @@ class A {
 ```
 class A{constructor(){}["constructor"](){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {"constructor"(){} ["constructor"](){}}
+
+```

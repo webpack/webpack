@@ -34,3 +34,9 @@ Program[0,50] sourceType="module"
 ```
 (class Derived extends Base{constructor(){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class Derived extends Base { constructor() {} });
+```

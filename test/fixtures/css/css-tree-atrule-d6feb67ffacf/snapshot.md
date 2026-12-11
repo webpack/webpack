@@ -22,3 +22,9 @@ Stylesheet[0,31]
   selector {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style { selector {} }
+```

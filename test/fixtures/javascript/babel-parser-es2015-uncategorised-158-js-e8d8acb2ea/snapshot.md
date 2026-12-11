@@ -33,3 +33,9 @@ Program[0,23] sourceType="module"
 ```
 ({x}={x:10})=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(({x} = {x: 10}) => {})
+```

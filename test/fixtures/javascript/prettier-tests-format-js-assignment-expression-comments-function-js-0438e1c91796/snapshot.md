@@ -110,3 +110,70 @@ let f6 = () => {};
 ```
 f1=(a=b)=>{};f2=(a=b)=>{};f3=(a=b)=>{};f4=()=>{};f5=()=>{};f6=()=>{};let f1=(a=b)=>{};let f2=(a=b)=>{};let f3=(a=b)=>{};let f4=()=>{};let f5=()=>{};let f6=()=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f1 = (
+  a =
+  //comment
+  b
+) => {};
+  
+f2 = (
+  a = //comment
+  b
+) => {};
+  
+f3 = (
+  a =
+  b //comment
+) => {};
+  
+f4 = // Comment
+  () => {};
+
+f5 =
+  
+  // Comment
+  
+ () => {}
+  
+f6 = /* comment */
+  
+  // Comment
+  
+  () => {}
+  
+let f1 = (
+  a =
+  //comment
+  b
+) => {};
+  
+let f2 = (
+  a = //comment
+  b
+) => {};
+  
+let f3 = (
+  a =
+  b //comment
+) => {};
+  
+let f4 = // Comment
+  () => {};
+  
+let f5 =
+  
+  // Comment
+  
+  () => {}
+  
+let f6 = /* comment */
+  
+  // Comment
+  
+  () => {}
+
+```

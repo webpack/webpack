@@ -27,3 +27,9 @@ Program[0,12] sourceType="module"
 ```
 (1+2)*3;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(1 + 2 ) * 3
+```

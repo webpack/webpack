@@ -29,3 +29,10 @@ function* x() {
 ```
 function*x(){yield*/z/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* x() { yield* /z/ }
+
+```

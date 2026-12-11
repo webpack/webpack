@@ -31,3 +31,11 @@ b {
 ```
 b{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b { color: pink;}
+/* stylelint-disable -- Description */
+a {}
+```

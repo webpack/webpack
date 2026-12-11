@@ -33,3 +33,9 @@ d {
 ```
 d{color:red;display:block;top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+d{color:red;top:0;display:block}
+```

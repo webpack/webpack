@@ -32,3 +32,9 @@ a {
 ```
 a{animation:x 2s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s;animation-duration:2s}
+```

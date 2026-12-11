@@ -39,3 +39,9 @@ Array.prototype.join=f;+[];
 ```
 Array.prototype.join=f,+[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype.join=f;+[]
+```

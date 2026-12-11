@@ -17,3 +17,13 @@ Program[0,44] sourceType="module"
 ```
 42;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* multiline
+comment
+should
+be
+ignored */ 42
+```

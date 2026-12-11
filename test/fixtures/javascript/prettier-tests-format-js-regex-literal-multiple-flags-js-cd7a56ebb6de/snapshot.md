@@ -26,3 +26,11 @@ Program[0,16] sourceType="module"
 ```
 /.*/ms;/.*/my;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/.*/ms;
+/.*/my;
+
+```

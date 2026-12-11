@@ -32,3 +32,9 @@ a {
 ```
 a{grid-template:auto/auto;grid-template-rows:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template:auto/auto;grid-template-rows:1px}
+```

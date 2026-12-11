@@ -84,3 +84,9 @@ import.meta;
 ```
 import a,*as b from"c"with{type:"json"};export{a};export*from"d";class E{#f=1;static{super.g?.()}}label:for await(const[h,...i]of j){break label}import.meta;`k${l}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a, * as b from 'c' with { type: 'json' }; export { a }; export * from 'd'; class E { #f = 1; static { super.g?.(); } } label: for await (const [h, ...i] of j) { break label; } import.meta; `k${l}`;
+```

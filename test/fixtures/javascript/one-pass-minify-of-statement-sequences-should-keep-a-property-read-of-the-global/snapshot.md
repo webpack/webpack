@@ -45,3 +45,9 @@ console.log(1);undefined.a;console.log(2);
 ```
 console.log(1),(void 0).a,console.log(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(1);undefined.a;console.log(2)
+```

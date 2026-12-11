@@ -242,3 +242,52 @@ function log(){console.log.apply(console,arguments)}function pair(a){log(a,1);re
 ```
 function log(){console.log.apply(console,arguments)}function pair(a){log(a,1);return[a,1]}console.log(pair(1),pair(2));function declared(a){var d=a;log(d,d)}declared(3),declared(4);function written(a){log("set"),log(a,void 0)}written(6),written(7);function closure(a){log(a,8),log(void 0)}closure(9),closure(10);function evaluated(a){var b,c=11;eval("b = 12"),log(a,c,b)}evaluated(13),evaluated(14);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function log() {
+	console.log.apply(console, arguments);
+}
+function pair(a) {
+	var b,
+		c = 1;
+	log((b, a), c);
+	return [(b, a), c];
+}
+console.log(pair(1), pair(2));
+function declared(a) {
+	var b, c;
+	var d = (b, c, a);
+	log(d, d);
+}
+declared(3);
+declared(4);
+function written(a) {
+	var b, c;
+	b = log("set");
+	log((b, a), c);
+}
+written(6);
+written(7);
+function closure(a) {
+	var b,
+		c = 8;
+	log((b, a), c);
+	function read() {
+		return b;
+	}
+	log(read());
+}
+closure(9);
+closure(10);
+function evaluated(a) {
+	var b,
+		c = 11;
+	eval("b = 12");
+	log((b, a), c, b);
+}
+evaluated(13);
+evaluated(14);
+
+```

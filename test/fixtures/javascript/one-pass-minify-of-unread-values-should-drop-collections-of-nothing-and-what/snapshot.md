@@ -33,3 +33,9 @@ new Set(null), new Map(void 0), new Set(undefined);
 ```
 new Set(null),new Map(void 0),new Set(undefined);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new Set(null),new Map(void 0),new Set(undefined)
+```

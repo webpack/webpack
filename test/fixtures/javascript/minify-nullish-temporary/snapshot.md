@@ -74,3 +74,14 @@ function pick(source){var _a;return(_a=source.value)!==null&&_a!==void 0?_a:"non
 ```
 function pick(source){return source.value??`none`}console.log(pick({value:0}),pick({value:null}),pick({}));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function pick(source) {
+	var _a;
+	return (_a = source.value) !== null && _a !== void 0 ? _a : "none";
+}
+console.log(pick({ value: 0 }), pick({ value: null }), pick({}));
+
+```

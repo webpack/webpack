@@ -33,3 +33,9 @@ Stylesheet[0,38]
 ```
 .b{transform:translate3d(1px,0,2px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.b{transform:translate3d(1px,0px,2px)}
+```

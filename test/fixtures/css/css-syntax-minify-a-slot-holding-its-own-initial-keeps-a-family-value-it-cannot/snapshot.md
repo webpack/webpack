@@ -31,3 +31,9 @@ a {
 ```
 a{list-style:disc none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{list-style:disc outside none}
+```

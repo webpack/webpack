@@ -55,3 +55,10 @@ console.log(Math.abs(-1));
 ```
 Object.defineProperty(Math,"abs",{value:function(){return 99}});console.log(Math.abs(-1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.defineProperty(Math, 'abs', { value: function () { return 99; } }); console.log(Math.abs(-1));
+
+```

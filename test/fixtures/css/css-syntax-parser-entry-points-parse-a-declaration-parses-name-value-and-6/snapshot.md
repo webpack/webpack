@@ -21,3 +21,9 @@ warning[3,4]:unexpected-right-curly-bracket error[5,5]:eof-in-qualified-rule
 ```
 undefined
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a b}c
+```

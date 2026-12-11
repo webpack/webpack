@@ -47,3 +47,9 @@ x;
 ```
 let x;{let x;{let x;x}x}x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let x; { let x; { let x; x; } x; } x;
+```

@@ -21,3 +21,9 @@ Program[0,17] sourceType="module"
 ```
 123..toString(10);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+123..toString(10)
+```

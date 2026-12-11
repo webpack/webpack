@@ -41,3 +41,9 @@ Program[0,27] sourceType="module"
 ```
 f(),g(),h();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[f(),...[g(),[...[h()]]],1]
+```

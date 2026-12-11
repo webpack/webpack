@@ -35,3 +35,9 @@ Stylesheet[0,33]
 ```
 .foo:nth-child(odd){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo:nth-child(2n + 1){color:red}
+```

@@ -32,3 +32,9 @@ p {
 ```
 p{&div{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p{&div{color:red}}
+```

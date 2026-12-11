@@ -28,3 +28,9 @@ typeof x > "u" || x;
 ```
 typeof x>"u"||x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+typeof x>"u"||x
+```

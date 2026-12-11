@@ -313,3 +313,60 @@ function ends(n){console.log("ends",n+1),console.log("after")}function opens(n){
 ```
 function ends(o){console.log("ends",o+1),console.log("after")}function opens(o){console.log("before"),function(o){console.log("opens",o),console.log(o+1)}(o)}function both(o){console.log("before"),function(o){console.log("first",o),console.log("last",o*2)}(o),console.log("after")}function guarded(o){!function(o){var n=o+1;n>2||console.log("small",n)}(o),console.log("after")}function block(o){console.log("before"),console.log("in",o),console.log(o+2),console.log("after")}block(1),block(2),ends(1),ends(2),opens(1),opens(2),both(3),both(4),guarded(1),guarded(5);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function ends(n) {
+	(function (m) {
+		var v = m + 1;
+		console.log("ends", v);
+	})(n);
+	console.log("after");
+}
+function opens(n) {
+	console.log("before");
+	(function (m) {
+		console.log("opens", m);
+		var v = m + 1;
+		console.log(v);
+	})(n);
+}
+function both(n) {
+	console.log("before");
+	(function (m) {
+		console.log("first", m);
+		var v = m * 2;
+		console.log("last", v);
+	})(n);
+	console.log("after");
+}
+function guarded(n) {
+	(function (m) {
+		var v = m + 1;
+		if (v > 2) return;
+		console.log("small", v);
+	})(n);
+	console.log("after");
+}
+function block(n) {
+	console.log("before");
+	{
+		console.log("in", n);
+		var w = n + 2;
+		console.log(w);
+	}
+	console.log("after");
+}
+block(1);
+block(2);
+ends(1);
+ends(2);
+opens(1);
+opens(2);
+both(3);
+both(4);
+guarded(1);
+guarded(5);
+
+```

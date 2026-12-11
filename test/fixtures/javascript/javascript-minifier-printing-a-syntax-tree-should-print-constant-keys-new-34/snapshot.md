@@ -39,3 +39,9 @@ Program[0,17] sourceType="module"
 ```
 (()=>{eval(x)})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{eval(x)})()
+```

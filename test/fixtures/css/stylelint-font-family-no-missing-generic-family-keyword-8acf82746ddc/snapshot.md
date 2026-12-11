@@ -31,3 +31,9 @@ a {
 ```
 a{font-family:Latin Modern Math,math}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Latin Modern Math", math; }
+```

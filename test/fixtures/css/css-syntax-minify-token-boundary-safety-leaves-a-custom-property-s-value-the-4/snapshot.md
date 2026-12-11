@@ -29,3 +29,9 @@ a {
 ```
 a{--x:f(g(x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:f(g(x
+```

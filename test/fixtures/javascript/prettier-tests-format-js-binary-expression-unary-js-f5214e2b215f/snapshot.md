@@ -40,3 +40,13 @@ const anyTestFailures =
 ```
 const anyTestFailures=!(aggregatedResults.numFailedTests===0&&aggregatedResults.numRuntimeErrorTestSuites===0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const anyTestFailures = !(
+  aggregatedResults.numFailedTests === 0 &&
+  aggregatedResults.numRuntimeErrorTestSuites === 0
+);
+
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{p:unset}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:unset}
+```

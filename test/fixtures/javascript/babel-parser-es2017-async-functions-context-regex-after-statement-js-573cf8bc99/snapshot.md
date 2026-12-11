@@ -27,3 +27,10 @@ async function fn() {}
 ```
 async function fn(){}/foo/g;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function fn() {}
+/foo/g
+```

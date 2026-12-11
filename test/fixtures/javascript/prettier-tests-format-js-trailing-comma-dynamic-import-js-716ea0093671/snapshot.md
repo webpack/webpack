@@ -18,3 +18,12 @@ Program[0,94] sourceType="module"
 ```
 import("myreallylongdynamicallyloadedmodulenamemyreallylongdynamicallyloadedmodulename");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(
+  'myreallylongdynamicallyloadedmodulenamemyreallylongdynamicallyloadedmodulename'
+);
+
+```

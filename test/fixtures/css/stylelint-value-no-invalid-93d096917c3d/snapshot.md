@@ -31,3 +31,9 @@ a {
 ```
 a{filter:alpha(opacity=30)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { filter: alpha(opacity=30); }
+```

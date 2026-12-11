@@ -21,3 +21,9 @@ undefined
 ```
 undefined
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+   
+```

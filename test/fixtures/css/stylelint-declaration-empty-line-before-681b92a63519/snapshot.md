@@ -32,3 +32,12 @@ a {
 ```
 a{@extends .class;top:15px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{
+ @extends .class;
+ top: 15px;
+}
+```

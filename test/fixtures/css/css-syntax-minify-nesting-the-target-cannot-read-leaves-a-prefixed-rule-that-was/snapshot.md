@@ -35,3 +35,9 @@ a:fullscreen{top:0}
 ```
 a:-webkit-full-screen{top:0}a:fullscreen{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:fullscreen{top:0}
+```

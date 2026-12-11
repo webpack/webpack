@@ -29,3 +29,10 @@ if (1) (class {}) ? 1 : 2;
 ```
 if(1)(class{})?1:2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (1) (class {}) ? 1 : 2;
+
+```

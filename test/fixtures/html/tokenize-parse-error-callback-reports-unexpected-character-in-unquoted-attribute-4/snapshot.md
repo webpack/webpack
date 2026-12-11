@@ -26,3 +26,9 @@ warning[8,9]:unexpected-character-in-unquoted-attribute-value warning[0,11]:expe
 ```
 <a foo=x=y></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a foo=x=y>
+```

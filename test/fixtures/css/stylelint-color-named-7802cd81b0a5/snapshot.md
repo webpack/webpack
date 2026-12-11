@@ -35,3 +35,9 @@ error[25,25]:eof-in-qualified-rule
 ```
 .a{color:#fff0ff}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a { color: #fff0ffff; };
+```

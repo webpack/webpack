@@ -32,3 +32,9 @@ a {
 ```
 a{@layer{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @layer { color: red; } }
+```

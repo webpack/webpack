@@ -20,3 +20,9 @@ Stylesheet[0,32]
 ```
 a {}@media {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a {}\r\n\r\n/* comment */\r\n@media {}"
+```

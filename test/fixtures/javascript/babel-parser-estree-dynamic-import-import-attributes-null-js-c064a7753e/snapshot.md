@@ -18,3 +18,10 @@ Program[0,18] sourceType="module"
 ```
 import("module");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import("module");
+
+```

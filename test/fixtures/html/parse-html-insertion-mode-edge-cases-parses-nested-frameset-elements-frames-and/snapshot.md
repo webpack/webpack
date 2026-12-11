@@ -43,3 +43,9 @@ warning[0,25]:expected-doctype-but-got-start-tag
 ```
 <frameset cols=50%,50%> <frame src=a><frameset><frame></frameset></frameset><noframes>n</noframes></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset cols='50%,50%'> <!--c--><frame src='a'><frameset><frame></frameset></frameset> <!--d--></html> <!--e--><noframes>n</noframes>
+```

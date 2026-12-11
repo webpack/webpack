@@ -101,3 +101,25 @@ Program[0,224] sourceType="module"
 ```
 `\nMixed tabs and spaces:\n${()=>{a}}\n \t${()=>{a}}\n  \t${()=>{a}}\n   \t${()=>{a}}\n    \t${()=>{a}}\n     \t${()=>{a}}\n      \t${()=>{a}}\n       \t${()=>{a}}\n        \t${()=>{a}}\n\nTabs:\n\t${()=>{a}}\n\t\t${()=>{a}}\n`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`
+Mixed tabs and spaces:
+${() => {a}}
+ 	${() => {a}}
+  	${() => {a}}
+   	${() => {a}}
+    	${() => {a}}
+     	${() => {a}}
+      	${() => {a}}
+       	${() => {a}}
+        	${() => {a}}
+
+Tabs:
+	${() => {a}}
+		${() => {a}}
+`
+
+```

@@ -33,3 +33,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[16,16]:expected-named-cl
 ```
 <option><style>@</style>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<option><style>@
+```

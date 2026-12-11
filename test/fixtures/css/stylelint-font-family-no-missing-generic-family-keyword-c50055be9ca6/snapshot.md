@@ -35,3 +35,9 @@ b {
 ```
 b{font:1em/1.5 Whatever Fanciness,cursive}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b { font: 1em/1.5 "Whatever Fanciness", cursive; }
+```

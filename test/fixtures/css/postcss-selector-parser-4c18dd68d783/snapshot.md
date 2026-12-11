@@ -32,3 +32,9 @@ div:has(a,) {
 ```
 div:has(a,){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div:has(a, ){color:red}
+```

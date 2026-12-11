@@ -19,3 +19,9 @@ Program[0,23] sourceType="module"
 ```
 class A extends(null){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends null {}
+```

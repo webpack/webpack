@@ -30,3 +30,9 @@ a {
 ```
 a{p:url("p (1).png")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:url(  'p (1).png'  )}
+```

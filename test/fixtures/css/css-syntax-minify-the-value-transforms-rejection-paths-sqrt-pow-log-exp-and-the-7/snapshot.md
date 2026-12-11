@@ -28,3 +28,9 @@ a {
 ```
 a{x:atan(.3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:atan(.3)}
+```

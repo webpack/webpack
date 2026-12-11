@@ -26,3 +26,9 @@ Stylesheet[0,32]
 ```
 [type="text"]#id.classname l {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ [type="text"]#id.classname l {}
+```

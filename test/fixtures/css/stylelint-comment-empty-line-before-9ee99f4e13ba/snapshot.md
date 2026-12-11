@@ -31,3 +31,12 @@ a {
 ```
 a{color:pink;top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: pink;
+
+/** comment */
+top: 0; }
+```

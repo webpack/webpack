@@ -31,3 +31,10 @@ import("./foo.json", { assert: { type: "json" } });
 ```
 import("./foo.json",{assert:{type:"json"}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import("./foo.json", { assert: { type: "json" } });
+
+```

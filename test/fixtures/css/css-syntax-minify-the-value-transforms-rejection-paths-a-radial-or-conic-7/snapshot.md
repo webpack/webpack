@@ -30,3 +30,9 @@ a {
 ```
 a{background:radial-gradient(at center)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:radial-gradient(at center)}
+```

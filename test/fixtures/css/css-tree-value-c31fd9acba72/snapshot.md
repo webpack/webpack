@@ -25,3 +25,9 @@ Stylesheet[0,13]
 ```
 "a{p:\"te\\\rst\"}"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{p:\"te\\\rst\"}"
+```

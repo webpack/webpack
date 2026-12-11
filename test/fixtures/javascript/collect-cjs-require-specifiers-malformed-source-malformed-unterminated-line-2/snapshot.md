@@ -17,3 +17,9 @@ Program[0,19] sourceType="module"
 ```
 require;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+require // trailing
+```

@@ -19,3 +19,9 @@ Stylesheet[0,14]
 ```
 [disabled] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[disabled] { }
+```

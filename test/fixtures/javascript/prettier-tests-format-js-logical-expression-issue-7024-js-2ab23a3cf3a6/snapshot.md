@@ -54,3 +54,13 @@ const radioSelectedAttr =
 ```
 const radioSelectedAttr=isAnyValueSelected&&node.getAttribute(radioAttr.toLowerCase())===radioValue||(!isAnyValueSelected&&values[a].default===true||a===0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const radioSelectedAttr =
+  (isAnyValueSelected &&
+    node.getAttribute(radioAttr.toLowerCase()) === radioValue) ||
+  ((!isAnyValueSelected && values[a].default === true) || a === 0);
+
+```

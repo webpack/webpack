@@ -30,3 +30,9 @@ Stylesheet[0,49]
 ```
 ::--webkit-media-controls-play-button{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*::--webkit-media-controls-play-button{color:red}
+```

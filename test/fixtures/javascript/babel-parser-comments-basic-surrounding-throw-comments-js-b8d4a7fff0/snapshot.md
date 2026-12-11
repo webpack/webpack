@@ -28,3 +28,14 @@ function a() {
 ```
 function a(){throw 55}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+    /* before */
+    throw 55;
+    /* after */
+}
+
+```

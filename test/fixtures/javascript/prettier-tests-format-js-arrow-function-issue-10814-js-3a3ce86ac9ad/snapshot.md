@@ -42,3 +42,16 @@ const fastifyLoggerOptions =
 ```
 const fastifyLoggerOptions=async(fastify,{skip2xxHttpLogging=false})=>{const middleware=getMiddleware(skip2xxHttpLogging)};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const fastifyLoggerOptions = async (
+  fastify,
+  { skip2xxHttpLogging = false },
+  // eslint-disable-next-line require-await
+) => {
+  const middleware = getMiddleware(skip2xxHttpLogging);
+};
+
+```

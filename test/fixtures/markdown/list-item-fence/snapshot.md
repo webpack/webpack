@@ -24,3 +24,13 @@ Root[0,27]
 
 after
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+- ```js
+  code
+  ```
+after
+
+````

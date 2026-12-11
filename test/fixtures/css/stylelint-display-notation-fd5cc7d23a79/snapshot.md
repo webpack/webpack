@@ -32,3 +32,9 @@ a {
 ```
 a{display:inline flow root}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: inline flow root; }
+```

@@ -48,3 +48,9 @@ Document[0,11]
 ```
 warning[0,7]:unexpected-start-tag-implies-end-tag
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><tr>
+```

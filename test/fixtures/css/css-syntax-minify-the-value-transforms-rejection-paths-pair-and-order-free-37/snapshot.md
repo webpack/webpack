@@ -33,3 +33,9 @@ a {
 ```
 a{outline:3px dashed red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline-width:3px;outline-style:dashed;outline-color:red}
+```

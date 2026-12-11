@@ -27,3 +27,10 @@ for (using o\u0066 of of) ;
 ```
 for(using o\u0066 of of);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (using o\u0066 of of);
+
+```

@@ -42,3 +42,9 @@ function f(b,c){return[[1,undefined,2]+""]}
 ```
 function f(b,c){return["1,,2"]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[[1,undefined,2]+""]}
+```

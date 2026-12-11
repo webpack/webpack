@@ -26,3 +26,9 @@ Stylesheet[0,25]
   &.class-two {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.class { &.class-two {} }
+```

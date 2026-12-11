@@ -44,3 +44,12 @@ import source a from"a";import defer*as b from"b";import c,{d}from"c";
 ```
 import source a from"a";import defer*as b from"b";import"c";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import source a from 'a';
+import defer * as b from 'b';
+import c, { d } from 'c';
+
+```

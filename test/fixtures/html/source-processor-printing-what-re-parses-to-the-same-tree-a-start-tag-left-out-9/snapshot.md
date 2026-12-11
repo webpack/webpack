@@ -41,3 +41,10 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[0,5]:unexpected-start-ta
 ```
 <body><?pi?><p>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<col>
+</table><?pi?><p>
+```

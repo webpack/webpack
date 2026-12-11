@@ -49,3 +49,9 @@ g(0);
 ```
 function g(a){(function(){if(a??c)return;b()})()}g(0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(a){(function(){if(a??c)return;b()})()}g(0);
+```

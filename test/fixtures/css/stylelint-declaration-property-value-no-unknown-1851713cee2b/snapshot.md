@@ -30,3 +30,9 @@ a {
 ```
 a{text-box-edge:text ex}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-box-edge: text ex; }
+```

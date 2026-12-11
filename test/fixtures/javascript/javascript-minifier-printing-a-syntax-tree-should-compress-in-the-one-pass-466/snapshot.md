@@ -47,3 +47,9 @@ if(p){if(c)switch(d){case 1:x()}}else z();
 ```
 if(p){if(c)if(d===1)x()}else z();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(p){if(c)switch(d){case 1:x()}}else z()
+```

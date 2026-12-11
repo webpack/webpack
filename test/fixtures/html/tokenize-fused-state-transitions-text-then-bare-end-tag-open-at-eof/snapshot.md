@@ -25,3 +25,9 @@ warning[3,3]:eof-before-tag-name warning[0,3]:expected-doctype-but-got-chars
 ```
 a&lt;/
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a</
+```

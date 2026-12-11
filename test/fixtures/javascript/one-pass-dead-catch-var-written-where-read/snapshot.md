@@ -74,3 +74,21 @@ var c=0;var list=[1];(function(){try{}catch(error){var value}switch(0){case valu
 ```
 var c=0,list=[1];!function(){try{}catch(a){var c}c=list[0]}(),console.log(c);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var c = 0;
+var list = [1];
+(function () {
+	try {
+	} catch (error) {
+		var value;
+	}
+	switch (0) {
+		case (value = list[0]):
+	}
+})();
+console.log(c);
+
+```

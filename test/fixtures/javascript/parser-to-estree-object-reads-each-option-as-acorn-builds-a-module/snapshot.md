@@ -43,3 +43,9 @@ e?.f();
 ```
 import a from"b"with{type:"json"};let c=`d\n${a}`;e?.f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"import a from \"b\" with { type: \"json\" };\r\nlet c = `d\n${a}`; e?.f();"
+```

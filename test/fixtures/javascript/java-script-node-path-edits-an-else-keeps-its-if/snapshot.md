@@ -28,3 +28,10 @@ if (a) x(); else e;
 ```
 if(a)x();else e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) x(); else e;
+
+```

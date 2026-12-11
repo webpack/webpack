@@ -29,3 +29,14 @@ Stylesheet[58,196]
 ```
 .foo, .foo, .foo {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-disallowed-list */
+.foo, /* stylelint-disable-next-line selector-disallowed-list */
+.foo,
+/* stylelint-disable-next-line selector-disallowed-list */
+.foo
+{}
+```

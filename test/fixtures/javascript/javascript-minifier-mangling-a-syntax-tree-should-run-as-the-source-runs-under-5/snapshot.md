@@ -82,3 +82,9 @@ result=function(){function r(){try{throw 2}catch(n){var r=n+1}return r}return r(
 ```
 result=function(){function r(){try{throw 2}catch(n){var r=n+1}return r}return r()}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function () { function k() { var longName = 1; try { throw 2 } catch (other) { var inner = other + longName } return inner } return k() })();
+```

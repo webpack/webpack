@@ -36,3 +36,9 @@ a {
 ```
 a{color:gray}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:hsla(from #808080 h s l)}
+```

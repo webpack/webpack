@@ -37,3 +37,9 @@ x=+"a";eval("");
 ```
 x=0/0,eval("");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=+"a";eval("")
+```

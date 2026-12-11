@@ -37,3 +37,9 @@ function f(a, b = () => a) {
 ```
 function f(a,b=()=>a){let a2;return b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b = () => a) { let a2; return b; }
+```

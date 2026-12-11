@@ -21,3 +21,11 @@ Root[0,12]
 > a
 > \> b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+> a
+    > b
+
+```

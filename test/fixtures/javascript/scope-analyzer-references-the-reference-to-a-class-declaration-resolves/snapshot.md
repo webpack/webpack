@@ -30,3 +30,12 @@ let b = new A;
 ```
 class A{}let b=new A;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				class A {}
+				let b = new A();
+			
+```

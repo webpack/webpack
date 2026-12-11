@@ -34,3 +34,9 @@ f&#13;g</p>
 <p>a & b < c > d e
 f&#13;g
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a &amp; b &lt; c &gt; d&nbsp;e&#10;f&#13;g
+```

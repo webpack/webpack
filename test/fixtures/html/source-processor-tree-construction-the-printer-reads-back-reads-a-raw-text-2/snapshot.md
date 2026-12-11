@@ -31,3 +31,9 @@ ab
 ```
 a</style>b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a</style>b
+```

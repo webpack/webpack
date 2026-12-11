@@ -34,3 +34,9 @@ a {
 ```
 a{border-style:solid}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-style: solid solid solid solid; }
+```

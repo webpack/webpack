@@ -48,3 +48,9 @@ x = a ? b : c`d`;
 ```
 x=a?b:import("c");x=a+import("c");x=a?b:c`d`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = a ? b : import('c'); x = a + import('c'); x = a ? b : c`d`;
+```

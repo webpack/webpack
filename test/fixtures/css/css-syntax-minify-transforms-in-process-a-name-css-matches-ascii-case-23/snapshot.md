@@ -27,3 +27,9 @@ a {
 ```
 a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{c\4Flor:red}
+```

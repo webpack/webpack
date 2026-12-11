@@ -30,3 +30,9 @@ a {
 ```
 a{transition:-webkit-transform 2s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: -webkit-transform 2s; }
+```

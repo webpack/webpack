@@ -17,3 +17,9 @@ Program[0,4] sourceType="module"
 ```
 /a/s;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/a/s
+```

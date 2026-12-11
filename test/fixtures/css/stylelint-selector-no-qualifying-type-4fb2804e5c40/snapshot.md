@@ -24,3 +24,9 @@ Stylesheet[0,15]
 ```
 a + ul.list {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a + ul.list { }
+```

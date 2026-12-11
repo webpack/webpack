@@ -36,3 +36,9 @@ import "./a";
 ```
 const s=`${{a:"}"}.a}`;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = `${{ a: "}" }.a}`; import "./a";
+```

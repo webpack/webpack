@@ -44,3 +44,9 @@ Stylesheet[0,38]
 ```
 .a:is(:is(.b,::-ms-expand)){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is(:is(.b,::-ms-expand)){color:red}
+```

@@ -38,3 +38,9 @@ Document[0,12]
 ```
 warning[0,11]:unexpected-frameset-in-frameset-innerhtml warning[11,12]:unexpected-char-in-frameset
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</frameset>x
+```

@@ -56,3 +56,15 @@ Program[0,94] sourceType="module"
 ```
 console.log(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	if (0) {
+		var a = 1;
+	}
+	if (typeof a === "undefined") console.log(1);
+})();
+
+```

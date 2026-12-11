@@ -37,3 +37,12 @@ export default m232 + 0;
 ```
 const n232=232;const m232=n232*2;export default m232+0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n232 = 232;
+const m232 = n232 * 2;
+export default m232 + 0;
+
+```

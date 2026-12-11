@@ -45,3 +45,14 @@ title: "ABC 漢字 🇯🇵"
 
 ## Retrospective
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+title: "ABC 漢字 🇯🇵"
+---
+
+## Retrospective
+
+```

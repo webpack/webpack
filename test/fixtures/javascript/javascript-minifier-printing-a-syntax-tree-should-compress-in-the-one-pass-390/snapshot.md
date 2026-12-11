@@ -43,3 +43,9 @@ function f(o,b){return o.a?o.a:b}
 ```
 function f(o,n){return o.a||n}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,b){return o.a?o.a:b}
+```

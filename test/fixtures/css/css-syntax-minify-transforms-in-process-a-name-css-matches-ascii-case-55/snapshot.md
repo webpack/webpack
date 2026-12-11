@@ -37,3 +37,9 @@ Stylesheet[0,62]
 ```
 @font-feature-values fancy{@styleset{Nice-Name:1}}a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@FONT-FEATURE-VALUES fancy{@STYLESET{Nice-Name:1}}a{COLOR:RED}
+```

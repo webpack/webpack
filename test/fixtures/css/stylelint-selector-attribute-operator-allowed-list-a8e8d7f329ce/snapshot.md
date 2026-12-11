@@ -29,3 +29,9 @@ Stylesheet[0,35]
 ```
 :root{--custom-property-set:{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --custom-property-set: {} }
+```

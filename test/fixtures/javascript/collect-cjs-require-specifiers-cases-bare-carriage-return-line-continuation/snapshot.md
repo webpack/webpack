@@ -19,3 +19,9 @@ Program[0,18] sourceType="module"
 ```
 require("./ab");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"require(\"./a\\\rb\");"
+```

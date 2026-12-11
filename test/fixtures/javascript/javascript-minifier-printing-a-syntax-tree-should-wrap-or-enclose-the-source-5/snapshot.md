@@ -25,3 +25,9 @@ foo();
 ```
 (function(){foo()})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"#!/usr/bin/env node\r\nfoo();"
+```

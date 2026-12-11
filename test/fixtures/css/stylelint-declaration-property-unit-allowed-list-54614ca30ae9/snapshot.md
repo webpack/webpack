@@ -32,3 +32,9 @@ a {
 ```
 a{-webkit-animation:animation-name.3s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation: animation-name 300ms ease; }
+```

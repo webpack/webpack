@@ -54,3 +54,9 @@ class A{#ahri=1;get v(){return this.#ahri}#b=2;#café=3}
 ```
 Program[0,77](body=[ClassDeclaration[0,77](id=Identifier[6,7](name="A") superClass=null body=ClassBody[8,77](body=[PropertyDefinition[10,20](static=false computed=false key=PrivateIdentifier[10,15](name="ahri") value=Literal[18,19](value=1 raw="1")),MethodDefinition[21,51](static=false computed=false key=Identifier[25,26](name="v") kind="get" value=FunctionExpression[26,51](id=null expression=false generator=false async=false params=[] body=BlockStatement[29,51](body=[ReturnStatement[31,49](argument=MemberExpression[38,48](object=ThisExpression[38,42]() property=PrivateIdentifier[43,48](name="ahri") computed=false optional=false))]))),PropertyDefinition[52,64](static=false computed=false key=PrivateIdentifier[52,59](name="b") value=Literal[62,63](value=2 raw="2")),PropertyDefinition[65,75](static=false computed=false key=PrivateIdentifier[65,70](name="café") value=Literal[73,74](value=3 raw="3"))]))] sourceType="script")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { #ahri = 1; get v() { return this.#ahri; } #\u0062 = 2; #café = 3; }
+```

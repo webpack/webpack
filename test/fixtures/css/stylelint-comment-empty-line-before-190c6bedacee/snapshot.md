@@ -31,3 +31,13 @@ a {
 ```
 a{color:pink;top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+color: pink;
+/* string-ignored-comment */
+top: 0;
+}
+```

@@ -39,3 +39,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <table><caption>x</caption><script>a()</script><tr><td>y</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><caption>x</caption><script>a()</script><tr><td>y</table>
+```

@@ -32,3 +32,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[5,11]:unexpected-end-tag
 ```
 <dd>1
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<dd>1</foo>
+```

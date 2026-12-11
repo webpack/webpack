@@ -36,3 +36,9 @@ a {
 ```
 a{font:400 1.2em cursive}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: normal normal 400 1.2em cursive; }
+```

@@ -31,3 +31,9 @@ p {
 ```
 p{color:orange!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { color: pink; color: orange !important; }
+```

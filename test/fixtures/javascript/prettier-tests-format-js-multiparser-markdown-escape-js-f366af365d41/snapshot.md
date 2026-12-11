@@ -54,3 +54,23 @@ markdown`
   - \u1234
 `;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+markdown`
+  const cssString = css\`
+    background-color: \$\{color('base')\}
+  \`;
+`
+
+markdown`
+  - \`
+  - \\\`
+  - \\ a
+  - \\\\
+  - \$
+  - \u1234
+`
+
+```

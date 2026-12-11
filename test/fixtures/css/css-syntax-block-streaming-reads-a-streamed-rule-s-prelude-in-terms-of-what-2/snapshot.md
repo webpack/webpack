@@ -71,3 +71,12 @@ length 57801, sha256 acd7ec0e4685cf7f
 …
 .x2990{top:2991px}& .x2991{top:2992px}& .x2992{top:2993px}& .x2993{top:2994px}& .x2994{top:2995px}& .x2995{top:2996px}& .x2996{top:2997px}& .x2997{top:2998px}& .x2998{top:2999px}& .x2999{top:3000px}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 57801, sha256 acd7ec0e4685cf7f
+@keyframes k{to{& .x0{top:1px}& .x1{top:2px}& .x2{top:3px}& .x3{top:4px}& .x4{top:5px}& .x5{top:6px}& .x6{top:7px}& .x7{top:8px}& .x8{top:9px}& .x9{top:10px}& .x10{top:11px}& .x11{top:12px}& .x12{top:
+…
+.x2990{top:2991px}& .x2991{top:2992px}& .x2992{top:2993px}& .x2993{top:2994px}& .x2994{top:2995px}& .x2995{top:2996px}& .x2996{top:2997px}& .x2997{top:2998px}& .x2998{top:2999px}& .x2999{top:3000px}}}
+```

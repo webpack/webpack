@@ -45,3 +45,15 @@ function* g() {
 ```
 function*g(){a?b:yield()=>{};/=/;a?b:yield;/=/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() {
+  a ? b : yield () => {}
+  /=/;
+  a ? b : yield
+  /=/;
+}
+
+```

@@ -33,3 +33,9 @@ Stylesheet[0,45]
 ```
 .bordered{border-bottom:solid 2px#000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.bordered { border-bottom: solid 2px black; }
+```

@@ -32,3 +32,9 @@ warning[0,32]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing
 ```
 <audio crossorigin=ZzCustomZz></audio>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<audio crossorigin="ZzCustomZz">
+```

@@ -50,3 +50,9 @@ Program[0,25] sourceType="module"
 ```
 {class A{}g(A,A)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{class A{}g(A,A)})()
+```

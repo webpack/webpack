@@ -18,3 +18,9 @@ Document[0,36]
 ```
 <!--c--><![CDATA[<d>]]><!ELEMENT e>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a<!--c--><![CDATA[<d>]]><!ELEMENT e>
+```

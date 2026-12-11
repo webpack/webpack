@@ -29,3 +29,9 @@ Stylesheet[0,34]
 ```
 .foo{overflow-scrolling:auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { overflow-scrolling: auto; }
+```

@@ -34,3 +34,10 @@ var x = { get: get, eval: eval, arguments: arguments };
 ```
 var x={get:get,eval:eval,arguments:arguments};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = ({ get, eval, arguments });
+
+```

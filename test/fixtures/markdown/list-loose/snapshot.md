@@ -33,3 +33,16 @@ Root[0,27]
   
   continued
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- a
+
+- b
+
+- c
+
+  continued
+
+```

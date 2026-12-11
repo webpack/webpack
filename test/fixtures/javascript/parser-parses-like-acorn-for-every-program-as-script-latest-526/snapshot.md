@@ -26,3 +26,9 @@ Program[0,13] sourceType="module"
 ```
 (a,b)=>1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(a, b,) => 1;
+```

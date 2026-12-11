@@ -35,3 +35,9 @@ Stylesheet[0,39]
 ```
 @supports(height:10.5%){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (height:10.50%){a{color:red}}
+```

@@ -50,3 +50,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[49,53]:unexpected-end-ta
 ```
 <p><b class=x><b class=xx><b class=x><b class=x>1</b></b></b></b><p><b class=x><b class=xx><b class=x><b class=x>2</b></b></b></b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><b class=x><b class=xx><b class=x><b class=x>1</p><p>2
+```

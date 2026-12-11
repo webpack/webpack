@@ -20,3 +20,14 @@ Root[0,31]
 }
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```json
+{
+  "foo": "bar"
+}
+```
+
+````

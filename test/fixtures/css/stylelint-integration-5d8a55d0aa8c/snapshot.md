@@ -17,3 +17,9 @@ Stylesheet[33,37]
 ```
 a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line */ a{}
+```

@@ -29,3 +29,9 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <body><style>a{color:red}</style>x<style>b{color:#00f}</style></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><style>a{color:red}</style>x<style>b{color:#00f}</style>
+```

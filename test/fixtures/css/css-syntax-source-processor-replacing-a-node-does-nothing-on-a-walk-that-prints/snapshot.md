@@ -33,3 +33,9 @@ a{color:red}
 ```
 Hash[8,12] !replace
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#f00}
+```

@@ -25,3 +25,11 @@ export {} from ".";
 ```
 export{};export{}from".";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export {};
+export {} from ".";
+
+```

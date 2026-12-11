@@ -38,3 +38,18 @@ foo = foo || { a: a };
 ```
 foo=foo||[a];foo=foo||{a:a};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo = foo || [
+  // comment
+  a,
+]
+
+foo = foo || {
+  // comment
+  a,
+}
+
+```

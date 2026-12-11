@@ -53,3 +53,9 @@ div:<!DOCTYPE:44-90:3/3:5:4:3:false:0:0:0
 comment:1:5:<!--c-->:"":0:0:0:-1:-1:null
 i:2:79,84:true:false
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><template><p>t</p></template><div a=1 b="2" c='3' d>x<!--c--><i></i ></div>
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{animation:animation-name 3s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: animation-name 3s ease; }
+```

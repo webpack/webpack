@@ -435,3 +435,9 @@ String[53,56]
 Whitespace[56,57]
 Delim[57,58]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p: foo 10 10px 50% #fff / "s" : , bar(9 baz #aaa 2px "t" %)
+```

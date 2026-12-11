@@ -38,3 +38,9 @@ import "./b";
 ```
 const a=1;export{a};const s="from";import"./b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = 1; export { a }; const s = "from"; import "./b";
+```

@@ -45,3 +45,9 @@ f=b=>{console.log(1);return b};
 ```
 f=o=>o;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f=b=>{console.log(1);return b}
+```

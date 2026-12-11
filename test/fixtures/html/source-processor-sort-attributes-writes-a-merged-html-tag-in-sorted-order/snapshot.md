@@ -47,3 +47,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[4,22]:non-html-root warn
 ```
 <html a=1 b=2 c=3><p>x<b class=1 id=2></b><table><tr></table></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>x<html c=3 B=2 a=1><table><b id=2 class=1><tr>
+```

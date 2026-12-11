@@ -21,3 +21,10 @@ Program[0,22] sourceType="module"
 ```
 universe(42).galaxies;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+universe(42).galaxies
+
+```

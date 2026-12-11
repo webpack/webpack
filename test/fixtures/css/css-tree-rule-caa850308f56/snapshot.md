@@ -33,3 +33,9 @@ Stylesheet[0,21]
 ```
 .test{@test foo{a:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.test{@test foo{a:1}}
+```

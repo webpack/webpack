@@ -31,3 +31,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[15,15]:expected-closing-
 ```
 <body><section></section></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><SECTION>
+```

@@ -31,3 +31,9 @@ Stylesheet[0,64]
 ```
 @font-face{font-family:foo;src:url(/path/to/foo.ttf)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-family: 'foo'; src: url('/path/to/foo.ttf'); }
+```

@@ -32,3 +32,12 @@ function f() {
 ```
 function f(){let x=new.target}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+    let x = new.target;
+}
+
+```

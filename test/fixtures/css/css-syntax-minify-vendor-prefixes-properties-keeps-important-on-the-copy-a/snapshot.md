@@ -33,3 +33,9 @@ a{align-items:center!important}
 ```
 a{-ms-flex-align:center!important;align-items:center!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{align-items:center!important}
+```

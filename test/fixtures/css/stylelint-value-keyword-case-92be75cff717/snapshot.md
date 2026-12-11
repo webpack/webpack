@@ -30,3 +30,9 @@ a {
 ```
 a{grid-column:span somegridarea}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-column: span somegridarea; }
+```

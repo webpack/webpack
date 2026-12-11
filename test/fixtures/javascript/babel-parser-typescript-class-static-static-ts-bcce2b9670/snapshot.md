@@ -33,3 +33,15 @@ class C {
 ```
 class C{static static;static a(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  static
+  static
+  static
+  a() {}
+}
+
+```

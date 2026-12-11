@@ -27,3 +27,10 @@ if (true) that(); else ;
 ```
 if(true)that();else;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (true) that(); else;
+
+```

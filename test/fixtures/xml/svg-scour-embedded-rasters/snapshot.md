@@ -66,3 +66,15 @@ length 1096, sha256 3feee685d89b60fd
 AAAAAAAAAAAAAACv/EABoQAAEFAQAAAAAAAAAAAAAAAAgABQc3d7j/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/u2aj5z1Fqp7oN4rxx2kn5cPuhV6LkzG7qOyYL2r/9k="/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 1136, sha256 fd4fab4ccdc86014
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink= "http://www.w3.org/1999/xlink" width="170" height="210">
+  <text x="10" y="20">Three different formats</text
+…
+AAAAAAAAAAAAAACv/EABoQAAEFAQAAAAAAAAAAAAAAAAgABQc3d7j/xAAVAQEBAAAAAAAAAAAAAAAAAAAHCv/EABwRAAEDBQAAAAAAAAAAAAAAAAgAB7gJODl2eP/aAAwDAQACEQMRAD8AMeaF/u2aj5z1Fqp7oN4rxx2kn5cPuhV6LkzG7qOyYL2r/9k="/>
+</svg>
+```

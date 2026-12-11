@@ -76,3 +76,12 @@ yer b {
 ```
 @layer a{.a10,.a7,.a8,.a9{color:red}.x{top:0}.c1,.c2,.c3{color:red}.c1,.c2{color:blue}}@layer b{.b10,.b7,.b8,.b9{color:red}.b9,.d1,.d2,.d3{top:0}}@layer c{.y{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 442, sha256 ba0847cd2e778da8
+@layer a{.a10{color:red}}@layer b{.b10{color:red}}@layer a{.a9{color:red}}@layer b{.b9{color:red}}@layer a{.a8{color:red}}@layer b{.b8{color:red}}@layer a{.a7{color:red}}@layer b{.b7{color:red}}@layer
+…
+b9{top:0}}@layer a{.c3{color:red}}@layer b{.d3{top:0}}@layer a{.c2{color:red}}@layer b{.d2{top:0}}@layer a{.c1{color:red}}@layer b{.d1{top:0}}@layer a{.c1,.c2{color:blue}}@layer c{}@layer c{.y{top:0}}
+```

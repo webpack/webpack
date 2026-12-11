@@ -66,3 +66,9 @@ warning[0,9]:expected-doctype-but-got-start-tag
 ```
 <section>a<div></div>b</section><section>b</section><section>a</section><section>a<p>b</section><section>a<div></div> b</section><section>a<div></div>b</section><section>ab</section>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<section>a<div></div>b</section><section><div></div>b</section><section>a<div></div></section><section>a<div></div><p>b</section><section>a<!--c--><div></div> b</section><section>a<style></style><div></div><script></script>b</section><section>a<span></span>b</section>
+```

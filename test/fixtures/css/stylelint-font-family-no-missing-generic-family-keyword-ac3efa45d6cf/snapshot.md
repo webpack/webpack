@@ -28,3 +28,9 @@ a {
 ```
 a{font:caption}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: caption; }
+```

@@ -28,3 +28,9 @@ my-type {
 ```
 my-type{--foo:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+my-type { --foo: 1px; }
+```

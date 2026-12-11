@@ -44,3 +44,9 @@ Document[0,155]
  <polygon points="100,-100,100-100,100-100-100,-100-100,200"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<?xml version='1.0' encoding='utf-8'?>\r\n<svg xmlns=\"http://www.w3.org/2000/svg\">\r\n <polygon points=\"100,-100,100-100,100-100-100,-100-100,200\" />\r\n</svg>\r\n"
+```

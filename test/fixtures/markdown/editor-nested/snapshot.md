@@ -17,3 +17,10 @@ Root[0,7]
 ```
 nested
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+nested
+
+```

@@ -30,3 +30,9 @@ a {
 ```
 a{transform:translate(100%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:translate(100%,0%)}
+```

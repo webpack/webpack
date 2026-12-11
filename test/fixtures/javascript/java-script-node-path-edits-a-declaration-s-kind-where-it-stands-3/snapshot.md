@@ -27,3 +27,10 @@ for (var a in b) ;
 ```
 for(var a in b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var a in b);
+
+```

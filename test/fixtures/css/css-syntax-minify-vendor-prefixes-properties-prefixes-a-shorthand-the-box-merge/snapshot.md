@@ -42,3 +42,9 @@ a{border-radius:5px}
 ```
 a{-moz-border-radius:5px;border-radius:5px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-top-left-radius:5px;border-top-right-radius:5px;border-bottom-right-radius:5px;border-bottom-left-radius:5px}
+```

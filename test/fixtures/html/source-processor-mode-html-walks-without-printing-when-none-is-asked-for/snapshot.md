@@ -52,3 +52,12 @@ warning[0,19]:expected-doctype-but-got-start-tag
 </div>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div   class='a'  >
+  <p>x</p>
+</div>
+
+```

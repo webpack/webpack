@@ -23,3 +23,9 @@ Stylesheet[0,22]
 ```
 div[lang~="en-us"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div[lang~="en-us"] { }
+```

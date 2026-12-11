@@ -62,3 +62,9 @@ function f(){function g(a,b){return a}return[g(1,2),g(3,4)];function h(){eval(""
 ```
 function f(){function g(n,t){return n}return[g(1,2),g(3,4)];function h(){eval("")}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){function g(a,b){return a}return[g(1,2),g(3,4)];function h(){eval("")}}
+```

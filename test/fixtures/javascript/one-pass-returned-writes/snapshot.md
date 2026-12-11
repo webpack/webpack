@@ -202,3 +202,48 @@ function set(value){return value()}console.log(set(function(){return"PASS"}));fu
 ```
 function set(value){return value()}console.log(set(function(){return"PASS"}));function zero(){return 0}console.log(zero());var read,outer;function kept(){var a=1;return read=function(){return a},a=2}console.log(kept(),read());function settled(){var a;try{return a="set"}finally{console.log(a)}}console.log(settled());function global(){return outer=4}console.log(global(),outer);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// A `return a=x,a` of a local returns `x`: the write nothing reads goes.
+function set(value) {
+	var a;
+	return (a = value()), a;
+}
+console.log(set(function () {
+	return "PASS";
+}));
+function zero() {
+	let a;
+	return (a = 0), a;
+}
+console.log(zero());
+// A closure reads the name later, so the write stays.
+var read;
+function kept() {
+	var a = 1;
+	read = function () {
+		return a;
+	};
+	return (a = 2), a;
+}
+console.log(kept(), read());
+// A `finally` reads what the `return` set.
+function settled() {
+	var a;
+	try {
+		return (a = "set"), a;
+	} finally {
+		console.log(a);
+	}
+}
+console.log(settled());
+// A global name stays: a getter may read it.
+var outer;
+function global() {
+	return (outer = 4), outer;
+}
+console.log(global(), outer);
+
+```

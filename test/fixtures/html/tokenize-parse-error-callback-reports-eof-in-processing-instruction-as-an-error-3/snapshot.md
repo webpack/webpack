@@ -26,3 +26,9 @@ warning[4,5]:expected-doctype-but-got-chars error[7,7]:eof-in-processing-instruc
 ```
 <?a>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?a>x<?
+```

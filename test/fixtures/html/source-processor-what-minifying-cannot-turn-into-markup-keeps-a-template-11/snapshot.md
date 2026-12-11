@@ -31,3 +31,9 @@ Document[0,73]
 ```
 <!doctype html>&lt;%= a %>&lt;%= b %>c&lt;%= d %><table><tr><td>x</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>&lt;%= a %>&lt;%= b %>c&lt;%= d %><table><tr><td>x</table>
+```

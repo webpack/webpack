@@ -41,3 +41,9 @@ p {
 ```
 p{width:12px;width:12rem}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: calc(10px + 2px); width: calc(10rem + 2rem); }
+```

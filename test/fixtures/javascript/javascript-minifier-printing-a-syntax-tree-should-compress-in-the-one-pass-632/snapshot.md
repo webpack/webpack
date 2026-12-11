@@ -63,3 +63,9 @@ function f(){var a="x"in o;for(;;a++)use(a)}function h(){a="x"in o;for(;;)use()}
 ```
 function f(){for(var n=("x"in o);;n++)use(n)}function h(){a="x"in o;for(;;)use()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a="x"in o;for(;;a++)use(a)}function h(){a="x"in o;for(;;)use()}
+```

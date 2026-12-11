@@ -29,3 +29,12 @@ Stylesheet[0,42]
 ```
 @property --foo{syntax:"<number>"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo {
+  syntax: "<number>";
+}
+
+```

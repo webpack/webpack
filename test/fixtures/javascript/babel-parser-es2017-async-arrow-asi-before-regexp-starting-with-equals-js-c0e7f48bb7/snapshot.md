@@ -33,3 +33,11 @@ x = async () => {};
 ```
 x=async()=>{};/=/g.test(y);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = async () => {}
+/=/g.test(y);
+
+```

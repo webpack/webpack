@@ -68,3 +68,9 @@ function f(n,o){for(;n;0,n--,0)a(),0,b();return[(1,o.m),(1,2,o.m)(),(a(),0,1)]}
 ```
 function f(n,o){for(;n;n--)a(),b();return[o.m,(0,o.m)(),(a(),1)]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(n,o){for(;n;0,n--,0)a(),0,b();return[(1,o.m),(1,2,o.m)(),(a(),0,1)]}
+```

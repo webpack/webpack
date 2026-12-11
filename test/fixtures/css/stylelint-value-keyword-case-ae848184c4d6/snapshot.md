@@ -35,3 +35,9 @@ a {
 ```
 a{font-family:Gill Sans Extrabold,SANS-SERIF}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Gill Sans Extrabold, SANS-SERIF; }
+```

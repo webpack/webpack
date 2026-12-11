@@ -45,3 +45,9 @@ function f(a,c){var b=a+1;return c[b]}
 ```
 function f(a,c){return c[a+1]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,c){var b=a+1;return c[b]}
+```

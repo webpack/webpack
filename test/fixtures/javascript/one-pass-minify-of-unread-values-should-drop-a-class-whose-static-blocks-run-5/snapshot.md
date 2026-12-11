@@ -36,3 +36,9 @@ Program[0,20] sourceType="module"
 ```
 (class{static[/a/]});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{static[/a/]})
+```

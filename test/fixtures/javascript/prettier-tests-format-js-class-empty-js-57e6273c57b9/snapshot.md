@@ -30,3 +30,12 @@ class A4 {
 ```
 class A4{m(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A4 {
+  m() {}
+}
+
+```

@@ -41,3 +41,9 @@ Stylesheet[0,30]
 ```
 .a{color:red;display:block}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{display:block}.a{color:red}
+```

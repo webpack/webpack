@@ -28,3 +28,12 @@ export default ns;
 ```
 import*as ns from"external";export default ns;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      import * as ns from 'external';
+      export default ns;
+    
+```

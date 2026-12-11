@@ -9,3 +9,9 @@ comment[0,25|2,23|0,2]/* end=25
 ```
 Stylesheet[25,25]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*# sourcemap bad-word */
+```

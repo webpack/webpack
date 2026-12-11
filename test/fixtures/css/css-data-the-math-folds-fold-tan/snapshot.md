@@ -31,3 +31,9 @@ a {
 ```
 a{width:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc(tan(45deg)*1px)}
+```

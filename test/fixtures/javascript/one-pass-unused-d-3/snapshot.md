@@ -96,3 +96,13 @@ function f(){let t;return delete(t=o.f)}function g(){let t;return(delete(t=o.f))
 ```
 function f(){return o.f,!0}function g(){return(o.f,!0).x}function h(){return!0}function k(){let t;return[(t=o.f,!0),t]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { let t; return delete (t = o.f); }
+function g() { let t; return (delete (t = o.f)).x; }
+function h() { let t; return delete (t = 1); }
+function k() { let t; return [delete (t = o.f), t]; }
+
+```

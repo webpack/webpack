@@ -15,3 +15,9 @@ Stylesheet[0,19]
 ```
 error[19,19]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.a{){color:red}
+```

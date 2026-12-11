@@ -40,3 +40,9 @@ Stylesheet[0,14]
 ```
 .a{margin:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin:1PX}
+```

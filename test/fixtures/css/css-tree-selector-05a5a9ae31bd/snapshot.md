@@ -28,3 +28,9 @@ Stylesheet[0,22]
 ```
 :first-line{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:first-line{color:red}
+```

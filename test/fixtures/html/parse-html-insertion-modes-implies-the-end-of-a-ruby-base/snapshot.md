@@ -35,3 +35,9 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <ruby>a<rb>b</rb><rb></rb></ruby></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html><ruby>a<rb>b<rb></ruby></html>
+```

@@ -31,3 +31,9 @@ warning[25,25]:eof-in-frameset
 ```
 <!doctype html><frameset></frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><frameset>
+```

@@ -45,3 +45,9 @@ a{color:red}
 ```
 a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}
+```

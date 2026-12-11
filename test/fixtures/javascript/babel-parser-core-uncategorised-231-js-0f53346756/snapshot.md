@@ -29,3 +29,9 @@ if (morning) goodMorning(); else goodDay();
 ```
 if(morning)goodMorning();else goodDay();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (morning) goodMorning(); else goodDay()
+```

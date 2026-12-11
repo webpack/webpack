@@ -231,3 +231,29 @@ var log=[];function f(v){return log.push(v),v}var x=(f(1),f(2),f("a")),y=(f(3),f
 ```
 var log=[];function f(v){return log.push(v),v}var x=(f(1),f(2),f("a")),y=(f(3),f(4),f("seq"));console.log(x+y,x,y,`${f(5),f(6),"t"}`);var o={toString:function(){log.push("toString");return""}};function pick(p){return"y"}console.log(pick(),1);for(var i=(f(7),f(8),"k"in o);i;i=0)log.push(i);console.log(log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function f(v) {
+	log.push(v);
+	return v;
+}
+var x = (f(1), 1) ? ((f(2), 1) ? f("a") : "b") : "c";
+var y = (f(3), 1) ? (f(4), f("seq")) : "d";
+console.log(x + y, x, y, `${(f(5), 1) ? ((f(6), 1) ? "t" : "u") : "v"}`);
+var o = {
+	toString: function () {
+		log.push("toString");
+		return "";
+	}
+};
+function pick(p) {
+	return "0" + p ? ("1" + p ? "y" : "z") : "n";
+}
+console.log(pick(o), "0" + o ? ("1" + o ? 1 : 2) : 3);
+for (var i = (f(7), 1) ? ((f(8), 1) ? "k" in o : 0) : 0; i; i = 0) log.push(i);
+console.log(log.join());
+
+```

@@ -42,3 +42,9 @@ function f(a){var b=(a,1);return b}
 ```
 function f(a){return 1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var b=(a,1);return b}
+```

@@ -42,3 +42,16 @@ Document[0,164]
 ```
 <svg style="  ; ;;property1:      value1 ;   ;; property2   :value2; property3 : value3 ; ;    ; ;" xmlns="http://www.w3.org/2000/svg"/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" style="  ; ;;property1:	 
+
+
+ value1 ; 	 ;; property2   :value2; property3 : value3 ;	;
+ 
+ ; ;"></svg>
+
+```

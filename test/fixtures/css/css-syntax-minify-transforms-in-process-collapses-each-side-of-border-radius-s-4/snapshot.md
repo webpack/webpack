@@ -27,3 +27,9 @@ a {
 ```
 a{border-radius:50%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-radius:50%}
+```

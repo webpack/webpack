@@ -26,3 +26,9 @@ a {
   p: ;
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:}}
+```

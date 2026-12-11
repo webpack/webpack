@@ -55,3 +55,9 @@ Stylesheet[0,51]
 ```
 .a,.c{color:red}.b{margin:0}.a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red}.b{margin:0}.c{color:red}.a{color:red}
+```

@@ -45,3 +45,9 @@ const k=1;print(a+1,`${k}`,o[c]);
 ```
 const k=1;print(a+1,"1",o[c]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const k = 1; print(a + 1, `${k}`, o[c])
+```

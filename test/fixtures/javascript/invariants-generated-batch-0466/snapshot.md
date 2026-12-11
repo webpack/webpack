@@ -37,3 +37,12 @@ export default m466 + 2;
 ```
 const n466=466;const m466=n466*5;export default m466+2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n466 = 466;
+const m466 = n466 * 5;
+export default m466 + 2;
+
+```

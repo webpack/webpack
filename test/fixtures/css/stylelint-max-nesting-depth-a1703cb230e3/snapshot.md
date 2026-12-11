@@ -45,3 +45,9 @@ a {
 ```
 a{&:hover{b{c{top:0}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:hover { b { c { top: 0; }}}}
+```

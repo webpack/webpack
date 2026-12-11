@@ -54,3 +54,14 @@ tt.parenR.updateContext =
 ```
 tt.parenR.updateContext=tt.braceR.updateContext=function(){if(this.state.context.length===1){return}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+tt.parenR.updateContext = tt.braceR.updateContext = function () {
+  if (this.state.context.length === 1) {
+    return;
+  }
+}
+
+```

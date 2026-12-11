@@ -44,3 +44,9 @@ if(a)x=b?1:2;else if(c)f();else f();
 ```
 a?x=b?1:2:(c,f());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(a)x=b?1:2;else if(c)f();else f()
+```

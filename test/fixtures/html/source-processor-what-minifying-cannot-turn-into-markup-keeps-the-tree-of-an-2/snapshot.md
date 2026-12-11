@@ -30,3 +30,9 @@ Document[0,59]
 ```
 <!doctype html><div><optgroup>a</optgroup><optgroup>b</div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><div><optgroup>a</optgroup><optgroup>b</div>
+```

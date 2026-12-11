@@ -41,3 +41,15 @@ Document[0,169]
 ```
 <svg viewBox="0 0 9 9" xmlns="http://www.w3.org/2000/svg"><defs><path d="M1 1l2 2" id="人口" stroke="#000"/></defs><use href="#%E4%BA%BA%E5%8F%A3"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 9 9">
+  <defs>
+    <path id="人口" d="M1 1l2 2" stroke="black"/>
+  </defs>
+  <use href="#%E4%BA%BA%E5%8F%A3"/>
+</svg>
+
+```

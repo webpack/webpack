@@ -38,3 +38,9 @@ a {
 ```
 a{font:12pt/10pt Font,Font,Font}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: 12pt/10pt 'Font', 'Font', 'Font'; }
+```

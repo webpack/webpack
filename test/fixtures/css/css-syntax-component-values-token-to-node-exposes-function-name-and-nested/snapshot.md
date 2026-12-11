@@ -26,3 +26,9 @@ Function[0,11] name="calc" name[0,4]
   value[3]: Whitespace[8,9] value=" "
   value[4]: Number[9,10] value=2 integer value[9,10]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+calc(1 + 2)
+```

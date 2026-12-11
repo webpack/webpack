@@ -34,3 +34,9 @@ a {
 ```
 a{@apply --foo{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @apply --foo { color: red; } }
+```

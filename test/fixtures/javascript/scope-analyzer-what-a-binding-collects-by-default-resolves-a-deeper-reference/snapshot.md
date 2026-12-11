@@ -43,3 +43,17 @@ function f() {
 ```
 function f(){function g(){let b=0;return b+b}return g}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+			function f() {
+				function g() {
+					let b = 0;
+					return b + b;
+				}
+				return g;
+			}
+		
+```

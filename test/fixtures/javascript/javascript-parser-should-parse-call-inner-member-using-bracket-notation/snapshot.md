@@ -23,3 +23,10 @@ Program[0,69] sourceType="module"
 ```
 cde.ddd["abc"]("inner");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// eslint-disable-next-line dot-notation
+				cde.ddd["abc"]("inner");
+```

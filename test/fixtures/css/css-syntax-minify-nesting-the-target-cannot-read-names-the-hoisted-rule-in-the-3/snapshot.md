@@ -55,3 +55,9 @@ a[x$="$&"]{&:hover{color-scheme:light dark}}b{color:light-dark(red,blue)}
 ```
 a[x$="$&"]:hover{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){a[x$="$&"]:hover{--webpack-light:;--webpack-dark:initial}}b{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[x$="$&"]{&:hover{color-scheme:light dark}}b{color:light-dark(red,blue)}
+```

@@ -26,3 +26,10 @@ export { if } from "foo";
 ```
 export{if}from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { if } from 'foo'
+
+```

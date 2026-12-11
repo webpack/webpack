@@ -21,3 +21,12 @@ Root[0,84]
 packages\the-hub\cypress\fixtures\gridConfiguration.json
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+<!-- #10333 -->
+```json
+packages\the-hub\cypress\fixtures\gridConfiguration.json
+```
+````

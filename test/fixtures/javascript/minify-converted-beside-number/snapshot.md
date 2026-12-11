@@ -141,3 +141,20 @@ var values=[3,"4",{valueOf:function(){return 5}},null,undefined];for(var i=0;i<v
 ```
 for(var values=[3,"4",{valueOf:function(){return 5}},null,void 0],i=0;i<values.length;i++){var x=values[i];console.log(x*2,2-x,x%3,+x+2,(+x)**2)}try{var big=2n;console.log(big*2)}catch(error){console.log(error.constructor.name)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var values = [3, "4", { valueOf: function () { return 5; } }, null, undefined];
+for (var i = 0; i < values.length; i++) {
+	var x = values[i];
+	console.log(x * 1 * 2, 2 - x * 1, (x / 1) % 3, x * 1 + 2, (x * 1) ** 2);
+}
+try {
+	var big = 2n;
+	console.log(big * 1 * 2);
+} catch (error) {
+	console.log(error.constructor.name);
+}
+
+```

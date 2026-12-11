@@ -41,3 +41,12 @@ export const value =
 ```
 export const value=function(r){return-r}(true?globalThis.a:0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const value = (function (r) {
+	return -r;
+})(true ? globalThis.a : 0);
+
+```

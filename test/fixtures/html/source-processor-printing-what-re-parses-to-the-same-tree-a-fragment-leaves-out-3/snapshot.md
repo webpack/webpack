@@ -40,3 +40,9 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <template><colgroup><col></template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<template><colgroup><col></template>
+```

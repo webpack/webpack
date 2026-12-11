@@ -53,3 +53,29 @@ const foo =
 ```
 const foo=()=>{{{{return`\nline 1\nline 2\n...\nline n\n${foo({many:keys,many:keys})}\nline n + 1\nline n + 2\nline n + n\n`}}}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = () => {
+  {
+    {
+      {
+        return `
+line 1
+line 2
+...
+line n
+${foo({
+  many: keys,
+  many: keys
+})}
+line n + 1
+line n + 2
+line n + n
+`;
+      }
+    }
+  }
+};
+```

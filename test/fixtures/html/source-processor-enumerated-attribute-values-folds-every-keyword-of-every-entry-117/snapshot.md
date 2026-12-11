@@ -32,3 +32,9 @@ warning[0,26]:expected-doctype-but-got-start-tag warning[26,26]:expected-closing
 ```
 <audio preload=metadata></audio>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<audio preload="metadata">
+```

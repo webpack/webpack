@@ -32,3 +32,9 @@ a {
 ```
 a{composes:blue from"lib/index.css"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { composes: blue from 'lib/index.css'; }
+```

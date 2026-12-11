@@ -33,3 +33,9 @@ a {
 ```
 a{font:12px/1 Foo Bar,serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:12px/1 "Foo Bar",serif}
+```

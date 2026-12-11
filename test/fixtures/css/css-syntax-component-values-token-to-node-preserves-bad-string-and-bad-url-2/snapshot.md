@@ -21,3 +21,9 @@ error[8,8]:eof-in-qualified-rule
 ```
 BadUrl[0,8] value="url(a b)"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+url(a b)
+```

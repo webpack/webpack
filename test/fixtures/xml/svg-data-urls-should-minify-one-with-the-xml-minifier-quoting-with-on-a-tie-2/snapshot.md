@@ -24,3 +24,9 @@ Document[0,20]
 ```
 <svg a="'" b="x"/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg  a="'" b='x' />
+```

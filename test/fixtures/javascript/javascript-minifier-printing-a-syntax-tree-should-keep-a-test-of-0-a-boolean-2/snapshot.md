@@ -58,3 +58,9 @@ function f(x){if(0!==(x&4))return!0;return!1}console.log(f(4),f(0));
 ```
 function f(x){return!!(x&4)}console.log(f(4),f(0));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){if(0!==(x&4))return!0;return!1}console.log(f(4),f(0))
+```

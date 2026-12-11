@@ -33,3 +33,9 @@ Stylesheet[0,30]
 ```
 :nth-child(3n - 2n){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-child(3n - 2n){color:red}
+```

@@ -41,3 +41,9 @@ a {
 ```
 a{width:calc-size(calc-size(auto,3px),7px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc-size(calc-size(auto,1px + 2px),3px + 4px)}
+```

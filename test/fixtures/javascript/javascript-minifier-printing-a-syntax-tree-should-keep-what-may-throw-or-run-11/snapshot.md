@@ -54,3 +54,9 @@ class C extends B{constructor(){t(()=>{this});super()}}
 ```
 class C extends B{constructor(){t(()=>{this}),super()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C extends B { constructor() { t(() => { this; }); super(); } }
+```

@@ -29,3 +29,9 @@ Stylesheet[0,31]
 ```
 [data-foo]{font-size:1rem}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[data-foo] { font-size: 1rem; }
+```

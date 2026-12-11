@@ -21,3 +21,9 @@ error[6,6]:eof-in-qualified-rule
 ```
 undefined
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+  a b 
+```

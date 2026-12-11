@@ -32,3 +32,9 @@ for (let { a = 0 } in []) ;
 ```
 for(let{a=0}in[]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let {a = 0} in []);
+```

@@ -33,3 +33,9 @@ warning[35,38]:expected-eof-but-got-start-tag
 ```
 <!doctype html><body><p></p>x</body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><body></body></html><p></p>x
+```

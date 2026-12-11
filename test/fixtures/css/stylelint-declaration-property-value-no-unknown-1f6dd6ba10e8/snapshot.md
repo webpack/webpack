@@ -30,3 +30,9 @@ a {
 ```
 a{view-timeline:--bar x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { view-timeline: --bar x; }
+```

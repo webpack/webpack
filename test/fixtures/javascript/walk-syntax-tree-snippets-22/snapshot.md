@@ -59,3 +59,9 @@ fn(
 ```
 fn(x+("p"+y+"s"),"p"+x+"s"+y,"a".concat(`${x}b`),`${x}b`.concat("c"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fn(x + ("p" + y + "s"), ("p" + x + "s") + y, "a".concat(`${x}b`), `${x}b`.concat("c"));
+```

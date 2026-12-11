@@ -41,3 +41,9 @@ Stylesheet[0,38]
 ```
 .p{&:hover{transform:translate(1rem)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{transform:translate(1rem)}}
+```

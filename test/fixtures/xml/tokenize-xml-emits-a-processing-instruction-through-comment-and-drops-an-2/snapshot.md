@@ -9,3 +9,9 @@ text[0,1] end=10
 ```
 Document[0,10]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a<?pi data
+```

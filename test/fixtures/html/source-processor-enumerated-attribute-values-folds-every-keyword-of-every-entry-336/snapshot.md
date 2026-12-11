@@ -32,3 +32,9 @@ warning[0,26]:expected-doctype-but-got-start-tag warning[26,26]:expected-closing
 ```
 <video preload=metadata></video>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<video preload="metadata">
+```

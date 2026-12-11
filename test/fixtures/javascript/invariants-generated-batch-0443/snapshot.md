@@ -37,3 +37,12 @@ export default m443 + 8;
 ```
 const n443=443;const m443=n443*4;export default m443+8;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n443 = 443;
+const m443 = n443 * 4;
+export default m443 + 8;
+
+```

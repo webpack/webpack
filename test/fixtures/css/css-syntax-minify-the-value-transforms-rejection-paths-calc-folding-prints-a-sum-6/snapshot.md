@@ -37,3 +37,9 @@ a {
 ```
 a{x:calc(0px - 1em)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(1px - calc(1em + 1px))}
+```

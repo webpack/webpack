@@ -38,3 +38,12 @@ const foo =
 ```
 const foo=async function({async=bar}){await baz};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = async function({ async = bar }) {
+  await baz;
+};
+
+```

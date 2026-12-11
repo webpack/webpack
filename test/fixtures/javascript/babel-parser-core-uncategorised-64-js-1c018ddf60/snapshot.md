@@ -29,3 +29,10 @@ if (x) {
 ```
 if(x){doThat()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (x) { // Some comment
+doThat(); }
+```

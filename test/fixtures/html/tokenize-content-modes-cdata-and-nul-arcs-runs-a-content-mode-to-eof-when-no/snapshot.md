@@ -26,3 +26,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[10,10]:expected-named-cl
 ```
 <title>abc</title>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<title>abc
+```

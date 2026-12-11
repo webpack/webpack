@@ -63,3 +63,9 @@ function f(){(function(o){g(o)})([1]);(function(p){g(p)})([2])}
 ```
 function f(){g([1]),g([2])}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){g(o)})([1]);(function(p){g(p)})([2])}
+```

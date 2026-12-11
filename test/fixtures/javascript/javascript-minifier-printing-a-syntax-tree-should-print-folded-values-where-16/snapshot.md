@@ -38,3 +38,9 @@ export async function f(){await(4**2)}
 ```
 export async function f(){await 16}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export async function f(){ await (4 ** 2) }
+```

@@ -39,3 +39,9 @@ Program[0,28] sourceType="module"
 ```
 !function(){g(arguments)}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){g(arguments)})()
+```

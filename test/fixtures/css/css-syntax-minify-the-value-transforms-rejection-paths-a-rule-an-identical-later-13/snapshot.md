@@ -38,3 +38,9 @@ Stylesheet[0,49]
 ```
 @media all{@import"a.css";b{top:0}@import"a.css"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{@import"a.css";b{top:0}@import"a.css"}
+```

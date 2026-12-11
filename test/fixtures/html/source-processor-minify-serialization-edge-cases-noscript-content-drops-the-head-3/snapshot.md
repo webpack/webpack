@@ -33,3 +33,9 @@ Document[0,86]
 ```
 <!doctype html><head><noscript><META charset=x></noscript><title>t</title></head><p>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><noscript><META charset=x></noscript> <title>t</title></head><p>x
+```

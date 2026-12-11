@@ -30,3 +30,9 @@ a {
 ```
 a{aspect-ratio:var(--x)/1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{aspect-ratio:var(--x)/1}
+```

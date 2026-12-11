@@ -29,3 +29,11 @@ export { default as x } from "foo"with{ type: "json" };
 ```
 export{default as x}from"foo"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { default as x } from "foo" with
+{ type: "json" }
+
+```

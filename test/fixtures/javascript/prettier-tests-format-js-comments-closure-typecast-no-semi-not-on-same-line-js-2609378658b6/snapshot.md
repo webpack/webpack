@@ -56,3 +56,42 @@ foo.bar.forEach(doStuff);
 ```
 ({}).bar.forEach(doStuff);({}).bar.forEach(doStuff);foo.bar.forEach(doStuff);({}).bar.forEach(doStuff);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+@type {{
+  bar: string[]
+}}
+*/
+({}).bar.forEach(doStuff);
+
+// 1
+
+/**
+@type {{
+  bar: string[]
+}}
+*/
+
+({}).bar.forEach(doStuff);
+
+/**
+@type {{
+  bar: string[]
+}}
+*/
+
+(foo.bar.forEach(doStuff));
+
+/**
+@type {{
+  bar: string[]
+}}
+*/
+
+// 2
+({}).bar.forEach(doStuff);
+
+```

@@ -29,3 +29,9 @@ export default "./nope";
 ```
 export const a=1;export default"./nope";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const a = 1; export default "./nope";
+```

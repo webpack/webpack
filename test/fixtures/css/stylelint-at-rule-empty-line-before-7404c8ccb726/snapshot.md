@@ -17,3 +17,11 @@ Stylesheet[9,20]
 ```
 @media {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* foo */
+
+@media {}
+```

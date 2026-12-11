@@ -42,3 +42,11 @@ Stylesheet[0,41]
 ```
 .b{color:red;content:"\"'";top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.b{color:red}
+.b{content:"\"'"}
+.b{top:0}
+```

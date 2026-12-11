@@ -37,3 +37,10 @@ a/**/\
 a/**/\
 {color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a\
+{color:red}
+```

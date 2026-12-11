@@ -30,3 +30,9 @@ async function foo(promise) {
 ```
 async function foo(promise){await promise}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function foo(promise) { await promise; }
+```

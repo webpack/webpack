@@ -21,3 +21,9 @@ error[2,2]:eof-in-qualified-rule
 ```
 Number[0,2] value=-2 integer value[0,2]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+-2
+```

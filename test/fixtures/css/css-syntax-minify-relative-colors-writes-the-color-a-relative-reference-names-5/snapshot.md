@@ -43,3 +43,9 @@ a {
 ```
 a{color:#ff000080}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from red r g b/calc(alpha * 0.5))}
+```

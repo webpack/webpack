@@ -28,3 +28,9 @@ a {
 ```
 a{font-size:--some-fs-10px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: --some-fs-10px; }
+```

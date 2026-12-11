@@ -29,3 +29,9 @@ Stylesheet[0,18]
   .cd > & {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.ab { .cd > & {} }
+```

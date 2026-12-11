@@ -111,3 +111,9 @@ f(g());f(1,g(),h());new F(g());f({a:g()}.b);x=(f(g(),h()),1);x=void f(g(),h());a
 ```
 g(),g(),h(),g(),f(void g()),x=(g(),h(),1),x=void f(g(),h()),g(),h(),k(),[...g()],f(g())?.(h());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*@__PURE__*/f(g());/*@__PURE__*/f(1,g(),h());/*#__PURE__*/new F(g());/*@__PURE__*/f({a:g()}.b);x=(/*@__PURE__*/f(g(),h()),1);x=void /*@__PURE__*/f(g(),h());/*@__PURE__*/a.b(g(),(h(),k()));/*@__PURE__*/f(...g());/*@__PURE__*/f(g())?.(h())
+```

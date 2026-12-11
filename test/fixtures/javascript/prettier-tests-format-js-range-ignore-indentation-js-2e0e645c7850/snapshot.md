@@ -72,3 +72,17 @@ function ugly({ a = 1, b = 2 }) {
 ```
 function ugly({a=1,b=2}){function ugly({a=1,b=2}){function ugly({a=1,b=2}){`multiline template string\n              with too much indentation`}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function ugly ( {a=1,     b     =   2     }      ) {
+  function ugly ( {a=1,     b     =   2     }      ) {
+    function ugly ( {a=1,     b     =   2     }      ) {
+  	  	     `multiline template string
+              with too much indentation`
+    }
+  }
+}
+
+```

@@ -39,3 +39,9 @@ Stylesheet[0,46]
 ```
 @keyframes name{color:#00000073}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes name { color: rgba(0, 0, 0, 45%); }
+```

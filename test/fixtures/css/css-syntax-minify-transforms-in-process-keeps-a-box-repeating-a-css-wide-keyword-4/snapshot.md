@@ -29,3 +29,9 @@ a {
 ```
 a{margin:revert revert}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin:revert revert}
+```

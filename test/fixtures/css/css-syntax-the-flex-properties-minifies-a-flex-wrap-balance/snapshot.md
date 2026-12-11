@@ -27,3 +27,9 @@ a {
 ```
 a{flex-wrap:balance}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-wrap:balance}
+```

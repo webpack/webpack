@@ -49,3 +49,18 @@ class B {
 ```
 class A{static set;foo(v){}}class B{static set=1;foo(v){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  static set;
+  foo(v) {}
+}
+
+class B {
+  static set = 1;
+  foo(v) {}
+}
+
+```

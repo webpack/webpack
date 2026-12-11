@@ -33,3 +33,9 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[8,19]:expected-eof-but-got
 ```
 <plaintext>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</html> <plaintext>x
+```

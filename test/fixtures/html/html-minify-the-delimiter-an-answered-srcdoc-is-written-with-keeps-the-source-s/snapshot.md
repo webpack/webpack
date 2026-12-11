@@ -51,3 +51,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 html/srcdoc:"<p>a"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><iframe srcdoc='&lt;p&gt;a'></iframe>
+```

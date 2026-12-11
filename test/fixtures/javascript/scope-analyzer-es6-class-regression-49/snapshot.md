@@ -36,3 +36,16 @@ let shoe = new Shoe;
 ```
 class Shoe{constructor(){}}let shoe=new Shoe;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				class Shoe {
+					constructor() {
+						//Shoe.x = true;
+					}
+				}
+				let shoe = new Shoe();
+			
+```

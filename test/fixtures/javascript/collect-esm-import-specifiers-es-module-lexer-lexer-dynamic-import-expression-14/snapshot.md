@@ -25,3 +25,9 @@ import(x, y);
 ```
 import(x,y);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(x, (y))
+```

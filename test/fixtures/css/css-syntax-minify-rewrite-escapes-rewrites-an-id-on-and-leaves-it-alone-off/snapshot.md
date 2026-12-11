@@ -39,3 +39,9 @@ Stylesheet[0,17]
 ```
 #Ax{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#\41 x{color:red}
+```

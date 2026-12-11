@@ -185,3 +185,30 @@ function make(source,flags){try{return String(flags===void 0?RegExp(source):new 
 ```
 function e(e,r){try{return String(r===void 0?RegExp(e):new RegExp(e,r))}catch(e){return e.name}}console.log(function(){try{var e=RegExp("(?i:a)"),r=RegExp("(?-i:a)b","i");return[e.test("A"),r.test("aB")].join()}catch(e){return e.name}}()),console.log(e("a/b","ig"),e("[/]x","m"),e("\\d+"));var r=RegExp("a","y"),a=RegExp("\\u{61}","u");console.log(r.sticky,a.test("a"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function make(source, flags) {
+	try {
+		return String(flags === undefined ? RegExp(source) : new RegExp(source, flags));
+	} catch (error) {
+		return error.name;
+	}
+}
+function modifiers() {
+	try {
+		var a = RegExp("(?i:a)");
+		var b = new RegExp("(?-i:a)b", "i");
+		return [a.test("A"), b.test("aB")].join();
+	} catch (error) {
+		return error.name;
+	}
+}
+console.log(modifiers());
+console.log(make("a/b", "ig"), make("[/]x", "m"), make("\\d+"));
+var sticky = RegExp("a", "y");
+var unicode = RegExp("\\u{61}", "u");
+console.log(sticky.sticky, unicode.test("a"));
+
+```

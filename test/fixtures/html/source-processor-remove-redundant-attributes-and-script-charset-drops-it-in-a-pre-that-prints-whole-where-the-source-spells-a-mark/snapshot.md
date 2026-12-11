@@ -48,3 +48,12 @@ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 "<!doctype html><title>t</title><pre>charset0<script src=a.js title=\u0000charset0\u0000></script>charset</pre><meta charset=utf-8>\n"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 1295, sha256 7c3b7abe355defc1
+"<!doctype html><title>t</title><pre>\u0000charset0\u0000<script charset=\"utf-8\" src=\"a.js\" title=\"\u0000charset0\u0000\"></script>\u0000charset\u0000</pre><!--xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+…
+xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx--><meta charset=\"utf-8\">\n"
+```

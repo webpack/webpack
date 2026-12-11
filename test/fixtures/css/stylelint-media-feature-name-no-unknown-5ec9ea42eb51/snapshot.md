@@ -23,3 +23,9 @@ Stylesheet[0,24]
 ```
 @media (min-grid: 1) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-grid: 1) { }
+```

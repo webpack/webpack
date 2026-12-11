@@ -28,3 +28,9 @@ a {
 ```
 a{--var:calc(1)!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--var:calc(1)!important}
+```

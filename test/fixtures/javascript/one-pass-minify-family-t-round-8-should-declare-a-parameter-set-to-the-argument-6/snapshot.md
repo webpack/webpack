@@ -54,3 +54,9 @@ function f(r) {
 ```
 function f(r){var a=function(o){return this.x+o.y+o}(r());return[a,a]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(r){var a=function(o){return this.x+o.y+o}(r());return[a,a]}
+```

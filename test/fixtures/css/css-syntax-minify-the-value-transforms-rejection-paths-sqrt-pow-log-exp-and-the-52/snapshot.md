@@ -31,3 +31,9 @@ a {
 ```
 a{x:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(cos(100grad)*1px)}
+```

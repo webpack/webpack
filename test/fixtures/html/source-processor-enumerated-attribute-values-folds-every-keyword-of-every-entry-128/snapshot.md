@@ -32,3 +32,9 @@ warning[0,25]:expected-doctype-but-got-start-tag warning[25,25]:expected-closing
 ```
 <button formmethod=get></button>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<button formmethod="GET">
+```

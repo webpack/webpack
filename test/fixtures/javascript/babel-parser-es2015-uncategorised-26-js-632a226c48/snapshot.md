@@ -42,3 +42,9 @@ Program[0,70] sourceType="module"
 ```
 `outer${{x:{y:10}}}bar${`nested${function(){return 1}}endnest`}end`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`outer${{x: {y: 10}}}bar${`nested${function(){return 1;}}endnest`}end`
+```

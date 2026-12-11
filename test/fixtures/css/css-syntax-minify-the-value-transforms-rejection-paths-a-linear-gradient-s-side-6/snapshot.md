@@ -36,3 +36,9 @@ a {
 ```
 a{background:linear-gradient(green,blue,red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:linear-gradient(to top,red,blue,green)}
+```

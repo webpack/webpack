@@ -28,3 +28,9 @@ a {
 ```
 a{background:url(:)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url(:); }
+```

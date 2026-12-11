@@ -37,3 +37,13 @@ new (factory())(factory());
 ```
 new(factory());(new factory)();new(factory())(factory());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new (factory())()
+new factory()()
+
+new (factory())(factory())
+
+```

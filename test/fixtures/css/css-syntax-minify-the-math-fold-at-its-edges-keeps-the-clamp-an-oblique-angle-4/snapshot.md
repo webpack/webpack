@@ -30,3 +30,9 @@ a {
 ```
 a{font-style:oblique calc(100deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-style:oblique calc(100deg)}
+```

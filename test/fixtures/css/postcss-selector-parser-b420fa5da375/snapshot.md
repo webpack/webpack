@@ -35,3 +35,9 @@ Stylesheet[0,36]
 ```
 :merge(.group):hover .foo{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:merge(.group):hover .foo{color:red}
+```

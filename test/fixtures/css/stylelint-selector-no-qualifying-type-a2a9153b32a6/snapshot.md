@@ -22,3 +22,9 @@ Stylesheet[0,21]
 ```
 div#thing::before {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div#thing::before { }
+```

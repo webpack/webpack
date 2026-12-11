@@ -42,3 +42,9 @@ Program[0,46] sourceType="module"
 ```
 /*! keep */g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){function a(){} /*! keep */ g()})()
+```

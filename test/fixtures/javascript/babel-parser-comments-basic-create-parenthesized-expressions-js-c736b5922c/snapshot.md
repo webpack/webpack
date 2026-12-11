@@ -32,3 +32,21 @@ Program[0,66] sourceType="module"
 ```
 1;2;3;4;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// One
+(1);
+
+/* Two */
+(2);
+
+(
+  // Three
+  3
+);
+
+(/* Four */ 4);
+
+```

@@ -41,3 +41,9 @@ a{color:red;@media print{color:blue}}
 ```
 a{color:red;@media print{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;@media print{color:blue}}
+```

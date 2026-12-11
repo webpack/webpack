@@ -58,3 +58,15 @@ Document[0,214]
 </linearGradient>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" id='fooey'>
+<linearGradient id="Polka_Dot_Pattern">
+  <stop offset="0.5" stop-color="blue" />
+</linearGradient>
+</svg>
+
+```

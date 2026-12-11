@@ -23,3 +23,9 @@ Stylesheet[0,29]
 ```
 a:hover::-moz-placeholder {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover::-moz-placeholder { }
+```

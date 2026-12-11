@@ -28,3 +28,12 @@ var a = { break: 2 };
 ```
 var a={break:2};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = {
+  br\u{65}ak: 2
+};
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{rotate:90deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{rotate:asin(1)}
+```

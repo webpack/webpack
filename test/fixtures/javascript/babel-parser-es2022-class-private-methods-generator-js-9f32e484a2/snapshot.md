@@ -36,3 +36,14 @@ class Hotel {
 ```
 class Hotel{*#evil(){yield notReally()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Hotel {
+  *#evil() {
+    yield notReally();
+  }
+}
+
+```

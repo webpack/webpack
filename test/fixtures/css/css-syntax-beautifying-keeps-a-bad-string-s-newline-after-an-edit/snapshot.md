@@ -64,3 +64,11 @@ Declaration[12,21] name="--x"
 Declaration[22,25] name="b"
 /Declaration
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;--x:"abc
+;b:c}
+
+```

@@ -40,3 +40,9 @@ a {
 ```
 a{x:2;&:h(over{y:z}})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1}a{x:2;&:h(over{y:z}}
+```

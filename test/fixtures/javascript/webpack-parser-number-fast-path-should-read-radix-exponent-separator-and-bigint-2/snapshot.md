@@ -25,3 +25,9 @@ var x = 15;
 ```
 var x=15;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 0o17
+```

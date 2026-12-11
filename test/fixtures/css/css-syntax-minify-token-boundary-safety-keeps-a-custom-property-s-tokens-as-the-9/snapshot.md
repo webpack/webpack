@@ -33,3 +33,9 @@ a {
 ```
 a{c:red}/*!c*/b{c:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{c:red/*!c*/}b{c:1}
+```

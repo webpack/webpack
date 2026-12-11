@@ -41,3 +41,15 @@ class A {
 ```
 class A{foo="bar";[bar]=foo;static qux="quux";static[quux]="qux"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  foo = "bar";
+  [bar] = foo;
+  static "qux" = "quux";
+  static [quux] = "qux";
+}
+
+```

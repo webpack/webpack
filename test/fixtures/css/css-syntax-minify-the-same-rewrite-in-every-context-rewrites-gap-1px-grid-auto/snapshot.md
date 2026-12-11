@@ -39,3 +39,9 @@ Stylesheet[0,26]
 ```
 .a{gap:1px;grid:auto/auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{gap:1px;grid:auto/auto}
+```

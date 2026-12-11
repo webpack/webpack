@@ -39,3 +39,9 @@ Stylesheet[10,114]
 ```
 /*! one */a{color:red}b{color:blue}/*! one *//* @license two */c{margin:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! one */a{color:red}/* plain */b{color:blue}/*! one *//* @license two */c{margin:0}/*# sourceMappingURL=a.map */
+```

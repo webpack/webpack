@@ -31,3 +31,9 @@ a {
 ```
 a{p:max(1grad,2turn)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:max(1grad, 2turn)}
+```

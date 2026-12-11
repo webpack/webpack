@@ -47,3 +47,10 @@ Stylesheet[0,64]
 ```
 :before,:slotted(a)#\ ,[a='"']{*{border-style:solid ridge}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[a="\""],::before,:slotted(a)#\ {{}*{border-style:solid ridge}}
+
+```

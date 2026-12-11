@@ -34,3 +34,9 @@ warning[23,24]:missing-attribute-value warning[27,31]:unexpected-end-tag
 ```
 <!doctype html><br foo><p>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><br foo=><p></x>
+```

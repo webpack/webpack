@@ -28,3 +28,9 @@ a: {
 ```
 a:{break a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a: { break a; }
+```

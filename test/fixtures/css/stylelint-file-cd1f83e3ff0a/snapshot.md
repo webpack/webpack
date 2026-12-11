@@ -33,3 +33,14 @@ Stylesheet[0,40]
 ```
 .baz{background:orange}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.bar {}
+
+.baz {
+  background: orange;
+}
+
+```

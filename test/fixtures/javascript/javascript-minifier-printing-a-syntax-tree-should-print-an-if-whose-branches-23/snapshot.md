@@ -59,3 +59,9 @@ function f(c){g(),h()}
 ```
 function f(c){g(),h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(c){if(c){g(),h()}else{g(),h()}}
+```

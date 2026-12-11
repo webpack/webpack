@@ -80,3 +80,40 @@ class C7 {}
 ```
 class C1{}class C2{}class C3{}class C4{}class C5{}class C6{}class C7{}[class C1{},class C2{},class C3{},class C4{},class C5{},class C6{},class C7{}];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C1 {}
+class C2 {//comment
+}
+class C3 {
+//comment
+}
+class C4 {/*comment*/}
+class C5 {/*comment*/
+}
+class C6 {
+/*comment*/}
+class C7 {
+/*comment*/
+}
+
+[
+class C1 {},
+class C2 {//comment
+},
+class C3 {
+//comment
+},
+class C4 {/*comment*/},
+class C5 {/*comment*/
+},
+class C6 {
+/*comment*/},
+class C7 {
+/*comment*/
+},
+];
+
+```

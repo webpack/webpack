@@ -57,3 +57,19 @@ function doSomething(first, second) {
 ```
 function doSomething(first,second){combineLatest([first.watchIt().pipe(),second.watchIt().pipe(tap(x=>console.log(x)))])}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function doSomething(first, second) {
+  	combineLatest([
+            first.watchIt().pipe(
+                  // tap(x => console.log(x))
+                ),
+            second.watchIt().pipe(
+              tap((x) => console.log(x))
+            ),
+        ])
+}
+
+```

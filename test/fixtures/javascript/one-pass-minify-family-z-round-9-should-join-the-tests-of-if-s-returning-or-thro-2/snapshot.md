@@ -50,3 +50,9 @@ function f() {
 ```
 function f(){var x;if(x=g())return o.value;if(c)return o.value;return d()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var x;if(x=g())return o.value;if(c)return o.value;return d()}
+```

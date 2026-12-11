@@ -31,3 +31,10 @@ for (a in b) var c = {};
 ```
 for(a in b)var c={};[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (a in b) var c = {}; [];
+
+```

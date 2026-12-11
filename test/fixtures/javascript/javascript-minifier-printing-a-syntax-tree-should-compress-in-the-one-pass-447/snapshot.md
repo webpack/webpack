@@ -44,3 +44,9 @@ function f(){switch(-x){case typeof y:g()}}
 ```
 function f(){-x===typeof y&&g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(-x){case typeof y:g()}}
+```

@@ -39,3 +39,9 @@ a {
 ```
 a{margin:0;margin-top:red}b{margin:1px 0 0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin:0;margin-top:#f00}b{margin:0;margin-top:1px}
+```

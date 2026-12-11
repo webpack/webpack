@@ -38,3 +38,10 @@ export { b } from "./b"with{ type: "json" };
 ```
 export{a}from"./a"with{type:"json"};export{b}from"./b"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { a } from "./a" assert { type: "json" };
+export { b } from "./b" with { type: "json" };
+```

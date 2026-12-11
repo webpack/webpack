@@ -38,3 +38,10 @@ Math.max(...fgh);
 ```
 const xyz=[...abc("xyz"),cde];Math.max(...fgh);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const xyz = [...abc("xyz"), cde];
+				Math.max(...fgh);
+```

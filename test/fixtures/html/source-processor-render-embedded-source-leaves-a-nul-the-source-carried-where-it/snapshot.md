@@ -54,3 +54,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[13,14]:unexpected-null-
 ```
 css/block-contents:"color: red"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<textarea>raw\u0000text</textarea><p title=\"a\u0000b\" style=\"color: red\">x"
+```

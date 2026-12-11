@@ -37,3 +37,14 @@ Document[0,171]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g style="font-family:Helvetica Neue"/><g color="#fff"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g style="fill:#000;"/>
+    <g style="font-family:'Helvetica Neue'"/>
+    <g style="    fill:#000; color: #fff  ;  "/>
+</svg>
+
+```

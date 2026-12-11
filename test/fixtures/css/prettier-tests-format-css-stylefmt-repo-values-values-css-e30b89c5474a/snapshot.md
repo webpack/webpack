@@ -96,3 +96,18 @@ Stylesheet[0,282]
 ```
 .class{color:#000;background:linear-gradient(to bottom right,#fff,hsla(0,0%,100%,.8));background-position:20%-26px;border:1px solid#0000004d;margin:0 20px 0-24px;font-family:Arial,sans-serif;transform-style:preserve-3d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.class {
+  background:linear-gradient(to bottom right,white,hsla(0,0%,100%,.8));
+  border: 1px      solid rgba(0,0,0,.3);
+  font-family: Arial  ,  sans-serif;
+  color: rgba(0, 0, 0, 1);
+  margin: 0   20px  0 -24px;
+  background-position:20% -26px;
+  transform-style: preserve-3d;
+}
+
+```

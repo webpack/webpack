@@ -27,3 +27,9 @@ Stylesheet[0,19]
 ```
 @scope to (limit){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope to (limit){}
+```

@@ -52,3 +52,9 @@ svg:"<svg>  </svg>"
 ```
 .a{background:url(data:image/svg+xml,<svg>%20%20</svg>)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url(data:image/svg+xml,%3Csvg%3E%20%20%3C/svg%3E)}
+```

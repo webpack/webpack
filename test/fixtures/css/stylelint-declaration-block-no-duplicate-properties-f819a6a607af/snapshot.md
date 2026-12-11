@@ -31,3 +31,9 @@ p {
 ```
 p{width:min-content;width:max-content}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: min-content; width: max-content; }
+```

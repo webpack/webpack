@@ -31,3 +31,9 @@ a {
 ```
 a{-webkit-transform:translateY(-14px)scale(.8)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-transform:translateY(-14px) scale(.8)}
+```

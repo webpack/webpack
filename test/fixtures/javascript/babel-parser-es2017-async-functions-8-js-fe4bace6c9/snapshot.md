@@ -30,3 +30,10 @@ const { async } = require("../lang/task");
 ```
 const{async}=require("../lang/task");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const {async} = require('../lang/task')
+
+```

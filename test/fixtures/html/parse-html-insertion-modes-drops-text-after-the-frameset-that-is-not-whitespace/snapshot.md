@@ -24,3 +24,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[21,22]:unexpected-char-
 ```
 <frameset></frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset></frameset>x
+```

@@ -34,3 +34,9 @@ f();g();
 ```
 /* keep */f();g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* keep */ f(); /* x */ g();
+```

@@ -41,3 +41,9 @@ console.log({ [prop]: 1, [x]: 2 });
 ```
 const prop="_foo",x="FOO";console.log({[prop]:1,[x]:2});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const prop="_foo",x="FOO";console.log({[prop]:1,[x]:2})
+```

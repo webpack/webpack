@@ -54,3 +54,12 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[47,51]:unexpected-end-ta
 <p>Second paragraph.</p></font>
 <b></b><p><b><i>Bold and Italic</i></b><i> Italic</i></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html><body>
+<p><font size="7">First paragraph.</p>
+<p>Second paragraph.</p></font>
+<b><p><i>Bold and Italic</b> Italic</p>
+```

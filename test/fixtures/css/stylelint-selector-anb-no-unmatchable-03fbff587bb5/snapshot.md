@@ -35,3 +35,14 @@ Stylesheet[61,235]
 ```
 a:nth-child(0), b:nth-child(0), c:nth-child(0) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-anb-no-unmatchable */
+a:nth-child(0), /* stylelint-disable-next-line selector-anb-no-unmatchable */
+b:nth-child(0),
+/* stylelint-disable-next-line selector-anb-no-unmatchable */
+c:nth-child(0)
+{}
+```

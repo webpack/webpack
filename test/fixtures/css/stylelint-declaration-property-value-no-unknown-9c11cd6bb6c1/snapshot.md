@@ -37,3 +37,10 @@ Stylesheet[0,60]
 ```
 @property --foo{syntax:"auto"}a{color:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: "auto"; }
+a { color: var(--foo); }
+```

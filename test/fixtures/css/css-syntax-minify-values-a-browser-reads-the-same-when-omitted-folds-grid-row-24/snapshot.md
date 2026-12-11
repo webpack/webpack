@@ -32,3 +32,9 @@ a {
 ```
 a{grid-area:a/c/b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-row:a/b;grid-column:c}
+```

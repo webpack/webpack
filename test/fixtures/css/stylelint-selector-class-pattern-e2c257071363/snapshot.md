@@ -35,3 +35,14 @@ Stylesheet[56,196]
 ```
 a .foo, a .foo, a .foo {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-class-pattern */
+a .foo, /* stylelint-disable-next-line selector-class-pattern */
+a .foo,
+/* stylelint-disable-next-line selector-class-pattern */
+a .foo
+{}
+```

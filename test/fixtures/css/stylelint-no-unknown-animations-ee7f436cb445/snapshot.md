@@ -36,3 +36,9 @@ Stylesheet[0,57]
 ```
 @-webkit-keyframes foo{}a{animation:foo 2s linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes foo {} a { animation: foo 2s linear; }
+```

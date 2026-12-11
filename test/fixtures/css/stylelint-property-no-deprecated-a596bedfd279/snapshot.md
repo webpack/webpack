@@ -28,3 +28,9 @@ a {
 ```
 a{word-wrap:break-word}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { word-wrap: break-word; }
+```

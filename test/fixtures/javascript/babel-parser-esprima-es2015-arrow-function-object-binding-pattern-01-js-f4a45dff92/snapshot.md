@@ -40,3 +40,10 @@ Program[0,26] sourceType="module"
 ```
 ({a,b=b,a:c,[a]:[d]})=>0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({a,b=b,a:c,[a]:[d]})=>0;
+
+```

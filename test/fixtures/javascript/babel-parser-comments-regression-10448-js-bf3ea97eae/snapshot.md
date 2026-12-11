@@ -27,3 +27,10 @@ function foo([foo, ,]) {}
 ```
 function foo([foo,,]){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo([foo, /* not used */, /* not used */]) {
+}
+```

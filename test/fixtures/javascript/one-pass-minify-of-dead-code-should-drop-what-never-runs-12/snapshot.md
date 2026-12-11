@@ -45,3 +45,10 @@ switch(foo){case"bar":break;bar();default:other()}
 ```
 foo==="bar"||other();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (foo) { case "bar": break; bar(); default: other(); }
+
+```

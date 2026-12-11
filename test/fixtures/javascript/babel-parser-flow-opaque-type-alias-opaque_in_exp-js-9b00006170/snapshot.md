@@ -30,3 +30,11 @@ opaque += 4;
 ```
 var opaque=0;opaque+=4;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var opaque = 0;
+opaque += 4;
+
+```

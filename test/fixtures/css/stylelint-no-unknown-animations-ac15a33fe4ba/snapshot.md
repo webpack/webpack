@@ -38,3 +38,9 @@ a {
 ```
 a{animation:2s linear infinite alternate none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: 2s linear 0s infinite alternate none; }
+```

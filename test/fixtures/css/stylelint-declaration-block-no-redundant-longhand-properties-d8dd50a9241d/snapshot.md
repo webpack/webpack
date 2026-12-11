@@ -34,3 +34,9 @@ a {
 ```
 a{top:0;right:0;bottom:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: 0; right: 0; bottom: 0; }
+```

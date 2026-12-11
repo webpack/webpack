@@ -38,3 +38,9 @@ a {
 ```
 a{font-family:Times,Times New Roman,serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Times, Times New Roman, serif; }
+```

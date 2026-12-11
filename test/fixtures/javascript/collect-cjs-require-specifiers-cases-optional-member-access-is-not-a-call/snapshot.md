@@ -33,3 +33,9 @@ require("./a");
 ```
 foo?.require("./nope");require("./a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo?.require("./nope"); require("./a");
+```

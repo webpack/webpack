@@ -35,3 +35,9 @@ warning[25,32]:unexpected-end-tag warning[41,48]:end-tag-too-early-ignored
 ```
 <!doctype html><template><form><b></b></form></template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><template></form><form><b></form></template>
+```

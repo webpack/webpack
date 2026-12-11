@@ -105,3 +105,9 @@ var a={b:1,"c d":[1,,2],[e]:f,get g(){return 1},h(){},...i,1e3:2,16:3};
 ```
 var a={b:1,"c d":[1,,2],[e]:f,get g(){return 1},h(){},...i,1e3:2,16:3};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = {b:1, "c d": [1,,2,], [e]: f, get g(){return 1}, h(){}, ...i, 1e3: 2, 0x10: 3};
+```

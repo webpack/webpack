@@ -34,3 +34,9 @@ const h = x => x;
 ```
 const g=async x=>x;const h=x=>x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const g = async x => x; const h = x => x;
+```

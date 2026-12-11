@@ -35,3 +35,9 @@ import "./a";
 ```
 const s=`${import.meta.url}`;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = `${import.meta.url}`; import "./a";
+```

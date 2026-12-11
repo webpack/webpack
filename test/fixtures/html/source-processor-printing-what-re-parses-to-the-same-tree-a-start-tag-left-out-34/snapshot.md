@@ -32,3 +32,9 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <body><?pi?><p></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><?pi?><p>
+```

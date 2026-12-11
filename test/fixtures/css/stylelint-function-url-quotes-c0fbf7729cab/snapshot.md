@@ -29,3 +29,9 @@ a {
 ```
 a{background-image:url('data:image/svg+xml;utf8,<svg height="100" width="100">\3c style>.cls-1{}\3c /style></svg>')}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: url('data:image/svg+xml;utf8,<svg height="100" width="100">\3c style>.cls-1{}\3c /style></svg>'); }
+```

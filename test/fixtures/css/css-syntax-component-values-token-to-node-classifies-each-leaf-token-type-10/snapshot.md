@@ -37,3 +37,9 @@ warning[2,3]:unexpected-right-curly-bracket
 SimpleBlock[0,3] value="{"
   value: Ident[1,2] value="a"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{a}
+```

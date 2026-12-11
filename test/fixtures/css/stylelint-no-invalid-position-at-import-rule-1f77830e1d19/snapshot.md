@@ -29,3 +29,10 @@ Stylesheet[0,37]
 ```
 @layer foo{}@import url(foo.css);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer foo {}
+@import url('foo.css');
+```

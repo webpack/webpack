@@ -43,3 +43,9 @@ a{color:light-dark(color(display-p3 1 0 0),blue)}
 ```
 a{color:var(--webpack-light,color(display-p3 1 0 0))var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:light-dark(color(display-p3 1 0 0),blue)}
+```

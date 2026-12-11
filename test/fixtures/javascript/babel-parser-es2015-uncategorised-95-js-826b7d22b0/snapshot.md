@@ -31,3 +31,9 @@ import crypto, { decrypt, encrypt as enc } from "crypto";
 ```
 import crypto,{decrypt,encrypt as enc}from"crypto";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import crypto, { decrypt, encrypt as enc } from "crypto"
+```

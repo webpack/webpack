@@ -31,3 +31,9 @@ div {
 ```
 div{place-items:end center}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div { justify-items: center; align-items: end; }
+```

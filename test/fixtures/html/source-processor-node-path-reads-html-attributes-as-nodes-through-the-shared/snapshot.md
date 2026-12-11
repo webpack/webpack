@@ -39,3 +39,10 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p>
 <a href=/x?a&b title=t data-x>y</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>
+<a href="/x?a&amp;b" title=t data-x>y</a>
+```

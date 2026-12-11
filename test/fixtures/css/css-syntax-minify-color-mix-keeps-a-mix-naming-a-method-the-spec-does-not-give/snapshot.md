@@ -38,3 +38,9 @@ a {
 ```
 a{color:color-mix(in hsl sideways hue,red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hsl sideways hue,red,blue)}
+```

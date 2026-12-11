@@ -24,3 +24,10 @@ export * as "foo" from "foo";
 ```
 export*as"foo"from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * as 'foo' from 'foo'
+
+```

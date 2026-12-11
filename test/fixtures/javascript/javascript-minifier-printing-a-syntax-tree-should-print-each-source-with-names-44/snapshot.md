@@ -91,3 +91,9 @@ function h(){/*! a */return a||b;/*! b */return a=1;/*! c */return a.b.c();/*! d
 ```
 function h(){/*! a */return a||b;/*! b */return a=1;/*! c */return a.b.c();/*! d */return a,b/*! e */;return a[0]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function h(){ return /*! a */ a || b; return /*! b */ a = 1; return /*! c */ a.b.c(); return /*! d */ (a, b); return /*! e */ a[0] }
+```

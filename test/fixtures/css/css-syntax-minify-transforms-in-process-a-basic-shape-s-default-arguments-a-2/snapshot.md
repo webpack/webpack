@@ -32,3 +32,9 @@ a {
 ```
 a{offset-path:circle(at 10px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{offset-path:circle(closest-side at 10px)}
+```

@@ -41,3 +41,13 @@ Program[0,74] sourceType="module"
 ```
 (function(){[a,b,...[c,d,...rest]]=array})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					[a, b, ...[c, d, ...rest]] = array;
+				}());
+			
+```

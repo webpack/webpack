@@ -35,3 +35,9 @@ a:hover{color:red}
 ```
 a.hovered{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:HOVER{color:red}
+```

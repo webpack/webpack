@@ -32,3 +32,9 @@ warning[6,7]:unexpected-null-character warning[10,13]:expected-doctype-but-got-s
 ```
 "<?pi a\u0000b?><p>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<?pi a\u0000b?><p>"
+```

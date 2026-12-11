@@ -60,3 +60,17 @@ alert(1)</script><style long_long_attribute=long_long_long_long_long_long_long_l
 alert(1)</script><style>
 .a{color: #f00}</style>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+alert(1)</script>
+<style long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+.a{color: #f00}</style>
+<script>
+alert(1)</script>
+<style>
+.a{color: #f00}</style>
+
+```

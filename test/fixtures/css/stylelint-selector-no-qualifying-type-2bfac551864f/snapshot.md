@@ -24,3 +24,9 @@ Stylesheet[0,25]
 ```
 a.class[data='place'] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.class[data='place'] { }
+```

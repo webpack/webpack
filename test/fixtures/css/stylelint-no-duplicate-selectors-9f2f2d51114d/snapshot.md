@@ -33,3 +33,9 @@ Stylesheet[0,25]
 ```
 a {}b {}c {}d, e, f {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {} b {} c {} d, e, f {}
+```

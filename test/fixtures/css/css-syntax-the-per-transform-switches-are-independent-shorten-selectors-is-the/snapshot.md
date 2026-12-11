@@ -100,3 +100,9 @@ Stylesheet[0,13]
 ```
 .a,.b{c:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.b,.a,.b{c:1}
+```

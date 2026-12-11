@@ -68,3 +68,9 @@ a{color:lab(40% 56.6 39)}
 ```
 a{color:lab(40% 56.6 39)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:lab(40% 56.6 39)}
+```

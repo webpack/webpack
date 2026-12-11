@@ -42,3 +42,10 @@ a::before {
 a:before{content:'one
 two"; }"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { content: 'one
+two'; }
+```

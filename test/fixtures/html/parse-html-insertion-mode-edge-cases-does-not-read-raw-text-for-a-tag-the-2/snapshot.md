@@ -26,3 +26,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[38,38]:eof-in-frameset
 ```
 <frameset><noframes><frame></noframes></frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset><noframes><frame></noframes>
+```

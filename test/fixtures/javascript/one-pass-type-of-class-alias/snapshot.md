@@ -83,3 +83,17 @@ console.log(typeof class {});
 ```
 "use strict";console.log("function"),console.log("function"),console.log("function"),console.log("function");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+class x {}
+const y = x;
+const z = class {};
+console.log(typeof x);
+console.log(typeof y);
+console.log(typeof z);
+console.log(typeof class {});
+
+```

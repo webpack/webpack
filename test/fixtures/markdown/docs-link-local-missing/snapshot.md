@@ -18,3 +18,10 @@ Root[0,22]
 ```
 [guide](./missing.md)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[guide](./missing.md)
+
+```

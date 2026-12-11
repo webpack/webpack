@@ -32,3 +32,9 @@ a {
 ```
 a{font:italic@less-666 20px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: italic @less-666 20px; }
+```

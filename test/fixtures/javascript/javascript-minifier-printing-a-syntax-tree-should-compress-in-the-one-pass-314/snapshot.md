@@ -52,3 +52,9 @@ function f(){function g(a,b){return arguments}return[g(1,2),g(3,4)]}
 ```
 function f(){function n(n,r){return arguments}return[n(1,2),n(3,4)]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){function g(a,b){return arguments}return[g(1,2),g(3,4)]}
+```

@@ -34,3 +34,9 @@ Stylesheet[0,43]
 ```
 #header{.navigation{display:block}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#header { .navigation { display: BLOCK; } }
+```

@@ -29,3 +29,9 @@ Stylesheet[0,27]
 ```
 :root{--boo-foo-bar:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --boo-foo-bar: 0; }
+```

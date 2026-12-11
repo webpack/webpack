@@ -27,3 +27,9 @@ a {
 ```
 a{stroke-dashoffset:-1.5}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{stroke-dashoffset:-1.5px}
+```

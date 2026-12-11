@@ -41,3 +41,16 @@ class C {
 ```
 class C{public;private(){}static readonly;protected(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  public
+  private() {}
+
+  static readonly
+  protected() {}
+}
+
+```

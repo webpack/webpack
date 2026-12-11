@@ -28,3 +28,9 @@ a {
 ```
 a{list-style-type:-moz-ethiopic-halehame}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style-type: -moz-ethiopic-halehame; }
+```

@@ -126,3 +126,9 @@ try{a}catch{b}try{a}catch{b}finally{c}try{a}finally{b}throw a;function f(){}
 ```
 try{a}catch{b}try{a}catch{b}finally{c}try{a}finally{b}throw a;function f(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { a } catch { b } try { a } catch (e) { b } finally { c } try { a } finally { b } try {} catch ({ a, 'b': c }) {} debugger; throw a; function f() { return; }
+```

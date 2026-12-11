@@ -35,3 +35,9 @@ a {
 ```
 a{grid-area:span 2/1/auto/-1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-area:span 2/1/auto/-1}
+```

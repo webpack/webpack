@@ -20,3 +20,10 @@ Program[0,8] sourceType="module"
 ```
 raw`42`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+raw`42`
+
+```

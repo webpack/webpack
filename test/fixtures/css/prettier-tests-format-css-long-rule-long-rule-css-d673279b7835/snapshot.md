@@ -27,3 +27,13 @@ Stylesheet[0,135]
 ```
 .nuclide-resize-sensitive-container-sensor, .nuclide-resize-sensitive-container-expand, .nuclide-resize-sensitive-container-shrink {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.nuclide-resize-sensitive-container-sensor,
+.nuclide-resize-sensitive-container-expand,
+.nuclide-resize-sensitive-container-shrink {
+}
+
+```

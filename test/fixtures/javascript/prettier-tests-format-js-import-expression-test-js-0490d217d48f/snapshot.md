@@ -34,3 +34,11 @@ import("module.js").then(a => a);
 ```
 import("module.js");import("module.js").then(a=>a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import("module.js");
+import("module.js").then((a) => a);
+
+```

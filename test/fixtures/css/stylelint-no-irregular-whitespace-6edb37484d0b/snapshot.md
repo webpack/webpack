@@ -25,3 +25,14 @@ Stylesheet[57,198]
 ```
  @media   only screen {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line no-irregular-whitespace */
+ @media
+/* stylelint-disable-next-line no-irregular-whitespace */
+  /* stylelint-disable-next-line no-irregular-whitespace */
+only screen
+{}
+```

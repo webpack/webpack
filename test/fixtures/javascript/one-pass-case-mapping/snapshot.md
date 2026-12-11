@@ -112,3 +112,16 @@ console.log(105),console.log("I"),console.log("SS"),console.log("ΣΣ"),console.
 ```
 console.log(105),console.log("I"),console.log("SS"),console.log("ΣΣ"),console.log("ΣΣ".toLowerCase()),console.log("İ".toUpperCase()),console.log("Ƀ".toLowerCase());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log("İ".toLowerCase().charCodeAt(0));
+console.log("ı".toUpperCase());
+console.log("ß".toUpperCase());
+console.log("σς".toUpperCase());
+console.log("ΣΣ".toLowerCase());
+console.log("İ".toUpperCase());
+console.log("Ƀ".toLowerCase());
+
+```

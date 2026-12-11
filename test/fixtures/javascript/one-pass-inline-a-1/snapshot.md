@@ -72,3 +72,19 @@ function test(){for(var i=0;i<2;i++){}console.log("test",i)}var run=[function(){
 ```
 [function(){for(var i=0;i<2;i++);console.log(`test`,i)}][0]();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function test() {
+	for (var i = 0; i < 2; i++) {}
+	console.log("test", i);
+}
+var run = [
+	function () {
+		return test();
+	}
+];
+run[0]();
+
+```

@@ -68,3 +68,9 @@ function f(Math){Math.abs=g;h(Math)}Math.prototype.abs=k;y=1;x=Math.abs(-1);
 ```
 function f(a){a.abs=g,h(a)}Math.prototype.abs=k,y=1,x=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(Math){Math.abs=g;h(Math)}Math.prototype.abs=k;y=1;x=Math.abs(-1)
+```

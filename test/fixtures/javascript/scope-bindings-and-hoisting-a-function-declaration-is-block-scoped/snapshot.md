@@ -35,3 +35,9 @@ test();
 ```
 {function test(){}test()}test();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ function test() {} test(); } test();
+```

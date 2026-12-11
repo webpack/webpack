@@ -34,3 +34,10 @@ try {
 ```
 try{true}catch{foo()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { true } catch { foo() }
+
+```

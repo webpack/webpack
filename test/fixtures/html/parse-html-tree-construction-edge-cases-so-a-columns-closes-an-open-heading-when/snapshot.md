@@ -28,3 +28,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[5,9]:unexpected-start-ta
 ```
 <h1>a</h1><h2>b</h2>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<h1>a<h2>b
+```

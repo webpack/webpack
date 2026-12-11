@@ -33,3 +33,10 @@ var [...{ length }] = [1, 2, 3];
 ```
 var[...{length}]=[1,2,3];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var [...{length}] = [ 1, 2, 3];
+
+```

@@ -36,3 +36,9 @@ x()
 do{}while(a)
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x(); do ; while (a)
+```

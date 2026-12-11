@@ -24,3 +24,9 @@ Stylesheet[0,14]
 ```
 @keyframes k{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{}
+```

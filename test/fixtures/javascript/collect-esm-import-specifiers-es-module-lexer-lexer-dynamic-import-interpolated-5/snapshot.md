@@ -30,3 +30,9 @@ import(`a${{ y: 1 }}b`);
 ```
 import(`a${{y:1}}b`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`a${ {y:1} }b`)
+```

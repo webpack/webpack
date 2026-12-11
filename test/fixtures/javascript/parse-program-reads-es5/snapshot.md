@@ -60,3 +60,11 @@ Program[0,43] sourceType="script"
           key: Identifier[35,36] name="e"
           value: Literal[38,39] value=2 raw="2"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+do a(); while (b);
+var o = { d: 1, e: 2 };
+
+```

@@ -29,3 +29,15 @@ Document[0,62]
 <!doctype html><body>
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+
+<!-- @format -->
+<!doctype html>
+<html>
+            </html>
+
+```

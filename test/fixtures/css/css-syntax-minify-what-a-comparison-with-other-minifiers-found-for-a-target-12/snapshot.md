@@ -48,3 +48,9 @@ Stylesheet[0,66]
 ```
 @supports(-webkit-mask-image:none) or (mask-image:url(x)){a{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (-webkit-mask-image:none) or (mask-image:url(x)){a{x:1}}
+```

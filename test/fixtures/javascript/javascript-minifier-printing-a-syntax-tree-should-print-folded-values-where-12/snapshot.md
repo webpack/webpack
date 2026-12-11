@@ -37,3 +37,9 @@ export class A extends(this===undefined?B:B){}
 ```
 export class A extends B{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export class A extends (this === undefined ? B : B) {}
+```

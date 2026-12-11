@@ -33,3 +33,10 @@ import("c", {});
 ```
 import a from"b"with{type:"json"};import("c",{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from "b" with { type: "json" }; import("c", {});
+
+```

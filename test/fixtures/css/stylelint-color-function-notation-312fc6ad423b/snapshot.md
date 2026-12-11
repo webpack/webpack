@@ -33,3 +33,9 @@ a {
 ```
 a{color:rgba(VaR(--bar),.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgba(VaR(--bar), 0.5); }
+```

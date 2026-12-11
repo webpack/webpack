@@ -39,3 +39,15 @@ Stylesheet[0,115]
 ```
 @import "./settings";@import "./components";@import "./themes";.class{float:left}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+        @import         "./settings"    ;
+
+
+@import      "./components" ;@import "./themes";
+.class{float: left;
+}
+
+```

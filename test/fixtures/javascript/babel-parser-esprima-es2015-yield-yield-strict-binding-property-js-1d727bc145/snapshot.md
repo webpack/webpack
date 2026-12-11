@@ -31,3 +31,10 @@ var { yield: x } = foo;
 ```
 "use strict";var{yield:x}=foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict"; var { yield: x } = foo;
+
+```

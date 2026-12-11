@@ -28,3 +28,9 @@ a {
 ```
 a{color:canvastext}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: CanvasText; }
+```

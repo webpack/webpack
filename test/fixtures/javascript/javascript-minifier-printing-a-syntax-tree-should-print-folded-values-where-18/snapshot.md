@@ -43,3 +43,9 @@ export function f(o){if(!!("a"in o))g()}
 ```
 export function f(o){"a"in o&&g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(o){ if (!!("a" in o)) g() }
+```

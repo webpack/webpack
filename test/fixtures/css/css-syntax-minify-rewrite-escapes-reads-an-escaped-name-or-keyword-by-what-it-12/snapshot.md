@@ -33,3 +33,9 @@ a{--x:WHITE}
 ```
 a{--x:WHITE}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{\2d -x:WHITE}
+```

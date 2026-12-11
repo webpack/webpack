@@ -36,3 +36,9 @@ h1[href *= "test"] {
 ```
 h1[href*=test]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1[  href  *=  "test"  ]{color:red}
+```

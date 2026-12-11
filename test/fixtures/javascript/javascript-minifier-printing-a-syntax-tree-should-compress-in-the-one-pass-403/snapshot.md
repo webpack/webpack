@@ -37,3 +37,9 @@ x = 1;
 ```
 x=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{"use strict"}x=1
+```

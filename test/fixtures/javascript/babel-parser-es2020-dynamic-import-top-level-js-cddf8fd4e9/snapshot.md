@@ -45,3 +45,15 @@ import("testing.js").then(() => {});
 ```
 import("testing.js");const test="hello";import(`testing/${test}.js`);import("testing.js").then(()=>{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import('testing.js');
+
+const test = 'hello';
+import(`testing/${test}.js`);
+
+import('testing.js').then(() => {});
+
+```

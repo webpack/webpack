@@ -40,3 +40,9 @@ Stylesheet[0,49]
 ```
 @layer base{.a{padding:env(safe-area-inset-top)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{padding:env(safe-area-inset-top)}}
+```

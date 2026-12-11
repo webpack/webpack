@@ -44,3 +44,12 @@ export const value =
 ```
 export const value=function(r){return-r}(0||(globalThis.a,globalThis.b));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const value = (function (r) {
+	return -r;
+})(0 || (globalThis.a, globalThis.b));
+
+```

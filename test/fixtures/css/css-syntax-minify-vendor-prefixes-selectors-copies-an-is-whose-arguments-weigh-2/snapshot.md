@@ -43,3 +43,9 @@ Stylesheet[0,39]
 ```
 :-webkit-any([data-value="a,b"],.b) c{color:red}:-moz-any([data-value="a,b"],.b) c{color:red}:is([data-value="a,b"],.b) c{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is([data-value="a,b"],.b) c{color:red}
+```

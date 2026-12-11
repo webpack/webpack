@@ -41,3 +41,9 @@ a.\31 23{& b{color:red}}
 ```
 :is(a.\31 23) b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.\31 23{& b{color:red}}
+```

@@ -60,3 +60,9 @@ function f(){var n=g();h(n,n);return k}
 ```
 function f(){var n=g();h(n,n);return k}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(){var y=g();h(y,y)})();return k}
+```

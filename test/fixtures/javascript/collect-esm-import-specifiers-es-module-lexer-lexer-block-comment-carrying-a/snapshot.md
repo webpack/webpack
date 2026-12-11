@@ -25,3 +25,9 @@ export default async function foo() {}
 ```
 export default async function foo(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default async /* c */ function foo () {}
+```

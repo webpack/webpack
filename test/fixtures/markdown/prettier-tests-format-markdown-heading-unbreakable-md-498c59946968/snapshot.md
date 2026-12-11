@@ -18,3 +18,10 @@ Root[0,60]
 ```
 ### `reporters` [array<moduleName | [moduleName, options]>]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+### `reporters` [array<moduleName | [moduleName, options]>]
+
+```

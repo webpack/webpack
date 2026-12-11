@@ -45,3 +45,18 @@ Document[0,152]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="..."/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <pattern/>
+    <g>
+        <marker>
+            <a/>
+        </marker>
+    </g>
+    <path d="..."/>
+</svg>
+
+```

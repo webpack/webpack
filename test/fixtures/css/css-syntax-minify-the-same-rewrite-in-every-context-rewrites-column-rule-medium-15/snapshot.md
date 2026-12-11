@@ -39,3 +39,9 @@ Stylesheet[0,24]
 ```
 .p{.a{column-rule:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{column-rule:none}}
+```

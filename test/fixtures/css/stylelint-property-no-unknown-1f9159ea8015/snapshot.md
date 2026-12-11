@@ -29,3 +29,9 @@ Stylesheet[0,21]
 ```
 .foo{fill:#000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { fill: black; }
+```

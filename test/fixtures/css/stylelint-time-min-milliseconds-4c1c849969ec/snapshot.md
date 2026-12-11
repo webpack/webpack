@@ -34,3 +34,9 @@ a {
 ```
 a{transition:foo.8s.2s ease-in-out}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: foo 0.8s ease-in-out 200ms; }
+```

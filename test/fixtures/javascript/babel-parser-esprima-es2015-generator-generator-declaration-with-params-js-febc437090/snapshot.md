@@ -27,3 +27,10 @@ function* foo(x, y, z) {}
 ```
 function*foo(x,y,z){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function *foo(x, y, z) {}
+
+```

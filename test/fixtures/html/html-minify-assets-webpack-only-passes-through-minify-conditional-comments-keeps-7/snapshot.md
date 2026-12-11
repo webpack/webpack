@@ -31,3 +31,9 @@ warning[0,17]:expected-doctype-but-got-start-tag
 ```
 <html class=ie></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html class="ie">
+```

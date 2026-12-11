@@ -32,3 +32,9 @@ a {
 ```
 a{color:random(10,50)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: random(10, 50); }
+```

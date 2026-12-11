@@ -29,3 +29,9 @@ a {
 ```
 a{font-family:Helvetica Neue,Arial}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:"Helvetica Neue",Arial}
+```

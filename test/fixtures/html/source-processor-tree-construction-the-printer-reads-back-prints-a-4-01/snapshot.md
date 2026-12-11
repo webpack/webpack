@@ -33,3 +33,9 @@ warning[0,63]:unknown-doctype warning[73,73]:expected-closing-tag-but-got-eof
 ```
 <!doctype html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><p><table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"><p><table>
+```

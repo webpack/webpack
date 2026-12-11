@@ -28,3 +28,9 @@ a {
 ```
 a{caption-side:top}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { caption-side: top; }
+```

@@ -41,3 +41,14 @@ warning[75,76]:newline-in-string warning[80,81]:newline-in-string
 "; }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      /* stylelint-disable block-no-empty */
+      .foo { content: "horse 
+"; }
+      /* stylelint-enable block-no-empty */
+    
+```

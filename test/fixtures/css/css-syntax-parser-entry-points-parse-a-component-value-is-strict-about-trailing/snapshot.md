@@ -29,3 +29,9 @@ Ident[0,1] value="a"
 Whitespace[1,2] value=" "
 Ident[2,3] value="b"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a b
+```

@@ -58,3 +58,9 @@ function f(c){var x;if(c)x=(g(),h());else x=(g(),h());return x}
 ```
 function f(c){var x;return x=(g(),h()),x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(c){var x;if(c)x=(g(),h());else x=(g(),h());return x}
+```

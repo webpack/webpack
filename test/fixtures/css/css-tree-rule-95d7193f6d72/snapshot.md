@@ -29,3 +29,9 @@ boom! {
 ```
 boom!{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+boom! {color:red}
+```

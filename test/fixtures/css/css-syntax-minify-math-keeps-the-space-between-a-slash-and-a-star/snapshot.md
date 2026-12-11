@@ -39,3 +39,9 @@ a {
 ```
 a{width:calc(10px/ *2)}b{c:d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc(10px / *2)} b{c:d}
+```

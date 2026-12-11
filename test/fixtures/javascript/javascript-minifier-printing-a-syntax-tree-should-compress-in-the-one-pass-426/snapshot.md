@@ -45,3 +45,9 @@ function f(){l:while(a){x();continue l}}
 ```
 function f(){for(;a;)x()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){l:while(a){x();continue l}}
+```

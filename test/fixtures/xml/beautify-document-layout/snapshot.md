@@ -57,3 +57,12 @@ Document[0,202]
 <root first="first second third" second="a quoted > value" lines="first   second">Hello <b>world</b>!first
   second<child first="first second third" second="another long attribute"/></root>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<root first="first second third" second="a quoted > value" lines="first
+  second">Hello <b>world</b>!<![CDATA[first
+  second]]><child first="first second third" second="another long attribute"/></root>
+
+```

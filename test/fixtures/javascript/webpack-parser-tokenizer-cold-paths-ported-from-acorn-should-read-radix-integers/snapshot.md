@@ -25,3 +25,9 @@ var x = 255;
 ```
 var x=255;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 0xFF
+```

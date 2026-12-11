@@ -41,3 +41,9 @@ Stylesheet[0,51]
 ```
 @supports(display:grid)and (gap:1px){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid)and (gap:1px){a{color:red}}
+```

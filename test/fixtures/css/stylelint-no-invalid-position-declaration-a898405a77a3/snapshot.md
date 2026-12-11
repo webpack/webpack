@@ -33,3 +33,9 @@ Stylesheet[0,37]
 ```
 @--bar{@media all{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@--bar { @media all { color: red; } }
+```

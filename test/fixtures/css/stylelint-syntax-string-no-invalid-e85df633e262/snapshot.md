@@ -27,3 +27,9 @@ Stylesheet[0,59]
 ```
 @property{syntax:"<length> | <color># | <percentage>"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property { syntax: "<length> | <color># | <percentage>"; }
+```

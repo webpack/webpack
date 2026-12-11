@@ -45,3 +45,9 @@ Stylesheet[0,38]
 ```
 .k{color:red;.n{top:0}color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.k{co\6c or:red;.n{top:0}co\6c or:red}
+```

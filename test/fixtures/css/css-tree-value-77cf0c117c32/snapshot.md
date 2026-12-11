@@ -27,3 +27,9 @@ a {
 ```
 a{p:url(a - b.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:url(a - b.png)}
+```

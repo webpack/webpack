@@ -38,3 +38,9 @@ warning[0,26]:expected-doctype-but-got-start-tag warning[26,26]:expected-closing
 ```
 <button></button>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<button type="ZzCustomZz">
+```

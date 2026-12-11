@@ -28,3 +28,9 @@ a {
 ```
 a{animation:INITIAL}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: INITIAL; }
+```

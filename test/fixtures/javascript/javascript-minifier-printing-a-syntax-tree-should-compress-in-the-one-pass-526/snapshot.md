@@ -63,3 +63,9 @@ void{a:g()}.b;typeof function(){return g()}().x;delete{a:g()}.b.c();
 ```
 (void g());g().x;({a:g()}).b.c();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+void {a:g()}.b;typeof function(){return g()}().x;delete {a:g()}.b.c()
+```

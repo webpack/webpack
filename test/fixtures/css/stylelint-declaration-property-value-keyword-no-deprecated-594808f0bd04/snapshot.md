@@ -28,3 +28,9 @@ a {
 ```
 a{width:min-intrinsic}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: min-intrinsic; }
+```

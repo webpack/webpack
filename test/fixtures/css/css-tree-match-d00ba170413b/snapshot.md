@@ -34,3 +34,9 @@ a {
 ```
 a{p:2px 3px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(2 * 1px) 3px}
+```

@@ -45,3 +45,9 @@ export function g(){var x=import.meta;x.url()}
 ```
 export function g(){import.meta.url()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function g(){ var x = import.meta; x.url() }
+```

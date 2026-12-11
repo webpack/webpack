@@ -30,3 +30,9 @@ a {
 ```
 a{color:inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;color:inherit}
+```

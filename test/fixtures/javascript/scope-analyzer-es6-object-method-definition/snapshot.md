@@ -27,3 +27,13 @@ Program[0,42] sourceType="module"
 ```
 ({constructor(){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				({
+					constructor() {
+					}
+				})
+```

@@ -30,3 +30,13 @@ Document[0,139]
 ```
 <?xml version="1.0" encoding="ISO-8859-15" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg"><desc>áèîäöüß€ŠšŽžŒœŸ</desc></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="ISO-8859-15" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+ <desc>áèîäöüß€ŠšŽžŒœŸ</desc>
+</svg>
+
+```

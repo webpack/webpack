@@ -32,3 +32,9 @@ a {
 ```
 a{transition:opacity 1s 2s ease-in}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:opacity/*c*/1s ease-in 2s}
+```

@@ -27,3 +27,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[29,29]:expected-closing-
 ```
 <em><select></select></em><x></x>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<em><select></select></em><x>
+```

@@ -26,3 +26,9 @@ throw { message: "Error" };
 ```
 throw{message:"Error"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+throw { message: "Error" }
+```

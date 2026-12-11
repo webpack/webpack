@@ -28,3 +28,13 @@ a {
 ```
 a{top:.123px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      /* stylelint-disable block-no-empty */
+      a { top: 0.123px; }
+      /* stylelint-enable block-no-empty */
+    
+```

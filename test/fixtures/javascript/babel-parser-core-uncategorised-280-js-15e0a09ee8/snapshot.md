@@ -30,3 +30,9 @@ try {} finally {
 ```
 try{}finally{cleanup(stuff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { } finally { cleanup(stuff) }
+```

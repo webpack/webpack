@@ -44,3 +44,9 @@ a {
 ```
 a{color:pink;{&:hover{color:#000}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: pink; { &:hover { color: orange; color: black; } } }
+```

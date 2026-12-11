@@ -97,3 +97,9 @@ Program[0,143] sourceType="module"
 ```
 (function(Infinity){eval("");console.log(1/0,-1/0,1/0+"",{Infinity:1}[1/0],{[1/0]:2}[1/0],delete(1/0),new class{[1/0]=1/0}[1/0])})(5);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(Infinity){eval("");console.log(1e400,-1e400,1e400+"",{1e400:1}[1/0],{[1e400]:2}[1/0],delete 1e400,new class{[1e400]=1e400}[1/0])})(5)
+```

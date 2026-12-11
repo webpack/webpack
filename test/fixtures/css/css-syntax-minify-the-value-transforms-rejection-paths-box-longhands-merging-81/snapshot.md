@@ -32,3 +32,9 @@ Stylesheet[0,41]
 ```
 .a:not(:-ms-input-placeholder){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:not(:-ms-input-placeholder){color:red}
+```

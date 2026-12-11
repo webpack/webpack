@@ -41,3 +41,12 @@ if(a)switch(typeof b){}if(c)switch(typeof d){}else e();
 ```
 a,c||e();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) switch (typeof b) {}
+// An `else` keeps the `if` whole.
+if (c) switch (typeof d) {} else e();
+
+```

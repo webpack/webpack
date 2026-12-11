@@ -40,3 +40,12 @@ class Fails extends class {
 ```
 class Fails extends class{c(){}}{c=super.c()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Fails extends class { c(){} } {
+  c = super.c();
+}
+
+```

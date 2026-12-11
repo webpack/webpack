@@ -28,3 +28,9 @@ Stylesheet[0,27]
 ```
 "[x=\"\\000061\r\nb\"]{color:red}"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"[x=\"\\000061\r\nb\"]{color:red}"
+```

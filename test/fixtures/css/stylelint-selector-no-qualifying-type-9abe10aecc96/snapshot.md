@@ -22,3 +22,9 @@ Stylesheet[0,19]
 ```
 [title~=flower] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[title~=flower] { }
+```

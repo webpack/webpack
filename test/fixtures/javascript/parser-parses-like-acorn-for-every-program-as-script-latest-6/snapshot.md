@@ -38,3 +38,9 @@ lbl: for (;;) {
 ```
 lbl:for(;;){inner:for(;;){continue lbl}break lbl}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+lbl: for (;;) { inner: for (;;) { continue lbl; } break lbl; }
+```

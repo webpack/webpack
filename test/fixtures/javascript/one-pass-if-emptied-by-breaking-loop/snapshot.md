@@ -74,3 +74,22 @@ var log=[],t=1;log.push(t),console.log(log.join());
 ```
 var o=[];o.push(1),console.log(o.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+var t = 1;
+if (t)
+	for (
+		;
+		(function f() {
+			return f;
+		})();
+
+	)
+		break;
+log.push(t);
+console.log(log.join());
+
+```

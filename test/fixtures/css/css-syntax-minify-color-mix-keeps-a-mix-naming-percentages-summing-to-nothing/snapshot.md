@@ -38,3 +38,9 @@ a {
 ```
 a{color:color-mix(in srgb,red 0%,blue 0%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in srgb,red 0%,blue 0%)}
+```

@@ -34,3 +34,9 @@ if (!(a(), b(c)(d))) e();
 ```
 if(!(a(),b(c)(d)))e();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(!(a(),b(c)(d)))e();
+```

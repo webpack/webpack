@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:@less-666}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: @less-666; }
+```

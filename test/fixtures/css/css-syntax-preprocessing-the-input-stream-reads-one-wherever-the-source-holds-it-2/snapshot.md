@@ -21,3 +21,9 @@ error[6,6]:eof-in-qualified-rule
 ```
 Dimension[0,6] name="�red" value=12 integer name[2,6] value[0,2]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"12\u0000red"
+```

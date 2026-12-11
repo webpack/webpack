@@ -142,3 +142,32 @@ var log=[];log.push("ran"),log.push("set up");var kept={};log.push(typeof kept),
 ```
 var log=[];log.push("ran");function setup(load){load("lib"),log.push("set up")}setup(function(){return[]}),function(){var kept={};log.push(typeof kept)}(),console.log(log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// A declarator nothing reads, set to a call of a function passed for its
+// parameter that prints as the literal it returns, leaves nothing behind.
+var log = [];
+(function (load) {
+	var unused = load("lib");
+	log.push("ran");
+})(function () {
+	return {};
+});
+function setup(load) {
+	var unused = load("lib");
+	log.push("set up");
+}
+setup(function () {
+	return [];
+});
+(function (load) {
+	var kept = load("lib");
+	log.push(typeof kept);
+})(function () {
+	return {};
+});
+console.log(log.join());
+
+```

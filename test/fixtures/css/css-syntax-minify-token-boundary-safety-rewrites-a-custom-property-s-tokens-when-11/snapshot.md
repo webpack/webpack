@@ -34,3 +34,9 @@ a{--x:1px/*!k*/2px}
 ```
 a{--x:1px/*!k*/2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:1px/*!k*/2px}
+```

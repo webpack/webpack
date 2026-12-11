@@ -31,3 +31,9 @@ a {
 ```
 a{text-decoration:underline solid overline}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline solid overline}
+```

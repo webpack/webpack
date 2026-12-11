@@ -68,3 +68,19 @@ function f() {
 }
 console.log(f());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function work() {
+	console.log("work");
+}
+function f() {
+	{
+		work();
+	}
+	return 1;
+}
+console.log(f());
+
+```

@@ -42,3 +42,9 @@ var o =
 ```
 var o={a:1,async foo(promise){await promise}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { a: 1, async foo(promise) { await promise } }
+```

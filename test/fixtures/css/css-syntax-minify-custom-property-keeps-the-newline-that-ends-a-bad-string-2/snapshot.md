@@ -47,3 +47,10 @@ a {
 a{--x:f("abc
  y);color:red}b{c:d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:f("abc
+  y);color:red} b{c:d}
+```

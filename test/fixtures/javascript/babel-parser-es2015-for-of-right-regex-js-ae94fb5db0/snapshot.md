@@ -38,3 +38,11 @@ for (var x = of / foo / g; ;) ;
 ```
 for(var x of/foo/g);for(var x=of/foo/g;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var x of /foo/g);
+
+for (var x = of /foo/g;;);
+```

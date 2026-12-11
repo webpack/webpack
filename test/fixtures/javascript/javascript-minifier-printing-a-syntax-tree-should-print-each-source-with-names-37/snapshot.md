@@ -80,3 +80,9 @@ x=f(),y=(b,c),z=g(h);
 ```
 x=f(),y=(b,c),z=g(h);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = /*@__PURE__*/ f(); y = (/* a */ (b, c) /* d */); z = (/* e */ g) /* f */ (h)
+```

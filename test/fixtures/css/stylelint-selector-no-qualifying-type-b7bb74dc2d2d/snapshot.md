@@ -21,3 +21,9 @@ Stylesheet[0,18]
 ```
 [target].class {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[target].class { }
+```

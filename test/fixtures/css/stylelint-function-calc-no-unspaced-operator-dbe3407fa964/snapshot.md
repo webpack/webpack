@@ -36,3 +36,9 @@ a {
 ```
 a{font-size:clamp(1rem,2.5vw,1rem 1rem)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: clamp(1rem, 2.5vw, 1rem+1rem); }
+```

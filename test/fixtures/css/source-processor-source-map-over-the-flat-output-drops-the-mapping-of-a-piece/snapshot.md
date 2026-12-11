@@ -38,3 +38,16 @@ a {
 ```
 a{color:blue}b{color:lime}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+  color : red ;
+  color : blue ;
+}
+b {
+  color : lime ;
+}
+
+```

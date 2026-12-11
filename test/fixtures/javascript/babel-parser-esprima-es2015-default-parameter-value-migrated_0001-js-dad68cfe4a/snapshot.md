@@ -27,3 +27,10 @@ function f(a = 1) {}
 ```
 function f(a=1){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a = 1) {}
+
+```

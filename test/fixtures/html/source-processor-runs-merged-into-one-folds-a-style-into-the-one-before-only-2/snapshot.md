@@ -49,3 +49,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p><style media=print>a,b{color:red}</style><style media=screen>c{color:red}</style><style title=x>d{color:red}</style>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><style media=print>a{color:red}</style><style media=print>b{color:red}</style><style media=screen>c{color:red}</style><style title=x>d{color:red}</style>
+```

@@ -30,3 +30,9 @@ var arrow = (a, b, c, d) => {};
 ```
 var arrow=(a,b,c,d)=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var arrow = (a, b, c, d) => {}
+```

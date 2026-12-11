@@ -41,3 +41,9 @@ x = 1;
 ```
 {"use strict";g()}x=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{"use strict";g()}x=1
+```

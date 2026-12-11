@@ -28,3 +28,10 @@ Stylesheet[0,22]
 ```
 p, img:not(a , div) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p, img:not(a
+, div) {}
+```

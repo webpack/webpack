@@ -32,3 +32,9 @@ a {
 ```
 a{x:.333333334px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(1/3*1px)}
+```

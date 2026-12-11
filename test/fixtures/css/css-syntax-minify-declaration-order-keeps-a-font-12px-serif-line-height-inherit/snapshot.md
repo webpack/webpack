@@ -38,3 +38,9 @@ a{font:12px serif;line-height:inherit}
 ```
 a{font:12px serif;line-height:inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:12px serif;line-height:inherit}
+```

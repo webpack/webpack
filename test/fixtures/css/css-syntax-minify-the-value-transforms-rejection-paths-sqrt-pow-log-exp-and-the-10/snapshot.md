@@ -30,3 +30,9 @@ a {
 ```
 a{x:calc(e*100px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(e*100px)}
+```

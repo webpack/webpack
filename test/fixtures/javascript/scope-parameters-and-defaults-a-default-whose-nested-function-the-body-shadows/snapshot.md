@@ -44,3 +44,9 @@ function foo(
 ```
 let a;function foo(b=function(){a}){let a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; function foo(b = function () { a }) { let a; }
+```

@@ -21,3 +21,9 @@ Stylesheet[0,28]
 ```
 @supports (-vendor-name:1) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (-vendor-name:1){}
+```

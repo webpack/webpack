@@ -48,3 +48,9 @@ function f(x,y,g){return[x?!1:y?y||g:!0]}
 ```
 function f(x,y,g){return[x?!1:!y||y||g]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[x?!1:y?y||g:!0]}
+```

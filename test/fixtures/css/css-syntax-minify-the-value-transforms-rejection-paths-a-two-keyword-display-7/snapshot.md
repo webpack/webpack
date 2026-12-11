@@ -29,3 +29,9 @@ a {
 ```
 a{display:run-in}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:run-in flow}
+```

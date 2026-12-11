@@ -46,3 +46,9 @@ Stylesheet[0,50]
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { li { & + .ab, .ef.ef { .cd {} } } }
+```

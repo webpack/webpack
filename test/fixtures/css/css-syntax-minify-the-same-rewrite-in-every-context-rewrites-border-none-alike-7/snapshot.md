@@ -40,3 +40,9 @@ Stylesheet[0,30]
 ```
 @scope(.card){.a{border:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope(.card){.a{border:none}}
+```

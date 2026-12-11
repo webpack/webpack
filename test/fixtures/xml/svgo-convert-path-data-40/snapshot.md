@@ -30,3 +30,12 @@ Document[0,104]
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M10 10t20 0 20 20"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <path d="M10 10t20 0t20 20"/>
+</svg>
+
+```

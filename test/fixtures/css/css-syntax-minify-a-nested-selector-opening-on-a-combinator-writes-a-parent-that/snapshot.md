@@ -40,3 +40,9 @@ a,e{>b{top:0}}
 ```
 :is(a,e)>b{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a,e{>b{top:0}}
+```

@@ -41,3 +41,9 @@ const o =
 ```
 const o={async*m(){await a;yield b}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const o = { async *m() { await a; yield b; } };
+```

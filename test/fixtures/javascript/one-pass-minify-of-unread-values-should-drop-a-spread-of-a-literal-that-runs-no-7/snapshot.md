@@ -37,3 +37,9 @@ Program[0,48] sourceType="module"
 ```
 ({.../a/}),{...1n},{...function(){}},{...()=>{}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({.../a/},{...1n},{...function(){}},{...()=>{}})
+```

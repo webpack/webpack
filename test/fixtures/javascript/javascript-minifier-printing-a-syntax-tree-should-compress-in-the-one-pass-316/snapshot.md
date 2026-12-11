@@ -58,3 +58,9 @@ function f(){function g(x,y=arguments[2]){return[x,y]}return[g(1,2,3),g(5)]}
 ```
 function f(){function n(n,r=arguments[2]){return[n,r]}return[n(1,2,3),n(5)]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){function g(x,y=arguments[2]){return[x,y]}return[g(1,2,3),g(5)]}
+```

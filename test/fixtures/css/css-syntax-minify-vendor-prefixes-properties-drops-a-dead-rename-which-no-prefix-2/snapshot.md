@@ -36,3 +36,9 @@ a{-ms-flex-align:start;align-items:flex-start}
 ```
 a{align-items:flex-start}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-ms-flex-align:start;align-items:flex-start}
+```

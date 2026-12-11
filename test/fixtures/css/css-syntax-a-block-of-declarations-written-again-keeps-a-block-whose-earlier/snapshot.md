@@ -51,3 +51,11 @@ Stylesheet[0,61]
 ```
 .b,.c{display:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.b{display:none}
+.a::-ms-clear{display:none}
+.c{display:none}
+```

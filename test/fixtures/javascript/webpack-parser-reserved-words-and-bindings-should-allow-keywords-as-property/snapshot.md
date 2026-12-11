@@ -39,3 +39,9 @@ obj.enum;
 ```
 obj.class;obj.enum;({if:1,default:2});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+obj.class; obj.enum; ({ if: 1, default: 2 });
+```

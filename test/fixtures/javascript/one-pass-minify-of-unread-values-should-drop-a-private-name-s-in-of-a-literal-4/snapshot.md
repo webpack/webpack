@@ -48,3 +48,9 @@ Program[0,36] sourceType="module"
 ```
 (class{#x;static{#x in{get a(){}}}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{#x;static{#x in{get a(){}}}})
+```

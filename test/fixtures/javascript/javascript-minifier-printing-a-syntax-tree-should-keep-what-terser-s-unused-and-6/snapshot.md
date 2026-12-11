@@ -39,3 +39,9 @@ h(function(){return 1}());
 ```
 h(function(){return 1}());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h((function(){return 1})())
+```

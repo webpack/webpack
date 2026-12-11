@@ -56,3 +56,9 @@ a {
 ```
 a{x:1;y:2}@media p{i{q:1}}b{x:1;y:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1}a{y:2}@media p{i{q:1}}b{x:1}b{y:2}
+```

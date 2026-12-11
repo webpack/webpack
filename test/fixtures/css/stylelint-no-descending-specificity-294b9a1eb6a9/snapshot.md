@@ -40,3 +40,9 @@ a:hover {
 ```
 a:hover{color:red}a::-webkit-slider-thumb{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover { color: red; } a::-webkit-slider-thumb { color: red; }
+```

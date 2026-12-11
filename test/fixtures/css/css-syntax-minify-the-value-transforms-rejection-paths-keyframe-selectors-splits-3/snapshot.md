@@ -34,3 +34,9 @@ Stylesheet[0,36]
 ```
 @keyframes k{fro\,m,0%{opacity:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{fro\,m,from{opacity:0}}
+```

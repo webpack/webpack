@@ -77,3 +77,10 @@ console.log(1)
 #!/usr/bin/env node
 "use strict";console.log(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env node
+'use strict'; console.log(1)
+```

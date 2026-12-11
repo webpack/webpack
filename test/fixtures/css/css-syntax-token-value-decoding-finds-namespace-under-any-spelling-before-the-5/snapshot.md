@@ -27,3 +27,9 @@ Stylesheet[0,26]
 ```
 @a\@namespace x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@a\@namespace x;@media x{}
+```

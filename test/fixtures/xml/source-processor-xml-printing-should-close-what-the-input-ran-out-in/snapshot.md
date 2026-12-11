@@ -23,3 +23,9 @@ Document[0,12]
 ```
 <r/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<r><!-- open
+```

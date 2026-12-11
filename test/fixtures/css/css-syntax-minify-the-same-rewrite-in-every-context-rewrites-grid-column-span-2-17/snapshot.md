@@ -42,3 +42,9 @@ Stylesheet[0,28]
 ```
 .p{&:hover{grid-column:1/3}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{grid-column:1/3}}
+```

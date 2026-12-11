@@ -45,3 +45,19 @@ Program[0,132] sourceType="module"
 ```
 (function(){var{shorthand,key:value,hello:{world}}=object})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					var {
+						shorthand,
+						key: value,
+						hello: {
+							world
+						}
+					} = object;
+				}());
+			
+```

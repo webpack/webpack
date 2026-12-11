@@ -17,3 +17,10 @@ Root[0,10]
 ```
 unrelated
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+unrelated
+
+```

@@ -29,3 +29,10 @@ try {} catch ([a = 0]) {}
 ```
 try{}catch([a=0]){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { } catch ([a = 0]) { }
+
+```

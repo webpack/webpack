@@ -48,3 +48,9 @@ use(a, a);
 ```
 var a=function(o){return o.x+o.y}(r(1));use(a,a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a=function(o){return o.x+o.y}(r(1));use(a,a)
+```

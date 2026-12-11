@@ -53,3 +53,23 @@ obj = { "foo-bar": "", 1: "" };
 ```
 obj={foo:"",1:""};obj={bar:"",1:""};obj={"foo-bar":"",1:""};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+obj = {
+  foo: "",
+  1: ""
+};
+
+obj = {
+  "bar": "",
+  1: ""
+};
+
+obj = {
+  "foo-bar": "",
+  1: ""
+};
+
+```

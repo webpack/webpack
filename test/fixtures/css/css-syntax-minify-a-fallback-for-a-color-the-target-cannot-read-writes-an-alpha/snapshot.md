@@ -48,3 +48,9 @@ a{color:#ef8f9480;color:lch(70% 40 20 / .5)}
 ```
 a{color:rgba(239,143,148,.5);color:lch(70% 40 20 / .5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:lch(70% 40 20 / .5)}
+```

@@ -42,3 +42,10 @@ Stylesheet[0,46]
 ```
 #foo>:matches(ol,ul),:not(.foo){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not(.foo),
+#foo > :matches(ol, ul){color:red}
+```

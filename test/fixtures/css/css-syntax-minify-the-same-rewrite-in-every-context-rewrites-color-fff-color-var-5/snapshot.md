@@ -43,3 +43,9 @@ Stylesheet[0,44]
 ```
 @supports(display:grid){.a{color:var(--c)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{color:var(--c)}}
+```

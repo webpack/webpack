@@ -42,3 +42,9 @@ input::-ms-expand{display:none}
 ```
 input::-ms-expand{display:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::-ms-expand{display:none}
+```

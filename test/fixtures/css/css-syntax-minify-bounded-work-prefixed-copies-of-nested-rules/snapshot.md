@@ -58,3 +58,9 @@ a:autofill {
 ```
 a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{top:0}}}}}}}}}}}}}}}}}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{a:autofill{top:0}}}}}}}}}}}}}}}}}}}}
+```

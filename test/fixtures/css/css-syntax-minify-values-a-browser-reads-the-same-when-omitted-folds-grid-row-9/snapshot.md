@@ -36,3 +36,9 @@ a {
 ```
 a{grid-area:span a/span 2/auto/3}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-row:span a;grid-column:span 2/3}
+```

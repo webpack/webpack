@@ -31,3 +31,9 @@ Stylesheet[0,25]
 ```
 :host(foo,bar){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:host(foo,bar){color:red}
+```

@@ -33,3 +33,9 @@ warning[6,7]:unexpected-null-character warning[18,19]:unexpected-null-character 
 ```
 "<a b=\u0000&y c=\u0000&y></a>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<a b=\"\u0000&amp;y\" c='\u0000&amp;y'>"
+```

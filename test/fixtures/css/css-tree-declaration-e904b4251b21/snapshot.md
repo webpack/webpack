@@ -30,3 +30,9 @@ a {
 ```
 a{filter:alpha(opacity=60)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter: ALPHA(opacity=60)}
+```

@@ -44,3 +44,10 @@ function f(){var a;var b=(a=1,2)}
 ```
 function f(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { var a; var b = (a = 1, 2) }
+
+```
