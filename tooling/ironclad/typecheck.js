@@ -1385,7 +1385,8 @@ const checkNumbers = (code, filename, facts) => {
 				? `${base} | ${optional[2]}`
 				: null;
 		}
-		const generic = /^(Map|Set)<(.+)>$/.exec(trimmed);
+		// A `Record<K, V>` is a dictionary: a `Map`, read and written by its keys.
+		const generic = /^(Map|Set|Record)<(.+)>$/.exec(trimmed);
 		if (generic !== null) {
 			const parts = typeArguments(generic[2]).map(typeIn);
 			if (parts.includes(null)) return null;
@@ -2421,6 +2422,11 @@ const checkNumbers = (code, filename, facts) => {
 			const property = site.name(site.field(0, Field.property, callee));
 			const owner =
 				site.type(object) === NodeType.Identifier ? site.name(object) : "";
+			// `Object.keys(table)`: a dictionary's keys, in the order they were set.
+			if (owner === "Object" && property === "keys" && args.length === 1) {
+				const keys = mapTypes(args[0].type);
+				return keys === null ? UNKNOWN : of(`Array<${keys.key}>`);
+			}
 			// `Object.freeze(value)` is the value: a record's fields are fixed already.
 			if (owner === "Object" && property === "freeze" && args.length === 1) {
 				frozen.set(node, site.field(0, Field.arguments, node));
@@ -2801,6 +2807,12 @@ const checkNumbers = (code, filename, facts) => {
 						!site.flag(Flag.computed, node)
 					) {
 						return site.name(property) === "size" ? of("i32") : UNKNOWN;
+					}
+					// A dictionary's entry, `table[key]`: `undefined` where it has none.
+					const entry = mapTypes(array);
+					if (entry !== null) {
+						store(entry.key, typeOf(property), property);
+						return of(`${entry.value} | undefined`);
 					}
 					const fields = classes.get(/** @type {string} */ (array));
 					if (fields !== undefined && !site.flag(Flag.computed, node)) {
@@ -3357,8 +3369,24 @@ const checkNumbers = (code, filename, facts) => {
 			for (let i = 0; i < count; i++) {
 				const statement = site.field(i, Field.body, fn);
 				const type = site.type(statement);
-				if (
-					type !== NodeType.VariableDeclaration &&
+				if (type === NodeType.VariableDeclaration) {
+					// A call or an object literal a module-level binding is made of, run at start.
+					const declarators = site.fieldCount(Field.declarations, statement);
+					for (let j = 0; j < declarators; j++) {
+						const declarator = site.field(j, Field.declarations, statement);
+						const id = site.field(0, Field.id, declarator);
+						const init = site.field(0, Field.init, declarator);
+						if (
+							site.type(id) === NodeType.Identifier &&
+							init !== 0 &&
+							(site.type(init) === NodeType.CallExpression ||
+								site.type(init) === NodeType.ObjectExpression) &&
+							importOf(site, declarator, filename) === null
+						) {
+							store(lookup(site.name(id)), typeOf(init), init);
+						}
+					}
+				} else if (
 					type !== NodeType.FunctionDeclaration &&
 					type !== NodeType.ClassDeclaration
 				) {
