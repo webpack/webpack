@@ -43,6 +43,41 @@ const copyTest = {
 };
 
 /**
+ * Writes the charset each file's asset info says it is read in, once minimized.
+ * @type {WebpackPluginInstance}
+ */
+const recordCharsets = {
+	apply(compiler) {
+		compiler.hooks.compilation.tap("Test", (compilation) => {
+			compilation.hooks.processAssets.tap(
+				{
+					name: "record-charsets",
+					stage: compiler.webpack.Compilation.PROCESS_ASSETS_STAGE_REPORT
+				},
+				() => {
+					/** @type {Record<string, string>} */
+					const charsets = {};
+					for (const asset of compilation.getAssets()) {
+						if (asset.info.charset !== undefined) {
+							charsets[asset.name.replace(/^min\//, "")] = asset.info.charset;
+						}
+					}
+					const dir = `${compilation.outputOptions.htmlFilename}`.startsWith(
+						"min/"
+					)
+						? "min/"
+						: "";
+					compilation.emitAsset(
+						`${dir}charsets.json`,
+						new webpack.sources.RawSource(JSON.stringify(charsets))
+					);
+				}
+			);
+		});
+	}
+};
+
+/**
  * @param {boolean} minimize whether to minimize
  * @returns {Configuration} configuration
  */
@@ -53,9 +88,11 @@ const config = (minimize) => {
 		mode: "development",
 		devtool: false,
 		entry: {
+			bom: "./bom.html",
 			latin1: "./latin1.html",
 			utf16: "./utf16.html",
-			utf8: "./utf8.html"
+			utf8: "./utf8.html",
+			undeclared: "./undeclared.html"
 		},
 		output: {
 			htmlFilename: `${dir}[name].html`,
@@ -85,7 +122,7 @@ const config = (minimize) => {
 		},
 		experiments: { html: true, css: true },
 		ignoreWarnings: decodesLatin1 ? undefined : [/Left as written/],
-		plugins: [copyTest]
+		plugins: [copyTest, recordCharsets]
 	};
 };
 

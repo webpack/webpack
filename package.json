@@ -158,7 +158,7 @@
     "events": "^3.2.0",
     "graceful-fs": "^4.2.11",
     "mime-db": "^1.54.0",
-    "minimizer-webpack-plugin": "^5.15.0",
+    "minimizer-webpack-plugin": "^5.16.0",
     "schema-utils": "^4.8.7",
     "tapable": "^2.3.5",
     "watchpack": "^2.6.4",
