@@ -1866,7 +1866,7 @@ const checkNumbers = (code, filename, facts) => {
 		const callee = site.field(0, Field.callee, init);
 		const name =
 			site.type(callee) === NodeType.Identifier ? site.name(callee) : "";
-		if (ARRAY_ELEMENTS.has(name)) return name;
+		if (ARRAY_ELEMENTS.has(name) || classes.has(name)) return name;
 		const count = site.fieldCount(Field.arguments, init);
 		const items = count === 1 ? site.field(0, Field.arguments, init) : 0;
 		if (name === "Set") {
@@ -2054,7 +2054,16 @@ const checkNumbers = (code, filename, facts) => {
 							);
 						}
 						constants.set(site.name(id), type);
-						if (facts) facts.types.set(rangeKey(site, id), type);
+						if (facts) {
+							facts.types.set(rangeKey(site, id), type);
+							// `@mut` on a module's own binding is Rust's `static mut`.
+							const found = MARKER_REGEXP.exec(
+								docBefore(code, comments, site.start(statement))
+							);
+							if (found !== null && marker(found[1]) === "mut") {
+								facts.mutable.add(rangeKey(site, id));
+							}
+						}
 					}
 				}
 			}
