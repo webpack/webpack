@@ -2907,17 +2907,84 @@ const compile = async (
 				};
 
 				/**
-				 * A condition's truth: a `bool | undefined` is false at `undefined`, as JavaScript reads it.
+				 * @param {() => ExpressionRef} read the value, read as often as needed
+				 * @param {string} type its type, not one that may be `undefined`
+				 * @returns {ExpressionRef} whether JavaScript reads it as true
+				 */
+				const truthOfValue = (read, type) => {
+					if (type === "bool") return read();
+					if (SMALL_INTEGER_BITS.has(type)) {
+						return module.i32.ne(read(), module.i32.const(0));
+					}
+					// Zero and NaN are false.
+					if (type === "f64") {
+						return module.i32.and(
+							module.f64.ne(read(), module.f64.const(0)),
+							module.f64.eq(read(), read())
+						);
+					}
+					if (type === "f32") {
+						return module.i32.and(
+							module.f32.ne(read(), module.f32.const(0)),
+							module.f32.eq(read(), read())
+						);
+					}
+					if (type === "string") {
+						return module.i32.ne(
+							stringCall("stringLength", [read()]),
+							module.i32.const(0)
+						);
+					}
+					// An instance, an array or a function: always true.
+					return module.i32.const(1);
+				};
+
+				/**
+				 * A condition's truth, as JavaScript reads it: `undefined`, `null`, `0`,
+				 * `NaN` and `""` are false.
 				 * @param {number} node a condition
 				 * @returns {ExpressionRef} whether it holds
 				 */
-				const truthOf = (node) =>
-					facts.types.get(rangeKey(site, node)) === "bool | undefined"
-						? module.i32.eq(
-								valueAs(node, "bool | undefined"),
-								module.i32.const(1)
-							)
-						: valueAs(node, "bool");
+				const truthOf = (node) => {
+					const kind = site.type(node);
+					const operator =
+						kind === NodeType.LogicalExpression ||
+						kind === NodeType.UnaryExpression
+							? site.textOf(Part.operator, node)
+							: "";
+					if (kind === NodeType.LogicalExpression && operator !== "??") {
+						const left = truthOf(site.field(0, Field.left, node));
+						const right = truthOf(site.field(0, Field.right, node));
+						return operator === "&&"
+							? module.if(left, right, module.i32.const(0))
+							: module.if(left, module.i32.const(1), right);
+					}
+					if (kind === NodeType.UnaryExpression && operator === "!") {
+						return module.i32.eqz(truthOf(site.field(0, Field.argument, node)));
+					}
+					const type = typeAt(node);
+					if (type === "bool") return valueAs(node, "bool");
+					const wasm = wasmType(type, binaryen);
+					const local = addLocal(wasm);
+					const read = () => module.local.get(local, wasm);
+					const base = optionalBase(type);
+					return module.block(
+						null,
+						[
+							module.local.set(local, valueAs(node, type)),
+							base === null
+								? truthOfValue(read, type)
+								: module.if(
+										isAbsent(read(), type),
+										module.i32.const(0),
+										OPTIONAL_INTEGERS.has(base)
+											? truthOfValue(() => module.i32.wrap(read()), base)
+											: truthOfValue(read, base === "f32" ? "f64" : base)
+									)
+						],
+						binaryen.i32
+					);
+				};
 
 				/**
 				 * `a === b` where one may be `undefined`: both `undefined`, or both values and equal.
@@ -3493,7 +3560,7 @@ const compile = async (
 					switch (site.textOf(Part.operator, node)) {
 						case "!":
 							return {
-								expression: module.i32.eqz(valueAs(argument, "bool")),
+								expression: module.i32.eqz(truthOf(argument)),
 								type: "bool"
 							};
 						case "-": {
