@@ -1304,8 +1304,9 @@ const compile = async (
 		/**
 		 * @param {JavascriptPath} site the path
 		 * @param {number} node a function or class
+		 * @param {boolean=} exported whether it is what an assignment stores, as `module.exports = { … }`
 		 */
-		const placeLiterals = (site, node) => {
+		const placeLiterals = (site, node, exported = false) => {
 			// A `require`'s request is linked, never read as a string.
 			if (
 				site.type(node) === NodeType.CallExpression &&
@@ -1323,6 +1324,21 @@ const compile = async (
 				literalAddress("true");
 				literalAddress("false");
 			}
+			// A dictionary literal's keys are strings, `{ opacity: "1" }` as `"opacity"`;
+			// an export list's names are none.
+			if (site.type(node) === NodeType.ObjectExpression && !exported) {
+				const properties = site.fieldCount(Field.properties, node);
+				for (let i = 0; i < properties; i++) {
+					const key = site.field(
+						0,
+						Field.key,
+						site.field(i, Field.properties, node)
+					);
+					if (site.type(key) === NodeType.Identifier) {
+						literalAddress(site.name(key));
+					}
+				}
+			}
 			const count = site.childCount(node);
 			for (let i = 0; i < count; i++) {
 				const child = site.child(i, node);
@@ -1332,7 +1348,11 @@ const compile = async (
 					if (typeof value === "string") literalAddress(value);
 					if (value instanceof RegExp) placeRegExp(value);
 				}
-				placeLiterals(site, child);
+				placeLiterals(
+					site,
+					child,
+					site.type(node) === NodeType.AssignmentExpression
+				);
 			}
 		};
 
@@ -2087,7 +2107,15 @@ const compile = async (
 						functions.set(site.name(id), init);
 						continue;
 					}
-					if (site.type(init) === NodeType.ObjectExpression) {
+					const declared =
+						site.type(id) === NodeType.Identifier
+							? facts.types.get(rangeKey(site, id))
+							: undefined;
+					// An object of a dictionary or record type is a table, built once at start.
+					if (
+						site.type(init) === NodeType.ObjectExpression &&
+						!(declared !== undefined && declared !== null && isOwned(declared))
+					) {
 						// An object that is no enum is refused where it is read.
 						try {
 							addEnum(site, site.name(id), init);
@@ -5619,6 +5647,8 @@ const compile = async (
 									type: "string",
 									fresh: true
 								};
+							case "split":
+								return lowerSplit(text, valueAs(args[0], "string"));
 							default:
 								throw notSupported(node);
 						}
@@ -7061,6 +7091,98 @@ const compile = async (
 				};
 
 				/**
+				 * `text.split(separator)`: each piece between two separators, a new
+				 * string the array owns; an empty separator stops the program.
+				 * @param {ExpressionRef} text the text
+				 * @param {ExpressionRef} separator the separator
+				 * @returns {Lowered} the new array of pieces
+				 */
+				const lowerSplit = (text, separator) => {
+					usesLists = true;
+					const label = `split${spreads++}`;
+					const [whole, between, array, kept, at] = [0, 0, 0, 0, 0].map(() =>
+						addLocal(binaryen.i32)
+					);
+					const get = (/** @type {number} */ local) =>
+						module.local.get(local, binaryen.i32);
+					/**
+					 * @param {ExpressionRef} end where the piece ends
+					 * @returns {ExpressionRef} the piece from the last separator, appended
+					 */
+					const push = (end) => {
+						const piece = addLocal(binaryen.i32);
+						return module.block(null, [
+							module.local.set(
+								piece,
+								stringCall("stringSlice", [get(whole), get(kept), end])
+							),
+							storeAt(
+								"string",
+								module.call(
+									`${ARRAYS_PREFIX}arrayPush`,
+									[get(array)],
+									binaryen.i32
+								),
+								get(piece)
+							)
+						]);
+					};
+					const next = () =>
+						module.local.set(
+							at,
+							stringCall("stringIndexOf", [get(whole), get(between), get(kept)])
+						);
+					return {
+						expression: module.block(
+							null,
+							[
+								module.local.set(whole, text),
+								module.local.set(between, separator),
+								module.if(
+									module.i32.eqz(stringCall("stringLength", [get(between)])),
+									module.unreachable()
+								),
+								module.local.set(
+									array,
+									module.call(
+										`${ARRAYS_PREFIX}arrayNew`,
+										[module.i32.const(slotOf("string"))],
+										binaryen.i32
+									)
+								),
+								module.local.set(kept, module.i32.const(0)),
+								next(),
+								module.block(`${label}.done`, [
+									module.loop(
+										`${label}.next`,
+										module.block(null, [
+											module.br(
+												`${label}.done`,
+												module.i32.eq(get(at), module.i32.const(-1))
+											),
+											push(get(at)),
+											module.local.set(
+												kept,
+												module.i32.add(
+													get(at),
+													stringCall("stringLength", [get(between)])
+												)
+											),
+											next(),
+											module.br(`${label}.next`)
+										])
+									)
+								]),
+								push(module.i32.const(TO_END)),
+								get(array)
+							],
+							binaryen.i32
+						),
+						type: "Array<string>"
+					};
+				};
+
+				/**
 				 * `[...items]`: each item of an array or set appended, a string with a
 				 * new reference; a set or array made for it released after.
 				 * @param {ExpressionRef} array the array appended to
@@ -7275,6 +7397,62 @@ const compile = async (
 						return module.block(null, code, binaryen.i32);
 					}
 					const tableKey = keyOf(type);
+					// `Object.assign(Object.create(null), { key: value })`: a dictionary of those entries.
+					// An object literal, a dictionary of its entries.
+					const literal = site.type(node) === NodeType.ObjectExpression;
+					const assigned = literal
+						? node
+						: site.type(node) === NodeType.CallExpression &&
+							  sourceOf(
+									site.start(site.field(0, Field.callee, node)),
+									site.end(site.field(0, Field.callee, node))
+							  ) === "Object.assign"
+							? site.field(1, Field.arguments, node)
+							: 0;
+					if (assigned !== 0 && keyOf(type) === "string") {
+						const table = addLocal(binaryen.i32);
+						const get = () => module.local.get(table, binaryen.i32);
+						usesTables = true;
+						/** @type {ExpressionRef[]} */
+						const filled = [
+							module.local.set(
+								table,
+								literal
+									? module.call(
+											`${MAPS_PREFIX}mapNew`,
+											[
+												module.i32.const(
+													slotOf(/** @type {string} */ (tableValueOf(type)))
+												),
+												module.i32.const(STRING)
+											],
+											binaryen.i32
+										)
+									: ownedValue(site.field(0, Field.arguments, node), type)
+							)
+						];
+						const properties = site.fieldCount(Field.properties, assigned);
+						for (let i = 0; i < properties; i++) {
+							const property = site.field(i, Field.properties, assigned);
+							const key = site.field(0, Field.key, property);
+							filled.push(
+								insertEntry(
+									get,
+									type,
+									module.i32.const(
+										literalAddress(
+											site.type(key) === NodeType.Identifier
+												? site.name(key)
+												: /** @type {string} */ (site.value(key))
+										)
+									),
+									site.field(0, Field.value, property)
+								)
+							);
+						}
+						filled.push(get());
+						return module.block(null, filled, binaryen.i32);
+					}
 					// `Object.create(null)` is an empty dictionary, as `new Map()` is.
 					const created =
 						site.type(node) === NodeType.CallExpression &&

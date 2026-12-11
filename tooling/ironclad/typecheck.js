@@ -350,7 +350,8 @@ const STRING_METHODS = new Map(
 		["indexOf", ["string", "i32"], "i32"],
 		["startsWith", ["string", "i32"], "bool"],
 		["includes", ["string", "i32"], "bool"],
-		["toLowerCase", [], "string"]
+		["toLowerCase", [], "string"],
+		["split", ["string"], "Array<string>"]
 	]).map(([name, parameters, returns]) => [
 		name,
 		{
@@ -2029,6 +2030,9 @@ const checkNumbers = (code, filename, facts) => {
 		// Each array literal's items, typed, so one takes the items' type it is stored as.
 		/** @type {Map<number, [number, Typed][]>} */
 		const arrayItems = new Map();
+		// Each `Object.assign(…, entries)`, by the call: its object literal of entries.
+		/** @type {Map<number, number>} */
+		const assigned = new Map();
 		// Each `Object.freeze(value)`, by the call: its value.
 		/** @type {Map<number, number>} */
 		const frozen = new Map();
@@ -2042,6 +2046,28 @@ const checkNumbers = (code, filename, facts) => {
 		 * @param {number} node where it is written
 		 */
 		const store = (target, value, node) => {
+			// An object literal of a dictionary's entries, written in place or through `Object.assign`.
+			const entries =
+				site.type(node) === NodeType.ObjectExpression &&
+				mapTypes(target) !== null
+					? node
+					: assigned.get(node);
+			const table = mapTypes(target);
+			if (entries !== undefined && table !== null) {
+				const items = objectItems.get(entries);
+				if (items === undefined) {
+					report(
+						"mismatched-types",
+						site.start(entries),
+						"a dictionary's entries are an object literal of named or quoted keys"
+					);
+				}
+				for (const [, item, typed] of items || []) {
+					store(table.value, typed, item);
+				}
+				if (facts) facts.types.set(rangeKey(site, node), target);
+				return;
+			}
 			if (target === null || target === "void" || value.type === null) return;
 			const thawed = frozen.get(node);
 			if (thawed !== undefined) {
@@ -2426,6 +2452,11 @@ const checkNumbers = (code, filename, facts) => {
 			if (owner === "Object" && property === "keys" && args.length === 1) {
 				const keys = mapTypes(args[0].type);
 				return keys === null ? UNKNOWN : of(`Array<${keys.key}>`);
+			}
+			// `Object.assign(Object.create(null), { key: value })`: a dictionary's entries.
+			if (owner === "Object" && property === "assign" && args.length === 2) {
+				assigned.set(node, site.field(1, Field.arguments, node));
+				return UNKNOWN;
 			}
 			// `Object.freeze(value)` is the value: a record's fields are fixed already.
 			if (owner === "Object" && property === "freeze" && args.length === 1) {
@@ -2886,15 +2917,19 @@ const checkNumbers = (code, filename, facts) => {
 						const property = site.field(i, Field.properties, node);
 						const key = site.field(0, Field.key, property);
 						const value = site.field(0, Field.value, property);
+						if (site.type(property) !== NodeType.Property) return UNKNOWN;
+						const named =
+							site.type(key) === NodeType.Identifier
+								? site.name(key)
+								: site.value(key);
 						if (
-							site.type(property) !== NodeType.Property ||
 							site.flag(Flag.computed, property) ||
 							site.textOf(Part.kind, property) !== "init" ||
-							site.type(key) !== NodeType.Identifier
+							typeof named !== "string"
 						) {
 							return UNKNOWN;
 						}
-						items.push([site.name(key), value, typeOf(value)]);
+						items.push([named, value, typeOf(value)]);
 					}
 					objectItems.set(node, items);
 					if (items.some(([, , typed]) => typed.type === null)) return UNKNOWN;

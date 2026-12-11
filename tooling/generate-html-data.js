@@ -2929,7 +2929,10 @@ const source = `/*
  * @returns {Record<string, string>} the table
  */
 const adjusted = (names) => {
-	/** @type {Record<string, string>} */
+	/**
+	 * @type {Record<string, string>}
+	 * @mut
+	 */
 	const table = Object.create(null);
 	for (const name of names) table[name.toLowerCase()] = name;
 	return table;
