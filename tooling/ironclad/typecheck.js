@@ -412,7 +412,11 @@ const typeArguments = (inner) => {
 		const character = inner[i];
 		if (character === "<" || character === "[" || character === "(") {
 			depth++;
-		} else if (character === ">" || character === "]" || character === ")") {
+		} else if (
+			(character === ">" && inner[i - 1] !== "=") ||
+			character === "]" ||
+			character === ")"
+		) {
 			depth--;
 		} else if (character === "," && depth === 0) {
 			parts.push(inner.slice(from, i).trim());
@@ -791,6 +795,47 @@ const functionType = (written) => {
 };
 
 /**
+ * @param {string | null} type a type
+ * @returns {{ parameters: string[], returns: string } | null} its parameters and return when it is a function type
+ */
+const functionOf = (type) => (type === null ? null : functionType(type));
+
+/**
+ * @param {Signature} signature a function's or closure's signature
+ * @returns {string} its function type, `(A, B) => R`
+ */
+const functionTypeOf = (signature) =>
+	`(${signature.parameters.join(", ")}) => ${signature.returns}`;
+
+/**
+ * @param {string} type a function type
+ * @returns {Signature} how a value of it is called: what it takes, lent
+ */
+const signatureOfFunctionType = (type) => {
+	const { parameters, returns } =
+		/** @type {{ parameters: string[], returns: string }} */ (
+			functionType(type)
+		);
+	return {
+		parameters,
+		returns,
+		modes: parameters.map(() => /** @type {ParameterMode} */ ("borrow")),
+		mutatesThis: false,
+		drops: false,
+		required: parameters.length
+	};
+};
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a node
+ * @returns {boolean} whether it is an arrow function or function expression
+ */
+const isFunctionNodeAt = (site, node) =>
+	site.type(node) === NodeType.ArrowFunctionExpression ||
+	site.type(node) === NodeType.FunctionExpression;
+
+/**
  * @param {JavascriptPath} site the path
  * @param {number} node a node
  * @returns {string} the key `Facts` records it by
@@ -1000,6 +1045,18 @@ const checkNumbers = (code, filename, facts) => {
 		const trimmed = written.trim();
 		if (classes.has(trimmed) || hostTypes.has(trimmed) || trimmed === MATCH) {
 			return trimmed;
+		}
+		// `(name: A, other: B) => R`, its names dropped: `(A, B) => R`.
+		const functionWritten = functionType(trimmed);
+		if (functionWritten !== null) {
+			const parameters = functionWritten.parameters.map(typeIn);
+			const returns =
+				functionWritten.returns === "void"
+					? "void"
+					: typeIn(functionWritten.returns);
+			return parameters.includes(null) || returns === null
+				? null
+				: `(${parameters.join(", ")}) => ${returns}`;
 		}
 		// `T | undefined` of something owned: a pointer that may be null, Rust's `Option<Box<T>>`.
 		const optional = /^(.+?)\s*\|\s*(undefined|null)$/.exec(trimmed);
@@ -1596,6 +1653,12 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const store = (target, value, node) => {
 			if (target === null || target === "void" || value.type === null) return;
+			// A closure is passed as its signature's function type.
+			if (functionOf(target) !== null && value.type.startsWith(CLOSURE)) {
+				const closure = /** @type {Signature} */ (signatures.get(value.type));
+				if (functionTypeOf(closure) === target) return;
+				value = of(functionTypeOf(closure));
+			}
 			if (fits(target, value)) return;
 			if (classes.has(target) && extendsClass(value.type, target)) return;
 			if (value.literal !== null && sameKind(target, value)) {
@@ -1665,6 +1728,20 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const storeArguments = (node, args, signature) => {
 			for (let i = 0; i < args.length; i++) {
+				const argument = site.field(i, Field.arguments, node);
+				if (isFunctionNodeAt(site, argument)) {
+					const parameter = functionOf(signature.parameters[i] || null);
+					if (parameter === null) {
+						report(
+							"mismatched-types",
+							site.start(argument),
+							"a callback is passed where no function goes"
+						);
+					} else {
+						checkCallback(argument, parameter.parameters, parameter.returns);
+					}
+					continue;
+				}
 				store(
 					signature.parameters[i] === undefined
 						? null
@@ -1790,7 +1867,11 @@ const checkNumbers = (code, filename, facts) => {
 			/** @type {Typed[]} */
 			const args = [];
 			for (let i = 0; i < count; i++) {
-				args.push(typeOf(site.field(i, Field.arguments, node)));
+				const argument = site.field(i, Field.arguments, node);
+				// A callback written in place is typed by the parameter it is passed to.
+				args.push(
+					isFunctionNodeAt(site, argument) ? UNKNOWN : typeOf(argument)
+				);
 			}
 			if (site.type(callee) === NodeType.Super) {
 				const constructor = methodOf(typeOf(callee).type, "constructor");
@@ -1801,9 +1882,12 @@ const checkNumbers = (code, filename, facts) => {
 				const name = site.name(callee);
 				// A closure the function defines is called by its binding, whose type names its signature.
 				const local = lookup(name);
-				const signature = signatures.get(
-					local !== null && local.startsWith(CLOSURE) ? local : name
-				);
+				const signature =
+					functionOf(local) !== null
+						? signatureOfFunctionType(/** @type {string} */ (local))
+						: signatures.get(
+								local !== null && local.startsWith(CLOSURE) ? local : name
+							);
 				if (signature !== undefined) {
 					storeArguments(node, args, signature);
 					return of(signature.returns);
@@ -1973,8 +2057,13 @@ const checkNumbers = (code, filename, facts) => {
 					return site.value(node) instanceof RegExp
 						? of("RegExp")
 						: literalOf(site, node) || UNKNOWN;
-				case NodeType.Identifier:
-					return of(lookup(site.name(node)));
+				case NodeType.Identifier: {
+					const name = site.name(node);
+					const type = lookup(name);
+					const named = type === null ? signatures.get(name) : undefined;
+					// A function named as a value: its function type.
+					return of(named === undefined ? type : functionTypeOf(named));
+				}
 				case NodeType.UnaryExpression: {
 					const operator = site.textOf(Part.operator, node);
 					const argument = typeOf(site.field(0, Field.argument, node));
@@ -2688,6 +2777,7 @@ module.exports = {
 	declarationTypes,
 	emptyFacts,
 	exportsOf,
+	functionOf,
 	importOf,
 	listElement,
 	mapTypes,
