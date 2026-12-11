@@ -168,6 +168,37 @@ describe("Profiling Plugin", () => {
 		}
 	);
 
+	itSkipBun("should end the trace when no CPU profile was taken", (done) => {
+		const webpack = require("../../");
+
+		// what a profiler that could not open an inspector session resolves
+		const stopProfiling = jest
+			.spyOn(webpack.debug.ProfilingPlugin.Profiler.prototype, "stopProfiling")
+			.mockResolvedValue(undefined);
+		const finalPath = path.join(testDirectory, "js/profilingNoProfile.json");
+		const compiler = webpack({
+			context: testDirectory,
+			entry: "./fixtures/a.js",
+			output: {
+				path: path.join(testDirectory, "js/profilingNoProfileOut")
+			},
+			plugins: [new webpack.debug.ProfilingPlugin({ outputPath: finalPath })]
+		});
+		compiler.run((err) => {
+			stopProfiling.mockRestore();
+			if (err) return done(err);
+			try {
+				const data = /** @type {TraceEventFields[]} */ (
+					JSON.parse(fs.readFileSync(finalPath, "utf8"))
+				);
+				expect(data.some((entry) => entry.name === "CpuProfile")).toBe(false);
+				compiler.close(done);
+			} catch (error) {
+				done(error);
+			}
+		});
+	});
+
 	itSkipBun.each(["before", "after"])(
 		"should profile the taps of hook maps accessed %s installation",
 		(timing, done) => {
