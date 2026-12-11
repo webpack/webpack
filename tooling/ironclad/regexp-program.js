@@ -11,15 +11,24 @@
  * compile time, so matching compares code units only.
  */
 
+const vm = require("vm");
 const { RegExpParser } = require("@eslint-community/regexpp");
+const syntax = require("../../lib/javascript/syntax");
 const {
 	ANCHORED,
 	HEADER,
 	OP_ANY,
+	OP_ANY_BACK,
+	OP_ANY_POINT,
 	OP_BACKREF,
+	OP_BACKREF_BACK,
+	OP_BACKREF_FOLD,
 	OP_CHAR,
+	OP_CHAR_BACK,
 	OP_CHECK,
 	OP_CLASS,
+	OP_CLASS_BACK,
+	OP_CLASS_POINT,
 	OP_CLEAR,
 	OP_END,
 	OP_JUMP,
@@ -32,8 +41,10 @@ const {
 	OP_START,
 	OP_WORD_BOUNDARY,
 	REGISTER_COUNT,
-	SLOT_COUNT
+	SLOT_COUNT,
+	UNICODE
 } = require("./regexps");
+const { MODULE_EXPORT, importOf } = require("./typecheck");
 
 /** @typedef {import("@eslint-community/regexpp").AST.Node} RegExpNode */
 /** @typedef {import("@eslint-community/regexpp").AST.Alternative} Alternative */
@@ -41,9 +52,15 @@ const {
 /** @typedef {import("@eslint-community/regexpp").AST.Character} Character */
 /** @typedef {import("@eslint-community/regexpp").AST.CharacterClassRange} CharacterClassRange */
 /** @typedef {import("@eslint-community/regexpp").AST.EscapeCharacterSet} EscapeCharacterSet */
+/** @typedef {import("@eslint-community/regexpp").AST.UnicodePropertyCharacterSet} UnicodePropertyCharacterSet */
 /** @typedef {[number, number][]} Ranges */
 
+// The flags a program keeps: global, case-folding, code points, sticky.
+const SUPPORTED_FLAGS = ["g", "i", "u", "y"];
+
 const UNITS = 0x10000;
+// Every code point, which the `u` flag reads.
+const POINTS = 0x110000;
 
 // `\s`: JavaScript's white space and line terminators.
 /** @type {Ranges} */
@@ -89,10 +106,11 @@ const canonicalUnits = () => {
 
 /**
  * @param {Ranges} ranges ranges of code units
- * @returns {Ranges} the code units they leave out
+ * @param {number} limit past the last unit or code point, `UNITS` or `POINTS`
+ * @returns {Ranges} the ones they leave out
  */
-const complement = (ranges) => {
-	const held = new Uint8Array(UNITS);
+const complement = (ranges, limit) => {
+	const held = new Uint8Array(limit);
 	for (const [low, high] of ranges) held.fill(1, low, high + 1);
 	return runsOf(held, 0);
 };
@@ -105,7 +123,7 @@ const complement = (ranges) => {
 const runsOf = (marks, value) => {
 	/** @type {Ranges} */
 	const out = [];
-	for (let unit = 0; unit < UNITS; unit++) {
+	for (let unit = 0; unit < marks.length; unit++) {
 		if (marks[unit] !== value) continue;
 		const last = out[out.length - 1];
 		if (last !== undefined && last[1] === unit - 1) last[1] = unit;
@@ -148,6 +166,27 @@ const foldCase = (ranges) => {
 	return runsOf(held, 1);
 };
 
+// Each `\p{…}`'s code points, by how it is written: Node.js's own tables read them once.
+/** @type {Map<string, Ranges>} */
+const properties = new Map();
+/**
+ * @param {string} raw a `\p{…}` escape, as written
+ * @returns {Ranges} the code points it holds
+ */
+const propertyRanges = (raw) => {
+	let ranges = properties.get(raw);
+	if (ranges === undefined) {
+		const test = new RegExp(`^${raw}$`, "u");
+		const held = new Uint8Array(POINTS);
+		for (let point = 0; point < POINTS; point++) {
+			if (test.test(String.fromCodePoint(point))) held[point] = 1;
+		}
+		ranges = runsOf(held, 1);
+		properties.set(raw, ranges);
+	}
+	return ranges;
+};
+
 /**
  * A pattern the matcher does not run yet, with why.
  */
@@ -160,18 +199,26 @@ class RegExpRefusal extends Error {}
  */
 const regexpProgram = (source, flags) => {
 	for (const flag of flags) {
-		if (!"giy".includes(flag)) {
+		if (!SUPPORTED_FLAGS.includes(flag)) {
 			throw new RegExpRefusal(
 				`a regular expression's \`${flag}\` flag is not supported yet`
 			);
 		}
 	}
 	const ignoreCase = flags.includes("i");
+	const unicode = flags.includes("u");
+	// Under `u`, `i` folds by Unicode's simple case folding, which is not here.
+	if (ignoreCase && unicode) {
+		throw new RegExpRefusal(
+			"a regular expression's `i` and `u` flags together are not supported yet"
+		);
+	}
+	const limit = unicode ? POINTS : UNITS;
 	const pattern = new RegExpParser({ ecmaVersion: 2025 }).parsePattern(
 		source,
 		0,
 		source.length,
-		{ unicode: false, unicodeSets: false }
+		{ unicode, unicodeSets: false }
 	);
 	// Each capturing group's number, in the order its `(` comes.
 	/** @type {Map<CapturingGroup, number>} */
@@ -210,25 +257,41 @@ const regexpProgram = (source, flags) => {
 	};
 	const here = () => HEADER + code.length;
 
+	// Where the fold table's address goes, in each backreference under `i`.
+	/** @type {number[]} */
+	const folds = [];
+
 	/**
-	 * @param {Ranges} ranges the units it holds
-	 * @param {boolean} negate whether it matches the units it does not hold
+	 * @param {Ranges} ranges the units, or code points under `u`, it holds
+	 * @param {boolean} negate whether it matches the ones it does not hold
+	 * @param {boolean} backward whether it reads leftward, in a lookbehind
 	 */
-	const emitClass = (ranges, negate) => {
+	const emitClass = (ranges, negate, backward) => {
 		const units = normalize(ignoreCase ? foldCase(ranges) : ranges);
 		if (!negate && units.length === 1 && units[0][0] === units[0][1]) {
-			emit(OP_CHAR, units[0][0]);
+			const [[point]] = units;
+			// A code point past the first plane is its surrogate pair, in order.
+			if (point >= UNITS) {
+				emit(OP_CHAR, 0xd800 + ((point - UNITS) >> 10));
+				emit(OP_CHAR, 0xdc00 + ((point - UNITS) & 0x3ff));
+				return;
+			}
+			emit(backward ? OP_CHAR_BACK : OP_CHAR, point);
 			return;
 		}
-		const at = emit(OP_CLASS, 0, negate ? 1 : 0);
+		const at = emit(
+			backward ? OP_CLASS_BACK : unicode ? OP_CLASS_POINT : OP_CLASS,
+			0,
+			negate ? 1 : 0
+		);
 		classes.push([at - HEADER + 1, units]);
 	};
 
 	/**
-	 * Without the `u` and `v` flags, a class holds characters, ranges and the
-	 * `\d`, `\s` and `\w` escapes, and no `\p{…}`.
-	 * @param {Character | CharacterClassRange | EscapeCharacterSet} node a set escape or an element of a class
-	 * @returns {Ranges} the units it holds
+	 * Without the `v` flag, a class holds characters, ranges, the `\d`, `\s`
+	 * and `\w` escapes, and under `u` the `\p{…}` ones.
+	 * @param {Character | CharacterClassRange | EscapeCharacterSet | UnicodePropertyCharacterSet} node a set escape or an element of a class
+	 * @returns {Ranges} the units, or code points under `u`, it holds
 	 */
 	const rangesOf = (node) => {
 		if (node.type === "Character") return [[node.value, node.value]];
@@ -236,8 +299,14 @@ const regexpProgram = (source, flags) => {
 			return [[node.min.value, node.max.value]];
 		}
 		const ranges =
-			node.kind === "digit" ? DIGIT : node.kind === "space" ? SPACE : WORD;
-		return node.negate ? complement(ranges) : ranges;
+			node.kind === "property"
+				? propertyRanges(node.negate ? `\\p${node.raw.slice(2)}` : node.raw)
+				: node.kind === "digit"
+					? DIGIT
+					: node.kind === "space"
+						? SPACE
+						: WORD;
+		return node.negate ? complement(ranges, limit) : ranges;
 	};
 
 	/**
@@ -265,15 +334,18 @@ const regexpProgram = (source, flags) => {
 
 	/**
 	 * @param {Alternative[]} alternatives a disjunction's alternatives
+	 * @param {boolean} backward whether it reads leftward, in a lookbehind: each alternative's elements last first
 	 */
-	const emitDisjunction = (alternatives) => {
+	const emitDisjunction = (alternatives, backward) => {
 		/** @type {number[]} */
 		const jumps = [];
 		for (let i = 0; i < alternatives.length; i++) {
 			const last = i === alternatives.length - 1;
 			const split = last ? -1 : emit(OP_SPLIT, 0, 0);
 			if (split !== -1) patch(split, 1, here());
-			for (const element of alternatives[i].elements) emitElement(element);
+			const { elements } = alternatives[i];
+			const ordered = backward ? [...elements].reverse() : elements;
+			for (const element of ordered) emitElement(element, backward);
 			if (!last) {
 				jumps.push(emit(OP_JUMP, 0));
 				patch(split, 2, here());
@@ -284,39 +356,50 @@ const regexpProgram = (source, flags) => {
 
 	/**
 	 * @param {RegExpNode} node an element of an alternative
+	 * @param {boolean} backward whether it reads leftward, in a lookbehind
 	 */
-	const emitElement = (node) => {
+	const emitElement = (node, backward) => {
 		switch (node.type) {
 			case "Character":
-				emitClass(rangesOf(node), false);
+				emitClass(rangesOf(node), false, backward);
 				return;
 			case "CharacterClass":
 				emitClass(
 					node.elements.flatMap((element) =>
 						rangesOf(
-							/** @type {Character | CharacterClassRange | EscapeCharacterSet} */ (
+							/** @type {Character | CharacterClassRange | EscapeCharacterSet | UnicodePropertyCharacterSet} */ (
 								element
 							)
 						)
 					),
-					node.negate
+					node.negate,
+					backward
 				);
 				return;
 			case "CharacterSet":
 				if (node.kind === "any") {
-					emit(OP_ANY);
+					emit(backward ? OP_ANY_BACK : unicode ? OP_ANY_POINT : OP_ANY);
 					return;
 				}
-				emitClass(rangesOf(/** @type {EscapeCharacterSet} */ (node)), false);
+				emitClass(
+					rangesOf(
+						/** @type {EscapeCharacterSet | UnicodePropertyCharacterSet} */ (
+							node
+						)
+					),
+					false,
+					backward
+				);
 				return;
 			case "Group":
-				emitDisjunction(node.alternatives);
+				emitDisjunction(node.alternatives, backward);
 				return;
 			case "CapturingGroup": {
 				const index = /** @type {number} */ (groups.get(node));
-				emit(OP_SAVE, index * 2);
-				emitDisjunction(node.alternatives);
-				emit(OP_SAVE, index * 2 + 1);
+				// Read leftward, a group meets its end first.
+				emit(OP_SAVE, index * 2 + (backward ? 1 : 0));
+				emitDisjunction(node.alternatives, backward);
+				emit(OP_SAVE, index * 2 + (backward ? 0 : 1));
 				return;
 			}
 			case "Assertion":
@@ -330,32 +413,41 @@ const regexpProgram = (source, flags) => {
 					case "word":
 						emit(node.negate ? OP_NOT_WORD_BOUNDARY : OP_WORD_BOUNDARY);
 						return;
-					case "lookahead": {
+					default: {
+						// A lookbehind's body reads leftward from the position, a lookahead's rightward.
+						const behind = node.kind === "lookbehind";
+						if (behind && unicode) {
+							throw new RegExpRefusal(
+								"a lookbehind under the `u` flag is not supported yet"
+							);
+						}
 						// The body follows the instruction, which continues past it.
 						const look = emit(OP_LOOK, node.negate ? 1 : 0, 0, 0);
 						patch(look, 2, here());
-						emitDisjunction(node.alternatives);
+						emitDisjunction(node.alternatives, behind);
 						emit(OP_MATCH);
 						patch(look, 3, here());
 						return;
 					}
-					default:
-						throw new RegExpRefusal(
-							"a lookbehind in a regular expression is not supported yet"
-						);
 				}
 			case "Backreference": {
-				if (ignoreCase) {
-					throw new RegExpRefusal(
-						"a backreference under the `i` flag is not supported yet"
-					);
-				}
 				if (Array.isArray(node.resolved)) {
 					throw new RegExpRefusal(
 						"a backreference to a name two groups share is not supported yet"
 					);
 				}
-				emit(OP_BACKREF, /** @type {number} */ (groups.get(node.resolved)));
+				const group = /** @type {number} */ (groups.get(node.resolved));
+				if (!ignoreCase) {
+					emit(backward ? OP_BACKREF_BACK : OP_BACKREF, group);
+					return;
+				}
+				if (backward) {
+					throw new RegExpRefusal(
+						"a backreference under the `i` flag in a lookbehind is not supported yet"
+					);
+				}
+				const at = emit(OP_BACKREF_FOLD, group, 0);
+				folds.push(at - HEADER + 2);
 				return;
 			}
 			case "Quantifier": {
@@ -366,7 +458,7 @@ const regexpProgram = (source, flags) => {
 				};
 				for (let i = 0; i < node.min; i++) {
 					clear();
-					emitElement(node.element);
+					emitElement(node.element, backward);
 				}
 				if (node.max === node.min) return;
 				const register = registers++;
@@ -379,7 +471,7 @@ const regexpProgram = (source, flags) => {
 					patch(split, node.greedy ? 1 : 2, here());
 					emit(OP_MARK, register);
 					clear();
-					emitElement(node.element);
+					emitElement(node.element, backward);
 					emit(OP_CHECK, register);
 					return split;
 				};
@@ -397,7 +489,7 @@ const regexpProgram = (source, flags) => {
 		}
 	};
 
-	emitDisjunction(pattern.alternatives);
+	emitDisjunction(pattern.alternatives, false);
 	emit(OP_MATCH);
 	// Each class's table after the code: an ASCII bitmap, then the ranges past it.
 	for (const [operand, units] of classes) {
@@ -413,9 +505,22 @@ const regexpProgram = (source, flags) => {
 		}
 		code.push(...bits, beyond.length / 2, ...beyond);
 	}
+	// One fold table, shared by each backreference under `i`: the units past ASCII `i` changes.
+	if (folds.length > 0) {
+		const table = here();
+		const units = canonicalUnits();
+		/** @type {number[]} */
+		const pairs = [];
+		for (let unit = 128; unit < UNITS; unit++) {
+			if (units[unit] !== unit) pairs.push(unit, units[unit]);
+		}
+		code.push(pairs.length / 2, ...pairs);
+		for (const operand of folds) code[operand] = table;
+	}
 	const header = [];
 	header[SLOT_COUNT] = (groups.size + 1) * 2;
 	header[REGISTER_COUNT] = registers;
+	header[UNICODE] = unicode ? 1 : 0;
 	header[ANCHORED] = pattern.alternatives.every((alternative) => {
 		const [element] = alternative.elements;
 		return (
@@ -452,4 +557,204 @@ const childrenOf = (node) => {
 	}
 };
 
-module.exports = { RegExpRefusal, regexpProgram };
+const { Field, NodeType, Part } = syntax.parser;
+
+/**
+ * What folding a file's `new RegExp(…)` constants gives.
+ * @typedef {object} FoldedRegExps
+ * @property {Map<string, RegExp | string>} regexps each one's value, or why it is not known when the program compiles
+ * @property {Set<string>} compileTimeOnly each module-level constant, function or import only they read, which the program need not hold
+ */
+
+// Each file's module-level `new RegExp(…)` constants, by its source.
+/** @type {Map<string, FoldedRegExps>} */
+const folded = new Map();
+
+/**
+ * Evaluates each module-level `const x = new RegExp(…)` when the program
+ * compiles, as Node.js does when it loads the file: in a sandbox holding only
+ * the module-level constants and functions it reads, each evaluated the same
+ * way, and what it imports, loaded by Node.js's `require`.
+ * @param {string} code a file's source
+ * @param {string} filename its absolute path, which its `require`s resolve from
+ * @returns {FoldedRegExps} each one's value, and what only they read
+ */
+const constantRegExps = (code, filename) => {
+	const known = folded.get(code);
+	if (known !== undefined) return known;
+	/** @type {Map<string, RegExp | string>} */
+	const regexps = new Map();
+	/** @type {Map<string, { text: string, names: Set<string> }>} */
+	const constants = new Map();
+	// Each name a `require` gives, with the file and the export it reads; `""` for the whole export.
+	/** @type {Map<string, [string, string]>} */
+	const imported = new Map();
+	/** @type {string[]} */
+	const made = [];
+	// Every name the rest of the file reads: its other statements, a property's name included.
+	/** @type {Set<string>} */
+	const elsewhere = new Set();
+	new syntax.SourceProcessor()
+		.use({
+			[NodeType.Program]: (site) => {
+				/**
+				 * @param {number} node a node
+				 * @param {Set<string>} names collects every name it reads, a property's included
+				 */
+				const collect = (node, names) => {
+					if (site.type(node) === NodeType.Identifier) {
+						names.add(site.name(node));
+					}
+					// A path's children leave out the empty slots: none is `0`.
+					for (let k = 0; k < site.childCount(node); k++) {
+						collect(site.child(k, node), names);
+					}
+				};
+				const count = site.fieldCount(Field.body, site.node);
+				for (let i = 0; i < count; i++) {
+					const statement = site.field(i, Field.body, site.node);
+					if (site.type(statement) === NodeType.FunctionDeclaration) {
+						/** @type {Set<string>} */
+						const names = new Set();
+						collect(statement, names);
+						constants.set(site.name(site.field(0, Field.id, statement)), {
+							text: site.source(site.start(statement), site.end(statement)),
+							names
+						});
+						continue;
+					}
+					if (
+						site.type(statement) !== NodeType.VariableDeclaration ||
+						site.textOf(Part.kind, statement) !== "const"
+					) {
+						collect(statement, elsewhere);
+						continue;
+					}
+					const declarators = site.fieldCount(Field.declarations, statement);
+					for (let j = 0; j < declarators; j++) {
+						const declarator = site.field(j, Field.declarations, statement);
+						const id = site.field(0, Field.id, declarator);
+						const init = site.field(0, Field.init, declarator);
+						const required = importOf(site, declarator, filename);
+						if (required !== null) {
+							for (const [name, local] of required.names) {
+								imported.set(local, [required.filename, name]);
+							}
+							continue;
+						}
+						if (site.type(id) !== NodeType.Identifier) {
+							collect(declarator, elsewhere);
+							continue;
+						}
+						/** @type {Set<string>} */
+						const names = new Set();
+						collect(init, names);
+						constants.set(site.name(id), {
+							text: site.source(site.start(init), site.end(init)),
+							names
+						});
+						const callee =
+							site.type(init) === NodeType.NewExpression
+								? site.field(0, Field.callee, init)
+								: 0;
+						if (
+							callee !== 0 &&
+							site.type(callee) === NodeType.Identifier &&
+							site.name(callee) === "RegExp"
+						) {
+							made.push(site.name(id));
+						}
+					}
+				}
+			}
+		})
+		.process(code, { sourceType: "script" });
+	// Each constant's value, once evaluated; `undefined` for one that cannot be.
+	/** @type {Map<string, unknown>} */
+	const values = new Map();
+	/** @type {Set<string>} */
+	const evaluating = new Set();
+	// Each constant, function and import a fold read.
+	/** @type {Set<string>} */
+	const reached = new Set();
+	/**
+	 * @param {string} name a module-level constant
+	 * @returns {unknown} its value
+	 */
+	const evaluate = (name) => {
+		if (values.has(name)) return values.get(name);
+		const constant = /** @type {{ text: string, names: Set<string> }} */ (
+			constants.get(name)
+		);
+		evaluating.add(name);
+		/** @type {Record<string, unknown>} */
+		const sandbox = {};
+		reached.add(name);
+		for (const used of constant.names) {
+			const from = imported.get(used);
+			if (from !== undefined) {
+				reached.add(used);
+
+				const exports = require(from[0]);
+
+				sandbox[used] = from[1] === MODULE_EXPORT ? exports : exports[from[1]];
+				continue;
+			}
+			if (constants.has(used) && !evaluating.has(used)) {
+				try {
+					sandbox[used] = evaluate(used);
+				} catch (_err) {
+					// Read only if this one needs it, where it fails in its turn.
+				}
+			}
+		}
+		evaluating.delete(name);
+		const value = vm.runInNewContext(`(${constant.text})`, sandbox, {
+			timeout: 1000
+		});
+		values.set(name, value);
+		return value;
+	};
+	for (const name of made) {
+		try {
+			const value = /** @type {RegExp} */ (evaluate(name));
+			// The sandbox's `RegExp` is another realm's: this one is made here.
+			regexps.set(name, new RegExp(value.source, value.flags));
+		} catch (err) {
+			regexps.set(name, /** @type {Error} */ (err).message);
+		}
+	}
+	// What runs reads: the rest of the file, and each constant or function it keeps.
+	const needed = new Set(elsewhere);
+	for (const [name, constant] of constants) {
+		if (!reached.has(name) && !made.includes(name)) {
+			for (const used of constant.names) needed.add(used);
+		}
+	}
+	for (let grew = true; grew;) {
+		grew = false;
+		for (const name of needed) {
+			const constant = constants.get(name);
+			// A folded `new RegExp` is compiled from its value: what it read is not needed.
+			if (constant === undefined || !reached.has(name) || made.includes(name)) {
+				continue;
+			}
+			for (const used of constant.names) {
+				if (!needed.has(used)) {
+					needed.add(used);
+					grew = true;
+				}
+			}
+		}
+	}
+	const result = {
+		regexps,
+		compileTimeOnly: new Set(
+			[...reached].filter((name) => !needed.has(name) && !made.includes(name))
+		)
+	};
+	folded.set(code, result);
+	return result;
+};
+
+module.exports = { RegExpRefusal, constantRegExps, regexpProgram };

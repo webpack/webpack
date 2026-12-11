@@ -165,8 +165,16 @@ JavaScript's semantics, from a program `regexp-program.js` builds at compile
 time out of `@eslint-community/regexpp`'s tree; under `i`, each character and
 class already holds every unit that folds to it. A top-level global or sticky
 one keeps its `lastIndex`, a `Cell`; one written in place is a new object each
-time, so it starts at 0. Lookbehind, a backreference under `i` or to a name
-two groups share, and the `m`, `s`, `u`, `v` and `d` flags are refused.
+time, so it starts at 0. A lookbehind's body reads leftward; under `u`, `.`
+and classes read code points, `\p{…}` holding what Node.js's own tables
+hold; a backreference under `i` compares canonical units. A module-level
+`new RegExp(…)` whose pattern is known when the program compiles is one too:
+it is evaluated as Node.js evaluates it on loading the file, in a sandbox
+holding the constants, functions and imports it reads, and those only it reads
+are left out of the program. Refused: `i` with `u`, a lookbehind under `u`, a
+backreference under `i` in a lookbehind or to a name two groups share, the
+`m`, `s`, `v` and `d` flags, and a `new RegExp` whose pattern is known only
+when the program runs.
 
 `test`, `exec`, a string's `match`, `search`, `replace` with a string and
 `split` are compiled. `exec` and a non-global `match` give a
