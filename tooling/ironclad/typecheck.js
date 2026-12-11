@@ -124,7 +124,7 @@ const declarationTypes = (code, filename) => {
 	 * @param {string} written the JSDoc documenting it
 	 */
 	const addFunction = (site, fn, name, start, written) => {
-		const doc = withFunctionTags(written, parameterNames(site, fn));
+		const doc = withFunctionTags(written, site, fn);
 		const count = site.fieldCount(Field.params, fn);
 		for (let i = 0; i < count; i++) {
 			let parameter = site.field(i, Field.params, fn);
@@ -204,8 +204,7 @@ const declarationTypes = (code, filename) => {
 // Each rule `checkSubset` enforces, by id, with the message it reports.
 const RULES = {
 	"typed-parameter": "a parameter needs a `@param` type",
-	"typed-return":
-		"a function needs a `@returns` type, `void` when it returns nothing",
+	"typed-return": "a function returning a value needs a `@returns` type",
 	"no-var": "`var` is function-scoped; declare it with `let` or `const`",
 	"strict-equality": "`==` and `!=` convert their operands; use `===` or `!==`",
 	"no-for-in":
@@ -854,21 +853,51 @@ const functionType = (written) => {
 };
 
 /**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a node in a function's body
+ * @returns {boolean} whether a `return` in it, outside nested functions, returns a value
+ */
+const returnsValue = (site, node) => {
+	for (const child of site.children(node)) {
+		const type = site.type(child);
+		if (type === NodeType.ReturnStatement) {
+			if (site.fieldCount(Field.argument, child) > 0) return true;
+		} else if (
+			!isFunctionNodeAt(site, child) &&
+			type !== NodeType.FunctionDeclaration &&
+			returnsValue(site, child)
+		) {
+			return true;
+		}
+	}
+	return false;
+};
+
+/**
  * A function typed as a whole, `@type {(a: A, b: B) => R}`, documented as its
- * own tags would: `@param {A} first`, `@param {B} second`, `@returns {R}`.
+ * own tags would; one with a block body returning no value returns `void`.
  * @param {string} doc the JSDoc before a function
- * @param {string[]} names its parameters' names, in order
+ * @param {JavascriptPath} site the path
+ * @param {number} fn the function
  * @returns {string} the JSDoc, with the tags its function type writes
  */
-const withFunctionTags = (doc, names) => {
-	if (/@(?:param|returns?)\b/.test(doc)) return doc;
-	const written = types.tagType(doc, "type");
+const withFunctionTags = (doc, site, fn) => {
+	const written = /@(?:param|returns?)\b/.test(doc)
+		? null
+		: types.tagType(doc, "type");
 	const typed = written === null ? null : functionType(written);
-	if (typed === null) return doc;
-	const tags = names
-		.slice(0, typed.parameters.length)
-		.map((name, i) => `@param {${typed.parameters[i]}} ${name}`);
-	return `${doc}\n${tags.join("\n")}\n@returns {${typed.returns}}\n`;
+	if (typed !== null) {
+		const tags = parameterNames(site, fn)
+			.slice(0, typed.parameters.length)
+			.map((name, i) => `@param {${typed.parameters[i]}} ${name}`);
+		return `${doc}\n${tags.join("\n")}\n@returns {${typed.returns}}\n`;
+	}
+	const body = site.field(0, Field.body, fn);
+	return /@returns?\b/.test(doc) ||
+		site.type(body) !== NodeType.BlockStatement ||
+		returnsValue(site, body)
+		? doc
+		: `${doc}\n@returns {void}\n`;
 };
 
 /**
@@ -1261,7 +1290,7 @@ const checkNumbers = (code, filename, facts) => {
 	 * @returns {{ names: string[], signature: Signature }} its parameters' names and its signature
 	 */
 	const signatureOf = (site, fn, written) => {
-		const doc = withFunctionTags(written, parameterNames(site, fn));
+		const doc = withFunctionTags(written, site, fn);
 		/** @type {string[]} */
 		const names = [];
 		/** @type {(string | null)[]} */
