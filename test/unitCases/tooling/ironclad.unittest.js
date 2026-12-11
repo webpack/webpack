@@ -2150,6 +2150,33 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("compiles a program whose unreached functions are refused, and refuses one it reaches", async () => {
+		expect(
+			await differences("unreached", callsOf("doubled", [[3], [-1]]))
+		).toEqual([]);
+		const { compile } = require("../../../tooling/ironclad/compile");
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"/**",
+					" * @param {number} value a number",
+					" * @returns {number} its remainder",
+					" */",
+					"function remainder(value) {",
+					"\treturn value % 1.5;",
+					"}",
+					"module.exports = { remainder };"
+				].join("\n"),
+				"reached.js",
+				path.join(__dirname, "../../fixtures/ironclad-programs/reached.js")
+			)
+		).rejects.toThrow("reached.js:7:9: `%` on `f64` is not supported yet");
+		await expect(
+			compile('"use strict";\nvar top = 1;\n', "outside.js")
+		).rejects.toThrow("outside.js:2:1:");
+	});
+
 	it("matches Node.js on functions typed by one `@type` function type", async () => {
 		expect(
 			await differences(
