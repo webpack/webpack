@@ -72,4 +72,25 @@ function pastRange(small) {
 	return wider + small * 0.5;
 }
 
-module.exports = { listed, mixed, narrowed, narrowedFloat, pastRange };
+/**
+ * @param {i32} value an integer
+ * @returns {i32} it through a byte and an unsigned integer, each checked
+ */
+function narrowedInteger(value) {
+	/** @type {u8} */
+	const byte = value;
+	/** @type {u32} */
+	const unsigned = value + 1;
+	/** @type {i32} */
+	const back = unsigned;
+	return byte + back;
+}
+
+module.exports = {
+	listed,
+	mixed,
+	narrowed,
+	narrowedFloat,
+	narrowedInteger,
+	pastRange
+};
