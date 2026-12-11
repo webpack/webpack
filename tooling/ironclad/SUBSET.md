@@ -286,7 +286,9 @@ and `heap.js`, does the work.
 The subset has `+` between strings, `===` and `!==`, `length`, `charCodeAt`,
 `charAt`, `slice`, `indexOf`, `lastIndexOf`, `startsWith`, `endsWith`,
 `includes`, `repeat`, `trim`, `trimStart`, `trimEnd`, `toLowerCase` and
-`toUpperCase`, and `switch` on string literals. `toLowerCase` and `toUpperCase`
+`toUpperCase`, template literals, and `switch` on string literals. A template,
+`` `a${b}c` ``, is Rust's `format!`: each part is written as `String(part)`
+writes it. `toLowerCase` and `toUpperCase`
 change ASCII letters; a unit past ASCII stops the program, where Node.js maps
 it by Unicode's tables. `repeat` of a negative count stops the program, where
 Node.js throws a `RangeError`. `+` between a string
