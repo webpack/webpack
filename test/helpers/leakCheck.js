@@ -93,11 +93,11 @@ const trackBuild = (compilation, add) => {
 };
 
 /**
- * Opens stdio, which Node.js creates on first read and keeps, as a pipe on CI.
- * A baseline taken before it would blame the first case to read it, such as one loading babel.
- * @returns {NodeJS.WriteStream[]} stdout and stderr
+ * Opens stdio, which Node.js creates on first read and keeps, as a pipe in a Jest worker.
+ * Jest opens stdout and stderr itself; stdin waits for the first case to read it, such as one loading babel.
+ * @returns {(NodeJS.ReadStream | NodeJS.WriteStream)[]} stdin, stdout and stderr
  */
-const openStdio = () => [process.stdout, process.stderr];
+const openStdio = () => [process.stdin, process.stdout, process.stderr];
 
 /**
  * Counts what keeps the process alive, by kind (`Timeout`, `TCPSocketWrap`, `FSEventWrap`, …).
