@@ -5,7 +5,8 @@ const LoaderThreadsPlugin = require("../../lib/loaders/LoaderThreadsPlugin");
 const DeferredTransferResult = require("../../lib/worker/DeferredTransferResult");
 const v8 = require("v8");
 const { createRemoteServer } = require("../../lib/loaders/remoteObjects");
-const { decodeError } = require("../../lib/worker/protocol");
+const WorkerJobCloneError = require("../../lib/errors/WorkerJobCloneError");
+const { decodeError, encodeError } = require("../../lib/worker/protocol");
 
 const FIXTURE = path.resolve(__dirname, "../fixtures/loader-worker");
 const RESOURCE = path.join(FIXTURE, "value.js");
@@ -215,6 +216,20 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 		);
 
 		expect(firstValue(result)).toBe('module.exports = "custom";');
+	});
+
+	it("gives loaders an uncached CachedInputFileSystem by default", async () => {
+		const { context } = createContext();
+		const result = await runLoaders(
+			context,
+			createData({
+				loaders: [
+					{ loader: path.join(FIXTURE, "fs-methods.js"), options: undefined }
+				]
+			})
+		);
+
+		expect(firstValue(result)).toBe("function:function");
 	});
 
 	it("parses JSON and query-string loader options", async () => {
@@ -461,6 +476,59 @@ describe("LoaderThreadsPlugin.runLoaders", () => {
 		expect(error.loader).toBe(path.join(FIXTURE, "tap-hook.js"));
 		expect(error.message).toMatch(/Passing a function to webpack's objects/);
 	});
+
+	it("rejects a job whose imported module's exports cannot be copied", async () => {
+		const { context } = createContext({
+			importModule: () => {
+				// what the main thread's clone failure arrives as
+				throw decodeError(
+					encodeError(new WorkerJobCloneError("could not be cloned"))
+				);
+			}
+		});
+		const error = /** @type {Error & { loaderThreadUnsupported?: boolean }} */ (
+			await runLoaders(
+				context,
+				createData({
+					loaders: [
+						{
+							loader: path.join(FIXTURE, "import-module.js"),
+							options: undefined
+						}
+					]
+				})
+			).catch((err) => err)
+		);
+		expect(error.loaderThreadUnsupported).toBe(true);
+		expect(error.message).toMatch(
+			/Importing a module whose exports cannot be copied/
+		);
+	});
+
+	it.each(["getNumberOfWarnings", "clearWarningsAndErrors"])(
+		"rejects a job whose loader calls this._module.%s after emitting",
+		async (method) => {
+			const { context } = createContext();
+			const error =
+				/** @type {Error & { loaderThreadUnsupported?: boolean }} */ (
+					await runLoaders(
+						context,
+						createData({
+							loaders: [
+								{
+									loader: path.join(FIXTURE, "module-diagnostics.js"),
+									options: { method }
+								}
+							]
+						})
+					).catch((err) => err)
+				);
+			expect(error.loaderThreadUnsupported).toBe(true);
+			expect(error.message).toContain(
+				`Reading \`this._module.${method}\` after emitting a warning or an error is not supported`
+			);
+		}
+	);
 
 	it("copies plain data plugins added and keeps the thread's own keys", async () => {
 		const { context } = createContext();

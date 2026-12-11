@@ -6,6 +6,15 @@ module.exports = {
 	devtool: "source-map",
 	experiments: { threads: { max: 1 } },
 	module: {
-		rules: [{ test: /value\.js$/, extractSourceMap: true, threads: true }]
+		rules: [
+			{ test: /value\.js$/, extractSourceMap: true, threads: true },
+			// a module without loaders builds on the main thread
+			{
+				test: /invalid\.js$/,
+				loader: "./loader",
+				extractSourceMap: true,
+				threads: true
+			}
+		]
 	}
 };
