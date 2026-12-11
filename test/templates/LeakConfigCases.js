@@ -18,7 +18,8 @@ const prepareOptions = require("../helpers/prepareOptions");
 
 /** @import { Compilation, Compiler, Configuration, FileCacheOptions, MultiCompiler } from "../.." */
 /** @import { Tracked } from "../helpers/leakCheck.js" */
-/** @typedef {{ name: string, cache?: Partial<FileCacheOptions> }} LeakConfig the suite, and the filesystem cache it builds with */
+/** @typedef {[string, string[]][]} CaseGroups reasons, each with the `category/name` cases it covers */
+/** @typedef {{ name: string, cache?: Partial<FileCacheOptions>, knownLeaks?: CaseGroups, skipped?: CaseGroups }} LeakConfig the suite, the filesystem cache it builds with, and what leaks or is skipped in this suite alone */
 
 // Every config case built twice, then closed: a rebuild must free the build
 // before it, and a closed compiler must free everything. `yarn test:leak` runs
@@ -211,6 +212,11 @@ describe(config.name, () => {
 
 		return;
 	}
+	const knownLeaks = new Map([
+		...KNOWN_LEAKS,
+		...byCase(config.knownLeaks || [])
+	]);
+	const skipped = new Map([...SKIPPED, ...byCase(config.skipped || [])]);
 	for (const category of fs.readdirSync(casesPath).sort()) {
 		const categoryDirectory = path.join(casesPath, category);
 		if (!fs.statSync(categoryDirectory).isDirectory()) continue;
@@ -223,7 +229,7 @@ describe(config.name, () => {
 					continue;
 				}
 				if (filter && !filter.test(name)) continue;
-				if (SKIPPED.has(name)) continue;
+				if (skipped.has(name)) continue;
 				const filterPath = path.join(testDirectory, "test.filter.js");
 				if (
 					fs.existsSync(filterPath) &&
@@ -239,7 +245,7 @@ describe(config.name, () => {
 					category,
 					testName
 				);
-				const known = KNOWN_LEAKS.get(name);
+				const known = knownLeaks.get(name);
 
 				(known === undefined ? it : it.skip)(
 					known === undefined
