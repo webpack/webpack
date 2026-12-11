@@ -178,6 +178,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @typedef {object} Operand
  * @property {string} type its type
  * @property {boolean} literal whether it is a number literal, which takes the other operand's type
+ * @property {number | bigint=} value a literal's value, where known
  * @property {(as: string) => ExpressionRef} emit its code, converted to a type
  */
 
@@ -2722,6 +2723,15 @@ const compile = async (
 				};
 
 				/**
+				 * @param {number} node a number literal, maybe negated
+				 * @returns {number | bigint} its value
+				 */
+				const literalValue = (node) =>
+					site.type(node) === NodeType.Literal
+						? /** @type {number | bigint} */ (site.value(node))
+						: -literalValue(site.field(0, Field.argument, node));
+
+				/**
 				 * @param {number} node an expression
 				 * @returns {boolean} whether it is a number literal, negated or not
 				 */
@@ -3333,6 +3343,7 @@ const compile = async (
 				const operandOf = (node) => ({
 					type: isLiteral(node) ? "" : typeAt(node),
 					literal: isLiteral(node),
+					value: isLiteral(node) ? literalValue(node) : undefined,
 					emit: (as) => valueAs(node, as)
 				});
 
@@ -3366,6 +3377,31 @@ const compile = async (
 				};
 
 				/**
+				 * A number literal meets the other operand as its type where it fits
+				 * there, as the checker reads it.
+				 * @param {Operand} literal the literal
+				 * @param {string} type the other operand's type
+				 * @returns {string} the type both are computed in
+				 */
+				const literalMeets = (literal, type) => {
+					const bits = SMALL_INTEGER_BITS.get(type);
+					const { value } = literal;
+					if (bits === undefined || typeof value !== "number") return type;
+					const low = UNSIGNED.has(type) ? 0 : -(2 ** (bits - 1));
+					const high = 2 ** (UNSIGNED.has(type) ? bits : bits - 1) - 1;
+					if (Number.isInteger(value) && value >= low && value <= high) {
+						return type;
+					}
+					// One past the integer's range meets it as an `i32` where both fit, else as a double.
+					return Number.isInteger(value) &&
+						bits < 32 &&
+						value >= -(2 ** 31) &&
+						value < 2 ** 31
+						? "i32"
+						: "f64";
+				};
+
+				/**
 				 * @param {Operand} written one operand
 				 * @param {Operand} other the other
 				 * @param {number} node the expression
@@ -3385,8 +3421,9 @@ const compile = async (
 						const type = typeAt(node);
 						return type === "bool" ? "f64" : type;
 					}
-					if (left.literal) return right.type;
-					if (right.literal || left.type === right.type) return left.type;
+					if (left.literal) return literalMeets(left, right.type);
+					if (right.literal) return literalMeets(right, left.type);
+					if (left.type === right.type) return left.type;
 					const leftBits = SMALL_INTEGER_BITS.get(left.type);
 					const rightBits = SMALL_INTEGER_BITS.get(right.type);
 					if (leftBits !== undefined && rightBits !== undefined) {
@@ -3678,9 +3715,9 @@ const compile = async (
 					const result = compute({
 						type,
 						literal: false,
-						emit: () => {
+						emit: (/** @type {string} */ as) => {
 							readsOld = true;
-							return module.local.get(old, wasm);
+							return convert(module.local.get(old, wasm), type, as, target);
 						}
 					});
 					/** @type {ExpressionRef[]} */
@@ -4070,7 +4107,8 @@ const compile = async (
 					const result = compute({
 						type: element,
 						literal: false,
-						emit: () => module.local.get(old, wasm)
+						emit: (/** @type {string} */ as) =>
+							convert(module.local.get(old, wasm), element, as, target)
 					});
 					return {
 						expression: module.block(
@@ -4332,7 +4370,8 @@ const compile = async (
 							{
 								type,
 								literal: false,
-								emit: () => module.local.get(index, wasm)
+								emit: (/** @type {string} */ as) =>
+									convert(module.local.get(index, wasm), type, as, node)
 							},
 							operandOf(right),
 							node
@@ -5744,7 +5783,8 @@ const compile = async (
 						const value = {
 							type,
 							literal: false,
-							emit: () => module.local.get(temporary, wasm)
+							emit: (/** @type {string} */ as) =>
+								convert(module.local.get(temporary, wasm), type, as, node)
 						};
 						for (const [i, switchCase] of cases.entries()) {
 							const test = site.field(0, Field.test, switchCase);
@@ -5898,8 +5938,9 @@ const compile = async (
 				/** @type {{ node: number, loops: number }[]} */
 				const finalizers = [];
 
-				// What each enclosing `for…of` lends while its body runs, as places: `list`, `this.items`.
-				/** @type {string[]} */
+				// What each enclosing `for…of` lends while its body runs, and each value
+				// `map.get` lent while its binding is used, as places: `list`, `this.items`.
+				/** @type {{ place: string, lentAt: (at: number) => boolean }[]} */
 				const loans = [];
 
 				/**
@@ -5918,16 +5959,89 @@ const compile = async (
 				};
 
 				/**
-				 * @param {string | null} place a place
-				 * @returns {boolean} whether a `for…of` lends it, or a place it holds or is held by
+				 * Whether a binding is used after a point, as Rust's non-lexical lifetimes
+				 * read it: in a loop begun after the binding, a use lasts to the loop's end;
+				 * past a block around the point that ends in `return`, none is reached.
+				 * @param {string} name the binding
+				 * @param {number} declared where its declaration ends
+				 * @param {number} at the point
+				 * @returns {boolean} whether a use is reached from there
 				 */
-				const isLent = (place) =>
+				const usedAfter = (name, declared, at) => {
+					/** @type {number[]} */
+					const cuts = [];
+					/** @type {[number, number][]} */
+					const uses = [];
+					/**
+					 * @param {number} node a node
+					 * @param {number} loopEnd the end of the outermost loop begun after the declaration, `-1` outside one
+					 */
+					const visit = (node, loopEnd) => {
+						for (const child of site.children(node)) {
+							const type = site.type(child);
+							const end =
+								loopEnd === -1 &&
+								site.start(child) > declared &&
+								(type === NodeType.ForStatement ||
+									type === NodeType.ForOfStatement ||
+									type === NodeType.ForInStatement ||
+									type === NodeType.WhileStatement ||
+									type === NodeType.DoWhileStatement)
+									? site.end(child)
+									: loopEnd;
+							const count =
+								type === NodeType.BlockStatement
+									? site.fieldCount(Field.body, child)
+									: 0;
+							const last =
+								count > 0
+									? site.type(site.field(count - 1, Field.body, child))
+									: 0;
+							// A `continue` ends the turn of a loop the binding is declared in.
+							if (
+								site.start(child) <= at &&
+								at < site.end(child) &&
+								(last === NodeType.ReturnStatement ||
+									(last === NodeType.ContinueStatement && loopEnd === -1))
+							) {
+								cuts.push(child);
+							}
+							if (
+								type === NodeType.Identifier &&
+								site.start(child) > declared &&
+								site.name(child) === name
+							) {
+								uses.push([
+									site.start(child),
+									end === -1 ? site.end(child) : end
+								]);
+							}
+							visit(child, end);
+						}
+					};
+					visit(fn, -1);
+					return uses.some(
+						([start, until]) =>
+							until > at &&
+							cuts.every(
+								(block) => start >= site.start(block) && start < site.end(block)
+							)
+					);
+				};
+
+				/**
+				 * @param {string | null} place a place
+				 * @param {number} at where it is moved, borrowed mutably or written
+				 * @returns {boolean} whether it is lent there, or a place it holds or is held by
+				 */
+				const isLent = (place, at) =>
 					place !== null &&
 					loans.some(
 						(loan) =>
-							loan === place ||
-							loan.startsWith(`${place}.`) ||
-							place.startsWith(`${loan}.`)
+							loan.lentAt(at) &&
+							(loan.place === place ||
+								loan.place.startsWith(`${place}.`) ||
+								place.startsWith(`${loan.place}.`))
 					);
 
 				// `this` in a method: a borrow, mutable in a constructor or `@mut this` method.
@@ -6007,7 +6121,7 @@ const compile = async (
 					}
 					if (
 						lent.some(({ index }) => index === binding.index) ||
-						isLent(binding.name)
+						isLent(binding.name, site.start(node))
 					) {
 						borrowError(
 							"E0505",
@@ -6043,9 +6157,10 @@ const compile = async (
 				 * @param {string} type its type
 				 * @param {"borrow" | "borrowMut"} kind a shared or a mutable borrow
 				 * @param {{ index: number, kind: string }[]} lent what the call borrows so far
+				 * @param {number=} activates where a mutable borrow starts, past the call's arguments as Rust's two-phase borrows
 				 * @returns {ExpressionRef} the value lent
 				 */
-				const lendValue = (node, type, kind, lent) => {
+				const lendValue = (node, type, kind, lent, activates) => {
 					// A field is lent through what holds it, as Rust borrows `x.field` from `x`.
 					// An item is lent through its array, as Rust borrows `a[i]` from `a`.
 					// A map's value is lent through its map, as Rust borrows `m[&k]` from `m`.
@@ -6095,7 +6210,13 @@ const compile = async (
 							);
 						}
 					}
-					if (kind === "borrowMut" && isLent(placeName(node))) {
+					if (
+						kind === "borrowMut" &&
+						isLent(
+							placeName(node),
+							activates === undefined ? site.start(node) : activates
+						)
+					) {
 						borrowError(
 							"E0502",
 							`cannot borrow \`${placeName(node)}\` as mutable because it is also borrowed as immutable`,
@@ -6190,13 +6311,16 @@ const compile = async (
 				 */
 				const checkWritable = (target) => {
 					const object = site.field(0, Field.object, target);
-					if (site.flag(Flag.computed, target) && isLent(placeName(object))) {
+					if (
+						site.flag(Flag.computed, target) &&
+						isLent(placeName(object), site.start(target))
+					) {
 						borrowError(
 							"E0502",
 							`cannot borrow \`${placeName(object)}\` as mutable because it is also borrowed as immutable`,
 							target
 						);
-					} else if (isLent(placeName(target))) {
+					} else if (isLent(placeName(target), site.start(target))) {
 						borrowError(
 							"E0506",
 							`cannot assign to \`${placeName(target)}\` because it is borrowed`,
@@ -6366,9 +6490,10 @@ const compile = async (
 				 * @param {string} type the receiver's type
 				 * @param {string} property the method
 				 * @param {number[]} args the arguments
+				 * @param {boolean=} lends whether `get` lends a value that may be missing, `undefined` then
 				 * @returns {Lowered} its code and type
 				 */
-				const lowerTableCall = (node, object, type, property, args) => {
+				const lowerTableCall = (node, object, type, property, args, lends) => {
 					usesTables = true;
 					const keyType = /** @type {string} */ (keyOf(type));
 					const valueType = tableValueOf(type);
@@ -6383,7 +6508,13 @@ const compile = async (
 					const code = [
 						module.local.set(
 							local,
-							lendValue(object, type, writes ? "borrowMut" : "borrow", [])
+							lendValue(
+								object,
+								type,
+								writes ? "borrowMut" : "borrow",
+								[],
+								site.end(node)
+							)
 						)
 					];
 					if (property === "clear" && args.length === 0) {
@@ -6424,6 +6555,25 @@ const compile = async (
 						return {
 							expression: module.block(null, code, binaryen.i32),
 							type: "bool"
+						};
+					}
+					if (lends && valueType !== null) {
+						const entry = addLocal(binaryen.i32);
+						const at = () => module.local.get(entry, binaryen.i32);
+						code.push(
+							module.local.set(
+								entry,
+								module.call(`${MAPS_PREFIX}mapFind`, words(), binaryen.i32)
+							),
+							module.if(
+								module.i32.eqz(at()),
+								module.i32.const(0),
+								module.i32.load(VALUE, 4, at())
+							)
+						);
+						return {
+							expression: module.block(null, code, binaryen.i32),
+							type: `${valueType} | undefined`
 						};
 					}
 					if (property === "get" && valueType !== null) {
@@ -6919,7 +7069,11 @@ const compile = async (
 						};
 					}
 					const place = type === "string" ? null : placeName(source);
-					if (place !== null) loans.push(place);
+					const loan = {
+						place: place === null ? "" : place,
+						lentAt: () => true
+					};
+					if (place !== null) loans.push(loan);
 					loops.push({
 						breakTo: exit,
 						continueTo: update,
@@ -7017,7 +7171,7 @@ const compile = async (
 					scopes.pop();
 					jump(update);
 					loops.pop();
-					if (place !== null) loans.pop();
+					if (place !== null) loans.splice(loans.indexOf(loan), 1);
 					current = update;
 					current.code.push(
 						module.local.set(
@@ -8309,8 +8463,42 @@ const compile = async (
 										site.start(id)
 									);
 								}
-								const index = addLocal(wasmType(type, binaryen));
 								const owned = isOwned(type);
+								const map = tableReceiver(init);
+								if (owned && map !== init) {
+									// `map.get(key)` lends the map's value, as Rust's gives `Option<&V>`.
+									const local = addLocal(binaryen.i32);
+									current.code.push(
+										module.local.set(
+											local,
+											lowerTableCall(
+												init,
+												map,
+												typeAt(map),
+												"get",
+												[site.field(0, Field.arguments, init)],
+												true
+											).expression
+										)
+									);
+									const declared = site.end(declarator);
+									loans.push({
+										place: /** @type {string} */ (placeName(map)),
+										lentAt: (at) => usedAfter(site.name(id), declared, at)
+									});
+									declare(scopes[scopes.length - 1], site.name(id), {
+										index: local,
+										type,
+										global: null,
+										owned: false,
+										mode: "borrow",
+										mutable: false,
+										name: site.name(id),
+										start: site.start(id)
+									});
+									continue;
+								}
+								const index = addLocal(wasmType(type, binaryen));
 								// A string binding holds one reference, released with its scope.
 								const counted = isText(type);
 								current.code.push(

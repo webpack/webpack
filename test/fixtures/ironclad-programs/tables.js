@@ -198,9 +198,34 @@ function modifierCount() {
 	return MEMBER_MODIFIER_LIST.length * 100 + MEMBER_MODIFIERS.size;
 }
 
+/**
+ * @param {i32} count how many keys
+ * @param {i32} probe a key to look up
+ * @returns {i32} what values a map lends give, added to where missing
+ */
+function lent(count, probe) {
+	/** @mut @type {Map<i32, i32[]>} */
+	const lists = new Map();
+	for (let i = 0; i < count; i++) {
+		const list = lists.get(i % 2);
+		if (list === undefined) {
+			lists.set(i % 2, [i]);
+			continue;
+		}
+		lists.set(i + 10, [list.length]);
+	}
+	const found = lists.get(probe);
+	if (found === undefined) {
+		lists.set(probe, [1, 2]);
+		return -lists.size;
+	}
+	return found[0] + lists.size;
+}
+
 module.exports = {
 	chunk,
 	churn,
+	lent,
 	cleared,
 	distinct,
 	kind,
