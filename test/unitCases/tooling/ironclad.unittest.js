@@ -1271,14 +1271,14 @@ describe("ironclad/compiled programs", () => {
 			compile(fs.readFileSync(file, "utf8"), "refused-tables.js", file)
 		).rejects.toThrow(
 			[
-				"refused-tables.js:6:24: ArrayExpression is not supported yet",
 				"refused-tables.js:16:9: CallExpression is not supported yet",
 				"refused-tables.js:25:2: CallExpression is not supported yet",
 				"refused-tables.js:35:16: NewExpression is not supported yet",
 				"refused-tables.js:44:26: ArrayExpression is not supported yet",
 				"refused-tables.js:59:9: a borrowed array or object needs a binding: a temporary waits for drops",
 				"refused-tables.js:70:2: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable",
-				"refused-tables.js:85:3: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable"
+				"refused-tables.js:85:3: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable",
+				"refused-tables.js:98:2: `PAIRS`: ArrayExpression is not supported yet"
 			].join("\n")
 		);
 	});
@@ -2181,12 +2181,27 @@ describe("ironclad/compiled programs", () => {
 		await expect(
 			compile('"use strict";\nvar top = 1;\n', "outside.js")
 		).rejects.toThrow("outside.js:2:1:");
+		// Top-level code always runs: what it refuses stops the program.
+		await expect(
+			compile('"use strict";\nMath.random(1, 2, 3).x;\n', "top-level.js")
+		).rejects.toThrow(
+			"top-level.js:2:1: MemberExpression is not supported yet"
+		);
+		// A function set on an object no namespace is, run as top-level code.
+		await expect(
+			compile(
+				'"use strict";\nconst plain = {};\nplain.f = () => 1;\n',
+				"plain.js"
+			)
+		).rejects.toThrow("plain.js:3:1: an expression needs a number type");
 		await expect(
 			compile(
 				'"use strict";\nconst HOLES = new Uint8Array([1, , 2]);\n/** @returns {number} one */\nfunction one() {\n\treturn HOLES[0];\n}\nmodule.exports = { one };\n',
 				"holes.js"
 			)
-		).rejects.toThrow("holes.js:2:30: ArrayExpression is not supported yet");
+		).rejects.toThrow(
+			"holes.js:5:9: `HOLES`: ArrayExpression is not supported yet"
+		);
 		const kept = [
 			'"use strict";',
 			"const READER = {",
@@ -2477,6 +2492,12 @@ describe("ironclad/compiled programs", () => {
 				"refused-tuples.js:14:9: MemberExpression is not supported yet"
 			].join("\n")
 		);
+	});
+
+	it("matches Node.js on a namespace of functions and a map of records", async () => {
+		expect(
+			await differences("namespaces", callsOf("run", [[3], [-1]]))
+		).toEqual([]);
 	});
 
 	it("matches Node.js on functions typed by one `@type` function type", async () => {
