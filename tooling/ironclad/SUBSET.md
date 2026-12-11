@@ -59,12 +59,12 @@ Each expression has one type, inferred from its operands, as in Rust. A
 literal takes the type of what it meets; on its own, `1` is an `i32`, `1.5` an
 `f64` and `1n` an `i64`.
 
-| Id                     | Rule                                                       | rustc                  |
-| ---------------------- | ---------------------------------------------------------- | ---------------------- |
-| `mixed-types`          | Both operands of an operator have one type                 | E0277                  |
-| `mismatched-types`     | A value assigned, passed or returned has its target's type | E0308                  |
-| `literal-out-of-range` | A literal fits in its type                                 | `overflowing_literals` |
-| `condition-not-bool`   | An `if`, loop or `?:` condition is a `bool`                | E0308                  |
+| Id                     | Rule                                                                       | rustc                           |
+| ---------------------- | -------------------------------------------------------------------------- | ------------------------------- |
+| `mixed-types`          | Both operands of an operator have one type                                 | E0277                           |
+| `mismatched-types`     | A value assigned, passed or returned has its target's type                 | E0308                           |
+| `literal-out-of-range` | A literal fits in its type                                                 | `overflowing_literals`          |
+| `condition-not-bool`   | An `if`, loop or `?:` condition gives a value, read as JavaScript reads it | E0308; `if let Some(_)`, `!= 0` |
 
 Three allowances, so code written for JavaScript's one number type compiles
 and computes what Node.js does:
