@@ -284,9 +284,12 @@ heap, and never freed. `strings.js`, written in this subset over `memory.js`
 and `heap.js`, does the work.
 
 The subset has `+` between strings, `===` and `!==`, `length`, `charCodeAt`,
-`slice`, `indexOf`, `startsWith`, `includes` and `toLowerCase`, and `switch`
-on string literals. `toLowerCase` lowercases ASCII; a unit past ASCII stops the
-program, where Node.js maps it by Unicode's tables. `+` between a string
+`charAt`, `slice`, `indexOf`, `lastIndexOf`, `startsWith`, `endsWith`,
+`includes`, `repeat`, `trim`, `trimStart`, `trimEnd`, `toLowerCase` and
+`toUpperCase`, and `switch` on string literals. `toLowerCase` and `toUpperCase`
+change ASCII letters; a unit past ASCII stops the program, where Node.js maps
+it by Unicode's tables. `repeat` of a negative count stops the program, where
+Node.js throws a `RangeError`. `+` between a string
 and a number is `mixed-types`: convert explicitly. A class field may hold a
 string: it keeps one reference, released when the field is written or its
 instance freed. An exported function may take and return strings: `instantiate`

@@ -5844,6 +5844,61 @@ const compile = async (
 								};
 							case "split":
 								return lowerSplit(text, valueAs(args[0], "string"));
+							case "charAt":
+								return {
+									expression: stringCall("stringCharAt", [
+										text,
+										argument(0, "i32", 0)
+									]),
+									type: "string",
+									fresh: true
+								};
+							case "endsWith":
+								return {
+									expression: stringCall("stringEndsWith", [
+										text,
+										argument(0, "string", 0),
+										argument(1, "i32", TO_END)
+									]),
+									type: "bool"
+								};
+							case "lastIndexOf":
+								return {
+									expression: stringCall("stringLastIndexOf", [
+										text,
+										argument(0, "string", 0),
+										argument(1, "i32", TO_END)
+									]),
+									type: "i32"
+								};
+							case "repeat":
+								return {
+									expression: stringCall("stringRepeat", [
+										text,
+										argument(0, "i32", 0)
+									]),
+									type: "string",
+									fresh: true
+								};
+							case "toUpperCase":
+								return {
+									expression: stringCall("stringToUpperCase", [text]),
+									type: "string",
+									fresh: true
+								};
+							case "trim":
+							case "trimStart":
+							case "trimEnd":
+								// Which ends lose white space.
+								return {
+									expression: stringCall("stringTrim", [
+										text,
+										module.i32.const(property === "trimEnd" ? 0 : 1),
+										module.i32.const(property === "trimStart" ? 0 : 1)
+									]),
+									type: "string",
+									fresh: true
+								};
 							default:
 								throw notSupported(node);
 						}
