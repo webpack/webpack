@@ -159,8 +159,42 @@ function sticky(text) {
 	return text.replace(/a/gy, (match) => match + "!");
 }
 
+/**
+ * @param {string} match the reference as written
+ * @param {string | undefined} hex its hexadecimal digits, if written so
+ * @param {string | undefined} decimal its decimal digits, if written so
+ * @returns {string} which digits it has
+ */
+const reference = (match, hex, decimal) =>
+	hex === undefined ? "d" + decimal : "x" + hex;
+
+/**
+ * @param {string} text a text
+ * @returns {string} each reference named by a top-level function, twice over
+ */
+function references(text) {
+	const once = text.replace(/&#(?:x([\da-f]+)|(\d+));/g, reference);
+	return once.replace(/&#(?:x([\da-f]+)|(\d+));/g, reference);
+}
+
+/**
+ * @param {string} text a text
+ * @param {string} mark what follows each vowel
+ * @returns {string} each vowel marked by a closure named
+ */
+function vowels(text, mark) {
+	/**
+	 * @param {string} vowel a vowel
+	 * @returns {string} it marked
+	 */
+	const marking = (vowel) => vowel + mark;
+	return text.replace(/[aeiou]/g, marking);
+}
+
 module.exports = {
 	doubled,
+	references,
+	vowels,
 	nestedSum,
 	sticky,
 	fromItems,
