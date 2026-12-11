@@ -1576,7 +1576,11 @@ const runBehavior = (code, timeout, module, watch) => {
 		const start = Date.now();
 		// Node can lose the outer resolver when its watchdog interrupts the
 		// sandbox checkpoint. Its rejection still belongs to this evaluation.
-		const stop = promiseHooks && typeof promiseHooks.onInit === "function"
+		// Bun has the hook but throws when it is set.
+		const stop =
+			process.versions.bun === undefined &&
+			promiseHooks &&
+			typeof promiseHooks.onInit === "function"
 			? /** @type {() => void} */ (promiseHooks.onInit((promise) => evaluationPromises.add(promise)))
 			: undefined;
 		try {
