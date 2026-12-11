@@ -290,7 +290,16 @@ const ELEMENT = "ironclad.element";
  * @param {string} element an array's element type
  * @returns {number} the bytes each item takes: 8 for 64-bit values, 4 for the rest
  */
-const slotOf = (element) => (element.endsWith("64") ? 8 : 4);
+const slotOf = (element) => {
+	// A `T | undefined` of a number takes eight bytes, an `i64` or `f64`.
+	const base = optionalBase(element);
+	if (base !== null) {
+		return base === "f64" || base === "f32" || OPTIONAL_INTEGERS.has(base)
+			? 8
+			: 4;
+	}
+	return element.endsWith("64") ? 8 : 4;
+};
 
 /**
  * @param {string | null} type a type
@@ -558,6 +567,12 @@ const defaultsOf = (site, fn, refused) => {
  */
 const wasmType = (type, binaryen) => {
 	if (type === "void") return binaryen.none;
+	// A `T | undefined` of a number keeps a value its `T` never holds for `undefined`.
+	const base = optionalBase(type);
+	if (base !== null) {
+		if (base === "f64" || base === "f32") return binaryen.f64;
+		return OPTIONAL_INTEGERS.has(base) ? binaryen.i64 : binaryen.i32;
+	}
 	// A function value: its table index above its frame's pointer.
 	if (type.startsWith("(")) return binaryen.i64;
 	if (type === "i64" || type === "u64") return binaryen.i64;
@@ -568,6 +583,13 @@ const wasmType = (type, binaryen) => {
 
 // The table of functions passed as values.
 const TABLE = "ironclad.table";
+
+// How a `T | undefined` marks `undefined` where `T` is no pointer: a number
+// outside an integer's range, a NaN no arithmetic makes, `2` for a boolean.
+const OPTIONAL_INTEGERS = new Set(["i8", "i16", "i32", "u8", "u16", "u32"]);
+const ABSENT_INTEGER = BigInt(4294967296);
+const ABSENT_FLOAT_BITS = BigInt("0x7ff4000000000001");
+const ABSENT_BOOL = 2;
 
 // What `Math` computes that WebAssembly has no instruction for, imported from the host's.
 const HOST_MATH = new Set([
@@ -1378,7 +1400,7 @@ const compile = async (
 				/** @type {Map<string, { offset: number, type: string | null }>} */
 				const placed = new Map();
 				for (const [field, type] of fields) {
-					const bytes = type !== null && type.endsWith("64") ? 8 : 4;
+					const bytes = type === null ? 4 : slotOf(type);
 					size = Math.ceil(size / bytes) * bytes;
 					placed.set(field, { offset: size, type });
 					size += bytes;
@@ -1557,12 +1579,20 @@ const compile = async (
 			 */
 			const isOwned = (type) =>
 				type !== null &&
-				(optionalBase(type) !== null ||
-					ARRAY_ELEMENTS.has(type) ||
-					programClasses.has(type) ||
-					type === MATCH ||
-					listElement(type) !== null ||
-					keyOf(type) !== null);
+				(optionalBase(type) !== null
+					? isOwned(optionalBase(type))
+					: ARRAY_ELEMENTS.has(type) ||
+						programClasses.has(type) ||
+						type === MATCH ||
+						listElement(type) !== null ||
+						keyOf(type) !== null);
+
+			/**
+			 * @param {string | null} type a type
+			 * @returns {boolean} whether it is a string, or a string that may be `undefined`: counted references
+			 */
+			const isText = (type) =>
+				type === "string" || (type !== null && optionalBase(type) === "string");
 
 			/**
 			 * @param {string} className a class
@@ -1616,7 +1646,7 @@ const compile = async (
 				const index = () => module.local.get(1, binaryen.i32);
 				/** @type {ExpressionRef[]} */
 				const code = [module.if(module.i32.eqz(array()), module.return())];
-				if (isOwned(element) || element === "string") {
+				if (isOwned(element) || isText(element)) {
 					code.push(
 						module.block("done", [
 							module.loop(
@@ -1678,8 +1708,8 @@ const compile = async (
 				const value = tableValueOf(type);
 				/** @type {[number, string][]} */
 				const owned = [];
-				if (isOwned(key) || key === "string") owned.push([LOW, key]);
-				if (value !== null && (isOwned(value) || value === "string")) {
+				if (isOwned(key) || isText(key)) owned.push([LOW, key]);
+				if (value !== null && (isOwned(value) || isText(value))) {
 					owned.push([VALUE, value]);
 				}
 				if (owned.length === 0) return null;
@@ -2163,7 +2193,7 @@ const compile = async (
 				/** @type {ExpressionRef[]} */
 				const code = [module.if(module.i32.eqz(instance()), module.return())];
 				for (const { offset, type } of fields.values()) {
-					if (!isOwned(type) && type !== "string") continue;
+					if (!isOwned(type) && !isText(type)) continue;
 					code.push(
 						releaseValue(
 							/** @type {string} */ (type),
@@ -2716,6 +2746,24 @@ const compile = async (
 				 * @returns {ExpressionRef} the code converted
 				 */
 				const convert = (expression, from, to, node) => {
+					if (from === to) return expression;
+					const fromBase = optionalBase(from);
+					const toBase = optionalBase(to);
+					// Used as what it holds, a `T | undefined` stops the program at `undefined`, as `unwrap`.
+					if (fromBase !== null && toBase === null) {
+						return convert(unwrapValue(expression, from), fromBase, to, node);
+					}
+					if (fromBase === null && toBase !== null) {
+						return boxValue(convert(expression, from, toBase, node), toBase);
+					}
+					if (fromBase !== null && toBase !== null) {
+						return convert(
+							boxValue(unwrapValue(expression, from), fromBase),
+							fromBase,
+							toBase,
+							node
+						);
+					}
 					// Down a family only where `instanceof` narrowed it, as the checker reads it.
 					if (extendsClass(from, to) || extendsClass(to, from)) {
 						return expression;
@@ -2744,11 +2792,166 @@ const compile = async (
 				};
 
 				/**
+				 * @param {string} type a `T | undefined`
+				 * @returns {ExpressionRef} its `undefined`
+				 */
+				const absentValue = (type) => {
+					const base = /** @type {string} */ (optionalBase(type));
+					if (base === "f64" || base === "f32") {
+						return module.f64.reinterpret(module.i64.const(ABSENT_FLOAT_BITS));
+					}
+					if (OPTIONAL_INTEGERS.has(base)) {
+						return module.i64.const(ABSENT_INTEGER);
+					}
+					return module.i32.const(base === "bool" ? ABSENT_BOOL : 0);
+				};
+
+				/**
+				 * @param {ExpressionRef} value a `T | undefined`, read once
+				 * @param {string} type its type
+				 * @returns {ExpressionRef} whether it is `undefined`
+				 */
+				const isAbsent = (value, type) => {
+					const base = /** @type {string} */ (optionalBase(type));
+					if (base === "f64" || base === "f32") {
+						return module.i64.eq(
+							module.i64.reinterpret(value),
+							module.i64.const(ABSENT_FLOAT_BITS)
+						);
+					}
+					if (OPTIONAL_INTEGERS.has(base)) {
+						return module.i64.eq(value, module.i64.const(ABSENT_INTEGER));
+					}
+					return base === "bool"
+						? module.i32.eq(value, module.i32.const(ABSENT_BOOL))
+						: module.i32.eqz(value);
+				};
+
+				/**
+				 * @param {ExpressionRef} value a `T | undefined`
+				 * @param {string} type its type
+				 * @returns {ExpressionRef} its `T`; `undefined` stops the program
+				 */
+				const unwrapValue = (value, type) => {
+					const wasm = wasmType(type, binaryen);
+					const held = addLocal(wasm);
+					const get = () => module.local.get(held, wasm);
+					const base = /** @type {string} */ (optionalBase(type));
+					return module.block(
+						null,
+						[
+							module.local.set(held, value),
+							module.if(isAbsent(get(), type), module.unreachable()),
+							OPTIONAL_INTEGERS.has(base)
+								? module.i32.wrap(get())
+								: base === "f32"
+									? module.f32.demote(get())
+									: get()
+						],
+						wasmType(base, binaryen)
+					);
+				};
+
+				/**
+				 * @param {ExpressionRef} value a `T`
+				 * @param {string} base `T`
+				 * @returns {ExpressionRef} it as a `T | undefined`
+				 */
+				const boxValue = (value, base) => {
+					if (OPTIONAL_INTEGERS.has(base)) {
+						return UNSIGNED.has(base)
+							? module.i64.extend_u(value)
+							: module.i64.extend_s(value);
+					}
+					return base === "f32" ? module.f64.promote(value) : value;
+				};
+
+				/**
+				 * A condition's truth: a `bool | undefined` is false at `undefined`, as JavaScript reads it.
+				 * @param {number} node a condition
+				 * @returns {ExpressionRef} whether it holds
+				 */
+				const truthOf = (node) =>
+					facts.types.get(rangeKey(site, node)) === "bool | undefined"
+						? module.i32.eq(
+								valueAs(node, "bool | undefined"),
+								module.i32.const(1)
+							)
+						: valueAs(node, "bool");
+
+				/**
+				 * `a === b` where one may be `undefined`: both `undefined`, or both values and equal.
+				 * @param {string} operator `===` or `!==`
+				 * @param {number} left one side
+				 * @param {number} right the other
+				 * @param {number} node the comparison
+				 * @returns {Lowered} whether they are equal, or not
+				 */
+				const lowerOptionalEquals = (operator, left, right, node) => {
+					/** @type {[number, number, number][]} */
+					const sides = [];
+					/** @type {ExpressionRef[]} */
+					const code = [];
+					for (const side of [left, right]) {
+						const type = typeAt(side);
+						const local = addLocal(wasmType(type, binaryen));
+						code.push(module.local.set(local, valueAs(side, type)));
+						sides.push([side, local, wasmType(type, binaryen)]);
+					}
+					/**
+					 * @param {number} index which side
+					 * @returns {ExpressionRef} whether it is `undefined`
+					 */
+					const absent = (index) => {
+						const [side, local, wasm] = sides[index];
+						const type = typeAt(side);
+						return optionalBase(type) === null
+							? module.i32.const(0)
+							: isAbsent(module.local.get(local, wasm), type);
+					};
+					/**
+					 * @param {number} index which side
+					 * @returns {Operand} it as what it holds
+					 */
+					const operand = (index) => {
+						const [side, local, wasm] = sides[index];
+						const type = typeAt(side);
+						const base = optionalBase(type);
+						return {
+							type: base === null ? type : base,
+							literal: false,
+							emit: (as) =>
+								convert(module.local.get(local, wasm), type, as, node)
+						};
+					};
+					const bothAbsent = module.i32.and(absent(0), absent(1));
+					const oneAbsent = module.i32.or(absent(0), absent(1));
+					const equal = module.if(
+						oneAbsent,
+						bothAbsent,
+						lowerBinary("===", operand(0), operand(1), node).expression
+					);
+					code.push(operator === "===" ? equal : module.i32.eqz(equal));
+					return {
+						expression: module.block(null, code, binaryen.i32),
+						type: "bool"
+					};
+				};
+
+				/**
 				 * @param {number} node an expression
 				 * @param {string=} hint the type a literal is written as
 				 * @returns {Lowered} its code and type
 				 */
 				const lower = (node, hint) => {
+					// `undefined` or `null` where a `T | undefined` goes.
+					if (
+						hint !== undefined &&
+						optionalBase(hint) !== null &&
+						isUndefined(node)
+					) {
+						return { expression: absentValue(hint), type: hint };
+					}
 					switch (site.type(node)) {
 						case NodeType.Literal: {
 							const value = site.value(node);
@@ -2768,6 +2971,14 @@ const compile = async (
 								throw notSupported(node);
 							}
 							const type = hint || typeAt(node);
+							// A number written where it may be `undefined`.
+							const base = optionalBase(type);
+							if (base !== null) {
+								return {
+									expression: boxValue(constant(base, value), base),
+									type
+								};
+							}
 							return { expression: constant(type, value), type };
 						}
 						case NodeType.Identifier: {
@@ -2853,14 +3064,27 @@ const compile = async (
 										type: "bool"
 									};
 								}
-								const pointer = valueAs(other, typeAt(other));
+								const otherType = typeAt(other);
+								const value = valueAs(other, otherType);
+								// A number or boolean that may not be `undefined` never is.
+								const absent =
+									optionalBase(otherType) !== null
+										? isAbsent(value, otherType)
+										: wasmType(otherType, binaryen) === binaryen.i32
+											? module.i32.eqz(value)
+											: module.i32.const(0);
 								return {
 									expression:
-										operator === "==="
-											? module.i32.eqz(pointer)
-											: module.i32.ne(pointer, module.i32.const(0)),
+										operator === "===" ? absent : module.i32.eqz(absent),
 									type: "bool"
 								};
+							}
+							if (
+								(operator === "===" || operator === "!==") &&
+								(optionalBase(typeAt(left)) !== null ||
+									optionalBase(typeAt(right)) !== null)
+							) {
+								return lowerOptionalEquals(operator, left, right, node);
 							}
 							return lowerBinary(
 								/** @type {string} */ (site.textOf(Part.operator, node)),
@@ -2870,8 +3094,8 @@ const compile = async (
 							);
 						}
 						case NodeType.LogicalExpression: {
-							const left = valueAs(site.field(0, Field.left, node), "bool");
-							const right = valueAs(site.field(0, Field.right, node), "bool");
+							const left = truthOf(site.field(0, Field.left, node));
+							const right = truthOf(site.field(0, Field.right, node));
 							const operator = site.textOf(Part.operator, node);
 							if (operator === "&&") {
 								return {
@@ -2893,7 +3117,7 @@ const compile = async (
 							const type = hint || typeAt(node);
 							return {
 								expression: module.if(
-									valueAs(site.field(0, Field.test, node), "bool"),
+									truthOf(site.field(0, Field.test, node)),
 									valueAs(site.field(0, Field.consequent, node), type),
 									valueAs(site.field(0, Field.alternate, node), type)
 								),
@@ -2935,10 +3159,11 @@ const compile = async (
 					if (lowered.fresh) {
 						const temporary = addLocal(binaryen.i32);
 						pendingTemps.push(temporary);
-						return module.local.tee(
-							temporary,
-							lowered.expression,
-							binaryen.i32
+						return convert(
+							module.local.tee(temporary, lowered.expression, binaryen.i32),
+							lowered.type,
+							type,
+							node
 						);
 					}
 					return convert(lowered.expression, lowered.type, type, node);
@@ -2946,10 +3171,11 @@ const compile = async (
 
 				/**
 				 * @param {number} node a string expression whose reference is kept: by a binding, a field or a return
+				 * @param {string=} type its type, a string or one that may be `undefined`
 				 * @returns {ExpressionRef} the string, with one more reference when it was not new
 				 */
-				const ownedString = (node) => {
-					const lowered = lower(node, "string");
+				const ownedString = (node, type = "string") => {
+					const lowered = lower(node, type);
 					if (lowered.fresh) return lowered.expression;
 					const text = addLocal(binaryen.i32);
 					return module.block(
@@ -2985,7 +3211,7 @@ const compile = async (
 				 * @returns {ExpressionRef} it, computed before the new strings it read are released
 				 */
 				const conditionOf = (node) => {
-					const value = valueAs(node, "bool");
+					const value = truthOf(node);
 					if (pendingTemps.length === 0) return value;
 					const condition = addLocal(binaryen.i32);
 					current.code.push(module.local.set(condition, value));
@@ -3033,12 +3259,21 @@ const compile = async (
 				};
 
 				/**
-				 * @param {Operand} left one operand
-				 * @param {Operand} right the other
+				 * @param {Operand} written one operand
+				 * @param {Operand} other the other
 				 * @param {number} node the expression
 				 * @returns {string} the type both are computed in
 				 */
-				const operationType = (left, right, node) => {
+				const operationType = (written, other, node) => {
+					// A `T | undefined` takes part as its `T`, as the checker reads it.
+					const left = {
+						...written,
+						type: /** @type {string} */ (unwrapped(written.type))
+					};
+					const right = {
+						...other,
+						type: /** @type {string} */ (unwrapped(other.type))
+					};
 					if (left.literal && right.literal) {
 						const type = typeAt(node);
 						return type === "bool" ? "f64" : type;
@@ -3300,7 +3535,7 @@ const compile = async (
 							wasmType(returnType, binaryen)
 						),
 						type: returnType,
-						fresh: returnType === "string"
+						fresh: isText(returnType)
 					};
 				};
 
@@ -3563,7 +3798,7 @@ const compile = async (
 							),
 							type,
 							// A string the host gives is a new one, the caller's to release.
-							fresh: type === "string"
+							fresh: isText(type)
 						};
 					}
 					if (holder !== undefined && holder !== null) {
@@ -3670,7 +3905,7 @@ const compile = async (
 					if (
 						!site.flag(Flag.computed, node) &&
 						site.name(property) === "length" &&
-						typeAt(object) === "string"
+						isText(typeAt(object))
 					) {
 						return {
 							expression: stringCall("stringLength", [
@@ -3905,7 +4140,7 @@ const compile = async (
 					}
 					if (
 						site.type(left) === NodeType.MemberExpression &&
-						(isOwned(typeAt(left)) || typeAt(left) === "string")
+						(isOwned(typeAt(left)) || isText(typeAt(left)))
 					) {
 						if (operator !== "=") throw notSupported(node);
 						return lowerOwnedFieldWrite(left, right);
@@ -3934,13 +4169,13 @@ const compile = async (
 						);
 					}
 					const wasm = wasmType(type, binaryen);
-					if (type === "string") {
+					if (isText(type)) {
 						// The new value's reference is taken, then the old one let go.
 						const next = addLocal(binaryen.i32);
 						/** @type {ExpressionRef} */
 						let value;
 						if (operator === "=") {
-							value = ownedString(right);
+							value = ownedString(right, type);
 						} else if (operator === "+=") {
 							value = lowerBinary(
 								"+",
@@ -4524,7 +4759,7 @@ const compile = async (
 									wasm
 								),
 								type: returnType,
-								fresh: returnType === "string"
+								fresh: isText(returnType)
 							};
 						}
 						if (name === "BigInt" && count === 1) {
@@ -4633,7 +4868,7 @@ const compile = async (
 								wasmType(returnType, binaryen)
 							),
 							type: returnType,
-							fresh: returnType === "string"
+							fresh: isText(returnType)
 						};
 					}
 					if (owner === "Array" && property === "from" && count === 2) {
@@ -4658,7 +4893,11 @@ const compile = async (
 							args[1]
 						);
 					}
-					const receiver = facts.types.get(rangeKey(site, object));
+					const written = facts.types.get(rangeKey(site, object));
+					// What may be `undefined` is called on as what it holds, as `unwrap` reads it.
+					const held =
+						typeof written === "string" ? optionalBase(written) : null;
+					const receiver = held === null ? written : held;
 					const listed = receiver === undefined ? null : listElement(receiver);
 					const callback = count === 1 ? args[0] : 0;
 					if (
@@ -4723,7 +4962,7 @@ const compile = async (
 									wasmType(listed, binaryen)
 								),
 								type: listed,
-								fresh: listed === "string"
+								fresh: isText(listed)
 							};
 						}
 						throw notSupported(node);
@@ -4764,7 +5003,7 @@ const compile = async (
 								wasmType(returns, binaryen)
 							),
 							type: returns,
-							fresh: returns === "string"
+							fresh: isText(returns)
 						};
 					}
 					const tested = regexpOf(object);
@@ -4924,7 +5163,7 @@ const compile = async (
 									wasm
 								),
 								type: returnType,
-								fresh: returnType === "string"
+								fresh: isText(returnType)
 							};
 						}
 						const call = module.call(
@@ -4948,7 +5187,7 @@ const compile = async (
 							: {
 									expression: call,
 									type: returnType,
-									fresh: returnType === "string"
+									fresh: isText(returnType)
 								};
 					}
 					if (owner === "Number" && count === 1 && NUMBER_TESTS.has(property)) {
@@ -5959,13 +6198,10 @@ const compile = async (
 					const at = () => module.local.get(entry, binaryen.i32);
 					/** @type {ExpressionRef[]} */
 					const existing = [];
-					if (isOwned(keyType) || keyType === "string") {
+					if (isOwned(keyType) || isText(keyType)) {
 						existing.push(releaseValue(keyType, key.value()));
 					}
-					if (
-						valueType !== null &&
-						(isOwned(valueType) || valueType === "string")
-					) {
+					if (valueType !== null && (isOwned(valueType) || isText(valueType))) {
 						existing.push(
 							releaseValue(valueType, module.i32.load(VALUE, 4, at()))
 						);
@@ -6099,7 +6335,7 @@ const compile = async (
 							[LOW, keyType],
 							[VALUE, valueType]
 						])) {
-							if (owner !== null && (isOwned(owner) || owner === "string")) {
+							if (owner !== null && (isOwned(owner) || isText(owner))) {
 								released.push(
 									releaseValue(owner, module.i32.load(offset, 4, at()))
 								);
@@ -6129,9 +6365,9 @@ const compile = async (
 				 * @returns {ExpressionRef} it, owned: moved, new, a counted reference, or a copied number
 				 */
 				const ownedItem = (node, type) => {
-					if (type === "string") return ownedString(node);
+					if (isText(type)) return ownedString(node, type);
 					const base = optionalBase(type);
-					if (base !== null) {
+					if (base !== null && isOwned(base)) {
 						return isUndefined(node)
 							? module.i32.const(0)
 							: ownedValue(node, base);
@@ -6864,7 +7100,7 @@ const compile = async (
 							wasmType(returnType, binaryen)
 						),
 						type: returnType,
-						fresh: returnType === "string"
+						fresh: isText(returnType)
 					};
 				};
 
@@ -6902,7 +7138,7 @@ const compile = async (
 					return {
 						expression: module.block(null, code, wasm),
 						type: returnType,
-						fresh: returnType === "string"
+						fresh: isText(returnType)
 					};
 				};
 
@@ -7403,6 +7639,51 @@ const compile = async (
 							type: `Array<${element}>`
 						};
 					}
+					// `find`: the first item the callback keeps, or `undefined`.
+					if (property === "find") {
+						if (isOwned(listed)) {
+							throw new Refusal(
+								"`find` over arrays or instances would lend one past the call: not supported yet",
+								site.start(node)
+							);
+						}
+						const type = `${listed} | undefined`;
+						const wasm = wasmType(type, binaryen);
+						const itemWasm = wasmType(listed, binaryen);
+						const answer = addLocal(wasm);
+						const item = addLocal(itemWasm);
+						const test = call([module.local.get(item, itemWasm), get(index)]);
+						code.push(
+							module.local.set(answer, absentValue(type)),
+							each(index, module.i32.const(0), [
+								module.local.set(item, loadAt(listed, slot(get(index)))),
+								module.if(
+									test,
+									module.block(null, [
+										// A string found is kept by a reference of its own.
+										...(listed === "string"
+											? [
+													stringCall("stringRetain", [
+														module.local.get(item, binaryen.i32)
+													])
+												]
+											: []),
+										module.local.set(
+											answer,
+											boxValue(module.local.get(item, itemWasm), listed)
+										),
+										module.br(done)
+									])
+								)
+							]),
+							module.local.get(answer, wasm)
+						);
+						return {
+							expression: module.block(null, code, wasm),
+							type,
+							fresh: listed === "string"
+						};
+					}
 					// `some`, `every` and `findIndex` stop at the first answer.
 					const answer = addLocal(binaryen.i32);
 					const found =
@@ -7678,7 +7959,7 @@ const compile = async (
 				 * @returns {Lowered} the string
 				 */
 				const stringOf = (value, node) => {
-					const type = typeAt(value);
+					const type = /** @type {string} */ (unwrapped(typeAt(value)));
 					if (type === "string") {
 						return { expression: valueAs(value, "string"), type };
 					}
@@ -7804,8 +8085,8 @@ const compile = async (
 								? module.local.get(moved.index, binaryen.i32)
 								: isOwned(returns)
 									? ownedValue(argument, returns)
-									: returns === "string"
-										? ownedString(argument)
+									: isText(returns)
+										? ownedString(argument, returns)
 										: valueAs(argument, returns);
 					if (
 						value !== null &&
@@ -7878,14 +8159,14 @@ const compile = async (
 								const index = addLocal(wasmType(type, binaryen));
 								const owned = isOwned(type);
 								// A string binding holds one reference, released with its scope.
-								const counted = type === "string";
+								const counted = isText(type);
 								current.code.push(
 									module.local.set(
 										index,
 										owned
 											? ownedValue(init, type)
 											: counted
-												? ownedString(init)
+												? ownedString(init, type)
 												: valueAs(init, type)
 									)
 								);
@@ -8364,7 +8645,7 @@ const compile = async (
 							facts.classes.size > 0 ||
 							[...facts.signatures.values()].some(
 								({ parameters, returns }) =>
-									returns === "string" || parameters.includes("string")
+									isText(returns) || parameters.some(isText)
 							);
 						for (const statement of statementsOf(site)) {
 							const type = site.type(statement);
@@ -8524,6 +8805,20 @@ const compile = async (
 								refused.push(
 									new Refusal(
 										`\`${functionName}\` is not a function in this file`,
+										start
+									)
+								);
+								continue;
+							}
+							if (
+								[signature.returns, ...signature.parameters].some((type) => {
+									const base = optionalBase(type);
+									return base !== null && !isText(type) && !isOwned(base);
+								})
+							) {
+								refused.push(
+									new Refusal(
+										"an exported function takes and returns no number or boolean that may be `undefined` yet",
 										start
 									)
 								);
@@ -9249,7 +9544,9 @@ const instantiate = (compiled) => {
 					if (!lent.root.live) throw new Error("the tree was released");
 					return lent.address;
 				}
-				if (type !== "string") return arg;
+				if (type !== "string" && optionalBase(type) !== "string") return arg;
+				// `undefined` or `null` crosses as no string.
+				if (arg === undefined || arg === null) return 0;
 				const text = String(arg);
 				const copy = copyIn(text);
 				pinned.set(copy, text);
@@ -9262,8 +9559,12 @@ const instantiate = (compiled) => {
 				if (returns !== null && returns in compiled.classes) {
 					return facade(returns, /** @type {number} */ (result), null);
 				}
-				if (returns !== "string") {
+				if (returns !== "string" && optionalBase(returns) !== "string") {
 					return fromWasm(/** @type {string} */ (returns), result);
+				}
+				// No string is `undefined`, or `null`, as the return type writes.
+				if (result === 0) {
+					return returns === "string | null" ? null : undefined;
 				}
 				const text = read(/** @type {number} */ (result));
 				release(/** @type {number} */ (result));
