@@ -1837,6 +1837,41 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on getters and setters, overridden ones, and a function given `this` by `call`", async () => {
+		expect(
+			await differences("accessors", [
+				...callsOf("measured", [
+					[2, 6],
+					[0, 0]
+				]),
+				...callsOf("overridden", [[1, 4]]),
+				...callsOf("called", [[5]])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses a setter read back with no getter, and an exported function taking `this`", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-accessors.js"
+		);
+		await expect(
+			compile(
+				fs.readFileSync(filename, "utf8"),
+				"refused-accessors.js",
+				filename
+			)
+		).rejects.toThrow(
+			[
+				"refused-accessors.js:27:2: a property with a setter and no getter is only assigned",
+				"refused-accessors.js:44:9: `stored` takes 0 arguments",
+				"refused-accessors.js:47:38: an exported function takes no `this`: JavaScript calls it without one"
+			].join("\n")
+		);
+	});
+
 	it("refuses closures it does not compile yet, each with why", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
@@ -2522,6 +2557,15 @@ describe("ironclad/subset", () => {
 			"35:2 no-accessor",
 			"48:2 no-accessor"
 		]);
+	});
+
+	it("reports `this` at the top level, and in a function the JSDoc before another declares `@this` for", () => {
+		expect(check("this.count = 1;")).toEqual(["1:1 no-this"]);
+		expect(
+			check(
+				"/**\n * @this {Counter}\n */\nfunction a() {}\nfunction b() {\n\treturn this;\n}\n"
+			)
+		).toEqual(["4:10 typed-return", "5:10 typed-return", "6:9 no-this"]);
 	});
 
 	it("reports with, which strict mode cannot parse", () => {
