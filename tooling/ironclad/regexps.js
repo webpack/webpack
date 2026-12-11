@@ -392,6 +392,161 @@ function regexpMatch(program, text, start, sticky) {
 	return slots;
 }
 
+/**
+ * @param {i32} unit a code unit
+ * @returns {boolean} whether it is an ASCII digit
+ */
+function isDigit(unit) {
+	return unit >= 48 && unit <= 57;
+}
+
+/**
+ * The text a `replace` puts for one match: `$$`, `$&`, `` $` ``, `$'` and
+ * `$n` or `$nn` read as `String.prototype.replace` reads them.
+ * @borrow slots
+ * @param {string} replacement what replaces the match
+ * @param {string} text the text matched
+ * @param {Int32Array} slots the match's captures
+ * @returns {string} the replacement with each pattern put in
+ */
+function expand(replacement, text, slots) {
+	const groups = (slots.length >> 1) - 1;
+	let out = "";
+	let i = 0;
+	while (i < replacement.length) {
+		const unit = replacement.charCodeAt(i);
+		if (unit !== 36 || i + 1 >= replacement.length) {
+			out += replacement.slice(i, i + 1);
+			i++;
+			continue;
+		}
+		const next = replacement.charCodeAt(i + 1);
+		let group = -1;
+		let skip = 2;
+		if (next === 36) {
+			out += "$";
+		} else if (next === 38) {
+			group = 0;
+		} else if (next === 96) {
+			out += text.slice(0, slots[0]);
+		} else if (next === 39) {
+			out += text.slice(slots[1]);
+		} else if (isDigit(next)) {
+			const one = next - 48;
+			const two =
+				i + 2 < replacement.length && isDigit(replacement.charCodeAt(i + 2))
+					? one * 10 + replacement.charCodeAt(i + 2) - 48
+					: -1;
+			// Two digits when they name a group, else one; neither is left as written.
+			if (two >= 1 && two <= groups) {
+				group = two;
+				skip = 3;
+			} else if (one >= 1 && one <= groups) {
+				group = one;
+			} else {
+				out += "$";
+				skip = 1;
+			}
+		} else {
+			out += "$";
+			skip = 1;
+		}
+		// A group that did not take part puts nothing.
+		if (group !== -1 && slots[group * 2] !== -1) {
+			out += text.slice(slots[group * 2], slots[group * 2 + 1]);
+		}
+		i += skip;
+	}
+	return out;
+}
+
+/**
+ * `text.replace(regexp, replacement)` for a string replacement: the first
+ * match, or every match of a global one.
+ * @param {i32} program a program
+ * @param {string} text the text
+ * @param {string} replacement what replaces each match, its `$` patterns put in
+ * @param {boolean} global whether every match is replaced
+ * @param {boolean} sticky whether each match starts where the last one ended
+ * @returns {string} the text with the matches replaced
+ */
+function regexpReplace(program, text, replacement, global, sticky) {
+	let out = "";
+	let kept = 0;
+	let at = 0;
+	while (at <= text.length) {
+		const slots = regexpMatch(program, text, at, sticky);
+		if (slots[0] === -1) break;
+		out += text.slice(kept, slots[0]);
+		out += expand(replacement, text, slots);
+		kept = slots[1];
+		if (!global) break;
+		// An empty match moves on by one, as JavaScript's does without the `u` flag.
+		at = slots[1] === slots[0] ? slots[1] + 1 : slots[1];
+	}
+	return out + text.slice(kept);
+}
+
+/**
+ * `text.match(regexp)` for a global one.
+ * @param {i32} program a program
+ * @param {string} text the text
+ * @param {boolean} sticky whether each match starts where the last one ended
+ * @returns {string[]} every match's text, none when nothing matched
+ */
+function regexpAll(program, text, sticky) {
+	/** @mut @type {string[]} */
+	const found = [];
+	let at = 0;
+	while (at <= text.length) {
+		const slots = regexpMatch(program, text, at, sticky);
+		if (slots[0] === -1) break;
+		found.push(text.slice(slots[0], slots[1]));
+		at = slots[1] === slots[0] ? slots[1] + 1 : slots[1];
+	}
+	return found;
+}
+
+/**
+ * `text.split(regexp, limit)`, as the specification's `SplitMatcher` runs:
+ * each piece, then what each group captured; one that did not take part
+ * stops the program, where JavaScript puts `undefined`.
+ * @param {i32} program a program
+ * @param {string} text the text
+ * @param {i32} limit how many pieces at most, `-1` for no limit
+ * @returns {string[]} the pieces
+ */
+function regexpSplit(program, text, limit) {
+	/** @mut @type {string[]} */
+	const pieces = [];
+	if (limit === 0) return pieces;
+	if (text.length === 0) {
+		const slots = regexpMatch(program, text, 0, true);
+		if (slots[0] === -1) pieces.push(text);
+		return pieces;
+	}
+	let kept = 0;
+	let at = 0;
+	while (at < text.length) {
+		const slots = regexpMatch(program, text, at, true);
+		if (slots[0] === -1 || slots[1] === kept || slots[1] > text.length) {
+			at++;
+			continue;
+		}
+		pieces.push(text.slice(kept, at));
+		if (pieces.length === limit) return pieces;
+		kept = slots[1];
+		for (let slot = 2; slot < slots.length; slot += 2) {
+			if (slots[slot] === -1) trap();
+			pieces.push(text.slice(slots[slot], slots[slot + 1]));
+			if (pieces.length === limit) return pieces;
+		}
+		at = kept;
+	}
+	pieces.push(text.slice(kept));
+	return pieces;
+}
+
 module.exports = {
 	ANCHORED,
 	HEADER,
@@ -413,5 +568,8 @@ module.exports = {
 	OP_WORD_BOUNDARY,
 	REGISTER_COUNT,
 	SLOT_COUNT,
-	regexpMatch
+	regexpAll,
+	regexpMatch,
+	regexpReplace,
+	regexpSplit
 };

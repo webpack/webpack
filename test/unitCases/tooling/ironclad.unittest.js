@@ -954,7 +954,7 @@ describe("ironclad/compile", () => {
 				"refused.js:188:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:190:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:191:20: an object at module level needs constant members, as an enum",
-				"refused.js:201:2: CallExpression is not supported yet",
+				"refused.js:201:2: a call's new array or object needs a `const` to own it",
 				"refused.js:210:2: TryStatement is not supported yet",
 				"refused.js:225:15: leaving a `try` by `break` or `continue` is not supported yet",
 				"refused.js:247:9: an expression needs a number type",
@@ -1571,6 +1571,32 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on `exec`, `match`, `search`, `replace` and `split`, freeing each match", async () => {
+		expect(
+			await differences("matches", [
+				...callsOf("units", [["12.5px"], ["x"], ["-3%"]]),
+				...callsOf("shape", [["12.5px"], ["x"]]),
+				...callsOf("pairs", [["a=1;b=2 c="], [""]]),
+				...callsOf("firstPairEnd", [["a=1;b"], ["--"]]),
+				...callsOf("firstDigit", [["ab3"], ["ab"]]),
+				...callsOf("rewrite", [["  hello   world"], [""]]),
+				...callsOf("items", [["a , b,c"], ["a"]]),
+				...callsOf("countItems", [["a,b,c"], [""]]),
+				...callsOf("digits", [["a1b22"], ["x"]]),
+				...callsOf("atName", [["@media x"], ["@font-face{"]]),
+				...callsOf("semicolon", [["a=1;"], ["a=1"], ["--"]]),
+				...callsOf("unitOf", [["3px"], ["x"]]),
+				...callsOf("names", [["a=1;b=2"], [""]]),
+				...callsOf("leading", [["12x3"], ["x"]]),
+				...callsOf("swap", [
+					["banana", "o"],
+					["", "o"]
+				]),
+				...callsOf("firstMissing", [["a,b"], [""]])
+			])
+		).toEqual([]);
+	});
+
 	it("refuses each regular expression `regexps.js` does not run yet, where it is written", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
@@ -1586,7 +1612,12 @@ describe("ironclad/compiled programs", () => {
 				"refused-regexps.js:8:17: a regular expression's `u` flag is not supported yet",
 				"refused-regexps.js:9:21: a backreference under the `i` flag is not supported yet",
 				"refused-regexps.js:17:6: CallExpression is not supported yet",
-				"refused-regexps.js:28:9: a regular expression's `m` flag is not supported yet"
+				"refused-regexps.js:28:9: a regular expression's `m` flag is not supported yet",
+				"refused-regexps.js:38:9: `replace` with a sticky regular expression that is not global is not supported yet",
+				"refused-regexps.js:46:39: `replace` naming a group, `$<name>`, is not supported yet",
+				"refused-regexps.js:55:24: a parameter needs a name and a number type",
+				"refused-regexps.js:72:2: MemberExpression is not supported yet",
+				"refused-regexps.js:81:9: CallExpression is not supported yet"
 			].join("\n")
 		);
 	});
@@ -2934,7 +2965,8 @@ describe("ironclad/arrays", () => {
 describe("ironclad/regexps", () => {
 	const fs = require("fs");
 	const path = require("path");
-	const { regexpMatch } = require("../../../tooling/ironclad/regexps");
+	const regexps_ = require("../../../tooling/ironclad/regexps");
+	const { regexpMatch } = regexps_;
 	const {
 		RegExpRefusal,
 		regexpProgram
@@ -3089,10 +3121,175 @@ describe("ironclad/regexps", () => {
 		);
 	});
 
+	it("replaces, splits and finds every match as String.prototype does, on Node.js", () => {
+		const root = path.join(__dirname, "../../../lib");
+		/** @type {RegExp[]} */
+		const regexps = [];
+		for (const lang of ["css", "html"]) {
+			const source = fs.readFileSync(
+				path.join(root, lang, "syntax-parser.js"),
+				"utf8"
+			);
+			new javascript.SourceProcessor()
+				.use({
+					[javascript.parser.NodeType.Literal]: (site) => {
+						const value = site.value(site.node);
+						if (value instanceof RegExp) regexps.push(value);
+					}
+				})
+				.process(source, { sourceType: "script" });
+		}
+		const texts = ["", "a1 b22;c=3", "  x-y_z ", "url(#a) 10px,20%", "\n\t;"];
+		/** @type {string[]} */
+		const differing = [];
+		let undefinedPieces = 0;
+		for (const regexp of regexps) {
+			/** @type {number[]} */
+			let words;
+			try {
+				words = regexpProgram(regexp.source, regexp.flags);
+			} catch (_err) {
+				continue;
+			}
+			const program = place(words);
+			const flags = regexp.flags.replace(/[gy]/g, "");
+			for (const text of texts) {
+				for (const global of [false, true]) {
+					const native = new RegExp(regexp.source, flags + (global ? "g" : ""));
+					for (const replacement of ["<$&>", "$1|$2$$", "x$`y$'z", "$0$9$12"]) {
+						if (
+							text.replace(native, replacement) !==
+							regexps_.regexpReplace(program, text, replacement, global, false)
+						) {
+							differing.push(`replace ${native} ${JSON.stringify(text)}`);
+						}
+					}
+				}
+				const all = new RegExp(regexp.source, `${flags}g`);
+				if (
+					JSON.stringify(text.match(all) || []) !==
+					JSON.stringify(regexps_.regexpAll(program, text, false))
+				) {
+					differing.push(`match ${all} ${JSON.stringify(text)}`);
+				}
+				for (const limit of [-1, 1]) {
+					const pieces = text.split(
+						new RegExp(regexp.source, flags),
+						limit === -1 ? undefined : limit
+					);
+					// A group that did not take part is `undefined`, which the matcher refuses.
+					if (
+						pieces.includes(
+							/** @type {string} */ (/** @type {unknown} */ (undefined))
+						)
+					) {
+						undefinedPieces++;
+						expect(() => regexps_.regexpSplit(program, text, limit)).toThrow(
+							"unreachable"
+						);
+						continue;
+					}
+					if (
+						JSON.stringify(pieces) !==
+						JSON.stringify(regexps_.regexpSplit(program, text, limit))
+					) {
+						differing.push(`split ${regexp} ${JSON.stringify(text)}`);
+					}
+				}
+			}
+			heap.release(program);
+		}
+		expect(differing).toEqual([]);
+		expect(undefinedPieces).toBeGreaterThan(0);
+		expect(
+			regexps_.regexpSplit(place(regexpProgram(",", "")), "a,b", 0)
+		).toEqual([]);
+	});
+
+	it("replaces and splits as String.prototype does at the patterns' edges", () => {
+		/** @type {[RegExp, string, string][]} */
+		const replaced = [
+			[/(a)/, "bab", "$x$"],
+			[/(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)(k)/, "abcdefghijk!", "[$11|$10|$1]"]
+		];
+		for (const [regexp, text, replacement] of replaced) {
+			const program = place(regexpProgram(regexp.source, regexp.flags));
+			expect(
+				regexps_.regexpReplace(program, text, replacement, false, false)
+			).toBe(text.replace(regexp, replacement));
+			heap.release(program);
+		}
+		const program = place(regexpProgram("(,)", ""));
+		expect(regexps_.regexpSplit(program, "a,b,c", 2)).toEqual(
+			"a,b,c".split(/(,)/, 2)
+		);
+		heap.release(program);
+	});
+
 	it("stops at an instruction it does not know", () => {
 		const program = place([2, 0, 0, 99]);
 		expect(() => regexpMatch(program, "a", 0, false)).toThrow("unreachable");
 		heap.release(program);
+	});
+});
+
+describe("ironclad/matches", () => {
+	const matches = require("../../../tooling/ironclad/matches");
+	const strings = require("../../../tooling/ironclad/strings");
+	const memory = require("../../../tooling/ironclad/memory");
+	const heap = require("../../../tooling/ironclad/heap");
+
+	it("runs on Node.js: reads a match's groups, index and length, and frees it once", () => {
+		const live = heap.liveBlocks();
+		const text = strings.stringNew(4, 1);
+		for (let i = 0; i < 4; i++) {
+			memory.store8(text + strings.CHARACTERS + i, "a=1;".charCodeAt(i));
+		}
+		/**
+		 * @param {number[]} values capture slots
+		 * @returns {number} them as an `Int32Array` lays them out
+		 */
+		const slots = (values) => {
+			const at = heap.allocate(4 + values.length * 4);
+			memory.store32(at, values.length);
+			for (let i = 0; i < values.length; i++) {
+				memory.store32(at + 4 + i * 4, values[i]);
+			}
+			return at;
+		};
+		expect(matches.matchNew(text, slots([-1, -1]))).toBe(0);
+		const match = matches.matchNew(text, slots([0, 3, 2, 3, -1, -1]));
+		strings.stringRelease(text);
+		expect([
+			matches.matchIndex(match),
+			matches.matchLength(match),
+			matches.matchHas(match, 1),
+			matches.matchHas(match, 2),
+			matches.matchHas(match, 3),
+			matches.matchHas(match, -1)
+		]).toEqual([0, 3, true, false, false, false]);
+		const group = matches.matchGroup(match, 1);
+		expect(strings.stringLength(group)).toBe(1);
+		expect(strings.stringCharCodeAt(group, 0)).toBe(49);
+		strings.stringRelease(group);
+		expect(() => matches.matchGroup(match, 2)).toThrow("unreachable");
+		matches.matchFree(match);
+		matches.matchFree(0);
+		expect(heap.liveBlocks()).toBe(live);
+	});
+
+	it("stops the program when the heap has no room for a match", () => {
+		jest.isolateModules(() => {
+			const real = jest.requireActual("../../../tooling/ironclad/heap");
+			jest.doMock("../../../tooling/ironclad/heap", () => ({
+				...real,
+				allocate: () => 0
+			}));
+			const isolated = require("../../../tooling/ironclad/matches");
+			// A fresh memory reads `0`, not `-1`, as a found match's start.
+			expect(() => isolated.matchNew(0, 64)).toThrow("unreachable");
+		});
+		jest.unmock("../../../tooling/ironclad/heap");
 	});
 });
 
