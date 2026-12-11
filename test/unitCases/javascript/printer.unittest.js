@@ -1448,7 +1448,7 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 					"javascript",
 					"javascript-minifier-printing-a-syntax-tree-should-print-a-part-a-node-prints-as-8"
 				),
-				"{\nf();\n}",
+				"{\n  f();\n}",
 				{ mode: "beautify", compress: false }
 			]
 		])) {

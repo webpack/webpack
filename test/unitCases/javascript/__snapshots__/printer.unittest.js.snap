@@ -421,8 +421,8 @@ exports[`one-pass minify, family X round 9 should join the \`var\` a block print
 
 exports[`one-pass minify, family X round 9 should join the \`var\` a block printing its statements in place opens or ends with to those around it 6`] = `
 "function f() {
-var a = g();
-return [ a, h(a) ];
+  var a = g();
+  return [a, h(a)];
 }"
 `;
 

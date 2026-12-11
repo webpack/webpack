@@ -135,4 +135,50 @@ describe("beautify document layout", () => {
 		).code;
 		expect(processor.process(printed, options).code).toBe(printed);
 	});
+
+	it("preserves unquoted HTML values before self-closing delimiters", () => {
+		const processor = new webpack.html.syntax.SourceProcessor();
+		const source = fixture("html", "beautify-unquoted-self-closing");
+		const minified = processor.process(source, { mode: "minify" }).code;
+		for (const printWidth of [10, 120]) {
+			const options = { mode: /** @type {const} */ ("beautify"), printWidth };
+			const printed = processor.process(source, options).code;
+			expect(processor.process(printed, { mode: "minify" }).code).toBe(
+				minified
+			);
+			expect(processor.process(printed, options).code).toBe(printed);
+		}
+	});
+
+	it("keeps inline JavaScript comments stable when groups wrap", () => {
+		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const source = fixture("javascript", "beautify-inline-comments");
+		for (const printWidth of [40, 80, 120]) {
+			const options = {
+				mode: /** @type {const} */ ("beautify"),
+				format: { comments: /** @type {const} */ ("some") },
+				printWidth
+			};
+			const printed = processor.process(source, options).code;
+			expect(printed).toContain("/*! react */");
+			expect(processor.process(printed, options).code).toBe(printed);
+		}
+	});
+
+	it("keeps JavaScript comments before empty statements stable", () => {
+		const processor = new webpack.javascript.syntax.SourceProcessor();
+		const source = fixture(
+			"javascript",
+			"javascript-minifier-printing-a-syntax-tree-should-print-each-source-with-names-53"
+		);
+		const options = {
+			mode: /** @type {const} */ ("beautify"),
+			sourceType: /** @type {const} */ ("script"),
+			compress: /** @type {const} */ (false),
+			mangle: /** @type {const} */ (false),
+			format: { beautify: true }
+		};
+		const printed = processor.process(source, options).code;
+		expect(processor.process(printed, options).code).toBe(printed);
+	});
 });

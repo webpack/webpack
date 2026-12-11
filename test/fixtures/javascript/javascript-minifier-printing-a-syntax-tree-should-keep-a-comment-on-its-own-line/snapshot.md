@@ -76,8 +76,7 @@ g();
 h();
 {}
 function k() {
-  /*! c */
-  return 1;
+  /*! c */return 1;
 }
 k();
 f();/*! e */ /*! f */
