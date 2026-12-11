@@ -14,26 +14,26 @@ Root[0,424]
         children: Text[2,11] value="min-table"
       children[1]: Paragraph[15,290]
         children[0]: Text[15,57] value="| Age | Time | Food | Gold | Requirement |"
-        children[1]: Text[57,60] value="\n"
+        children[1]: Text[57,58] value="\n"
         children[2]: Text[60,124] value="| ------------ | ----- | ---- | ---- | ----------------------- |"
-        children[3]: Text[124,127] value="\n"
+        children[3]: Text[124,125] value="\n"
         children[4]: Text[127,183] value="| Feudal Age | 02:10 | 500 | 0 | Dark Age building x 2 |"
-        children[5]: Text[183,186] value="\n"
+        children[5]: Text[183,184] value="\n"
         children[6]: Text[186,223] value="| Castle Age | 02:40 | 800 | 200 |- |"
-        children[7]: Text[223,226] value="\n"
+        children[7]: Text[223,224] value="\n"
         children[8]: Text[226,289] value="| Imperial Age | 03:30 | 1000 | 800 | Castle Age building x 2 |"
     children[1]: ListItem[290,362] spread
       children[0]: Paragraph[292,302]
         children: Text[292,301] value="big-table"
       children[1]: Paragraph[305,362]
         children[0]: Text[305,315] value="|学号|姓名|分数|"
-        children[1]: Text[315,318] value="\n"
+        children[1]: Text[315,316] value="\n"
         children[2]: Text[318,325] value="|-|-|-|"
-        children[3]: Text[325,328] value="\n"
+        children[3]: Text[325,326] value="\n"
         children[4]: Text[328,337] value="|小明|男|75|"
-        children[5]: Text[337,340] value="\n"
+        children[5]: Text[337,338] value="\n"
         children[6]: Text[340,349] value="|小红|女|79|"
-        children[7]: Text[349,352] value="\n"
+        children[7]: Text[349,350] value="\n"
         children[8]: Text[352,361] value="|小陆|男|92|"
   children[1]: Paragraph[363,424]
     children[0]: Text[363,385] value="| col1 | col2 | col3 |"
@@ -50,10 +50,18 @@ Root[0,424]
 ```
 - min-table
   
-  | Age | Time | Food | Gold | Requirement |&#10;| ------------ | ----- | ---- | ---- | ----------------------- |&#10;| Feudal Age | 02:10 | 500 | 0 | Dark Age building x 2 |&#10;| Castle Age | 02:40 | 800 | 200 |- |&#10;| Imperial Age | 03:30 | 1000 | 800 | Castle Age building x 2 |
+  | Age | Time | Food | Gold | Requirement |
+  | ------------ | ----- | ---- | ---- | ----------------------- |
+  | Feudal Age | 02:10 | 500 | 0 | Dark Age building x 2 |
+  | Castle Age | 02:40 | 800 | 200 |- |
+  | Imperial Age | 03:30 | 1000 | 800 | Castle Age building x 2 |
 - big-table
   
-  |学号|姓名|分数|&#10;|-|-|-|&#10;|小明|男|75|&#10;|小红|女|79|&#10;|小陆|男|92|
+  |学号|姓名|分数|
+  |-|-|-|
+  |小明|男|75|
+  |小红|女|79|
+  |小陆|男|92|
 
 | col1 | col2 | col3 |
 |---|--|--|

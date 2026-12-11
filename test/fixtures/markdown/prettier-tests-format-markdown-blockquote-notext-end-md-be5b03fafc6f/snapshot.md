@@ -11,7 +11,7 @@ Root[0,357]
   children[0]: Blockquote[0,19]
     children: Paragraph[2,19]
       children[0]: Text[2,9] value="[!NOTE]"
-      children[1]: Text[9,12] value="\n"
+      children[1]: Text[9,10] value="\n"
       children[2]: InlineCode[12,18] value="DOOM"
   children[1]: Blockquote[20,40]
     children[0]: Paragraph[22,26]
@@ -20,7 +20,7 @@ Root[0,357]
     children[1]: Blockquote[27,40]
       children: Paragraph[29,40]
         children[0]: InlineCode[29,32] value="A"
-        children[1]: Text[32,36] value="\n"
+        children[1]: Text[32,33] value="\n"
         children[2]: InlineCode[36,39] value="B"
   children[2]: Blockquote[41,69]
     children[0]: Paragraph[43,47]
@@ -38,10 +38,10 @@ Root[0,357]
       children[0]: Text[73,104] value="This is a quote with an italic "
       children[1]: Emphasis[104,152] underscore
         children[0]: Text[105,126] value="across multuple lines"
-        children[1]: Text[126,129] value="\n"
+        children[1]: Text[126,127] value="\n"
         children[2]: Text[129,151] value="which should just work"
       children[2]: Text[152,190] value=". So make sure there is no > if we set"
-      children[3]: Text[190,193] value="\n"
+      children[3]: Text[190,191] value="\n"
       children[4]: Text[193,206] value="proseWrap to "
       children[5]: InlineCode[206,213] value="never"
   children[4]: Blockquote[215,357]
@@ -49,10 +49,10 @@ Root[0,357]
       children[0]: Text[217,245] value="This is a quote with a link "
       children[1]: Link[245,295] url[294,294]
         children[0]: Text[246,267] value="across multuple lines"
-        children[1]: Text[267,270] value="\n"
+        children[1]: Text[267,268] value="\n"
         children[2]: Text[270,292] value="which should just work"
       children[2]: Text[295,333] value=". So make sure there is no > if we set"
-      children[3]: Text[333,336] value="\n"
+      children[3]: Text[333,334] value="\n"
       children[4]: Text[336,349] value="proseWrap to "
       children[5]: InlineCode[349,356] value="never"
 ```
@@ -60,11 +60,13 @@ Root[0,357]
 ## prints {"mode":"beautify"}: code
 
 ```
-> [!NOTE]&#10;`DOOM`
+> [!NOTE]
+> `DOOM`
 
 > _b_
 >
-> > `A`&#10;`B`
+> > `A`
+> > `B`
 
 > *a*
 >
@@ -72,7 +74,11 @@ Root[0,357]
 > >
 > > `a` > `b`
 
-> This is a quote with an italic _across multuple lines&#10;which should just work_. So make sure there is no > if we set&#10;proseWrap to `never`
+> This is a quote with an italic _across multuple lines
+> which should just work_. So make sure there is no > if we set
+> proseWrap to `never`
 
-> This is a quote with a link [across multuple lines&#10;which should just work](<>). So make sure there is no > if we set&#10;proseWrap to `never`
+> This is a quote with a link [across multuple lines
+> which should just work](<>). So make sure there is no > if we set
+> proseWrap to `never`
 ```

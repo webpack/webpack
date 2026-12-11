@@ -485,7 +485,7 @@ Root[0,35371]
     children: Paragraph[12604,12732]
       children[0]: Text[12604,12662] value="We recommend pinning an exact version of prettier in your "
       children[1]: InlineCode[12662,12676] value="package.json"
-      children[2]: Text[12676,12679] value="\n"
+      children[2]: Text[12676,12677] value="\n"
       children[3]: Text[12679,12731] value="as we introduce stylistic changes in patch releases."
   children[62]: Heading[12733,12741] value=3
     children: Text[12737,12740] value="CLI"
@@ -1771,7 +1771,8 @@ npm install --save-dev --save-exact prettier
 npm install --global prettier
 ```
 
-> We recommend pinning an exact version of prettier in your `package.json`&#10;as we introduce stylistic changes in patch releases.
+> We recommend pinning an exact version of prettier in your `package.json`
+> as we introduce stylistic changes in patch releases.
 
 ### CLI
 
@@ -2695,7 +2696,8 @@ npm install --save-dev --save-exact prettier
 npm install --global prettier
 ```
 
-> We recommend pinning an exact version of prettier in your `package.json`&#10;as we introduce stylistic changes in patch releases.
+> We recommend pinning an exact version of prettier in your `package.json`
+> as we introduce stylistic changes in patch releases.
 
 ### CLI
 
@@ -3619,7 +3621,8 @@ npm install --save-dev --save-exact prettier
 npm install --global prettier
 ```
 
-> We recommend pinning an exact version of prettier in your `package.json`&#10;as we introduce stylistic changes in patch releases.
+> We recommend pinning an exact version of prettier in your `package.json`
+> as we introduce stylistic changes in patch releases.
 
 ### CLI
 

@@ -21,7 +21,7 @@ Root[0,62]
       children[0]: Text[43,48] value="*"
       children[1]: Text[48,49] value="x"
       children[2]: Text[49,54] value="*"
-      children[3]: Text[54,57] value="\n"
+      children[3]: Text[54,55] value="\n"
       children[4]: Text[57,61] value="next"
 ```
 
@@ -30,5 +30,6 @@ Root[0,62]
 ```
 &#42;x&#42; &lt;https://example.com&gt;
 
-> &#42;x&#42;&#10;next
+> &#42;x&#42;
+> next
 ```

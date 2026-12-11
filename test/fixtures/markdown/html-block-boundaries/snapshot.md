@@ -51,16 +51,16 @@ Root[0,390]
     children: ListItem[237,261]
       children: Paragraph[239,261]
         children[0]: Text[239,245] value="before"
-        children[1]: Text[245,248] value="\n"
+        children[1]: Text[245,246] value="\n"
         children[2]: Html[248,254] value="<span>"
         children[3]: Text[254,255] value="\n"
         children[4]: Text[255,260] value="after"
   children[12]: Blockquote[262,288]
     children: Paragraph[264,288]
       children[0]: Text[264,270] value="before"
-      children[1]: Text[270,273] value="\n"
+      children[1]: Text[270,271] value="\n"
       children[2]: Html[273,279] value="<span>"
-      children[3]: Text[279,282] value="\n"
+      children[3]: Text[279,280] value="\n"
       children[4]: Text[282,287] value="after"
   children[13]: ThematicBreak[289,293]
   children[14]: Blockquote[294,303]
@@ -71,7 +71,7 @@ Root[0,390]
   children[17]: Blockquote[315,339]
     children: Paragraph[317,339]
       children[0]: Text[317,323] value="before"
-      children[1]: Text[323,326] value="\n"
+      children[1]: Text[323,324] value="\n"
       children[2]: Html[326,332] value="<span>"
       children[3]: Text[332,333] value="\n"
       children[4]: Text[333,338] value="after"
@@ -116,10 +116,13 @@ before
 </span>
 after
 
-- before&#10;<span>
+- before
+  <span>
   after
 
-> before&#10;<span>&#10;after
+> before
+> <span>
+> after
 
 ***
 
@@ -129,7 +132,8 @@ after
 
 ***
 
-> before&#10;<span>
+> before
+> <span>
 > after
 
 before

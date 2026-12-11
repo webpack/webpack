@@ -21,7 +21,7 @@ Root[0,119]
         children[0]: ListItem[29,69]
           children: Heading[33,69] value=1 setext
             children[0]: Text[33,40] value="in list"
-            children[1]: Text[40,47] value="\n"
+            children[1]: Text[40,41] value="\n"
             children[2]: Text[47,54] value="heading"
         children[1]: ListItem[71,119]
           children[0]: Paragraph[75,83]
@@ -40,7 +40,8 @@ Root[0,119]
 > > > ===
 
 - in list
-  - in list&#10;heading
+  - in list
+    heading
     ===
   - in list
     > > > heading

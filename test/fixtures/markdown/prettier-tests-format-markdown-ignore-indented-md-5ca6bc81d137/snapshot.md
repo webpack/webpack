@@ -23,9 +23,9 @@ Root[0,118]
         children: ListItem[47,118]
           children: Paragraph[49,118]
             children[0]: Text[49,68] value="This is a long long"
-            children[1]: Text[68,73] value="\n"
+            children[1]: Text[68,69] value="\n"
             children[2]: Text[73,92] value="long long long long"
-            children[3]: Text[92,97] value="\n"
+            children[3]: Text[92,93] value="\n"
             children[4]: Text[97,117] value="long long paragraph."
 ```
 
@@ -36,5 +36,7 @@ Root[0,118]
 - 456
 - 789
   <!-- prettier-ignore -->
-  - This is a long long&#10;long long long long&#10;long long paragraph.
+  - This is a long long
+    long long long long
+    long long paragraph.
 ```

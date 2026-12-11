@@ -26,7 +26,7 @@ Root[0,282]
   children[6]: Blockquote[168,282]
     children: Paragraph[170,282]
       children[0]: Text[170,210] value="This is a block quote and this paragraph"
-      children[1]: Text[210,213] value="\n"
+      children[1]: Text[210,211] value="\n"
       children[2]: Text[217,281] value="> is interrupted neither by block quote nor indented code block."
 ```
 
@@ -45,5 +45,6 @@ This paragraph
 
 > is interrupted by block quote.]]
 
-> This is a block quote and this paragraph&#10;\> is interrupted neither by block quote nor indented code block\.
+> This is a block quote and this paragraph
+> \> is interrupted neither by block quote nor indented code block\.
 ```

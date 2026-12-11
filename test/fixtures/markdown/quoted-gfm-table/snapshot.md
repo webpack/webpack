@@ -11,16 +11,18 @@ Root[0,24]
   children: Blockquote[0,24]
     children: Paragraph[2,24]
       children[0]: Text[2,7] value="|a|b|"
-      children[1]: Text[7,10] value="\n"
+      children[1]: Text[7,8] value="\n"
       children[2]: Text[10,15] value="|-|-|"
-      children[3]: Text[15,18] value="\n"
+      children[3]: Text[15,16] value="\n"
       children[4]: Text[18,23] value="|1|2|"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-> |a|b|&#10;|-|-|&#10;|1|2|
+> |a|b|
+> |-|-|
+> |1|2|
 ```
 
 ## prints {"mode":"beautify","dialect":"gfm"}: code

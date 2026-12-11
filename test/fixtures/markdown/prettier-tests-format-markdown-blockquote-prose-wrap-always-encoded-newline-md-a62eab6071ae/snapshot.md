@@ -13,7 +13,7 @@ Root[0,164]
       children[0]: Text[2,4] value="a "
       children[1]: Text[4,9] value="\n"
       children[2]: Text[9,11] value=" b"
-      children[3]: Text[11,14] value="\n"
+      children[3]: Text[11,12] value="\n"
       children[4]: Text[14,18] value=">"
       children[5]: Text[18,20] value=" c"
   children[1]: Blockquote[22,44]
@@ -21,7 +21,7 @@ Root[0,164]
       children[0]: Text[24,26] value="a "
       children[1]: Text[26,31] value="\n"
       children[2]: Text[31,33] value=" b"
-      children[3]: Text[33,36] value="\n"
+      children[3]: Text[33,34] value="\n"
       children[4]: Text[36,41] value=">"
       children[5]: Text[41,43] value=" c"
   children[2]: Blockquote[45,68]
@@ -29,7 +29,7 @@ Root[0,164]
       children[0]: Text[47,49] value="a "
       children[1]: Text[49,58] value="\n"
       children[2]: Text[58,60] value=" b"
-      children[3]: Text[60,63] value="\n"
+      children[3]: Text[60,61] value="\n"
       children[4]: Text[63,65] value=">"
       children[5]: Text[65,67] value=" c"
   children[3]: Blockquote[69,89]
@@ -42,7 +42,7 @@ Root[0,164]
   children[4]: Blockquote[90,113]
     children: Paragraph[92,113]
       children[0]: Text[92,105] value="a &newline; b"
-      children[1]: Text[105,108] value="\n"
+      children[1]: Text[105,106] value="\n"
       children[2]: Text[108,110] value=">"
       children[3]: Text[110,112] value=" c"
   children[5]: Blockquote[114,138]
@@ -50,7 +50,7 @@ Root[0,164]
       children[0]: Text[116,118] value="a "
       children[1]: Text[118,120] value="&"
       children[2]: Text[120,130] value="NewLine; b"
-      children[3]: Text[130,133] value="\n"
+      children[3]: Text[130,131] value="\n"
       children[4]: Text[133,135] value=">"
       children[5]: Text[135,137] value=" c"
   children[6]: Blockquote[139,164]
@@ -59,7 +59,7 @@ Root[0,164]
       children[1]: Text[143,145] value="\\"
       children[2]: Text[145,154] value="\n"
       children[3]: Text[154,156] value=" b"
-      children[4]: Text[156,159] value="\n"
+      children[4]: Text[156,157] value="\n"
       children[5]: Text[159,161] value=">"
       children[6]: Text[161,163] value=" c"
 ```
@@ -67,18 +67,24 @@ Root[0,164]
 ## prints {"mode":"beautify"}: code
 
 ```
-> a &#10; b&#10;&gt; c
+> a &#10; b
+> &gt; c
 
-> a &#xA; b&#10;&#62; c
+> a &#xA; b
+> &#62; c
 
-> a &NewLine; b&#10;\> c
+> a &NewLine; b
+> \> c
 
 > a &#10; b
 > \> c
 
-> a &newline; b&#10;\> c
+> a &newline; b
+> \> c
 
-> a \&NewLine; b&#10;\> c
+> a \&NewLine; b
+> \> c
 
-> a \\&NewLine; b&#10;\> c
+> a \\&NewLine; b
+> \> c
 ```

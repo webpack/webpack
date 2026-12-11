@@ -82,9 +82,9 @@ Root[0,461]
   children[25]: Blockquote[345,369]
     children: Paragraph[347,369]
       children[0]: Text[347,349] value="$$"
-      children[1]: Text[349,352] value="\n"
+      children[1]: Text[349,350] value="\n"
       children[2]: Text[352,363] value="\\alpha\\beta"
-      children[3]: Text[363,366] value="\n"
+      children[3]: Text[363,364] value="\n"
       children[4]: Text[366,368] value="$$"
   children[26]: ThematicBreak[370,374]
   children[27]: Paragraph[375,398]
@@ -173,7 +173,9 @@ $$
 
 ***
 
-> $$&#10;\alpha\beta&#10;$$
+> $$
+> \alpha\beta
+> $$
 
 ***
 

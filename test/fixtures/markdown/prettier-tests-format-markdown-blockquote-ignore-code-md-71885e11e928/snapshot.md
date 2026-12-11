@@ -27,9 +27,9 @@ Root[0,766]
       children: ListItem[631,702]
         children: Paragraph[633,702]
           children[0]: Text[633,652] value="This is a long long"
-          children[1]: Text[652,657] value="\n"
+          children[1]: Text[652,653] value="\n"
           children[2]: Text[657,676] value="long long long long"
-          children[3]: Text[676,681] value="\n"
+          children[3]: Text[676,677] value="\n"
           children[4]: Text[681,701] value="long long paragraph."
   children[6]: Blockquote[706,766]
     children: Code[708,766] name="js" value="// prettier-ignore\nconst x = 1,\nb = 2\n" lang[712,714]
@@ -80,7 +80,9 @@ Root[0,766]
 
 > <!-- prettier-ignore -->
 >
-> - This is a long long&#10;long long long long&#10;long long paragraph.
+> - This is a long long
+>   long long long long
+>   long long paragraph.
 
 > ```js
 > // prettier-ignore

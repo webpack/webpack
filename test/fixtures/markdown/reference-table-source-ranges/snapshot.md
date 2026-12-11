@@ -16,9 +16,9 @@ Root[0,77]
       children[2]: Text[25,28] value=" | "
       children[3]: InlineCode[28,34] value="a\\|b"
       children[4]: Text[34,36] value=" |"
-      children[5]: Text[36,40] value="\n"
+      children[5]: Text[36,38] value="\n"
       children[6]: Text[40,49] value="| - | - |"
-      children[7]: Text[49,53] value="\n"
+      children[7]: Text[49,51] value="\n"
       children[8]: Text[53,55] value="| "
       children[9]: Link[55,69] url[61,68]
         children: Text[56,59] value="two"
@@ -28,5 +28,5 @@ Root[0,77]
 ## prints {"mode":"beautify"}: code
 
 ```
-> | [one](/first "title") | `a\|b` |&#10;| - | - |&#10;| [two](/second) | x |
+"> | [one](/first \"title\") | `a\\|b` |\r\n> | - | - |\r\n> | [two](/second) | x |"
 ```

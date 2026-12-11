@@ -25,11 +25,11 @@ Root[0,386]
     children[1]: Html[218,271] value="<!-- some tool start (this shouldn't be ignored) -->\n"
     children[2]: Paragraph[275,328]
       children[0]: Text[275,291] value="| some | table |"
-      children[1]: Text[291,294] value="\n"
+      children[1]: Text[291,292] value="\n"
       children[2]: Text[294,303] value="| - | - |"
-      children[3]: Text[303,306] value="\n"
+      children[3]: Text[303,304] value="\n"
       children[4]: Text[306,315] value="| 1 | a |"
-      children[5]: Text[315,318] value="\n"
+      children[5]: Text[315,316] value="\n"
       children[6]: Text[318,327] value="| 2 | b |"
     children[3]: Html[332,355] value="<!-- some tool end -->\n"
     children[4]: Html[357,386] value="<!-- prettier-ignore-end -->\n"
@@ -55,7 +55,10 @@ Root[0,386]
 >
 > <!-- some tool start (this shouldn't be ignored) -->
 >
-> | some | table |&#10;| - | - |&#10;| 1 | a |&#10;| 2 | b |
+> | some | table |
+> | - | - |
+> | 1 | a |
+> | 2 | b |
 >
 > <!-- some tool end -->
 >

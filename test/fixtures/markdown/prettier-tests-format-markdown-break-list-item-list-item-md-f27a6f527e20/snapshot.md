@@ -12,7 +12,7 @@ Root[0,33]
     children[0]: ListItem[0,16]
       children: Paragraph[2,16]
         children[0]: Text[2,3] value="1"
-        children[1]: Text[3,6] value="\n"
+        children[1]: Text[3,4] value="\n"
         children[2]: Text[12,15] value="foo"
     children[1]: ListItem[16,33]
       children: Paragraph[18,33]
@@ -24,7 +24,8 @@ Root[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-- 1&#10;foo
+- 1
+  foo
 - 2\
   bar
 ```

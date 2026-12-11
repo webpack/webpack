@@ -12,14 +12,14 @@ Root[0,267]
     children[0]: Paragraph[2,61]
       children[0]: LinkReference[2,8] name="note" value="NOTE"
         children: Text[3,7] value="NOTE"
-      children[1]: Text[8,11] value="\n"
+      children[1]: Text[8,9] value="\n"
       children[2]: Link[11,38] url[18,37]
         children: Text[12,16] value="Link"
       children[3]: Text[38,60] value=" after link reference."
     children[1]: Paragraph[65,121]
       children[0]: LinkReference[65,76] name="important" value="IMPORTANT"
         children: Text[66,75] value="IMPORTANT"
-      children[1]: Text[76,79] value="\n"
+      children[1]: Text[76,77] value="\n"
       children[2]: Strong[79,98]
         children: Text[81,96] value="Strong emphasis"
       children[3]: Text[98,120] value=" after link reference."
@@ -27,7 +27,7 @@ Root[0,267]
     children: Paragraph[124,170]
       children[0]: LinkReference[124,134] name="critical" value="CRITICAL"
         children: Text[125,133] value="CRITICAL"
-      children[1]: Text[134,137] value="\n"
+      children[1]: Text[134,135] value="\n"
       children[2]: Emphasis[137,147] underscore
         children: Text[138,146] value="emphasis"
       children[3]: Text[147,169] value=" oafter link reference"
@@ -35,7 +35,7 @@ Root[0,267]
     children: Paragraph[173,206]
       children[0]: Strong[173,192]
         children: Text[175,190] value="Strong emphasis"
-      children[1]: Text[192,195] value="\n"
+      children[1]: Text[192,193] value="\n"
       children[2]: Emphasis[195,205] underscore
         children: Text[196,204] value="emphasis"
   children[3]: Definition[207,221] name="note" value="NOTE" url[215,220]
@@ -46,13 +46,17 @@ Root[0,267]
 ## prints {"mode":"beautify"}: code
 
 ```
-> [NOTE]&#10;[Link](https://example.com) after link reference.
+> [NOTE]
+> [Link](https://example.com) after link reference.
 >
-> [IMPORTANT]&#10;**Strong emphasis** after link reference.
+> [IMPORTANT]
+> **Strong emphasis** after link reference.
 
-> [CRITICAL]&#10;_emphasis_ oafter link reference
+> [CRITICAL]
+> _emphasis_ oafter link reference
 
-> **Strong emphasis**&#10;_emphasis_
+> **Strong emphasis**
+> _emphasis_
 
 [NOTE]: /note
 

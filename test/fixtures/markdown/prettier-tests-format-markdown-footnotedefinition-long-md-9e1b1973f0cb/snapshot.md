@@ -29,7 +29,8 @@ this is a long long long long long long long long long long long long long parag
 ```
 [^hello]: this is a long long long long long long long long long long long long long paragraph.
 
-[^world]: this is a long long long long long long long long long long long long long paragraph.&#10;this is a long long long long long long long long long long long long long paragraph.
+[^world]: this is a long long long long long long long long long long long long long paragraph.
+    this is a long long long long long long long long long long long long long paragraph.
 ```
 
 ## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
@@ -37,5 +38,6 @@ this is a long long long long long long long long long long long long long parag
 ```
 [^hello]: this is a long long long long long long long long long long long long long paragraph.
 
-[^world]: this is a long long long long long long long long long long long long long paragraph.&#10;this is a long long long long long long long long long long long long long paragraph.
+[^world]: this is a long long long long long long long long long long long long long paragraph.
+    this is a long long long long long long long long long long long long long paragraph.
 ```

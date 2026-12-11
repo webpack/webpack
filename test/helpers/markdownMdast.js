@@ -152,8 +152,14 @@ const toMdastNode = (n) => {
 				value
 			};
 		}
-		case NodeType.Text:
-			return { type: "text", value: String(A.value(n)) };
+		case NodeType.Text: {
+			const value = String(A.value(n));
+			const source = A.source(n);
+			return {
+				type: "text",
+				value: value === "\n" && /^(?:\r\n?|\n)$/.test(source) ? source : value
+			};
+		}
 		case NodeType.Emphasis:
 			return { type: "emphasis", children: mdastChildren(n) };
 		case NodeType.Strong:

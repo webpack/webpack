@@ -135,7 +135,7 @@ Root[0,511]
   children[21]: Blockquote[487,511]
     children: Paragraph[489,511]
       children[0]: Text[489,501] value="[[quote test"
-      children[1]: Text[501,504] value="\n"
+      children[1]: Text[501,502] value="\n"
       children[2]: Text[504,510] value="text]]"
 ```
 
@@ -208,5 +208,6 @@ comment
 [[test19 <span>text</span>
 text]]
 
-> [[quote test&#10;text]]
+> [[quote test
+> text]]
 ```

@@ -11,12 +11,13 @@ Root[0,8]
   children: Blockquote[0,8]
     children: Paragraph[2,8]
       children[0]: Text[2,3] value="a"
-      children[1]: Text[3,6] value="\n"
+      children[1]: Text[3,4] value="\n"
       children[2]: Text[6,7] value="b"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-> a&#10;b
+> a
+> b
 ```

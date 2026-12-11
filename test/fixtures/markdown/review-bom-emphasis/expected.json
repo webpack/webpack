@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].children: [{\"type\":\"text\",\"value\":\"﻿x\"}] !== undefined",
+    "why": "CommonMark delimiter whitespace contains Unicode space separators, tab, LF, form feed and CR. micromark also treats BOM as whitespace through JavaScript \\s.",
+    "presets": [
+      "reference"
+    ]
+  }
+]
