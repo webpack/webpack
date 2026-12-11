@@ -2422,6 +2422,63 @@ describe("ironclad/compiled programs", () => {
 		]);
 	});
 
+	it("matches Node.js on tuples, and refuses one of the wrong length", async () => {
+		expect(await differences("tuples", callsOf("tuples", [[3], [-2]]))).toEqual(
+			[]
+		);
+		const { compile } = require("../../../tooling/ironclad/compile");
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"/** @returns {[number, string]} a pair of three items */",
+					"function pair() {",
+					'\treturn [1, "a", 2];',
+					"}",
+					"module.exports = { pair };"
+				].join("\n"),
+				"long-tuple.js"
+			)
+		).rejects.toThrow(
+			"long-tuple.js:4:9: expected `{ 0: f64; 1: string }`, found 3 items (mismatched-types)"
+		);
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"/** @returns {number} three names for two items */",
+					"function three() {",
+					"\t/** @type {[number, string][]} */",
+					'\tconst pairs = [[1, "a"]];',
+					"\tlet total = 0;",
+					"\tfor (const [a, b, c] of pairs) total += a;",
+					"\treturn total;",
+					"}",
+					"/** @returns {number} an item past the tuple */",
+					"function past() {",
+					"\t/** @type {[number, string]} */",
+					'\tconst pair = [1, "a"];',
+					"\treturn pair[5];",
+					"}",
+					"/**",
+					" * @param {[number, Unknown]} odd a tuple of a type there is none of",
+					" * @returns {number} nothing reaches it",
+					" */",
+					"function unknown(odd) {",
+					"\treturn 1;",
+					"}",
+					"module.exports = { past, three };"
+				].join("\n"),
+				"refused-tuples.js"
+			)
+		).rejects.toThrow(
+			[
+				"refused-tuples.js:7:13: ArrayPattern is not supported yet",
+				"refused-tuples.js:14:9: MemberExpression is not supported yet"
+			].join("\n")
+		);
+	});
+
 	it("matches Node.js on functions typed by one `@type` function type", async () => {
 		expect(
 			await differences(
