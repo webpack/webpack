@@ -906,7 +906,10 @@ describe("ironclad/compile", () => {
 
 	it("refuses a program that breaks a rule of the subset", async () => {
 		await expect(
-			compile('"use strict";\nfunction f(a) {\n\treturn a;\n}\n', "untyped.js")
+			compile(
+				'"use strict";\nfunction f(a) {\n\treturn a;\n}\nmodule.exports = { f };\n',
+				"untyped.js"
+			)
 		).rejects.toThrow(
 			"untyped.js:2:10: a function returning a value needs a `@returns` type (typed-return)\nuntyped.js:2:12: a parameter needs a `@param` type (typed-parameter)"
 		);
@@ -938,10 +941,9 @@ describe("ironclad/compile", () => {
 				"refused.js:133:2: `defaulted` takes 1 argument",
 				"refused.js:141:2: CallExpression is not supported yet",
 				"refused.js:149:2: CallExpression is not supported yet",
-				"refused.js:152:1: module state in a `let` is not supported yet: a `const` table is built once, at start",
 				"refused.js:159:2: `limit` is a module-level constant",
 				"refused.js:169:2: `MAXIMUM_PAGES` of memory.js is not supported yet",
-				"refused.js:173:18: an object at module level needs constant members, as an enum",
+				"refused.js:173:30: an object at module level needs constant members, as an enum",
 				"refused.js:191:20: an object at module level needs constant members, as an enum",
 				"refused.js:201:2: a call's new array or object needs a `const` to own it",
 				"refused.js:213:15: leaving a `try` by `break` or `continue` is not supported yet",
@@ -1222,6 +1224,7 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:26:2: reassigning an owning binding is not supported yet: declare a new `const`",
 				"refused-arrays.js:51:2: CallExpression is not supported yet",
 				"refused-arrays.js:61:1: a class may extend only a class of the program",
+				"refused-arrays.js:71:3: `Counter` is left out: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:77:2: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
 				"refused-arrays.js:97:1: the field `label` needs a type: a number, a typed array or a class",
@@ -2175,6 +2178,73 @@ describe("ironclad/compiled programs", () => {
 		await expect(
 			compile('"use strict";\nvar top = 1;\n', "outside.js")
 		).rejects.toThrow("outside.js:2:1:");
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"class Box {",
+					"\tconstructor() {",
+					"\t\tthis.value = undefined;",
+					"\t}",
+					"}",
+					"/** @returns {number} one, from a box */",
+					"function made() {",
+					"\tconst box = new Box();",
+					"\treturn 1;",
+					"}",
+					"/**",
+					" * @borrow box",
+					" * @param {Box} box a box",
+					" * @returns {number} one",
+					" */",
+					"function taken(box) {",
+					"\treturn 1;",
+					"}",
+					"let [first] = [1];",
+					"module.exports = { made, taken };"
+				].join("\n"),
+				"left-out.js"
+			)
+		).rejects.toThrow(
+			[
+				"left-out.js:2:1: the field `value` needs a type: a number, a typed array or a class",
+				"left-out.js:9:8: `Box` is left out: the field `value` needs a type: a number, a typed array or a class",
+				"left-out.js:17:16: `Box` is left out: the field `value` needs a type: a number, a typed array or a class",
+				"left-out.js:20:5: ArrayPattern is not supported yet"
+			].join("\n")
+		);
+	});
+
+	it("matches Node.js on module state in a `let`, and refuses one with no type", async () => {
+		expect(
+			await differences("state", [
+				...callsOf("record", [
+					[1, "a"],
+					[3, "b"],
+					[0, ""]
+				]),
+				["reset", []]
+			])
+		).toEqual([]);
+		const { compile } = require("../../../tooling/ironclad/compile");
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"let unknown;",
+					"/**",
+					" * @returns {number} module state with no type",
+					" */",
+					"function untyped() {",
+					"\treturn unknown;",
+					"}",
+					"module.exports = { untyped };"
+				].join("\n"),
+				"untyped-state.js"
+			)
+		).rejects.toThrow(
+			"untyped-state.js:7:9: `unknown`: module state in a `let` is a number, boolean or string known when the program compiles, for now"
+		);
 	});
 
 	it("matches Node.js on functions typed by one `@type` function type", async () => {
