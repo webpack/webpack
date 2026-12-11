@@ -141,6 +141,8 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @typedef {object} ClosureTree
  * @property {Map<Binding, Home>} homes each captured variable's slot, by its binding or a closure's copy of it
  * @property {Map<Binding, Binding>} origins each copy's declared binding
+ * @property {() => number} reserveThis where `this` is kept in the top-level function's frame, for closures passed as values
+ * @property {number} thisOffset that slot, `-1` until one is
  */
 
 /**
@@ -526,6 +528,14 @@ const wasmType = (type, binaryen) => {
 
 // The table of functions passed as values.
 const TABLE = "ironclad.table";
+
+/**
+ * @param {string} source a regular expression's pattern
+ * @returns {number} how many groups it captures, as Node.js counts them
+ */
+const groupCount = (source) =>
+	// Without `u`, Annex B reads every pattern valid under it, with the same groups.
+	/** @type {RegExpExecArray} */ (new RegExp(`${source}|`).exec("")).length - 1;
 
 /**
  * Adds `find8` and `find16` of `memory.js`: 16 bytes compared per step, then
@@ -971,6 +981,8 @@ const compile = async (
 		// A top-level function passed as a value is reached through one taking a frame first.
 		/** @type {Set<string>} */
 		const trampolines = new Set();
+		// Whether any function calls through the table, which then exists even when empty.
+		let callsTable = false;
 		/**
 		 * @param {string} name a function of the module
 		 * @returns {number} its index in the table
@@ -2331,7 +2343,18 @@ const compile = async (
 				/** @type {ClosureTree} */
 				const tree =
 					closure === null
-						? { homes: new Map(), origins: new Map() }
+						? {
+								homes: new Map(),
+								origins: new Map(),
+								reserveThis: () => {
+									if (tree.thisOffset === -1) {
+										tree.thisOffset = frameSize;
+										frameSize += 8;
+									}
+									return tree.thisOffset;
+								},
+								thisOffset: -1
+							}
 						: closure.tree;
 				const parentIndex = shift - 1;
 				let frameIndex = -1;
@@ -3904,6 +3927,48 @@ const compile = async (
 							);
 						}
 						const replacement = args[1];
+						if (
+							site.type(replacement) === NodeType.ArrowFunctionExpression ||
+							site.type(replacement) === NodeType.FunctionExpression
+						) {
+							const text = addLocal(binaryen.i32);
+							const replacer = addLocal(binaryen.i64);
+							// Lifted first: what it captures gets the slots the call spills.
+							const setText = module.local.set(text, valueAs(object, "string"));
+							const setReplacer = module.local.set(
+								replacer,
+								replacerOf(replacement, entry.source)
+							);
+							const call = spilled(
+								module.call(
+									`${REGEXPS_PREFIX}regexpReplaceWith`,
+									[
+										program,
+										module.local.get(text, binaryen.i32),
+										module.local.get(replacer, binaryen.i64),
+										module.i32.const(entry.global ? 1 : 0),
+										module.i32.const(entry.sticky ? 1 : 0)
+									],
+									binaryen.i32
+								),
+								"string"
+							);
+							return {
+								expression: module.block(
+									null,
+									[
+										setText,
+										setReplacer,
+										module.local.set(result, call.expression),
+										reset,
+										get()
+									],
+									binaryen.i32
+								),
+								type: "string",
+								fresh: true
+							};
+						}
 						const written =
 							site.type(replacement) === NodeType.Literal
 								? site.value(replacement)
@@ -4197,6 +4262,28 @@ const compile = async (
 					const owner =
 						site.type(object) === NodeType.Identifier ? site.name(object) : "";
 					const property = site.name(site.field(0, Field.property, callee));
+					if (owner === "Array" && property === "from" && count === 2) {
+						const items = args[0];
+						const listedItems = listElement(typeAt(items));
+						if (
+							listedItems === null ||
+							(site.type(args[1]) !== NodeType.ArrowFunctionExpression &&
+								site.type(args[1]) !== NodeType.FunctionExpression)
+						) {
+							throw new Refusal(
+								"`Array.from` maps an array with a callback written in place only yet",
+								site.start(node)
+							);
+						}
+						return lowerArrayCallback(
+							node,
+							items,
+							typeAt(items),
+							listedItems,
+							"map",
+							args[1]
+						);
+					}
 					const receiver = facts.types.get(rangeKey(site, object));
 					const listed = receiver === undefined ? null : listElement(receiver);
 					const callback = count === 1 ? args[0] : 0;
@@ -4462,27 +4549,33 @@ const compile = async (
 									],
 									wasm
 								),
-								type: returnType
+								type: returnType,
+								fresh: returnType === "string"
 							};
 						}
-						return {
-							expression: module.call(
-								target,
-								(() => {
-									/** @type {{ index: number, kind: string }[]} */
-									const lent = [];
-									const self = lendValue(
-										object,
-										receiver,
-										method.mutatesThis ? "borrowMut" : "borrow",
-										lent
-									);
-									return [self, ...argumentsOf(args, method, lent)];
-								})(),
-								wasmType(returnType, binaryen)
-							),
-							type: returnType
-						};
+						const call = module.call(
+							target,
+							(() => {
+								/** @type {{ index: number, kind: string }[]} */
+								const lent = [];
+								const self = lendValue(
+									object,
+									receiver,
+									method.mutatesThis ? "borrowMut" : "borrow",
+									lent
+								);
+								return [self, ...argumentsOf(args, method, lent)];
+							})(),
+							wasmType(returnType, binaryen)
+						);
+						// What it is given may call back a closure reading this function's slots.
+						return method.parameters.some((type) => functionOf(type) !== null)
+							? spilled(call, returnType)
+							: {
+									expression: call,
+									type: returnType,
+									fresh: returnType === "string"
+								};
 					}
 					if (owner === "Math") {
 						if (property === "imul" && count === 2) {
@@ -6397,17 +6490,141 @@ const compile = async (
 							site.start(node)
 						);
 					}
-					// Its `this` would need a frame slot of its own.
-					if (thisType !== null) {
-						throw new Refusal(
-							"a closure in a method is not passed as a value yet",
-							site.start(node)
-						);
-					}
 					lendsOnly(lifted.signature, node);
 					useReads(lifted, node);
 					return packFunction(
-						tableIndexOf(prefix + lifted.name),
+						tableIndexOf(valueTarget(lifted)),
+						framePointer(lifted.level)
+					);
+				};
+
+				/**
+				 * @param {ExpressionRef} frame a closure's frame, its definer's
+				 * @param {number} depth its definer's depth
+				 * @returns {ExpressionRef} the `this` of the method around it, kept in the top-level frame
+				 */
+				const thisFrom = (frame, depth) => {
+					let pointer = frame;
+					for (let i = 0; i < depth; i++) {
+						pointer = module.i32.load(0, 4, pointer);
+					}
+					return module.i32.load(tree.reserveThis(), 4, pointer);
+				};
+
+				/**
+				 * @param {LiftedClosure} lifted a closure
+				 * @param {ExpressionRef} frame its frame
+				 * @param {ExpressionRef[]} values its arguments
+				 * @returns {ExpressionRef} the call, given a method's `this` from the frame
+				 */
+				const callFromFrame = (lifted, frame, values) =>
+					module.call(
+						prefix + lifted.name,
+						[
+							...(thisType === null ? [] : [thisFrom(frame, lifted.level)]),
+							frame,
+							...values
+						],
+						wasmType(/** @type {string} */ (lifted.signature.returns), binaryen)
+					);
+
+				/**
+				 * @param {LiftedClosure} lifted a closure
+				 * @returns {string} the function a value of it calls: itself, or in a
+				 * method one reading `this` from the frame first
+				 */
+				const valueTarget = (lifted) => {
+					if (thisType === null) return prefix + lifted.name;
+					const target = `${prefix}${lifted.name}~value`;
+					if (trampolines.has(target)) return target;
+					trampolines.add(target);
+					const types = lifted.signature.parameters.map((type) =>
+						wasmType(/** @type {string} */ (type), binaryen)
+					);
+					module.addFunction(
+						target,
+						binaryen.createType([binaryen.i32, ...types]),
+						wasmType(
+							/** @type {string} */ (lifted.signature.returns),
+							binaryen
+						),
+						[],
+						callFromFrame(
+							lifted,
+							module.local.get(0, binaryen.i32),
+							types.map((type, i) => module.local.get(i + 1, type))
+						)
+					);
+					return target;
+				};
+
+				/**
+				 * `text.replace(regexp, (match, ...groups) => …)`: the callback lifted,
+				 * reached through a function `regexps.js` calls with the text and the
+				 * match's slots, which gives it each part's text.
+				 * @param {number} fn the callback
+				 * @param {string} source the regular expression's pattern
+				 * @returns {ExpressionRef} the function value `regexpReplaceWith` takes
+				 */
+				const replacerOf = (fn, source) => {
+					const lifted = lowerClosure(0, fn);
+					const count = lifted.signature.parameters.length;
+					if (count > 1 + groupCount(source)) {
+						throw new Refusal(
+							"a function replacing reads the match and its groups only, not the offset or text yet",
+							site.start(fn)
+						);
+					}
+					useReads(lifted, fn);
+					const adapter = `${prefix}${lifted.name}~replace`;
+					const text = () => module.local.get(1, binaryen.i32);
+					const slot = (/** @type {number} */ index) =>
+						module.i32.load(
+							4 + index * 4,
+							4,
+							module.local.get(2, binaryen.i32)
+						);
+					/** @type {ExpressionRef[]} */
+					const code = [];
+					/** @type {ExpressionRef[]} */
+					const parts = [];
+					for (let i = 0; i < count; i++) {
+						const local = 3 + i;
+						// A group that did not take part stops the program, where JavaScript gives `undefined`.
+						code.push(
+							module.if(
+								module.i32.lt_s(slot(i * 2), module.i32.const(0)),
+								module.unreachable()
+							),
+							module.local.set(
+								local,
+								stringCall("stringSlice", [
+									text(),
+									slot(i * 2),
+									slot(i * 2 + 1)
+								])
+							)
+						);
+						parts.push(module.local.get(local, binaryen.i32));
+					}
+					const result = 3 + count;
+					code.push(
+						module.local.set(
+							result,
+							callFromFrame(lifted, module.local.get(0, binaryen.i32), parts)
+						),
+						...parts.map((part) => stringCall("stringRelease", [part])),
+						module.local.get(result, binaryen.i32)
+					);
+					module.addFunction(
+						adapter,
+						binaryen.createType([binaryen.i32, binaryen.i32, binaryen.i32]),
+						binaryen.i32,
+						Array.from({ length: count + 1 }, () => binaryen.i32),
+						module.block(null, code, binaryen.i32)
+					);
+					return packFunction(
+						tableIndexOf(adapter),
 						framePointer(lifted.level)
 					);
 				};
@@ -6437,6 +6654,7 @@ const compile = async (
 						throw arityError(named.name, calledSignature, node);
 					}
 					const value = () => module.local.get(named.index, binaryen.i64);
+					callsTable = true;
 					return spilledCall(
 						argumentsOf(args, calledSignature, []),
 						types,
@@ -7061,7 +7279,16 @@ const compile = async (
 						),
 						module.if(module.i32.eqz(pointer), module.unreachable()),
 						...(level === 0
-							? []
+							? tree.thisOffset === -1
+								? []
+								: [
+										module.i32.store(
+											tree.thisOffset,
+											4,
+											pointer,
+											module.local.get(0, binaryen.i32)
+										)
+									]
 							: [
 									module.i32.store(
 										0,
@@ -7552,7 +7779,7 @@ const compile = async (
 			);
 			module.setStart(module.getFunction("ironclad.startAll"));
 		}
-		if (valueFunctions.length > 0) {
+		if (valueFunctions.length > 0 || callsTable) {
 			module.addTable(TABLE, valueFunctions.length, valueFunctions.length);
 			module.addActiveElementSegment(
 				TABLE,
