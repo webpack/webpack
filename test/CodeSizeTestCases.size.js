@@ -447,6 +447,12 @@ const closeCompiler = (compiler) =>
 		compiler.close(done);
 	});
 
+// What changes with the Node.js release that builds a bundle, so a bundle that
+// holds one differs between the size report's base and head builds.
+const MACHINE_VALUES = [process.version, process.versions.v8];
+/** @type {string[]} the assets holding one, as `<case>: <asset>` */
+const machineValueAssets = [];
+
 /**
  * Builds one config case and measures every asset it generated.
  * @param {Case} testCase case to measure
@@ -454,6 +460,7 @@ const closeCompiler = (compiler) =>
  */
 const measureCase = async ({ category, name, directory: testDirectory }) => {
 	const app = category === APP_CATEGORY;
+	const caseId = `${category}/${name}`;
 	const outputDirectory = path.join(outputBaseDir, category, name);
 
 	fs.rmSync(outputDirectory, { recursive: true, force: true });
@@ -540,7 +547,11 @@ const measureCase = async ({ category, name, directory: testDirectory }) => {
 				emitted.set(compilation, prefix);
 				if (compilers.length > 1) result.compilers[key] = createMetrics();
 				for (const asset of compilation.getAssets()) {
-					const metrics = measureAsset(asset.source.buffer());
+					const buffer = asset.source.buffer();
+					if (MACHINE_VALUES.some((value) => buffer.includes(value))) {
+						machineValueAssets.push(`${caseId}: ${prefix}${asset.name}`);
+					}
+					const metrics = measureAsset(buffer);
 					const name = `${prefix}${normalizeAssetName(asset.name, asset.info)}`;
 					// Two hashed assets can normalize to one name; report them as one.
 					const existing = result.assets[name];
@@ -1520,7 +1531,8 @@ const OPTIONS = new Set([
 	"baseline",
 	"summary",
 	"filter",
-	"negative-filter"
+	"negative-filter",
+	"machine-values"
 ]);
 
 /**
@@ -1714,6 +1726,19 @@ const run = async () => {
 		}
 	}
 	console.log(`\nReport written to ${path.relative(rootPath, outputFile)}`);
+
+	if (machineValueAssets.length > 0) {
+		console.log(
+			`\n${machineValueAssets.length} asset(s) hold the Node.js or V8 version that built them:`
+		);
+		for (const asset of machineValueAssets) console.log(`  ${asset}`);
+	}
+	if (args["machine-values"]) {
+		fs.writeFileSync(
+			path.resolve(rootPath, args["machine-values"]),
+			machineValueAssets.map((asset) => `${asset}\n`).join("")
+		);
+	}
 
 	const baseline = args.baseline
 		? readBaseline(path.resolve(rootPath, args.baseline))
