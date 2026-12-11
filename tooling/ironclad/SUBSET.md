@@ -463,8 +463,20 @@ A field typed `T | undefined`, for an owned `T`, is Rust's `Option<Box<T>>`: a
 pointer that is null for `undefined`. `=== undefined` and `!== undefined` test
 it; writing `undefined` releases what it held. Using it as its `T`, as
 `this.seen[slot]`, needs no narrowing: an `undefined` one stops the program, as
-`unwrap` panics, where Node.js throws a `TypeError`. A number that may be
-`undefined` is not a type yet.
+`unwrap` panics, where Node.js throws a `TypeError`.
+
+A string, boolean or number may be `undefined` or `null` too, `T | undefined`
+or `T | null`, except a 64-bit integer, which has no value to spare. A string
+is then a null pointer, a boolean `2`, an integer an `i64` past the `i32`
+range and a float a NaN no arithmetic makes. `=== undefined`, `=== null` and
+`===` against a value test it; used as its `T`, in an operator, a call, a
+member read or where a `T` goes, an `undefined` one stops the program, as
+`unwrap` panics, where Node.js would compute with `undefined`; a
+`bool | undefined` condition reads `undefined` as false, as JavaScript does.
+`find` over an array of strings, booleans or numbers gives one. An export
+takes and returns an optional string as `undefined` or `null`; an optional
+number or boolean stays inside the module, as a NaN's payload is lost in
+JavaScript.
 
 The parser's `ParserPosition` and `DestructuringErrors` compile unchanged.
 
