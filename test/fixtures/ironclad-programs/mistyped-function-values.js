@@ -33,4 +33,18 @@ function mistyped() {
 	return apply(echo) + same(() => 1) + apply(() => 1, () => 2);
 }
 
-module.exports = { mistyped };
+/**
+ * @param {string} text a text
+ * @returns {string} it, replaced by a function taking a group as a number
+ */
+function replacedByNumber(text) {
+	/**
+	 * @param {string} match the match
+	 * @param {i32} group its group
+	 * @returns {string} the match
+	 */
+	const keep = (match, group) => match;
+	return text.replace(/(a)/, keep);
+}
+
+module.exports = { mistyped, replacedByNumber };
