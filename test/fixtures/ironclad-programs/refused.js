@@ -259,6 +259,13 @@ function tooManyArguments(hooks) {
 	return hooks.count(1);
 }
 
+/**
+ * @returns {i32} a module-level constant refused where it is declared
+ */
+function readsRefused() {
+	return HALF;
+}
+
 module.exports.wrong = 1;
 
 module.exports = {
@@ -286,3 +293,5 @@ module.exports = {
 	writesConstant,
 	[limit]: limit
 };
+
+const [FIRST] = [limit];
