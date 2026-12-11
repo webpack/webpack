@@ -139,6 +139,15 @@ them after. A captured array or instance is borrowed until the last call of a
 closure that reads it: moving it after that call is accepted, calling such a
 closure after the move is E0382. A closure read as a value is refused yet.
 
+An arrow function or function expression written as the argument of an
+array's `map`, `filter`, `forEach`, `findIndex`, `some`, `every` or `sort` is
+a callback: its parameters take the array's item type and index (two items for
+`sort`), and `map` takes its return type from its first `return`. Compiled, it
+is a closure called by a loop over the items: `some`, `every` and `findIndex`
+stop at the first answer, and `sort` is a stable insertion sort in place. A
+callback taking the array itself, and `filter` over arrays or instances, which
+would own each kept one twice, are refused.
+
 ## Objects a host passes in
 
 A `@typedef {object}` is an object a host passes in, such as a tokenizer's
@@ -499,8 +508,9 @@ if (count === 1) options.cache = undefined;
 ## Not checked yet
 
 - Class fields and methods are not read for types: classes join with step 2.3.
-- Numbers are checked inside functions declared at the top level and the
-  closures they define; callbacks join with step 4.5b. Property reads and
+- Numbers are checked inside functions declared at the top level, the
+  closures they define and the callbacks they pass to array methods; function
+  values join with step 4.5c. Property reads and
   calls to functions in other files have no type yet.
 - Which standard library calls are allowed: their mapping joins step by step,
   as in `COMPILER_PLAN.md`.
