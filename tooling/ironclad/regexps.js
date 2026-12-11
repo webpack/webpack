@@ -658,6 +658,35 @@ function regexpReplace(program, text, replacement, global, sticky) {
 }
 
 /**
+ * `text.replace(regexp, replace)` for a function replacing: the first match,
+ * or every match of a global one, replaced by what it returns.
+ * @param {i32} program a program
+ * @param {string} text the text
+ * @param {(text: string, slots: Int32Array) => string} replace what replaces a match, given the text and the match's slots
+ * @param {boolean} global whether every match is replaced
+ * @param {boolean} sticky whether each match starts where the last one ended
+ * @returns {string} the text with the matches replaced
+ */
+function regexpReplaceWith(program, text, replace, global, sticky) {
+	let out = "";
+	let kept = 0;
+	let at = 0;
+	while (at <= text.length) {
+		const slots = regexpMatch(program, text, at, sticky);
+		if (slots[0] === -1) break;
+		out += text.slice(kept, slots[0]);
+		out += replace(text, slots);
+		kept = slots[1];
+		if (!global) break;
+		at =
+			slots[1] === slots[0]
+				? slots[1] + step(text, slots[1], isUnicode(program))
+				: slots[1];
+	}
+	return out + text.slice(kept);
+}
+
+/**
  * `text.match(regexp)` for a global one.
  * @param {i32} program a program
  * @param {string} text the text
@@ -752,5 +781,6 @@ module.exports = {
 	regexpAll,
 	regexpMatch,
 	regexpReplace,
+	regexpReplaceWith,
 	regexpSplit
 };
