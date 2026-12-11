@@ -165,9 +165,20 @@ JavaScript's semantics, from a program `regexp-program.js` builds at compile
 time out of `@eslint-community/regexpp`'s tree; under `i`, each character and
 class already holds every unit that folds to it. A top-level global or sticky
 one keeps its `lastIndex`, a `Cell`; one written in place is a new object each
-time, so it starts at 0. `test` is compiled; lookbehind, a backreference under
-`i` or to a name two groups share, and the `m`, `s`, `u`, `v` and `d` flags
-are refused.
+time, so it starts at 0. Lookbehind, a backreference under `i` or to a name
+two groups share, and the `m`, `s`, `u`, `v` and `d` flags are refused.
+
+`test`, `exec`, a string's `match`, `search`, `replace` with a string and
+`split` are compiled. `exec` and a non-global `match` give a
+`RegExpExecArray | null`, owned and freed as an instance is: `m[i]` is a new
+string, `m.index` and `m.length` numbers, and `m[i] === undefined` tells
+whether group `i` took part. A global `match` gives a `string[] | null`.
+
+**A group that did not take part differs:** reading it gives `undefined` on
+Node.js; compiled, it stops the program, as does `split` putting one in its
+array. Test it with `=== undefined` first. `replace` with a function waits for
+closures; `$<name>`, and a sticky regular expression that is not global, are
+refused.
 
 ```js
 const ACCESSIBILITY = new Set(["private", "protected", "public"]);
