@@ -1911,7 +1911,9 @@ const checkNumbers = (code, filename, facts) => {
 			if (
 				SMALL_INTEGERS.has(target) &&
 				value.literal === null &&
-				(value.type === "f64" || value.type === "f32")
+				(value.type === "f64" ||
+					value.type === "f32" ||
+					SMALL_INTEGERS.has(/** @type {string} */ (value.type)))
 			) {
 				return;
 			}
@@ -2472,7 +2474,7 @@ const checkNumbers = (code, filename, facts) => {
 						site.flag(Flag.computed, left) &&
 						ARRAY_ELEMENTS.has(
 							/** @type {string} */ (
-								typeOf(site.field(0, Field.object, left)).type
+								unwrapped(typeOf(site.field(0, Field.object, left)).type)
 							)
 						) &&
 						right.type !== null &&
