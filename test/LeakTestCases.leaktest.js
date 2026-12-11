@@ -163,6 +163,8 @@ describe("LeakTestCases", () => {
 
 				describe(category, () => {
 					for (const testName of fs.readdirSync(categoryDirectory).sort()) {
+						// `_` names a fixture directory, as in `TestCases.js`
+						if (testName.includes("_")) continue;
 						const name = `${category}/${testName}`;
 						const testDirectory = path.join(categoryDirectory, testName);
 						if (!fs.statSync(testDirectory).isDirectory()) continue;
