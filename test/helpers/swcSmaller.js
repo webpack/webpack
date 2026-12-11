@@ -12,7 +12,6 @@ const SWC_SMALLER_BY_REASON = [
 		"a second pass of webpack's own output closes it, which the one pass is still to do: `JS_PASSES=2` measures it",
 		[
 			"swc minifier: fixture/check/1/input.js",
-			"swc minifier: fixture/issues/10721/input.js",
 			"swc minifier: fixture/issues/11083/input.js",
 			"swc minifier: fixture/issues/11512/input.js",
 			"swc minifier: fixture/issues/11977/input.js",
@@ -53,7 +52,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/ssr-true-6d4aa8fc503b9d073aef/input.js",
 			"swc minifier: full/size/39ee86af2a2157bccd42915ff69b6d3abff2b725/input.js",
 			"swc minifier: pass-1/joda/2/input.js",
-			"terser compress: block-scope/switch_block_scope_mangler",
 			"terser compress: collapse_vars/collapse_vars_lvalues_drop_assign",
 			"terser compress: collapse_vars/issue_2364_5",
 			"terser compress: conditionals/cond_7",
@@ -89,7 +87,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/12213/shadowed-object/input.js",
 			"swc minifier: fixture/issues/12187/input.js",
 			"terser compress: harmony/export_default_object_expression",
-			"terser compress: reduce_vars/escaped_prop_3",
 			"swc minifier: fixture/projects/mootools/3/input.js",
 			"swc minifier: fixture/projects/yui/12/input.js",
 			"swc minifier: fixture/projects/yui/9/input.js",
@@ -116,33 +113,10 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"`,` vs `;` statements: the same statements joined into one sequence where the rival writes them apart, or a sequence's expressions lifted out or kept in another order",
 		[
-			"terser compress: arrow/issue_2271",
-			"terser compress: async/async_shorthand_property",
 			"terser compress: collapse_vars/issue_1631_2",
-			"terser compress: collapse_vars/issue_2365",
-			"terser compress: collapse_vars/collapse_rhs_regexp",
-			"terser compress: conditionals/trivial_boolean_ternary_expressions",
-			"terser compress: destructuring/unused_destructuring_assign_2",
-			"terser compress: evaluate/and",
-			"terser compress: harmony/fat_arrow_as_param",
-			"terser compress: harmony/array_literal_with_spread_3b",
-			"terser compress: issue-973/this_binding_collapse_vars",
-			"terser compress: new/new_statement",
-			"terser compress: new/new_constructor_with_unary_arguments",
-			"terser compress: new/new_with_assignement_expression",
-			"terser compress: reduce_vars/unsafe_evaluate_unknown",
-			"terser compress: reduce_vars/defun_assign",
-			"terser compress: reduce_vars/issue_3140_1",
-			"terser compress: sandbox/console_log",
-			"terser compress: switch/issue_1083_6",
-			"terser compress: template-string/tagged_template_with_invalid_escape",
-			"terser compress: yield/issue_2832",
 			"swc minifier: fixture/issues/11084/input.js",
 			"swc minifier: fixture/issues/11684/identifier-aliases/input.js",
-			"swc minifier: fixture/issues/12182/callee-safety/direct-eval/input.js",
-			"swc minifier: fixture/issues/12305/input.js",
 			"swc minifier: fixture/issues/5588/input.js",
-			"swc minifier: fixture/issues/do-while-false-terminal-jump/side-effects/input.js",
 			"swc minifier: fixture/terser/issue-2535-2/2-1/input.js",
 			"swc minifier: fixture/issues/11368/input.js",
 			"swc minifier: fixture/issues/6957/2/input.js",
@@ -155,11 +129,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc goes further than webpack on what terser's `reduce_vars` tests cover",
 		[
-			"terser compress: reduce_vars/issue_2423_2",
-			"terser compress: reduce_vars/issue_2423_5",
-			"terser compress: reduce_vars/issue_2423_6",
-			"terser compress: reduce_vars/issue_3042_2",
-			"terser compress: reduce_vars/issue_3140_2",
 			"terser compress: reduce_vars/variables_collision_in_immediately_invoked_func",
 			"terser compress: reduce_vars/issue_308"
 		]
@@ -240,22 +209,17 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what terser's `switch` tests cover",
-		[
-			"terser compress: switch/issue_1680_1",
-			"terser compress: switch/issue_1690_2"
-		]
+		["terser compress: switch/issue_1690_2"]
 	],
 	[
 		"swc writes a variable's value at its one read and drops the variable, an alias of another binding or an assignment folded into its next read included",
 		[
 			"swc minifier: fixture/issues/7402/input.js",
-			"swc minifier: fixture/issues/7500/input.js",
 			"swc minifier: fixture/issues/react-countup/2/input.js",
 			"swc minifier: fixture/pr/11446/input.js",
 			"swc minifier: fixture/projects/yui/11/input.js",
 			"terser compress: classes/class_duplication_2",
 			"terser compress: collapse_vars/collapse_vars_array",
-			"terser compress: dead-code/issue_2233_2",
 			"terser compress: drop-unused/issue_2768",
 			"terser compress: drop-unused/issue_t161_top_retain_13",
 			"terser compress: functions/duplicate_argnames",
@@ -314,10 +278,6 @@ const SWC_SMALLER_BY_REASON = [
 			"terser compress: evaluate/prop_function",
 			"terser compress: evaluate/unsafe_array_bad_index",
 			"terser compress: evaluate/unsafe_string_bad_index",
-			"terser compress: evaluate/delete_expr_1",
-			"terser compress: evaluate/delete_expr_2",
-			"terser compress: evaluate/delete_binary_1",
-			"terser compress: evaluate/delete_binary_2",
 			"terser compress: evaluate/issue_1964_2",
 			"terser compress: evaluate/issue_2919"
 		]
@@ -347,18 +307,13 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc goes further than webpack on what terser's `conditionals` tests cover",
 		[
-			"terser compress: conditionals/cond_4",
 			"terser compress: conditionals/cond_8",
-			"terser compress: conditionals/cond_8b",
-			"terser compress: conditionals/delete_conditional_1",
-			"terser compress: conditionals/delete_conditional_2",
-			"terser compress: conditionals/issue_2560"
+			"terser compress: conditionals/cond_8b"
 		]
 	],
 	[
 		"swc goes further than webpack on what terser's `destructuring` tests cover",
 		[
-			"terser compress: destructuring/destructuring_with_undefined_as_default_assignment",
 			"terser compress: destructuring/empty_object_destructuring_3",
 			"terser compress: destructuring/empty_object_destructuring_4"
 		]
@@ -366,13 +321,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc goes further than webpack on what terser's `loops` tests cover",
 		["terser compress: loops/issue_2740_1"]
-	],
-	[
-		"swc goes further than webpack on what terser's `template-string` tests cover",
-		[
-			"terser compress: template-string/escape_dollar_curly",
-			"terser compress: template-string/template_literal_plus"
-		]
 	],
 	[
 		"swc restructures conditionals: an `if` as `&&` or `?:`, a shared tail or call factored out, `continue` and `break` folded into the condition",
@@ -429,20 +377,8 @@ const SWC_SMALLER_BY_REASON = [
 		]
 	],
 	[
-		"swc goes further than webpack on what terser's `dead-code` tests cover",
-		["terser compress: dead-code/throw_assignment"]
-	],
-	[
 		"swc goes further than webpack on what terser's `issue-281` tests cover",
 		["terser compress: issue-281/safe_undefined"]
-	],
-	[
-		"swc goes further than webpack on what terser's `sequences` tests cover",
-		[
-			"terser compress: sequences/delete_seq_1",
-			"terser compress: sequences/delete_seq_2",
-			"terser compress: sequences/delete_seq_3"
-		]
 	],
 	[
 		"swc evaluates a built-in called on literals at build time (`toFixed`, `Object.keys`, `[…].join`, `String.fromCharCode`, `Math.*`, string methods), which terser leaves to run time",
@@ -457,8 +393,7 @@ const SWC_SMALLER_BY_REASON = [
 		"swc splits a constant object into a variable per property, or reads a property or method straight off the literal, where terser keeps the object",
 		[
 			"swc minifier: fixture/issues/12182/receiver-sensitive/input.js",
-			"swc minifier: fixture/member_expr/callee/input.js",
-			"swc minifier: fixture/projects/wmr/archive-1/chunks/index.bf24abaa/input.js"
+			"swc minifier: fixture/member_expr/callee/input.js"
 		]
 	],
 	[
@@ -488,21 +423,11 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what terser's `harmony` tests cover",
-		[
-			"terser compress: harmony/object_spread_unsafe",
-			"terser compress: harmony/array_literal_with_spread_3a"
-		]
+		["terser compress: harmony/object_spread_unsafe"]
 	],
 	[
 		"swc resolves a `switch` on a known value at build time, and writes a one-case `switch` as an `if`",
 		["terser compress: issue-1750/case_2"]
-	],
-	[
-		"swc goes further than webpack on what terser's `properties` tests cover",
-		[
-			"terser compress: properties/evaluate_array_length",
-			"terser compress: properties/evaluate_string_length"
-		]
 	],
 	[
 		"boolean and conditional forms: `!a&&b` vs `a?!1:b`, `!!a` vs `a&&!0`, `x||void 0` vs `if(x)`, an `if` with or without braces, a test's branches swapped",
@@ -518,10 +443,7 @@ const SWC_SMALLER_BY_REASON = [
 	],
 	[
 		"swc goes further than webpack on what terser's `transform` tests cover",
-		[
-			"terser compress: transform/booleans_evaluate",
-			"terser compress: transform/while_if_break"
-		]
+		["terser compress: transform/while_if_break"]
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/reduced` tests cover",
@@ -672,14 +594,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc goes further than webpack on what terser's `issue-2719` tests cover",
 		["terser compress: issue-2719/warn"]
-	],
-	[
-		"swc goes further than webpack on what terser's `issue-973` tests cover",
-		["terser compress: issue-973/this_binding_conditionals"]
-	],
-	[
-		"swc goes further than webpack on what terser's `nullish` tests cover",
-		["terser compress: nullish/nullish_coalescing_boolean_context"]
 	],
 	[
 		"swc goes further than webpack on what swc's `fixture/non-finite-number-literals` tests cover",
