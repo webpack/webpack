@@ -14,14 +14,6 @@ Root[0,22]
   children[1]: Definition[7,22] name="old" value="old" url[14,21]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-[old]
-
-[old]: /target
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

@@ -14,16 +14,6 @@ Root[0,25]
     children: Text[17,20] value="Sub"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-Heading
-===
-
-Sub
----
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

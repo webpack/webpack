@@ -13,12 +13,6 @@ Root[0,22]
       children: Text[1,6] value="guide"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-[guide](./missing.md)
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

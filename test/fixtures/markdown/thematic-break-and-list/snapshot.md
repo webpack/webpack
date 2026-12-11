@@ -25,18 +25,6 @@ Root[0,37]
         children: Text[30,36] value="second"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
----
-
-- one
-- two
-
-1. first
-2. second
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

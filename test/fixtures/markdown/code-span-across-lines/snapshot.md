@@ -12,12 +12,6 @@ Root[0,10]
     children: InlineCode[0,9] value="one two"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-`one two`
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

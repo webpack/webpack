@@ -15,12 +15,6 @@ Root[0,14]
       children[2]: Text[4,6] value="]"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-[\[x\]](/url)
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

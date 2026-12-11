@@ -11,14 +11,6 @@ Root[0,12]
   children: Code[0,12] value="```\n"
 ````
 
-## prints {"mode":"minify"}: code
-
-`````
-````
-```
-````
-`````
-
 ## prints {"mode":"beautify"}: code
 
 `````

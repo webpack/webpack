@@ -15,7 +15,7 @@ Program[0,13] sourceType="module"
         property: Identifier[11,12] name="x"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 delete obj.x;

@@ -18,12 +18,6 @@ Root[0,50]
     children[4]: Text[48,49] value="."
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-See <https://example.com> and <user@example.com>.
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

@@ -13,7 +13,7 @@ Root[0,24]
       children: Text[2,23] value="|a|b|\n|-|-|\n|1|2|"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 > \|a\|b\|
@@ -27,12 +27,4 @@ Root[0,24]
 > | a | b |
 > | --- | --- |
 > | 1 | 2 |
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-> \|a\|b\|
-> \|\-\|\-\|
-> \|1\|2\|
 ```

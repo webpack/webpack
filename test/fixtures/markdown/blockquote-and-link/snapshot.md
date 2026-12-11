@@ -19,14 +19,6 @@ Root[0,75]
       children: Text[59,62] value="alt"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-> A quote with a [link](https://example.com "Example").
-
-![alt](./img.png)
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

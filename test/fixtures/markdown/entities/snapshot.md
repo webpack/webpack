@@ -22,12 +22,6 @@ Root[0,47]
     children[10]: Text[45,46] value="."
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-AT&amp;T and &lt;tag&gt; and &#xFC; and &#35;.
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

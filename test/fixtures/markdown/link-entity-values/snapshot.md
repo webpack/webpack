@@ -16,14 +16,6 @@ Root[0,49]
       children: Text[32,33] value="x"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-[x](a&amp;amp;b "&amp;amp;")
-
-![x](<a b> 'a"b')
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

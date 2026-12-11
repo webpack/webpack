@@ -16,7 +16,7 @@ Root[0,76]
     children: Text[56,75] value="[^1]: Footnote body"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 Here is a footnote[^1].
@@ -39,14 +39,4 @@ Root[0,76]
   children[2]: FootnoteDefinition[56,76] name="1" value="1"
     children: Paragraph[62,76]
       children: Text[62,75] value="Footnote body"
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-Here is a footnote[^1].
-
-Missing stays text[^missing].
-
-[^1]: Footnote body
 ```

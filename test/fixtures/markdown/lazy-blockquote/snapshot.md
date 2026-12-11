@@ -13,13 +13,6 @@ Root[0,10]
       children: Text[2,9] value="foo\nbar"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-> foo
-> bar
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

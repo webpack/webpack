@@ -21,7 +21,7 @@ Root[0,54]
     children: Text[33,53] value="|a|b|\n|:-|:-:|\n|1|2|"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 ~~gone~~
@@ -72,17 +72,4 @@ Root[0,54]
         children: Text[48,53] value="1"
       children[1]: TableCell[48,54]
         children: Text[48,53] value="2"
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-~~gone~~
-
-- [x] done
-- [ ] todo
-
-|a|b|
-|:-|:-:|
-|1|2|
 ```

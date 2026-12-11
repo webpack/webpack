@@ -12,12 +12,6 @@ Root[0,6]
     children: Text[0,5] value="first"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-first
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

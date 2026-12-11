@@ -16,7 +16,7 @@ Root[0,43]
   children[2]: Code[22,43] value="second paragraph\n" indented
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 See[^1]
@@ -38,14 +38,4 @@ Root[0,43]
       children: Text[15,20] value="first"
     children[1]: Paragraph[26,43]
       children: Text[26,42] value="second paragraph"
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-See[^1]
-
-[^1]: first
-
-    second paragraph
 ```

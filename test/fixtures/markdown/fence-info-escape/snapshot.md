@@ -11,14 +11,6 @@ Root[0,22]
   children: Code[0,22] name="foo+bar" value="code\n" lang[4,12]
 ```
 
-## prints {"mode":"minify"}: code
-
-````
-```foo+bar
-code
-```
-````
-
 ## prints {"mode":"beautify"}: code
 
 ````

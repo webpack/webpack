@@ -230,13 +230,17 @@ describe("HTTP documentation links", () => {
 			}
 			response.end();
 		});
-		await new Promise((resolve) =>
-			server.listen(0, "127.0.0.1", () => resolve(undefined))
+		/** @type {Promise<void>} */
+		const listening = new Promise((resolve) =>
+			server.listen(0, "127.0.0.1", () => resolve())
 		);
+		await listening;
 		origin = `http://127.0.0.1:${/** @type {import("net").AddressInfo} */ (server.address()).port}`;
 	});
 	afterAll(async () => {
-		await new Promise((resolve) => server.close(resolve));
+		/** @type {Promise<void>} */
+		const closed = new Promise((resolve) => server.close(() => resolve()));
+		await closed;
 	});
 	beforeEach(() => requests.clear());
 

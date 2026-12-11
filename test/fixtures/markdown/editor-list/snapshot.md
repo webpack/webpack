@@ -14,12 +14,6 @@ Root[0,6]
         children: Text[2,5] value="old"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-- old
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

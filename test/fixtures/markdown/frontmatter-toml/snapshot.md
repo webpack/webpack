@@ -14,7 +14,7 @@ Root[0,30]
     children: Text[24,29] value="After"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 +++
@@ -31,14 +31,4 @@ Root[0,30]
   children[0]: Frontmatter[0,21] name="toml" value="title = \"hi\""
   children[1]: Heading[22,30] value=1
     children: Text[24,29] value="After"
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-+++
-title = "hi"
-+++
-
-# After
 ```

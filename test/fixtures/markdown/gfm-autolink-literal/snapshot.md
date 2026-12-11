@@ -12,7 +12,7 @@ Root[0,54]
     children: Text[0,53] value="See https://example.com and www.example.org for more."
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 See https://example.com and www.example.org for more.
@@ -30,10 +30,4 @@ Root[0,54]
     children[3]: Link[28,43] autolink url="http://www.example.org"
       children: Text[28,43] value="www.example.org"
     children[4]: Text[43,53] value=" for more."
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-See https://example.com and www.example.org for more.
 ```

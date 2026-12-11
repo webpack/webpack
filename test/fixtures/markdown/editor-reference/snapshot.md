@@ -13,14 +13,6 @@ Root[0,21]
   children[1]: Definition[6,21] name="target" value="target" url[16,20]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-body
-
-[target]: /url
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

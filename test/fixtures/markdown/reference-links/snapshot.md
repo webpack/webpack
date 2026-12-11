@@ -26,22 +26,6 @@ Root[0,83]
   children[5]: Definition[69,83] name="e" value="e" url[74,82]
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-[a][b] and [c][] and [d]
-
-![e][b]
-
-[b]: /url "title"
-
-[c]: /c
-
-[d]: /d
-
-[e]: /img.png
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

@@ -16,14 +16,6 @@ Root[0,18]
     children: Text[10,17] value="outside"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-- # Title
-
-outside
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

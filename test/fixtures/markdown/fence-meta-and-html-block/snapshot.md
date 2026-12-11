@@ -12,18 +12,6 @@ Root[0,53]
   children[1]: Html[34,53] value="<div>\nhello\n</div>\n"
 ```
 
-## prints {"mode":"minify"}: code
-
-````
-```js meta here
-const x = 1;
-```
-
-<div>
-hello
-</div>
-````
-
 ## prints {"mode":"beautify"}: code
 
 ````

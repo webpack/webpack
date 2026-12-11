@@ -12,7 +12,7 @@ Root[0,6]
     children: Text[0,5] value="[^1]:"
 ```
 
-## prints {"mode":"minify"}: code
+## prints {"mode":"beautify"}: code
 
 ```
 [^1]:
@@ -23,10 +23,4 @@ Root[0,6]
 ```
 Root[0,6]
   children: FootnoteDefinition[0,6] name="1" value="1"
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-[^1]:
 ```

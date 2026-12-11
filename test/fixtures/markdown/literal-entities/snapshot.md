@@ -24,15 +24,6 @@ Root[0,62]
       children[3]: Text[54,61] value="\nnext"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-&#42;x&#42; &lt;https://example.com&gt;
-
-> &#42;x&#42;
-> next
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

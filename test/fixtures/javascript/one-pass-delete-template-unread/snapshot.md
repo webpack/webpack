@@ -21,3 +21,9 @@ Program[0,14] sourceType="module"
 ```
 delete`x${a}`;
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+delete `x${a}`;
+```

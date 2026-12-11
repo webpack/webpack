@@ -16,16 +16,6 @@ Root[0,26]
     children[2]: Text[20,25] value="break"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-Hello
-world
-
-Hard\
-break
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

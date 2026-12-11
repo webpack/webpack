@@ -14,14 +14,6 @@ Root[0,15]
     children: Text[10,14] value="body"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-# remove
-
-body
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

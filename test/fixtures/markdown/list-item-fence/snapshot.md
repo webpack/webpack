@@ -15,16 +15,6 @@ Root[0,27]
     children: Text[21,26] value="after"
 ```
 
-## prints {"mode":"minify"}: code
-
-````
-- ```js
-  code
-  ```
-
-after
-````
-
 ## prints {"mode":"beautify"}: code
 
 ````

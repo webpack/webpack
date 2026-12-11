@@ -12,12 +12,6 @@ Root[0,10]
     children: Text[0,9] value="unrelated"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-unrelated
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

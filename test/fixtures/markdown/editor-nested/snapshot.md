@@ -12,12 +12,6 @@ Root[0,7]
     children: Text[0,6] value="nested"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-nested
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

@@ -20,14 +20,6 @@ Root[0,47]
       children: Text[43,45] value="em"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-![alt](./img.png "Title")
-
-\*not em\* and _em_
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

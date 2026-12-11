@@ -17,14 +17,6 @@ Root[0,15]
       children[4]: Text[13,14] value="c"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-> a\
-> b\
-> c
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

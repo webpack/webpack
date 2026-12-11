@@ -21,12 +21,6 @@ Root[0,48]
     children[3]: Text[31,47] value=" and foo_bar_baz"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-***foo*** and *bar **baz** qux* and foo_bar_baz
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

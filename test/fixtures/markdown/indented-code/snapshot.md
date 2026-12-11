@@ -11,13 +11,6 @@ Root[0,28]
   children: Code[0,28] value="indented\nstill code\n" indented
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-    indented
-    still code
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

@@ -22,22 +22,6 @@ Root[0,43]
       children: Text[36,42] value="a\nlazy"
 ```
 
-## prints {"mode":"minify"}: code
-
-````
-> # Title
-
-outside
-
-> ```
-> ```
-
-outside
-
-> a
-> lazy
-````
-
 ## prints {"mode":"beautify"}: code
 
 ````

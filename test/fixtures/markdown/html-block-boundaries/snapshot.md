@@ -65,68 +65,6 @@ Root[0,390]
   children[19]: Html[365,390] value="<script>\nrun()\n</script>\n"
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-<a>x</a>
-
-<a title="one > two">x</a>
-
-<a title='one > two'>x</a>
-
-before
-<a title="unfinished
-
-before
-<a>
-after
-
-<a href="one > two">
-raw block
-</a>
-
-<div>x</div>
-
-before
-
-<div>x</div>
-
-before
-<span invalid=>
-after
-
-before
-</span>
-after
-
-- before
-  <span>
-  after
-
-> before
-> <span>
-> after
-
----
-
-> <span>
-
-after
-
----
-
-> before
-> <span>
-> after
-
-before
-<a href=one two>
-
-<script>
-run()
-</script>
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```

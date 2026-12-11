@@ -23,18 +23,6 @@ Root[0,80]
   children[2]: Code[57,80] name="js" value="const x = 1;\n" lang[60,62]
 ```
 
-## prints {"mode":"minify"}: code
-
-````
-# Hello
-
-Paragraph with *em* and **strong** and `code`.
-
-```js
-const x = 1;
-```
-````
-
 ## prints {"mode":"beautify"}: code
 
 ````

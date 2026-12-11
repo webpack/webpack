@@ -16,18 +16,6 @@ Root[0,18]
   children[2]: Code[14,18]
 ```
 
-## prints {"mode":"minify"}: code
-
-````
-- ```
-  ```
-
-outside
-
-```
-```
-````
-
 ## prints {"mode":"beautify"}: code
 
 ````
