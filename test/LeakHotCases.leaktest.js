@@ -11,7 +11,8 @@ const supportsObjectHasOwn = require("./helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("./helpers/supportsOptionalChaining");
 
 /** @import { Compilation, Compiler, Configuration } from ".." */
-/** @typedef {Configuration | ((env: { config: typeof suite }) => Configuration)} HotConfig */
+/** @typedef {{ name: string, target: string | string[] }} Suite */
+/** @typedef {Configuration | ((env: { config: Suite }) => Configuration)} HotConfig */
 
 // Every hot case built through its updates, then closed: each update must free
 // the build before it, and closing must free everything. How to read a failure:
@@ -20,7 +21,11 @@ const supportsOptionalChaining = require("./helpers/supportsOptionalChaining");
 const casesPath = path.join(__dirname, "hotCases");
 const fakeUpdateLoader = path.join(casesPath, "fake-update-loader.js");
 // the hot case runner's node variant, which every case but the universal ones runs under
-const suite = { name: "node", target: "node" };
+/** @type {Suite} */
+const nodeSuite = { name: "node", target: "node" };
+// and its universal variant, for the `universal` cases alone
+/** @type {Suite} */
+const universalSuite = { name: "universal", target: ["web", "node"] };
 
 // Cases matching `LEAK_CASES` (`category/name`), to check a few by hand.
 const filter = process.env.LEAK_CASES
@@ -78,9 +83,10 @@ const closeOrFail = (compiler) =>
  * @param {string} testDirectory the case
  * @param {string} outputDirectory where it emits
  * @param {string} name `category/name`, for its heap snapshot
+ * @param {Suite} suite the hot case runner's variant the case runs under
  * @returns {Promise<{ heldPrevious: number, all: WeakRef<Compiler | Compilation>[] }>} how many earlier builds' compilations the open compiler kept after the last update, and everything the builds made
  */
-const buildUpdates = async (testDirectory, outputDirectory, name) => {
+const buildUpdates = async (testDirectory, outputDirectory, name, suite) => {
 	const webpack = require("..");
 
 	const configPath = path.join(testDirectory, "webpack.config.js");
@@ -102,6 +108,13 @@ const buildUpdates = async (testDirectory, outputDirectory, name) => {
 	if (!options.context) options.context = testDirectory;
 	if (!options.entry) options.entry = "./index.js";
 	if (!options.output) options.output = {};
+	if (suite === universalSuite) {
+		// a universal target runs one ECMAScript module bundle in node and web
+		if (options.output.module === undefined) options.output.module = true;
+		if (options.output.chunkFormat === undefined) {
+			options.output.chunkFormat = "module";
+		}
+	}
 	if (!options.output.environment) options.output.environment = {};
 	if (
 		options.output.environment.optionalChaining === undefined &&
@@ -178,16 +191,18 @@ const buildUpdates = async (testDirectory, outputDirectory, name) => {
 /**
  * @param {string} testDirectory the case
  * @param {string} name `category/name`
+ * @param {Suite} suite the hot case runner's variant the case runs under
  * @returns {Promise<{ heldPrevious: number, alive: number }>} how many earlier builds' compilations an update kept, and how many compilers and compilations outlived closing
  */
-const leaked = async (testDirectory, name) => {
+const leaked = async (testDirectory, name, suite) => {
 	const outputDirectory = path.join(__dirname, "js", "LeakHotCases", name);
 	rimraf.sync(outputDirectory);
 	fs.mkdirSync(outputDirectory, { recursive: true });
 	const { heldPrevious, all } = await buildUpdates(
 		testDirectory,
 		outputDirectory,
-		name
+		name,
+		suite
 	);
 	const alive = await collect(all);
 	if (alive > 0) snapshot("LeakHotCases", name);
@@ -204,9 +219,9 @@ describe("LeakHotCases", () => {
 	}
 	for (const category of fs.readdirSync(casesPath).sort()) {
 		const categoryDirectory = path.join(casesPath, category);
-		// the universal cases run under a target of their own
-		if (category === "universal") continue;
 		if (!fs.statSync(categoryDirectory).isDirectory()) continue;
+		// the universal cases run under a target of their own
+		const suite = category === "universal" ? universalSuite : nodeSuite;
 
 		describe(category, () => {
 			for (const testName of fs.readdirSync(categoryDirectory).sort()) {
@@ -228,7 +243,7 @@ describe("LeakHotCases", () => {
 						? `${testName} frees every build but the last, then everything`
 						: `${testName} leaks: ${known}`,
 					async () => {
-						expect(await leaked(testDirectory, name)).toEqual({
+						expect(await leaked(testDirectory, name, suite)).toEqual({
 							heldPrevious: 0,
 							alive: 0
 						});

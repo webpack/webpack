@@ -745,6 +745,71 @@ describe("Compiler", () => {
 		});
 	});
 
+	it("should keep a newer run running when the callback of a failed run throws", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: testDirectory,
+			mode: "production",
+			entry: "./fixtures/a",
+			output: {
+				path: "/directory",
+				filename: "bundle.js"
+			}
+		});
+		compiler.outputFileSystem = asOutputFileSystem();
+		let fails = true;
+		compiler.hooks.beforeRun.tapAsync("FailOnce", (_compiler, callback) => {
+			if (fails) {
+				fails = false;
+				return callback(new Error("failed before the run"));
+			}
+			callback();
+		});
+		expect(() =>
+			/** @type {Compiler} */ (compiler).run(() => {
+				/** @type {Compiler} */ (compiler).run((err) => {
+					if (err) return done(err);
+					done();
+				});
+				throw new Error("thrown from the callback");
+			})
+		).toThrow("thrown from the callback");
+		expect(/** @type {Compiler} */ (compiler).running).toBe(true);
+	});
+
+	it("should run again after the cache throws while a failed run goes idle", (done) => {
+		const webpack = require("../..");
+
+		compiler = webpack({
+			context: testDirectory,
+			mode: "production",
+			entry: "./fixtures/a",
+			output: {
+				path: "/directory",
+				filename: "bundle.js"
+			}
+		});
+		compiler.outputFileSystem = asOutputFileSystem();
+		let fails = true;
+		compiler.hooks.beforeRun.tapAsync("FailOnce", (_compiler, callback) => {
+			callback(fails ? new Error("failed before the run") : null);
+		});
+		compiler.cache.hooks.beginIdle.tap("ThrowOnce", () => {
+			if (fails) throw new Error("thrown going idle");
+		});
+		expect(() =>
+			/** @type {Compiler} */ (compiler).run(() => {
+				done(new Error("the run that threw must not call back"));
+			})
+		).toThrow("thrown going idle");
+		fails = false;
+		/** @type {Compiler} */ (compiler).run((err) => {
+			if (err) return done(err);
+			done();
+		});
+	});
+
 	it("should set idle state once when run finishes", (done) => {
 		const webpack = require("../..");
 
