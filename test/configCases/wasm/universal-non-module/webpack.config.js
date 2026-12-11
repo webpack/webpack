@@ -38,7 +38,11 @@ module.exports = [
 	{
 		...common,
 		name: "module-filename-function",
-		output: { ...common.output, filename: () => "[name].mjs" }
+		output: {
+			...common.output,
+			filename: (pathData) =>
+				`${/** @type {string} */ (pathData.hash).slice(0, 8)}.mjs`
+		}
 	},
 	{
 		...common,
