@@ -314,6 +314,38 @@ describe("loaderRemote", () => {
 		expect(remote.module.test.source).toBe("a");
 	});
 
+	it("sends a small Buffer without the pool it shares", () => {
+		const compilation = {
+			/**
+			 * @param {Buffer} content the content
+			 * @returns {boolean} whether it arrived as a Buffer
+			 */
+			emit(content) {
+				return Buffer.isBuffer(content);
+			}
+		};
+		const { remote, ops } = connect({ module: {}, compilation, compiler: {} });
+		/**
+		 * @param {Buffer} content what the thread emits
+		 * @returns {Uint8Array} the bytes put on the wire
+		 */
+		const send = (content) => {
+			expect(remote.compilation.emit(content)).toBe(true);
+			const op = ops[ops.length - 1];
+			if (op[0] !== "apply") throw new Error("expected a call");
+			const wire = op[3][0];
+			expect(wire[0]).toBe("B");
+			return /** @type {Uint8Array} */ (wire[1]);
+		};
+		const pooled = Buffer.from("abc");
+		const own = Buffer.alloc(3);
+
+		expect(pooled.buffer.byteLength).toBeGreaterThan(3);
+		// a structured clone copies the whole ArrayBuffer, so only the bytes go
+		expect(send(pooled).buffer.byteLength).toBe(3);
+		expect(send(own)).toBe(own);
+	});
+
 	it("rethrows a main-thread error on the thread", () => {
 		const module = {
 			get broken() {
