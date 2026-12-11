@@ -5256,8 +5256,22 @@ const compile = async (
 							type: "void"
 						};
 					}
-					if (site.type(callee) === NodeType.Identifier) {
-						const name = site.name(callee);
+					// A namespace's function, `modes.initial(t)`, is called by its name.
+					const namespaced =
+						site.type(callee) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, callee) &&
+						site.type(site.field(0, Field.object, callee)) ===
+							NodeType.Identifier &&
+						!lookupLocal(site.name(site.field(0, Field.object, callee)))
+							? `${site.name(site.field(0, Field.object, callee))}.${site.name(
+									site.field(0, Field.property, callee)
+								)}`
+							: null;
+					if (
+						site.type(callee) === NodeType.Identifier ||
+						(namespaced !== null && functions.has(namespaced))
+					) {
+						const name = namespaced === null ? site.name(callee) : namespaced;
 						const named = lookupLocal(name) ? lookup(name, callee) : null;
 						if (named !== null && named.closure !== undefined) {
 							return lowerClosureCall(named, args, node);
@@ -9644,7 +9658,28 @@ const compile = async (
 					// The tables are owned and writable while top-level code runs, then kept for good.
 					for (const statement of statementsOf(site)) {
 						if (!topLevel.has(statement)) continue;
-						lowerStatement(statement);
+						const declarator =
+							site.type(statement) === NodeType.VariableDeclaration
+								? site.field(0, Field.declarations, statement)
+								: 0;
+						const id =
+							declarator === 0 ? 0 : site.field(0, Field.id, declarator);
+						const table =
+							id !== 0 &&
+							site.type(id) === NodeType.Identifier &&
+							statics.has(site.name(id))
+								? site.name(id)
+								: null;
+						try {
+							lowerStatement(statement);
+						} catch (err) {
+							if (!(err instanceof Refusal) || table === null) throw err;
+							// A table its start cannot build is left out: code reading it refuses.
+							unreadable.set(table, err.message);
+							statics.delete(table);
+							globals.delete(table);
+							continue;
+						}
 						flushTemps();
 						for (const tableName of statics.keys()) {
 							const table = scopes[0].get(tableName);
@@ -10010,6 +10045,33 @@ const compile = async (
 									addState(site, statement);
 									continue;
 								}
+								// `modes.initial = (t) => {…}`: a function of a namespace.
+								const expression =
+									site.type(statement) === NodeType.ExpressionStatement
+										? site.field(0, Field.expression, statement)
+										: 0;
+								const left =
+									expression !== 0 &&
+									site.type(expression) === NodeType.AssignmentExpression
+										? site.field(0, Field.left, expression)
+										: 0;
+								const namespaced =
+									left !== 0 &&
+									site.type(left) === NodeType.MemberExpression &&
+									!site.flag(Flag.computed, left) &&
+									site.type(site.field(0, Field.object, left)) ===
+										NodeType.Identifier
+										? `${site.name(site.field(0, Field.object, left))}.${site.name(
+												site.field(0, Field.property, left)
+											)}`
+										: "";
+								if (facts.signatures.has(namespaced)) {
+									functions.set(
+										namespaced,
+										site.field(0, Field.right, expression)
+									);
+									continue;
+								}
 								const entries = exportsOf(site, statement);
 								if (entries !== null) {
 									exported.push(...entries);
@@ -10018,6 +10080,23 @@ const compile = async (
 								} else {
 									throw notSupportedAt(site, statement);
 								}
+							} catch (err) {
+								if (!(err instanceof Refusal)) throw err;
+								refused.push(err);
+							}
+						}
+						// The tables and the code between declarations, run once when the program starts;
+						// lowered first, so a function reading a table left out refuses.
+						if (topLevel.size > 0) {
+							try {
+								lowerFunction(
+									site,
+									site.node,
+									"ironclad.start",
+									functions,
+									null
+								);
+								starts.push(`${prefix}ironclad.start`);
 							} catch (err) {
 								if (!(err instanceof Refusal)) throw err;
 								refused.push(err);
@@ -10132,22 +10211,6 @@ const compile = async (
 							stubs.set(prefix + name, { file, found: stubbed });
 							stubbed.push(...found);
 						}
-						// The tables and the code between declarations, run once when the program starts.
-						if (topLevel.size > 0) {
-							try {
-								lowerFunction(
-									site,
-									site.node,
-									"ironclad.start",
-									functions,
-									null
-								);
-								starts.push(`${prefix}ironclad.start`);
-							} catch (err) {
-								if (!(err instanceof Refusal)) throw err;
-								refused.push(err);
-							}
-						}
 						// A runtime file's exports are reached through its prefixed names.
 						for (const [exportName, functionName, start] of prefix === ""
 							? exported
@@ -10184,6 +10247,11 @@ const compile = async (
 							// A module-level constant is exported as an immutable global.
 							if (globals.has(functionName) && !functions.has(functionName)) {
 								module.addGlobalExport(prefix + functionName, exportName);
+								continue;
+							}
+							const why = unreadable.get(functionName);
+							if (why !== undefined) {
+								refused.push(new Refusal(`\`${functionName}\`: ${why}`, start));
 								continue;
 							}
 							const left = unsigned.get(functionName);
