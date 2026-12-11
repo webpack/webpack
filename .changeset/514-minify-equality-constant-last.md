@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Minify an equality's constant last, `x===null` for `null===x`.
+Minify equalities with the constant last, and fold more conditionals and `if`s.
