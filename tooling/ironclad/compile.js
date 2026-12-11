@@ -4524,7 +4524,9 @@ const compile = async (
 						const replacement = args[1];
 						if (
 							site.type(replacement) === NodeType.ArrowFunctionExpression ||
-							site.type(replacement) === NodeType.FunctionExpression
+							site.type(replacement) === NodeType.FunctionExpression ||
+							(site.type(replacement) === NodeType.Identifier &&
+								typeAt(replacement) !== "string")
 						) {
 							const text = addLocal(binaryen.i32);
 							const replacer = addLocal(binaryen.i64);
@@ -7368,23 +7370,50 @@ const compile = async (
 
 				/**
 				 * `text.replace(regexp, (match, ...groups) => …)`: the callback lifted,
-				 * reached through a function `regexps.js` calls with the text and the
-				 * match's slots, which gives it each part's text.
+				 * or a closure or top-level function named, reached through a function
+				 * `regexps.js` calls with the text and the match's slots.
 				 * @param {number} fn the callback
 				 * @param {string} source the regular expression's pattern
 				 * @returns {ExpressionRef} the function value `regexpReplaceWith` takes
 				 */
 				const replacerOf = (fn, source) => {
-					const lifted = lowerClosure(0, fn);
-					const count = lifted.signature.parameters.length;
+					/** @type {LiftedClosure | null} */
+					let lifted = null;
+					let functionName = "";
+					if (site.type(fn) === NodeType.Identifier) {
+						const binding = lookupLocal(site.name(fn))
+							? lookup(site.name(fn), fn)
+							: null;
+						if (binding === null) functionName = site.name(fn);
+						else if (binding.closure !== undefined) lifted = binding.closure;
+					} else {
+						lifted = lowerClosure(0, fn);
+					}
+					if (lifted === null && functionName === "") {
+						throw new Refusal(
+							"a function replacing is written in place, a closure or a function's name yet, not a function value",
+							site.start(fn)
+						);
+					}
+					const signature =
+						lifted === null
+							? /** @type {Signature} */ (facts.signatures.get(functionName))
+							: lifted.signature;
+					const count = signature.parameters.length;
 					if (count > 1 + groupCount(source)) {
 						throw new Refusal(
 							"a function replacing reads the match and its groups only, not the offset or text yet",
 							site.start(fn)
 						);
 					}
-					useReads(lifted, fn);
-					const adapter = `${prefix}${lifted.name}~replace`;
+					if (lifted !== null) useReads(lifted, fn);
+					const adapter = `${prefix}${lifted === null ? functionName : lifted.name}~replace`;
+					const frame =
+						lifted === null ? module.i32.const(0) : framePointer(lifted.level);
+					if (trampolines.has(adapter)) {
+						return packFunction(tableIndexOf(adapter), frame);
+					}
+					trampolines.add(adapter);
 					const text = () => module.local.get(1, binaryen.i32);
 					const slot = (/** @type {number} */ index) =>
 						module.i32.load(
@@ -7398,19 +7427,22 @@ const compile = async (
 					const parts = [];
 					for (let i = 0; i < count; i++) {
 						const local = 3 + i;
-						// A group that did not take part stops the program, where JavaScript gives `undefined`.
+						const slice = stringCall("stringSlice", [
+							text(),
+							slot(i * 2),
+							slot(i * 2 + 1)
+						]);
+						// A group taking no part gives `undefined` where one may be, else stops the program.
 						code.push(
-							module.if(
-								module.i32.lt_s(slot(i * 2), module.i32.const(0)),
-								module.unreachable()
-							),
 							module.local.set(
 								local,
-								stringCall("stringSlice", [
-									text(),
-									slot(i * 2),
-									slot(i * 2 + 1)
-								])
+								module.if(
+									module.i32.lt_s(slot(i * 2), module.i32.const(0)),
+									signature.parameters[i] === "string | undefined"
+										? module.i32.const(0)
+										: module.unreachable(),
+									slice
+								)
 							)
 						);
 						parts.push(module.local.get(local, binaryen.i32));
@@ -7419,7 +7451,13 @@ const compile = async (
 					code.push(
 						module.local.set(
 							result,
-							callFromFrame(lifted, module.local.get(0, binaryen.i32), parts)
+							lifted === null
+								? module.call(prefix + functionName, parts, binaryen.i32)
+								: callFromFrame(
+										lifted,
+										module.local.get(0, binaryen.i32),
+										parts
+									)
 						),
 						...parts.map((part) => stringCall("stringRelease", [part])),
 						module.local.get(result, binaryen.i32)
@@ -7431,10 +7469,7 @@ const compile = async (
 						Array.from({ length: count + 1 }, () => binaryen.i32),
 						module.block(null, code, binaryen.i32)
 					);
-					return packFunction(
-						tableIndexOf(adapter),
-						framePointer(lifted.level)
-					);
+					return packFunction(tableIndexOf(adapter), frame);
 				};
 
 				/**
