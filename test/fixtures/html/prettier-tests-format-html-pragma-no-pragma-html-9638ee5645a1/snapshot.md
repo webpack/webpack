@@ -7,7 +7,7 @@ text[0,2] comment[2,24|6,21|2,6]<!-- text[24,25] doctype[25,40|35,39|-1,-1|-1,-1
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,68]
   childNodes[0]: Comment[2,24] value=" @not-a-pragma "
   childNodes[1]: Doctype[25,40] name="html"
   childNodes[2]: Element[41,68] name="html" name[42,46] content[47,68] startTag[41,47]

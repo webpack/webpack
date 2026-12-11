@@ -36652,11 +36652,14 @@ declare abstract class SourceProcessor<
 	process(
 		input: string,
 		options: TProcessOptions &
-			RunState<TState> & { mode: "copy" } & { source: string; content?: string }
+			RunState<TState> & { mode: "copy"; tree?: false } & {
+				source: string;
+				content?: string;
+			}
 	): { code: string; map: SourceMap };
 	process(
 		input: string,
-		options: TProcessOptions & RunState<TState> & { mode: "copy" }
+		options: TProcessOptions & RunState<TState> & { mode: "copy"; tree?: false }
 	): { code: string; map: undefined };
 	process(
 		input: string | KeptTree,
@@ -38729,6 +38732,7 @@ declare class TextEdits {
 	constructor();
 	ranges: number[];
 	texts: string[];
+	pending: number[];
 
 	/**
 	 * Applies the edits to the input: unedited text is copied as written, and
@@ -38749,6 +38753,29 @@ declare class TextEdits {
 		end: number,
 		text: string
 	): void;
+
+	/**
+	 * Refuses a tree edit in a copy run, which keeps the tree as parsed so each
+	 * node's range still names its text in the input.
+	 */
+	static refuseTreeEdit(language: string, member: string): void;
+
+	/**
+	 * Records an edit on a node a streamed walk has entered but not yet closed,
+	 * so its end is unknown until {@link TextEdits.settle} gives it.
+	 */
+	static recordOpen(
+		language: string,
+		member: string,
+		ordinal: number,
+		start: number,
+		text: string
+	): void;
+
+	/**
+	 * Gives a node that just closed its end, for the edits that waited on it.
+	 */
+	static settle(ordinal: number, end: number): void;
 }
 
 /**

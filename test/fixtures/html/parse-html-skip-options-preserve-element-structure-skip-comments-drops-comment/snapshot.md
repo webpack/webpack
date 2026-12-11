@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] comment[15,25|19,22|15,19]<!-- open[25,28|26,27]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,32]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Comment[15,25] value=" c "
   childNodes[2]: Element[0,0] name="html"
@@ -31,7 +31,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,32]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -42,7 +42,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,32]
   childNodes[0]: Comment[15,25] value=" c "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

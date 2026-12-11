@@ -7,7 +7,7 @@ comment[0,20|4,17|0,4]<!-- text[20,22] open[22,40|23,26] text[40,58] close[58,64
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,65]
   childNodes[0]: Comment[0,20] value=" @noprettier "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

@@ -7,7 +7,7 @@ open[0,6|1,5] comment[6,17|10,14|6,10]<!-- close[17,24|19,23] end=24
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,24]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

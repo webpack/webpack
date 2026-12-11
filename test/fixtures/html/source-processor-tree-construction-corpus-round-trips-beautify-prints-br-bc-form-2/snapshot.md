@@ -7,7 +7,7 @@ open[0,4|1,3] text[4,6] open[6,12|7,11] text[12,13] open[13,18|14,17] text[18,19
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,34]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -26,10 +26,16 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<br>BC<form>D<div>E</div></form>FG
+```
+
 ## parses {"options":{"fragmentContext":"template","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,34]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,4] name="br" selfClosing name[1,3] content[4,4] startTag[0,4]
     childNodes[1]: Text[4,6] value="BC"
@@ -38,10 +44,4 @@ Document[0,0]
       childNodes[1]: Element[13,25] name="div" name[14,17] content[18,19] startTag[13,18] endTag[19,25]
         childNodes: Text[18,19] value="E"
     childNodes[3]: Text[32,34] value="FG"
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-<br>BC<form>D<div>E</div></form>FG
 ```

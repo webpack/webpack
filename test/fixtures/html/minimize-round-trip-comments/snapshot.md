@@ -7,7 +7,7 @@ comment[0,35|4,32|0,4]<!-- comment[35,51|39,48|35,39]<!-- open[51,54|52,53] text
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,63]
   childNodes[0]: Comment[0,35] value="[if IE]><p>kept</p><![endif]"
   childNodes[1]: Comment[35,51] value=" dropped "
   childNodes[2]: Element[0,0] name="html"

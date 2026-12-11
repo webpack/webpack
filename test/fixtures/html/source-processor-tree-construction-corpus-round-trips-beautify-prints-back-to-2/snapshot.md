@@ -7,7 +7,7 @@ warning[2,3]:invalid-first-character-of-processing-instruction-target comment[0,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,3]
   childNodes[0]: Comment[0,3] value="?#"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

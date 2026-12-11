@@ -7,7 +7,7 @@ text[0,13] end=13
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,13]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -20,14 +20,14 @@ Document[0,0]
 warning[0,13]:expected-doctype-but-got-chars
 ```
 
-## parses {"entry":"parseSrcset"}: answer
-
-```
-[["a.png",0,5]]
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 a.png 480w 2h
+```
+
+## parses {"entry":"parseSrcset"}: answer
+
+```
+[["a.png",0,5]]
 ```

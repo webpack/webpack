@@ -10,12 +10,12 @@ n[599999,600002|600000,600001] open[600002,600005|600003,600004] text[600005,600
 ## parses: tree
 
 ```
-length 13626361, sha256 960ee7026dde55e9
-Document[0,0]
+length 13626366, sha256 1e601bf13de7aaf7
+Document[0,600020]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[0,600020] name="div" name[1,4] co
+      childNodes: Element[0,600020] name="div" name[1,
 …
 14]
           childNodes: Element[600002,600010] name="b" name[600003,600004] content[600005,600006] startTag[600002,600005] endTag[600006,600010]

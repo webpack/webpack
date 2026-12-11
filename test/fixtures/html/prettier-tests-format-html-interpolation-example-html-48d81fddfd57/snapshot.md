@@ -7,7 +7,7 @@ comment[0,62|4,59|0,4]<!-- open[62,67|63,66] text[67,543] close[543,549|545,548]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,550]
   childNodes[0]: Comment[0,62] value="interpolations in html should be treated as normal text"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

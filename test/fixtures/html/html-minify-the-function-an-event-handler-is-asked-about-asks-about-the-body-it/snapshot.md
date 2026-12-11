@@ -7,7 +7,7 @@ attr[3,10|12,22|11,12|22,23]" open[0,24|1,2] text[24,25] close[25,29|27,28] end=
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,29]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,6 +34,12 @@ warning[0,24]:expected-doctype-but-got-start-tag
 <p onclick="  f( 1 )  ">x
 ```
 
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p onclick="  f( 1 )  ">x
+```
+
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -44,10 +50,4 @@ javascript/event-handler:"  f( 1 )  "
 
 ```
 <p onclick=f(1)>x
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p onclick="  f( 1 )  ">x
 ```

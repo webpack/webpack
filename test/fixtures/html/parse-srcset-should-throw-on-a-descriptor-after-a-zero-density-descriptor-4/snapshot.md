@@ -7,7 +7,7 @@ text[0,11] end=11
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -20,14 +20,14 @@ Document[0,0]
 warning[0,11]:expected-doctype-but-got-chars
 ```
 
-## parses {"entry":"parseSrcset"}: answer
-
-```
-throws: Invalid srcset descriptor found in 'a.png 0x 1h' at '1h'
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 a.png 0x 1h
+```
+
+## parses {"entry":"parseSrcset"}: answer
+
+```
+throws: Invalid srcset descriptor found in 'a.png 0x 1h' at '1h'
 ```

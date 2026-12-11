@@ -7,7 +7,7 @@ open[0,6|1,5] warning[9,10]:invalid-processing-instruction-target comment[6,11|7
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,24]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,24] name="body" name[1,5] content[6,24] startTag[0,6]

@@ -7,7 +7,7 @@ open[0,5|1,4] attr[11,16|18,79|17,18|79,80]" open[5,82|6,10|80,81]/ close[82,88|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,88]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

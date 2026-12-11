@@ -7,7 +7,7 @@ open[0,6|1,5] close[6,13|8,12] close[13,20|15,19] end=20
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,20]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,20] name="body" name[1,5] content[6,20] startTag[0,6]
@@ -19,14 +19,14 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag
 ```
 
-## parses {"options":{"fragmentContext":"html"}}: errors
-
-```
-warning[13,20]:unexpected-end-tag-after-body-innerhtml
-```
-
 ## prints {"mode":"beautify"}: code
 
 ```
 <body></body></html>
+```
+
+## parses {"options":{"fragmentContext":"html"}}: errors
+
+```
+warning[13,20]:unexpected-end-tag-after-body-innerhtml
 ```

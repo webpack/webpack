@@ -7,7 +7,7 @@ open[0,7|1,6] open[7,13|8,12] open[13,19|14,18] end=19
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,19]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -21,10 +21,16 @@ Document[0,0]
 warning[0,7]:expected-doctype-but-got-start-tag warning[7,13]:unexpected-form-in-table warning[13,19]:unexpected-form-in-table warning[19,19]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<table><form></form></table>
+```
+
 ## parses {"options":{"fragmentContext":"template"}}: tree
 
 ```
-Document[0,0]
+Document[0,19]
   childNodes: Element[0,0] name="html"
     childNodes: Element[0,19] name="table" name[1,6] content[7,19] startTag[0,7]
       childNodes[0]: Element[7,13] name="form" name[8,12] content[13,13] startTag[7,13]
@@ -35,10 +41,4 @@ Document[0,0]
 
 ```
 warning[7,13]:unexpected-form-in-table warning[13,19]:unexpected-form-in-table
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-<table><form></form></table>
 ```

@@ -7,7 +7,7 @@ warning[3,4]:invalid-first-character-of-tag-name text[0,1] comment[1,8|3,7|1,3]<
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,9]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

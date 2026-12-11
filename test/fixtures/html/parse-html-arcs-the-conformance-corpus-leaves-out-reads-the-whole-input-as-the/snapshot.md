@@ -7,7 +7,7 @@ warning[1,2]:unexpected-null-character text[0,2] close[2,13|4,12] warning[13,14]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,22]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -37,7 +37,7 @@ a<b>&</b>
 ## parses {"options":{"fragmentContext":"textarea"}}: tree
 
 ```
-Document[0,0]
+Document[0,22]
   childNodes: Element[0,0] name="html"
     childNodes: Text[0,22] value="a�</textarea>�<b>&"
 ```

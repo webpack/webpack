@@ -2901,7 +2901,7 @@ Specify the line length that the printer will wrap on.
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`80\` | \`\-\-print\-width \<int\>\` | \`printWidth\: \<int\>\` |
+| `80` | `--print-width <int>` | `printWidth: <int>` |
 
 ### Tab Width
 
@@ -2909,7 +2909,7 @@ Specify the number of spaces per indentation-level.
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`2\` | \`\-\-tab\-width \<int\>\` | \`tabWidth\: \<int\>\` |
+| `2` | `--tab-width <int>` | `tabWidth: <int>` |
 
 ### Tabs
 
@@ -2917,7 +2917,7 @@ Indent lines with tabs instead of spaces
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`false\` | \`\-\-use\-tabs\` | \`useTabs\: \<bool\>\` |
+| `false` | `--use-tabs` | `useTabs: <bool>` |
 
 ### Semicolons
 
@@ -2930,7 +2930,7 @@ Valid options:
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`true\` | \`\-\-no\-semi\` | \`semi\: \<bool\>\` |
+| `true` | `--no-semi` | `semi: <bool>` |
 
 ### Quotes
 
@@ -2943,7 +2943,7 @@ Notes:
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`false\` | \`\-\-single\-quote\` | \`singleQuote\: \<bool\>\` |
+| `false` | `--single-quote` | `singleQuote: <bool>` |
 
 ### Trailing Commas
 
@@ -2958,7 +2958,7 @@ Valid options:
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`\"none\"\` | \<code\>\-\-trailing\-comma \<none\|es5\|all\>\<\/code\> | \<code\>trailingComma\: \"\<none\|es5\|all\>\"\<\/code\> |
+| `"none"` | <code>--trailing-comma <none&#124;es5&#124;all></code> | <code>trailingComma: "<none&#124;es5&#124;all>"</code> |
 
 ### Bracket Spacing
 
@@ -2971,7 +2971,7 @@ Valid options:
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`true\` | \`\-\-no\-bracket\-spacing\` | \`bracketSpacing\: \<bool\>\` |
+| `true` | `--no-bracket-spacing` | `bracketSpacing: <bool>` |
 
 ### JSX Brackets
 
@@ -2979,7 +2979,7 @@ Put the `>` of a multi-line JSX element at the end of the last line instead of b
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`false\` | \`\-\-jsx\-bracket\-same\-line\` | \`jsxBracketSameLine\: \<bool\>\` |
+| `false` | `--jsx-bracket-same-line` | `jsxBracketSameLine: <bool>` |
 
 ### Range
 
@@ -2992,8 +2992,8 @@ These two options can be used to format code starting and ending at a given char
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`0\` | \`\-\-range\-start \<int\>\` | \`rangeStart\: \<int\>\` |
-| \`Infinity\` | \`\-\-range\-end \<int\>\` | \`rangeEnd\: \<int\>\` |
+| `0` | `--range-start <int>` | `rangeStart: <int>` |
+| `Infinity` | `--range-end <int>` | `rangeEnd: <int>` |
 
 ### Parser
 
@@ -3014,7 +3014,7 @@ Built-in parsers:
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`babylon\` | \`\-\-parser \<string\>\`\<br \/\>\`\-\-parser \.\/my\-parser\` | \`parser\: \"\<string\>\"\`\<br \/\>\`parser\: require\(\"\.\/my\-parser\"\)\` |
+| `babylon` | `--parser <string>`<br />`--parser ./my-parser` | `parser: "<string>"`<br />`parser: require("./my-parser")` |
 
 ### Filepath
 
@@ -3028,7 +3028,7 @@ cat foo | prettier --stdin-filepath foo.css
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| None | \`\-\-stdin\-filepath \<string\>\` | \`filepath\: \"\<string\>\"\` |
+| None | `--stdin-filepath <string>` | `filepath: "<string>"` |
 
 ### Require pragma
 
@@ -3053,7 +3053,7 @@ or
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`false\` | \`\-\-require\-pragma\` | \`requirePragma\: \<bool\>\` |
+| `false` | `--require-pragma` | `requirePragma: <bool>` |
 
 ## Configuration File
 
@@ -3825,7 +3825,7 @@ Specify the line length that the printer will wrap on.
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`80\` | \`\-\-print\-width \<int\>\` | \`printWidth\: \<int\>\` |
+| `80` | `--print-width <int>` | `printWidth: <int>` |
 
 ### Tab Width
 
@@ -3833,7 +3833,7 @@ Specify the number of spaces per indentation-level.
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`2\` | \`\-\-tab\-width \<int\>\` | \`tabWidth\: \<int\>\` |
+| `2` | `--tab-width <int>` | `tabWidth: <int>` |
 
 ### Tabs
 
@@ -3841,7 +3841,7 @@ Indent lines with tabs instead of spaces
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`false\` | \`\-\-use\-tabs\` | \`useTabs\: \<bool\>\` |
+| `false` | `--use-tabs` | `useTabs: <bool>` |
 
 ### Semicolons
 
@@ -3854,7 +3854,7 @@ Valid options:
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`true\` | \`\-\-no\-semi\` | \`semi\: \<bool\>\` |
+| `true` | `--no-semi` | `semi: <bool>` |
 
 ### Quotes
 
@@ -3867,7 +3867,7 @@ Notes:
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`false\` | \`\-\-single\-quote\` | \`singleQuote\: \<bool\>\` |
+| `false` | `--single-quote` | `singleQuote: <bool>` |
 
 ### Trailing Commas
 
@@ -3882,7 +3882,7 @@ Valid options:
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`\"none\"\` | \<code\>\-\-trailing\-comma \<none\|es5\|all\>\<\/code\> | \<code\>trailingComma\: \"\<none\|es5\|all\>\"\<\/code\> |
+| `"none"` | <code>--trailing-comma <none&#124;es5&#124;all></code> | <code>trailingComma: "<none&#124;es5&#124;all>"</code> |
 
 ### Bracket Spacing
 
@@ -3895,7 +3895,7 @@ Valid options:
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`true\` | \`\-\-no\-bracket\-spacing\` | \`bracketSpacing\: \<bool\>\` |
+| `true` | `--no-bracket-spacing` | `bracketSpacing: <bool>` |
 
 ### JSX Brackets
 
@@ -3903,7 +3903,7 @@ Put the `>` of a multi-line JSX element at the end of the last line instead of b
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`false\` | \`\-\-jsx\-bracket\-same\-line\` | \`jsxBracketSameLine\: \<bool\>\` |
+| `false` | `--jsx-bracket-same-line` | `jsxBracketSameLine: <bool>` |
 
 ### Range
 
@@ -3916,8 +3916,8 @@ These two options can be used to format code starting and ending at a given char
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`0\` | \`\-\-range\-start \<int\>\` | \`rangeStart\: \<int\>\` |
-| \`Infinity\` | \`\-\-range\-end \<int\>\` | \`rangeEnd\: \<int\>\` |
+| `0` | `--range-start <int>` | `rangeStart: <int>` |
+| `Infinity` | `--range-end <int>` | `rangeEnd: <int>` |
 
 ### Parser
 
@@ -3938,7 +3938,7 @@ Built-in parsers:
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`babylon\` | \`\-\-parser \<string\>\`\<br \/\>\`\-\-parser \.\/my\-parser\` | \`parser\: \"\<string\>\"\`\<br \/\>\`parser\: require\(\"\.\/my\-parser\"\)\` |
+| `babylon` | `--parser <string>`<br />`--parser ./my-parser` | `parser: "<string>"`<br />`parser: require("./my-parser")` |
 
 ### Filepath
 
@@ -3952,7 +3952,7 @@ cat foo | prettier --stdin-filepath foo.css
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| None | \`\-\-stdin\-filepath \<string\>\` | \`filepath\: \"\<string\>\"\` |
+| None | `--stdin-filepath <string>` | `filepath: "<string>"` |
 
 ### Require pragma
 
@@ -3977,7 +3977,7 @@ or
 
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`false\` | \`\-\-require\-pragma\` | \`requirePragma\: \<bool\>\` |
+| `false` | `--require-pragma` | `requirePragma: <bool>` |
 
 ## Configuration File
 

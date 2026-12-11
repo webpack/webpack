@@ -7,7 +7,7 @@ open[0,7|1,6] text[7,25] close[25,33|27,32] attr[41,45|47,63|46,47|63,64]" open[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,85]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,33] name="style" name[1,6] content[7,25] startTag[0,7] endTag[25,33]
@@ -42,14 +42,14 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>.A { COLOR : RED }</style><script type=application/json>{ "A" : 1 }</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/embedded-stylesheet:".a { color : red }" json:"{ \"a\" : 1 }"
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 <style>.a { color : red }</style><script type=application/json>{ "a" : 1 }</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css/embedded-stylesheet:".a { color : red }" json:"{ \"a\" : 1 }"
 ```

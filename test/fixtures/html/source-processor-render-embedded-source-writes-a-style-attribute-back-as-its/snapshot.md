@@ -7,7 +7,7 @@ attr[3,8|10,27|9,10|27,28]" open[0,29|1,2] text[29,30] close[30,34|32,33] end=34
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,34]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -40,6 +40,12 @@ warning[0,29]:expected-doctype-but-got-start-tag
 <p style=color:red>x
 ```
 
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p style="  color : red ;  ">x
+```
+
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -56,10 +62,4 @@ css/block-contents:"  color : red ;  "
 
 ```
 <p style="  color : red ;  /*# sourceMappingURL=data:application/json;base64,e30= */">x
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p style="  color : red ;  ">x
 ```

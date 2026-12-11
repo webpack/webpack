@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] comment[16,578|20,575|16,20]<!-- tex
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,3227]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Comment[16,578] value=" An opening tag is rewritten from its own source spans, so the whitespace\n\tbetween attributes collapses to one space while every attribute keeps the\n\tquoting it was written with. Cases are ported from html-minifier-terser's\n\t`removing attribute quotes` and `keeping trailing slashes in tags` suites:\n\tthe values it would unquote stay quoted here, because asset post-processors\n\trun regexes over emitted HTML *after* minification (webpack's own\n\tinline-script plugin is one) — which is also why html-minifier keeps\n\t`removeAttributeQuotes` off by default. "
   childNodes[2]: Element[579,3227] name="html" name[580,584] content[595,3227] startTag[579,595]

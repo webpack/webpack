@@ -7,7 +7,7 @@ error[7,7]:eof-in-comment comment[0,7|4,7|0,4]<!-- end=7
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,7]
   childNodes[0]: Comment[0,7] value=" ->"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

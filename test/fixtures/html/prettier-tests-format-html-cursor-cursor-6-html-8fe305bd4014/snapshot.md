@@ -7,7 +7,7 @@ comment[0,530|4,527|0,4]<!-- text[530,531] open[531,536|532,535] text[536,546] c
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,673]
   childNodes[0]: Comment[0,530] value=" At the time of adding this test, the cursor positioning we end up with\n     here seems clearly wrong.\n     I'm adding the test case anyway to demonstrate the brokenness and ensure\n     that if a future changes fixes it, it'll be obvious from the PR diff that\n     the fix happened.\n     Remove this comment if and when we fix it!\n     A big clue: note that tests/format/js/cursor/cursor-12.js features the\n     same JavaScript code but not in an embedded doc, and we handle cursor\n     positioning just fine in that case! "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

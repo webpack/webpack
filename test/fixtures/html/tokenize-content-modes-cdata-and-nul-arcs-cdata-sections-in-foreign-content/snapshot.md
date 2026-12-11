@@ -7,7 +7,7 @@ open[0,5|1,4] warning[5,14]:cdata-in-html-content comment[5,23|7,22|5,7]<! text[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,30]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg>a]b]]ct</svg>
+```
+
 ## parses {"entry":"tokenize","options":{"isForeign":true},"visit":true}: tokens
 
 ```
@@ -31,10 +37,4 @@ open[0,5|1,4] comment[5,23|14,20|5,14]<![CDATA[ text[23,24] close[24,30|26,29] e
 
 ```
 isForeign=true
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-<svg>a]b]]ct</svg>
 ```

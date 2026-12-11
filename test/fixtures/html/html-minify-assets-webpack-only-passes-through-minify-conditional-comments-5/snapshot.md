@@ -7,7 +7,7 @@ comment[0,87|4,84|0,4]<!-- end=87
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,87]
   childNodes[0]: Comment[0,87] value="[if lt IE 9]><script src=h.js></script><link rel=stylesheet href=a.css><![endif]"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

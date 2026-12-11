@@ -7,7 +7,7 @@ close[0,8|2,7] close[8,16|10,15] close[16,24|18,23] open[24,28|25,27] end=28
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,28]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -22,7 +22,7 @@ warning[0,8]:expected-doctype-but-got-end-tag warning[0,8]:unexpected-end-tag-be
 ## parses {"options":{"fragmentContext":"tr"}}: tree
 
 ```
-Document[0,0]
+Document[0,28]
   childNodes: Element[0,0] name="html"
     childNodes: Element[24,28] name="td" name[25,27] content[28,28] startTag[24,28]
 ```

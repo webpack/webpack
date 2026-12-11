@@ -7,7 +7,7 @@ warning[10,11]:unexpected-null-character doctype[0,16|10,15|-1,-1|-1,-1] end=16
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,16]
   childNodes[0]: Doctype[0,16] name="�name"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

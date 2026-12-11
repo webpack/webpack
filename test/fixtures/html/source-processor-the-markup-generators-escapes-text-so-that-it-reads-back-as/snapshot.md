@@ -7,7 +7,7 @@ open[0,3|1,2] warning[39,44]:control-character-reference text[3,45] end=45
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,45]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

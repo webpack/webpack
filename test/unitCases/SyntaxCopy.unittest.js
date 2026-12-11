@@ -15,12 +15,15 @@ const webpack = require("../..");
  * @property {() => string} source its text
  * @property {(text: string) => void} replaceText puts text where the node is
  * @property {(where: "before" | "after", text: string) => void} insertText puts text beside the node
+ * @property {() => string} name the node's name
+ * @property {() => number} childCount how many children it has
+ * @property {() => void} remove takes the node out of the tree
  */
 
 /**
  * One language's run over a source with a visitor on every node: a walk
  * without `mode`, else a copy.
- * @typedef {(input: string, visit: (path: CopyPath) => void, options: { mode?: "copy", source?: string }) => { code: string, map: SourceMap | undefined } | undefined} Run
+ * @typedef {(input: string, visit: ((path: CopyPath) => void) | { enter?: (path: CopyPath) => void, exit?: (path: CopyPath) => void }, options: { mode?: "copy", source?: string }) => { code: string, map: SourceMap | undefined } | undefined} Run
  */
 
 /**
@@ -168,40 +171,76 @@ for (const lang of /** @type {(keyof typeof RUNS)[]} */ (Object.keys(RUNS))) {
 			);
 		});
 
+		it("refuses a tree edit, keeping each node's range on the input", () => {
+			const { source } = /** @type {{ source: string }} */ (
+				fixtures(lang).find(
+					({ source }) =>
+						answerOf(() => {
+							RUNS[lang](source, () => {}, {});
+							return "";
+						}) === ""
+				)
+			);
+			expect(() =>
+				RUNS[lang](source, (path) => path.remove(), { mode: "copy" })
+			).toThrow(
+				`${lang} syntax: path.remove() edits the tree, which a \`mode: "copy"\` run keeps as parsed`
+			);
+		});
+
 		it("puts each node's text back in place of it", () => {
 			/** @type {string[]} */
 			const differ = [];
 			for (const { name, source } of fixtures(lang)) {
-				// Leaves never overlap, and each is put back as written.
-				/** @type {Set<number>} */
-				const leaves = new Set();
-				let last = -1;
+				/** @type {number[]} ordinal, start and end per node, in visit order */
+				const nodes = [];
+				/** @type {Map<number, number>} */
+				const at = new Map();
 				const walk = answerOf(() => {
 					RUNS[lang](
 						source,
-						(path) => {
-							if (last !== -1 && path.start() >= last)
-								leaves.add(path.ordinal());
-							last = path.end();
+						{
+							enter: (path) => {
+								at.set(path.ordinal(), nodes.length);
+								nodes.push(path.ordinal(), path.start(), -1);
+							},
+							exit: (path) => {
+								const i = /** @type {number} */ (at.get(path.ordinal()));
+								nodes[i + 2] = path.end();
+							}
 						},
 						{}
 					);
 					return "";
 				});
 				if (walk !== "") continue;
+				// A leaf holds no node after it; leaves that overlap none picked are put back.
+				/** @type {Set<number>} */
+				const leaves = new Set();
+				let pickedEnd = 0;
+				for (let i = 0; i < nodes.length; i += 3) {
+					const end = nodes[i + 2];
+					const leaf = i + 3 >= nodes.length || nodes[i + 4] >= end;
+					if (leaf && nodes[i + 1] >= pickedEnd) {
+						leaves.add(nodes[i]);
+						pickedEnd = end;
+					}
+				}
 				const copy = answerOf(() => {
 					const result = RUNS[lang](
 						source,
-						(path) => {
-							if (leaves.has(path.ordinal())) path.replaceText(path.source());
+						{
+							exit: (path) => {
+								if (leaves.has(path.ordinal())) {
+									path.replaceText(path.source());
+								}
+							}
 						},
 						{ mode: "copy" }
 					);
 					return result === undefined ? "" : result.code;
 				});
-				if (copy !== source && !copy.includes("overlaps")) {
-					differ.push(`${name}: ${copy.slice(0, 80)}`);
-				}
+				if (copy !== source) differ.push(`${name}: ${copy.slice(0, 80)}`);
 			}
 			expect(differ).toEqual([]);
 		});
@@ -226,6 +265,24 @@ describe("css copy", () => {
 			{ mode: "copy" }
 		);
 		expect(result && result.code).toBe(big.replace(/margin/g, "padding"));
+	});
+
+	it("edits a rule a streamed walk enters before its block closes", () => {
+		const result = RUNS.css(
+			big,
+			(path) => {
+				if (path.type() === webpack.css.syntax.parser.NodeType.AtRule) {
+					if (path.start() === 0) path.replaceText("@media x{}");
+					else path.insertText("after", "/*l*/");
+				}
+			},
+			{ mode: "copy" }
+		);
+		const layer = big.indexOf("@layer");
+		const z = big.indexOf(".z{");
+		expect(result && result.code).toBe(
+			`@media x{}${big.slice(layer, z)}/*l*/${big.slice(z)}`
+		);
 	});
 
 	it("inserts beside a node, before a replacement of it", () => {
@@ -289,6 +346,65 @@ describe("css copy", () => {
 			)
 		).toThrow(
 			'css syntax: path.insertText() edits only in a `mode: "copy"` run'
+		);
+	});
+});
+
+describe("html copy", () => {
+	it("edits an element a streamed walk enters before it closes", () => {
+		const source = fixture(
+			"html",
+			"source-processor-a-run-inside-a-run-streamed-outer"
+		);
+		const result = RUNS.html(
+			source,
+			(path) => {
+				if (path.name() === "div") {
+					path.replaceText("<div></div>");
+					path.insertText("after", "!");
+				}
+			},
+			{ mode: "copy" }
+		);
+		expect(result && result.code).toBe("<div></div>!<em>end</em>");
+	});
+
+	it("edits the document as the whole input", () => {
+		const source = fixture(
+			"html",
+			"tokenize-should-tokenize-and-roundtrip-basic-html"
+		);
+		const { NodeType } = webpack.html.syntax.parser;
+		const result = RUNS.html(
+			source,
+			(path) => {
+				if (path.type() === NodeType.Document) {
+					path.insertText("before", "<!--a-->");
+					path.insertText("after", "<!--b-->");
+				}
+			},
+			{ mode: "copy" }
+		);
+		expect(result && result.code).toBe(`<!--a-->${source}<!--b-->`);
+	});
+});
+
+describe("markdown copy", () => {
+	it("edits one table cell, a cell the row leaves out included", () => {
+		const source = fixture(
+			"markdown",
+			"prettier-tests-format-markdown-table-empty-md-5eefdd9468d9"
+		);
+		const { SourceProcessor, parser } = webpack.markdown.syntax;
+		const result = new SourceProcessor()
+			.use([parser.NodeType.TableCell], (path) => {
+				const text = path.source();
+				if (text === "Bar") path.replaceText("Baz");
+				else if (text === "") path.insertText("before", " Z");
+			})
+			.process(source, { mode: "copy", dialect: "gfm" });
+		expect(result.code).toBe(
+			source.replace("Bar", "Baz").replace(/\|\n/g, "| Z\n")
 		);
 	});
 });

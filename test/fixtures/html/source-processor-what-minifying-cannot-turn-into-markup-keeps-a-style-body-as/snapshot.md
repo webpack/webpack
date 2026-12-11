@@ -7,7 +7,7 @@ open[0,7|1,6] text[7,17] close[17,25|19,24] open[25,28|26,27] text[28,29] close[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,33]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,25] name="style" name[1,6] content[7,17] startTag[0,7] endTag[17,25]
@@ -35,12 +35,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>a { b: c }</style><p>x
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/embedded-stylesheet:"a { b: c }"
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"css":"a{b:'</style><b>x</b>'}"}}}: code
 
 ```
@@ -51,4 +45,10 @@ css/embedded-stylesheet:"a { b: c }"
 
 ```
 <style>a { b: c }</style><p>x
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css/embedded-stylesheet:"a { b: c }"
 ```

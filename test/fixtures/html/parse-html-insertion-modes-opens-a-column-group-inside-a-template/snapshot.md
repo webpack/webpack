@@ -7,7 +7,7 @@ open[0,6|1,5] open[6,16|7,15] open[16,21|17,20] open[21,31|22,30] end=31
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,31]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,31] name="body" name[1,5] content[6,31] startTag[0,6]

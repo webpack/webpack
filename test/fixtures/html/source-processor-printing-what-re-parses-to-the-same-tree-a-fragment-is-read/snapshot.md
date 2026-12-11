@@ -7,7 +7,7 @@ open[0,6|1,4|4,5]/ open[6,14|7,13] open[14,20|15,19] attr[27,31|32,38] open[20,3
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,66]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -55,7 +55,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[20,39]:unexpected-input-
 ## parses {"options":{"fragmentContext":"select","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,66]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,6] name="svg" svg name[1,4] content[6,6] startTag[0,6]
     childNodes[1]: Element[6,20] name="select" name[7,13] content[14,20] startTag[6,14]

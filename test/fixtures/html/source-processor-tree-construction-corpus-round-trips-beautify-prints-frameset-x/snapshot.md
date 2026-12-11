@@ -7,7 +7,7 @@ open[0,10|1,9] text[10,11] end=11
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,11] name="frameset" name[1,9] content[10,11] startTag[0,10]
@@ -34,7 +34,7 @@ X
 ## parses {"options":{"fragmentContext":"svg desc","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes: Element[0,0] name="html"
     childNodes: Text[10,11] value="X"
 ```
@@ -48,7 +48,7 @@ warning[0,10]:unexpected-start-tag
 ## parses {"options":{"fragmentContext":"svg desc"}}: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes: Element[0,0] name="html"
     childNodes: Text[10,11] value="X"
 ```

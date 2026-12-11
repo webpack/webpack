@@ -6,8 +6,9 @@ const webpack = require("../..");
 /** @typedef {import("../../lib/css/syntax-parser").CssProcessOptions["skip"]} CssSkip */
 
 /**
- * A walk where `mode` is absent, else a print in that mode; `skip` is CSS's.
- * @typedef {{ mode?: "minify" | "beautify", skip?: CssSkip }} RunOptions
+ * A walk where `mode` is absent, else a print in that mode; `skip` is CSS's;
+ * `types` are the node types visited, every one when absent.
+ * @typedef {{ mode?: "minify" | "beautify", skip?: CssSkip, types?: number[] }} RunOptions
  */
 
 /**
@@ -28,37 +29,62 @@ const typesOf = (parser) => [
 	)
 ];
 
+/**
+ * @param {{ NodeType: Record<string, number | string> }} parser a language's parser
+ * @returns {Set<number>} its comment node types
+ */
+const commentTypesOf = (parser) => {
+	/** @type {Set<number>} */
+	const types = new Set();
+	for (const [name, value] of Object.entries(parser.NodeType)) {
+		if (/Comment/.test(name) && typeof value === "number") types.add(value);
+	}
+	return types;
+};
+
 /** @type {Record<"css" | "html" | "javascript" | "markdown", Run>} */
 const RUNS = {
-	css: (input, { mode, skip }, visit) => {
+	css: (input, { mode, skip, types }, visit) => {
 		const { SourceProcessor, parser } = webpack.css.syntax;
-		const processor = new SourceProcessor().use(typesOf(parser), (path) => {
-			visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
-		});
+		const processor = new SourceProcessor().use(
+			types || typesOf(parser),
+			(path) => {
+				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
+			}
+		);
 		if (mode === undefined) processor.process(input, { skip });
 		else processor.process(input, { mode, skip });
 	},
-	html: (input, { mode }, visit) => {
+	html: (input, { mode, types }, visit) => {
 		const { SourceProcessor, parser } = webpack.html.syntax;
-		const processor = new SourceProcessor().use(typesOf(parser), (path) => {
-			visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
-		});
+		const processor = new SourceProcessor().use(
+			types || typesOf(parser),
+			(path) => {
+				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
+			}
+		);
 		if (mode === undefined) processor.process(input, {});
 		else processor.process(input, { mode });
 	},
-	javascript: (input, { mode }, visit) => {
+	javascript: (input, { mode, types }, visit) => {
 		const { SourceProcessor, parser } = webpack.javascript.syntax;
-		const processor = new SourceProcessor().use(typesOf(parser), (path) => {
-			visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
-		});
+		const processor = new SourceProcessor().use(
+			types || typesOf(parser),
+			(path) => {
+				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
+			}
+		);
 		if (mode === undefined) processor.process(input, {});
 		else processor.process(input, { mode });
 	},
-	markdown: (input, { mode }, visit) => {
+	markdown: (input, { mode, types }, visit) => {
 		const { SourceProcessor, parser } = webpack.markdown.syntax;
-		const processor = new SourceProcessor().use(typesOf(parser), (path) => {
-			visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
-		});
+		const processor = new SourceProcessor().use(
+			types || typesOf(parser),
+			(path) => {
+				visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
+			}
+		);
 		if (mode === undefined) processor.process(input, {});
 		else processor.process(input, { mode });
 	}
@@ -88,12 +114,17 @@ const nodesOf = (run, input, options) => {
  * Where two runs of the same kind number a node differently.
  * @param {Map<number, string> | string} first the nodes one run visited
  * @param {Map<number, string> | string} second the nodes the same run visited again
- * @returns {string | undefined} the first difference, or two nodes sharing an ordinal; undefined when both agree or the run gave none
+ * @returns {string | undefined} the first difference, or two nodes sharing an ordinal; undefined when both agree or both refuse the input alike
  */
 const differenceOf = (first, second) => {
 	if (typeof first === "string" || typeof second === "string") {
-		const answer = typeof first === "string" ? first : second;
-		return String(answer).includes("duplicate") ? String(answer) : undefined;
+		// A fixture the run refuses is skipped only when both runs refuse it alike.
+		if (first !== second) {
+			return `${typeof first === "string" ? first : "nodes"} != ${
+				typeof second === "string" ? second : "nodes"
+			}`;
+		}
+		return String(first).includes("duplicate") ? String(first) : undefined;
 	}
 	if (first.size !== second.size) return `${first.size} != ${second.size}`;
 	for (const [ordinal, node] of first) {
@@ -121,6 +152,29 @@ for (const lang of /** @type {(keyof typeof RUNS)[]} */ (Object.keys(RUNS))) {
 						differ.push(`${name} ${JSON.stringify(set)}: ${difference}`);
 					}
 				}
+			}
+			expect(differ).toEqual([]);
+		});
+
+		it("numbers a node the same whether or not a run visits comments", () => {
+			const comments = commentTypesOf(webpack[lang].syntax.parser);
+			const types = typesOf(webpack[lang].syntax.parser).filter(
+				(type) => !comments.has(type)
+			);
+			/** @type {string[]} */
+			const differ = [];
+			for (const { name, source } of fixtures(lang)) {
+				const all = nodesOf(RUNS[lang], source, {});
+				if (typeof all !== "string") {
+					for (const [ordinal, node] of all) {
+						if (comments.has(Number(node.split(":")[0]))) all.delete(ordinal);
+					}
+				}
+				const difference = differenceOf(
+					all,
+					nodesOf(RUNS[lang], source, { types })
+				);
+				if (difference !== undefined) differ.push(`${name}: ${difference}`);
 			}
 			expect(differ).toEqual([]);
 		});

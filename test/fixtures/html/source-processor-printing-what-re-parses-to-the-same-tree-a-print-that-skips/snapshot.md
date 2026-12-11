@@ -7,7 +7,7 @@ open[0,5|1,4] open[5,8|6,7] text[8,9] close[9,13|11,12] close[13,19|15,18] open[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,23]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -36,14 +36,14 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <div><b>x</b></div><p>y
 ```
 
-## prints {"mode":"minify","visit":{"fixture":"skipRoot"}}: visits
-
-```
--doc
-```
-
 ## prints {"mode":"minify","visit":{"fixture":"skipRoot"}}: code
 
 ```
 <div><b>x</b></div><p>y
+```
+
+## prints {"mode":"minify","visit":{"fixture":"skipRoot"}}: visits
+
+```
+-doc
 ```
