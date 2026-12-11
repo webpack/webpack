@@ -10,10 +10,10 @@ the compiler does not handle yet (a class, `for…of`, a closure) is not a rule:
 
 ## Types
 
-| Id                | Rule                                                                   | Rust                            |
-| ----------------- | ---------------------------------------------------------------------- | ------------------------------- |
-| `typed-parameter` | Every function parameter has a `@param` type                           | `fn f(a: i32)` needs the type   |
-| `typed-return`    | Every function has a `@returns` type; `{void}` when it returns nothing | `-> i32`, or `()` left implicit |
+| Id                | Rule                                                                                  | Rust                            |
+| ----------------- | ------------------------------------------------------------------------------------- | ------------------------------- |
+| `typed-parameter` | Every function parameter has a `@param` type                                          | `fn f(a: i32)` needs the type   |
+| `typed-return`    | A function returning a value has a `@returns` type; one returning none returns `void` | `-> i32`, or `()` left implicit |
 
 Number types come from `numbers.d.ts`; a plain `number` is an `f64`. A file
 outside `tooling/` may declare one itself, holding what `numbers.d.ts` gives it:
