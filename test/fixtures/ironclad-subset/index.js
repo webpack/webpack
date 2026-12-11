@@ -45,7 +45,7 @@ class Counter {
 		return this.count;
 	}
 
-	set value(value) {}
+	static set value(value) {}
 }
 
 module.exports = { Counter, accessors, clean, excluded, untyped };

@@ -214,9 +214,10 @@ const RULES = {
 		"`delete` changes an object's layout; set the field to `undefined`",
 	"no-arguments": "`arguments` has no fixed type; use a rest parameter",
 	"no-eval": "code built at run time cannot be compiled ahead",
-	"no-this": "`this` outside a class method has no type",
+	"no-this":
+		"`this` outside a class method or a function declared `@this` has no type",
 	"no-accessor":
-		"a getter or setter runs code where a field is read or written",
+		"a static getter or setter, or one in an object literal, runs code where a field is read or written",
 	"no-proxy": "a `Proxy` runs code on every access",
 	"mixed-types":
 		"both operands of an operator need one type; convert one first",
@@ -260,6 +261,7 @@ const isPropertyName = (site) => {
  * @property {boolean} mutatesThis whether a method's `this` is a mutable borrow: `@mut this`, or a constructor
  * @property {boolean} drops whether a method is its class's `@drop`, which consumes the instance
  * @property {number} required how many leading parameters a call must pass, the rest written `{T=}`
+ * @property {string=} thisType the class a function declared `@this {C}` takes as `this`, first, as `call` passes it
  */
 
 /** @typedef {"move" | "moveMut" | "borrow" | "borrowMut"} ParameterMode */
@@ -859,6 +861,16 @@ const isFunctionNodeAt = (site, node) =>
 
 /**
  * @param {JavascriptPath} site the path
+ * @param {number} method a class's method
+ * @returns {string} what its name takes before the property's: `get:` or `set:` for an accessor
+ */
+const accessorPrefix = (site, method) => {
+	const kind = site.textOf(Part.kind, method);
+	return kind === "get" || kind === "set" ? `${kind}:` : "";
+};
+
+/**
+ * @param {JavascriptPath} site the path
  * @param {number} node a node
  * @returns {string} the key `Facts` records it by
  */
@@ -1243,7 +1255,7 @@ const checkNumbers = (code, filename, facts) => {
 						visit(
 							site,
 							site.field(0, Field.value, method),
-							`${className}.${site.name(key)}`,
+							`${className}.${accessorPrefix(site, method)}${site.name(key)}`,
 							docBefore(code, comments, site.start(method)),
 							className
 						);
@@ -1257,12 +1269,15 @@ const checkNumbers = (code, filename, facts) => {
 						return;
 					}
 					const id = site.field(0, Field.id, site.node);
+					const doc = docBefore(code, comments, site.start());
+					// `@this {C}`: a function called with `call`, its `this` a `C`.
+					const self = types.tagType(doc, "this");
 					visit(
 						site,
 						site.node,
 						site.name(id),
-						docBefore(code, comments, site.start()),
-						null
+						doc,
+						self !== null && classes.has(self.trim()) ? self.trim() : null
 					);
 				},
 				[NodeType.VariableDeclaration]: (site) => {
@@ -1357,6 +1372,14 @@ const checkNumbers = (code, filename, facts) => {
 			signature.returns = "void";
 			signature.mutatesThis = true;
 			readFields(site, fn, thisType, signature);
+		}
+		if (thisType !== null && !name.startsWith(`${thisType}.`)) {
+			signature.thisType = thisType;
+		}
+		// A setter writes what its instance holds, as Rust's `&mut self` setter does.
+		if (thisType !== null && name.startsWith(`${thisType}.set:`)) {
+			signature.returns = "void";
+			signature.mutatesThis = true;
 		}
 		signatures.set(name, signature);
 	});
@@ -1888,6 +1911,31 @@ const checkNumbers = (code, filename, facts) => {
 			const count = site.fieldCount(Field.arguments, node);
 			const called = typeOfCallback(node, callee, count);
 			if (called !== null) return called;
+			// `fn.call(self, …)` of a function declared `@this {C}`.
+			const bound =
+				site.type(callee) === NodeType.MemberExpression &&
+				!site.flag(Flag.computed, callee) &&
+				site.type(site.field(0, Field.object, callee)) ===
+					NodeType.Identifier &&
+				site.name(site.field(0, Field.property, callee)) === "call"
+					? signatures.get(site.name(site.field(0, Field.object, callee)))
+					: undefined;
+			if (bound !== undefined && bound.thisType !== undefined && count > 0) {
+				store(
+					bound.thisType,
+					typeOf(site.field(0, Field.arguments, node)),
+					site.field(0, Field.arguments, node)
+				);
+				for (let i = 1; i < count; i++) {
+					const argument = site.field(i, Field.arguments, node);
+					store(
+						i - 1 < bound.parameters.length ? bound.parameters[i - 1] : null,
+						typeOf(argument),
+						argument
+					);
+				}
+				return of(bound.returns);
+			}
 			/** @type {Typed[]} */
 			const args = [];
 			for (let i = 0; i < count; i++) {
@@ -2262,8 +2310,14 @@ const checkNumbers = (code, filename, facts) => {
 					}
 					const fields = classes.get(/** @type {string} */ (array));
 					if (fields !== undefined && !site.flag(Flag.computed, node)) {
-						const field = fields.get(site.name(property));
-						return of(field === undefined ? null : field);
+						const name = site.name(property);
+						const field = fields.get(name);
+						if (field !== undefined) return of(field);
+						// An accessor: read through its getter, written through its setter.
+						const getter = methodOf(array, `get:${name}`);
+						if (getter !== undefined) return of(getter.returns);
+						const setter = methodOf(array, `set:${name}`);
+						return of(setter === undefined ? null : setter.parameters[0]);
 					}
 					const element = ARRAY_ELEMENTS.get(/** @type {string} */ (array));
 					if (element === undefined) return UNKNOWN;
@@ -2818,11 +2872,43 @@ const checkSubset = (code, filename, facts) => {
 	};
 
 	/**
+	 * @param {JavascriptPath} site path at `this`
+	 * @returns {boolean} whether the function it is in, past arrows, declares `@this`
+	 */
+	const declaresThis = (site) => {
+		for (let level = 0; ; level++) {
+			const around = site.ancestor(level);
+			if (around === 0) return false;
+			if (site.type(around) === NodeType.ArrowFunctionExpression) continue;
+			if (
+				site.type(around) !== NodeType.FunctionDeclaration &&
+				site.type(around) !== NodeType.FunctionExpression
+			) {
+				continue;
+			}
+			// The JSDoc right before it, not one an earlier function has.
+			const start = site.start(around);
+			const end = code.lastIndexOf("*/", start);
+			return (
+				end !== -1 &&
+				code.slice(end + 2, start).trim() === "" &&
+				/@this\s*\{/.test(code.slice(code.lastIndexOf("/**", end), end))
+			);
+		}
+	};
+
+	/**
 	 * @param {JavascriptPath} site path at a property or method
 	 */
 	const checkAccessor = (site) => {
 		const kind = site.textOf(Part.kind);
-		if (kind === "get" || kind === "set") report("no-accessor", site.start());
+		// A class's accessor is a method, called where its property is read or written.
+		if (
+			(kind === "get" || kind === "set") &&
+			(site.type() === NodeType.Property || site.flag(Flag.static))
+		) {
+			report("no-accessor", site.start());
+		}
 	};
 
 	new JavascriptSourceProcessor()
@@ -2851,7 +2937,7 @@ const checkSubset = (code, filename, facts) => {
 			[NodeType.CallExpression]: checkCallee,
 			[NodeType.NewExpression]: checkCallee,
 			[NodeType.ThisExpression]: (site) => {
-				if (!site.within(NodeType.MethodDefinition)) {
+				if (!site.within(NodeType.MethodDefinition) && !declaresThis(site)) {
 					report("no-this", site.start());
 				}
 			},
