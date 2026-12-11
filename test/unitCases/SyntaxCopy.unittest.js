@@ -390,6 +390,20 @@ describe("html copy", () => {
 });
 
 describe("markdown copy", () => {
+	it("edits a cell ending in an escaped pipe, the pipe included", () => {
+		const source = fixture(
+			"markdown",
+			"gfm-table-a-cell-ending-in-an-escaped-pipe"
+		);
+		const { SourceProcessor, parser } = webpack.markdown.syntax;
+		const result = new SourceProcessor()
+			.use([parser.NodeType.Text], (path) => {
+				if (path.value() === "A|") path.replaceText("X");
+			})
+			.process(source, { mode: "copy", dialect: "gfm" });
+		expect(result.code).toBe(source.replace(/A\\\|/g, "X"));
+	});
+
 	it("edits one table cell, a cell the row leaves out included", () => {
 		const source = fixture(
 			"markdown",
