@@ -2092,6 +2092,18 @@ describe("ironclad/compiled programs", () => {
 		]);
 	});
 
+	it("matches Node.js on functions typed by one `@type` function type", async () => {
+		expect(
+			await differences(
+				"typed-arrows",
+				callsOf("combined", [
+					[3, "abc"],
+					[-4, ""]
+				])
+			)
+		).toEqual([]);
+	});
+
 	it("refuses closures it does not compile yet, each with why", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
