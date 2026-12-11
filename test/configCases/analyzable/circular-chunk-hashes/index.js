@@ -16,7 +16,7 @@ it("should name a mutually importing pair from one place", () => {
 		fs.readFileSync(
 			path.join(
 				dir,
-				/** @type {string} */ (names.find((n) => n.startsWith(prefix)))
+				/** @type {string} */ (names.find((n) => !n.endsWith(".LICENSE.txt") && n.startsWith(prefix)))
 			),
 			"utf8"
 		);

@@ -17,7 +17,7 @@ it("should need no stand-in, so nothing to repair", () => {
 	const names = fs.readdirSync(dir);
 	const read = (name) => fs.readFileSync(path.join(dir, name), "utf8");
 	const flat = /** @type {string} */ (
-		names.find((f) => f.startsWith("flat."))
+		names.find((f) => !f.endsWith(".LICENSE.txt") && f.startsWith("flat."))
 	);
 
 	// The chunks holding the reference are named by their content, but they name

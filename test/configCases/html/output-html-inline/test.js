@@ -243,7 +243,7 @@ it("inline: true deletes a now-unreferenced inlined chunk file", () => {
 	// ... and its standalone file is no longer emitted
 	const leftover = fs
 		.readdirSync(__dirname)
-		.filter((f) => f.startsWith("delcheck-runtime."));
+		.filter((f) => !f.endsWith(".LICENSE.txt") && f.startsWith("delcheck-runtime."));
 	expect(leftover).toHaveLength(0);
 });
 

@@ -21,7 +21,7 @@ it("should load a wasm binary whose name carries the compilation hash", async ()
 it("should assemble the name the binary was emitted under", () => {
 	const emitted = fs
 		.readdirSync(outputPath)
-		.filter((name) => name.startsWith(__PREFIX__));
+		.filter((name) => !name.endsWith(".LICENSE.txt") && name.startsWith(__PREFIX__));
 
 	expect(emitted).toHaveLength(2);
 	// Everything before the per-module hash is fixed for the whole build.

@@ -20,7 +20,7 @@ it("should keep the analyzable wasm url outside the classic worker", async () =>
 		fs.readFileSync(path.join(__STATS__.outputPath, file), "utf8");
 	const wasmChunk = fs
 		.readdirSync(__STATS__.outputPath)
-		.find((file) => file.startsWith("wasm_wat"));
+		.find((file) => !file.endsWith(".LICENSE.txt") && file.startsWith("wasm_wat"));
 	expect(read(wasmChunk)).toMatch(
 		/[\w$]+\.v\([\w$]+,\s*new URL\(["']\.\/[^"']+\.wasm["'],\s*import\.meta\.url\)\)/
 	);
