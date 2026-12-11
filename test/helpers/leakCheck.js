@@ -93,6 +93,13 @@ const trackBuild = (compilation, add) => {
 };
 
 /**
+ * Opens stdio, which Node.js creates on first read and keeps, as a pipe on CI.
+ * A baseline taken before it would blame the first case to read it, such as one loading babel.
+ * @returns {NodeJS.WriteStream[]} stdout and stderr
+ */
+const openStdio = () => [process.stdout, process.stderr];
+
+/**
  * Counts what keeps the process alive, by kind (`Timeout`, `TCPSocketWrap`, `FSEventWrap`, …).
  * @returns {Map<string, number>} how many resources of each kind are active
  */
@@ -101,9 +108,7 @@ const activeResources = () => {
 	const counts = new Map();
 	// Node.js 17 added it; older runtimes check nothing
 	if (typeof process.getActiveResourcesInfo !== "function") return counts;
-	// reading stdio opens it, as a pipe on CI, for good: count it from the
-	// baseline on, or the first case to read it (babel does) looks leaky
-	if (!process.stdout || !process.stderr) return counts;
+	openStdio();
 	for (const kind of process.getActiveResourcesInfo()) {
 		counts.set(kind, (counts.get(kind) || 0) + 1);
 	}
