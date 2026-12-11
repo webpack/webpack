@@ -216,7 +216,14 @@ describe("document layout", () => {
 	});
 
 	it("does not break groups for empty suffixes", () => {
-		for (const contents of ["", [], group(indent(["", []]))]) {
+		for (const contents of [
+			"",
+			[],
+			group(indent(["", []])),
+			fill([]),
+			fill([""]),
+			lineSuffix("")
+		]) {
 			expect(
 				printDoc(
 					group(["a", lineSuffix(contents), lineSuffixBoundary, line, "b"])
