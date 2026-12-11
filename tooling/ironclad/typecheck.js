@@ -375,6 +375,9 @@ const optionalBase = (type) =>
 // What `exec` gives, owned: a match's text and its captures.
 const MATCH = "RegExpExecArray";
 
+// A closure's type, its function's range after it: the key of its signature too.
+const CLOSURE = "closure:";
+
 /**
  * @param {string | null} type a type
  * @returns {string | null} it, or what it holds when it is `T | undefined`
@@ -1153,7 +1156,13 @@ const checkNumbers = (code, filename, facts) => {
 						);
 					}
 				},
+				// A function inside another is a closure, checked with it.
 				[NodeType.FunctionDeclaration]: (site) => {
+					if (
+						site.type(/** @type {number} */ (site.parent)) !== NodeType.Program
+					) {
+						return;
+					}
 					const id = site.field(0, Field.id, site.node);
 					visit(
 						site,
@@ -1164,7 +1173,12 @@ const checkNumbers = (code, filename, facts) => {
 					);
 				},
 				[NodeType.VariableDeclaration]: (site) => {
-					if (site.fieldCount(Field.declarations, site.node) !== 1) return;
+					if (
+						site.fieldCount(Field.declarations, site.node) !== 1 ||
+						site.type(/** @type {number} */ (site.parent)) !== NodeType.Program
+					) {
+						return;
+					}
 					const declarator = site.field(0, Field.declarations, site.node);
 					const id = site.field(0, Field.id, declarator);
 					const init = site.field(0, Field.init, declarator);
@@ -1533,7 +1547,8 @@ const checkNumbers = (code, filename, facts) => {
 	const checkBody = (site, fn, name, doc, thisType) => {
 		const program = site.type(fn) === NodeType.Program;
 		const { names } = program ? { names: [] } : signatureOf(site, fn, doc);
-		const signature = program
+		// The function whose `return` is checked: the one checked, or a closure inside it.
+		let signature = program
 			? TOP_LEVEL
 			: /** @type {Signature} */ (signatures.get(name));
 		/** @type {Map<string, string | null>[]} */
@@ -1768,7 +1783,11 @@ const checkNumbers = (code, filename, facts) => {
 			}
 			if (site.type(callee) === NodeType.Identifier) {
 				const name = site.name(callee);
-				const signature = signatures.get(name);
+				// A closure the function defines is called by its binding, whose type names its signature.
+				const local = lookup(name);
+				const signature = signatures.get(
+					local !== null && local.startsWith(CLOSURE) ? local : name
+				);
 				if (signature !== undefined) {
 					storeArguments(node, args, signature);
 					return of(signature.returns);
@@ -2197,6 +2216,39 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * A closure the function defines: its binding typed as its signature's
+		 * key, before its body, which may call it; its body checked where it
+		 * is, so what it captures is in scope.
+		 * @param {number} id its binding
+		 * @param {number} fn the function
+		 * @param {string} closureDoc its JSDoc
+		 */
+		const checkClosure = (id, fn, closureDoc) => {
+			const { names: closureNames, signature: closure } = signatureOf(
+				site,
+				fn,
+				closureDoc
+			);
+			const key = `${CLOSURE}${rangeKey(site, fn)}`;
+			signatures.set(key, closure);
+			scopes[scopes.length - 1].set(site.name(id), key);
+			if (facts) facts.types.set(rangeKey(site, id), key);
+			const outer = signature;
+			signature = closure;
+			scopes.push(
+				new Map(closureNames.map((name, i) => [name, closure.parameters[i]]))
+			);
+			const body = site.field(0, Field.body, fn);
+			if (site.type(body) === NodeType.BlockStatement) {
+				checkList(body, Field.body);
+			} else {
+				store(closure.returns, typeOf(body), body);
+			}
+			scopes.pop();
+			signature = outer;
+		};
+
+		/**
 		 * @param {number} node a list's owner
 		 * @param {number} field the list's `Field`
 		 */
@@ -2216,6 +2268,11 @@ const checkNumbers = (code, filename, facts) => {
 					checkList(node, Field.body);
 					scopes.pop();
 					break;
+				case NodeType.FunctionDeclaration: {
+					const id = site.field(0, Field.id, node);
+					checkClosure(id, node, docBefore(code, comments, site.start(node)));
+					break;
+				}
 				case NodeType.VariableDeclaration: {
 					const count = site.fieldCount(Field.declarations, node);
 					const declared =
@@ -2231,6 +2288,18 @@ const checkNumbers = (code, filename, facts) => {
 						const declarator = site.field(i, Field.declarations, node);
 						const id = site.field(0, Field.id, declarator);
 						const init = site.field(0, Field.init, declarator);
+						if (
+							site.type(id) === NodeType.Identifier &&
+							(site.type(init) === NodeType.ArrowFunctionExpression ||
+								site.type(init) === NodeType.FunctionExpression)
+						) {
+							checkClosure(
+								id,
+								init,
+								docBefore(code, comments, site.start(node))
+							);
+							continue;
+						}
 						const value =
 							init === 0
 								? UNKNOWN
@@ -2486,6 +2555,7 @@ const checkSubset = (code, filename, facts) => {
 
 module.exports = {
 	ARRAY_ELEMENTS,
+	CLOSURE,
 	MATCH,
 	MODULE_EXPORT,
 	RULES,
