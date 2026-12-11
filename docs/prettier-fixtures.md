@@ -38,6 +38,7 @@ Fixture names include a path digest, preventing collisions after shortening or c
 
 Prettier removes the first occurrence of each cursor or range placeholder before parsing.
 The importer does the same for `<|>`, `<<<PRETTIER_RANGE_START>>>` and `<<<PRETTIER_RANGE_END>>>`.
+It selects markers and their removal order from their offsets in the original text, before editing.
 For these inputs, `original.<extension>` retains the exact upstream bytes and the manifest also hashes the processed input.
 All other inputs remain byte for byte unchanged, including byte order marks, whitespace and embedded notices.
 CommonJS and module extensions add explicit parse runs.

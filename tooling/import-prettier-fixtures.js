@@ -167,14 +167,13 @@ const importFixtures = (
 				continue;
 			}
 			const raw = fs.readFileSync(path.join(source.root, file));
-			let text = raw.toString("utf8");
-			/** @type {string[]} */
-			const markers = [];
-			for (const marker of MARKERS) {
-				if (text.includes(marker)) {
-					markers.push(marker);
-					text = text.replace(marker, "");
-				}
+			const original = raw.toString("utf8");
+			const markers = MARKERS.filter((marker) =>
+				original.includes(marker)
+			).sort((left, right) => original.indexOf(left) - original.indexOf(right));
+			let text = original;
+			for (const marker of markers) {
+				text = text.replace(marker, "");
 			}
 			const input = markers.length === 0 ? raw : Buffer.from(text);
 			const stem = file

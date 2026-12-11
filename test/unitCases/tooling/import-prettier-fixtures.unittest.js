@@ -81,6 +81,20 @@ describe("Prettier fixture importer", () => {
 		original,
 		rangeOriginal
 	]);
+	const placeholderCases = [
+		{
+			name: "created-marker.js",
+			chunk: "<<<PRETTIER_<|>RANGE_START>>>",
+			expected: "<<<PRETTIER_RANGE_START>>>",
+			markers: ["<|>"]
+		},
+		{
+			name: "marker-order.js",
+			chunk: "<<<<PRETTIER_RANGE_END>>>|>BEFORE<|>AFTER",
+			expected: "BEFORE<|>AFTER",
+			markers: ["<<<PRETTIER_RANGE_END>>>", "<|>"]
+		}
+	];
 
 	/**
 	 * @param {string} file temporary checkout path
@@ -92,7 +106,7 @@ describe("Prettier fixture importer", () => {
 		fs.writeFileSync(file, text);
 	};
 	/** @type {Record<Language, number>} */
-	const counts = { javascript: 6, css: 2, html: 2, xml: 2, markdown: 2 };
+	const counts = { javascript: 8, css: 2, html: 2, xml: 2, markdown: 2 };
 
 	beforeAll(() => {
 		for (const category of ["js", "css", "html", "markdown", "misc"]) {
@@ -105,6 +119,12 @@ describe("Prettier fixture importer", () => {
 			write(path.join(core, "tests/format/js/case", name), javascript);
 		}
 		write(path.join(core, "tests/format/js/case/marked.js"), repeated);
+		for (const { name, chunk } of placeholderCases) {
+			write(
+				path.join(core, "tests/format/js/case", name),
+				original.toString("utf8").replace("<|>", chunk)
+			);
+		}
 		for (const name of [".hidden.js", "debug.log", "output.snap"]) {
 			write(path.join(core, "tests/format/js/case", name), javascript);
 		}
@@ -194,7 +214,7 @@ describe("Prettier fixture importer", () => {
 		});
 		expect(imported.commit).toMatch(/^[a-f0-9]{40}$/);
 		expect(new Set(imported.fixtures.map(({ fixture }) => fixture)).size).toBe(
-			6
+			8
 		);
 		expect(imported.fixtures.map(({ path }) => path)).not.toEqual(
 			expect.arrayContaining([expect.stringContaining("unused.js")])
@@ -250,6 +270,24 @@ describe("Prettier fixture importer", () => {
 				.subarray(0, 3)
 		).toEqual(Buffer.from([0xef, 0xbb, 0xbf]));
 	});
+
+	it.each(placeholderCases)(
+		"uses original placeholder positions for $name",
+		({ name, expected, markers }) => {
+			importFixtures(core, xml, destination);
+			const entry = manifest(destination, "javascript").fixtures.find(
+				({ path }) => path.endsWith(`/${name}`)
+			);
+			if (entry === undefined) throw new Error(`missing ${name}`);
+			expect(entry.markers).toEqual(markers);
+			expect(
+				fs.readFileSync(
+					path.join(destination, "javascript", entry.fixture, "index.js"),
+					"utf8"
+				)
+			).toBe(original.toString("utf8").replace("<|>", expected));
+		}
+	);
 
 	it("adds filename parse goals and Markdown dialect runs", () => {
 		importFixtures(core, xml, destination);
