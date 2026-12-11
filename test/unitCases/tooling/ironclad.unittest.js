@@ -1734,7 +1734,12 @@ describe("ironclad/compiled programs", () => {
 					[3, 4],
 					[0, 0]
 				]),
-				...callsOf("sticky", [["aab"], ["baa"]])
+				...callsOf("sticky", [["aab"], ["baa"]]),
+				...callsOf("references", [["&#x4a;&#12; &#;"], [""]]),
+				...callsOf("vowels", [
+					["banana", "!"],
+					["xyz", "?"]
+				])
 			])
 		).toEqual([]);
 	});
@@ -1763,16 +1768,19 @@ describe("ironclad/compiled programs", () => {
 				"refused-function-values.js:95:28: a function replacing reads the match and its groups only, not the offset or text yet",
 				"refused-function-values.js:112:2: `Array.from` maps an array with a callback written in place only yet",
 				"refused-function-values.js:120:2: `Array.from` maps an array with a callback written in place only yet",
-				"refused-function-values.js:128:2: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
-				"refused-function-values.js:129:2: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
-				"refused-function-values.js:132:2: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet"
+				"refused-function-values.js:130:30: a function replacing is written in place, a closure or a function's name yet, not a function value",
+				"refused-function-values.js:137:2: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
+				"refused-function-values.js:138:2: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
+				"refused-function-values.js:141:2: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
+				"refused-function-values.js:142:2: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet"
 			].join("\n")
 		);
 		await expect(compiled("mistyped-function-values")).rejects.toThrow(
 			[
 				"mistyped-function-values.js:33:15: expected `() => i32`, found `(i32) => i32` (mismatched-types)",
 				"mistyped-function-values.js:33:28: a callback is passed where no function goes (mismatched-types)",
-				"mistyped-function-values.js:33:54: a callback is passed where no function goes (mismatched-types)"
+				"mistyped-function-values.js:33:54: a callback is passed where no function goes (mismatched-types)",
+				"mistyped-function-values.js:47:29: expected `(string, string) => string`, found `(string, i32) => string` (mismatched-types)"
 			].join("\n")
 		);
 	});
@@ -2598,6 +2606,9 @@ describe("ironclad/number types", () => {
 				"\t\treturn 1;",
 				"\t}",
 				"}",
+				"/** @returns {u8} one */",
+				"// a note between",
+				"const p = () => 1;",
 				"let [y] = [1];"
 			].join("\n"),
 			file
@@ -2615,7 +2626,8 @@ describe("ironclad/number types", () => {
 			"return h void ",
 			"return k  ",
 			"return m  ",
-			"return n  "
+			"return n  ",
+			"return p u8 u8"
 		]);
 		expect(declarationTypes("var z;", file)).toEqual([
 			{

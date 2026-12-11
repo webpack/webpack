@@ -37,16 +37,15 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @param {string} code source
  * @param {Comment[]} comments its comments, in source order
  * @param {number} position where a declaration starts
- * @returns {string} the text of the block comment right before it, or `""`
+ * @returns {string} the text of the block comment right before it, past line comments, or `""`
  */
 const docBefore = (code, comments, position) => {
 	for (let index = comments.length - 1; index >= 0; index--) {
 		const comment = comments[index];
 		if (comment.end > position) continue;
-		return comment.type === "Block" &&
-			/^\s*$/.test(code.slice(comment.end, position))
-			? code.slice(comment.start, comment.end)
-			: "";
+		if (!/^\s*$/.test(code.slice(comment.end, position))) return "";
+		if (comment.type === "Block") return code.slice(comment.start, comment.end);
+		position = comment.start;
 	}
 	return "";
 };
@@ -2226,7 +2225,26 @@ const checkNumbers = (code, filename, facts) => {
 							"string"
 						);
 					} else {
-						store("string", args[1], argument(1));
+						// A function's name or a closure: a group taking no part may give `undefined`.
+						const passed = args[1].type;
+						const typed = functionOf(
+							passed !== null && passed.startsWith(CLOSURE)
+								? functionTypeOf(
+										/** @type {Signature} */ (signatures.get(passed))
+									)
+								: passed
+						);
+						store(
+							typed === null
+								? "string"
+								: `(${typed.parameters
+										.map((type, i) =>
+											i > 0 && type === "string | undefined" ? type : "string"
+										)
+										.join(", ")}) => string`,
+							args[1],
+							argument(1)
+						);
 					}
 					return of("string");
 				}

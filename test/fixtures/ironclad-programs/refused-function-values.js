@@ -121,6 +121,15 @@ function fromText() {
 	return 0;
 }
 
+/**
+ * @param {string} text a text
+ * @param {(match: string) => string} rename what replaces each word
+ * @returns {string} the text, replaced through a function-typed parameter
+ */
+function renamed(text, rename) {
+	return text.replace(/\w+/g, rename);
+}
+
 module.exports = {
 	chosen,
 	fromNamed,
@@ -130,5 +139,6 @@ module.exports = {
 	moves,
 	offsets,
 	overCalled,
+	renamed,
 	unknownType
 };
