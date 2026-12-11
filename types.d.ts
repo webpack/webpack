@@ -4077,7 +4077,7 @@ declare class Compilation {
 	processModuleDependenciesNonRecursive(module: Module): void;
 
 	/**
-	 * Processes the provided |.
+	 * Schedules factorization of a module from the provided options.
 	 */
 
 	/**
@@ -4089,7 +4089,7 @@ declare class Compilation {
 	): void;
 
 	/**
-	 * Processes the provided |.
+	 * Schedules factorization of a module from the provided options.
 	 */
 
 	/**
