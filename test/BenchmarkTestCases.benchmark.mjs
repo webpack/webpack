@@ -747,7 +747,7 @@ class BenchmarkRunner {
 
 		const splitTasks = await this.splitUnitTasks(benchmarkTasks);
 
-		await this.runInWorkers(
+		const shardTasks =
 			getCodspeedRunnerMode() === "simulation"
 				? pickShardTasksByTime(
 						splitTasks,
@@ -762,8 +762,16 @@ class BenchmarkRunner {
 					)
 				: isRoundRobinMode()
 					? splitTasks.filter((_, index) => index % shard[1] === shard[0] - 1)
-					: splitTasks
-		);
+					: splitTasks;
+
+		// Dealing tasks, not benchmarks, can leave a shard none, which would pass measuring nothing.
+		if (shardTasks.length === 0) {
+			throw new Error(
+				`Shard ${shard[0]}/${shard[1]} has no tasks: ${splitTasks.length} task(s) for ${shard[1]} shard(s)`
+			);
+		}
+
+		await this.runInWorkers(shardTasks);
 	}
 }
 
