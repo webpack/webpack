@@ -3,7 +3,7 @@
 /** @import { i32, i64 } from "../../../tooling/ironclad/numbers" */
 
 const limit = 10;
-limit.toString();
+limit.toExponential();
 globalThis.value = limit;
 
 /**
@@ -51,7 +51,7 @@ function global() {
  * @returns {i32} it
  */
 function external(a) {
-	return Math.round(a) | 0;
+	return Math.random(a) | 0;
 }
 
 /**
@@ -80,10 +80,10 @@ function text() {
 
 /**
  * @param {i32} a an integer
- * @returns {number} it plus pi
+ * @returns {number} it plus the smallest step past one
  */
 function property(a) {
-	return a + Math.PI;
+	return a + Number.EPSILON;
 }
 
 /**

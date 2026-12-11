@@ -11,7 +11,7 @@
  * WebAssembly instruction it stands for, so both run the same program.
  */
 
-/** @import { i32 } from "./numbers.d.ts" */
+/** @import { f64, i32, i64 } from "./numbers.d.ts" */
 
 // Pages of 64 KiB; the most an `i32` address reaches, as the compiler's memory.
 const MAXIMUM_PAGES = 32767;
@@ -99,6 +99,27 @@ const growMemory = (pages) => {
 	}
 };
 
+// Where `f64Bits` reads a number's bits on Node.js.
+const scratch = new DataView(new ArrayBuffer(8));
+
+/**
+ * @param {f64} value a number
+ * @returns {i64} its IEEE 754 bits, as WebAssembly's `i64.reinterpret_f64` gives them
+ */
+const f64Bits = (value) => {
+	scratch.setFloat64(0, value);
+	return scratch.getBigInt64(0);
+};
+
+/**
+ * @param {i64} bits a number's IEEE 754 bits
+ * @returns {f64} the number, as WebAssembly's `f64.reinterpret_i64` gives it
+ */
+const f64FromBits = (bits) => {
+	scratch.setBigInt64(0, bits);
+	return scratch.getFloat64(0);
+};
+
 /**
  * Stops the program, as WebAssembly's `unreachable` does.
  * @returns {void}
@@ -109,6 +130,8 @@ const trap = () => {
 
 module.exports = {
 	MAXIMUM_PAGES,
+	f64Bits,
+	f64FromBits,
 	find16,
 	find8,
 	growMemory,

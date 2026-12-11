@@ -262,6 +262,7 @@ const isPropertyName = (site) => {
  * @property {boolean} drops whether a method is its class's `@drop`, which consumes the instance
  * @property {number} required how many leading parameters a call must pass, the rest written `{T=}`
  * @property {string=} thisType the class a function declared `@this {C}` takes as `this`, first, as `call` passes it
+ * @property {boolean=} rest whether its last parameter is a rest parameter, an `Array<T>` of what is passed from there on
  */
 
 /** @typedef {"move" | "moveMut" | "borrow" | "borrowMut"} ParameterMode */
@@ -296,6 +297,14 @@ const SMALL_INTEGERS = new Map([
 const BIG_INTEGERS = new Map([
 	["i64", [-(BigInt(2) ** BigInt(63)), BigInt(2) ** BigInt(63) - BigInt(1)]],
 	["u64", [BigInt(0), BigInt(2) ** BigInt(64) - BigInt(1)]]
+]);
+
+// Every number type: what `toString()` writes in decimal.
+const NUMBER_TYPES = new Set([
+	...SMALL_INTEGERS.keys(),
+	...BIG_INTEGERS.keys(),
+	"f32",
+	"f64"
 ]);
 
 // Which types each type widens to with no loss, so with no conversion written.
@@ -376,6 +385,27 @@ const optionalBase = (type) =>
 
 // What `exec` gives, owned: a match's text and its captures.
 const MATCH = "RegExpExecArray";
+
+// `Number`'s tests of a number, each giving a `bool`.
+const NUMBER_TESTS = new Set([
+	"isFinite",
+	"isInteger",
+	"isNaN",
+	"isSafeInteger"
+]);
+
+// The constants of `Math`, each an `f64`.
+/** @type {Map<string, number>} */
+const MATH_CONSTANTS = new Map([
+	["E", Math.E],
+	["LN10", Math.LN10],
+	["LN2", Math.LN2],
+	["LOG10E", Math.LOG10E],
+	["LOG2E", Math.LOG2E],
+	["PI", Math.PI],
+	["SQRT1_2", Math.SQRT1_2],
+	["SQRT2", Math.SQRT2]
+]);
 
 // A closure's type, its function's range after it: the key of its signature too.
 const CLOSURE = "closure:";
@@ -1186,19 +1216,32 @@ const checkNumbers = (code, filename, facts) => {
 		/** @type {(string | null)[]} */
 		const parameters = [];
 		const count = site.fieldCount(Field.params, fn);
+		let rest = false;
 		for (let i = 0; i < count; i++) {
 			const written = site.field(i, Field.params, fn);
-			// A parameter with a default is typed as its name is.
+			rest = site.type(written) === NodeType.RestElement;
+			// A parameter with a default is typed as its name is; `...values`, as an array of `@param {...T}`.
 			const parameter =
 				site.type(written) === NodeType.AssignmentPattern
 					? site.field(0, Field.left, written)
-					: written;
+					: rest
+						? site.field(0, Field.argument, written)
+						: written;
 			const name =
 				site.type(parameter) === NodeType.Identifier
 					? site.name(parameter)
 					: "";
 			names.push(name);
-			parameters.push(name ? typeIn(parameterType(doc, name)) : null);
+			const type = name ? parameterType(doc, name) : null;
+			parameters.push(
+				type === null
+					? null
+					: rest
+						? type.startsWith("...")
+							? typeIn(`Array<${type.slice(3)}>`)
+							: null
+						: typeIn(type)
+			);
 		}
 		const returns = typeIn(
 			types.tagType(doc, "returns") || types.tagType(doc, "return")
@@ -1225,7 +1268,8 @@ const checkNumbers = (code, filename, facts) => {
 				modes,
 				mutatesThis: marked.get("this") === "mut",
 				drops,
-				required: requiredCount(doc, names)
+				required: rest ? names.length - 1 : requiredCount(doc, names),
+				...(rest && { rest })
 			}
 		};
 	};
@@ -1774,8 +1818,14 @@ const checkNumbers = (code, filename, facts) => {
 		 * @param {Signature} signature what it calls
 		 */
 		const storeArguments = (node, args, signature) => {
+			const last = signature.parameters.length - 1;
 			for (let i = 0; i < args.length; i++) {
 				const argument = site.field(i, Field.arguments, node);
+				// What a rest parameter collects is each one of its array's items.
+				if (signature.rest === true && i >= last) {
+					store(listElement(signature.parameters[last]), args[i], argument);
+					continue;
+				}
 				if (isFunctionNodeAt(site, argument)) {
 					const parameter = functionOf(signature.parameters[i] || null);
 					if (parameter === null) {
@@ -1965,7 +2015,13 @@ const checkNumbers = (code, filename, facts) => {
 					return of(signature.returns);
 				}
 				if (name === "BigInt") return of("i64");
-				if (name === "Number") return of("f64");
+				if (name === "Number" || name === "parseInt" || name === "parseFloat") {
+					return of("f64");
+				}
+				if (name === "String" && args.length === 1) return of("string");
+				if ((name === "isNaN" || name === "isFinite") && args.length === 1) {
+					return of("bool");
+				}
 				return UNKNOWN;
 			}
 			if (
@@ -2080,8 +2136,22 @@ const checkNumbers = (code, filename, facts) => {
 				storeArguments(node, args, method);
 				return of(method.returns);
 			}
+			if (owner === "Number" && NUMBER_TESTS.has(property)) return of("bool");
+			// A number's `toString()`, `toFixed(digits)` and `toPrecision(digits)`: its decimal text.
+			if (
+				receiver !== null &&
+				NUMBER_TYPES.has(receiver) &&
+				((property === "toString" && args.length === 0) ||
+					((property === "toFixed" || property === "toPrecision") &&
+						args.length === 1))
+			) {
+				if (args.length === 1) {
+					store("i32", args[0], site.field(0, Field.arguments, node));
+				}
+				return of("string");
+			}
 			if (owner === "Math") {
-				if (property === "imul") return of("i32");
+				if (property === "imul" || property === "clz32") return of("i32");
 				// The least or greatest of integers is one of them, so it keeps their type;
 				// a `bigint` throws in `Math.min`, so `i64` stays out.
 				if ((property === "min" || property === "max") && args.length > 1) {
@@ -2144,6 +2214,10 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.Identifier: {
 					const name = site.name(node);
 					const type = lookup(name);
+					// The global `NaN` and `Infinity`, which no local hides.
+					if (type === null && (name === "NaN" || name === "Infinity")) {
+						return of("f64");
+					}
 					const named = type === null ? signatures.get(name) : undefined;
 					// A function named as a value: its function type.
 					return of(named === undefined ? type : functionTypeOf(named));
@@ -2262,6 +2336,15 @@ const checkNumbers = (code, filename, facts) => {
 								)
 							: undefined;
 					if (member !== undefined) return of(member);
+					// `Math.PI` and the other constants of `Math`.
+					if (
+						site.type(object) === NodeType.Identifier &&
+						site.name(object) === "Math" &&
+						!site.flag(Flag.computed, node) &&
+						MATH_CONSTANTS.has(site.name(site.field(0, Field.property, node)))
+					) {
+						return of("f64");
+					}
 					// Using a `T | undefined` reads its `T`; `undefined` stops the program there.
 					const array = unwrapped(typeOf(object).type);
 					if (
@@ -2955,6 +3038,7 @@ module.exports = {
 	CLOSURE,
 	ERRORS_FILE,
 	MATCH,
+	MATH_CONSTANTS,
 	MODULE_EXPORT,
 	RULES,
 	STRING_METHODS,

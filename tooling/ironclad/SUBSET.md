@@ -277,6 +277,24 @@ copies a returned string out, then releases it.
 **Out of range differs:** `charCodeAt` past the end gives `NaN` on Node.js;
 compiled, it stops the program, as an array index does.
 
+Numbers become text with `String(n)`, `n.toString()`, `toFixed(digits)` and
+`toPrecision(digits)`, and text becomes a number with `Number(text)`,
+`parseFloat` and `parseInt(text, radix)`, all in `numerals.js`, written in this
+subset. Each writes and reads exactly what V8 does: a double's digits come from
+exact arithmetic on big integers, as V8's fallback, double-conversion's bignum
+dtoa, finds them (the fewest that read back, a tie made even), and text is
+read to the nearest double, a tie to the even one; `parseInt` in a radix that
+is no power of two adds 32-bit parts in doubles, as V8 does. A `u64` is not
+written as text yet.
+
+`Math`'s functions that WebAssembly has instructions for, its rounding ones,
+`sqrt`, `abs`, `sign`, `clz32`, `min`, `max`, `imul` and `fround`, and its
+constants compile to them; the others, its trigonometric, exponential and
+logarithmic functions, `pow` and the hypotenuse, are imported from the host's `Math`,
+which `instantiate` gives, so each equals Node.js's result. `isNaN`, `isFinite`
+and `Number`'s tests of a number compile too, as do the global `NaN` and
+`Infinity`.
+
 ## Arrays
 
 `Array<T>`, also written `T[]`, holds numbers, booleans, strings, instances,
@@ -474,6 +492,9 @@ Allowed: `function` declarations, `const` and `let`, `if`, `while`, `do…while`
 `try`, `catch` and `finally`. A `finally` runs on a `return`, after the
 return's value is computed, when the block falls through and when an error
 passes through it; leaving it by `break` or `continue` is refused for now.
+
+A rest parameter, `...values` with `@param {...T} values`, gets a new `T[]`
+of what a call passes from there on, which it owns, as a `Vec<T>` moved in.
 
 What is thrown is an instance of `Error` or a class extending it. `Error`,
 `SyntaxError`, `TypeError` and `RangeError` come from `errors.js`, linked into

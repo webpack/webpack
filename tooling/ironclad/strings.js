@@ -49,6 +49,17 @@ function stringNew(length, width) {
 }
 
 /**
+ * Writes a unit of a new one-byte string, before anything reads it.
+ * @param {i32} text a string `stringNew` made one byte a unit
+ * @param {i32} index where
+ * @param {i32} code the unit, below 256
+ * @returns {void}
+ */
+function stringSetUnit(text, index, code) {
+	store8(text + CHARACTERS + index, code);
+}
+
+/**
  * @param {i32} text a string
  * @returns {void}
  */
@@ -321,6 +332,7 @@ module.exports = {
 	stringRelease,
 	stringRetain,
 	stringScanClass,
+	stringSetUnit,
 	stringSlice,
 	stringStartsWith,
 	stringToLowerCase
