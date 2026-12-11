@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Track build dependency imports whose binding name holds a `\u` escape.
+Track build dependency imports and re-exports with escaped names.

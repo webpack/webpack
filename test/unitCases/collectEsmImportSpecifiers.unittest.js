@@ -79,6 +79,37 @@ const withParser = (source, typescript = false) => {
 };
 
 describe("collectEsmImportSpecifiers", () => {
+	it.each([false, true])(
+		"should collect escaped named re-exports (typescript=%s)",
+		(typescript) => {
+			const source = fixture(
+				"javascript",
+				"collect-esm-import-specifiers-escaped-named-export"
+			);
+			expect([...withParser(source, typescript)]).toEqual([
+				["braced", false],
+				["fixed", false]
+			]);
+			expect([...collectEsmImportSpecifiers(source, { typescript })]).toEqual([
+				["braced", false],
+				["fixed", false]
+			]);
+		}
+	);
+
+	it.each([false, true])(
+		"should collect an escaped async import binding (typescript=%s)",
+		(typescript) => {
+			const source = fixture(
+				"javascript",
+				"prettier-tests-format-js-export-default-escaped-import-js-c8f739aadfe0"
+			);
+			expect([...collectEsmImportSpecifiers(source, { typescript })]).toEqual([
+				["async", false]
+			]);
+		}
+	);
+
 	const cases = [
 		[
 			"default import",
@@ -1322,6 +1353,14 @@ describe("collectEsmImportSpecifiers", () => {
 	describe("malformed source", () => {
 		/** @type {[string, string, [string, boolean][]][]} */
 		const malformed = [
+			[
+				"invalid escape in an exported name",
+				fixture(
+					"javascript",
+					"collect-esm-import-specifiers-malformed-export-name-escape"
+				),
+				[["after", false]]
+			],
 			[
 				"empty source",
 				fixture(
