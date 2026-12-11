@@ -1723,9 +1723,10 @@ const checkNumbers = (code, filename, facts) => {
 				const count = site.fieldCount(Field.body, site.node);
 				for (let i = 0; i < count; i++) {
 					const statement = site.field(i, Field.body, site.node);
+					// A constant, or module state in a `let`.
 					if (
 						site.type(statement) !== NodeType.VariableDeclaration ||
-						site.textOf(Part.kind, statement) !== "const"
+						site.textOf(Part.kind, statement) === "var"
 					) {
 						continue;
 					}
@@ -1745,6 +1746,11 @@ const checkNumbers = (code, filename, facts) => {
 						const id = site.field(0, Field.id, declarator);
 						const init = site.field(0, Field.init, declarator);
 						if (site.type(id) !== NodeType.Identifier) continue;
+						if (init === 0) {
+							constants.set(site.name(id), declared);
+							if (facts) facts.types.set(rangeKey(site, id), declared);
+							continue;
+						}
 						const value = literalOf(site, init);
 						// A regular expression is a `RegExp`; the compiler takes one character class.
 						// A `new RegExp(…)` whose pattern is known when the program compiles is one too.
