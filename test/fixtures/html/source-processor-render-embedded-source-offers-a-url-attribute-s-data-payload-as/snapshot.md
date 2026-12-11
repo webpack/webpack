@@ -7,7 +7,7 @@ attr[5,8|10,42|9,10|42,43]" open[0,44|1,4] attr[52,55|57,88|56,57|88,89]" open[4
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,157]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -37,18 +37,6 @@ warning[0,44]:expected-doctype-but-got-start-tag
 <img src="data:image/svg+xml,<svg>  </svg>"><iframe src="data:text/html,<p>  a  </p>"></iframe><object data='data:application/json,{ "a" : 1 }'></object>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-svg:"<svg>  </svg>" html:"<p>  a  </p>" json:"{ \"a\" : 1 }"
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"svg":"<svg></svg>","html":"<p>a</p>","json":"{\"a\":1}"}}}: code
-
-```
-<img src="data:image/svg+xml,<svg></svg>"><iframe src="data:text/html,<p>a</p>"></iframe><object data='data:application/json,{"a":1}'></object>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
 
 ```
@@ -59,4 +47,16 @@ svg:"<svg>  </svg>" html:"<p>  a  </p>" json:"{ \"a\" : 1 }"
 
 ```
 <img src="data:image/svg+xml,<svg>  </svg>"><iframe src="data:text/html,<p>  a  </p>"></iframe><object data='data:application/json,{ "a" : 1 }'></object>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+svg:"<svg>  </svg>" html:"<p>  a  </p>" json:"{ \"a\" : 1 }"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"svg":"<svg></svg>","html":"<p>a</p>","json":"{\"a\":1}"}}}: code
+
+```
+<img src="data:image/svg+xml,<svg></svg>"><iframe src="data:text/html,<p>a</p>"></iframe><object data='data:application/json,{"a":1}'></object>
 ```

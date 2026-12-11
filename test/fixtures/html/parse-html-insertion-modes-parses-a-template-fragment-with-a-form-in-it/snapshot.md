@@ -7,7 +7,7 @@ open[0,10|1,9] open[10,16|11,15] attr[23,27|29,30|28,29|30,31]" open[16,32|17,22
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,67]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,67] name="template" name[1,9] content[10,56] startTag[0,10] endTag[56,67]
@@ -41,7 +41,7 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## parses {"options":{"fragmentContext":"template"}}: tree
 
 ```
-Document[0,0]
+Document[0,67]
   childNodes: Element[0,0] name="html"
     childNodes: Element[0,67] name="template" name[1,9] content[10,56] startTag[0,10] endTag[56,67]
       content: DocumentFragment[0,0]

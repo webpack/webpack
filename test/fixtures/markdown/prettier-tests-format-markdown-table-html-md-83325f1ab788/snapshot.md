@@ -42,7 +42,7 @@ Default | CLI Override | API Override
 ```
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`\"none\"\` | \<code\>\-\-trailing\-comma \<none\|es5\|all\>\<\/code\> | \<code\>trailingComma\: \"\<none\|es5\|all\>\"\<\/code\> |
+| `"none"` | <code>--trailing-comma <none&#124;es5&#124;all></code> | <code>trailingComma: "<none&#124;es5&#124;all>"</code> |
 ```
 
 ## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
@@ -50,5 +50,5 @@ Default | CLI Override | API Override
 ```
 | Default | CLI Override | API Override |
 | --- | --- | --- |
-| \`\"none\"\` | \<code\>\-\-trailing\-comma \<none\|es5\|all\>\<\/code\> | \<code\>trailingComma\: \"\<none\|es5\|all\>\"\<\/code\> |
+| `"none"` | <code>--trailing-comma <none&#124;es5&#124;all></code> | <code>trailingComma: "<none&#124;es5&#124;all>"</code> |
 ```

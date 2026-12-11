@@ -7,7 +7,7 @@ open[0,6|1,5] warning[7,8]:unexpected-null-character text[6,9] open[9,19|10,18] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,30]
   childNodes: Element[0,30] name="html" name[1,5] content[6,30] startTag[0,6]
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

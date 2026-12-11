@@ -10,12 +10,12 @@ se[599995,599999|599997,599998] open[599999,600002|600000,600001] open[600002,60
 ## parses: tree
 
 ```
-length 13866353, sha256 14851ebf690b9d18
-Document[0,0]
+length 13866358, sha256 384c7c90d291b7ab
+Document[0,600014]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[0,600014] name="div" name[1,4] co
+      childNodes: Element[0,600014] name="div" name[1,
 …
             childNodes: Element[600002,600010] name="b" name[600003,600004] content[600005,600006] startTag[600002,600005] endTag[600006,600010]
               childNodes: Text[600005,600006] value="x"

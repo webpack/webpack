@@ -7,7 +7,7 @@ open[0,9|1,8] open[9,16|10,14|14,15]/ open[16,20|17,19] attr[23,27|28,29] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,88]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -26,10 +26,16 @@ Document[0,0]
 warning[0,9]:expected-doctype-but-got-start-tag warning[0,9]:unexpected-start-tag-ignored warning[46,56]:unexpected-end-tag warning[64,71]:unexpected-start-tag-ignored warning[71,79]:unexpected-end-tag
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<math/><h2><a href=x><input></a></h2><source><mi></mi>
+```
+
 ## parses {"options":{"fragmentContext":"table","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,88]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,56] name="caption" name[1,8] content[9,46] startTag[0,9] endTag[46,56]
       childNodes[0]: Element[9,16] name="math" mathml name[10,14] content[16,16] startTag[9,16]
@@ -46,10 +52,4 @@ Document[0,0]
 
 ```
 warning[56,64]:unexpected-start-tag-implies-table-voodoo warning[79,83]:unexpected-start-tag-implies-table-voodoo warning[83,88]:unexpected-end-tag-implies-table-voodoo
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-<math/><h2><a href=x><input></a></h2><source><mi></mi>
 ```

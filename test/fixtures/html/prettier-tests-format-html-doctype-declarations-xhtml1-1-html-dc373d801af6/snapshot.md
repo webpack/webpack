@@ -7,7 +7,7 @@ doctype[0,97|10,14|23,48|51,95] text[97,98] attr[104,109|111,139|110,111|139,140
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,711]
   childNodes[0]: Doctype[0,97] name="html" publicId[23,48] systemId[51,95]
   childNodes[1]: Element[98,711] name="html" name[99,103] content[141,711] startTag[98,141]
     attributes: Attribute[104,140] name="xmlns" value="http://www.w3.org/1999/xhtml" name[104,109] value[111,139]

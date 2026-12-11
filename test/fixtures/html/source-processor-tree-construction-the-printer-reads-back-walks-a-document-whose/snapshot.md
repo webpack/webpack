@@ -7,7 +7,7 @@ open[0,3|1,2] text[3,4] close[4,8|6,7] text[8,9] open[9,14|10,13] text[14,16] cl
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,60]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -50,5 +50,5 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## prints {"skip":{"text":true},"visit":true}: visits
 
 ```
-Document[0,0] Element(html)[0,0] Element(head)[0,0] /Element Element(body)[0,0] Element(p)[0,8] /Element Element(pre)[9,22] /Element Element(p)[22,36] /Element Element(textarea)[37,60] /Element /Element /Element /Document
+Document[0,60] Element(html)[0,0] Element(head)[0,0] /Element Element(body)[0,0] Element(p)[0,8] /Element Element(pre)[9,22] /Element Element(p)[22,36] /Element Element(textarea)[37,60] /Element /Element /Element /Document
 ```

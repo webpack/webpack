@@ -7,7 +7,7 @@ warning[21,22]:missing-whitespace-after-doctype-public-keyword doctype[0,25|10,1
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,25]
   childNodes[0]: Doctype[0,25] name="html" publicId[22,23]
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

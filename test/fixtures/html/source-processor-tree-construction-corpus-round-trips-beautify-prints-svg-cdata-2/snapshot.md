@@ -7,7 +7,7 @@ open[0,5|1,4] warning[5,14]:cdata-in-html-content warning[14,15]:unexpected-null
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,34]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[24,34] name="frameset" name[25,33] content[34,34] startTag[24,34]

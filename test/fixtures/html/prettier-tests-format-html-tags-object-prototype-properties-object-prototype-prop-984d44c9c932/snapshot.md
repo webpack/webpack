@@ -7,7 +7,7 @@ open[0,13|1,12] text[13,24] close[24,38|26,37] text[38,39] open[39,55|40,54] tex
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,597]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

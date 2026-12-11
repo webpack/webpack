@@ -7,7 +7,7 @@ comment[0,31|4,28|0,4]<!-- text[31,32] open[32,37|33,36] text[37,38] open[38,47|
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,5877]
   childNodes[0]: Comment[0,31] value=" unknown tag with colon "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

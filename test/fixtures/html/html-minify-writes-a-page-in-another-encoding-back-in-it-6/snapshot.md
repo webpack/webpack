@@ -7,12 +7,12 @@ attr[6,13|15,25|14,15|25,26]" open[0,27|1,5] text[27,28] attr[33,38|40,41|39,40|
 ## parses: tree
 
 ```
-length 770, sha256 1a6a5c18d31096f5
-Document[0,0]
+length 771, sha256 d9a71547ea5ec102
+Document[0,80]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,27] name="meta" selfClosing name[1,5] content[27,27] startTag[0,27]
-    
+   
 …
    childNodes: Text[44,48] value="café"
       childNodes[1]: Element[52,80] name="script" name[53,59] content[60,71] startTag[52,60] endTag[71,80]

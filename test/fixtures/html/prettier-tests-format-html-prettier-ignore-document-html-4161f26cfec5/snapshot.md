@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] text[15,16] attr[22,27|29,34|28,29|34,35]" attr[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,719]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[16,719] name="html" name[17,21] content[46,719] startTag[16,46]
     attributes[0]: Attribute[22,35] name="class" value="no-js" name[22,27] value[29,34]

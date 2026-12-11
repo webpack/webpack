@@ -7,7 +7,7 @@ open[0,3|1,2] open[3,10|4,9] close[10,18|12,17] end=18
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,18]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -36,7 +36,7 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ## parses {"options":{"srcdoc":true}}: tree
 
 ```
-Document[0,0]
+Document[0,18]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

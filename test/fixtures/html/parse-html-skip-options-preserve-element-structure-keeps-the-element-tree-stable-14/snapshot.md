@@ -7,7 +7,7 @@ comment[0,11|4,8|0,4]<!-- open[11,14|12,13] text[14,15] comment[15,26|19,23|15,1
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,41]
   childNodes[0]: Comment[0,11] value=" c1 "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -39,7 +39,7 @@ warning[11,14]:expected-doctype-but-got-start-tag
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,41]
   childNodes[0]: Comment[0,11] value=" c1 "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -52,7 +52,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,41]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -63,7 +63,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,41]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -73,7 +73,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,41]
   childNodes[0]: Comment[0,11] value=" c1 "
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
@@ -86,7 +86,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"comments":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,41]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -97,7 +97,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"comments":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,41]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

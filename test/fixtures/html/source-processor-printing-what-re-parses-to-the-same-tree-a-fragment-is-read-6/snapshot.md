@@ -7,7 +7,7 @@ open[0,9|1,8] open[9,16|10,14|14,15]/ open[16,20|17,19] attr[23,27|28,29] open[2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,66]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -47,7 +47,7 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[0,9]:unexpected-start-ta
 ## parses {"options":{"fragmentContext":"table","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,66]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,47] name="caption" name[1,8] content[9,37] startTag[0,9] endTag[37,47]
       childNodes[0]: Element[9,16] name="math" mathml name[10,14] content[16,16] startTag[9,16]

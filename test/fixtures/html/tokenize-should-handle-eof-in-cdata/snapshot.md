@@ -7,7 +7,7 @@ warning[0,9]:cdata-in-html-content comment[0,17|2,17|0,2]<! end=17
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,17]
   childNodes[0]: Comment[0,17] value="[CDATA[unclosed"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

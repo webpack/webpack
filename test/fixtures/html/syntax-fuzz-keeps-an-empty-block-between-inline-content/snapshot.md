@@ -7,7 +7,7 @@ text[0,1] open[1,8|2,7] close[8,16|10,15] warning[17,17]:eof-before-tag-name tex
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,17]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

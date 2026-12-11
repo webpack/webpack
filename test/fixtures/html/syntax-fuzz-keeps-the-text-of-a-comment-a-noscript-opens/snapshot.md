@@ -7,7 +7,7 @@ open[0,10|1,9] error[27,27]:eof-in-comment comment[10,27|14,27|10,14]<!-- end=27
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,27]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,27] name="noscript" name[1,9] content[10,27] startTag[0,10]

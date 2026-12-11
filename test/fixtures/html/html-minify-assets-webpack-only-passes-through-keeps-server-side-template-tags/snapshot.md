@@ -7,7 +7,7 @@ comment[0,17|1,16|0,1]< text[17,18] open[18,24|19,23] open[24,30|25,29] open[30,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,52]
   childNodes[0]: ProcessingInstruction[0,17] name="php" value="echo $t; "
   childNodes[1]: Element[18,52] name="html" name[19,23] content[24,45] startTag[18,24] endTag[45,52]
     childNodes[0]: Element[0,0] name="head"

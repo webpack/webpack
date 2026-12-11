@@ -7,7 +7,7 @@ warning[2,16]:disallowed-processing-instruction-target comment[0,23|1,22|0,1]< e
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,23]
   childNodes[0]: Comment[0,23] value="?XML-stylesheet href?"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

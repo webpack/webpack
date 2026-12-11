@@ -63,13 +63,13 @@ Root[0,54]
         children: Text[27,31] value="todo"
   children[2]: Table[33,54] value="left,center"
     children[0]: TableRow[33,39]
-      children[0]: TableCell[33,39]
-        children: Text[33,38] value="a"
-      children[1]: TableCell[33,39]
-        children: Text[33,38] value="b"
+      children[0]: TableCell[34,35]
+        children: Text[34,35] value="a"
+      children[1]: TableCell[36,37]
+        children: Text[36,37] value="b"
     children[1]: TableRow[48,54]
-      children[0]: TableCell[48,54]
-        children: Text[48,53] value="1"
-      children[1]: TableCell[48,54]
-        children: Text[48,53] value="2"
+      children[0]: TableCell[49,50]
+        children: Text[49,50] value="1"
+      children[1]: TableCell[51,52]
+        children: Text[51,52] value="2"
 ```

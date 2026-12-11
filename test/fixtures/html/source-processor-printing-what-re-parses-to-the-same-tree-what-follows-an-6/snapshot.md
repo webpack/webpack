@@ -7,7 +7,7 @@ open[0,8|1,7] error[22,22]:eof-in-script-html-comment-like-text text[8,22] end=2
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,22]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,22] name="script" name[1,7] content[8,22] startTag[0,8]

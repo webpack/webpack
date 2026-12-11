@@ -10,11 +10,11 @@ doctype[0,15|10,14|-1,-1|-1,-1] open[15,21|16,20] open[21,27|22,26] open[27,32|2
 ## parses: tree
 
 ```
-length 13626545, sha256 91ba03c22b1a1a2a
-Document[0,0]
+length 13626550, sha256 935eba1d89140eb1
+Document[0,600052]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[15,600052] name="html" name[16,20] content[21,600045] startTag[15,21] endTag[600045,600052]
-    childNodes[0]: Element
+    childNodes[0]: El
 …
 32]
           childNodes: Element[600020,600028] name="b" name[600021,600022] content[600023,600024] startTag[600020,600023] endTag[600024,600028]

@@ -7,7 +7,7 @@ open[0,3|1,2] text[3,4] open[4,7|5,6] text[7,8] close[8,12|10,11] text[12,13] en
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,13]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -40,7 +40,7 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[8,12]:adoption-agency-1.
 ## parses {"options":{"skip":{"text":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,13]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -52,7 +52,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,13]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -64,7 +64,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,13]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -76,7 +76,7 @@ Document[0,0]
 ## parses {"options":{"skip":{"text":true,"comments":true,"doctype":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,13]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

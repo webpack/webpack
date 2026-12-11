@@ -29,13 +29,13 @@ Document[0,47]
 ## prints {"skip":{"comments":true},"visit":true}: visits
 
 ```
-Document[0,0] Element(svg)[0,47] Element(style)[5,30] Text[12,22] /Text /Element /Element /Document
+Document[0,47] Element(svg)[0,47] Element(style)[5,30] Text[12,22] /Text /Element /Element /Document
 ```
 
 ## prints {"visit":{"fields":["name"],"at":[{"type":"Element","name":"style","do":"skipChildren"}]}}: visits
 
 ```
-Document[0,0] name=""
+Document[0,47] name=""
 Element[0,47] name="svg"
 Element[5,30] name="style" !skipChildren
 /Element

@@ -7,7 +7,7 @@ text[0,1] doctype[1,16|11,15|-1,-1|-1,-1] open[16,23|17,22] text[23,24] close[24
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,36]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -39,5 +39,5 @@ warning[0,1]:expected-doctype-but-got-chars warning[1,16]:unexpected-doctype
 ## prints {"visit":true}: visits
 
 ```
-Document[0,0] Doctype(html)[1,16] /Doctype Element(html)[0,0] Element(head)[0,0] Element(title)[16,32] Text[23,24] /Text /Element /Element Element(body)[0,0] Element(p)[32,36] Text[35,36] /Text /Element /Element /Element /Document
+Document[0,36] Doctype(html)[1,16] /Doctype Element(html)[0,0] Element(head)[0,0] Element(title)[16,32] Text[23,24] /Text /Element /Element Element(body)[0,0] Element(p)[32,36] Text[35,36] /Text /Element /Element /Element /Document
 ```

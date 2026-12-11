@@ -7,7 +7,7 @@ open[0,3|1,2] attr[7,10|12,15|11,12|15,16]" warning[3,17]:end-tag-with-attribute
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,17]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

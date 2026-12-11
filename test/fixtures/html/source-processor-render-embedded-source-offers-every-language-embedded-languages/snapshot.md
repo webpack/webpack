@@ -7,7 +7,7 @@ open[0,7|1,6] text[7,29] close[29,37|31,36] open[37,45|38,44] text[45,61] close[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,258]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,37] name="style" name[1,6] content[7,29] startTag[0,7] endTag[29,37]
@@ -48,18 +48,6 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>  .a { color : red }  </style><script>  var  a  =  1  </script><script type=application/json>  { "a" :  1 }  </script><p style="  color : red  ">x</p><svg viewBox="0 0 2 2">   <rect/>   </svg><iframe srcdoc="<p>   inner   </p>"></iframe>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/embedded-stylesheet:"  .a { color : red }  " javascript/script:"  var  a  =  1  " json:"  { \"a\" :  1 }  " css/block-contents:"  color : red  " svg/foreign-element:"<svg viewBox=\"0 0 2 2\">   <rect/>   </svg>" html/srcdoc:"<p>   inner   </p>"
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"css":"/*css*/","javascript/script":"/*javascript*/","json":"/*json*/","css/block-contents":"/*css*/","svg/foreign-element":"/*svg*/","html/srcdoc":"/*html*/"}}}: code
-
-```
-<style>/*css*/</style><script>/*javascript*/</script><script type=application/json>/*json*/</script><p style=/*css*/>x</p>/*svg*/<iframe srcdoc="/*html*/"></iframe>
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
 
 ```
@@ -70,4 +58,16 @@ css/embedded-stylesheet:"  .a { color : red }  " javascript/script:"  var  a  = 
 
 ```
 <style>  .a { color : red }  </style><script>  var  a  =  1  </script><script type=application/json>  { "a" :  1 }  </script><p style="  color : red  ">x</p><svg viewBox="0 0 2 2">   <rect/>   </svg><iframe srcdoc="<p>   inner   </p>"></iframe>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css/embedded-stylesheet:"  .a { color : red }  " javascript/script:"  var  a  =  1  " json:"  { \"a\" :  1 }  " css/block-contents:"  color : red  " svg/foreign-element:"<svg viewBox=\"0 0 2 2\">   <rect/>   </svg>" html/srcdoc:"<p>   inner   </p>"
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":{"name":"answers","options":{"css":"/*css*/","javascript/script":"/*javascript*/","json":"/*json*/","css/block-contents":"/*css*/","svg/foreign-element":"/*svg*/","html/srcdoc":"/*html*/"}}}: code
+
+```
+<style>/*css*/</style><script>/*javascript*/</script><script type=application/json>/*json*/</script><p style=/*css*/>x</p>/*svg*/<iframe srcdoc="/*html*/"></iframe>
 ```

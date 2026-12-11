@@ -7,7 +7,7 @@ close[0,7|2,6] comment[7,17|11,14|7,11]<!-- end=17
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,17]
   childNodes[0]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -41,7 +41,7 @@ warning[0,7]:expected-doctype-but-got-end-tag
 ## parses {"options":{"fragmentContext":"html","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,17]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

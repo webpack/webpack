@@ -7,7 +7,7 @@ open[0,8|1,7] text[8,11] close[11,20|13,19] attr[28,32|34,40|33,34|40,41]" open[
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,81]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes[0]: Element[0,20] name="script" name[1,7] content[8,11] startTag[0,8] endTag[11,20]
@@ -38,12 +38,6 @@ warning[0,8]:expected-doctype-but-got-start-tag
 <script>a()</script><script type=module>import "x"</script><script>b()</script>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-javascript/script:"a()" javascript/module:"import \"x\"" javascript/script:"b()"
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
 
 ```
@@ -54,4 +48,10 @@ javascript/script:"a()" javascript/module:"import \"x\"" javascript/script:"b()"
 
 ```
 <script>a()</script><script type=module>import "x"</script><script>b()</script>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+javascript/script:"a()" javascript/module:"import \"x\"" javascript/script:"b()"
 ```

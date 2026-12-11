@@ -7,7 +7,7 @@ open[0,3|1,2] attr[11,17|18,28] open[3,29|4,10] close[29,38|31,37] end=38
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,38]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -40,6 +40,12 @@ warning[0,3]:expected-doctype-but-got-start-tag
 <p><iframe srcdoc='<p a="b">'></iframe>
 ```
 
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<p><iframe srcdoc="<p>a"></iframe>
+```
+
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
 
 ```
@@ -56,10 +62,4 @@ html/srcdoc:"<p>a"
 
 ```
 html/srcdoc:"<p>a"
-```
-
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
-
-```
-<p><iframe srcdoc="<p>a"></iframe>
 ```

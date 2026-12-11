@@ -7,7 +7,7 @@ text[0,1] comment[1,9|5,6|1,5]<!-- text[9,10] end=10
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,10]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -37,7 +37,7 @@ ab
 ## parses {"options":{"skip":{"comments":true}}}: tree
 
 ```
-Document[0,0]
+Document[0,10]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

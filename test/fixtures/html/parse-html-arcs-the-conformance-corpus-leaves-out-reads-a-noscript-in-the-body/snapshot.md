@@ -7,7 +7,7 @@ open[0,6|1,5] open[6,16|7,15] open[16,19|17,18] text[19,20] close[20,31|22,30] t
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,32]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,32] name="body" name[1,5] content[6,32] startTag[0,6]
@@ -24,10 +24,16 @@ Document[0,0]
 warning[0,6]:expected-doctype-but-got-start-tag warning[20,31]:unexpected-end-tag warning[32,32]:expected-closing-tag-but-got-eof
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<body><noscript><b>x</noscript>y</body>
+```
+
 ## parses {"options":{"scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,32]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,32] name="body" name[1,5] content[6,32] startTag[0,6]
@@ -40,10 +46,4 @@ Document[0,0]
 
 ```
 warning[0,6]:expected-doctype-but-got-start-tag
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-<body><noscript><b>x</noscript>y</body>
 ```

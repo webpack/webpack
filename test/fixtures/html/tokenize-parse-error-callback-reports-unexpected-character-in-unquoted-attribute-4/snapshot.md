@@ -7,7 +7,7 @@ warning[8,9]:unexpected-character-in-unquoted-attribute-value attr[3,6|7,10] ope
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

@@ -7,7 +7,7 @@ open[0,3|1,2] text[3,4] open[4,7|5,6] text[7,8] attr[11,18|20,26|19,20|26,27]" o
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,43]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -48,14 +48,14 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[29,33]:adoption-agency-1
 <p>1<b>2<i onclick=f(1)>3</i></b><i onclick="f( 1 )">4</i>5
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-javascript/event-handler:"f( 1 )"
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 <p>1<b>2<i onclick="f( 1 )">3</i></b><i onclick="f( 1 )">4</i>5
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+javascript/event-handler:"f( 1 )"
 ```

@@ -7,7 +7,7 @@ open[0,10|1,9] warning[10,11]:unexpected-null-character warning[14,15]:unexpecte
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,52]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -42,14 +42,14 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,11]:unexpected-null-
 "<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=color:blue>x"
 ```
 
-## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-css/block-contents:"color: red"
-```
-
 ## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: code
 
 ```
 "<textarea>\u00000:0\u0000\u00000\u0000</textarea><p style=\"color: red\">x"
+```
+
+## prints {"print":"processAsync","mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+css/block-contents:"color: red"
 ```

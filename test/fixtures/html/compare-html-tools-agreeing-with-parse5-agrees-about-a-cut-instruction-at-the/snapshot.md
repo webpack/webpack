@@ -7,7 +7,7 @@ open[0,3|1,2] text[3,4] close[4,8|6,7] error[13,13]:eof-in-processing-instructio
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,13]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

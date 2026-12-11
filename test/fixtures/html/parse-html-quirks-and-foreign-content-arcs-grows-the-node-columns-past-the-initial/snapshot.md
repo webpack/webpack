@@ -10,12 +10,12 @@ open[0,3|1,2] open[3,6|4,5] open[6,9|7,8] open[9,12|10,11] open[12,15|13,14] ope
 ## parses: tree
 
 ```
-length 25517920, sha256 6bba4c95771425df
-Document[0,0]
+length 25517924, sha256 144351785c83f8f8
+Document[0,15000]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
-      childNodes: Element[0,15000] name="i" name[1,2] conte
+      childNodes: Element[0,15000] name="i" name[1,2] c
 …
                                                                                                   childNodes: Element[14997,15000] name="i" name[14998,14999] content[15000,15000] startTag[14997,15000]
 ```

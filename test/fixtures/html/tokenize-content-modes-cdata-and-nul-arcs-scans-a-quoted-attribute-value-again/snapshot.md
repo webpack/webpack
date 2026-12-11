@@ -7,7 +7,7 @@ warning[6,7]:unexpected-null-character attr[3,4|6,13|5,6|13,14]" warning[18,19]:
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,27]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

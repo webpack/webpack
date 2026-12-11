@@ -7,7 +7,7 @@ open[0,7|1,6] text[7,8] warning[8,17]:end-tag-with-trailing-solidus close[8,17|1
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,17]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
       childNodes: Element[0,17] name="title" name[1,6] content[7,17] startTag[0,7]

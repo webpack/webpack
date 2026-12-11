@@ -7,7 +7,7 @@ attr[3,6|8,9|7,8|9,10]" warning[10,11]:missing-whitespace-between-attributes att
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,14]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

@@ -7,7 +7,7 @@ open[0,5|1,4] warning[5,14]:cdata-in-html-content warning[15,16]:unexpected-null
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,28]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -21,6 +21,12 @@ Document[0,0]
 warning[0,5]:expected-doctype-but-got-start-tag warning[15,16]:unexpected-null-character warning[17,18]:unexpected-null-character warning[5,22]:invalid-codepoint warning[5,22]:invalid-codepoint
 ```
 
+## prints {"mode":"beautify"}: code
+
+```
+<svg>a�b�c</svg>
+```
+
 ## parses {"entry":"tokenize","options":{"isForeign":true},"visit":true}: tokens
 
 ```
@@ -31,10 +37,4 @@ open[0,5|1,4] warning[15,16]:unexpected-null-character warning[17,18]:unexpected
 
 ```
 isForeign=true
-```
-
-## prints {"mode":"beautify"}: code
-
-```
-<svg>a�b�c</svg>
 ```

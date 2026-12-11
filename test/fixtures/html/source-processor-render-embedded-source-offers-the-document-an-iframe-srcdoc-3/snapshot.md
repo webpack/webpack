@@ -7,7 +7,7 @@ open[0,5|1,4] attr[13,19|21,41|20,21|41,42]" open[5,44|6,12|42,43]/ text[44,50] 
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,50]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -34,12 +34,6 @@ warning[0,5]:expected-doctype-but-got-start-tag
 <svg><iframe srcdoc="<p>x</p>"/></svg>
 ```
 
-## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
-
-```
-svg/foreign-element:"<svg><iframe srcdoc=\"<p>x</p>\"/></svg>"
-```
-
 ## prints {"mode":"minify","renderEmbeddedSource":"as-written"}: code
 
 ```
@@ -50,4 +44,10 @@ svg/foreign-element:"<svg><iframe srcdoc=\"<p>x</p>\"/></svg>"
 
 ```
 <svg><iframe srcdoc="<p>x</p>"/></svg>
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: offers
+
+```
+svg/foreign-element:"<svg><iframe srcdoc=\"<p>x</p>\"/></svg>"
 ```

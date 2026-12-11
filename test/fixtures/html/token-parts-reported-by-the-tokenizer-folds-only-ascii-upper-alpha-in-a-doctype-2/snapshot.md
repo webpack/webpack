@@ -7,7 +7,7 @@ warning[9,10]:missing-whitespace-before-doctype-name doctype[0,11|9,10|-1,-1|-1,
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,11]
   childNodes[0]: Doctype[0,11] name="Ð"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

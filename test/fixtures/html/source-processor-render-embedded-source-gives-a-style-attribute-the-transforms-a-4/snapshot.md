@@ -7,7 +7,7 @@ attr[3,8|10,37|9,10|37,38]" open[0,39|1,2] text[39,40] close[40,44|42,43] end=44
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,44]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"

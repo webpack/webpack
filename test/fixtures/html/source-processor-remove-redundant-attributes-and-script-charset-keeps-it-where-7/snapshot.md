@@ -7,7 +7,7 @@ doctype[0,15|10,14|-1,-1|-1,-1] attr[20,25|27,47|26,27|47,48]" open[15,49|16,19]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,115]
   childNodes[0]: Doctype[0,15] name="html"
   childNodes[1]: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"

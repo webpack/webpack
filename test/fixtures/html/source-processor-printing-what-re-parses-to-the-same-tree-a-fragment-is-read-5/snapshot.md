@@ -7,7 +7,7 @@ open[0,4|1,3] open[4,7|5,6] attr[13,17|18,20] open[7,21|8,12] close[21,26|23,25]
 ## parses: tree
 
 ```
-Document[0,0]
+Document[0,35]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,0] name="head"
     childNodes[1]: Element[0,0] name="body"
@@ -50,7 +50,7 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 ## parses {"options":{"fragmentContext":"svg path","scripting":true}}: tree
 
 ```
-Document[0,0]
+Document[0,35]
   childNodes: Element[0,0] name="html"
     childNodes[0]: Element[0,4] name="th" svg name[1,3] content[4,4] startTag[0,4]
     childNodes[1]: Element[4,31] name="p" name[5,6] content[7,31] startTag[4,7]
