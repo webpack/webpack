@@ -58,7 +58,7 @@ dead(5);
 readAfter();
 inLoop();
 log.push(closure()());
-mapped();
+mapped(3);
 var handler = outer();
 handler({ id: "a" });
 handler({ id: "b" });
@@ -125,4 +125,45 @@ hashed.link(go);
 hashed.link({ tag: "A", go: go.go });
 hashed.link({ tag: "A", local: true, go: go.go });
 link("d").link(go);
+var pair = (function () {
+	"use strict";
+	function both(e, a, b) {
+		if (e.n) return;
+		a = a || 1;
+		b = b || 2;
+		log.push(a, b);
+	}
+	return function (x, y) {
+		return function (e) {
+			if (!e.d) {
+				both(e, x, y);
+			}
+		};
+	};
+})();
+pair(0, 0)({});
+pair(3, 4)({});
+function readsPassed(x) {
+	(function (p) {
+		p++;
+		log.push(x, p);
+	})(x);
+}
+function passedTwice(x) {
+	(function (a, b) {
+		a++;
+		log.push(b);
+	})(x, x);
+}
+function runsFirst(x) {
+	return function () {
+		(function (u, p) {
+			p = p || 1;
+			log.push(p);
+		})((x = 5), x);
+	};
+}
+readsPassed(1);
+passedTwice(1);
+runsFirst(1)();
 console.log(log.join());
