@@ -157,11 +157,17 @@ A number property the host may leave out is refused: no number type holds
 when it is one the host passed in, so a callback taking the whole input costs
 no copy.
 
-A top-level regular expression of one ASCII character class is a constant:
-`/[A-Z]/` with `test(text)` tells whether any unit is in the class, and a
-sticky `/[^…]*/y` with `lastIndex` scans a run, its `lastIndex` a `Cell` the
-expression keeps. The compiler takes the class's members from the expression
-itself, so the two cannot disagree; any other pattern or flag is refused.
+A regular expression, top-level or written in place, is a constant. One of
+one ASCII character class is a scan: `/[A-Z]/` with `test(text)` tells
+whether any unit is in the class, and a sticky `/[^…]*/y` with `lastIndex`
+scans a run. Any other runs in `regexps.js`, a backtracking matcher with
+JavaScript's semantics, from a program `regexp-program.js` builds at compile
+time out of `@eslint-community/regexpp`'s tree; under `i`, each character and
+class already holds every unit that folds to it. A top-level global or sticky
+one keeps its `lastIndex`, a `Cell`; one written in place is a new object each
+time, so it starts at 0. `test` is compiled; lookbehind, a backreference under
+`i` or to a name two groups share, and the `m`, `s`, `u`, `v` and `d` flags
+are refused.
 
 ```js
 const ACCESSIBILITY = new Set(["private", "protected", "public"]);

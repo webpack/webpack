@@ -954,7 +954,6 @@ describe("ironclad/compile", () => {
 				"refused.js:188:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:190:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:191:20: an object at module level needs constant members, as an enum",
-				"refused.js:193:15: a regular expression needs to be one character class of ASCII, `/[…]/` to test with or `/[…]*/y` to scan a run with",
 				"refused.js:201:2: CallExpression is not supported yet",
 				"refused.js:210:2: TryStatement is not supported yet",
 				"refused.js:225:15: leaving a `try` by `break` or `continue` is not supported yet",
@@ -1543,6 +1542,52 @@ describe("ironclad/compiled programs", () => {
 		expect(() => wasm.numbers(tree)).toThrow("the tree was released");
 		expect(() => tree.release()).toThrow(
 			"only a live instance a call returned is released"
+		);
+	});
+
+	it("matches Node.js on regular expressions run by `regexps.js`, `lastIndex` included", async () => {
+		const texts = [
+			["12.5E3"],
+			["let x"],
+			["const y = 1"],
+			["http://aa"],
+			["COLOR"],
+			["hello"],
+			["-0"],
+			["abc"],
+			[""]
+		];
+		expect(
+			await differences("regexps", [
+				...callsOf("kinds", texts),
+				...callsOf("countWords", [["ab cd Ef g"], [""], ["x"]]),
+				...callsOf("tagEnd", [
+					["x <div-a b", 2],
+					["x <div", 0],
+					["<a", 0],
+					["<a", 5]
+				])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses each regular expression `regexps.js` does not run yet, where it is written", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-regexps.js"
+		);
+		await expect(
+			compile(fs.readFileSync(filename, "utf8"), "refused-regexps.js", filename)
+		).rejects.toThrow(
+			[
+				"refused-regexps.js:7:16: a lookbehind in a regular expression is not supported yet",
+				"refused-regexps.js:8:17: a regular expression's `u` flag is not supported yet",
+				"refused-regexps.js:9:21: a backreference under the `i` flag is not supported yet",
+				"refused-regexps.js:17:6: CallExpression is not supported yet",
+				"refused-regexps.js:28:9: a regular expression's `m` flag is not supported yet"
+			].join("\n")
 		);
 	});
 
@@ -2883,6 +2928,171 @@ describe("ironclad/arrays", () => {
 		arrays.arrayFree(empty);
 		arrays.arrayFree(0);
 		expect(heap.liveBlocks()).toBe(live);
+	});
+});
+
+describe("ironclad/regexps", () => {
+	const fs = require("fs");
+	const path = require("path");
+	const { regexpMatch } = require("../../../tooling/ironclad/regexps");
+	const {
+		RegExpRefusal,
+		regexpProgram
+	} = require("../../../tooling/ironclad/regexp-program");
+	const memory = require("../../../tooling/ironclad/memory");
+	const heap = require("../../../tooling/ironclad/heap");
+	const javascript = require("../../../lib/javascript/syntax");
+
+	/**
+	 * @param {RegExpExecArray} found a match of a regular expression with the `d` flag
+	 * @returns {number[]} each capture's start and end, `-1` for one that did not take part
+	 */
+	const indicesOf = (found) =>
+		/** @type {RegExpExecArray & { indices: ([number, number] | undefined)[] }} */ (
+			found
+		).indices.flatMap((pair) => (pair === undefined ? [-1, -1] : pair));
+
+	/**
+	 * @param {number[]} words a program
+	 * @returns {number} where it is in memory
+	 */
+	const place = (words) => {
+		const at = heap.allocate(words.length * 4);
+		for (let i = 0; i < words.length; i++) memory.store32(at + i * 4, words[i]);
+		return at;
+	};
+
+	it("runs on Node.js as RegExp does: every regular expression of the syntax layers, captures included", () => {
+		const root = path.join(__dirname, "../../../lib");
+		const files = ["css", "html", "javascript"].flatMap((lang) =>
+			["tokenizer", "parser", "printer"].map((part) =>
+				path.join(root, lang, `syntax-${part}.js`)
+			)
+		);
+		/** @type {RegExp[]} */
+		const regexps = [];
+		/** @type {string[]} */
+		const sources = [];
+		for (const file of files) {
+			const source = fs.readFileSync(file, "utf8");
+			sources.push(source);
+			new javascript.SourceProcessor()
+				.use({
+					[javascript.parser.NodeType.Literal]: (site) => {
+						const value = site.value(site.node);
+						if (value instanceof RegExp) regexps.push(value);
+					}
+				})
+				.process(source, { sourceType: "script" });
+		}
+		const corpus = sources.join("\n");
+		let seed = 1;
+		/**
+		 * @param {number} below a bound
+		 * @returns {number} a pseudo-random integer under it, the same each run
+		 */
+		const next = (below) => {
+			seed = (seed * 1103515245 + 12345) & 0x7fffffff;
+			return seed % below;
+		};
+		/** @type {string[]} */
+		const differing = [];
+		let refused = 0;
+		for (const regexp of regexps) {
+			/** @type {number[]} */
+			let words;
+			try {
+				words = regexpProgram(regexp.source, regexp.flags);
+			} catch (err) {
+				if (!(err instanceof RegExpRefusal)) throw err;
+				refused++;
+				continue;
+			}
+			const program = place(words);
+			const alphabet = [
+				...regexp.source.replace(/\\./g, ""),
+				..."aZ09 _-.\n\t\u00e9\u0130\u212a"
+			];
+			/** @type {string[]} */
+			const texts = [];
+			for (let i = 0; i < 8; i++) {
+				let text = "";
+				for (let j = next(12); j > 0; j--)
+					text += alphabet[next(alphabet.length)];
+				texts.push(text);
+			}
+			for (let i = 0; i < 4; i++) {
+				const start = next(corpus.length - 80);
+				texts.push(corpus.slice(start, start + next(80)));
+			}
+			const flags = regexp.flags.replace(/[gy]/g, "");
+			for (const text of texts) {
+				for (const start of [0, 2]) {
+					for (const sticky of [false, true]) {
+						const native = new RegExp(
+							regexp.source,
+							`${flags}d${sticky ? "y" : "g"}`
+						);
+						native.lastIndex = start;
+						const found = native.exec(text);
+						const expected = found === null ? [-1, -1] : indicesOf(found);
+						const slots = Array.from(regexpMatch(program, text, start, sticky));
+						const actual = slots[0] === -1 ? [-1, -1] : slots;
+						if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+							differing.push(
+								`${regexp} ${JSON.stringify(text)} ${start} ${sticky}`
+							);
+						}
+					}
+				}
+			}
+			heap.release(program);
+		}
+		expect(differing).toEqual([]);
+		expect(regexps.length).toBeGreaterThan(600);
+		// Lookbehind, `u` and a backreference under `i`, refused for now.
+		expect(refused).toBe(6);
+	});
+
+	// cspell:ignore aaab aaac
+	it("runs each instruction's ways as RegExp does", () => {
+		/** @type {[RegExp, string[]][]} */
+		const cases = [
+			[/a.$/, ["a", "a\n", "ab", "a\u2028"]],
+			[/(?=(a+))a\1?c|(?=(b))bb/, ["aac", "aaac", "abb", "bb", "b"]],
+			[/(a)?b\1/, ["b", "ab", "aba", "abab", "abac"]],
+			[/(ab)\1/, ["aba", "abab"]],
+			[/(?!a*b)\w+/, ["aab", "aac", "c"]],
+			[/(?!(a)b)\w/, ["ab", "ac"]],
+			[/a{1,3}?b|x{2,4}/, ["aaab", "ab", "xxxxx"]],
+			[/[\D\S][^\W]/i, ["9a", " K", "\u017f1"]]
+		];
+		/** @type {string[]} */
+		const differing = [];
+		for (const [regexp, texts] of cases) {
+			const program = place(regexpProgram(regexp.source, regexp.flags));
+			for (const text of texts) {
+				const native = new RegExp(regexp.source, `${regexp.flags}dg`);
+				const found = native.exec(text);
+				const expected = found === null ? [-1, -1] : indicesOf(found);
+				const slots = Array.from(regexpMatch(program, text, 0, false));
+				const actual = slots[0] === -1 ? [-1, -1] : slots;
+				if (JSON.stringify(actual) !== JSON.stringify(expected)) {
+					differing.push(`${regexp} ${JSON.stringify(text)}`);
+				}
+			}
+			heap.release(program);
+		}
+		expect(differing).toEqual([]);
+		expect(() => regexpProgram("(?<a>x)|(?<a>y)\\k<a>", "")).toThrow(
+			"a backreference to a name two groups share is not supported yet"
+		);
+	});
+
+	it("stops at an instruction it does not know", () => {
+		const program = place([2, 0, 0, 99]);
+		expect(() => regexpMatch(program, "a", 0, false)).toThrow("unreachable");
+		heap.release(program);
 	});
 });
 

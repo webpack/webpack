@@ -19,6 +19,7 @@ const LocConverter = require("../../lib/util/LocConverter");
 const { HEAP_START } = require("./heap");
 const { BITS, LOW, STRING, VALUE } = require("./maps");
 const { MAXIMUM_PAGES } = require("./memory");
+const { regexpProgram } = require("./regexp-program");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ARRAY_ELEMENTS,
@@ -177,13 +178,18 @@ const ARRAYS_PREFIX = "ironclad.arrays.";
 const MAPS_FILE = path.join(__dirname, "maps.js");
 const MAPS_PREFIX = "ironclad.maps.";
 
+// The regular expressions runtime, compiled into each program that runs one beyond a class.
+const REGEXPS_FILE = path.join(__dirname, "regexps.js");
+const REGEXPS_PREFIX = "ironclad.regexps.";
+
 // Each runtime file a compiled file may `require`, by the prefix of its names.
 /** @type {Map<string, string>} */
 const RUNTIME_FILES = new Map([
 	[HEAP_FILE, HEAP_PREFIX],
 	[STRINGS_FILE, STRINGS_PREFIX],
 	[ARRAYS_FILE, ARRAYS_PREFIX],
-	[MAPS_FILE, MAPS_PREFIX]
+	[MAPS_FILE, MAPS_PREFIX],
+	[REGEXPS_FILE, REGEXPS_PREFIX]
 ]);
 
 // The helpers a typed array compiles to: allocating one, and an element's address.
@@ -296,6 +302,30 @@ const addArrayHelpers = (module, binaryen) => {
 			binaryen.i32
 		)
 	);
+};
+
+/**
+ * @param {RegExp} regexp a regular expression
+ * @returns {{ bits: number[], beyond: boolean, sticky: boolean } | null} its class as 128 bits for ASCII and one for the rest, when it is one class to test with, `/[…]/`, or a sticky run of one to scan with, `/[…]*\/y`
+ */
+const oneClassOf = (regexp) => {
+	const found = /^\[(\^?)([\0-\x7F]*)\](\*?)$/.exec(regexp.source);
+	const sticky = regexp.flags === "y";
+	if (
+		found === null ||
+		(regexp.flags !== "" && !sticky) ||
+		(found[3] === "*") !== sticky
+	) {
+		return null;
+	}
+	const oneClass = new RegExp(`^[${found[1]}${found[2]}]$`);
+	const bits = [0, 0, 0, 0];
+	for (let unit = 0; unit < 128; unit++) {
+		if (oneClass.test(String.fromCharCode(unit))) {
+			bits[unit >> 5] |= 1 << (unit & 31);
+		}
+	}
+	return { bits, beyond: found[1] === "^", sticky };
 };
 
 /**
@@ -730,6 +760,16 @@ const checkFile = (code, filename, runtime) => {
 };
 
 /**
+ * How code runs a regular expression: one class it scans for, or a program.
+ * @typedef {object} RegExpEntry
+ * @property {number[]} bits a class's ASCII units as 128 bits
+ * @property {boolean} beyond whether a class holds the units past ASCII
+ * @property {boolean} sticky whether a match starts at `lastIndex` only
+ * @property {number} program the address of its program for `regexps.js`, `-1` for one class
+ * @property {boolean} global whether it is global, matching on from `lastIndex`
+ */
+
+/**
  * A file of the program, its prefix and name for messages set once the entry is known.
  * @typedef {object} ProgramFile
  * @property {string} code its source
@@ -828,6 +868,8 @@ const compile = async (
 		let usesHeap = false;
 		// Whether a program uses strings, so `strings.js` is compiled in with it.
 		let usesStrings = false;
+		// Whether a program runs a regular expression beyond one class, so `regexps.js` is compiled in.
+		let usesRegexps = false;
 		// Whether a program uses `Array<T>`, so `arrays.js` is compiled in with it.
 		let usesLists = false;
 		/** @type {Set<string>} */
@@ -942,6 +984,37 @@ const compile = async (
 				.process(source, { sourceType: "script" });
 		};
 
+		// Each regular expression's program, by its text, in the static data; or why it has none.
+		/** @type {Map<string, number | string>} */
+		const programs = new Map();
+		/**
+		 * Places a regular expression's program, as a literal is placed, unless one class tests it.
+		 * @param {RegExp} regexp the expression
+		 */
+		const placeRegExp = (regexp) => {
+			const key = String(regexp);
+			if (programs.has(key) || oneClassOf(regexp) !== null) return;
+			/** @type {number[]} */
+			let words;
+			// A literal always parses: what the translator throws is a construct it refuses.
+			try {
+				words = regexpProgram(regexp.source, regexp.flags);
+			} catch (err) {
+				programs.set(key, /** @type {Error} */ (err).message);
+				return;
+			}
+			const program = new Int32Array(words);
+			const data = new Uint8Array(
+				program.buffer,
+				program.byteOffset,
+				program.byteLength
+			);
+			const address = staticEnd;
+			segments.push({ address, data });
+			staticEnd = Math.ceil((address + data.length) / 8) * 8;
+			programs.set(key, address);
+		};
+
 		/**
 		 * @param {JavascriptPath} site the path
 		 * @param {number} node a function or class
@@ -962,6 +1035,7 @@ const compile = async (
 				if (site.type(child) === NodeType.Literal) {
 					const value = site.value(child);
 					if (typeof value === "string") literalAddress(value);
+					if (value instanceof RegExp) placeRegExp(value);
 				}
 				placeLiterals(site, child);
 			}
@@ -1513,8 +1587,8 @@ const compile = async (
 			// Each module-level enum, by name.
 			/** @type {Set<string>} */
 			const enums = new Set();
-			// Each module-level regular expression, by name: its class, and whether it scans from `lastIndex`.
-			/** @type {Map<string, { bits: number[], beyond: boolean, sticky: boolean }>} */
+			// Each module-level regular expression, by name, and each one written in place, by its text.
+			/** @type {Map<string, RegExpEntry>} */
 			const regexps = new Map();
 			// Each module-level constant's value, by name, for `case` tests.
 			/** @type {Map<string, number | bigint>} */
@@ -1722,36 +1796,16 @@ const compile = async (
 			};
 
 			/**
-			 * A module-level regular expression of one character class, which code
-			 * tests a string against or scans a run of: its class as 128 bits for
-			 * ASCII, evaluated by the expression itself, and one bit for the rest.
+			 * A module-level regular expression: one class, which code tests a
+			 * string against or scans a run of, else a program `regexps.js` runs.
 			 * @param {string} name its binding
 			 * @param {RegExp} regexp the expression
 			 * @param {number} start where it is written
 			 */
 			const addRegExp = (name, regexp, start) => {
-				const found = /^\[(\^?)([\0-\x7F]*)\](\*?)$/.exec(regexp.source);
-				const star = found !== null && found[3] === "*";
-				const sticky = regexp.flags === "y";
-				if (
-					found === null ||
-					(regexp.flags !== "" && !sticky) ||
-					star !== sticky
-				) {
-					throw new Refusal(
-						"a regular expression needs to be one character class of ASCII, `/[…]/` to test with or `/[…]*/y` to scan a run with",
-						start
-					);
-				}
-				const oneClass = new RegExp(`^[${found[1]}${found[2]}]$`);
-				const bits = [0, 0, 0, 0];
-				for (let unit = 0; unit < 128; unit++) {
-					if (oneClass.test(String.fromCharCode(unit))) {
-						bits[unit >> 5] |= 1 << (unit & 31);
-					}
-				}
-				regexps.set(name, { bits, beyond: found[1] === "^", sticky });
-				if (sticky) {
+				const entry = regExpEntry(regexp, start);
+				regexps.set(name, entry);
+				if (entry.sticky || entry.global) {
 					module.addGlobal(
 						`${prefix}${name}.lastIndex`,
 						binaryen.i32,
@@ -1759,6 +1813,29 @@ const compile = async (
 						module.i32.const(0)
 					);
 				}
+			};
+
+			/**
+			 * @param {RegExp} regexp a regular expression
+			 * @param {number} start where it is written
+			 * @returns {RegExpEntry} how code runs it
+			 */
+			const regExpEntry = (regexp, start) => {
+				const oneClass = oneClassOf(regexp);
+				if (oneClass !== null) {
+					return { ...oneClass, program: -1, global: false };
+				}
+				const program = programs.get(String(regexp));
+				if (typeof program !== "number") {
+					throw new Refusal(/** @type {string} */ (program), start);
+				}
+				return {
+					bits: [],
+					beyond: false,
+					sticky: regexp.flags.includes("y"),
+					program,
+					global: regexp.flags.includes("g")
+				};
 			};
 
 			/**
@@ -2860,7 +2937,7 @@ const compile = async (
 					const scanned = regexpOf(object);
 					if (
 						scanned !== null &&
-						/** @type {{ sticky: boolean }} */ (regexps.get(scanned)).sticky &&
+						hasLastIndex(scanned) &&
 						!site.flag(Flag.computed, node) &&
 						site.name(property) === "lastIndex"
 					) {
@@ -3258,19 +3335,81 @@ const compile = async (
 				};
 
 				/**
-				 * `regexp.test(text)`: whether any unit is in the class, or for a sticky
-				 * `[…]*`, the run from `lastIndex` scanned and `lastIndex` moved past it.
+				 * `regexp.test(text)`: for one class, whether any unit is in it, or for a
+				 * sticky `[…]*`, the run from `lastIndex` scanned and `lastIndex` moved
+				 * past it; else whether `regexps.js` finds a match, from `lastIndex` for
+				 * a global or sticky one, which then moves past the match or back to 0.
 				 * @param {string} name the regular expression
 				 * @param {number} argument the string tested
 				 * @returns {Lowered} its code, a `bool`
 				 */
 				const lowerRegExpTest = (name, argument) => {
-					const { bits, beyond, sticky } =
-						/** @type {{ bits: number[], beyond: boolean, sticky: boolean }} */ (
-							regexps.get(name)
-						);
+					const { bits, beyond, sticky, program } = /** @type {RegExpEntry} */ (
+						regexps.get(name)
+					);
+					const keeps = hasLastIndex(name);
+					const lastIndex = `${prefix}${name}.lastIndex`;
 					const text = addLocal(binaryen.i32);
 					const get = () => module.local.get(text, binaryen.i32);
+					const set = module.local.set(text, valueAs(argument, "string"));
+					if (program !== -1) {
+						usesRegexps = true;
+						usesHeap = true;
+						const slots = addLocal(binaryen.i32);
+						const found = addLocal(binaryen.i32);
+						// The match's slots: an `Int32Array`, its length first.
+						const slot = (/** @type {number} */ index) =>
+							module.i32.load(
+								4 + index * 4,
+								4,
+								module.local.get(slots, binaryen.i32)
+							);
+						return {
+							expression: module.block(
+								null,
+								[
+									set,
+									module.local.set(
+										slots,
+										module.call(
+											`${REGEXPS_PREFIX}regexpMatch`,
+											[
+												module.i32.const(program),
+												get(),
+												keeps
+													? module.global.get(lastIndex, binaryen.i32)
+													: module.i32.const(0),
+												module.i32.const(sticky ? 1 : 0)
+											],
+											binaryen.i32
+										)
+									),
+									module.local.set(
+										found,
+										module.i32.ne(slot(0), module.i32.const(-1))
+									),
+									keeps
+										? module.global.set(
+												lastIndex,
+												module.select(
+													module.local.get(found, binaryen.i32),
+													slot(1),
+													module.i32.const(0)
+												)
+											)
+										: module.nop(),
+									module.call(
+										`${HEAP_PREFIX}release`,
+										[module.local.get(slots, binaryen.i32)],
+										binaryen.none
+									),
+									module.local.get(found, binaryen.i32)
+								],
+								binaryen.i32
+							),
+							type: "bool"
+						};
+					}
 					/**
 					 * @param {ExpressionRef} from where to start
 					 * @param {boolean} stop the membership to stop at
@@ -3284,7 +3423,6 @@ const compile = async (
 							module.i32.const(beyond ? 1 : 0),
 							module.i32.const(stop ? 1 : 0)
 						]);
-					const set = module.local.set(text, valueAs(argument, "string"));
 					if (!sticky) {
 						return {
 							expression: module.block(
@@ -3302,7 +3440,16 @@ const compile = async (
 						};
 					}
 					// A `[…]*` always matches, perhaps empty; past the end it fails and resets, as `test` does.
-					const lastIndex = `${prefix}${name}.lastIndex`;
+					if (!keeps) {
+						return {
+							expression: module.block(
+								null,
+								[set, module.i32.const(1)],
+								binaryen.i32
+							),
+							type: "bool"
+						};
+					}
 					const from = () => module.global.get(lastIndex, binaryen.i32);
 					return {
 						expression: module.block(
@@ -3847,12 +3994,37 @@ const compile = async (
 				 * @param {number} node an expression
 				 * @returns {string | null} the module-level regular expression it names, which no local hides
 				 */
-				const regexpOf = (node) =>
-					site.type(node) === NodeType.Identifier &&
-					regexps.has(site.name(node)) &&
-					!lookupLocal(site.name(node))
+				const regexpOf = (node) => {
+					// One written in place is a new object each time: its `lastIndex` starts at 0.
+					if (
+						site.type(node) === NodeType.Literal &&
+						site.value(node) instanceof RegExp
+					) {
+						const regexp = /** @type {RegExp} */ (site.value(node));
+						const key = String(regexp);
+						if (!regexps.has(key)) {
+							regexps.set(key, {
+								...regExpEntry(regexp, site.start(node)),
+								global: false
+							});
+						}
+						return key;
+					}
+					return site.type(node) === NodeType.Identifier &&
+						regexps.has(site.name(node)) &&
+						!lookupLocal(site.name(node))
 						? site.name(node)
 						: null;
+				};
+
+				/**
+				 * @param {string} name a regular expression
+				 * @returns {boolean} whether it keeps a `lastIndex`: a module-level one, sticky or global
+				 */
+				const hasLastIndex = (name) => {
+					const entry = /** @type {RegExpEntry} */ (regexps.get(name));
+					return !name.startsWith("/") && (entry.sticky || entry.global);
+				};
 
 				/**
 				 * @param {number} node an expression
@@ -5944,6 +6116,18 @@ const compile = async (
 			for (const type of signature.parameters) {
 				share(/** @type {string} */ (type));
 			}
+		}
+		// Before the arrays and the heap, which it uses.
+		if (usesRegexps) {
+			lowerFile(
+				fs.readFileSync(REGEXPS_FILE, "utf8"),
+				"regexps.js",
+				REGEXPS_FILE,
+				REGEXPS_PREFIX,
+				true
+			);
+			usesLists = true;
+			usesHeap = true;
 		}
 		if (usesLists) {
 			lowerFile(
