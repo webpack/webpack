@@ -1224,7 +1224,6 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:71:3: `Counter` is left out: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:77:2: only constructors and methods are supported in a class yet",
 				"refused-arrays.js:94:9: a call's new array or object needs a `const` to own it",
-				"refused-arrays.js:97:1: the field `label` needs a type: a number, a typed array or a class",
 				"refused-arrays.js:112:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
 				"refused-arrays.js:147:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
 				"refused-arrays.js:155:9: CallExpression is not supported yet",
@@ -2223,6 +2222,33 @@ describe("ironclad/compiled programs", () => {
 			"\treturn a;",
 			"}"
 		];
+		// A field of no type is left out of its class: set to nothing, it costs nothing.
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"class Loose {",
+					"\tconstructor() {",
+					"\t\tthis.value = undefined;",
+					"\t\tthis.count = 1;",
+					"\t}",
+					"\t/** @returns {number} the left-out field */",
+					"\tread() {",
+					"\t\treturn this.value;",
+					"\t}",
+					"}",
+					"/** @returns {number} what a left-out field gives */",
+					"function use() {",
+					"\tconst loose = new Loose();",
+					"\treturn loose.read() + loose.count;",
+					"}",
+					"module.exports = { use };"
+				].join("\n"),
+				"left-out-field.js"
+			)
+		).rejects.toThrow(
+			"left-out-field.js:9:10: the field `value` is left out: it needs a type, a number, a string, an array, a table or a class"
+		);
 		// What nothing reads stops nothing.
 		await expect(
 			compile(
@@ -2255,7 +2281,7 @@ describe("ironclad/compiled programs", () => {
 			)
 		).rejects.toThrow(
 			[
-				"read.js:7:1: the field `value` needs a type: a number, a typed array or a class",
+				"read.js:13:3: `var` is function-scoped; declare it with `let` or `const` (no-var)",
 				"read.js:22:9: `READER`: a static getter or setter, or one in an object literal, runs code where a field is read or written (no-accessor)",
 				"read.js:26:9: `untyped` is left out: it needs a type for each parameter and for what it returns"
 			].join("\n")
@@ -2268,6 +2294,7 @@ describe("ironclad/compiled programs", () => {
 					"\tconstructor() {",
 					"\t\tthis.value = undefined;",
 					"\t}",
+					"\tstatic make() {}",
 					"}",
 					"/** @returns {number} one, from a box */",
 					"function made() {",
@@ -2289,10 +2316,10 @@ describe("ironclad/compiled programs", () => {
 			)
 		).rejects.toThrow(
 			[
-				"left-out.js:2:1: the field `value` needs a type: a number, a typed array or a class",
-				"left-out.js:9:8: `Box` is left out: the field `value` needs a type: a number, a typed array or a class",
-				"left-out.js:17:16: `Box` is left out: the field `value` needs a type: a number, a typed array or a class",
-				"left-out.js:20:5: ArrayPattern is not supported yet"
+				"left-out.js:6:2: only constructors and methods are supported in a class yet",
+				"left-out.js:10:8: `Box` is left out: only constructors and methods are supported in a class yet",
+				"left-out.js:18:16: `Box` is left out: only constructors and methods are supported in a class yet",
+				"left-out.js:21:5: ArrayPattern is not supported yet"
 			].join("\n")
 		);
 	});
