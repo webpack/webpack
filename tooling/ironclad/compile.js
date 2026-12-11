@@ -1522,6 +1522,9 @@ const compile = async (
 		// Each program file's start function, in the order Node.js runs their top-level code.
 		/** @type {string[]} */
 		const starts = [];
+		// Each function that could not be lowered, by its name in the module: why.
+		/** @type {Map<string, { start: number, text: string }[]>} */
+		const stubs = new Map();
 		// Each program file's prefix, by path, known before any is lowered: a cycle calls ahead.
 		/** @type {Map<string, string>} */
 		const filePrefixes = new Map();
@@ -1540,31 +1543,25 @@ const compile = async (
 		 */
 		const lowerFile = (code, file, filename, prefix, runtime) => {
 			const locations = new LocConverter(code, "javascript");
-			/**
-			 * @param {{ start: number, message: string }[]} refused what is refused
-			 * @returns {Error} one error listing each, with its location
-			 */
-			const refusalError = (refused) =>
-				new Error(
-					refused
-						.map(({ start, message }) => {
-							const { line, column } = locations.get(start);
-							return `${file}:${line}:${column + 1}: ${message}`;
-						})
-						.join("\n")
-				);
 			const { problems, facts } = checked(code, filename, runtime);
 			for (const typeName of facts.hosts.keys()) hostTypes.add(typeName);
-			if (problems.length > 0) {
-				throw new Error(
-					problems
-						.map(
-							({ line, column, rule, message }) =>
-								`${file}:${line}:${column}: ${message} (${rule})`
-						)
-						.join("\n")
-				);
+			/** @type {number[]} */
+			const lineStarts = [0];
+			for (
+				let at = code.indexOf("\n");
+				at !== -1;
+				at = code.indexOf("\n", at + 1)
+			) {
+				lineStarts.push(at + 1);
 			}
+			// Each checker problem, where it is: one in a function stops only that function.
+			/** @type {{ start: number, text: string }[]} */
+			const stubbed = [];
+			let stopsFile = false;
+			const located = problems.map((problem) => ({
+				start: lineStarts[problem.line - 1] + problem.column - 1,
+				text: `${file}:${problem.line}:${problem.column}: ${problem.message} (${problem.rule})`
+			}));
 			const usesArrays = [...facts.types.values()].some(
 				(type) => type !== null && ARRAY_ELEMENTS.has(type)
 			);
@@ -9222,19 +9219,64 @@ const compile = async (
 								refused.push(err);
 							}
 						}
+						// A problem outside every function stops the file, as before any code is built.
+						const outside = located.filter(({ start }) =>
+							[...functions.values()].every(
+								(fn) => start < site.start(fn) || start >= site.end(fn)
+							)
+						);
+						if (outside.length > 0) {
+							throw new Error(outside.map(({ text }) => text).join("\n"));
+						}
 						for (const [name, fn] of functions) {
-							try {
-								lowerFunction(
-									site,
-									fn,
-									name,
-									functions,
-									thisTypes.get(name) || boundThis(name)
-								);
-							} catch (err) {
-								if (!(err instanceof Refusal)) throw err;
-								refused.push(err);
+							const thisType = thisTypes.get(name) || boundThis(name);
+							const found = located.filter(
+								({ start }) => start >= site.start(fn) && start < site.end(fn)
+							);
+							if (found.length === 0) {
+								try {
+									lowerFunction(site, fn, name, functions, thisType);
+									continue;
+								} catch (err) {
+									if (!(err instanceof Refusal)) throw err;
+									const { line, column } = locations.get(err.start);
+									found.push({
+										start: err.start,
+										text: `${file}:${line}:${column + 1}: ${err.message}`
+									});
+								}
 							}
+							// Stopped: a stub stands in, refused only if the program reaches it.
+							const signature = facts.signatures.get(name);
+							const types =
+								signature === undefined || signature.returns === null
+									? null
+									: signature.parameters;
+							// With no signature to stand in for, it stops the file.
+							if (types === null || types.includes(null)) {
+								stubbed.push(...found);
+								stopsFile = true;
+								continue;
+							}
+							module.addFunction(
+								prefix + name,
+								binaryen.createType([
+									...(thisType === null ? [] : [binaryen.i32]),
+									...types.map((type) =>
+										wasmType(/** @type {string} */ (type), binaryen)
+									)
+								]),
+								wasmType(
+									/** @type {string} */ (
+										/** @type {Signature} */ (signature).returns
+									),
+									binaryen
+								),
+								[],
+								module.unreachable()
+							);
+							stubs.set(prefix + name, found);
+							stubbed.push(...found);
 						}
 						// The tables and the code between declarations, run once when the program starts.
 						if (topLevel.size > 0) {
@@ -9380,8 +9422,23 @@ const compile = async (
 					}
 				})
 				.process(code, { sourceType: "script" });
-			if (refused.length > 0) {
-				throw refusalError(refused.sort((a, b) => a.start - b.start));
+			// With what the file refuses outright, every function it stopped, in source order.
+			if (refused.length > 0 || stopsFile) {
+				throw new Error(
+					[
+						...refused.map(({ start, message }) => {
+							const { line, column } = locations.get(start);
+							return {
+								start,
+								text: `${file}:${line}:${column + 1}: ${message}`
+							};
+						}),
+						...stubbed
+					]
+						.sort((a, b) => a.start - b.start)
+						.map(({ text }) => text)
+						.join("\n")
+				);
 			}
 			fileGlobals.set(filename, {
 				prefix,
@@ -9592,6 +9649,15 @@ const compile = async (
 		}
 		// Only what the exports and the start function reach stays: a program links what it calls.
 		module.runPasses(["remove-unused-module-elements"]);
+		// A stub the exports or the start function still reach: its function is refused.
+		const reached = [...stubs].filter(
+			([name]) => module.getFunction(name) !== 0
+		);
+		if (reached.length > 0) {
+			throw new Error(
+				reached.flatMap(([, found]) => found.map(({ text }) => text)).join("\n")
+			);
+		}
 		// Binaryen's optimizer and the engines assume a valid module; Binaryen prints what is wrong.
 		if (!module.validate()) {
 			throw new Error(`${file}: ironclad built an invalid module`);
