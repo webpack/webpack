@@ -132,6 +132,42 @@ describe("Profiling Plugin", () => {
 		});
 	});
 
+	itSkipBun(
+		"should write the trace when a watching compiler closes",
+		(done) => {
+			const webpack = require("../../");
+
+			const finalPath = path.join(testDirectory, "js/profilingWatch.json");
+			rimraf.sync(finalPath);
+			const compiler = webpack({
+				context: testDirectory,
+				entry: "./fixtures/a.js",
+				output: {
+					path: path.join(testDirectory, "js/profilingWatchOut")
+				},
+				plugins: [new webpack.debug.ProfilingPlugin({ outputPath: finalPath })]
+			});
+			compiler.watch({}, (err) => {
+				if (err) return done(err);
+				// closing the compiler closes its watching, which leaves watch mode
+				compiler.close((closeErr) => {
+					if (closeErr) return done(closeErr);
+					try {
+						const data = /** @type {TraceEventFields[]} */ (
+							JSON.parse(fs.readFileSync(finalPath, "utf8"))
+						);
+						expect(
+							data.filter((entry) => entry.name === "CpuProfile")
+						).toHaveLength(1);
+						done();
+					} catch (error) {
+						done(error);
+					}
+				});
+			});
+		}
+	);
+
 	itSkipBun.each(["before", "after"])(
 		"should profile the taps of hook maps accessed %s installation",
 		(timing, done) => {
