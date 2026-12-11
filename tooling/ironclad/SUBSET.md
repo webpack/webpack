@@ -127,6 +127,17 @@ literal of such constants is an enum: `Quote.Double` reads as a constant, in
 expressions and `case` tests alike. A `const` holding an arrow function or a
 function expression is a function.
 
+## Closures
+
+Inside a function, a `const` holding an arrow function or a function
+expression, or a nested `function`, is a closure: called by its name, it reads
+and writes the variables around it, as Rust's closures borrow them. Compiled,
+it is a function of its own that gets its definer's frame, where each variable
+a closure names has a slot; a call stores them there first and reloads them
+after. A captured array or instance is borrowed, so moving it away is refused
+(E0505); a closure read as a value, or capturing what another closure declares,
+is refused yet.
+
 A top-level `const` holding an array of literals, a typed array, a `Set` of
 literals or of such an array, or a `Map` of literal pairs is a table, as
 Rust's `static`. The top-level code between declarations runs once, in the
@@ -504,8 +515,8 @@ if (count === 1) options.cache = undefined;
 ## Not checked yet
 
 - Class fields and methods are not read for types: classes join with step 2.3.
-- Numbers are checked inside functions declared at the top level; nested
-  functions and callbacks join with closures (step 4.5). Property reads and
+- Numbers are checked inside functions declared at the top level and the
+  closures they define; callbacks join with step 4.5b. Property reads and
   calls to functions in other files have no type yet.
 - Which standard library calls are allowed: their mapping joins step by step,
   as in `COMPILER_PLAN.md`.
