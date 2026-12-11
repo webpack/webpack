@@ -2836,6 +2836,13 @@ const checkNumbers = (code, filename, facts) => {
 					return site.value(node) instanceof RegExp
 						? of("RegExp")
 						: literalOf(site, node) || UNKNOWN;
+				case NodeType.TemplateLiteral: {
+					// Each part is written as `String(part)` writes it, as Rust's `format!`.
+					for (let i = 0; i < site.fieldCount(Field.expressions, node); i++) {
+						typeOf(site.field(i, Field.expressions, node));
+					}
+					return of("string");
+				}
 				case NodeType.Identifier: {
 					const name = site.name(node);
 					const type = lookup(name);

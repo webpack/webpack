@@ -1359,7 +1359,11 @@ describe("ironclad/compiled programs", () => {
 					["abab", 9],
 					["\ufeff\u3000 x \u2028", 2]
 				]),
-				...callsOf("upper", [["Hello, World 42"], [""]])
+				...callsOf("upper", [["Hello, World 42"], [""]]),
+				...callsOf("templates", [
+					["caf\u00e9", 3, 0.5],
+					["", -1, 1e21]
+				])
 			])
 		).toEqual([]);
 	});

@@ -1343,6 +1343,12 @@ const compile = async (
 			for (let i = 0; i < count; i++) {
 				const child = site.child(i, node);
 				if (child === 0) continue;
+				// A template's text, and what `String(flag)` gives for a part.
+				if (site.type(child) === NodeType.TemplateElement) {
+					literalAddress(templateText(site, child));
+					literalAddress("true");
+					literalAddress("false");
+				}
 				if (site.type(child) === NodeType.Literal) {
 					const value = site.value(child);
 					if (typeof value === "string") literalAddress(value);
@@ -3517,6 +3523,8 @@ const compile = async (
 						return { expression: absentValue(hint), type: hint };
 					}
 					switch (site.type(node)) {
+						case NodeType.TemplateLiteral:
+							return lowerTemplate(node);
 						case NodeType.Literal: {
 							const value = site.value(node);
 							if (typeof value === "boolean") {
@@ -3749,6 +3757,54 @@ const compile = async (
 						"Object.freeze"
 						? site.field(0, Field.arguments, node)
 						: 0;
+				};
+
+				/**
+				 * A template, `a${b}c`, as `"a" + String(b) + "c"`: each string made on
+				 * the way is released when the statement ends.
+				 * @param {number} node a template literal
+				 * @returns {Lowered} its code, a string
+				 */
+				const lowerTemplate = (node) => {
+					/** @type {Lowered[]} */
+					const parts = [];
+					const count = site.fieldCount(Field.expressions, node);
+					for (let i = 0; i <= count; i++) {
+						const text = templateText(site, site.field(i, Field.quasis, node));
+						if (text !== "" || (i === count && parts.length === 0)) {
+							parts.push({
+								expression: module.i32.const(literalAddress(text)),
+								type: "string"
+							});
+						}
+						if (i < count) {
+							const part = site.field(i, Field.expressions, node);
+							parts.push(stringOf(part, part));
+						}
+					}
+					let built = parts[0];
+					for (let i = 1; i < parts.length; i++) {
+						built = {
+							expression: stringCall("stringConcat", [
+								kept(built),
+								kept(parts[i])
+							]),
+							type: "string",
+							fresh: true
+						};
+					}
+					return built;
+				};
+
+				/**
+				 * @param {Lowered} lowered a string
+				 * @returns {ExpressionRef} its code; a new one is released when the statement ends
+				 */
+				const kept = (lowered) => {
+					if (!lowered.fresh) return lowered.expression;
+					const temporary = addLocal(binaryen.i32);
+					pendingTemps.push(temporary);
+					return module.local.tee(temporary, lowered.expression, binaryen.i32);
 				};
 
 				/**
@@ -10926,6 +10982,14 @@ const compile = async (
 		module.dispose();
 	}
 };
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a template element
+ * @returns {string} its text, escapes read
+ */
+const templateText = (site, node) =>
+	/** @type {{ cooked: string }} */ (site.value(node)).cooked;
 
 /**
  * @param {JavascriptPath} site the path

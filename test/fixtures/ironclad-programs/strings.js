@@ -217,6 +217,18 @@ function upper(text) {
 	return text.toUpperCase();
 }
 
+/**
+ * @param {string} name a name, borrowed
+ * @param {i32} count a count
+ * @param {number} ratio a ratio
+ * @returns {string} the three in templates, as `format!` writes them
+ */
+function templates(name, count, ratio) {
+	const done = count > 2;
+	const line = `${name} has ${count} at ${ratio}: ${done}`;
+	return `${line}${""}` + `[${`${name}`}]` + `tab\t` + `${count}` + ``;
+}
+
 module.exports = {
 	find,
 	joined,
@@ -227,5 +239,6 @@ module.exports = {
 	scan,
 	scanSource,
 	starts,
+	templates,
 	upper
 };
