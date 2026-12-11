@@ -1445,6 +1445,25 @@ const compile = async (
 		// Each class's `@drop` method, by class name.
 		/** @type {Map<string, string>} */
 		const dropMethods = new Map();
+		// Each field, `Class.field`, its constructor sets to a static: Rust's `&'static`.
+		/** @type {Set<string>} */
+		const staticFields = new Set();
+
+		/**
+		 * @param {string} className a class
+		 * @param {string} field one of its fields
+		 * @returns {boolean} whether the field holds a static, its class's or a base's
+		 */
+		const isStaticField = (className, field) => {
+			for (
+				let owner = /** @type {string | undefined} */ (className);
+				owner !== undefined;
+				owner = programParents.get(owner)
+			) {
+				if (staticFields.has(`${owner}.${field}`)) return true;
+			}
+			return false;
+		};
 
 		// Once every program file's classes are recorded: ids, layouts and `@drop` methods.
 		const layOutClasses = () => {
@@ -1930,6 +1949,10 @@ const compile = async (
 			// Each module-level table's declarator, by name, in order: built when the program starts.
 			/** @type {Map<string, number>} */
 			const statics = new Map();
+			// Each static typed array of no items, by name, with its class: Rust's
+			// `const`, a new empty one wherever it moves, as nothing tells two apart.
+			/** @type {Map<string, string>} */
+			const emptyArrays = new Map();
 			// Each static declared `@mut`, Rust's `static mut`: lent mutably.
 			/** @type {Set<string>} */
 			const mutableStatics = new Set();
@@ -2164,6 +2187,7 @@ const compile = async (
 						if (facts.mutable.has(rangeKey(site, id))) {
 							mutableStatics.add(site.name(id));
 						}
+
 						topLevel.add(statement);
 						module.addGlobal(
 							prefix + site.name(id),
@@ -2397,8 +2421,9 @@ const compile = async (
 				const instance = () => module.local.get(0, binaryen.i32);
 				/** @type {ExpressionRef[]} */
 				const code = [module.if(module.i32.eqz(instance()), module.return())];
-				for (const { offset, type } of fields.values()) {
+				for (const [field, { offset, type }] of fields) {
 					if (!isOwned(type) && !isText(type)) continue;
+					if (isStaticField(className, field)) continue;
 					code.push(
 						releaseValue(
 							/** @type {string} */ (type),
@@ -2519,6 +2544,85 @@ const compile = async (
 					])
 				);
 				return name;
+			};
+
+			/**
+			 * Records a module-level typed array of no items, `new Int32Array(0)`.
+			 * @param {JavascriptPath} site the path
+			 * @param {number} declarator a module-level declarator
+			 */
+			const addEmptyArray = (site, declarator) => {
+				const id = site.field(0, Field.id, declarator);
+				const init = site.field(0, Field.init, declarator);
+				if (
+					site.type(id) !== NodeType.Identifier ||
+					init === 0 ||
+					site.type(init) !== NodeType.NewExpression ||
+					site.fieldCount(Field.arguments, init) !== 1
+				) {
+					return;
+				}
+				const callee = site.field(0, Field.callee, init);
+				const length = site.field(0, Field.arguments, init);
+				if (
+					site.type(callee) === NodeType.Identifier &&
+					ARRAY_ELEMENTS.has(site.name(callee)) &&
+					site.type(length) === NodeType.Literal &&
+					site.value(length) === 0
+				) {
+					emptyArrays.set(site.name(id), site.name(callee));
+				}
+			};
+
+			/**
+			 * Records each field the class's constructor sets to a static, `this.tree = T`.
+			 * @param {JavascriptPath} site the path
+			 * @param {number} node a class declaration
+			 */
+			const addStaticFields = (site, node) => {
+				const className = site.name(site.field(0, Field.id, node));
+				const body = site.field(0, Field.body, node);
+				for (let i = 0; i < site.fieldCount(Field.body, body); i++) {
+					const member = site.field(i, Field.body, body);
+					if (
+						site.type(member) !== NodeType.MethodDefinition ||
+						site.textOf(Part.kind, member) !== "constructor"
+					) {
+						continue;
+					}
+					const block = site.field(
+						0,
+						Field.body,
+						site.field(0, Field.value, member)
+					);
+					for (let j = 0; j < site.fieldCount(Field.body, block); j++) {
+						const statement = site.field(j, Field.body, block);
+						const write =
+							site.type(statement) === NodeType.ExpressionStatement
+								? site.field(0, Field.expression, statement)
+								: 0;
+						if (
+							write === 0 ||
+							site.type(write) !== NodeType.AssignmentExpression
+						) {
+							continue;
+						}
+						const left = site.field(0, Field.left, write);
+						const right = site.field(0, Field.right, write);
+						if (
+							site.type(left) === NodeType.MemberExpression &&
+							site.type(site.field(0, Field.object, left)) ===
+								NodeType.ThisExpression &&
+							site.type(right) === NodeType.Identifier &&
+							isOwned(facts.constants.get(site.name(right)) || null) &&
+							!emptyArrays.has(site.name(right))
+						) {
+							staticFields.add(
+								`${className}.${site.name(site.field(0, Field.property, left))}`
+							);
+						}
+					}
+				}
 			};
 
 			/**
@@ -4557,6 +4661,25 @@ const compile = async (
 					checkWritable(target);
 					const type = typeAt(target);
 					const { address } = placeOf(target);
+					const holder = typeAt(site.field(0, Field.object, target));
+					const field = site.name(site.field(0, Field.property, target));
+					if (isStaticField(/** @type {string} */ (unwrapped(holder)), field)) {
+						// A `&'static` field takes a static, as no drop ends one.
+						if (
+							site.type(right) !== NodeType.Identifier ||
+							lookupLocal(site.name(right)) ||
+							!globals.has(site.name(right))
+						) {
+							throw new Refusal(
+								`the field \`${field}\` holds a static, as Rust's \`&'static\`: only a static may be stored in it`,
+								site.start(right)
+							);
+						}
+						return {
+							expression: module.i32.store(0, 4, address, valueAs(right, type)),
+							type: "void"
+						};
+					}
 					const where = addLocal(binaryen.i32);
 					const value = addLocal(binaryen.i32);
 					return {
@@ -6603,6 +6726,16 @@ const compile = async (
 				const moveValue = (node, lent) => {
 					const binding = bindingOf(node);
 					if (binding === null) return ownedValue(node, typeAt(node));
+					const empty =
+						binding.global === null ? undefined : emptyArrays.get(binding.name);
+					if (empty !== undefined) {
+						usesArrayHelpers = true;
+						return module.call(
+							NEW_ARRAY,
+							[module.i32.const(0), module.i32.const(shiftOf(empty))],
+							binaryen.i32
+						);
+					}
 					if (binding.mode === "borrow" || binding.mode === "borrowMut") {
 						borrowError(
 							"E0507",
@@ -9447,6 +9580,31 @@ const compile = async (
 									});
 									continue;
 								}
+								// A static named into a binding is lent, as Rust's `&mut T` of a
+								// `static mut`, which Rust leaves unchecked (`unsafe`): no loan.
+								if (
+									owned &&
+									site.type(init) === NodeType.Identifier &&
+									!lookupLocal(site.name(init)) &&
+									globals.has(site.name(init))
+								) {
+									const mutable = mutableStatics.has(site.name(init));
+									const local = addLocal(binaryen.i32);
+									current.code.push(
+										module.local.set(local, valueAs(init, type))
+									);
+									declare(scopes[scopes.length - 1], site.name(id), {
+										index: local,
+										type,
+										global: null,
+										owned: false,
+										mode: mutable ? "borrowMut" : "borrow",
+										mutable,
+										name: site.name(id),
+										start: site.start(id)
+									});
+									continue;
+								}
 								if (owned && map !== init) {
 									// `map.get(key)` lends the map's value, as Rust's gives `Option<&V>`.
 									const local = addLocal(binaryen.i32);
@@ -10033,6 +10191,26 @@ const compile = async (
 									layouts.get(className)
 								).fields
 							);
+						}
+						for (const statement of statementsOf(site)) {
+							if (site.type(statement) !== NodeType.VariableDeclaration) {
+								continue;
+							}
+							for (
+								let i = 0;
+								i < site.fieldCount(Field.declarations, statement);
+								i++
+							) {
+								addEmptyArray(
+									site,
+									site.field(i, Field.declarations, statement)
+								);
+							}
+						}
+						for (const statement of statementsOf(site)) {
+							if (site.type(statement) === NodeType.ClassDeclaration) {
+								addStaticFields(site, statement);
+							}
 						}
 						const compileTimeOnly = compileTimeOnlyOf(code, filename);
 						for (const statement of statementsOf(site)) {
