@@ -7749,6 +7749,7 @@ declare class CssSourceProcessor<TState = undefined> extends SourceProcessor<
 	constructor();
 	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -7866,6 +7867,17 @@ declare abstract class CssSyntaxPath {
 	 * kept tree numbers its comments after its other nodes.
 	 */
 	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
 
 	/**
 	 * A rule's children are its prelude; its block is read with {@link field}.
@@ -14896,6 +14908,7 @@ declare class HtmlSourceProcessor<TState = undefined> extends SourceProcessor<
 	constructor();
 	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -15025,6 +15038,17 @@ declare abstract class HtmlSyntaxPath {
 	 * number; an attribute keeps its own id, which is never reused.
 	 */
 	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
 
 	/**
 	 * Counted along the sibling links once per node and visitor call.
@@ -20200,6 +20224,7 @@ declare class JavascriptSourceProcessor<
 	constructor();
 	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -20284,6 +20309,17 @@ declare abstract class JavascriptSyntaxPath {
 	 * An id is never reused within a parse, so the node is its own number.
 	 */
 	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
 	childCount(n?: number): number;
 	child(i: number, n?: number): number;
 	children(n?: number): number[];
@@ -23873,6 +23909,7 @@ declare class MarkdownSourceProcessor<
 	constructor();
 	static EditContext: typeof EditContext;
 	static PrintContext: typeof PrintContext;
+	static TextEdits: typeof TextEdits;
 	static declineDeferredWrites: (
 		text: string,
 		writes: DeferredWrite[]
@@ -23918,6 +23955,17 @@ declare abstract class MarkdownSyntaxPath {
 	 * An id is never reused within a parse, so the node is its own number.
 	 */
 	ordinal(n?: number): number;
+
+	/**
+	 * Puts text where the node is in a `mode: "copy"` run's output; the tree, and
+	 * so what later visitors read, stays as parsed.
+	 */
+	replaceText(text: string, n?: number): void;
+
+	/**
+	 * Puts text just before or after the node in a `mode: "copy"` run's output.
+	 */
+	insertText(where: "before" | "after", text: string, n?: number): void;
 	childCount(n?: number): number;
 	child(i: number, n?: number): number;
 	children(n?: number): number[];
@@ -36602,6 +36650,15 @@ declare abstract class SourceProcessor<
 			RunState<TState> & { mode?: "beautify" | "minify"; tree: true }
 	): { tree: KeptTree };
 	process(
+		input: string,
+		options: TProcessOptions &
+			RunState<TState> & { mode: "copy" } & { source: string; content?: string }
+	): { code: string; map: SourceMap };
+	process(
+		input: string,
+		options: TProcessOptions & RunState<TState> & { mode: "copy" }
+	): { code: string; map: undefined };
+	process(
 		input: string | KeptTree,
 		options: TProcessOptions &
 			RunState<TState> & { mode: "beautify" | "minify" } & {
@@ -38661,6 +38718,37 @@ declare interface TerserPropertyAliases {
 	 * terser's name for `onlyCache`
 	 */
 	only_cache?: boolean;
+}
+
+/**
+ * The text edits a `mode: "copy"` run collects, each addressed by a node's
+ * range, and the input with them applied. The tree is never changed, so an
+ * edit works anywhere a walk reaches, a streamed CSS or HTML block included.
+ */
+declare class TextEdits {
+	constructor();
+	ranges: number[];
+	texts: string[];
+
+	/**
+	 * Applies the edits to the input: unedited text is copied as written, and
+	 * the map points each copied line, and each edit, at where it came from.
+	 */
+	apply(
+		input: string,
+		name?: SourceMapOptions
+	): { code: string; map?: SourceMap };
+
+	/**
+	 * Records an edit for the copy run whose visitors are firing.
+	 */
+	static record(
+		language: string,
+		member: string,
+		start: number,
+		end: number,
+		text: string
+	): void;
 }
 
 /**
