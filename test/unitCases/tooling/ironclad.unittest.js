@@ -2074,6 +2074,24 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js where integers and doubles meet, and stops where a fraction goes where an integer does", async () => {
+		expect(
+			await differences("numbers-mixed", [
+				...callsOf("mixed", [
+					[3, 1.5, 4000000000, 0.25],
+					[-2, -7, 0, 1]
+				]),
+				...callsOf("narrowed", [
+					[1, "abc"],
+					[1.5, "abc"]
+				]),
+				...callsOf("narrowedFloat", [[2]])
+			])
+		).toEqual([
+			"narrowed(1.5, 'abc'): JavaScript 101, compiled threw 'unreachable'"
+		]);
+	});
+
 	it("refuses closures it does not compile yet, each with why", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
@@ -2820,16 +2838,12 @@ describe("ironclad/numbers", () => {
 
 	it("reports each number rule the fixture breaks, and accepts each conversion", () => {
 		expect(check(fs.readFileSync(FIXTURE, "utf8"))).toEqual([
-			"11:17 mixed-types: `i32` and `f64` in one expression; convert one first",
-			"13:15 mismatched-types: expected `i32`, found `f64`",
-			"14:9 mismatched-types: expected `i32`, found `f64`",
 			"43:17 literal-out-of-range: `300` does not fit in `u8`",
 			"45:19 mismatched-types: expected `u8`, found `1.5`",
 			"47:17 mismatched-types: expected `i64`, found `1`",
 			"51:14 mismatched-types: expected `f32`, found `f64`",
 			"54:6 condition-not-bool: expected `bool`, found `u8`; compare explicitly",
-			"56:12 mismatched-types: expected `i32`, found `i64`",
-			"67:8 mixed-types: `i32` and `1.5` in one expression; convert one first"
+			"56:12 mismatched-types: expected `i32`, found `i64`"
 		]);
 	});
 
@@ -2961,7 +2975,6 @@ describe("ironclad/numbers", () => {
 				].join("\n")
 			)
 		).toEqual([
-			"21:10 mixed-types: `i32` and `f64` in one expression; convert one first",
 			"28:29 literal-out-of-range: `300` does not fit in `u8`",
 			"29:12 mismatched-types: expected `u8`, found `i32`",
 			"30:21 mismatched-types: expected `u8`, found `1.5`"
@@ -3013,8 +3026,7 @@ describe("ironclad/numbers", () => {
 			)
 		).toEqual([
 			"3:17 literal-out-of-range: `300` does not fit in `u8`",
-			"5:18 mismatched-types: expected `u8`, found `1.5`",
-			"13:27 mixed-types: `u8` and `f64` in one expression; convert one first"
+			"5:18 mismatched-types: expected `u8`, found `1.5`"
 		]);
 	});
 
@@ -3078,9 +3090,7 @@ describe("ironclad/numbers", () => {
 			)
 		).toEqual([
 			"26:13 mismatched-types: expected `i32`, found `2.5`",
-			"29:12 mixed-types: `i32` and `f64` in one expression; convert one first",
-			"35:6 condition-not-bool: expected `bool`, found `string`; compare explicitly",
-			"36:9 mixed-types: `i32` and `f64` in one expression; convert one first"
+			"35:6 condition-not-bool: expected `bool`, found `string`; compare explicitly"
 		]);
 	});
 });

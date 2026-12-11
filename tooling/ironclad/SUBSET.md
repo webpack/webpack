@@ -66,13 +66,19 @@ literal takes the type of what it meets; on its own, `1` is an `i32`, `1.5` an
 | `literal-out-of-range` | A literal fits in its type                                 | `overflowing_literals` |
 | `condition-not-bool`   | An `if`, loop or `?:` condition is a `bool`                | E0308                  |
 
-Two allowances, both lossless, so Node.js computes the same value:
+Three allowances, so code written for JavaScript's one number type compiles
+and computes what Node.js does:
 
 - **Widening when stored:** `i8`, `u8`, `i16`, `u16`, `i32`, `u32` and `f32`
   are accepted where a wider type is expected (`u8` → `i32`, `i32` → `f64`), as
   in AssemblyScript; Rust asks for `.into()`.
-- **Integers in one operator:** an integer meets a wider integer as that type
-  (`i32 + u8` is an `i32`); an integer and a float never mix.
+- **Numbers in one operator:** an integer meets a wider integer as that type
+  (`i32 + u8` is an `i32`); any other two numbers meet as doubles, as
+  JavaScript computes them (`i32 + f64` and `i32 + u32` are `f64`).
+- **Doubles where an integer goes:** an `f64` or `f32` is accepted where a
+  32-bit or narrower integer is expected, checked when it runs: an exact
+  integer in range passes, anything else stops the program, as Rust's
+  `try_into().unwrap()` panics, where Node.js would read a fraction as a number.
 
 The result types follow what Node.js computes, so a compiled program gives the
 same answer:

@@ -307,6 +307,9 @@ const NUMBER_TYPES = new Set([
 	"f64"
 ]);
 
+// The number types a double holds exactly: what JavaScript computes them in.
+const DOUBLES = new Set([...SMALL_INTEGERS.keys(), "f32", "f64"]);
+
 // Which types each type widens to with no loss, so with no conversion written.
 /** @type {Map<string, string[]>} */
 const WIDENS_TO = new Map([
@@ -1768,6 +1771,15 @@ const checkNumbers = (code, filename, facts) => {
 				value = of(functionTypeOf(closure));
 			}
 			if (fits(target, value)) return;
+			// A number goes where an integer goes, checked when it runs: an exact
+			// integer, or the program stops, as Rust's `try_into().unwrap()` does.
+			if (
+				SMALL_INTEGERS.has(target) &&
+				value.literal === null &&
+				(value.type === "f64" || value.type === "f32")
+			) {
+				return;
+			}
 			if (classes.has(target) && extendsClass(value.type, target)) return;
 			if (value.literal !== null && sameKind(target, value)) {
 				report(
@@ -1828,6 +1840,8 @@ const checkNumbers = (code, filename, facts) => {
 					return of(wide.type);
 				}
 			}
+			// Else two numbers meet as JavaScript's do, as doubles: every `i32`, `u32` and `f32` fits one.
+			if (DOUBLES.has(left.type) && DOUBLES.has(right.type)) return of("f64");
 			report(
 				"mixed-types",
 				site.start(node),
