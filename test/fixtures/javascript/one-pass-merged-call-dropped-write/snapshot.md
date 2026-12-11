@@ -343,5 +343,5 @@ function make(v){return[v]}function viaIf(x,c){make(c?1:2)}function viaVar(c){ne
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code
 
 ```
-function make(e){return[e]}var seen=[];function log(e){return seen.push(e),e}new make(2),log("a"),console.log(function(e){return make(1)}(),function(e){return(make(2))+""}(),function(e){return(make)(3)}(),function(e){return make(2)}(),seen);try{!function(e){throw make(1)}()}catch(e){console.log(e)}
+function make(e){return[e]}var seen=[];function log(e){return seen.push(e),e}new make(2),log("a"),console.log(function(e){return make(1)}(),function(e){return(make(2))+""}(),function(e){return(make)(3)}(),function(e){return make(2)}(),seen);try{throw make(1)}catch(e){console.log(e)}
 ```

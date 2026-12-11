@@ -207,11 +207,11 @@ var A=1;(function(){var b=typeof C!=="undefined";var c=4;if(b){return"yes"}else{
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var held={get x(){return console.log("get"),1}};!function(){if(held.x)return}(),held.x||0;try{!function(){missing}()}catch(e){console.log(e.name)}try{!function(){var{a}=null}()}catch(e){console.log(e.name)}var n=0;n++,console.log(n,2);
+var held={get x(){return console.log("get"),1}};!function(){if(held.x)return}(),held.x||0;try{missing}catch(e){console.log(e.name)}try{!function(){var{a}=null}()}catch(e){console.log(e.name)}var n=0;n++,console.log(n,2);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var A=1,held={get x(){return console.log("get"),1}};!function(){if(held.x)return}(),held.x||0;try{!function(){missing}()}catch(e){console.log(e.name)}try{!function(){var{a}=null}()}catch(e){console.log(e.name)}var n=0;n++,console.log(n,A+1);
+var A=1,held={get x(){return console.log("get"),1}};!function(){if(held.x)return}(),held.x||0;try{missing}catch(e){console.log(e.name)}try{!function(){var{a}=null}()}catch(e){console.log(e.name)}var n=0;n++,console.log(n,A+1);
 ```

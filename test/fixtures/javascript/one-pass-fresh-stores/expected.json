@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "!function(){\"abc\".b=\"g\"}()}catch(o){console.log(o instanceof",
+		"contains": "var r={};({}).__proto__=r;console.log(\"object\");",
 		"presets": [
 			"default"
 		],

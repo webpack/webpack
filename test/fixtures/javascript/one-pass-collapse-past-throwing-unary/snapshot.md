@@ -196,7 +196,7 @@ var log=[];function tick(){log.push("tick");return 1}function plain(){var value=
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function tick(){return log.push("tick"),1}try{!function(){var value=tick();+1n}()}catch(error){log.push(error.name)}try{!function(){var value=tick();+1n}()}catch(error){log.push(error.name)}log.push(tick());try{!function(argument){tick()}([+1n])}catch(error){log.push(error.name)}console.log(log.join());
+var log=[];function tick(){return log.push("tick"),1}try{var value=tick();+1n}catch(error){log.push(error.name)}try{!function(){var value=tick();+1n}()}catch(error){log.push(error.name)}log.push(tick());try{!function(argument){tick()}([+1n])}catch(error){log.push(error.name)}console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

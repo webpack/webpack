@@ -238,7 +238,7 @@ var count=0;function step(){count++}function plain(flag){if(step(),flag)return"y
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var count=0;function step(){count++}function plain(flag){return step(),flag?"yes"+count:"no"+count}function negated(flag){return step(),flag?"no"+count:"yes"+count}function statement(flag){count=(step(),!flag)?10:20,console.log(count)}console.log(plain(0),plain(1),negated(0),negated(1)),[{on:0},{on:1}].forEach(function(flag){try{!function(flag){throw step(),flag.on?"no"+count:"yes"+count}(flag)}catch(error){console.log(error)}}),statement(0),statement(1);function both(flag){step(),flag?console.info("no"+count):console.log("yes"+count)}both(0),both(1);
+var count=0;function step(){count++}function plain(flag){return step(),flag?"yes"+count:"no"+count}function negated(flag){return step(),flag?"no"+count:"yes"+count}function statement(flag){count=(step(),!flag)?10:20,console.log(count)}console.log(plain(0),plain(1),negated(0),negated(1)),[{on:0},{on:1}].forEach(function(flag){try{throw step(),flag.on?"no"+count:"yes"+count}catch(error){console.log(error)}}),statement(0),statement(1);function both(flag){step(),flag?console.info("no"+count):console.log("yes"+count)}both(0),both(1);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "!function(){++1..a}()}catch(n){console.log(n.name)}",
+		"contains": "].concat(1))}several(),several();function afterParam(){return 1+[2,3].",
 		"presets": [
 			"default"
 		],

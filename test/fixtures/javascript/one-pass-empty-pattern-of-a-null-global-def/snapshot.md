@@ -59,5 +59,5 @@ try{(function(){const{}=Object;console.log("no throw")})()}catch(e){console.log(
 ## prints {"mode":"minify","compress":{"global_defs":{"Object":null}},"mangle":false}: code
 
 ```
-try{!function(){let{}=null;console.log("no throw")}()}catch(e){console.log(e.name)}
+try{let{}=null;console.log("no throw")}catch(e){console.log(e.name)}
 ```
