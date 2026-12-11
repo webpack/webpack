@@ -1664,6 +1664,44 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on array callbacks: map, filter, forEach, findIndex, some, every, sort", async () => {
+		expect(
+			await differences("array-callbacks", [
+				...callsOf("numbers", [[0], [12]]),
+				...callsOf("bounds", [
+					[10, 5],
+					[10, 20],
+					[0, 1]
+				]),
+				...callsOf("words", [["a bb ccc dddd eee ffffff"], [""]]),
+				...callsOf("sorted", [[0], [1], [40]])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses array callbacks it does not compile yet, each with why", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-array-callbacks.js"
+		);
+		await expect(
+			compile(
+				fs.readFileSync(filename, "utf8"),
+				"refused-array-callbacks.js",
+				filename
+			)
+		).rejects.toThrow(
+			[
+				"refused-array-callbacks.js:26:16: `filter` over arrays or instances would own each kept one twice",
+				"refused-array-callbacks.js:37:27: a parameter needs a name and a number type",
+				"refused-array-callbacks.js:49:8: a variable needs a number type and an initial value",
+				"refused-array-callbacks.js:60:17: a parameter needs a name and a number type"
+			].join("\n")
+		);
+	});
+
 	it("refuses closures it does not compile yet, each with why", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
