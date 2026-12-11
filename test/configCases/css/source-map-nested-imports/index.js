@@ -97,9 +97,9 @@ it(`should emit a single merged source map covering every @imported file for exp
 	const bundle = readBundle();
 	const maps = extractAllInlineMaps(bundle);
 
-	// Each of the three CSS modules (parent / mid / leaf) gets its own
-	// merged literal, so we expect exactly three inline maps in the bundle.
-	expect(maps.length).toBe(3);
+	// The parent merges what it imports into its own literal, so mid and leaf
+	// ship no module of their own: one inline map in the bundle.
+	expect(maps.length).toBe(1);
 
 	const parentMap = maps.find((m) =>
 		m.sources.some((s) => s.includes("parent.css"))
