@@ -2271,7 +2271,11 @@ const compile = async (
 							site.start(member)
 						);
 					}
-					const name = `${className}.${site.name(key)}`;
+					const kind = site.textOf(Part.kind, member);
+					// An accessor is a method named for what it does: `get:length`, `set:length`.
+					const name = `${className}.${
+						kind === "get" || kind === "set" ? `${kind}:` : ""
+					}${site.name(key)}`;
 					functions.set(name, site.field(0, Field.value, member));
 					thisTypes.set(name, className);
 				}
@@ -3166,6 +3170,111 @@ const compile = async (
 				};
 
 				/**
+				 * @param {number} node `instance.property`
+				 * @param {"get" | "set"} kind which accessor
+				 * @returns {{ type: string, method: string } | null} the instance's class and its accessor, when the property is no field
+				 */
+				const accessorOf = (node, kind) => {
+					if (site.flag(Flag.computed, node)) return null;
+					const written = facts.types.get(
+						rangeKey(site, site.field(0, Field.object, node))
+					);
+					if (written === undefined || written === null) return null;
+					const base = optionalBase(written);
+					const type = base === null ? written : base;
+					const layout = layouts.get(type);
+					const name = site.name(site.field(0, Field.property, node));
+					if (layout === undefined || layout.fields.has(name)) return null;
+					const method = methodOf(type, `${kind}:${name}`);
+					return method === null ? null : { type, method: `${kind}:${name}` };
+				};
+
+				/**
+				 * @param {number} node `instance.property`
+				 * @param {{ type: string, method: string }} accessor its class and accessor
+				 * @param {ExpressionRef[]} values what the accessor takes after `this`
+				 * @returns {Lowered} the call
+				 */
+				const callAccessor = (node, accessor, values) => {
+					const method = /** @type {Signature} */ (
+						programMethods.get(
+							/** @type {string} */ (methodOf(accessor.type, accessor.method))
+						)
+					);
+					const returnType = /** @type {string} */ (method.returns);
+					return {
+						expression: module.call(
+							methodTarget(accessor.type, accessor.method, site.start(node)),
+							[
+								lendValue(
+									site.field(0, Field.object, node),
+									accessor.type,
+									method.mutatesThis ? "borrowMut" : "borrow",
+									[]
+								),
+								...values
+							],
+							wasmType(returnType, binaryen)
+						),
+						type: returnType,
+						fresh: returnType === "string"
+					};
+				};
+
+				/**
+				 * `instance.property op= value` through its setter, the old value read once by its getter.
+				 * @param {number} target `instance.property`
+				 * @param {{ type: string, method: string }} setter its class and setter
+				 * @param {(old: Operand) => { expression: ExpressionRef, type: string }} compute the new value, from the old
+				 * @param {boolean=} returnsOld whether the expression's value is the old one, as `x++` gives
+				 * @returns {Lowered} its code, the new value or the old
+				 */
+				const lowerAccessorWrite = (target, setter, compute, returnsOld) => {
+					const written = /** @type {Signature} */ (
+						programMethods.get(
+							/** @type {string} */ (methodOf(setter.type, setter.method))
+						)
+					);
+					const type = /** @type {string} */ (written.parameters[0]);
+					const wasm = wasmType(type, binaryen);
+					const old = addLocal(wasm);
+					let readsOld = returnsOld === true;
+					const result = compute({
+						type,
+						literal: false,
+						emit: () => {
+							readsOld = true;
+							return module.local.get(old, wasm);
+						}
+					});
+					/** @type {ExpressionRef[]} */
+					const code = [];
+					if (readsOld) {
+						const getter = accessorOf(target, "get");
+						if (getter === null) {
+							throw new Refusal(
+								"a property with a setter and no getter is only assigned",
+								site.start(target)
+							);
+						}
+						code.push(
+							module.local.set(old, callAccessor(target, getter, []).expression)
+						);
+					}
+					const next = addLocal(wasm);
+					code.push(
+						module.local.set(
+							next,
+							convert(result.expression, result.type, type, target)
+						),
+						callAccessor(target, setter, [module.local.get(next, wasm)])
+							.expression,
+						module.local.get(returnsOld === true ? old : next, wasm)
+					);
+					return { expression: module.block(null, code, wasm), type };
+				};
+
+				/**
 				 * @param {number} node `array[index]` or `instance.field`
 				 * @returns {{ address: ExpressionRef, element: string }} where the value is, and its type
 				 */
@@ -3327,6 +3436,8 @@ const compile = async (
 				 * @returns {Lowered} its code and type
 				 */
 				const lowerMember = (node) => {
+					const getter = accessorOf(node, "get");
+					if (getter !== null) return callAccessor(node, getter, []);
 					const object = site.field(0, Field.object, node);
 					const property = site.field(0, Field.property, node);
 					const holder = facts.types.get(rangeKey(site, object));
@@ -3577,6 +3688,28 @@ const compile = async (
 					const argument = site.field(0, Field.argument, node);
 					const operator =
 						site.textOf(Part.operator, node) === "++" ? "+" : "-";
+					const setter =
+						site.type(argument) === NodeType.MemberExpression
+							? accessorOf(argument, "set")
+							: null;
+					if (setter !== null) {
+						return lowerAccessorWrite(
+							argument,
+							setter,
+							(old) =>
+								lowerBinary(
+									operator,
+									old,
+									{
+										type: old.type,
+										literal: false,
+										emit: () => constant(old.type, 1)
+									},
+									node
+								),
+							!site.flag(Flag.prefix, node)
+						);
+					}
 					if (site.type(argument) === NodeType.MemberExpression) {
 						return lowerElementWrite(
 							argument,
@@ -3656,6 +3789,22 @@ const compile = async (
 							),
 							type: "i32"
 						};
+					}
+					const setter =
+						site.type(left) === NodeType.MemberExpression
+							? accessorOf(left, "set")
+							: null;
+					if (setter !== null) {
+						return lowerAccessorWrite(left, setter, (old) =>
+							operator === "="
+								? { expression: valueAs(right, old.type), type: old.type }
+								: lowerBinary(
+										operator.slice(0, -1),
+										old,
+										operandOf(right),
+										node
+									)
+						);
 					}
 					if (
 						site.type(left) === NodeType.MemberExpression &&
@@ -4315,6 +4464,34 @@ const compile = async (
 					const owner =
 						site.type(object) === NodeType.Identifier ? site.name(object) : "";
 					const property = site.name(site.field(0, Field.property, callee));
+					// `fn.call(self, …)`: a function declared `@this {C}`, `self` lent first.
+					const bound = property === "call" ? boundThis(owner) : null;
+					if (bound !== null && functions.has(owner) && count > 0) {
+						const called = /** @type {Signature} */ (
+							facts.signatures.get(owner)
+						);
+						if (!passes(count - 1, called)) {
+							throw arityError(owner, called, node);
+						}
+						/** @type {{ index: number, kind: string }[]} */
+						const lent = [];
+						const self = lendValue(
+							args[0],
+							bound,
+							called.mutatesThis ? "borrowMut" : "borrow",
+							lent
+						);
+						const returnType = /** @type {string} */ (called.returns);
+						return {
+							expression: module.call(
+								prefix + owner,
+								[self, ...argumentsOf(args.slice(1), called, lent)],
+								wasmType(returnType, binaryen)
+							),
+							type: returnType,
+							fresh: returnType === "string"
+						};
+					}
 					if (owner === "Array" && property === "from" && count === 2) {
 						const items = args[0];
 						const listedItems = listElement(typeAt(items));
@@ -7768,6 +7945,17 @@ const compile = async (
 				);
 			};
 
+			/**
+			 * @param {string} name a top-level function
+			 * @returns {string | null} the class it takes as `this`, when it declares `@this`
+			 */
+			const boundThis = (name) => {
+				const signature = facts.signatures.get(name);
+				return signature === undefined || signature.thisType === undefined
+					? null
+					: signature.thisType;
+			};
+
 			new JavascriptSourceProcessor()
 				.use({
 					[NodeType.Program]: (site) => {
@@ -7880,7 +8068,7 @@ const compile = async (
 									fn,
 									name,
 									functions,
-									thisTypes.get(name) || null
+									thisTypes.get(name) || boundThis(name)
 								);
 							} catch (err) {
 								if (!(err instanceof Refusal)) throw err;
@@ -7946,6 +8134,15 @@ const compile = async (
 								refused.push(
 									new Refusal(
 										`\`${functionName}\` is not a function in this file`,
+										start
+									)
+								);
+								continue;
+							}
+							if (signature.thisType !== undefined) {
+								refused.push(
+									new Refusal(
+										"an exported function takes no `this`: JavaScript calls it without one",
 										start
 									)
 								);
