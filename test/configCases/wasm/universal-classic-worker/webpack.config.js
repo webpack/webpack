@@ -32,5 +32,11 @@ module.exports = [
 		...common,
 		entry: "./classic.js",
 		output: { ...common.output, module: false }
-	}
+	},
+	{
+		...common,
+		entry: "./name-only.js",
+		output: { ...common.output, module: false }
+	},
+	{ ...common, entry: "./duplicate-name.js" }
 ];

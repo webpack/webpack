@@ -1,4 +1,5 @@
 it("allows a later spread to select module worker loading", async () => {
+	/** @type {{ type: WorkerType }} */
 	const options = JSON.parse('{"type":"module"}');
 	const worker = new Worker(
 		new URL("../universal-classic-worker/worker.js", import.meta.url),

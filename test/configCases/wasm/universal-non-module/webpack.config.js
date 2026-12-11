@@ -37,6 +37,11 @@ module.exports = [
 	},
 	{
 		...common,
+		name: "module-filename-function",
+		output: { ...common.output, filename: () => "[name].mjs" }
+	},
+	{
+		...common,
 		name: "script-type-module",
 		output: { ...common.output, scriptType: "module" }
 	},
