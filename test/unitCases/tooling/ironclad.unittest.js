@@ -906,9 +906,9 @@ describe("ironclad/compile", () => {
 
 	it("refuses a program that breaks a rule of the subset", async () => {
 		await expect(
-			compile('"use strict";\nfunction f(a) {}\n', "untyped.js")
+			compile('"use strict";\nfunction f(a) {\n\treturn a;\n}\n', "untyped.js")
 		).rejects.toThrow(
-			"untyped.js:2:10: a function needs a `@returns` type, `void` when it returns nothing (typed-return)\nuntyped.js:2:12: a parameter needs a `@param` type (typed-parameter)"
+			"untyped.js:2:10: a function returning a value needs a `@returns` type (typed-return)\nuntyped.js:2:12: a parameter needs a `@param` type (typed-parameter)"
 		);
 	});
 
@@ -2586,6 +2586,18 @@ describe("ironclad/number types", () => {
 				"const f = function (first = 1, { a }, ...rest) {};",
 				"// not JSDoc",
 				"function g(x) {}",
+				"function h() {",
+				"\tif (g) return;",
+				"\tconst k = () => 1;",
+				"\tfunction m() {",
+				"\t\treturn 2;",
+				"\t}",
+				"}",
+				"function n() {",
+				"\tif (g) {",
+				"\t\treturn 1;",
+				"\t}",
+				"}",
 				"let [y] = [1];"
 			].join("\n"),
 			file
@@ -2595,11 +2607,15 @@ describe("ironclad/number types", () => {
 				[kind, name, written, type].join(" ")
 			)
 		).toEqual([
-			"return f  ",
+			"return f void ",
 			"parameter first u8 u8",
 			"parameter rest ...u8 ",
-			"return g  ",
-			"parameter x  "
+			"return g void ",
+			"parameter x  ",
+			"return h void ",
+			"return k  ",
+			"return m  ",
+			"return n  "
 		]);
 		expect(declarationTypes("var z;", file)).toEqual([
 			{
@@ -2797,7 +2813,7 @@ describe("ironclad/subset", () => {
 			check(
 				"/**\n * @this {Counter}\n */\nfunction a() {}\nfunction b() {\n\treturn this;\n}\n"
 			)
-		).toEqual(["4:10 typed-return", "5:10 typed-return", "6:9 no-this"]);
+		).toEqual(["5:10 typed-return", "6:9 no-this"]);
 	});
 
 	it("reports with, which strict mode cannot parse", () => {
