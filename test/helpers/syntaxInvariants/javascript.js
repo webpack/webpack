@@ -2143,6 +2143,31 @@ const residues = (code, module) => {
 const RENAMED_LABELS = new Set(["name", "privateId"]);
 
 /**
+ * A module with each legacy `assert` clause acorn refuses spelled `with`,
+ * padded so every token after it keeps its offsets.
+ * @param {string} code a program
+ * @param {boolean} module whether it is a module
+ * @returns {string} the program acorn reads, or the code unchanged
+ */
+const withoutLegacyAssert = (code, module) => {
+	if (!module) return code;
+	for (;;) {
+		try {
+			acornParse(code, {
+				ecmaVersion: "latest",
+				sourceType: "module",
+				allowHashBang: true
+			});
+			return code;
+		} catch (error) {
+			const at = /** @type {{ pos?: number }} */ (error).pos;
+			if (at === undefined || !code.startsWith("assert", at)) return code;
+			code = `${code.slice(0, at)}with  ${code.slice(at + 6)}`;
+		}
+	}
+};
+
+/**
  * Where a second mangling pass names otherwise, as an idempotence finding: a
  * rename alone says so and which names moved, as the rest of what it prints
  * is the same.
@@ -2152,8 +2177,8 @@ const RENAMED_LABELS = new Set(["name", "privateId"]);
  * @returns {import("./relations").Report} the finding
  */
 const renameReport = (printed, again, module) => {
-	const before = tokensOf(printed, module);
-	const after = tokensOf(again, module);
+	const before = tokensOf(withoutLegacyAssert(printed, module), module);
+	const after = tokensOf(withoutLegacyAssert(again, module), module);
 	let at = 0;
 	while (at < printed.length && printed[at] === again[at]) at++;
 	const where = `    ${oneLine(printed.slice(at, at + 70), 70)}\n      -> ${oneLine(again.slice(at, at + 70), 70)}`;
