@@ -2127,6 +2127,26 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on a method lending `this` back and a field lent to a binding", async () => {
+		expect(
+			await differences("lending", callsOf("located", [[0], [37], [-5]]))
+		).toEqual([]);
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-lending.js"
+		);
+		await expect(
+			compile(fs.readFileSync(filename, "utf8"), "refused-lending.js", filename)
+		).rejects.toThrow(
+			[
+				"refused-lending.js:26:3: error[E0502]: cannot borrow `this.items` as mutable because it is also borrowed as immutable",
+				"refused-lending.js:38:2: error[E0502]: cannot borrow `marks` as mutable because it is also borrowed as immutable"
+			].join("\n")
+		);
+	});
+
 	it("matches Node.js on functions typed by one `@type` function type", async () => {
 		expect(
 			await differences(
