@@ -7862,6 +7862,12 @@ declare abstract class CssSyntaxPath {
 	name(n?: number): string;
 
 	/**
+	 * A walk reuses node ids, so a node outlives its run only as this number. A
+	 * kept tree numbers its comments after its other nodes.
+	 */
+	ordinal(n?: number): number;
+
+	/**
 	 * A rule's children are its prelude; its block is read with {@link field}.
 	 */
 	childCount(n?: number): number;
@@ -15015,6 +15021,12 @@ declare abstract class HtmlSyntaxPath {
 	value(n?: number): string;
 
 	/**
+	 * A streamed walk reuses node ids, so a node outlives its run only as this
+	 * number; an attribute keeps its own id, which is never reused.
+	 */
+	ordinal(n?: number): number;
+
+	/**
 	 * Counted along the sibling links once per node and visitor call.
 	 */
 	childCount(n?: number): number;
@@ -20267,6 +20279,11 @@ declare abstract class JavascriptSyntaxPath {
 		| boolean
 		| RegExp
 		| { cooked?: null | string; raw: string };
+
+	/**
+	 * An id is never reused within a parse, so the node is its own number.
+	 */
+	ordinal(n?: number): number;
 	childCount(n?: number): number;
 	child(i: number, n?: number): number;
 	children(n?: number): number[];
@@ -23896,6 +23913,11 @@ declare abstract class MarkdownSyntaxPath {
 	source(n?: number, end?: number): string;
 	name(n?: number): string;
 	value(n?: number): string | number;
+
+	/**
+	 * An id is never reused within a parse, so the node is its own number.
+	 */
+	ordinal(n?: number): number;
 	childCount(n?: number): number;
 	child(i: number, n?: number): number;
 	children(n?: number): number[];
@@ -26901,6 +26923,11 @@ declare interface NodePathReads<TNode, TValue> {
 	 * the node's `NodeType`
 	 */
 	type: (n?: TNode) => number;
+
+	/**
+	 * the node's place in parse order, the same in every parse of the same input with the same options, so a node read in one run is found again in the next
+	 */
+	ordinal: (n?: TNode) => number;
 
 	/**
 	 * start and end offsets in the input

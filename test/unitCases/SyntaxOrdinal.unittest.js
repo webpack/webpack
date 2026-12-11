@@ -1,0 +1,147 @@
+"use strict";
+
+const { answerOf, fixtures } = require("../helpers/fixture");
+const webpack = require("../..");
+
+/** @typedef {import("../../lib/css/syntax-parser").CssProcessOptions["skip"]} CssSkip */
+
+/**
+ * A walk where `mode` is absent, else a print in that mode; `skip` is CSS's.
+ * @typedef {{ mode?: "minify" | "beautify", skip?: CssSkip }} RunOptions
+ */
+
+/**
+ * One language's run over a source, handing every node it visits to `visit`.
+ * @typedef {(input: string, options: RunOptions, visit: (ordinal: number, node: string) => void) => void} Run
+ */
+
+/**
+ * @param {{ NodeType: Record<string, number | string> }} parser a language's parser
+ * @returns {number[]} every node type it has
+ */
+const typesOf = (parser) => [
+	...new Set(
+		Object.values(parser.NodeType).filter(
+			/** @returns {value is number} */
+			(value) => typeof value === "number"
+		)
+	)
+];
+
+/** @type {Record<"css" | "html" | "javascript" | "markdown", Run>} */
+const RUNS = {
+	css: (input, { mode, skip }, visit) => {
+		const { SourceProcessor, parser } = webpack.css.syntax;
+		const processor = new SourceProcessor().use(typesOf(parser), (path) => {
+			visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
+		});
+		if (mode === undefined) processor.process(input, { skip });
+		else processor.process(input, { mode, skip });
+	},
+	html: (input, { mode }, visit) => {
+		const { SourceProcessor, parser } = webpack.html.syntax;
+		const processor = new SourceProcessor().use(typesOf(parser), (path) => {
+			visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
+		});
+		if (mode === undefined) processor.process(input, {});
+		else processor.process(input, { mode });
+	},
+	javascript: (input, { mode }, visit) => {
+		const { SourceProcessor, parser } = webpack.javascript.syntax;
+		const processor = new SourceProcessor().use(typesOf(parser), (path) => {
+			visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
+		});
+		if (mode === undefined) processor.process(input, {});
+		else processor.process(input, { mode });
+	},
+	markdown: (input, { mode }, visit) => {
+		const { SourceProcessor, parser } = webpack.markdown.syntax;
+		const processor = new SourceProcessor().use(typesOf(parser), (path) => {
+			visit(path.ordinal(), `${path.type()}:${path.start()}-${path.end()}`);
+		});
+		if (mode === undefined) processor.process(input, {});
+		else processor.process(input, { mode });
+	}
+};
+
+/**
+ * Each node a run visits, by its ordinal.
+ * @param {Run} run the language's run
+ * @param {string} input the source
+ * @param {RunOptions} options the run's options
+ * @returns {Map<number, string> | string} the nodes, or why the run gave none: a throw, or two nodes sharing an ordinal
+ */
+const nodesOf = (run, input, options) => {
+	/** @type {Map<number, string>} */
+	const nodes = new Map();
+	const answer = answerOf(() => {
+		run(input, options, (ordinal, node) => {
+			if (nodes.has(ordinal)) throw new Error(`duplicate ordinal ${ordinal}`);
+			nodes.set(ordinal, node);
+		});
+		return "";
+	});
+	return answer === "" ? nodes : String(answer);
+};
+
+/**
+ * Where two runs of the same kind number a node differently.
+ * @param {Map<number, string> | string} first the nodes one run visited
+ * @param {Map<number, string> | string} second the nodes the same run visited again
+ * @returns {string | undefined} the first difference, or two nodes sharing an ordinal; undefined when both agree or the run gave none
+ */
+const differenceOf = (first, second) => {
+	if (typeof first === "string" || typeof second === "string") {
+		const answer = typeof first === "string" ? first : second;
+		return String(answer).includes("duplicate") ? String(answer) : undefined;
+	}
+	if (first.size !== second.size) return `${first.size} != ${second.size}`;
+	for (const [ordinal, node] of first) {
+		if (second.get(ordinal) !== node) return `${ordinal} ${node}`;
+	}
+};
+
+for (const lang of /** @type {(keyof typeof RUNS)[]} */ (Object.keys(RUNS))) {
+	describe(`${lang} ordinal`, () => {
+		it("numbers every node once, the same again in a run with the same options", () => {
+			/** @type {string[]} */
+			const differ = [];
+			for (const { name, source, options } of fixtures(lang)) {
+				// A print builds nodes to print that a walk drops, so each mode is
+				// held to itself.
+				for (const set of [
+					{},
+					...options.map((each) => ({ mode: each.mode }))
+				]) {
+					const difference = differenceOf(
+						nodesOf(RUNS[lang], source, set),
+						nodesOf(RUNS[lang], source, set)
+					);
+					if (difference !== undefined) {
+						differ.push(`${name} ${JSON.stringify(set)}: ${difference}`);
+					}
+				}
+			}
+			expect(differ).toEqual([]);
+		});
+	});
+}
+
+describe("css ordinal", () => {
+	it("is the same in two walks skipping the same node types", () => {
+		const { NodeType, buildSkipSet } = webpack.css.syntax.parser;
+		const skip = {
+			types: buildSkipSet([NodeType.Ident, NodeType.Whitespace])
+		};
+		/** @type {string[]} */
+		const differ = [];
+		for (const { name, source } of fixtures("css")) {
+			const difference = differenceOf(
+				nodesOf(RUNS.css, source, { skip }),
+				nodesOf(RUNS.css, source, { skip })
+			);
+			if (difference !== undefined) differ.push(`${name}: ${difference}`);
+		}
+		expect(differ).toEqual([]);
+	});
+});
