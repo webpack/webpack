@@ -1702,6 +1702,56 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on function values: closures, callbacks and functions passed and called", async () => {
+		expect(
+			await differences("function-values", [
+				...callsOf("sums", [[0], [5]]),
+				...callsOf("upper", [
+					["aBcDe", 97],
+					["", 0]
+				]),
+				...callsOf("scaledTwice", [[2], [0.5]]),
+				...callsOf("visited", [[4], [0]])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses function values it does not compile yet, and mistyped ones", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		/**
+		 * @param {string} name a fixture
+		 * @returns {Promise<unknown>} its compile
+		 */
+		const compiled = (name) => {
+			const filename = path.join(
+				__dirname,
+				`../../fixtures/ironclad-programs/${name}.js`
+			);
+			return compile(fs.readFileSync(filename, "utf8"), `${name}.js`, filename);
+		};
+		await expect(compiled("refused-function-values")).rejects.toThrow(
+			[
+				"refused-function-values.js:19:16: a closure in a method is not passed as a value yet",
+				"refused-function-values.js:36:16: a function value is only called, or passed to a call, yet",
+				"refused-function-values.js:61:17: a function value lends what it takes: mark an array or instance parameter `@borrow`",
+				"refused-function-values.js:69:15: a function value is a closure, a callback written in place or a function's name yet",
+				"refused-function-values.js:92:9: `make` takes 0 arguments",
+				"refused-function-values.js:99:22: a parameter needs a name and a number type",
+				"refused-function-values.js:103:28: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
+				"refused-function-values.js:103:38: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
+				"refused-function-values.js:103:60: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet"
+			].join("\n")
+		);
+		await expect(compiled("mistyped-function-values")).rejects.toThrow(
+			[
+				"mistyped-function-values.js:33:15: expected `() => i32`, found `(i32) => i32` (mismatched-types)",
+				"mistyped-function-values.js:33:28: a callback is passed where no function goes (mismatched-types)",
+				"mistyped-function-values.js:33:54: a callback is passed where no function goes (mismatched-types)"
+			].join("\n")
+		);
+	});
+
 	it("refuses closures it does not compile yet, each with why", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
@@ -1719,7 +1769,7 @@ describe("ironclad/compiled programs", () => {
 			[
 				"refused-closures.js:34:17: error[E0382]: use of moved value: `chunk`",
 				"refused-closures.js:51:17: error[E0382]: use of moved value: `chunk`",
-				"refused-closures.js:62:16: a closure is only called by its name yet",
+				"refused-closures.js:62:16: a function value is only called, or passed to a call, yet",
 				"refused-closures.js:76:9: `sum` takes 2 arguments"
 			].join("\n")
 		);

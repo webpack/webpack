@@ -30,6 +30,7 @@ const {
 	checkSubset,
 	emptyFacts,
 	exportsOf,
+	functionOf,
 	importOf,
 	listElement,
 	mapTypes,
@@ -42,7 +43,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 const JavascriptSourceProcessor = syntax.SourceProcessor;
 
 /** @import { JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
-/** @import { Facts, Problem, Signature } from "./typecheck.js" */
+/** @import { Facts, ParameterMode, Problem, Signature } from "./typecheck.js" */
 /** @typedef {typeof import("binaryen").default} Binaryen */
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
 /** @typedef {number} ExpressionRef */
@@ -515,11 +516,16 @@ const defaultsOf = (site, fn, refused) => {
  */
 const wasmType = (type, binaryen) => {
 	if (type === "void") return binaryen.none;
+	// A function value: its table index above its frame's pointer.
+	if (type.startsWith("(")) return binaryen.i64;
 	if (type === "i64" || type === "u64") return binaryen.i64;
 	if (type === "f32") return binaryen.f32;
 	if (type === "f64") return binaryen.f64;
 	return binaryen.i32;
 };
+
+// The table of functions passed as values.
+const TABLE = "ironclad.table";
 
 /**
  * Adds `find8` and `find16` of `memory.js`: 16 bytes compared per step, then
@@ -957,6 +963,27 @@ const compile = async (
 		let usesFind = false;
 		// Whether a program allocates, so `heap.js` is compiled in with it.
 		let usesHeap = false;
+		// The functions passed as values, by their index in the table `call_indirect` reads.
+		/** @type {string[]} */
+		const valueFunctions = [];
+		/** @type {Map<string, number>} */
+		const valueIndexes = new Map();
+		// A top-level function passed as a value is reached through one taking a frame first.
+		/** @type {Set<string>} */
+		const trampolines = new Set();
+		/**
+		 * @param {string} name a function of the module
+		 * @returns {number} its index in the table
+		 */
+		const tableIndexOf = (name) => {
+			let index = valueIndexes.get(name);
+			if (index === undefined) {
+				index = valueFunctions.length;
+				valueFunctions.push(name);
+				valueIndexes.set(name, index);
+			}
+			return index;
+		};
 		// Whether a program uses strings, so `strings.js` is compiled in with it.
 		let usesStrings = false;
 		// Whether a program runs a regular expression beyond one class, so `regexps.js` is compiled in.
@@ -2598,9 +2625,12 @@ const compile = async (
 						}
 						case NodeType.Identifier: {
 							const binding = lookup(site.name(node), node);
-							if (binding.closure !== undefined) {
+							if (
+								binding.closure !== undefined ||
+								functionOf(binding.type) !== null
+							) {
 								throw new Refusal(
-									"a closure is only called by its name yet",
+									"a function value is only called, or passed to a call, yet",
 									site.start(node)
 								);
 							}
@@ -4073,6 +4103,9 @@ const compile = async (
 						if (named !== null && named.closure !== undefined) {
 							return lowerClosureCall(named, args, node);
 						}
+						if (named !== null && functionOf(named.type) !== null) {
+							return lowerValueCall(named, args, node);
+						}
 						const intrinsic = intrinsics.get(name);
 						if (intrinsic !== undefined && !lookupLocal(name)) {
 							return lowerIntrinsic(intrinsic, args, node);
@@ -4100,11 +4133,21 @@ const compile = async (
 						if (called !== undefined && functions.has(name)) {
 							if (!passes(count, called)) throw arityError(name, called, node);
 							const returnType = /** @type {string} */ (called.returns);
+							const wasm = wasmType(returnType, binaryen);
+							if (called.parameters.some((type) => functionOf(type) !== null)) {
+								// What it is given may call back a closure reading this function's slots.
+								return spilledCall(
+									argumentsOf(args, called, []),
+									called.parameters,
+									(values) => module.call(prefix + name, values, wasm),
+									returnType
+								);
+							}
 							return {
 								expression: module.call(
 									prefix + name,
 									argumentsOf(args, called, []),
-									wasmType(returnType, binaryen)
+									wasm
 								),
 								type: returnType,
 								fresh: returnType === "string"
@@ -5140,6 +5183,7 @@ const compile = async (
 						if (i >= args.length) return module.i32.const(0);
 						const arg = args[i];
 						const mode = called.modes[i];
+						if (functionOf(type) !== null) return lowerFunctionValue(arg);
 						if (!isOwned(type)) return valueAs(arg, type);
 						if (mode === "borrow" || mode === "borrowMut") {
 							return lendValue(arg, type, mode, lent);
@@ -6105,9 +6149,7 @@ const compile = async (
 				};
 
 				/**
-				 * Calls a closure: every variable with a slot is spilled there first,
-				 * as it may read it, and reloaded after, as it may write it; what it
-				 * reads of this function's owners is used, so not moved before.
+				 * Calls a closure by its name.
 				 * @param {Binding} named the closure's binding
 				 * @param {number[]} args its arguments
 				 * @param {number} node the call
@@ -6119,41 +6161,38 @@ const compile = async (
 					if (!passes(args.length, calledSignature)) {
 						throw arityError(named.name, calledSignature, node);
 					}
-					/** @type {ExpressionRef[]} */
-					const code = [];
-					/** @type {ExpressionRef[]} */
-					const values = [];
-					// The arguments first: they may write what is spilled.
-					for (const [i, value] of argumentsOf(
-						args,
-						calledSignature,
-						[]
-					).entries()) {
-						const wasm = wasmType(
-							/** @type {string} */ (calledSignature.parameters[i]),
-							binaryen
-						);
-						const argument = addLocal(wasm);
-						code.push(module.local.set(argument, value));
-						values.push(module.local.get(argument, wasm));
-					}
-					const call = callClosure(called, values, node);
-					code.push(call.expression);
-					return {
-						expression: module.block(null, code, wasmType(call.type, binaryen)),
-						type: call.type,
-						fresh: call.type === "string"
-					};
+					useReads(called, node);
+					return spilledCall(
+						argumentsOf(args, calledSignature, []),
+						calledSignature.parameters,
+						(values) => closureCall(called, values),
+						/** @type {string} */ (calledSignature.returns)
+					);
 				};
 
 				/**
 				 * @param {LiftedClosure} called a closure
-				 * @param {ExpressionRef[]} values its arguments, read once spilled
-				 * @param {number} node where it is called
-				 * @returns {Lowered} the call, the slotted variables spilled around it
+				 * @param {ExpressionRef[]} values its arguments
+				 * @returns {ExpressionRef} the call itself, given `this` and the frame it reads
 				 */
-				const callClosure = (called, values, node) => {
-					const { signature: calledSignature } = called;
+				const closureCall = (called, values) =>
+					module.call(
+						prefix + called.name,
+						[
+							...(thisType === null ? [] : [module.local.get(0, binaryen.i32)]),
+							framePointer(called.level),
+							...values
+						],
+						wasmType(/** @type {string} */ (called.signature.returns), binaryen)
+					);
+
+				/**
+				 * Records that a closure, once called, reads this function's owners
+				 * it captures: they are used there, so not moved before.
+				 * @param {LiftedClosure} called the closure
+				 * @param {number} node where it is called or passed
+				 */
+				const useReads = (called, node) => {
 					for (const read of called.reads) {
 						if (closure !== null) closure.lifted.reads.add(read);
 						const home = /** @type {Home} */ (tree.homes.get(read));
@@ -6166,26 +6205,75 @@ const compile = async (
 							});
 						}
 					}
+				};
+
+				/**
+				 * @param {LiftedClosure} called a closure
+				 * @param {ExpressionRef[]} values its arguments, read once spilled
+				 * @param {number} node where it is called
+				 * @returns {Lowered} the call, the slotted variables spilled around it
+				 */
+				const callClosure = (called, values, node) => {
+					useReads(called, node);
+					return spilled(
+						closureCall(called, values),
+						/** @type {string} */ (called.signature.returns)
+					);
+				};
+
+				/**
+				 * A call that may run a closure: its arguments computed first, as
+				 * they may write what is spilled, then the call spilled around.
+				 * @param {ExpressionRef[]} values the arguments
+				 * @param {(string | null)[]} types their types
+				 * @param {(values: ExpressionRef[]) => ExpressionRef} make the call, given them
+				 * @param {string} returnType what it returns
+				 * @returns {Lowered} the call
+				 */
+				const spilledCall = (values, types, make, returnType) => {
 					/** @type {ExpressionRef[]} */
 					const code = [];
 					/** @type {ExpressionRef[]} */
-					const passed =
-						thisType === null ? [] : [module.local.get(0, binaryen.i32)];
-					passed.push(framePointer(called.level), ...values);
+					const kept = [];
+					for (const [i, value] of values.entries()) {
+						const wasm = wasmType(/** @type {string} */ (types[i]), binaryen);
+						const argument = addLocal(wasm);
+						code.push(module.local.set(argument, value));
+						kept.push(module.local.get(argument, wasm));
+					}
+					const call = spilled(make(kept), returnType);
+					code.push(call.expression);
+					return {
+						expression: module.block(
+							null,
+							code,
+							wasmType(returnType, binaryen)
+						),
+						type: returnType,
+						fresh: returnType === "string"
+					};
+				};
+
+				/**
+				 * @param {ExpressionRef} call a call that may run a closure
+				 * @param {string} returnType what it returns
+				 * @returns {Lowered} it, every variable with a slot stored first and reloaded after
+				 */
+				const spilled = (call, returnType) => {
+					/** @type {ExpressionRef[]} */
+					const code = [];
 					/** @type {Binding[]} */
-					const spilled = [];
+					const slotted = [];
 					for (const scope of scopes) {
 						for (const binding of scope.values()) {
-							if (tree.homes.has(binding)) spilled.push(binding);
+							if (tree.homes.has(binding)) slotted.push(binding);
 						}
 					}
-					for (const binding of spilled) code.push(frameStore(binding));
-					const returnType = /** @type {string} */ (calledSignature.returns);
+					for (const binding of slotted) code.push(frameStore(binding));
 					const wasm = wasmType(returnType, binaryen);
-					const call = module.call(prefix + called.name, passed, wasm);
 					const result = returnType === "void" ? -1 : addLocal(wasm);
 					code.push(result === -1 ? call : module.local.set(result, call));
-					for (const binding of spilled) {
+					for (const binding of slotted) {
 						code.push(
 							module.local.set(
 								binding.index,
@@ -6202,6 +6290,171 @@ const compile = async (
 						type: returnType,
 						fresh: returnType === "string"
 					};
+				};
+
+				/**
+				 * @param {number} index a function's index in the table
+				 * @param {ExpressionRef} frame the frame it gets
+				 * @returns {ExpressionRef} the function value: the index above the frame
+				 */
+				const packFunction = (index, frame) =>
+					module.i64.or(
+						module.i64.shl(
+							module.i64.extend_u(module.i32.const(index)),
+							module.i64.const(BigInt(32))
+						),
+						module.i64.extend_u(frame)
+					);
+
+				/**
+				 * @param {Signature} passed a closure's or function's signature
+				 * @param {number} node where it is passed
+				 */
+				const lendsOnly = (passed, node) => {
+					if (
+						passed.parameters.some(
+							(type, i) =>
+								isOwned(type) &&
+								passed.modes[i] !== "borrow" &&
+								passed.modes[i] !== "borrowMut"
+						)
+					) {
+						throw new Refusal(
+							"a function value lends what it takes: mark an array or instance parameter `@borrow`",
+							site.start(node)
+						);
+					}
+				};
+
+				/**
+				 * @param {string} functionName a top-level function
+				 * @param {Signature} passed its signature
+				 * @returns {string} a function calling it that takes a frame first, as a closure does
+				 */
+				const trampolineOf = (functionName, passed) => {
+					const trampoline = `${prefix}${functionName}~value`;
+					if (!trampolines.has(trampoline)) {
+						trampolines.add(trampoline);
+						const types = passed.parameters.map((type) =>
+							wasmType(/** @type {string} */ (type), binaryen)
+						);
+						const result = wasmType(
+							/** @type {string} */ (passed.returns),
+							binaryen
+						);
+						module.addFunction(
+							trampoline,
+							binaryen.createType([binaryen.i32, ...types]),
+							result,
+							[],
+							module.call(
+								prefix + functionName,
+								types.map((type, i) => module.local.get(i + 1, type)),
+								result
+							)
+						);
+					}
+					return trampoline;
+				};
+
+				/**
+				 * A function passed as a value: a closure, a callback written in
+				 * place, a top-level function or a function-typed parameter.
+				 * @param {number} node what is passed
+				 * @returns {ExpressionRef} the function value
+				 */
+				const lowerFunctionValue = (node) => {
+					/** @type {LiftedClosure | null} */
+					let lifted = null;
+					if (
+						site.type(node) === NodeType.ArrowFunctionExpression ||
+						site.type(node) === NodeType.FunctionExpression
+					) {
+						lifted = lowerClosure(0, node);
+					} else if (site.type(node) === NodeType.Identifier) {
+						const valueName = site.name(node);
+						const binding = lookupLocal(valueName)
+							? lookup(valueName, node)
+							: null;
+						if (binding !== null && binding.closure !== undefined) {
+							lifted = binding.closure;
+						} else if (binding !== null && functionOf(binding.type) !== null) {
+							return module.local.get(binding.index, binaryen.i64);
+						} else if (binding === null && functions.has(valueName)) {
+							const passed = /** @type {Signature} */ (
+								facts.signatures.get(valueName)
+							);
+							lendsOnly(passed, node);
+							return packFunction(
+								tableIndexOf(trampolineOf(valueName, passed)),
+								module.i32.const(0)
+							);
+						}
+					}
+					if (lifted === null) {
+						throw new Refusal(
+							"a function value is a closure, a callback written in place or a function's name yet",
+							site.start(node)
+						);
+					}
+					// Its `this` would need a frame slot of its own.
+					if (thisType !== null) {
+						throw new Refusal(
+							"a closure in a method is not passed as a value yet",
+							site.start(node)
+						);
+					}
+					lendsOnly(lifted.signature, node);
+					useReads(lifted, node);
+					return packFunction(
+						tableIndexOf(prefix + lifted.name),
+						framePointer(lifted.level)
+					);
+				};
+
+				/**
+				 * Calls a function value: through the table, given its frame.
+				 * @param {Binding} named its binding
+				 * @param {number[]} args its arguments
+				 * @param {number} node the call
+				 * @returns {Lowered} the call
+				 */
+				const lowerValueCall = (named, args, node) => {
+					const { parameters: types, returns: returnType } =
+						/** @type {{ parameters: string[], returns: string }} */ (
+							functionOf(named.type)
+						);
+					/** @type {Signature} */
+					const calledSignature = {
+						parameters: types,
+						returns: returnType,
+						modes: types.map(() => /** @type {ParameterMode} */ ("borrow")),
+						mutatesThis: false,
+						drops: false,
+						required: types.length
+					};
+					if (!passes(args.length, calledSignature)) {
+						throw arityError(named.name, calledSignature, node);
+					}
+					const value = () => module.local.get(named.index, binaryen.i64);
+					return spilledCall(
+						argumentsOf(args, calledSignature, []),
+						types,
+						(values) =>
+							module.call_indirect(
+								TABLE,
+								module.i32.wrap(
+									module.i64.shr_u(value(), module.i64.const(BigInt(32)))
+								),
+								[module.i32.wrap(value()), ...values],
+								binaryen.createType([
+									binaryen.i32,
+									...types.map((type) => wasmType(type, binaryen))
+								]),
+								wasmType(returnType, binaryen)
+							),
+						returnType
+					);
 				};
 
 				/**
@@ -7093,6 +7346,19 @@ const compile = async (
 								);
 								continue;
 							}
+							if (
+								[signature.returns, ...signature.parameters].some(
+									(type) => functionOf(type) !== null
+								)
+							) {
+								refused.push(
+									new Refusal(
+										"an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
+										start
+									)
+								);
+								continue;
+							}
 							// An instance crosses as a facade over its memory: returned, it moves out; taken, it is lent.
 							if (
 								(isOwned(signature.returns) &&
@@ -7285,6 +7551,15 @@ const compile = async (
 				)
 			);
 			module.setStart(module.getFunction("ironclad.startAll"));
+		}
+		if (valueFunctions.length > 0) {
+			module.addTable(TABLE, valueFunctions.length, valueFunctions.length);
+			module.addActiveElementSegment(
+				TABLE,
+				`${TABLE}.functions`,
+				valueFunctions,
+				module.i32.const(0)
+			);
 		}
 		// Only what the exports and the start function reach stays: a program links what it calls.
 		module.runPasses(["remove-unused-module-elements"]);

@@ -148,6 +148,16 @@ stop at the first answer, and `sort` is a stable insertion sort in place. A
 callback taking the array itself, and `filter` over arrays or instances, which
 would own each kept one twice, are refused.
 
+A parameter typed as a function, `(name: T) => R`, takes a closure, a callback
+written in place (typed by the parameter) or a top-level function's name, as
+Rust's `&dyn Fn` lends one for the call. Compiled, a function value is an `i64`:
+its index in the module's function table above its frame's pointer, called
+with `call_indirect`; a call that may run a closure stores the caller's slotted
+variables first and reloads them after. A function value is only called or
+passed to a call: kept in a variable, returned or exported, it is refused, as
+is a closure of a method, whose `this` has no slot yet. Its array or instance
+parameters are lent, so a function passed as a value marks them `@borrow`.
+
 ## Objects a host passes in
 
 A `@typedef {object}` is an object a host passes in, such as a tokenizer's
@@ -509,8 +519,8 @@ if (count === 1) options.cache = undefined;
 
 - Class fields and methods are not read for types: classes join with step 2.3.
 - Numbers are checked inside functions declared at the top level, the
-  closures they define and the callbacks they pass to array methods; function
-  values join with step 4.5c. Property reads and
+  closures they define and the callbacks and function values they pass.
+  Property reads and
   calls to functions in other files have no type yet.
 - Which standard library calls are allowed: their mapping joins step by step,
   as in `COMPILER_PLAN.md`.
