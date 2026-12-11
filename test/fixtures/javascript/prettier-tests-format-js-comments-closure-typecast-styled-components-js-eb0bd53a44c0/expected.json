@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only: p -> o",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing the remaining token sequence"
+  }
+]

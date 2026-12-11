@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "===0;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a comparison left in an unread expression after folding is discarded only on the next pass"
+  }
+]

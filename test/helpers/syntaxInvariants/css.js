@@ -824,6 +824,12 @@ const EXPECTED = [
 	},
 	{
 		relation: "agreement",
+		contains: "css-tree unparsed <<<PRETTIER_RANGE_END>>>, tool nothing",
+		source: "prettier-tests-format-css-range-issue2267-css-67c6134d0207/original.css",
+		why: "Prettier's range marker after the last rule opens no `{}` block, so the spec drops it as a rule without one; css-tree keeps it as raw text"
+	},
+	{
+		relation: "agreement",
 		contains: "css-tree rule color: red; .class, tool nothing",
 		source: "css/css-modules/style.module.css",
 		why: "an unknown at-rule's block holds declarations and rules, as any block does; css-tree reads it as rules alone"

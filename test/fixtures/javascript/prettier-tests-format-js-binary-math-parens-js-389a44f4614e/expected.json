@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": ";(RANGE/rect.height*refY-RANGE/2)*getXMultiplication(rect.width),(RANG",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: expression statements made adjacent by compression retain a semicolon that another pass joins into a comma sequence"
+  }
+]

@@ -6,6 +6,7 @@
 "use strict";
 
 const vm = require("vm");
+const { promiseHooks } = require("v8");
 const { parse: acornParse } = require("acorn");
 const { isStackOverflow } = require("../fixture");
 const { estree } = require("../javascriptParse");
@@ -1387,6 +1388,10 @@ const importNothing = () => new Promise(() => {});
 // unhandled is told from the process's own.
 /** @type {WeakSet<typeof Promise.prototype>} */
 const runPromises = new WeakSet();
+// Evaluation promises can resolve arbitrary program values. Only their identity
+// is read, including Node's outer-realm resolver orphaned by a module timeout.
+/** @type {WeakSet<Promise<unknown>>} */
+const evaluationPromises = new WeakSet();
 let rejectionsHeard = false;
 
 /**
@@ -1398,7 +1403,12 @@ let rejectionsHeard = false;
  * @returns {void}
  */
 const onRejection = (reason, promise) => {
-	if (runPromises.has(Object.getPrototypeOf(promise))) return;
+	if (
+		evaluationPromises.has(promise) ||
+		runPromises.has(Object.getPrototypeOf(promise))
+	) {
+		return;
+	}
 	// Alone, this listener stands where Node.js would throw.
 	if (process.listenerCount("unhandledRejection") === 1) throw reason;
 };
@@ -1564,6 +1574,15 @@ const runBehavior = (code, timeout, module, watch) => {
 		linked.instantiate();
 		evaluated = linked;
 		const start = Date.now();
+		// Node can lose the outer resolver when its watchdog interrupts the
+		// sandbox checkpoint. Its rejection still belongs to this evaluation.
+		// Bun has the hook but throws when it is set.
+		const stop =
+			process.versions.bun === undefined &&
+			promiseHooks &&
+			typeof promiseHooks.onInit === "function"
+			? /** @type {() => void} */ (promiseHooks.onInit((promise) => evaluationPromises.add(promise)))
+			: undefined;
 		try {
 			// What it awaits at the top level drains inside `evaluate`, and how it
 			// fails is read off `status`.
@@ -1571,6 +1590,8 @@ const runBehavior = (code, timeout, module, watch) => {
 		} catch (error) {
 			if (!threw(error)) return answer(null);
 			evaluated = undefined;
+		} finally {
+			if (stop !== undefined) stop();
 		}
 		// WHY: a module cut off at its timeout says so only in a rejection read
 		// after this returns, so a run that took half of it is taken as cut off.

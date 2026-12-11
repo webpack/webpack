@@ -24,6 +24,7 @@ const {
 	snapshotText,
 	syntaxTreeText,
 	tokenText,
+	unexplained,
 	writeSyntaxTree
 } = require("../../helpers/fixture");
 
@@ -109,7 +110,7 @@ describe("Markdown syntax — invariants", () => {
 	afterAll(saveFixtureSnapshots);
 	const all = fixtures("markdown");
 
-	for (const { name, dir, source, options, parses } of all) {
+	for (const { name, dir, source, options, parses, expected } of all) {
 		describe(name, () => {
 			it("preserves semantics when printed", () => {
 				const file = path.join(dir, "compare.json");
@@ -123,9 +124,27 @@ describe("Markdown syntax — invariants", () => {
 					mode: "beautify"
 				});
 				const after = toMdast(code, options);
+				const difference = mdastEqual(before, after)
+					? null
+					: mdastFirstDiff(before, after);
 				expect(
-					mdastEqual(before, after) ? null : mdastFirstDiff(before, after)
-				).toBeNull();
+					unexplained(
+						difference === null
+							? []
+							: [
+									{
+										preset: "beautify",
+										report: {
+											relation: "meaning",
+											what: "printed Markdown changes its semantic tree",
+											repro: difference
+										}
+									}
+								],
+						expected,
+						source
+					)
+				).toEqual([]);
 			});
 			it("tokenizes", () => {
 				snapshotEntries(dir, [

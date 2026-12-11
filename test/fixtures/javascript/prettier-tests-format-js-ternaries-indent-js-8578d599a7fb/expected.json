@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "?(aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa&&aaaaaa",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a conditional whose branches reduce to the same repeated value retains its conditional form until another pass reduces it to logical operators"
+  }
+]

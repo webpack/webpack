@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": ";switch(x){default:}switch(x){default:}x;switch(x){default:}switch(x){",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: switches whose case bodies reduce to nothing retain their empty default labels until another pass keeps only the discriminants"
+  }
+]

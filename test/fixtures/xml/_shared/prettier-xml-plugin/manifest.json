@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/prettier/plugin-xml",
+  "version": "3.4.1",
+  "commit": "a09a1f430c2b12efe06343d66b4ace0a37ac0a47",
+  "fixtures": [
+    {
+      "path": "test/fixture.xml",
+      "fixture": "prettier-xml-plugin-test-fixture-xml-7e001120d04a",
+      "bytes": 3043,
+      "sha256": "90630c599372e688aa56341a6bf546a1fb84acabec1fba87a0e8b0afdb81e5f7",
+      "inputSha256": "90630c599372e688aa56341a6bf546a1fb84acabec1fba87a0e8b0afdb81e5f7",
+      "markers": []
+    }
+  ],
+  "excluded": []
+}

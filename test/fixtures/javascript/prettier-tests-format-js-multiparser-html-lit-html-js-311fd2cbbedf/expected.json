@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only: t -> e, e -> o, o -> t",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing the remaining token sequence"
+  },
+  {
+    "relation": "second pass",
+    "contains": "<div > hello ${world} </div >`,e``,e`<my-element obj=${obj}><",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an untagged template left unread after dropping its binding retains literal text until another pass keeps its substitutions"
+  }
+]

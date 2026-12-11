@@ -291,6 +291,7 @@ const snapshotOfPieces = (source, writeAll) => {
  * @property {string} relation the relation, as a finding names it
  * @property {string} contains text the finding's repro holds
  * @property {string[]=} presets the option sets it shows under, every one where absent, as the comparison scripts' `Expected` narrows one
+ * @property {("node" | "bun" | "deno")[]=} runtimes the JavaScript engines it applies to, every one where absent
  * @property {string} why the reason, read by whoever meets the entry later
  */
 
@@ -633,12 +634,21 @@ const fixtures = (lang) => {
  * @returns {string[]} one line per finding left over or entry gone stale
  */
 const unexplained = (findings, expected, source) => {
+	const runtime =
+		process.versions.bun !== undefined
+			? "bun"
+			: process.versions.deno !== undefined
+				? "deno"
+				: "node";
+	const active = expected.filter(
+		(entry) => entry.runtimes === undefined || entry.runtimes.includes(runtime)
+	);
 	/** @type {Set<KnownDifference>} */
 	const used = new Set();
 	/** @type {string[]} */
 	const left = [];
 	for (const { preset, report } of findings) {
-		const entry = expected.find(
+		const entry = active.find(
 			(one) =>
 				one.relation === report.relation &&
 				report.repro.includes(one.contains) &&
@@ -652,7 +662,7 @@ const unexplained = (findings, expected, source) => {
 			used.add(entry);
 		}
 	}
-	for (const entry of expected) {
+	for (const entry of active) {
 		if (!used.has(entry) && source.length <= INVARIANT_BUDGET) {
 			left.push(`stale: ${entry.relation} ${entry.contains}`);
 		}

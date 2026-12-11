@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "c=1}=b,{c:t=1}=d,{d=b}=t;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: source-frequency remangling changes which destructuring binding matches its property name, so one default binding loses shorthand while another gains it"
+  }
+]

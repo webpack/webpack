@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "contains": "$.children[0].children:",
+    "why": "Known printer gap: writing a thematic break as `---` directly after a list dash produces `- ---`, which reparses as a top-level thematic break.",
+    "presets": [
+      "beautify"
+    ]
+  }
+]

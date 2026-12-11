@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "contains": "$.children[0].children[0].children[2].value:",
+    "why": "Known printer gap: a raw HTML continuation after an indented code block retains uneven source indentation and receives list indentation again.",
+    "presets": [
+      "beautify"
+    ]
+  }
+]

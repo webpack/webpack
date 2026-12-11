@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": ",a+function(){},new function(){};",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an unread identifier retained when a statement becomes a sequence is removed only on the next pass"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "if(error.code===ConfigurationEditingErrorCode.ERROR_INVALID_CONFIGURAT",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an if whose branch becomes empty retains the if until another pass keeps only its condition"
+  }
+]

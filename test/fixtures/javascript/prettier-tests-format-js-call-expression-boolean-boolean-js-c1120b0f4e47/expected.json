@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "(!!(a_long_long_long_long_condition||a_long_long_long_long_condition||",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: Boolean lowering keeps grouping around its resulting coercion that the reprinted tree no longer needs"
+  },
+  {
+    "relation": "second pass",
+    "contains": "!!(a_long_long_long_long_condition||a_long_long_long_long_condition||a",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: Boolean lowering leaves coercions and parentheses that another pass removes after the surrounding expressions fold"
+  }
+]

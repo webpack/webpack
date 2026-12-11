@@ -1,0 +1,26 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "(let)[0]=1),a;(let[0]=1);for(;let[0]=1;);do{}while(let[0]=1);var a=let",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: statement-start guarding for the sloppy-mode identifier let is placed differently after assignments are rewritten into sequences"
+  },
+  {
+    "relation": "second pass",
+    "contains": ";((let)[0]=1),a;(let[0]=1);for(;let[0]=1;);do{}while(let[0]=1);var a=l",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: rewritten assignments to the sloppy-mode name let keep their old parentheses and statement boundaries until another pass"
+  },
+  {
+    "relation": "idempotence",
+    "contains": "[0]=1);for(;let[0]=1;);do{}while(let[0]=1);var a=let[0]=1;((let)[0]=1)",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: statement-start guarding for the sloppy-mode identifier let is placed differently after assignments are rewritten into sequences"
+  }
+]

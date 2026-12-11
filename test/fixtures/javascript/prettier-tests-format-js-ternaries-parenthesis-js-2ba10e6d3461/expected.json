@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "?\"partially visible\":\"hidden\"),debug&&(this.state.isVisible&&something",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an unread conditional whose selected strings become discardable retains its conditional form until another pass lowers it to logical operators"
+  }
+]

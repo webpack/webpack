@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "(octahedralAnteaterGenerator??stellatedFossilProcessor),node.type===\"I",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: folding away an unread unary expression keeps grouping required by the removed operator until the resulting expression is reprinted"
+  },
+  {
+    "relation": "second pass",
+    "contains": "!octahedralAnteaterGenerator&&!stellatedFossilProcessor,+(octahedralAn",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an unread negation and logical expression produced by folding retains coercion or grouping that another pass removes"
+  }
+]

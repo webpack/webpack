@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "(1)in{});for(var a=(3)in{});for(var a=(()=>b in c)in{});for(var a=(1)i",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: folded for-in initializers retain grouping from the original in expressions that a reprinted literal no longer needs"
+  },
+  {
+    "relation": "second pass",
+    "contains": "(1)in{});for(var a=(3)in{});for(var a=(()=>b in c)in{});for(var a=(1)i",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a folded for-in initializer retains parentheses used by the original in expression until another pass"
+  }
+]

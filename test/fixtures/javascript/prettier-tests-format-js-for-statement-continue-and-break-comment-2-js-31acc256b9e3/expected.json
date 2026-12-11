@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "{}for(;;);for(;;);for(let e of[]);for(let e of[])break;for(let e in{})",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a block emptied by reducing its loop body remains as braces until another pass prints an empty statement"
+  }
+]

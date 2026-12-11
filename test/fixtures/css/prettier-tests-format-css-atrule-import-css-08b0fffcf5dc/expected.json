@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "agreement",
+    "contains": "css-tree unparsed $dir: 'fonts'",
+    "why": "SCSS variables at stylesheet scope are invalid CSS rules without blocks; webpack drops them while css-tree retains raw text.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

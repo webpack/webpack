@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "long ${a.b} long longlong ${a.b.c.d.e} long longlong ${a.b.c.d.e} long",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: untagged templates left unread after dropping their bindings retain literal text until another pass keeps their substitutions"
+  }
+]

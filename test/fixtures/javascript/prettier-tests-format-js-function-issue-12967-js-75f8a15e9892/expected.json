@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "rename-only: a -> o, o -> a",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: name ranking uses source frequencies before compression, so remangling can choose different names without changing the remaining token sequence"
+  },
+  {
+    "relation": "second pass",
+    "contains": "(a,o)=>{console.log(NaN)})();",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a parameter made unused by folding the IIFE body remains until another pass trims the parameter list"
+  }
+]

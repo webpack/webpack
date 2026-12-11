@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "!x&&!y,!x&&!y,!x&&!y,!x&&!y,!x&&!y,!x&&!y,x=y,x=y,x=y,x=y,x=y,x=y,x.y,",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: unread negations and assignments reduced inside a sequence retain operations or grouping that another pass removes"
+  }
+]

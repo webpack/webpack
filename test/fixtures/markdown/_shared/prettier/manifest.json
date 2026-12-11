@@ -1,0 +1,2667 @@
+{
+  "repository": "https://github.com/prettier/prettier",
+  "version": "3.10.2",
+  "commit": "8a71c996df67a1d16d0471c5c0c94f70fb55fdc6",
+  "fixtures": [
+    {
+      "path": "tests/format/markdown/blockquote/check-accidental.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-check-accidental-md-df7f5aaa5ad4",
+      "bytes": 101,
+      "sha256": "cce357e3561d250ab6b90734ddf843e0143274298b3bac67b762c480ea110298",
+      "inputSha256": "cce357e3561d250ab6b90734ddf843e0143274298b3bac67b762c480ea110298",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/code.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-code-md-7bef74056877",
+      "bytes": 332,
+      "sha256": "dc1ad84039b553709a1f6bda5fa5a304d36101a2f2a0a26f129f058c8b95825f",
+      "inputSha256": "dc1ad84039b553709a1f6bda5fa5a304d36101a2f2a0a26f129f058c8b95825f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/ignore-code.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-ignore-code-md-71885e11e928",
+      "bytes": 766,
+      "sha256": "71b6b8f5ce1fe59ab3be1499cc788a0ff66ca3c4b69f8276cd683e46e3a12b11",
+      "inputSha256": "71b6b8f5ce1fe59ab3be1499cc788a0ff66ca3c4b69f8276cd683e46e3a12b11",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/interrupt-others.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-interrupt-others-md-131ffb6803a2",
+      "bytes": 282,
+      "sha256": "d3be26daa9e783457f02873192b2410661060b8faadccd2ae9b35d09daf4c117",
+      "inputSha256": "d3be26daa9e783457f02873192b2410661060b8faadccd2ae9b35d09daf4c117",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/issue-14228.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-issue-14228-md-fd41aa453c9c",
+      "bytes": 210,
+      "sha256": "fc6d56ee2fcf5e97db7ff3dbbc0dd1922847b503914d153157f447bdf55c78ee",
+      "inputSha256": "fc6d56ee2fcf5e97db7ff3dbbc0dd1922847b503914d153157f447bdf55c78ee",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/list.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-list-md-0c441dfc5eef",
+      "bytes": 401,
+      "sha256": "53fe0f2b20dd33f043c368835d6f4c0c7970669e8ee9c393fb3dd3b9e2bce063",
+      "inputSha256": "53fe0f2b20dd33f043c368835d6f4c0c7970669e8ee9c393fb3dd3b9e2bce063",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/nested.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-nested-md-5caacd341bc9",
+      "bytes": 8,
+      "sha256": "cc188f499433fc7b96e6c2074c716994248d1dcbd84b114a3d95ac59ac74c161",
+      "inputSha256": "cc188f499433fc7b96e6c2074c716994248d1dcbd84b114a3d95ac59ac74c161",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/notext-end.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-notext-end-md-be5b03fafc6f",
+      "bytes": 357,
+      "sha256": "a0f30d0b47dac2410bc45c141d1f270011410499f377e1ee2bddf4fc29b4b0bc",
+      "inputSha256": "a0f30d0b47dac2410bc45c141d1f270011410499f377e1ee2bddf4fc29b4b0bc",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/paragraph.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-paragraph-md-7eeb3b8a8d6d",
+      "bytes": 196,
+      "sha256": "cf630312467f35c79e6cf627f2352262cb97d4adade61511d0e777dbd23bd842",
+      "inputSha256": "cf630312467f35c79e6cf627f2352262cb97d4adade61511d0e777dbd23bd842",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/prose-wrap-always/encoded-greater-than.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-prose-wrap-always-encoded-greater-than--664dd5fcb94d",
+      "bytes": 102,
+      "sha256": "09ab5170a35667479c362c8aecf519fa6091a1004bfffdf5df91ff204de33a4e",
+      "inputSha256": "09ab5170a35667479c362c8aecf519fa6091a1004bfffdf5df91ff204de33a4e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/prose-wrap-always/encoded-newline.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-prose-wrap-always-encoded-newline-md-a62eab6071ae",
+      "bytes": 164,
+      "sha256": "4f85fb7b4ecc0e32e1e79febaa77fb9f36ad7bd059eefb3d6368191d26d3872b",
+      "inputSha256": "4f85fb7b4ecc0e32e1e79febaa77fb9f36ad7bd059eefb3d6368191d26d3872b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/prose-wrap-always/escaped-greater-than.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-prose-wrap-always-escaped-greater-than--ed24a3fce706",
+      "bytes": 41,
+      "sha256": "5f7f516aab599933245bffec62352effb3401269e536d495ea05c5dc8541fd81",
+      "inputSha256": "5f7f516aab599933245bffec62352effb3401269e536d495ea05c5dc8541fd81",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/prose-wrap-always/indented-greater-than.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-prose-wrap-always-indented-greater-than-76f6746eb113",
+      "bytes": 87,
+      "sha256": "daa45ec4dcf93a670b1141ce7d68ef30283f28a0b71f58e4ed7e3f4345791e0e",
+      "inputSha256": "daa45ec4dcf93a670b1141ce7d68ef30283f28a0b71f58e4ed7e3f4345791e0e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/prose-wrap-always/issue-19528.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-prose-wrap-always-issue-19528-md-c4506853514a",
+      "bytes": 29,
+      "sha256": "c4cbcb0f8cbd94ed367b51fd2685ce92043584d1919795da8e0bbfa98dccddcc",
+      "inputSha256": "c4cbcb0f8cbd94ed367b51fd2685ce92043584d1919795da8e0bbfa98dccddcc",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/blockquote/simple.md",
+      "fixture": "prettier-tests-format-markdown-blockquote-simple-md-c78c7260b7a8",
+      "bytes": 6,
+      "sha256": "542010040db3fb2b54b8e3e79a71b936198c095ea84e5079a91b868a35f99dfd",
+      "inputSha256": "542010040db3fb2b54b8e3e79a71b936198c095ea84e5079a91b868a35f99dfd",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/break/list-item/list-item.md",
+      "fixture": "prettier-tests-format-markdown-break-list-item-list-item-md-f27a6f527e20",
+      "bytes": 33,
+      "sha256": "cc0204c45426c7a397b81752eec2c31c334756d0b070a3ebfeea6323fbc80c40",
+      "inputSha256": "cc0204c45426c7a397b81752eec2c31c334756d0b070a3ebfeea6323fbc80c40",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/break/simple.md",
+      "fixture": "prettier-tests-format-markdown-break-simple-md-de55be9bdcfa",
+      "bytes": 35,
+      "sha256": "744798c54dc603a3088370e83dee778ed1741e26fdf3b23ed3942be2cc9f9bf5",
+      "inputSha256": "744798c54dc603a3088370e83dee778ed1741e26fdf3b23ed3942be2cc9f9bf5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/break/wrap.md",
+      "fixture": "prettier-tests-format-markdown-break-wrap-md-9717dc0a9576",
+      "bytes": 313,
+      "sha256": "f18a74ab8e57cc8ad0c66db0df178e41e1fbf3edc120d08d74a2af0dfd94336f",
+      "inputSha256": "f18a74ab8e57cc8ad0c66db0df178e41e1fbf3edc120d08d74a2af0dfd94336f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/broken-plugins/missing-comments.md",
+      "fixture": "prettier-tests-format-markdown-broken-plugins-missing-comments-md-b82b8ed6cb15",
+      "bytes": 67,
+      "sha256": "a65c05559a08b12bd3e8707757133d268829967247e08f54595334ef0f6b8805",
+      "inputSha256": "a65c05559a08b12bd3e8707757133d268829967247e08f54595334ef0f6b8805",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/0-indent-js.md",
+      "fixture": "prettier-tests-format-markdown-code-0-indent-js-md-287dd95a6396",
+      "bytes": 214,
+      "sha256": "91a9a665d91c17916f711593ddccef5fce5d48b1e26a548d935f6ab791a5d7fa",
+      "inputSha256": "91a9a665d91c17916f711593ddccef5fce5d48b1e26a548d935f6ab791a5d7fa",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/additional-space.md",
+      "fixture": "prettier-tests-format-markdown-code-additional-space-md-ca92635b8a55",
+      "bytes": 628,
+      "sha256": "622a18b979f0299414df661db39b0992d210b25ddcaa578d0317724a6b9b2b04",
+      "inputSha256": "622a18b979f0299414df661db39b0992d210b25ddcaa578d0317724a6b9b2b04",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/angular/angular-html-invalid.md",
+      "fixture": "prettier-tests-format-markdown-code-angular-angular-html-invalid-md-430a6921f826",
+      "bytes": 152,
+      "sha256": "1b15ceb0b21c5408eaeb3eeba79c4debf5ac3e5e16a57d1d09f3337731bf2070",
+      "inputSha256": "1b15ceb0b21c5408eaeb3eeba79c4debf5ac3e5e16a57d1d09f3337731bf2070",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/angular/angular-html.md",
+      "fixture": "prettier-tests-format-markdown-code-angular-angular-html-md-d79210175608",
+      "bytes": 219,
+      "sha256": "0a3850543a0b90139103ed744d84b10c28561fafd9227af2ae4c23fea35ce755",
+      "inputSha256": "0a3850543a0b90139103ed744d84b10c28561fafd9227af2ae4c23fea35ce755",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/angular/angular-ts-invalid.md",
+      "fixture": "prettier-tests-format-markdown-code-angular-angular-ts-invalid-md-f54560739682",
+      "bytes": 294,
+      "sha256": "5b3df332121b12e7692a75f6a1c726d8bfdb8104910a9e773a2383ecc9f4a0b2",
+      "inputSha256": "5b3df332121b12e7692a75f6a1c726d8bfdb8104910a9e773a2383ecc9f4a0b2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/angular/angular-ts.md",
+      "fixture": "prettier-tests-format-markdown-code-angular-angular-ts-md-2dc718c0f911",
+      "bytes": 304,
+      "sha256": "e80263ca35f3db52f61e091604d9220e469bfb205f0077b1f59ea768deead676",
+      "inputSha256": "e80263ca35f3db52f61e091604d9220e469bfb205f0077b1f59ea768deead676",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/backtick.md",
+      "fixture": "prettier-tests-format-markdown-code-backtick-md-4df02d66a7a3",
+      "bytes": 63,
+      "sha256": "8279335d651db8deaa998d7eb88dd17ac051b8cb4e8848411b8a10e35860a6ac",
+      "inputSha256": "8279335d651db8deaa998d7eb88dd17ac051b8cb4e8848411b8a10e35860a6ac",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/format.md",
+      "fixture": "prettier-tests-format-markdown-code-format-md-74391b8d6e8a",
+      "bytes": 69,
+      "sha256": "14f9971a464d7c30c35c208b7365879f63e130af19f6b7c393baebd21526d30c",
+      "inputSha256": "14f9971a464d7c30c35c208b7365879f63e130af19f6b7c393baebd21526d30c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/indent.md",
+      "fixture": "prettier-tests-format-markdown-code-indent-md-73e35f941ccf",
+      "bytes": 351,
+      "sha256": "bfff7f821ed4742301dfea71431aed4c4c0297850978e1648ddc06e84e0b151f",
+      "inputSha256": "bfff7f821ed4742301dfea71431aed4c4c0297850978e1648ddc06e84e0b151f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/lang.md",
+      "fixture": "prettier-tests-format-markdown-code-lang-md-4ef3a9edb4f5",
+      "bytes": 38,
+      "sha256": "9261e93722b05513fad3778cd3a0c30579f139a5f95790ed73e39e389f1d5182",
+      "inputSha256": "9261e93722b05513fad3778cd3a0c30579f139a5f95790ed73e39e389f1d5182",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/leading-trailing-newlines.md",
+      "fixture": "prettier-tests-format-markdown-code-leading-trailing-newlines-md-0d577094ffa4",
+      "bytes": 16,
+      "sha256": "4cfd0ae5290485b3541d64d3f845fa31e8bbddf216778780444c618f903e93ff",
+      "inputSha256": "4cfd0ae5290485b3541d64d3f845fa31e8bbddf216778780444c618f903e93ff",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/lwc/lwc-invalid.md",
+      "fixture": "prettier-tests-format-markdown-code-lwc-lwc-invalid-md-9a6f993e5d21",
+      "bytes": 65,
+      "sha256": "00e7c75de020fa6e71ed8a5a18f673a53998ff6871e41ca7212229d808b49a2b",
+      "inputSha256": "00e7c75de020fa6e71ed8a5a18f673a53998ff6871e41ca7212229d808b49a2b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/lwc/lwc.md",
+      "fixture": "prettier-tests-format-markdown-code-lwc-lwc-md-6e0c825eaa07",
+      "bytes": 145,
+      "sha256": "c2a2c7a09bc905835a0d8323e7ca2bdeff72f55daaf3ef63a23a15f46be56ab6",
+      "inputSha256": "c2a2c7a09bc905835a0d8323e7ca2bdeff72f55daaf3ef63a23a15f46be56ab6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-auth-api.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-auth-api-md-93dc0d19214e",
+      "bytes": 800,
+      "sha256": "32ea2be6894995ebd995192361ca7d292446eda12e8fe79f0ed77ab9a1ec6f8c",
+      "inputSha256": "32ea2be6894995ebd995192361ca7d292446eda12e8fe79f0ed77ab9a1ec6f8c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-background-1.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-background-1-md-a163c0de633c",
+      "bytes": 259,
+      "sha256": "9f8dc22d398e28d37d765fed5eebd02e928cf1b459d672d77cd439b317514c80",
+      "inputSha256": "9f8dc22d398e28d37d765fed5eebd02e928cf1b459d672d77cd439b317514c80",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-background-2.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-background-2-md-c627d86cb1ed",
+      "bytes": 147,
+      "sha256": "1d0540d6c18ad1704ccd36b8643f6d67897f73904083057b53fb24dcdebd6e61",
+      "inputSha256": "1d0540d6c18ad1704ccd36b8643f6d67897f73904083057b53fb24dcdebd6e61",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-background-3.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-background-3-md-9b57c81348f2",
+      "bytes": 405,
+      "sha256": "d54c50275b8c6ad8dfac1f2d0dc4d6c0c417d8f5dba4e60614a9c318d2ac4fa0",
+      "inputSha256": "d54c50275b8c6ad8dfac1f2d0dc4d6c0c417d8f5dba4e60614a9c318d2ac4fa0",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-background-4.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-background-4-md-301e158b8aac",
+      "bytes": 328,
+      "sha256": "b4ffbd20d8c102379fa4f393ec75473d31c246d65f54b95b0437e09dc426be2a",
+      "inputSha256": "b4ffbd20d8c102379fa4f393ec75473d31c246d65f54b95b0437e09dc426be2a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-background-5.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-background-5-md-bf3d60762e25",
+      "bytes": 289,
+      "sha256": "d656f079c89428c412596d264bd6df23bced1e8fa5ef50dcc72ee7af5e3a5a95",
+      "inputSha256": "d656f079c89428c412596d264bd6df23bced1e8fa5ef50dcc72ee7af5e3a5a95",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-background-6.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-background-6-md-1d805b8a944d",
+      "bytes": 416,
+      "sha256": "8d8fa9e73d9f8adc2cbb01262fbbaf41d90fe29bc0d38c16b290fa01018ca9db",
+      "inputSha256": "8d8fa9e73d9f8adc2cbb01262fbbaf41d90fe29bc0d38c16b290fa01018ca9db",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-background-7.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-background-7-md-f39058643ebe",
+      "bytes": 822,
+      "sha256": "be1f1c1dbb883134d64e011b1b5887ba0d2a38101883d6082e53f8e5ae523dc4",
+      "inputSha256": "be1f1c1dbb883134d64e011b1b5887ba0d2a38101883d6082e53f8e5ae523dc4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-background-8.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-background-8-md-e9e5b680bf58",
+      "bytes": 1839,
+      "sha256": "09280511095f361969a344b90337183eccbff41b812837abba4bf52a4e85b2a7",
+      "inputSha256": "09280511095f361969a344b90337183eccbff41b812837abba4bf52a4e85b2a7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-background-9.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-background-9-md-411c8b0f85ab",
+      "bytes": 213,
+      "sha256": "0293bd66b2e3fd9f78f9c79df1808197ca90be1e87f775d2b9f8d3636ebb1b05",
+      "inputSha256": "0293bd66b2e3fd9f78f9c79df1808197ca90be1e87f775d2b9f8d3636ebb1b05",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-filter-1.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-filter-1-md-392c3b2d997a",
+      "bytes": 259,
+      "sha256": "b7c939286cd0be9fc6c2745058645743e4177f4b4a019bcb2d8d3717fd427d8b",
+      "inputSha256": "b7c939286cd0be9fc6c2745058645743e4177f4b4a019bcb2d8d3717fd427d8b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-filter-2.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-filter-2-md-ab81a7f88b45",
+      "bytes": 145,
+      "sha256": "455d9b86784f3dadd9895d5be19fbf28c8db95680553a32c67e7bc29e76b2857",
+      "inputSha256": "455d9b86784f3dadd9895d5be19fbf28c8db95680553a32c67e7bc29e76b2857",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-font-face-1.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-font-face-1-md-9722a7db452d",
+      "bytes": 396,
+      "sha256": "b59b8f9543cb9fc109f781d466be27a9d8a699b1a59470bd8c3a38ac2ecf5205",
+      "inputSha256": "b59b8f9543cb9fc109f781d466be27a9d8a699b1a59470bd8c3a38ac2ecf5205",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-font-face-2.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-font-face-2-md-961c84dfc5cc",
+      "bytes": 203,
+      "sha256": "3a307af55bd136ffc0c305ed5a30a39f465cadc9b84881ad5d24281db1e06627",
+      "inputSha256": "3a307af55bd136ffc0c305ed5a30a39f465cadc9b84881ad5d24281db1e06627",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-grid-auto-columns.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-grid-auto-columns-md-5ddd5f106692",
+      "bytes": 367,
+      "sha256": "ea46857b08e307c5f6321d37ed5c9a7a2ff040d14f7a505d13881f1a0587d2e8",
+      "inputSha256": "ea46857b08e307c5f6321d37ed5c9a7a2ff040d14f7a505d13881f1a0587d2e8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-import.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-import-md-6792606a1d3a",
+      "bytes": 317,
+      "sha256": "08a0313a05c2f3a6c639d91c38d452af2cc4e596249fac98cd1d44fcecdacc68",
+      "inputSha256": "08a0313a05c2f3a6c639d91c38d452af2cc4e596249fac98cd1d44fcecdacc68",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-mask-image.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-mask-image-md-860d1ecb5162",
+      "bytes": 152,
+      "sha256": "bec7829dacddbc8c38ea106acec3af06a6c4c79dd9821ef9a24e253f589f5664",
+      "inputSha256": "bec7829dacddbc8c38ea106acec3af06a6c4c79dd9821ef9a24e253f589f5664",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-padding-1.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-padding-1-md-d08b496be0ac",
+      "bytes": 191,
+      "sha256": "a042abfd0fd953d0afe102b9ec69d1cea41f247bea01ccfedd65b5e33e428966",
+      "inputSha256": "a042abfd0fd953d0afe102b9ec69d1cea41f247bea01ccfedd65b5e33e428966",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-padding-2.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-padding-2-md-816707ae0690",
+      "bytes": 223,
+      "sha256": "9a29feeeca25e7a9634974431dd7119a82b5c0940b3a2ce1fbe2fc4a1e15564c",
+      "inputSha256": "9a29feeeca25e7a9634974431dd7119a82b5c0940b3a2ce1fbe2fc4a1e15564c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-transform.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-transform-md-d7fb0745d066",
+      "bytes": 262,
+      "sha256": "fcbb3be20e4d5611c1ca1aeeee372cbb529883b341f34f5704eefe76a7b8a3b9",
+      "inputSha256": "fcbb3be20e4d5611c1ca1aeeee372cbb529883b341f34f5704eefe76a7b8a3b9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/mdn-unicode-range.md",
+      "fixture": "prettier-tests-format-markdown-code-mdn-unicode-range-md-08f30e016d1c",
+      "bytes": 543,
+      "sha256": "64b28a6406b605ff6d2a0544ca41a868d8d1d39210e5703bb78a1aa4bb4e63b4",
+      "inputSha256": "64b28a6406b605ff6d2a0544ca41a868d8d1d39210e5703bb78a1aa4bb4e63b4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/simple.md",
+      "fixture": "prettier-tests-format-markdown-code-simple-md-35666b98492e",
+      "bytes": 20,
+      "sha256": "f32b96d9eb6497907217292c6097515701edabb7394862e6274128de0f778aa9",
+      "inputSha256": "f32b96d9eb6497907217292c6097515701edabb7394862e6274128de0f778aa9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/ts-trailing-comma.md",
+      "fixture": "prettier-tests-format-markdown-code-ts-trailing-comma-md-a6fa314abd6c",
+      "bytes": 99,
+      "sha256": "9196bab177757499cd6fad873838297982ae845fcb1f51545f6199acad637027",
+      "inputSha256": "9196bab177757499cd6fad873838297982ae845fcb1f51545f6199acad637027",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/code/tsx-trailing-comma.md",
+      "fixture": "prettier-tests-format-markdown-code-tsx-trailing-comma-md-3df9d9dd991e",
+      "bytes": 46,
+      "sha256": "838c06035b6603d3ff48856b00b7fdcbaa00d644ffc2d966bd999797edfe0ec2",
+      "inputSha256": "838c06035b6603d3ff48856b00b7fdcbaa00d644ffc2d966bd999797edfe0ec2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/cursor/17227.md",
+      "fixture": "prettier-tests-format-markdown-cursor-17227-md-f5cc979971b5",
+      "bytes": 321,
+      "sha256": "5f72f1c033079f7f3b86e17f8dcbb415566022c55bae13a9275cd59f063ac5bc",
+      "inputSha256": "bd08d9a98d2338555bc2bae41b909c82aa74377e8e3ce89a550b94e2684b0b04",
+      "markers": [
+        "<|>"
+      ]
+    },
+    {
+      "path": "tests/format/markdown/definition/simple.md",
+      "fixture": "prettier-tests-format-markdown-definition-simple-md-12d31dbc0953",
+      "bytes": 28,
+      "sha256": "9841e7be62867ff281eaa76a706468df55780401c197de5c59b03ba7d16b425a",
+      "inputSha256": "9841e7be62867ff281eaa76a706468df55780401c197de5c59b03ba7d16b425a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/definition/space.md",
+      "fixture": "prettier-tests-format-markdown-definition-space-md-aea2c01739d7",
+      "bytes": 42,
+      "sha256": "04cf6cfdeaa30068bd1e44c492722a65ffe358281e8e991c9a531f1c82319fd0",
+      "inputSha256": "04cf6cfdeaa30068bd1e44c492722a65ffe358281e8e991c9a531f1c82319fd0",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/definition/title.md",
+      "fixture": "prettier-tests-format-markdown-definition-title-md-6c455e0aab9a",
+      "bytes": 36,
+      "sha256": "523a8775d5ff4f150fb8742045167c4fca8fe4167fd59dd0bfa39ac22343c328",
+      "inputSha256": "523a8775d5ff4f150fb8742045167c4fca8fe4167fd59dd0bfa39ac22343c328",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/delete/simple.md",
+      "fixture": "prettier-tests-format-markdown-delete-simple-md-ef7e66a20f71",
+      "bytes": 8,
+      "sha256": "5077194d3e3ae03332c2ae124f65d185c4ac036eaf631b275b29dae9d751bfed",
+      "inputSha256": "5077194d3e3ae03332c2ae124f65d185c4ac036eaf631b275b29dae9d751bfed",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/delete/single-tilde.md",
+      "fixture": "prettier-tests-format-markdown-delete-single-tilde-md-fbdba697a4a2",
+      "bytes": 47,
+      "sha256": "b366878e72dcedba7636676cc96be69da3a18f1bf9fe5a6a35dd5cba3b5ac804",
+      "inputSha256": "b366878e72dcedba7636676cc96be69da3a18f1bf9fe5a6a35dd5cba3b5ac804",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/emphasis/asterisk.md",
+      "fixture": "prettier-tests-format-markdown-emphasis-asterisk-md-71f20cca921c",
+      "bytes": 6,
+      "sha256": "a858d91078655e9b125fc8ae9c2016f12a28bd697df3931e3d8da2ddcc1f018b",
+      "inputSha256": "a858d91078655e9b125fc8ae9c2016f12a28bd697df3931e3d8da2ddcc1f018b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/emphasis/complex.md",
+      "fixture": "prettier-tests-format-markdown-emphasis-complex-md-1535a2d50440",
+      "bytes": 66,
+      "sha256": "4d3b45a3d96e9ff2de6b91d56ed722d9b76100a36cf533abd1256d8f08624c4e",
+      "inputSha256": "4d3b45a3d96e9ff2de6b91d56ed722d9b76100a36cf533abd1256d8f08624c4e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/emphasis/issue-15032.md",
+      "fixture": "prettier-tests-format-markdown-emphasis-issue-15032-md-1cc4575bd8d9",
+      "bytes": 169,
+      "sha256": "94172999e8542baf3f68ab162152c69c9b0dd4b79519f6c8da35486cb19af5ce",
+      "inputSha256": "94172999e8542baf3f68ab162152c69c9b0dd4b79519f6c8da35486cb19af5ce",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/emphasis/issue-16160.md",
+      "fixture": "prettier-tests-format-markdown-emphasis-issue-16160-md-5d2262b633ef",
+      "bytes": 68,
+      "sha256": "85e7a41bad8533a9d659d96b55b210387f9c326d1a4787df8c853beb7da06d8d",
+      "inputSha256": "85e7a41bad8533a9d659d96b55b210387f9c326d1a4787df8c853beb7da06d8d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/emphasis/issue-17286.md",
+      "fixture": "prettier-tests-format-markdown-emphasis-issue-17286-md-0dadb68151c5",
+      "bytes": 156,
+      "sha256": "e2d2bda8cba1f6efef46bf07150d1ca2be6c48c386c3b26be648e0988f7d2aea",
+      "inputSha256": "e2d2bda8cba1f6efef46bf07150d1ca2be6c48c386c3b26be648e0988f7d2aea",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/emphasis/issue-3837.md",
+      "fixture": "prettier-tests-format-markdown-emphasis-issue-3837-md-402cf24c0b9c",
+      "bytes": 17,
+      "sha256": "253a18c54c3c0d744ab8dd38b88ba3685dfe35f82f590a4abd853a78f16ee141",
+      "inputSha256": "253a18c54c3c0d744ab8dd38b88ba3685dfe35f82f590a4abd853a78f16ee141",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/emphasis/issue-6112.md",
+      "fixture": "prettier-tests-format-markdown-emphasis-issue-6112-md-4c9dbf565421",
+      "bytes": 110,
+      "sha256": "81de89624efe9887d955fba51d777691645e78738f29999e36310804e6c3b2a6",
+      "inputSha256": "81de89624efe9887d955fba51d777691645e78738f29999e36310804e6c3b2a6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/emphasis/nbsp.md",
+      "fixture": "prettier-tests-format-markdown-emphasis-nbsp-md-b2cf39162637",
+      "bytes": 107,
+      "sha256": "9dbe77a1627391b7cdba86fa50b7f82f0d1c266320650ea11e2c0ed7f58b2496",
+      "inputSha256": "9dbe77a1627391b7cdba86fa50b7f82f0d1c266320650ea11e2c0ed7f58b2496",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/emphasis/special.md",
+      "fixture": "prettier-tests-format-markdown-emphasis-special-md-714233a31a80",
+      "bytes": 151,
+      "sha256": "3db16c1a4d7ba4d21e0222fc1b7f16f80e9efcc82152548232bbfb349557992a",
+      "inputSha256": "3db16c1a4d7ba4d21e0222fc1b7f16f80e9efcc82152548232bbfb349557992a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/emphasis/underscore.md",
+      "fixture": "prettier-tests-format-markdown-emphasis-underscore-md-54fcc1b75178",
+      "bytes": 6,
+      "sha256": "764830781ee8f76181c9ecadf8c492e0535bcb23cf26fb552bee73ba796f4603",
+      "inputSha256": "764830781ee8f76181c9ecadf8c492e0535bcb23cf26fb552bee73ba796f4603",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/fenced-code-block/issue-17300.md",
+      "fixture": "prettier-tests-format-markdown-fenced-code-block-issue-17300-md-b2209b13a618",
+      "bytes": 267,
+      "sha256": "48daae20b55beb57ddb10572f0254eb34d9d1a3b5a608313c7d5238a8360f971",
+      "inputSha256": "48daae20b55beb57ddb10572f0254eb34d9d1a3b5a608313c7d5238a8360f971",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/footnote/footnote.md",
+      "fixture": "prettier-tests-format-markdown-footnote-footnote-md-ea0049460a81",
+      "bytes": 10,
+      "sha256": "74048f50eaedb8ba31f72650f2b3bb2969413fd050624399023e386d93ea1a15",
+      "inputSha256": "74048f50eaedb8ba31f72650f2b3bb2969413fd050624399023e386d93ea1a15",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/footnote/simple.md",
+      "fixture": "prettier-tests-format-markdown-footnote-simple-md-00ad2c1946e9",
+      "bytes": 15,
+      "sha256": "039f3ae2659baa0d8071d55b6cbee8fa92167ecc2d34b8f82d649c1ad8f12ff1",
+      "inputSha256": "039f3ae2659baa0d8071d55b6cbee8fa92167ecc2d34b8f82d649c1ad8f12ff1",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/footnoteDefinition/long.md",
+      "fixture": "prettier-tests-format-markdown-footnotedefinition-long-md-9e1b1973f0cb",
+      "bytes": 288,
+      "sha256": "853e9963f77db036e5800fd079c41844495751df89ae46af0fc6219a0d50daaf",
+      "inputSha256": "853e9963f77db036e5800fd079c41844495751df89ae46af0fc6219a0d50daaf",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/footnoteDefinition/multiline.md",
+      "fixture": "prettier-tests-format-markdown-footnotedefinition-multiline-md-4cc60d6ae5c7",
+      "bytes": 439,
+      "sha256": "b45e01136eff49f3c2b5c54d07e4757819cc48fce3f9ecacbf4820ef8bc7adbd",
+      "inputSha256": "b45e01136eff49f3c2b5c54d07e4757819cc48fce3f9ecacbf4820ef8bc7adbd",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/footnoteDefinition/sibling.md",
+      "fixture": "prettier-tests-format-markdown-footnotedefinition-sibling-md-b7d2f516636d",
+      "bytes": 192,
+      "sha256": "f9c5080c0d8c2e25adc55dc922db2b37d7e8baf40879efe0c45b25d170558645",
+      "inputSha256": "f9c5080c0d8c2e25adc55dc922db2b37d7e8baf40879efe0c45b25d170558645",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/footnoteDefinition/simple.md",
+      "fixture": "prettier-tests-format-markdown-footnotedefinition-simple-md-59c42e960eeb",
+      "bytes": 16,
+      "sha256": "aa177db413937b757a93034fab4b5c2650894444154bff549fcaab175b24669c",
+      "inputSha256": "aa177db413937b757a93034fab4b5c2650894444154bff549fcaab175b24669c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/footnoteReference/simple.md",
+      "fixture": "prettier-tests-format-markdown-footnotereference-simple-md-1bd55bd45600",
+      "bytes": 9,
+      "sha256": "1ec4ab1aacc42e724dde3983fd73eb4ce6bcabe97c39d33d5c83ffa761531f28",
+      "inputSha256": "1ec4ab1aacc42e724dde3983fd73eb4ce6bcabe97c39d33d5c83ffa761531f28",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/front-matter/custom-parser.md",
+      "fixture": "prettier-tests-format-markdown-front-matter-custom-parser-md-bace2bf37c09",
+      "bytes": 71,
+      "sha256": "c2f3d485a459353f0cbd1b0107bf8f589d53ec56f4036448a4b95dcfab692b22",
+      "inputSha256": "c2f3d485a459353f0cbd1b0107bf8f589d53ec56f4036448a4b95dcfab692b22",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/front-matter/empty-2.md",
+      "fixture": "prettier-tests-format-markdown-front-matter-empty-2-md-46f66b9eb42d",
+      "bytes": 44,
+      "sha256": "4248e78932d31a71ef68c386437fc56538850516b5fce0c28869173d9be7e813",
+      "inputSha256": "4248e78932d31a71ef68c386437fc56538850516b5fce0c28869173d9be7e813",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/front-matter/empty.md",
+      "fixture": "prettier-tests-format-markdown-front-matter-empty-md-65f029000af4",
+      "bytes": 25,
+      "sha256": "8d8207ed284e02f19ad23b79f5d81febcc5c95dea41702018d47aa1a9f55998e",
+      "inputSha256": "8d8207ed284e02f19ad23b79f5d81febcc5c95dea41702018d47aa1a9f55998e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/front-matter/unicode.md",
+      "fixture": "prettier-tests-format-markdown-front-matter-unicode-md-8acd76b080a1",
+      "bytes": 55,
+      "sha256": "036630a727b323d83834f451393e3508c114bbb9497d2133d35fc18dc8ef3cb2",
+      "inputSha256": "036630a727b323d83834f451393e3508c114bbb9497d2133d35fc18dc8ef3cb2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/atx.md",
+      "fixture": "prettier-tests-format-markdown-heading-atx-md-2094607325f1",
+      "bytes": 12,
+      "sha256": "1ef6c82c443aff55d3823b451d443de4a7b2e4ee35e44a1a9988ecb30396b756",
+      "inputSha256": "1ef6c82c443aff55d3823b451d443de4a7b2e4ee35e44a1a9988ecb30396b756",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/hash-sign.md",
+      "fixture": "prettier-tests-format-markdown-heading-hash-sign-md-000583506a99",
+      "bytes": 46,
+      "sha256": "60fab099c38c2f0f6178ddd08da1b74f0f98cbffd4a354a236b52d92974432f2",
+      "inputSha256": "60fab099c38c2f0f6178ddd08da1b74f0f98cbffd4a354a236b52d92974432f2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/long-heading.md",
+      "fixture": "prettier-tests-format-markdown-heading-long-heading-md-3fce533b5dc9",
+      "bytes": 91,
+      "sha256": "9b4e177796d03dd992e54ce53cd52b7bf643b5648620ac00f5fcba3a7252fd9e",
+      "inputSha256": "9b4e177796d03dd992e54ce53cd52b7bf643b5648620ac00f5fcba3a7252fd9e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/mixed.md",
+      "fixture": "prettier-tests-format-markdown-heading-mixed-md-9ee20e91bcaa",
+      "bytes": 119,
+      "sha256": "64b2ef04be3dc5121043b9b33a7933fb78043d9a5fa6a795dc528604862b547b",
+      "inputSha256": "64b2ef04be3dc5121043b9b33a7933fb78043d9a5fa6a795dc528604862b547b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/setext/blockquote.md",
+      "fixture": "prettier-tests-format-markdown-heading-setext-blockquote-md-7357bc7d99da",
+      "bytes": 79,
+      "sha256": "6caeb9a537641d6c572ab74cf4f7c74bb2f5fe6724c641b4710e90c1ab557526",
+      "inputSha256": "6caeb9a537641d6c572ab74cf4f7c74bb2f5fe6724c641b4710e90c1ab557526",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/setext/child.md",
+      "fixture": "prettier-tests-format-markdown-heading-setext-child-md-b81a934acf69",
+      "bytes": 119,
+      "sha256": "29ba693387e38959bfc540a43c8c9cf232b6722ca708ef8b5156cb67081e6440",
+      "inputSha256": "29ba693387e38959bfc540a43c8c9cf232b6722ca708ef8b5156cb67081e6440",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/setext/definition-before.md",
+      "fixture": "prettier-tests-format-markdown-heading-setext-definition-before-md-46d719a01f59",
+      "bytes": 127,
+      "sha256": "72a3ef9706430e29f56666945b11130c2560d065f8337afd5783823667874baf",
+      "inputSha256": "72a3ef9706430e29f56666945b11130c2560d065f8337afd5783823667874baf",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/setext/issue-19148.md",
+      "fixture": "prettier-tests-format-markdown-heading-setext-issue-19148-md-34337d781fac",
+      "bytes": 12,
+      "sha256": "7dfa12b39b3ae406ee31cc72fe7f78c9091e5520bd1deeba6cb13570ccdaff2b",
+      "inputSha256": "7dfa12b39b3ae406ee31cc72fe7f78c9091e5520bd1deeba6cb13570ccdaff2b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/setext/issue-6013-2.md",
+      "fixture": "prettier-tests-format-markdown-heading-setext-issue-6013-2-md-9bda83448597",
+      "bytes": 117,
+      "sha256": "82394c8ab6de973d4081712fa4f0094910486a0a07dad96c6d0b4cc82eb83884",
+      "inputSha256": "82394c8ab6de973d4081712fa4f0094910486a0a07dad96c6d0b4cc82eb83884",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/setext/issue-6013.md",
+      "fixture": "prettier-tests-format-markdown-heading-setext-issue-6013-md-0c1804afbecf",
+      "bytes": 87,
+      "sha256": "c6cafd6c5bce76683e52efabc44290c82bedb753c26eaec92ebcbbcb9f6b33dc",
+      "inputSha256": "c6cafd6c5bce76683e52efabc44290c82bedb753c26eaec92ebcbbcb9f6b33dc",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/setext/not-header.md",
+      "fixture": "prettier-tests-format-markdown-heading-setext-not-header-md-d22ac49296aa",
+      "bytes": 126,
+      "sha256": "c7da90203106b7743c9808d72e7cb58fe2c0b7d8319263a8861429e5ccba72d9",
+      "inputSha256": "c7da90203106b7743c9808d72e7cb58fe2c0b7d8319263a8861429e5ccba72d9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/setext/setext.md",
+      "fixture": "prettier-tests-format-markdown-heading-setext-setext-md-2c328a266e6e",
+      "bytes": 15,
+      "sha256": "d5674672ff2d9277f6133c3aa9591da9cd91f78c0f1b6fa1ba2b84c15e43113a",
+      "inputSha256": "d5674672ff2d9277f6133c3aa9591da9cd91f78c0f1b6fa1ba2b84c15e43113a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/heading/unbreakable.md",
+      "fixture": "prettier-tests-format-markdown-heading-unbreakable-md-498c59946968",
+      "bytes": 60,
+      "sha256": "4100b9a384ee49f324baf1f3aac34b159ba1bf7981d01af57aed2989b27381aa",
+      "inputSha256": "4100b9a384ee49f324baf1f3aac34b159ba1bf7981d01af57aed2989b27381aa",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/beginning-tag-after-a-list-item.md",
+      "fixture": "prettier-tests-format-markdown-html-beginning-tag-after-a-list-item-md-8fee523e3cd3",
+      "bytes": 248,
+      "sha256": "3ad38ac86e07da3185cfd0ca42d4f519ca00aebaca1a4d4be46176ec411276da",
+      "inputSha256": "3ad38ac86e07da3185cfd0ca42d4f519ca00aebaca1a4d4be46176ec411276da",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/blank-line-between-htmls.md",
+      "fixture": "prettier-tests-format-markdown-html-blank-line-between-htmls-md-b74d4dccffbd",
+      "bytes": 137,
+      "sha256": "17e87b9aac33e1742a0d28017d592e65a223108a7f9dc9aaefdf173ce5b83711",
+      "inputSha256": "17e87b9aac33e1742a0d28017d592e65a223108a7f9dc9aaefdf173ce5b83711",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/html/multiline-2.md",
+      "fixture": "prettier-tests-format-markdown-html-html-multiline-2-md-e96a2d9afd6e",
+      "bytes": 215,
+      "sha256": "de05a80ea4c76eccfd6fae825fa80c4759689ed798fbe3aa2aae57ad5a3fde7f",
+      "inputSha256": "de05a80ea4c76eccfd6fae825fa80c4759689ed798fbe3aa2aae57ad5a3fde7f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/html/multiline.md",
+      "fixture": "prettier-tests-format-markdown-html-html-multiline-md-341bb155fa77",
+      "bytes": 549,
+      "sha256": "b93dbcffc9e3b66bc66caea3ebcd5e8403cbda74e51ed3ecb98f83648d9d126a",
+      "inputSha256": "b93dbcffc9e3b66bc66caea3ebcd5e8403cbda74e51ed3ecb98f83648d9d126a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/html/problematic-1.md",
+      "fixture": "prettier-tests-format-markdown-html-html-problematic-1-md-d37b3ebff106",
+      "bytes": 961,
+      "sha256": "b885c47d6e5864871ee3a1f55fdb5fe7bd95df4758ca9540414285230395c4a3",
+      "inputSha256": "b885c47d6e5864871ee3a1f55fdb5fe7bd95df4758ca9540414285230395c4a3",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/html/problematic-2.md",
+      "fixture": "prettier-tests-format-markdown-html-html-problematic-2-md-498d0f6f62f8",
+      "bytes": 953,
+      "sha256": "26b13a930346c3de34dd55f4f82aab697471e7d48681096efcb405aaf7e92be1",
+      "inputSha256": "26b13a930346c3de34dd55f4f82aab697471e7d48681096efcb405aaf7e92be1",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/html/problematic-3.md",
+      "fixture": "prettier-tests-format-markdown-html-html-problematic-3-md-fbf559bb582e",
+      "bytes": 354,
+      "sha256": "ab3213676a986276473a0f52c4da4ac593189e8bd42a80fa8309d1627161f48f",
+      "inputSha256": "ab3213676a986276473a0f52c4da4ac593189e8bd42a80fa8309d1627161f48f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/html/problematic-4.md",
+      "fixture": "prettier-tests-format-markdown-html-html-problematic-4-md-28fa1468b0a3",
+      "bytes": 261,
+      "sha256": "72af9658d9e1dca17f7395ddde965165809cbc6d4b2a53c4e065ee5c2b002eb9",
+      "inputSha256": "72af9658d9e1dca17f7395ddde965165809cbc6d4b2a53c4e065ee5c2b002eb9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/inline-html.md",
+      "fixture": "prettier-tests-format-markdown-html-inline-html-md-e4632016d755",
+      "bytes": 190,
+      "sha256": "f4189ae7f55b1a8935ce5bc24849e89ed4cedf4cf6e4f318702a5734b4244031",
+      "inputSha256": "f4189ae7f55b1a8935ce5bc24849e89ed4cedf4cf6e4f318702a5734b4244031",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/inline-vs-block.md",
+      "fixture": "prettier-tests-format-markdown-html-inline-vs-block-md-cc73fe939a3a",
+      "bytes": 70,
+      "sha256": "0896f0447d636660d6822eea45c87ef8886d475c0e30946206ee288a3aeb6591",
+      "inputSha256": "0896f0447d636660d6822eea45c87ef8886d475c0e30946206ee288a3aeb6591",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/multiline-attribute.md",
+      "fixture": "prettier-tests-format-markdown-html-multiline-attribute-md-1bfceca09500",
+      "bytes": 391,
+      "sha256": "ca45d0b7ab508481e62505a7a218173fbc0125c73ce298393b8dcd121b76ab50",
+      "inputSha256": "ca45d0b7ab508481e62505a7a218173fbc0125c73ce298393b8dcd121b76ab50",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/multiline-with-trailing-space.md",
+      "fixture": "prettier-tests-format-markdown-html-multiline-with-trailing-space-md-1d8092a9038b",
+      "bytes": 580,
+      "sha256": "1a48c6d3350aed7afec95a20feb0d175bc340e9b088004d6c0e77c96d56b9d2a",
+      "inputSha256": "1a48c6d3350aed7afec95a20feb0d175bc340e9b088004d6c0e77c96d56b9d2a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/multiline.md",
+      "fixture": "prettier-tests-format-markdown-html-multiline-md-cc73ea201383",
+      "bytes": 566,
+      "sha256": "adbb6662a6d3ac5408bb943c6f30c4ab5977ddc8260d19141d64264c24111558",
+      "inputSha256": "adbb6662a6d3ac5408bb943c6f30c4ab5977ddc8260d19141d64264c24111558",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/html/simple.md",
+      "fixture": "prettier-tests-format-markdown-html-simple-md-9ef3f62f697d",
+      "bytes": 21,
+      "sha256": "3511be3b2c995de1d5f077dc592ffa6779ea7daf699101cb27b849333865e26a",
+      "inputSha256": "3511be3b2c995de1d5f077dc592ffa6779ea7daf699101cb27b849333865e26a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/ignore/indented.md",
+      "fixture": "prettier-tests-format-markdown-ignore-indented-md-5ca6bc81d137",
+      "bytes": 118,
+      "sha256": "30eef64b65ddf5185f443c1eff7d81a774a8fe226c6c064d27bad8e18935f282",
+      "inputSha256": "30eef64b65ddf5185f443c1eff7d81a774a8fe226c6c064d27bad8e18935f282",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/ignore/simple.md",
+      "fixture": "prettier-tests-format-markdown-ignore-simple-md-77a3eb340da1",
+      "bytes": 121,
+      "sha256": "2a818324eebc9e390a3a54d0fad32170b715bca325a896ca3725eff7b4c3ed42",
+      "inputSha256": "2a818324eebc9e390a3a54d0fad32170b715bca325a896ca3725eff7b4c3ed42",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/ignore/top-level-range.md",
+      "fixture": "prettier-tests-format-markdown-ignore-top-level-range-md-f10827d68d50",
+      "bytes": 386,
+      "sha256": "f658137b382a525c974cd22c89cf94e8151d2384448d8414f35594931db0cdef",
+      "inputSha256": "f658137b382a525c974cd22c89cf94e8151d2384448d8414f35594931db0cdef",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/image/alt.md",
+      "fixture": "prettier-tests-format-markdown-image-alt-md-b2558e740dae",
+      "bytes": 718,
+      "sha256": "8c34b46470887696749393010933b1bba454e17e3774d6998e75fe21b351b0fc",
+      "inputSha256": "8c34b46470887696749393010933b1bba454e17e3774d6998e75fe21b351b0fc",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/image/simple.md",
+      "fixture": "prettier-tests-format-markdown-image-simple-md-39144d4b3d91",
+      "bytes": 39,
+      "sha256": "7b94af609b8cea40dfdd5ccc5cb2e34647d1088cf70f32efcfc01f865cdc77c9",
+      "inputSha256": "7b94af609b8cea40dfdd5ccc5cb2e34647d1088cf70f32efcfc01f865cdc77c9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/image/title.md",
+      "fixture": "prettier-tests-format-markdown-image-title-md-e2f6856f8e6a",
+      "bytes": 47,
+      "sha256": "4a00d4a4f18f841fbc464f3e5f81465258d12f755777fb7c012bac834fd9c3c2",
+      "inputSha256": "4a00d4a4f18f841fbc464f3e5f81465258d12f755777fb7c012bac834fd9c3c2",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/imageReference/collapsed.md",
+      "fixture": "prettier-tests-format-markdown-imagereference-collapsed-md-261001ebb1bd",
+      "bytes": 11,
+      "sha256": "ea329a4ec292f7b4afdb14401f781e1949349d1d20e159654ec0ca4bab774723",
+      "inputSha256": "ea329a4ec292f7b4afdb14401f781e1949349d1d20e159654ec0ca4bab774723",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/imageReference/full-no-alt.md",
+      "fixture": "prettier-tests-format-markdown-imagereference-full-no-alt-md-8cc58af2c377",
+      "bytes": 11,
+      "sha256": "845d7e1b9df5d60930c86914d2bbaa98aa46db9877cea193047c9f2da4f2cbf0",
+      "inputSha256": "845d7e1b9df5d60930c86914d2bbaa98aa46db9877cea193047c9f2da4f2cbf0",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/imageReference/full.md",
+      "fixture": "prettier-tests-format-markdown-imagereference-full-md-b18ca4d296d0",
+      "bytes": 16,
+      "sha256": "295ccf2275919bb36598e8faeb0949d982342ccf8e3c3a24f10b535fe21e8ecc",
+      "inputSha256": "295ccf2275919bb36598e8faeb0949d982342ccf8e3c3a24f10b535fe21e8ecc",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/imageReference/shortcut.md",
+      "fixture": "prettier-tests-format-markdown-imagereference-shortcut-md-72b938ec0d76",
+      "bytes": 9,
+      "sha256": "5ba911fdddbcd220c97e0f2e75bae999f8feea6358395b7b5a03b5c481ef82a4",
+      "inputSha256": "5ba911fdddbcd220c97e0f2e75bae999f8feea6358395b7b5a03b5c481ef82a4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/indentation/example.md",
+      "fixture": "prettier-tests-format-markdown-indentation-example-md-7bf1fdaca65e",
+      "bytes": 153,
+      "sha256": "e8ef0552b964b16bcee45dc2573844fd76e7fce95a45ab4a9de7197ec7ee3261",
+      "inputSha256": "e8ef0552b964b16bcee45dc2573844fd76e7fce95a45ab4a9de7197ec7ee3261",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/inlineCode/backtick.md",
+      "fixture": "prettier-tests-format-markdown-inlinecode-backtick-md-61aeb5e8d667",
+      "bytes": 119,
+      "sha256": "15bdd210b496c80aa5f43f5a79f1c7682c841a5bebe5ee15528e2ee3d4fc44f0",
+      "inputSha256": "15bdd210b496c80aa5f43f5a79f1c7682c841a5bebe5ee15528e2ee3d4fc44f0",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/inlineCode/cjk.md",
+      "fixture": "prettier-tests-format-markdown-inlinecode-cjk-md-77adb67baa45",
+      "bytes": 24,
+      "sha256": "f135fb58c47ee3baf30f3451a213306394f5cf9bfa3b41a908a69c40ecfd1204",
+      "inputSha256": "f135fb58c47ee3baf30f3451a213306394f5cf9bfa3b41a908a69c40ecfd1204",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/inlineCode/escape.md",
+      "fixture": "prettier-tests-format-markdown-inlinecode-escape-md-3a61f8274b64",
+      "bytes": 8,
+      "sha256": "cac53b036e3951b50bf932ffbe31ec84e0e1df290e160170cc5ab8cad01186c4",
+      "inputSha256": "cac53b036e3951b50bf932ffbe31ec84e0e1df290e160170cc5ab8cad01186c4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/inlineCode/inline-code-multiple-spaces.md",
+      "fixture": "prettier-tests-format-markdown-inlinecode-inline-code-multiple-spaces-md-6e7553e91dbf",
+      "bytes": 110,
+      "sha256": "85677d734feab357165b1e1438b58fa510d6164e1bf05e2571adfdbe3b2b4836",
+      "inputSha256": "85677d734feab357165b1e1438b58fa510d6164e1bf05e2571adfdbe3b2b4836",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/inlineCode/inline-code-newline.md",
+      "fixture": "prettier-tests-format-markdown-inlinecode-inline-code-newline-md-1ef44fedd577",
+      "bytes": 454,
+      "sha256": "c58a5b4cdd994e5fa8a914d1d0a2b31483ad3ae2aa9f042187ab3eb7206e9e9d",
+      "inputSha256": "c58a5b4cdd994e5fa8a914d1d0a2b31483ad3ae2aa9f042187ab3eb7206e9e9d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/inlineCode/long.md",
+      "fixture": "prettier-tests-format-markdown-inlinecode-long-md-1d79faab9d18",
+      "bytes": 99,
+      "sha256": "76c2d55a239445746cb1af67732371d02635c6624ecb34343a30256247374f50",
+      "inputSha256": "76c2d55a239445746cb1af67732371d02635c6624ecb34343a30256247374f50",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/inlineCode/simple.md",
+      "fixture": "prettier-tests-format-markdown-inlinecode-simple-md-eeebd25f0426",
+      "bytes": 6,
+      "sha256": "9d6751f522a5876a86ba7aaaa085360ca845cde2c0a5f1c732706f8cfec9e618",
+      "inputSha256": "9d6751f522a5876a86ba7aaaa085360ca845cde2c0a5f1c732706f8cfec9e618",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/jsx-semi/semi.md",
+      "fixture": "prettier-tests-format-markdown-jsx-semi-semi-md-f7eece33e18f",
+      "bytes": 67,
+      "sha256": "80037e40d53e4be62247d9d6c222a743166c170d4716dab65d264f16ce5e0e9f",
+      "inputSha256": "80037e40d53e4be62247d9d6c222a743166c170d4716dab65d264f16ce5e0e9f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/autolink.md",
+      "fixture": "prettier-tests-format-markdown-link-autolink-md-d16afd5af913",
+      "bytes": 75,
+      "sha256": "d8d0e54bc4d899bb0c83201d1818ce4ba6d329faa44cdc0724efac40c5a63b67",
+      "inputSha256": "d8d0e54bc4d899bb0c83201d1818ce4ba6d329faa44cdc0724efac40c5a63b67",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/empty-url.md",
+      "fixture": "prettier-tests-format-markdown-link-empty-url-md-92f83c1af8f7",
+      "bytes": 128,
+      "sha256": "ae11eeb5b9ef28b3afdd742bf44c6b12e95b9cf405883b79d2d3665e0e4a4b53",
+      "inputSha256": "ae11eeb5b9ef28b3afdd742bf44c6b12e95b9cf405883b79d2d3665e0e4a4b53",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/encodedLink.md",
+      "fixture": "prettier-tests-format-markdown-link-encodedlink-md-07096d7c72eb",
+      "bytes": 749,
+      "sha256": "828babc1606e6bde8762a92e23b7c9410830bffa4794f31b49023793b3677d82",
+      "inputSha256": "828babc1606e6bde8762a92e23b7c9410830bffa4794f31b49023793b3677d82",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/entity.md",
+      "fixture": "prettier-tests-format-markdown-link-entity-md-c426b38d2b4f",
+      "bytes": 393,
+      "sha256": "7b58a0d8c50f7b915841dcf65787bacd904b517ce88244700cf057425deeeb7e",
+      "inputSha256": "7b58a0d8c50f7b915841dcf65787bacd904b517ce88244700cf057425deeeb7e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/long.md",
+      "fixture": "prettier-tests-format-markdown-link-long-md-1e1c603cffb0",
+      "bytes": 94,
+      "sha256": "0efa19179eb8517867b1a3086e9ad3cfac43c3c59034a2e895b1b7f5cf092c7a",
+      "inputSha256": "0efa19179eb8517867b1a3086e9ad3cfac43c3c59034a2e895b1b7f5cf092c7a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/parser-regression/isssue-17682.md",
+      "fixture": "prettier-tests-format-markdown-link-parser-regression-isssue-17682-md-d1335687bc31",
+      "bytes": 38,
+      "sha256": "978df06cb3a60365d7efd2aa21b5c45fbb505536bc92eba669370e714d9ecd36",
+      "inputSha256": "978df06cb3a60365d7efd2aa21b5c45fbb505536bc92eba669370e714d9ecd36",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/parser-regression/issue-6078.md",
+      "fixture": "prettier-tests-format-markdown-link-parser-regression-issue-6078-md-c19b405fdbfe",
+      "bytes": 44,
+      "sha256": "c935714edb304626f45e9cc9f2795e4035ae981208a30bb6161a14e380f5ced8",
+      "inputSha256": "c935714edb304626f45e9cc9f2795e4035ae981208a30bb6161a14e380f5ced8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/quotes/escape-in-link.md",
+      "fixture": "prettier-tests-format-markdown-link-quotes-escape-in-link-md-3095f15efd1c",
+      "bytes": 35,
+      "sha256": "0806dd20bd529e4fde6f5747ca936938b36ace4c54604db0ef86134d08497ed8",
+      "inputSha256": "0806dd20bd529e4fde6f5747ca936938b36ace4c54604db0ef86134d08497ed8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/quotes/title.md",
+      "fixture": "prettier-tests-format-markdown-link-quotes-title-md-2212c0bed189",
+      "bytes": 664,
+      "sha256": "c8237b9c8b7ae56f35b25dc21442ec6ff4d9796969769e27fd753479aef1eb8d",
+      "inputSha256": "c8237b9c8b7ae56f35b25dc21442ec6ff4d9796969769e27fd753479aef1eb8d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/simple.md",
+      "fixture": "prettier-tests-format-markdown-link-simple-md-7ee3977ea358",
+      "bytes": 16,
+      "sha256": "0fb951385f421f90285108bc00cc11f662aae91f57183a7aa105ce3bb053789b",
+      "inputSha256": "0fb951385f421f90285108bc00cc11f662aae91f57183a7aa105ce3bb053789b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/link/url.md",
+      "fixture": "prettier-tests-format-markdown-link-url-md-457bee467d87",
+      "bytes": 25,
+      "sha256": "0c37b0d2129008f15be8ff0860a251525cb20e96b1405f2bf6dd7f0a773b4f5f",
+      "inputSha256": "0c37b0d2129008f15be8ff0860a251525cb20e96b1405f2bf6dd7f0a773b4f5f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/linkReference/case-and-space/case-and-space.md",
+      "fixture": "prettier-tests-format-markdown-linkreference-case-and-space-case-and-space-md-9af14b75dd67",
+      "bytes": 638,
+      "sha256": "7b84f233d9af906bd68d2e2a30544f99a1f834fcf814ec31d5037bd82550b712",
+      "inputSha256": "7b84f233d9af906bd68d2e2a30544f99a1f834fcf814ec31d5037bd82550b712",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/linkReference/case-and-space/issue-3835.md",
+      "fixture": "prettier-tests-format-markdown-linkreference-case-and-space-issue-3835-md-642f7cac2126",
+      "bytes": 35,
+      "sha256": "49f05ddaef038c05255eba1b40008316b09c2f6b698116fcabcfd994ad5ce3fe",
+      "inputSha256": "49f05ddaef038c05255eba1b40008316b09c2f6b698116fcabcfd994ad5ce3fe",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/linkReference/case-and-space/issue-7118.md",
+      "fixture": "prettier-tests-format-markdown-linkreference-case-and-space-issue-7118-md-bb64df8ed212",
+      "bytes": 494,
+      "sha256": "e1185af2bcae5319de839b557d10c5780d06a3681777b4d54d7969f3c8c5d30d",
+      "inputSha256": "e1185af2bcae5319de839b557d10c5780d06a3681777b4d54d7969f3c8c5d30d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/linkReference/cjk.md",
+      "fixture": "prettier-tests-format-markdown-linkreference-cjk-md-602d512ae34c",
+      "bytes": 285,
+      "sha256": "364e3a6d78eae18b53d33f90b744989aa7b3120ffb2e24c41d087ad242f5f89d",
+      "inputSha256": "364e3a6d78eae18b53d33f90b744989aa7b3120ffb2e24c41d087ad242f5f89d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/linkReference/collapsed.md",
+      "fixture": "prettier-tests-format-markdown-linkreference-collapsed-md-1f16465fec51",
+      "bytes": 10,
+      "sha256": "4e08a5002d0768aa4eb751fee4100f3eecbc41683bc8b7c947774ade939dd10a",
+      "inputSha256": "4e08a5002d0768aa4eb751fee4100f3eecbc41683bc8b7c947774ade939dd10a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/linkReference/definition.md",
+      "fixture": "prettier-tests-format-markdown-linkreference-definition-md-dc6941a389ee",
+      "bytes": 603,
+      "sha256": "6568026b099804d9ddc7d88a5edee2d823b56273f6e69dd62b80d8834041701b",
+      "inputSha256": "6568026b099804d9ddc7d88a5edee2d823b56273f6e69dd62b80d8834041701b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/linkReference/full.md",
+      "fixture": "prettier-tests-format-markdown-linkreference-full-md-36360bf53417",
+      "bytes": 15,
+      "sha256": "309aad004f7d1189c9ee79003732838b4091d6a8b12531cfedfab7b958a5d8db",
+      "inputSha256": "309aad004f7d1189c9ee79003732838b4091d6a8b12531cfedfab7b958a5d8db",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/linkReference/shortcut.md",
+      "fixture": "prettier-tests-format-markdown-linkreference-shortcut-md-c563c4eb92e8",
+      "bytes": 8,
+      "sha256": "c6e9beb2d55fbb4881e1838da2dddaba8a5f72dd5bdae9ad7300107c4d33d801",
+      "inputSha256": "c6e9beb2d55fbb4881e1838da2dddaba8a5f72dd5bdae9ad7300107c4d33d801",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/linkReference/title.md",
+      "fixture": "prettier-tests-format-markdown-linkreference-title-md-ed330f7d71b7",
+      "bytes": 1006,
+      "sha256": "f70b6bce22cb4a5c4a6653e04a214d09456b6689a2d33ad1ee2ceb608a204fef",
+      "inputSha256": "f70b6bce22cb4a5c4a6653e04a214d09456b6689a2d33ad1ee2ceb608a204fef",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/linkReference/wrap.md",
+      "fixture": "prettier-tests-format-markdown-linkreference-wrap-md-a32bdac71b72",
+      "bytes": 168,
+      "sha256": "0ef38d27f0c6a1c5f65a5312f97fb2b59d69a09f957bfa54cdce5d69de3b399f",
+      "inputSha256": "0ef38d27f0c6a1c5f65a5312f97fb2b59d69a09f957bfa54cdce5d69de3b399f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/character-after-closing-tokens.md",
+      "fixture": "prettier-tests-format-markdown-liquid-character-after-closing-tokens-md-ece8116a1361",
+      "bytes": 71,
+      "sha256": "beae52e7cb8d31efec339cf555592a1439ee9f0a21aaf2c82a686758db255d70",
+      "inputSha256": "beae52e7cb8d31efec339cf555592a1439ee9f0a21aaf2c82a686758db255d70",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/example-1.md",
+      "fixture": "prettier-tests-format-markdown-liquid-example-1-md-7544aa1c9c6c",
+      "bytes": 414,
+      "sha256": "33a2650a05de24023f02933a35b0f8218ea091ef117ce77ccfefa7757993595f",
+      "inputSha256": "33a2650a05de24023f02933a35b0f8218ea091ef117ce77ccfefa7757993595f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/example-2.md",
+      "fixture": "prettier-tests-format-markdown-liquid-example-2-md-313351b9c88d",
+      "bytes": 142,
+      "sha256": "6063530e4a31e2f224e7de4c617ec08fb02d9613886f526b375c4caac0eeb8fe",
+      "inputSha256": "6063530e4a31e2f224e7de4c617ec08fb02d9613886f526b375c4caac0eeb8fe",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/issue-19386.md",
+      "fixture": "prettier-tests-format-markdown-liquid-issue-19386-md-428da04f904f",
+      "bytes": 40,
+      "sha256": "abb2c115c9a111e7dbe9ff88844c5746e2f6a45513fe10f5a18c3d71c87a2b1d",
+      "inputSha256": "abb2c115c9a111e7dbe9ff88844c5746e2f6a45513fe10f5a18c3d71c87a2b1d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/issue-19488.md",
+      "fixture": "prettier-tests-format-markdown-liquid-issue-19488-md-2a558934d71b",
+      "bytes": 305,
+      "sha256": "16cb4bca88c3b1b84b1e27783a253c2ab5d139b53f85bd45c8fcb5c76b7cbbf4",
+      "inputSha256": "16cb4bca88c3b1b84b1e27783a253c2ab5d139b53f85bd45c8fcb5c76b7cbbf4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/issue-19724.md",
+      "fixture": "prettier-tests-format-markdown-liquid-issue-19724-md-198ea66a8596",
+      "bytes": 244,
+      "sha256": "87353d7efb540b9f9f3f3c8c20ba21c966171997667611a787da9f4cecec1f0b",
+      "inputSha256": "87353d7efb540b9f9f3f3c8c20ba21c966171997667611a787da9f4cecec1f0b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/issue-19985.md",
+      "fixture": "prettier-tests-format-markdown-liquid-issue-19985-md-5afdf1ed8b5f",
+      "bytes": 142,
+      "sha256": "06d340668cd18e288fc5bd32559079e0fc01740259b6f4777e1655067f84007f",
+      "inputSha256": "06d340668cd18e288fc5bd32559079e0fc01740259b6f4777e1655067f84007f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/issue-20083.md",
+      "fixture": "prettier-tests-format-markdown-liquid-issue-20083-md-2264798bf36e",
+      "bytes": 575,
+      "sha256": "4f1071ddc4c6e4b6b410d29b12656c7b7e2c6d52203216d8387a64454c92912a",
+      "inputSha256": "4f1071ddc4c6e4b6b410d29b12656c7b7e2c6d52203216d8387a64454c92912a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/unbalanced-mismatched-braces.md",
+      "fixture": "prettier-tests-format-markdown-liquid-unbalanced-mismatched-braces-md-7cfd1006058d",
+      "bytes": 97,
+      "sha256": "de4dcf6fdd2306a6eabf1ec2ce9f4b49c504381503fbca87039c43a46f6d99c9",
+      "inputSha256": "de4dcf6fdd2306a6eabf1ec2ce9f4b49c504381503fbca87039c43a46f6d99c9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/unbalanced-object-close-only.md",
+      "fixture": "prettier-tests-format-markdown-liquid-unbalanced-object-close-only-md-442435735e50",
+      "bytes": 99,
+      "sha256": "ad62a380f9eefe279673cbd4eac942d239ef2ace61d41c27706b442239dfe05f",
+      "inputSha256": "ad62a380f9eefe279673cbd4eac942d239ef2ace61d41c27706b442239dfe05f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/unbalanced-object-open-only.md",
+      "fixture": "prettier-tests-format-markdown-liquid-unbalanced-object-open-only-md-ef84cef9a612",
+      "bytes": 95,
+      "sha256": "68f9c8a962b005b481bcedce0f59a90aa45dfab738b4959cade8aeaa7a07924d",
+      "inputSha256": "68f9c8a962b005b481bcedce0f59a90aa45dfab738b4959cade8aeaa7a07924d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/unbalanced-template-close-only.md",
+      "fixture": "prettier-tests-format-markdown-liquid-unbalanced-template-close-only-md-85d421316065",
+      "bytes": 99,
+      "sha256": "aecc8ba0cab23432538045da1a2bb8edc8a1fb6ebf24f953f33d4bb54424f4fe",
+      "inputSha256": "aecc8ba0cab23432538045da1a2bb8edc8a1fb6ebf24f953f33d4bb54424f4fe",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/liquid/unbalanced-template-open-only.md",
+      "fixture": "prettier-tests-format-markdown-liquid-unbalanced-template-open-only-md-2885fb767c63",
+      "bytes": 95,
+      "sha256": "5817a7993806d613495ab6b0f1c6c0ced95853cbda70e4952b855c621d2fa552",
+      "inputSha256": "5817a7993806d613495ab6b0f1c6c0ced95853cbda70e4952b855c621d2fa552",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/align.md",
+      "fixture": "prettier-tests-format-markdown-list-align-md-58ffa74bb690",
+      "bytes": 278,
+      "sha256": "6bd0c7483be12e701dc02200a148e6f5a823843c07c940c504f69ae56b32fb33",
+      "inputSha256": "6bd0c7483be12e701dc02200a148e6f5a823843c07c940c504f69ae56b32fb33",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/blank-lines/issue-17746-code-before-list.md",
+      "fixture": "prettier-tests-format-markdown-list-blank-lines-issue-17746-code-before-list-md-a95abd213503",
+      "bytes": 22,
+      "sha256": "03620a8da86c2ecf65d90b2170d5aabb8a6f082ec60c6b763d9791ef01bf7238",
+      "inputSha256": "03620a8da86c2ecf65d90b2170d5aabb8a6f082ec60c6b763d9791ef01bf7238",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/blank-lines/issue-17746-code-sibling-nested-list.md",
+      "fixture": "prettier-tests-format-markdown-list-blank-lines-issue-17746-code-sibling-nested-l-d6c0c85187f8",
+      "bytes": 31,
+      "sha256": "5c2af847f90df6cb5faabd1ebc479366f4f427fbb8ea0e70c7b5a7155b7cfeda",
+      "inputSha256": "5c2af847f90df6cb5faabd1ebc479366f4f427fbb8ea0e70c7b5a7155b7cfeda",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/blank-lines/issue-17746-fenced-code-then-nested-list.md",
+      "fixture": "prettier-tests-format-markdown-list-blank-lines-issue-17746-fenced-code-then-nest-6307d2e6c738",
+      "bytes": 27,
+      "sha256": "827296f5c430d499e82d3e232cd9907a8466640a37393cb500b7b93fb3e7e1a8",
+      "inputSha256": "827296f5c430d499e82d3e232cd9907a8466640a37393cb500b7b93fb3e7e1a8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/blank-lines/issue-17746-indented-code-then-nested-list.md",
+      "fixture": "prettier-tests-format-markdown-list-blank-lines-issue-17746-indented-code-then-ne-53c117da8bb8",
+      "bytes": 15,
+      "sha256": "f3e5ea4cdd1b5bc77180ba02ad75a9505763e7c3c0c54d87831852197781756e",
+      "inputSha256": "f3e5ea4cdd1b5bc77180ba02ad75a9505763e7c3c0c54d87831852197781756e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/blank-lines/issue-17746.md",
+      "fixture": "prettier-tests-format-markdown-list-blank-lines-issue-17746-md-1c8b648069c3",
+      "bytes": 24,
+      "sha256": "3c99497ec2ccee4be23e5377c48750ca654a23b6b752921dc52d22425ecc5a31",
+      "inputSha256": "3c99497ec2ccee4be23e5377c48750ca654a23b6b752921dc52d22425ecc5a31",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/checkbox.md",
+      "fixture": "prettier-tests-format-markdown-list-checkbox-md-9dbc021a54d5",
+      "bytes": 194,
+      "sha256": "c879ee80d5b20b99c5bea104b2dc08816c80db1064c73b5a6debe561e4fd0689",
+      "inputSha256": "c879ee80d5b20b99c5bea104b2dc08816c80db1064c73b5a6debe561e4fd0689",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/codeblock.md",
+      "fixture": "prettier-tests-format-markdown-list-codeblock-md-c2f2eac4e01e",
+      "bytes": 253,
+      "sha256": "be44b8b8967862146912726eaba49b0bbf5cad8d4ee18be9e01c36b56e56059c",
+      "inputSha256": "be44b8b8967862146912726eaba49b0bbf5cad8d4ee18be9e01c36b56e56059c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/combined-lists.md",
+      "fixture": "prettier-tests-format-markdown-list-combined-lists-md-62e8350181d4",
+      "bytes": 60,
+      "sha256": "da528f0463e55a518dac8933400e246e1133e0b82c08f0fa150fd727dea3177d",
+      "inputSha256": "da528f0463e55a518dac8933400e246e1133e0b82c08f0fa150fd727dea3177d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/followed-by-indented-things.md",
+      "fixture": "prettier-tests-format-markdown-list-followed-by-indented-things-md-1eca1418bd40",
+      "bytes": 1294,
+      "sha256": "921f9ab3d6b784f6ac75358207142884f1fec5e788d45574ce0cc26c4cc91744",
+      "inputSha256": "921f9ab3d6b784f6ac75358207142884f1fec5e788d45574ce0cc26c4cc91744",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/git-diff-friendly.md",
+      "fixture": "prettier-tests-format-markdown-list-git-diff-friendly-md-9759cd6e8c80",
+      "bytes": 23,
+      "sha256": "aced50e5e67fc39b4670eba81cecf017ffb1cd3eefbfdeb76b2dfff9acc9435e",
+      "inputSha256": "aced50e5e67fc39b4670eba81cecf017ffb1cd3eefbfdeb76b2dfff9acc9435e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/html-before-nested-list/html-block.md",
+      "fixture": "prettier-tests-format-markdown-list-html-before-nested-list-html-block-md-2b80e0ec6ef9",
+      "bytes": 41,
+      "sha256": "d57a4d883b4a259ecbc4d0e2355dae88a05313576746d48cc402b71718eff43b",
+      "inputSha256": "d57a4d883b4a259ecbc4d0e2355dae88a05313576746d48cc402b71718eff43b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/html-before-nested-list/html-comment.md",
+      "fixture": "prettier-tests-format-markdown-list-html-before-nested-list-html-comment-md-4cef171280d3",
+      "bytes": 61,
+      "sha256": "0570981b3f63c2dfa7b7fe87e0ec13ed05ab23f3c93435fad02f1ad4b315f294",
+      "inputSha256": "0570981b3f63c2dfa7b7fe87e0ec13ed05ab23f3c93435fad02f1ad4b315f294",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/html-before-nested-list/issue-17738.md",
+      "fixture": "prettier-tests-format-markdown-list-html-before-nested-list-issue-17738-md-f4001f8134df",
+      "bytes": 441,
+      "sha256": "62ee29321f074cfb38b09da4393586dae54cb9ef0ff29542d747f9c6fcf4497a",
+      "inputSha256": "62ee29321f074cfb38b09da4393586dae54cb9ef0ff29542d747f9c6fcf4497a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/html-indent/issue-19986-uneven-indent.md",
+      "fixture": "prettier-tests-format-markdown-list-html-indent-issue-19986-uneven-indent-md-5360e9976809",
+      "bytes": 81,
+      "sha256": "aac797da269c3f4b1d114384c1b3afed88ebfa01896ea899d91bccbfe430e82e",
+      "inputSha256": "aac797da269c3f4b1d114384c1b3afed88ebfa01896ea899d91bccbfe430e82e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/html-indent/issue-19986.md",
+      "fixture": "prettier-tests-format-markdown-list-html-indent-issue-19986-md-bd7fde8b4a39",
+      "bytes": 119,
+      "sha256": "d4cc90dc004536661fead42ed8d3974513f4666c9283bec5d50816a95a090084",
+      "inputSha256": "d4cc90dc004536661fead42ed8d3974513f4666c9283bec5d50816a95a090084",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/huge-first-number/huge-first-number.md",
+      "fixture": "prettier-tests-format-markdown-list-huge-first-number-huge-first-number-md-7f5ce03b752f",
+      "bytes": 156,
+      "sha256": "a8d112d07cc77cb4cd028343fdaf418aaa574edb7819006bc559f5f89a874039",
+      "inputSha256": "a8d112d07cc77cb4cd028343fdaf418aaa574edb7819006bc559f5f89a874039",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/indent/indent.md",
+      "fixture": "prettier-tests-format-markdown-list-indent-indent-md-1fb126e6461b",
+      "bytes": 4789,
+      "sha256": "8e38d5b00985c21fabbd1aa9666846b11c7d0b07f5f18029ca7897a90300f139",
+      "inputSha256": "8e38d5b00985c21fabbd1aa9666846b11c7d0b07f5f18029ca7897a90300f139",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/interrupt.md",
+      "fixture": "prettier-tests-format-markdown-list-interrupt-md-a4ebd3f49d28",
+      "bytes": 29,
+      "sha256": "d20a62d1846491a636d1eb5fc28ec94ab464ccde2df82c8f9c9c70e1edc534f5",
+      "inputSha256": "d20a62d1846491a636d1eb5fc28ec94ab464ccde2df82c8f9c9c70e1edc534f5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/issue-17652.md",
+      "fixture": "prettier-tests-format-markdown-list-issue-17652-md-49a2c1036d75",
+      "bytes": 288,
+      "sha256": "4504b628a3c2dfa259a0f4b9d5508998f44e603906f7abef901a14aeded76bdf",
+      "inputSha256": "4504b628a3c2dfa259a0f4b9d5508998f44e603906f7abef901a14aeded76bdf",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/issue-19644.md",
+      "fixture": "prettier-tests-format-markdown-list-issue-19644-md-b9adf3dfc1fb",
+      "bytes": 103,
+      "sha256": "52088abf71240ed8209ff136759c201bf93a4d7ff2d549f1041b5018c90e06f4",
+      "inputSha256": "52088abf71240ed8209ff136759c201bf93a4d7ff2d549f1041b5018c90e06f4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/issue-7846.md",
+      "fixture": "prettier-tests-format-markdown-list-issue-7846-md-662485f7ef87",
+      "bytes": 96,
+      "sha256": "8f65e56d9f2b18704a79a6ff2947f9b1279d7b923278bfd21ee19abf2edd8aaa",
+      "inputSha256": "8f65e56d9f2b18704a79a6ff2947f9b1279d7b923278bfd21ee19abf2edd8aaa",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/issue-8004.md",
+      "fixture": "prettier-tests-format-markdown-list-issue-8004-md-c285f26dba95",
+      "bytes": 35,
+      "sha256": "b4ec8a24624a1f10e8392b0e71df4f9d889a843dbf5bfad844d8b5926ab5c9e7",
+      "inputSha256": "b4ec8a24624a1f10e8392b0e71df4f9d889a843dbf5bfad844d8b5926ab5c9e7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/long-paragraph.md",
+      "fixture": "prettier-tests-format-markdown-list-long-paragraph-md-837e2b3cb949",
+      "bytes": 93,
+      "sha256": "8e5114c0cf2e65becc3bd4dcefdd613bd28989cb5c5637959b2b982bdc2f5b53",
+      "inputSha256": "8e5114c0cf2e65becc3bd4dcefdd613bd28989cb5c5637959b2b982bdc2f5b53",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/loose.md",
+      "fixture": "prettier-tests-format-markdown-list-loose-md-1d85eea07c85",
+      "bytes": 47,
+      "sha256": "61174881003a641a503c1f871e9f9530ca67028953474df9e972970215210b6b",
+      "inputSha256": "61174881003a641a503c1f871e9f9530ca67028953474df9e972970215210b6b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/multiline.md",
+      "fixture": "prettier-tests-format-markdown-list-multiline-md-805133e4513a",
+      "bytes": 18,
+      "sha256": "a1b183051efab37dc1a485918a6aaf91f96ed435e13596120c59af9153b33a7e",
+      "inputSha256": "a1b183051efab37dc1a485918a6aaf91f96ed435e13596120c59af9153b33a7e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/nested-checkbox.md",
+      "fixture": "prettier-tests-format-markdown-list-nested-checkbox-md-4bade8e9aa21",
+      "bytes": 589,
+      "sha256": "7bd018e213b6734c0539a6bed275c3798ddb3d6e414c902be5e8b3c85c3691eb",
+      "inputSha256": "7bd018e213b6734c0539a6bed275c3798ddb3d6e414c902be5e8b3c85c3691eb",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/nested-tab.md",
+      "fixture": "prettier-tests-format-markdown-list-nested-tab-md-c39ed0d40b99",
+      "bytes": 375,
+      "sha256": "9119861467466be29c511fbcd1398156214d765e42f3056047899d4ca84a9065",
+      "inputSha256": "9119861467466be29c511fbcd1398156214d765e42f3056047899d4ca84a9065",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/nested.md",
+      "fixture": "prettier-tests-format-markdown-list-nested-md-1600487fff17",
+      "bytes": 36,
+      "sha256": "1cb4badf5d4f672afb954d885e70c5db1add4fa5395dfaedea63735bb46d0a98",
+      "inputSha256": "1cb4badf5d4f672afb954d885e70c5db1add4fa5395dfaedea63735bb46d0a98",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/ordered.md",
+      "fixture": "prettier-tests-format-markdown-list-ordered-md-b67892219f77",
+      "bytes": 21,
+      "sha256": "6a527f9c187f4aeb5d843f2017ca9cc8c2dad1b2a8a36d261510473a5af0d413",
+      "inputSha256": "6a527f9c187f4aeb5d843f2017ca9cc8c2dad1b2a8a36d261510473a5af0d413",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/parser-regression/issue-10063.md",
+      "fixture": "prettier-tests-format-markdown-list-parser-regression-issue-10063-md-80a2ff565faf",
+      "bytes": 779,
+      "sha256": "275e51cf1da24590b56b6c31c57028dd243f5704975c3c2c431b0ef3544efea0",
+      "inputSha256": "275e51cf1da24590b56b6c31c57028dd243f5704975c3c2c431b0ef3544efea0",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/parser-regression/issue-11202.md",
+      "fixture": "prettier-tests-format-markdown-list-parser-regression-issue-11202-md-b1a5870178c3",
+      "bytes": 65,
+      "sha256": "52e63428ff57006e7bbb1aefa161d3b7cd6f73145fd3b0ae3d269d79e6d63655",
+      "inputSha256": "52e63428ff57006e7bbb1aefa161d3b7cd6f73145fd3b0ae3d269d79e6d63655",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/parser-regression/issue-12677.md",
+      "fixture": "prettier-tests-format-markdown-list-parser-regression-issue-12677-md-663822dcb0ca",
+      "bytes": 95,
+      "sha256": "5caa5a0ea93e19dac0f22fcc9b8721002ee961c4719381e929338acfa5fbc9ae",
+      "inputSha256": "5caa5a0ea93e19dac0f22fcc9b8721002ee961c4719381e929338acfa5fbc9ae",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/parser-regression/issue-17778.md",
+      "fixture": "prettier-tests-format-markdown-list-parser-regression-issue-17778-md-cdd9f1f583b1",
+      "bytes": 110,
+      "sha256": "c0566b5eb8e2f74921faf1d44bb8ff4075666781fbd82b9c49aa9cb6c0941477",
+      "inputSha256": "c0566b5eb8e2f74921faf1d44bb8ff4075666781fbd82b9c49aa9cb6c0941477",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/parser-regression/issue-19146.md",
+      "fixture": "prettier-tests-format-markdown-list-parser-regression-issue-19146-md-2fa0bd6bb65e",
+      "bytes": 24,
+      "sha256": "4e733585d28f44901d86fecb71c5fc07ca8d15fe294097095bf620fccfaf2177",
+      "inputSha256": "4e733585d28f44901d86fecb71c5fc07ca8d15fe294097095bf620fccfaf2177",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/parser-regression/issue-19152.md",
+      "fixture": "prettier-tests-format-markdown-list-parser-regression-issue-19152-md-806708aad426",
+      "bytes": 16,
+      "sha256": "d32a9ae615eb214d50bf4497b0baface7cf9e9667e0725588511f81edd9de1de",
+      "inputSha256": "d32a9ae615eb214d50bf4497b0baface7cf9e9667e0725588511f81edd9de1de",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/parser-regression/issue-7474.md",
+      "fixture": "prettier-tests-format-markdown-list-parser-regression-issue-7474-md-9651d58b9433",
+      "bytes": 27,
+      "sha256": "d7fa66d2e0142780c8ed8c68e036f87ca05ca29bf2351d3ae5e3861ecddc7e8e",
+      "inputSha256": "d7fa66d2e0142780c8ed8c68e036f87ca05ca29bf2351d3ae5e3861ecddc7e8e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/parser-regression/issue-9314.md",
+      "fixture": "prettier-tests-format-markdown-list-parser-regression-issue-9314-md-34a583a7b85b",
+      "bytes": 23,
+      "sha256": "b10f5defaae9ce202eaa189077f5cf38e9d2ee634ab719f258b15796bed9b165",
+      "inputSha256": "b10f5defaae9ce202eaa189077f5cf38e9d2ee634ab719f258b15796bed9b165",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/separate.md",
+      "fixture": "prettier-tests-format-markdown-list-separate-md-6d8c1f040f3c",
+      "bytes": 37,
+      "sha256": "18cb0bfe00601841dad90e1628e54687a7407f27f20f22d0ebd98c45d0acd3d6",
+      "inputSha256": "18cb0bfe00601841dad90e1628e54687a7407f27f20f22d0ebd98c45d0acd3d6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/simple.md",
+      "fixture": "prettier-tests-format-markdown-list-simple-md-f66c791d7ed7",
+      "bytes": 18,
+      "sha256": "1fa4a063e75b76a98caa46fa950265544c43cf8e6f373d619b731b0634fe3911",
+      "inputSha256": "1fa4a063e75b76a98caa46fa950265544c43cf8e6f373d619b731b0634fe3911",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/start.md",
+      "fixture": "prettier-tests-format-markdown-list-start-md-e3b47b678fef",
+      "bytes": 421,
+      "sha256": "7c88524d177fd932b4119d600fe2ce4de60378fb4985ad68ce6b4f7532cfa9bd",
+      "inputSha256": "7c88524d177fd932b4119d600fe2ce4de60378fb4985ad68ce6b4f7532cfa9bd",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/tab-width/indented-code-block.md",
+      "fixture": "prettier-tests-format-markdown-list-tab-width-indented-code-block-md-e33194a72991",
+      "bytes": 191,
+      "sha256": "0a68855efe34da68befee57f242d236f640451b008d4f7d452e132184980e8d4",
+      "inputSha256": "0a68855efe34da68befee57f242d236f640451b008d4f7d452e132184980e8d4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/tab.md",
+      "fixture": "prettier-tests-format-markdown-list-tab-md-d5bd7a2f25f7",
+      "bytes": 118,
+      "sha256": "0f4835b4292d429f1ba15329ed5c264c49b8804870d889075059bf898d90fd41",
+      "inputSha256": "0f4835b4292d429f1ba15329ed5c264c49b8804870d889075059bf898d90fd41",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/task-list/in-html.md",
+      "fixture": "prettier-tests-format-markdown-list-task-list-in-html-md-6f8c72666744",
+      "bytes": 238,
+      "sha256": "8fa6d70828f5a9346c06ea6203387f71bd1635e14fec8d881f95191481ca243a",
+      "inputSha256": "8fa6d70828f5a9346c06ea6203387f71bd1635e14fec8d881f95191481ca243a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/list/unordered.md",
+      "fixture": "prettier-tests-format-markdown-list-unordered-md-881173681e91",
+      "bytes": 92,
+      "sha256": "305e9594c0bc5f13076b94e0281e1932eeb326b4fa429e24544c9fc2ae461d77",
+      "inputSha256": "305e9594c0bc5f13076b94e0281e1932eeb326b4fa429e24544c9fc2ae461d77",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/long-table/long-table.md",
+      "fixture": "prettier-tests-format-markdown-long-table-long-table-md-3998c89b2761",
+      "bytes": 1254,
+      "sha256": "2f62c8d5c097cf8367fd2de98dcf3ce0554486c23292976405a774d04556b26c",
+      "inputSha256": "2f62c8d5c097cf8367fd2de98dcf3ce0554486c23292976405a774d04556b26c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/markdown/real-world-case.md",
+      "fixture": "prettier-tests-format-markdown-markdown-real-world-case-md-bdfcb6856f8f",
+      "bytes": 35475,
+      "sha256": "b06bd96a6dbe9ed3960299310ea23f8b9653223b8c5756daa8fd86c373caebdd",
+      "inputSha256": "b06bd96a6dbe9ed3960299310ea23f8b9653223b8c5756daa8fd86c373caebdd",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/markdown/test-case.md",
+      "fixture": "prettier-tests-format-markdown-markdown-test-case-md-4429ddf71408",
+      "bytes": 2812,
+      "sha256": "4de94a0b9cced84b3d100fbd3b8e6e89c28dfbe51e7ad954b3029913a2bb4fe4",
+      "inputSha256": "4de94a0b9cced84b3d100fbd3b8e6e89c28dfbe51e7ad954b3029913a2bb4fe4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/math/dollar-sign.md",
+      "fixture": "prettier-tests-format-markdown-math-dollar-sign-md-d76a7afe2676",
+      "bytes": 17,
+      "sha256": "9cc27852bd6ea2cb2c57de875bf979631ff9831bd81e5afea1b979f8f11c3081",
+      "inputSha256": "9cc27852bd6ea2cb2c57de875bf979631ff9831bd81e5afea1b979f8f11c3081",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/math/empty-block.md",
+      "fixture": "prettier-tests-format-markdown-math-empty-block-md-a50ed25d46d0",
+      "bytes": 6,
+      "sha256": "d9f2e29e185130ead2ee8a6eda1ed1d4ce93d697c7dd83e70bdf2f0ef59f8a29",
+      "inputSha256": "d9f2e29e185130ead2ee8a6eda1ed1d4ce93d697c7dd83e70bdf2f0ef59f8a29",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/math/issue-12793.md",
+      "fixture": "prettier-tests-format-markdown-math-issue-12793-md-ff0e64a5dcf5",
+      "bytes": 75,
+      "sha256": "0a2bd82236356e25904db5f6eb8614a7f549958a4c13c5b4412d69a34d6b3c85",
+      "inputSha256": "0a2bd82236356e25904db5f6eb8614a7f549958a4c13c5b4412d69a34d6b3c85",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/math/issue-16664.md",
+      "fixture": "prettier-tests-format-markdown-math-issue-16664-md-c4eea0e1c98b",
+      "bytes": 64,
+      "sha256": "877ec1462886ede4c18da6e46dc9d25dcf60691bf001e1ac8bf7a91dff856815",
+      "inputSha256": "877ec1462886ede4c18da6e46dc9d25dcf60691bf001e1ac8bf7a91dff856815",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/math/issue-20135.md",
+      "fixture": "prettier-tests-format-markdown-math-issue-20135-md-ffd01cc18a97",
+      "bytes": 380,
+      "sha256": "c66fb8a91980c0b36716195883b8e9faf5912092f8915cce7291dc672e5a42f3",
+      "inputSha256": "c66fb8a91980c0b36716195883b8e9faf5912092f8915cce7291dc672e5a42f3",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/math/math-like.md",
+      "fixture": "prettier-tests-format-markdown-math-math-like-md-79befdcdfe56",
+      "bytes": 83,
+      "sha256": "5f3f3e15ed33bc2d39cdf320a7a0d62cc42a2b19e1d76ab7d074c44134867f54",
+      "inputSha256": "5f3f3e15ed33bc2d39cdf320a7a0d62cc42a2b19e1d76ab7d074c44134867f54",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/math/remark-math.md",
+      "fixture": "prettier-tests-format-markdown-math-remark-math-md-ba81dffdda1a",
+      "bytes": 461,
+      "sha256": "9eaefedea31d512b577baed7c4e7f36d679dbd19385f1bf50997aab26548bb50",
+      "inputSha256": "9eaefedea31d512b577baed7c4e7f36d679dbd19385f1bf50997aab26548bb50",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/multiparser-css/css-comment.md",
+      "fixture": "prettier-tests-format-markdown-multiparser-css-css-comment-md-05d25e80a346",
+      "bytes": 412,
+      "sha256": "090af8db429cb698c37c757739a739ba35005c7ef058873a7a3d8b641f415659",
+      "inputSha256": "090af8db429cb698c37c757739a739ba35005c7ef058873a7a3d8b641f415659",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/multiparser-js/9734.md",
+      "fixture": "prettier-tests-format-markdown-multiparser-js-9734-md-e7c98bbf664c",
+      "bytes": 209,
+      "sha256": "96290a2a1d4a015ff0a7c4e4a57d03dc99820d03bda1211e209b6bf75c6bb57d",
+      "inputSha256": "96290a2a1d4a015ff0a7c4e4a57d03dc99820d03bda1211e209b6bf75c6bb57d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/multiparser-js/jsx-comment.md",
+      "fixture": "prettier-tests-format-markdown-multiparser-js-jsx-comment-md-4396d9ea2843",
+      "bytes": 162,
+      "sha256": "d97927fd965cf100ff24d84dc356af5d9a1b14a1c369a90e7a6143cd0e9e4b8c",
+      "inputSha256": "d97927fd965cf100ff24d84dc356af5d9a1b14a1c369a90e7a6143cd0e9e4b8c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/multiparser-js/meta-in-code-block.md",
+      "fixture": "prettier-tests-format-markdown-multiparser-js-meta-in-code-block-md-4833d24f2bd3",
+      "bytes": 495,
+      "sha256": "f0460a4d44a90600ebbbeb2cc8077a57ef5b9d7d2e2c59feff24ec736658f008",
+      "inputSha256": "f0460a4d44a90600ebbbeb2cc8077a57ef5b9d7d2e2c59feff24ec736658f008",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/multiparser-js/trailing-comma.md",
+      "fixture": "prettier-tests-format-markdown-multiparser-js-trailing-comma-md-09ba6c821cda",
+      "bytes": 134,
+      "sha256": "2c82254f6fc08ed67834b50c7628b18608fd0d006f456a6de11c2b73ba5a1e86",
+      "inputSha256": "2c82254f6fc08ed67834b50c7628b18608fd0d006f456a6de11c2b73ba5a1e86",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/multiparser-json/invalid-json.md",
+      "fixture": "prettier-tests-format-markdown-multiparser-json-invalid-json-md-57b093956bc8",
+      "bytes": 84,
+      "sha256": "10c95e7ac909e8dc4c31c720b54a18c311ef1d75d77b42a1c9d0e1e423f78469",
+      "inputSha256": "10c95e7ac909e8dc4c31c720b54a18c311ef1d75d77b42a1c9d0e1e423f78469",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/multiparser-json/jsonc.md",
+      "fixture": "prettier-tests-format-markdown-multiparser-json-jsonc-md-b1ae62580e45",
+      "bytes": 55,
+      "sha256": "faf30e3881a6606acfdbd3914fb7bb6fbcd49b4177c82feb6df39c8ce757eb4f",
+      "inputSha256": "faf30e3881a6606acfdbd3914fb7bb6fbcd49b4177c82feb6df39c8ce757eb4f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/multiparser-json/trailing_comma.md",
+      "fixture": "prettier-tests-format-markdown-multiparser-json-trailing-comma-md-2963c3f181ed",
+      "bytes": 31,
+      "sha256": "57537fa3d3161f33cec3fc293875288f94b898a88f8ac18d51b3cd067c376321",
+      "inputSha256": "57537fa3d3161f33cec3fc293875288f94b898a88f8ac18d51b3cd067c376321",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/paragraph/cjk.md",
+      "fixture": "prettier-tests-format-markdown-paragraph-cjk-md-c42c7b3f6a02",
+      "bytes": 1555,
+      "sha256": "1abfb69ef9a2b8f18c1c4076d99f6a899be8430ce8279ed0fcfc6b7855fe8128",
+      "inputSha256": "1abfb69ef9a2b8f18c1c4076d99f6a899be8430ce8279ed0fcfc6b7855fe8128",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/paragraph/inline-nodes.md",
+      "fixture": "prettier-tests-format-markdown-paragraph-inline-nodes-md-74126aa299ba",
+      "bytes": 188,
+      "sha256": "3a255a0237010cea431829bf91ad15f76e2c4a96eed74d2af93ad9462f4bb19b",
+      "inputSha256": "3a255a0237010cea431829bf91ad15f76e2c4a96eed74d2af93ad9462f4bb19b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/paragraph/lorem.md",
+      "fixture": "prettier-tests-format-markdown-paragraph-lorem-md-48ec92773fa6",
+      "bytes": 583,
+      "sha256": "9a012e8451c8e8692749430afdd24ba224faec9fffe58a5270121d50a0026621",
+      "inputSha256": "9a012e8451c8e8692749430afdd24ba224faec9fffe58a5270121d50a0026621",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/paragraph/simple.md",
+      "fixture": "prettier-tests-format-markdown-paragraph-simple-md-bac0395e7b35",
+      "bytes": 96,
+      "sha256": "aad6891a0a0a811770a47b6d7f46661795f1c3e30711aa5c91cfabbaed7b4a25",
+      "inputSha256": "aad6891a0a0a811770a47b6d7f46661795f1c3e30711aa5c91cfabbaed7b4a25",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/paragraph/special-prefix.md",
+      "fixture": "prettier-tests-format-markdown-paragraph-special-prefix-md-6849ec445f7a",
+      "bytes": 1161,
+      "sha256": "3ec72cf44b96d5705f8e51f973713de4b9b78fae80ab3937c0edab39f66ecaa9",
+      "inputSha256": "3ec72cf44b96d5705f8e51f973713de4b9b78fae80ab3937c0edab39f66ecaa9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/paragraph/whitespace.md",
+      "fixture": "prettier-tests-format-markdown-paragraph-whitespace-md-48e048e54a95",
+      "bytes": 298,
+      "sha256": "bcd9d844c871828995fa0751c1452143888b377b56ddec17fc1ffea5d136ae0f",
+      "inputSha256": "bcd9d844c871828995fa0751c1452143888b377b56ddec17fc1ffea5d136ae0f",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/spec-legacy/commonmark-0.30-example-334.md",
+      "fixture": "prettier-tests-format-markdown-spec-legacy-commonmark-0-30-example-334-md-819819b7524f",
+      "bytes": 9,
+      "sha256": "e6b408a90cd70795f6454cf62ed1e84b8d1966950a6762a4844e837772d64456",
+      "inputSha256": "e6b408a90cd70795f6454cf62ed1e84b8d1966950a6762a4844e837772d64456",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/spec-legacy/example-11.md",
+      "fixture": "prettier-tests-format-markdown-spec-legacy-example-11-md-729b05124f56",
+      "bytes": 91,
+      "sha256": "4b99d22f6310e8e12c91c3505725b3005dd5e81a2e8bf329eb5b22c5c4880410",
+      "inputSha256": "4b99d22f6310e8e12c91c3505725b3005dd5e81a2e8bf329eb5b22c5c4880410",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/spec-legacy/example-15.md",
+      "fixture": "prettier-tests-format-markdown-spec-legacy-example-15-md-2a7a58bfdf21",
+      "bytes": 97,
+      "sha256": "c955f889b850f4832a82bc80a03c17ba3084a1656b53d89aa7922ff563921baa",
+      "inputSha256": "c955f889b850f4832a82bc80a03c17ba3084a1656b53d89aa7922ff563921baa",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/spec-legacy/example-215.md",
+      "fixture": "prettier-tests-format-markdown-spec-legacy-example-215-md-ca2d040bfa87",
+      "bytes": 11,
+      "sha256": "4af19bfab9d889ad5e3ff65fa4509829bb292e2737c4fda5e8462cfd3d59143b",
+      "inputSha256": "4af19bfab9d889ad5e3ff65fa4509829bb292e2737c4fda5e8462cfd3d59143b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/spec-legacy/example-46.md",
+      "fixture": "prettier-tests-format-markdown-spec-legacy-example-46-md-53bd750034ad",
+      "bytes": 96,
+      "sha256": "fe12c211272d3ce541e35ce29837589b7d061aaa73d3a0c934a97f2986b8d234",
+      "inputSha256": "fe12c211272d3ce541e35ce29837589b7d061aaa73d3a0c934a97f2986b8d234",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/splitCjkText/chinese-japanese.md",
+      "fixture": "prettier-tests-format-markdown-splitcjktext-chinese-japanese-md-5bc1f7183bff",
+      "bytes": 1211,
+      "sha256": "0760551dffd499c546cda8722d1d09b1e3b72086f91a9ee90a810ea46991069a",
+      "inputSha256": "0760551dffd499c546cda8722d1d09b1e3b72086f91a9ee90a810ea46991069a",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/splitCjkText/cjkMixed.md",
+      "fixture": "prettier-tests-format-markdown-splitcjktext-cjkmixed-md-115441d9f291",
+      "bytes": 241,
+      "sha256": "0b2988583b17b81ef70241710109da37d15cecf4dc07a0cbde37c12a283b28c6",
+      "inputSha256": "0b2988583b17b81ef70241710109da37d15cecf4dc07a0cbde37c12a283b28c6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/splitCjkText/han-kana-alnum.md",
+      "fixture": "prettier-tests-format-markdown-splitcjktext-han-kana-alnum-md-e00d6978eb98",
+      "bytes": 4015,
+      "sha256": "c207364082b5181519618051b60d8bfb147e7628f2e3e74c46fc7752330d6351",
+      "inputSha256": "c207364082b5181519618051b60d8bfb147e7628f2e3e74c46fc7752330d6351",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/splitCjkText/korean.md",
+      "fixture": "prettier-tests-format-markdown-splitcjktext-korean-md-019c027c2e19",
+      "bytes": 2209,
+      "sha256": "ac71acf76b50485fcd56a1b2c64f7a161f299771beb3b2253fac650fe5d1f6fb",
+      "inputSha256": "ac71acf76b50485fcd56a1b2c64f7a161f299771beb3b2253fac650fe5d1f6fb",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/splitCjkText/link.md",
+      "fixture": "prettier-tests-format-markdown-splitcjktext-link-md-25da19cb6987",
+      "bytes": 285,
+      "sha256": "364e3a6d78eae18b53d33f90b744989aa7b3120ffb2e24c41d087ad242f5f89d",
+      "inputSha256": "364e3a6d78eae18b53d33f90b744989aa7b3120ffb2e24c41d087ad242f5f89d",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/splitCjkText/mixed.md",
+      "fixture": "prettier-tests-format-markdown-splitcjktext-mixed-md-ea6a544592b8",
+      "bytes": 881,
+      "sha256": "a6ff41a4612c5c27153a0a136d9960403c12344e9776ea829592a3b458c1bed7",
+      "inputSha256": "a6ff41a4612c5c27153a0a136d9960403c12344e9776ea829592a3b458c1bed7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/splitCjkText/space.md",
+      "fixture": "prettier-tests-format-markdown-splitcjktext-space-md-126a1ffd4a48",
+      "bytes": 929,
+      "sha256": "42c8e6d9560cdc3d22c29df32ebece9acce1d5beaffa37c77f42a6cd02e4af00",
+      "inputSha256": "42c8e6d9560cdc3d22c29df32ebece9acce1d5beaffa37c77f42a6cd02e4af00",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/splitCjkText/symbolSpaceNewLine.md",
+      "fixture": "prettier-tests-format-markdown-splitcjktext-symbolspacenewline-md-5344349412aa",
+      "bytes": 1361,
+      "sha256": "fea07408166408d4856fe15181d030712f5c8767129d59a6900d75d761940f12",
+      "inputSha256": "fea07408166408d4856fe15181d030712f5c8767129d59a6900d75d761940f12",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/strong/asterisk.md",
+      "fixture": "prettier-tests-format-markdown-strong-asterisk-md-d7f74ab43917",
+      "bytes": 8,
+      "sha256": "ddcbad516dd1411037cefdd504fd48b14fe893d3596e60dc07643e92d368d29b",
+      "inputSha256": "ddcbad516dd1411037cefdd504fd48b14fe893d3596e60dc07643e92d368d29b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/strong/underscore.md",
+      "fixture": "prettier-tests-format-markdown-strong-underscore-md-0f5cc670e845",
+      "bytes": 8,
+      "sha256": "77e6221f093a132896eaa157a331c1b95216ec317031a4a66456136a749f6e64",
+      "inputSha256": "77e6221f093a132896eaa157a331c1b95216ec317031a4a66456136a749f6e64",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/table/align.md",
+      "fixture": "prettier-tests-format-markdown-table-align-md-d363eca3cf83",
+      "bytes": 30,
+      "sha256": "307b1190568ec5582258fcdd702d29d32545f9e12c8bdb22218a3bca558029d5",
+      "inputSha256": "307b1190568ec5582258fcdd702d29d32545f9e12c8bdb22218a3bca558029d5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/table/cjk.md",
+      "fixture": "prettier-tests-format-markdown-table-cjk-md-47a32a5cbf7d",
+      "bytes": 78,
+      "sha256": "8c22a5bf2bb8b758a4a1e850e0fc84d6d0e6a56fad98bb6a692331d4a84f6878",
+      "inputSha256": "8c22a5bf2bb8b758a4a1e850e0fc84d6d0e6a56fad98bb6a692331d4a84f6878",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/table/emoji.md",
+      "fixture": "prettier-tests-format-markdown-table-emoji-md-9c2a398a296a",
+      "bytes": 87,
+      "sha256": "00394fd8beb388709d7f58dbbaacff05ea979bca8350fbc5e8c30e31e6912d97",
+      "inputSha256": "00394fd8beb388709d7f58dbbaacff05ea979bca8350fbc5e8c30e31e6912d97",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/table/empty-table/empty-table.md",
+      "fixture": "prettier-tests-format-markdown-table-empty-table-empty-table-md-97dc6b6ed930",
+      "bytes": 217,
+      "sha256": "3ee5d454968122317dc1005c9fe08d7037b076f8d15788e490d8f36ef15394b6",
+      "inputSha256": "3ee5d454968122317dc1005c9fe08d7037b076f8d15788e490d8f36ef15394b6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/table/empty.md",
+      "fixture": "prettier-tests-format-markdown-table-empty-md-5eefdd9468d9",
+      "bytes": 32,
+      "sha256": "c7a9b2c0ff4cb6d2a60cc73ff9f1a17220e09a471056810aa9a8d232a5d44829",
+      "inputSha256": "c7a9b2c0ff4cb6d2a60cc73ff9f1a17220e09a471056810aa9a8d232a5d44829",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/table/escape.md",
+      "fixture": "prettier-tests-format-markdown-table-escape-md-08c897bb704d",
+      "bytes": 160,
+      "sha256": "043a13b45378bc3c79c3af3c59da2492cc67d9a1a58f66a6eb700900dd926682",
+      "inputSha256": "043a13b45378bc3c79c3af3c59da2492cc67d9a1a58f66a6eb700900dd926682",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/table/html.md",
+      "fixture": "prettier-tests-format-markdown-table-html-md-83325f1ab788",
+      "bytes": 199,
+      "sha256": "d07fad44266203808ab24869d0e1a32f40cd6bf324c077afa6fe32be91c3ebb5",
+      "inputSha256": "d07fad44266203808ab24869d0e1a32f40cd6bf324c077afa6fe32be91c3ebb5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/table/issue-15572.md",
+      "fixture": "prettier-tests-format-markdown-table-issue-15572-md-01142fc1d878",
+      "bytes": 81,
+      "sha256": "90917f2d57e11f21be942d002fc3f939f4d2d290dcb1f99a13681d224e1c11cf",
+      "inputSha256": "90917f2d57e11f21be942d002fc3f939f4d2d290dcb1f99a13681d224e1c11cf",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/table/simple.md",
+      "fixture": "prettier-tests-format-markdown-table-simple-md-097d81253908",
+      "bytes": 84,
+      "sha256": "739809219bf053cd63df163125c7c51a428d8750086d20663cb8fa49e30aaaab",
+      "inputSha256": "739809219bf053cd63df163125c7c51a428d8750086d20663cb8fa49e30aaaab",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/table/table.md",
+      "fixture": "prettier-tests-format-markdown-table-table-md-8a8357f5537e",
+      "bytes": 454,
+      "sha256": "165b33c36fa391ed8914e7b5ebae542df1ccf689f190c31e3c89a30435ec4103",
+      "inputSha256": "165b33c36fa391ed8914e7b5ebae542df1ccf689f190c31e3c89a30435ec4103",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/thematicBreak/list.md",
+      "fixture": "prettier-tests-format-markdown-thematicbreak-list-md-36c2f6d1dc7f",
+      "bytes": 16,
+      "sha256": "765074b63cd3e3ebb160ad38501ab2ee7656cbd987a20efa4c18d702599039db",
+      "inputSha256": "765074b63cd3e3ebb160ad38501ab2ee7656cbd987a20efa4c18d702599039db",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/thematicBreak/simple.md",
+      "fixture": "prettier-tests-format-markdown-thematicbreak-simple-md-05d9b44c39ec",
+      "bytes": 4,
+      "sha256": "e5e61fed291cefe8bd2c2b895b3001e679931c3d93f3597fb5e27b5bcae8f825",
+      "inputSha256": "e5e61fed291cefe8bd2c2b895b3001e679931c3d93f3597fb5e27b5bcae8f825",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/toml/empty.md",
+      "fixture": "prettier-tests-format-markdown-toml-empty-md-de25941b4551",
+      "bytes": 8,
+      "sha256": "51feb224f593b18a147595c375ca31b76b47fa9b2b2350642565a81c5b540bc6",
+      "inputSha256": "51feb224f593b18a147595c375ca31b76b47fa9b2b2350642565a81c5b540bc6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/toml/simple.md",
+      "fixture": "prettier-tests-format-markdown-toml-simple-md-2c8460ec39cb",
+      "bytes": 91,
+      "sha256": "71238385c73413970b036d43f3a0e56383cda0ee93ed295d1b149101e4747137",
+      "inputSha256": "71238385c73413970b036d43f3a0e56383cda0ee93ed295d1b149101e4747137",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/additional-spacing.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-additional-spacing-md-28d3ba6275ad",
+      "bytes": 62,
+      "sha256": "b01739d6ce2c96f70bd31a33f03e55bb6bdda963730b873522524dbd8e5a998e",
+      "inputSha256": "b01739d6ce2c96f70bd31a33f03e55bb6bdda963730b873522524dbd8e5a998e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/alias/issue-19525.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-alias-issue-19525-md-f9caad34bc60",
+      "bytes": 153,
+      "sha256": "348144438bb3a725432ed333b614dde58dfa7e0daa134c9f0cbc0a355b0147b0",
+      "inputSha256": "348144438bb3a725432ed333b614dde58dfa7e0daa134c9f0cbc0a355b0147b0",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/end-of-line.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-end-of-line-md-029a136bb071",
+      "bytes": 209,
+      "sha256": "bcf9ec568d31676cb8b2b10d539920a407cc27ad574eaaeb790d7ee447d5a4c7",
+      "inputSha256": "bcf9ec568d31676cb8b2b10d539920a407cc27ad574eaaeb790d7ee447d5a4c7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/exceeds-line-length-in-prose-broken.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-exceeds-line-length-in-prose-broken-md-c340517adf38",
+      "bytes": 164,
+      "sha256": "8676c0367afd5b460b7690740c11c5112f1760a0bea126b20123ee3a75f937ae",
+      "inputSha256": "8676c0367afd5b460b7690740c11c5112f1760a0bea126b20123ee3a75f937ae",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/exceeds-line-length-in-prose.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-exceeds-line-length-in-prose-md-15f592138a18",
+      "bytes": 164,
+      "sha256": "cb53a2c2e486ca3e759ec4a4d9f6e38be3abd699c66af676fc3ac51a8e51a215",
+      "inputSha256": "cb53a2c2e486ca3e759ec4a4d9f6e38be3abd699c66af676fc3ac51a8e51a215",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/exceeds-line-length.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-exceeds-line-length-md-693856870f50",
+      "bytes": 100,
+      "sha256": "b6720f8cd77f3c54bba4fcd0b7a78fbb12adf22a014285ba96a131239b039659",
+      "inputSha256": "b6720f8cd77f3c54bba4fcd0b7a78fbb12adf22a014285ba96a131239b039659",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/extra-brackets-leading.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-extra-brackets-leading-md-683b402ab3cb",
+      "bytes": 96,
+      "sha256": "ea764e7af8f0457d6daeba46cb7d2aca4037a2ab231a47a29a0cd8e365b0fc7e",
+      "inputSha256": "ea764e7af8f0457d6daeba46cb7d2aca4037a2ab231a47a29a0cd8e365b0fc7e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/extra-brackets-trailing.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-extra-brackets-trailing-md-07d0807ecb4b",
+      "bytes": 96,
+      "sha256": "bf1bd50c321cec788fc94b170f5eb39d8e092b200d26cc330098ca74c3b941e0",
+      "inputSha256": "bf1bd50c321cec788fc94b170f5eb39d8e092b200d26cc330098ca74c3b941e0",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/extra-brackets.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-extra-brackets-md-5d00d4b3464f",
+      "bytes": 97,
+      "sha256": "7e6c81132b2d65786b8107732a3b616d515fee3a142c0c343a1c4aa0999a08f6",
+      "inputSha256": "7e6c81132b2d65786b8107732a3b616d515fee3a142c0c343a1c4aa0999a08f6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/multi-line.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-multi-line-md-3473a457654e",
+      "bytes": 511,
+      "sha256": "8250a3043fb3dda6629ca0826591ff0e9083bcf857713106699611306744f9c4",
+      "inputSha256": "8250a3043fb3dda6629ca0826591ff0e9083bcf857713106699611306744f9c4",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/nested-link.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-nested-link-md-5e859830dcba",
+      "bytes": 104,
+      "sha256": "daa3ddf6d0ffa39a59166b82d177687ac5adb25102d37c0e24aca497495e7417",
+      "inputSha256": "daa3ddf6d0ffa39a59166b82d177687ac5adb25102d37c0e24aca497495e7417",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/simple.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-simple-md-eb6a92798304",
+      "bytes": 40,
+      "sha256": "84fdef8e94b1351f27d2c120c9ee032c48d1c9377be9bcff4a5d90d816291045",
+      "inputSha256": "84fdef8e94b1351f27d2c120c9ee032c48d1c9377be9bcff4a5d90d816291045",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/wiki-link/with-whitespace.md",
+      "fixture": "prettier-tests-format-markdown-wiki-link-with-whitespace-md-473bc2d1b94a",
+      "bytes": 62,
+      "sha256": "57d18948c798bfd06e2330718107549a79a85d9a757d54163111376b5448a2e8",
+      "inputSha256": "57d18948c798bfd06e2330718107549a79a85d9a757d54163111376b5448a2e8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/word/escape.md",
+      "fixture": "prettier-tests-format-markdown-word-escape-md-b08e5f44ab90",
+      "bytes": 301,
+      "sha256": "7d2cc8dc886d41505d804fc5437c9d2e18ad20a976f42ca0467622021daa1392",
+      "inputSha256": "7d2cc8dc886d41505d804fc5437c9d2e18ad20a976f42ca0467622021daa1392",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/yaml/complex.md",
+      "fixture": "prettier-tests-format-markdown-yaml-complex-md-9bff5df68a20",
+      "bytes": 53,
+      "sha256": "1062cc78837953f6727b2d6674eccf30d84220e52c4e0efa4d31dbf954156b4c",
+      "inputSha256": "1062cc78837953f6727b2d6674eccf30d84220e52c4e0efa4d31dbf954156b4c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/yaml/empty-2.md",
+      "fixture": "prettier-tests-format-markdown-yaml-empty-2-md-7a9ffd74488c",
+      "bytes": 17,
+      "sha256": "9de529e18a347f4cc0fab08cbd53e9030af026b7bf36e2e4c722837b62ccf8ab",
+      "inputSha256": "9de529e18a347f4cc0fab08cbd53e9030af026b7bf36e2e4c722837b62ccf8ab",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/yaml/empty.md",
+      "fixture": "prettier-tests-format-markdown-yaml-empty-md-3e6913523cc3",
+      "bytes": 8,
+      "sha256": "d487269d2de0655a9ed127c83b0d1006d724e600385b32f4f4b39893c1e0164b",
+      "inputSha256": "d487269d2de0655a9ed127c83b0d1006d724e600385b32f4f4b39893c1e0164b",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/yaml/simple-2.md",
+      "fixture": "prettier-tests-format-markdown-yaml-simple-2-md-0d21ae30b426",
+      "bytes": 30,
+      "sha256": "4fc71a72bf43d67645a618f4bc4ae7769580bfe95a6fead49b9243cba3f45613",
+      "inputSha256": "4fc71a72bf43d67645a618f4bc4ae7769580bfe95a6fead49b9243cba3f45613",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/yaml/simple.md",
+      "fixture": "prettier-tests-format-markdown-yaml-simple-md-a56993d69be2",
+      "bytes": 21,
+      "sha256": "06e5d99df6745f4fea77f3eca15e600265178533bf041c2795ad36cbbc902d91",
+      "inputSha256": "06e5d99df6745f4fea77f3eca15e600265178533bf041c2795ad36cbbc902d91",
+      "markers": []
+    },
+    {
+      "path": "tests/format/markdown/yaml/trailing-spaces.md",
+      "fixture": "prettier-tests-format-markdown-yaml-trailing-spaces-md-7bceed86c8c5",
+      "bytes": 121,
+      "sha256": "be5a7721a2031417fad6a6f65965ac1e268c0ae527594b89b07b555e6835ac19",
+      "inputSha256": "be5a7721a2031417fad6a6f65965ac1e268c0ae527594b89b07b555e6835ac19",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/markdown/front-matter-with-noformat-pragma.md",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-disabled-markdown-front-matter-wit-53341e0ee4ed",
+      "bytes": 84,
+      "sha256": "443c549e99955f28aad137d7f80a988d8b71f7a131ac362d466a0555dbd7ecee",
+      "inputSha256": "443c549e99955f28aad137d7f80a988d8b71f7a131ac362d466a0555dbd7ecee",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/markdown/front-matter-with-noprettier-pragma.md",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-disabled-markdown-front-matter-wit-1efe1aed5497",
+      "bytes": 86,
+      "sha256": "d53fdf5e41ffd769844369591851cd798f3ed03e0a4be0ffa7f612ca44a234b7",
+      "inputSha256": "d53fdf5e41ffd769844369591851cd798f3ed03e0a4be0ffa7f612ca44a234b7",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/markdown/with-noformat-pragma.md",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-disabled-markdown-with-noformat-pr-320ba5ebf385",
+      "bytes": 65,
+      "sha256": "c61e9132c37efce25fc1c518772632315ed253d673e3a4e04bf7a799372a5919",
+      "inputSha256": "c61e9132c37efce25fc1c518772632315ed253d673e3a4e04bf7a799372a5919",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/markdown/with-noprettier-pragma.md",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-disabled-markdown-with-noprettier--b2149f294052",
+      "bytes": 67,
+      "sha256": "bc5509e30752b28f7ff4f0d332bf5fb188c2c096395e86a3a6ae03c8113137c5",
+      "inputSha256": "bc5509e30752b28f7ff4f0d332bf5fb188c2c096395e86a3a6ae03c8113137c5",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/markdown/front-matter-with-noformat-pragma.md",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-markdown-front-matter-with-noforma-55e874547927",
+      "bytes": 73,
+      "sha256": "2eaae2f6108bb78e43f7fe642c3201555cd6ef45b0046d9bbd7f685d0328cca6",
+      "inputSha256": "2eaae2f6108bb78e43f7fe642c3201555cd6ef45b0046d9bbd7f685d0328cca6",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/markdown/front-matter-with-noprettier-pragma.md",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-markdown-front-matter-with-noprett-7801f6eb2ce5",
+      "bytes": 76,
+      "sha256": "b1809941da100332505efb98cf423878e8cdd2130832cfd68a59c40edc340dc8",
+      "inputSha256": "b1809941da100332505efb98cf423878e8cdd2130832cfd68a59c40edc340dc8",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/markdown/with-noformat-pragma.md",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-markdown-with-noformat-pragma-md-1c771a75d84d",
+      "bytes": 55,
+      "sha256": "dd037888d085288ccb11cf3a373899008216d6609b2621f6e1c348d809262c36",
+      "inputSha256": "dd037888d085288ccb11cf3a373899008216d6609b2621f6e1c348d809262c36",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/markdown/with-noprettier-pragma.md",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-markdown-with-noprettier-pragma-md-2e381f6b3aff",
+      "bytes": 57,
+      "sha256": "3e8cee1424a7312eb87be5d36eafcc3784bf9a1b8de08de1fdcc278ddb18cca3",
+      "inputSha256": "3e8cee1424a7312eb87be5d36eafcc3784bf9a1b8de08de1fdcc278ddb18cca3",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/markdown/without-pragma.md",
+      "fixture": "prettier-tests-format-misc-check-ignore-pragma-markdown-without-pragma-md-42c1cbc9522c",
+      "bytes": 28,
+      "sha256": "759ab8f70f429bd646df030e215172847df656317637cd205fc59e2cfcda1820",
+      "inputSha256": "759ab8f70f429bd646df030e215172847df656317637cd205fc59e2cfcda1820",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-markdown/front-matter-json.md",
+      "fixture": "prettier-tests-format-misc-embedded-language-formatting-in-markdown-front-matter--3f51073e3177",
+      "bytes": 106,
+      "sha256": "5c956adead8d60d2c089ea3148077571d89b1932341ac05cb4e0a3a2beb87514",
+      "inputSha256": "5c956adead8d60d2c089ea3148077571d89b1932341ac05cb4e0a3a2beb87514",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-markdown/front-matter-pandoc.md",
+      "fixture": "prettier-tests-format-misc-embedded-language-formatting-in-markdown-front-matter--8bfeaa1cde57",
+      "bytes": 55,
+      "sha256": "221b525b3dcba57b1f5e98c895f50edde379513747da88020a2fc83c65536a76",
+      "inputSha256": "221b525b3dcba57b1f5e98c895f50edde379513747da88020a2fc83c65536a76",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-markdown/issue-16342.md",
+      "fixture": "prettier-tests-format-misc-embedded-language-formatting-in-markdown-issue-16342-m-891b0bd6e184",
+      "bytes": 52,
+      "sha256": "92a52043860f122996e2a0f43fd4494ac77ad01f5232963440725a6da748c08c",
+      "inputSha256": "92a52043860f122996e2a0f43fd4494ac77ad01f5232963440725a6da748c08c",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-markdown/test.md",
+      "fixture": "prettier-tests-format-misc-embedded-language-formatting-in-markdown-test-md-ed58c5a0d9f0",
+      "bytes": 17,
+      "sha256": "87974774a7117531d92bbad2d3d73244f0f3b80ceb565fe1f30da67783966706",
+      "inputSha256": "87974774a7117531d92bbad2d3d73244f0f3b80ceb565fe1f30da67783966706",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/markdown/front-matter.md",
+      "fixture": "prettier-tests-format-misc-insert-pragma-markdown-front-matter-md-894c6377e2f8",
+      "bytes": 86,
+      "sha256": "02988ab1a58c0f0099724f7be70c3011fca0a4f984ece6b1786c3b4f7f89e71e",
+      "inputSha256": "02988ab1a58c0f0099724f7be70c3011fca0a4f984ece6b1786c3b4f7f89e71e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/markdown/simple.md",
+      "fixture": "prettier-tests-format-misc-insert-pragma-markdown-simple-md-d56d748f0495",
+      "bytes": 67,
+      "sha256": "5d65591a6830131da248c22f7585aecb43b30fd6c01a518ad4e58f641650e56e",
+      "inputSha256": "5d65591a6830131da248c22f7585aecb43b30fd6c01a518ad4e58f641650e56e",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/markdown/start-with-comment.md",
+      "fixture": "prettier-tests-format-misc-insert-pragma-markdown-start-with-comment-md-a1316ec022f9",
+      "bytes": 87,
+      "sha256": "e6cb66e66fc0a25d00664af3e2f91073e21c676682d4adbb6d7d3c14cd2bb037",
+      "inputSha256": "e6cb66e66fc0a25d00664af3e2f91073e21c676682d4adbb6d7d3c14cd2bb037",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/plugins/embed-async-printer/with-aync-printer-code-block.md",
+      "fixture": "prettier-tests-format-misc-plugins-embed-async-printer-with-aync-printer-code-blo-ab2bc51fb9d6",
+      "bytes": 202,
+      "sha256": "427aafd08c3f8a263dd15808de2b06b4e55fa0bfdc2c9dbabc6c64c52942a9f9",
+      "inputSha256": "427aafd08c3f8a263dd15808de2b06b4e55fa0bfdc2c9dbabc6c64c52942a9f9",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/markdown/empty-front-matter-with-pragma.md",
+      "fixture": "prettier-tests-format-misc-require-pragma-markdown-empty-front-matter-with-pragma-f4540491cb29",
+      "bytes": 74,
+      "sha256": "17c53df7a38f664adabb9b889656e3df8d8b2e218bc754c6062ea268b7e38dec",
+      "inputSha256": "17c53df7a38f664adabb9b889656e3df8d8b2e218bc754c6062ea268b7e38dec",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/markdown/empty-front-matter-without-pragma.md",
+      "fixture": "prettier-tests-format-misc-require-pragma-markdown-empty-front-matter-without-pra-a47156da2547",
+      "bytes": 48,
+      "sha256": "f50033be70c68c07c588ffcbc0e879fe692e73103d1fba3509e242614bfb2951",
+      "inputSha256": "f50033be70c68c07c588ffcbc0e879fe692e73103d1fba3509e242614bfb2951",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/markdown/front-matter-with-pragma.md",
+      "fixture": "prettier-tests-format-misc-require-pragma-markdown-front-matter-with-pragma-md-c7974d8c5d0d",
+      "bytes": 84,
+      "sha256": "0962423c3b65c74b5f6b49f92a4cafab3953b46d556009d391bc8d78f7c84829",
+      "inputSha256": "0962423c3b65c74b5f6b49f92a4cafab3953b46d556009d391bc8d78f7c84829",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/markdown/front-matter-without-pragma.md",
+      "fixture": "prettier-tests-format-misc-require-pragma-markdown-front-matter-without-pragma-md-2a8ef2353aee",
+      "bytes": 58,
+      "sha256": "19f1c035391b780f535a58a9a8c8d4c899566900a8a698c3eb1c682af4e70157",
+      "inputSha256": "19f1c035391b780f535a58a9a8c8d4c899566900a8a698c3eb1c682af4e70157",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/markdown/with-pragma-in-multiline.md",
+      "fixture": "prettier-tests-format-misc-require-pragma-markdown-with-pragma-in-multiline-md-07cba994fc62",
+      "bytes": 98,
+      "sha256": "1b17ad3fea39d512f0b53d0c796e338636b50cc27422fef4dd2f3c7ceeed4794",
+      "inputSha256": "1b17ad3fea39d512f0b53d0c796e338636b50cc27422fef4dd2f3c7ceeed4794",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/markdown/with-pragma.md",
+      "fixture": "prettier-tests-format-misc-require-pragma-markdown-with-pragma-md-36e29ca5d85c",
+      "bytes": 65,
+      "sha256": "da39fbbbc9ee2fedf23f8a01dabbdc7cb5ede8bf30cbccc1eef0acef4f992928",
+      "inputSha256": "da39fbbbc9ee2fedf23f8a01dabbdc7cb5ede8bf30cbccc1eef0acef4f992928",
+      "markers": []
+    },
+    {
+      "path": "tests/format/misc/require-pragma/markdown/without-pragma.md",
+      "fixture": "prettier-tests-format-misc-require-pragma-markdown-without-pragma-md-3bdc4b8a52c9",
+      "bytes": 39,
+      "sha256": "327dfc3a41e4ff888986c9499931a1efb2959c87748d804829db05c61a49489c",
+      "inputSha256": "327dfc3a41e4ff888986c9499931a1efb2959c87748d804829db05c61a49489c",
+      "markers": []
+    }
+  ],
+  "excluded": [
+    {
+      "path": "tests/format/misc/babel-redirect-to-babel-flow/filename.js.flow",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/graphql/with-noformat-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/graphql/with-noprettier-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/json5/with-noformat-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/json5/with-noprettier-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/mdx/with-noformat-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/mdx/with-noprettier-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/vue/with-noformat-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/vue/with-noprettier-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/yaml/with-noformat-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/yaml/with-noprettier-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/with-noformat-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/with-noprettier-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json/format-anyway.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/with-noformat-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/with-noprettier-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/with-noformat-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/with-noprettier-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/without-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/with-noformat-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/with-noprettier-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/with-noformat-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/with-noprettier-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/without-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-vue/in.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/mdx/import-export.mdx",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/mdx/jsx.mdx",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/graphql/with-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json/does-nothing.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json5/with-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/vue/with-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/json-unknown-extension/trailingComma.notjson",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.importmap",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.ts",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/plugins/async-printer/async-printer.txt",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/graphql/with-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json/format-anyway.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json5/with-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/mdx/with-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/mdx/without-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/vue/with-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    }
+  ]
+}

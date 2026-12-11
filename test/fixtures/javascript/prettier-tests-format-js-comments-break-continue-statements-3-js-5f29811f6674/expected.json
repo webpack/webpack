@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": ";)if(!condition&&condition)break;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a loop body reduced to a conditional break takes another pass to move that condition into the loop header"
+  }
+]

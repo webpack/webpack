@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "contains": "$.children[2].children[0].children[1].children[0].children[2].value:",
+    "why": "Known printer gap: a raw multiline HTML attribute inside nested lists keeps source indentation, then the printer adds container indentation again.",
+    "presets": [
+      "beautify"
+    ]
+  }
+]

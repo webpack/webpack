@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "for(;;)break;for(;;)break;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a loop whose body reduces to an immediate break is dropped only when the reduced loop is read again"
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "(class extends(b in c){});;);for(;;);for(var a in b in c);for(var a in",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a class expression in a folded for initializer keeps grouping that the final initializer context no longer needs"
+  },
+  {
+    "relation": "second pass",
+    "contains": "(class extends(b in c){});;);for(;;);for(var a in b in c);for(var a in",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a class expression in a folded for initializer retains grouping no longer required by that initializer until another pass"
+  }
+]
