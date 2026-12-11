@@ -101,6 +101,9 @@ const activeResources = () => {
 	const counts = new Map();
 	// Node.js 17 added it; older runtimes check nothing
 	if (typeof process.getActiveResourcesInfo !== "function") return counts;
+	// reading stdio opens it, as a pipe on CI, for good: count it from the
+	// baseline on, or the first case to read it (babel does) looks leaky
+	if (!process.stdout || !process.stderr) return counts;
 	for (const kind of process.getActiveResourcesInfo()) {
 		counts.set(kind, (counts.get(kind) || 0) + 1);
 	}
