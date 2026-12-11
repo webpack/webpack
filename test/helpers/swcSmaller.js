@@ -51,8 +51,6 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/no-ssr-custom-loading-7f61b2e27708ca1854e0/input.js",
 			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/ssr-994266264fb6ff57d32c/input.js",
 			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/ssr-true-6d4aa8fc503b9d073aef/input.js",
-			"swc minifier: fixture/projects/underscore/23/input.js",
-			"swc minifier: fixture/projects/underscore/9/input.js",
 			"swc minifier: full/size/39ee86af2a2157bccd42915ff69b6d3abff2b725/input.js",
 			"swc minifier: pass-1/joda/2/input.js",
 			"terser compress: block-scope/switch_block_scope_mangler",
@@ -301,7 +299,6 @@ const SWC_SMALLER_BY_REASON = [
 		"swc goes further than webpack on what swc's `fixture/next` tests cover",
 		[
 			"swc minifier: fixture/next/33265/static/chunks/d6e1aeb5-38a8d7ae57119c23/input.js",
-			"swc minifier: fixture/next/33265/static/chunks/pages/index-cb36c1bf7f830e3c/input.js",
 			"swc minifier: fixture/next/46887-2/input.js",
 			"swc minifier: fixture/next/54192/1/input.js",
 			"swc minifier: fixture/next/66378/input.js",
@@ -350,7 +347,6 @@ const SWC_SMALLER_BY_REASON = [
 	[
 		"swc goes further than webpack on what terser's `conditionals` tests cover",
 		[
-			"terser compress: conditionals/ifs_2",
 			"terser compress: conditionals/cond_4",
 			"terser compress: conditionals/cond_8",
 			"terser compress: conditionals/cond_8b",

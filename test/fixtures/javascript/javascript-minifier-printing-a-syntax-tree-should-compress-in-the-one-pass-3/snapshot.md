@@ -55,5 +55,5 @@ if(s){if(a){f()}else{if(b){g()}}}else{h()}
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":false}: code
 
 ```
-if(s){if(a)f();else if(b)g()}else h();
+s?a?f():b&&g():h();
 ```
