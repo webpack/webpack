@@ -98,5 +98,5 @@ var foo=1;var log=[];function bar(){log.push("bar")}function check(){log.push("c
 ## prints {"mode":"minify","compress":{"defaults":false,"conditionals":true},"mangle":false}: code
 
 ```
-var foo=1,log=[];function bar(){log.push("bar")}function check(){return log.push("check"),foo}foo&&bar(),foo&&bar(),foo||bar(),check(),console.log(log.join());
+var foo=1,log=[];function bar(){log.push("bar")}function check(){log.push("check");return foo}foo&&bar();foo&&bar();foo||bar();check();console.log(log.join());
 ```

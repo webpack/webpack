@@ -129,11 +129,11 @@ const id=x=>x;const inc=x=>x+1;console.log(id(inc(1)),id(inc)(2));let dec=x=>x-1
 ## prints {"mode":"minify","compress":{"defaults":false,"inline":true,"reduce_vars":true,"unused":true,"toplevel":true},"mangle":false}: code
 
 ```
-let inc=x=>x+1;console.log(2,3);let dec=x=>x-1,before=dec(5);dec=x=>x-2,console.log(before,dec(5));let log=[];console.log(inc((log.push(3),3)),log.length);
+let inc=x=>x+1;console.log(2,3);let dec=x=>x-1,before=dec(5);dec=x=>x-2;console.log(before,dec(5));let log=[];console.log(inc((log.push(3),3)),log.length);
 ```
 
 ## prints {"mode":"minify","compress":{"defaults":false,"inline":true,"reduce_vars":true,"unused":true,"toplevel":true},"mangle":true}: code
 
 ```
-let inc=o=>o+1;console.log(2,3);let dec=o=>o-1,before=dec(5);dec=o=>o-2,console.log(before,dec(5));let log=[];console.log(inc((log.push(3),3)),log.length);
+let inc=o=>o+1;console.log(2,3);let dec=o=>o-1,before=dec(5);dec=o=>o-2;console.log(before,dec(5));let log=[];console.log(inc((log.push(3),3)),log.length);
 ```
