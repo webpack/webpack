@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Report universal wasm loading in classic web workers.
+Report universal wasm loading that emits `import.meta` into a script.
