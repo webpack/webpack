@@ -189,9 +189,12 @@ fn static_not_mutable() {
     LIMITS.push(3);
 }
 
+fn consume_list(list: Vec<i32>) -> usize {
+    list.len()
+}
+
 fn static_moved() -> usize {
-    let limits = LIMITS;
-    limits.len()
+    consume_list(LIMITS)
 }
 
 struct Bundle {
