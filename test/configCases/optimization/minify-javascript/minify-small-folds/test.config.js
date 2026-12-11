@@ -24,9 +24,7 @@ module.exports = {
 		expect(code).toContain(
 			'var pattern=/a/,fn="function",object="object",runs=[track("made")]&&"runs",unset={size:1}.size'
 		);
-		expect(code).toContain(
-			"return[!0,!0,!0,delete(0,object.p),delete(flag?object.p:2)"
-		);
+		expect(code).toContain("return[!0,!0,!0,(object.p,!0),(flag&&object.p,!0)");
 		expect(code).toContain("var first,named,last,rest,key;return");
 		expect(code).not.toContain("unread");
 		expect(code).toContain(
