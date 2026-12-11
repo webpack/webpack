@@ -1016,6 +1016,27 @@ describe("WorkerPool", () => {
 			}
 		);
 
+		itWithResourceLimits(
+			"runs a loader out-of-memory call on the main thread in an isolated process",
+			() => {
+				const result = spawnSync(process.execPath, [OOM_RUNNER, "loader"], {
+					encoding: "utf8",
+					env: { ...process.env, NODE_OPTIONS: "" },
+					timeout: 60000
+				});
+				if (result.error !== undefined) throw result.error;
+				if (result.status !== 0) {
+					throw new Error(
+						`OOM loader runner exited with ${String(result.status)}:\n${result.stdout}\n${result.stderr}`
+					);
+				}
+				// The loader falls back to the main thread instead of rejecting, so a
+				// thread's limit cannot fail its module and poison the persistent cache.
+				expect(result.stdout).toMatch(/main thread/);
+				expect(result.stdout).toMatch(/"crashed":2/);
+			}
+		);
+
 		itWithResourceLimits("passes resource limits to each thread", async () => {
 			const pool = createThreadPool({
 				max: 1,
