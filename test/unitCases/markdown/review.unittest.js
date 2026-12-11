@@ -203,6 +203,36 @@ describe("Markdown review regressions", () => {
 		]);
 	});
 
+	it.each([
+		[0, 0, 1, 1, parser.TokenType.strong],
+		[0, 0, 2, 2, parser.TokenType.emphasis],
+		[0, 1, 2, 1, parser.TokenType.emphasis],
+		[1, 0, 1, 1, parser.TokenType.strong],
+		[1, 0, 2, 2, parser.TokenType.emphasis],
+		[1, 1, 2, 1, parser.TokenType.emphasis]
+	])(
+		"retries narrower delimiter runs %#",
+		(segment, openerCut, closerCut, expectedStart, type) => {
+			const triple = fixture("markdown", "review-tokenizer-triples")
+				.trimEnd()
+				.split(" and ")[segment];
+			const source = triple.slice(openerCut, triple.length - closerCut);
+			/** @type {number[][]} */
+			const spans = [];
+			parser.tokenize(source, 0, {
+				enter: (_input, token, start, end) => {
+					if (
+						token === parser.TokenType.strong ||
+						token === parser.TokenType.emphasis
+					) {
+						spans.push([token, start, end]);
+					}
+				}
+			});
+			expect(spans).toEqual([[type, expectedStart, source.length]]);
+		}
+	);
+
 	it("leaves underscores inside words literal at position zero", () => {
 		let emphasis = 0;
 		parser.tokenize(
@@ -231,6 +261,7 @@ describe("Markdown review regressions", () => {
 		if (counter === null) return;
 		try {
 			jest.isolateModules(() => {
+				/** @type {typeof parser} */
 				const syntax = require("webpack").markdown.syntax.parser;
 				syntax.parseMarkdown(build(), 0, { dialect: "gfm" });
 				const reports = scalingRelation(
@@ -246,6 +277,70 @@ describe("Markdown review regressions", () => {
 								);
 							} else {
 								expect(syntax.A.type(first)).toBe(syntax.NodeType.Emphasis);
+							}
+						}),
+					64
+				);
+				expect(reports).toEqual([]);
+			});
+		} finally {
+			counter.stop();
+		}
+	});
+
+	it.each([
+		["review-unmatched-delimiters", "parse"],
+		["review-unmatched-delimiters", "tokenize"],
+		["review-unclosed-delimiter-stack", "parse"],
+		["review-unclosed-delimiter-stack", "tokenize"],
+		["review-invalid-underscore-stack", "parse"],
+		["review-invalid-underscore-stack", "tokenize"],
+		["review-wider-delimiter-runs", "parse"],
+		["review-wider-delimiter-runs", "tokenize"]
+	])("scales failed delimiter searches for %s with %s", (name, mode) => {
+		const entry = fixtures("markdown").find((one) => one.name === name);
+		if (entry === undefined || entry.sized === undefined)
+			throw new Error("Missing sized fixture");
+		const build = entry.sized;
+		const counter = blockCounter(path.resolve(__dirname, "../../../lib"));
+		if (counter === null) return;
+		try {
+			jest.isolateModules(() => {
+				/** @type {typeof parser} */
+				const syntax = require("webpack").markdown.syntax.parser;
+				syntax.parseMarkdown(build());
+				syntax.tokenize(build(), 0);
+				const reports = scalingRelation(
+					(size) =>
+						counter.count(() => {
+							if (mode === "parse") {
+								const root = syntax.parseMarkdown(build(size));
+								expect(syntax.A.fieldCount(syntax.Field.children, root)).toBe(
+									name === "review-wider-delimiter-runs" ? 6 : 1
+								);
+								const paragraph = syntax.A.child(0, root);
+								const count = syntax.A.fieldCount(
+									syntax.Field.children,
+									paragraph
+								);
+								expect(count).toBe(
+									name === "review-unclosed-delimiter-stack" ? 2 : 1
+								);
+							} else {
+								let formatting = 0;
+								syntax.tokenize(build(size), 0, {
+									enter: (_input, type) => {
+										if (
+											type === syntax.TokenType.emphasis ||
+											type === syntax.TokenType.strong
+										) {
+											formatting++;
+										}
+									}
+								});
+								expect(formatting).toBe(
+									name === "review-unclosed-delimiter-stack" ? 1 : 0
+								);
 							}
 						}),
 					64
