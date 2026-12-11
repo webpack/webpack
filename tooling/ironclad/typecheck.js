@@ -599,6 +599,20 @@ const recordShape = (type) =>
 
 /**
  * @param {string} type a type
+ * @returns {boolean} whether it is a tuple, `[A, B]`: one pair of brackets holds all of it
+ */
+const isTuple = (type) => {
+	let depth = 0;
+	for (let i = 0; i < type.length - 1; i++) {
+		if (type[i] === "[") depth++;
+		else if (type[i] === "]") depth--;
+		if (depth === 0) return false;
+	}
+	return depth === 1 && type.endsWith("]");
+};
+
+/**
+ * @param {string} type a type
  * @returns {boolean} whether one pair of parentheses holds all of it
  */
 const wrapped = (type) => {
@@ -1400,9 +1414,17 @@ const checkNumbers = (code, filename, facts) => {
 		// `Iterable<T>` is read as the array a caller passes.
 		const list =
 			/^(?:Array|Iterable)<(.+)>$/.exec(trimmed) || /^(.+)\[\]$/.exec(trimmed);
-		if (list !== null) {
+		if (list !== null && !isTuple(trimmed)) {
 			const element = typeIn(list[1]);
 			return element === null ? null : `Array<${element}>`;
+		}
+		// `[A, B]`: a tuple, a record of fields `0`, `1`, … as Rust's `(A, B)`.
+		if (isTuple(trimmed)) {
+			const parts = recordMembers(trimmed.slice(1, -1)).map(typeIn);
+			if (parts.includes(null)) return null;
+			return addRecord(
+				parts.map((type, i) => [String(i), /** @type {string} */ (type)])
+			);
 		}
 		const value = valueType(written, filename);
 		if (value !== null || resolving.has(trimmed)) return value;
@@ -2068,7 +2090,7 @@ const checkNumbers = (code, filename, facts) => {
 				if (facts) facts.types.set(rangeKey(site, node), target);
 				return;
 			}
-			if (target === null || target === "void" || value.type === null) return;
+			if (target === null || target === "void") return;
 			const thawed = frozen.get(node);
 			if (thawed !== undefined) {
 				store(target, value, thawed);
@@ -2112,12 +2134,32 @@ const checkNumbers = (code, filename, facts) => {
 				return;
 			}
 			const items = arrayItems.get(node);
+			// An array literal of a tuple's items, each its field's type.
+			if (
+				items !== undefined &&
+				record !== undefined &&
+				value.type !== target
+			) {
+				if (items.length !== record.size) {
+					report(
+						"mismatched-types",
+						site.start(node),
+						`expected \`${recordShape(target)}\`, found ${items.length} items`
+					);
+				}
+				for (const [i, [item, typed]] of items.entries()) {
+					store(record.get(String(i)) || null, typed, item);
+				}
+				if (facts) facts.types.set(rangeKey(site, node), target);
+				return;
+			}
 			const element = listElement(target);
 			if (items !== undefined && element !== null && value.type !== target) {
 				for (const [item, typed] of items) store(element, typed, item);
 				if (facts) facts.types.set(rangeKey(site, node), target);
 				return;
 			}
+			if (value.type === null) return;
 			// A value goes where it may be `undefined`, as `Some(value)` does; one
 			// that may be `undefined` goes where it may not as what it holds, as `unwrap`.
 			const base = optionalBase(target);
@@ -2631,7 +2673,27 @@ const checkNumbers = (code, filename, facts) => {
 		const typeOf = (node) => {
 			const value = typeOfNode(node);
 			if (facts) facts.types.set(rangeKey(site, node), value.type);
-			return value;
+			// A literal cast, `/** @type {T} */ ([…])`, is shaped as a `T`.
+			const cast =
+				site.type(node) === NodeType.ArrayExpression ||
+				site.type(node) === NodeType.ObjectExpression
+					? castOf(node)
+					: null;
+			if (cast === null) return value;
+			store(cast, value, node);
+			if (facts) facts.types.set(rangeKey(site, node), cast);
+			return of(cast);
+		};
+
+		/**
+		 * @param {number} node an expression
+		 * @returns {string | null} the type a JSDoc cast right before its parentheses gives it
+		 */
+		const castOf = (node) => {
+			const open = code.slice(0, site.start(node)).trimEnd();
+			if (!open.endsWith("(")) return null;
+			const doc = docBefore(code, comments, open.length - 1);
+			return doc === "" ? null : typeIn(types.tagType(doc, "type"));
 		};
 
 		/**
@@ -2846,6 +2908,15 @@ const checkNumbers = (code, filename, facts) => {
 						return of(`${entry.value} | undefined`);
 					}
 					const fields = classes.get(/** @type {string} */ (array));
+					// A tuple's item, `pair[0]`: the field of that index.
+					if (
+						fields !== undefined &&
+						site.flag(Flag.computed, node) &&
+						site.type(property) === NodeType.Literal
+					) {
+						const field = fields.get(String(site.value(property)));
+						return field === undefined ? UNKNOWN : of(field);
+					}
 					if (fields !== undefined && !site.flag(Flag.computed, node)) {
 						const name = site.name(property);
 						const field = fields.get(name);
@@ -2894,6 +2965,10 @@ const checkNumbers = (code, filename, facts) => {
 									? of(listElement(spread) || setElement(spread))
 									: typeOf(item);
 						items.push([item, typed]);
+					}
+					// Kept before the items meet: a tuple's take each its own type.
+					arrayItems.set(node, items);
+					for (const [item, typed] of items) {
 						element =
 							element === null ||
 							element.type === typed.type ||
@@ -2905,7 +2980,6 @@ const checkNumbers = (code, filename, facts) => {
 								: UNKNOWN;
 						if (element.type === null) return UNKNOWN;
 					}
-					arrayItems.set(node, items);
 					return element === null ? UNKNOWN : of(`Array<${element.type}>`);
 				}
 				case NodeType.ObjectExpression: {
@@ -3348,11 +3422,23 @@ const checkNumbers = (code, filename, facts) => {
 					} else if (id !== 0) {
 						names.push(id);
 					}
-					// One name takes the one item type; `[key, value]` takes a map's pair.
+					// One name takes the one item type; `[key, value]` takes a map's pair
+					// or a tuple's fields.
+					const tuple =
+						items !== null && items.length === 1 && names.length > 1
+							? classes.get(items[0])
+							: undefined;
+					const parts =
+						tuple === undefined
+							? items
+							: names.map((_, i) => {
+									const field = tuple.get(String(i));
+									return field === undefined ? null : field;
+								});
 					for (const [i, name] of names.entries()) {
 						if (name === 0 || site.type(name) !== NodeType.Identifier) continue;
 						const type =
-							items !== null && items.length === names.length ? items[i] : null;
+							parts !== null && parts.length === names.length ? parts[i] : null;
 						scopes[scopes.length - 1].set(site.name(name), type);
 						if (facts) facts.types.set(rangeKey(site, name), type);
 					}
