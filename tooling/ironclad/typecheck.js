@@ -1816,6 +1816,10 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const of = (type) => ({ type, literal: null, float: false });
 
+		// Each array literal's items, typed, so one takes the items' type it is stored as.
+		/** @type {Map<number, [number, Typed][]>} */
+		const arrayItems = new Map();
+
 		/**
 		 * @param {string | null} target the type a value is stored as
 		 * @param {Typed} value the value
@@ -1823,6 +1827,13 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const store = (target, value, node) => {
 			if (target === null || target === "void" || value.type === null) return;
+			const items = arrayItems.get(node);
+			const element = listElement(target);
+			if (items !== undefined && element !== null && value.type !== target) {
+				for (const [item, typed] of items) store(element, typed, item);
+				if (facts) facts.types.set(rangeKey(site, node), target);
+				return;
+			}
 			// A value goes where it may be `undefined`, as `Some(value)` does; one
 			// that may be `undefined` goes where it may not as what it holds, as `unwrap`.
 			const base = optionalBase(target);
@@ -2549,19 +2560,30 @@ const checkNumbers = (code, filename, facts) => {
 					return of(parent === undefined ? null : parent);
 				}
 				case NodeType.ArrayExpression: {
-					// Without a declared type, the items' one type, as `vec![…]` infers it.
+					// Without a declared type, the items' one type, as `vec![…]` infers it;
+					// numbers of different kinds meet as doubles.
 					const count = site.fieldCount(Field.elements, node);
-					/** @type {string | null} */
+					/** @type {[number, Typed][]} */
+					const items = [];
+					/** @type {Typed | null} */
 					let element = null;
 					for (let i = 0; i < count; i++) {
 						const item = site.field(i, Field.elements, node);
-						const type = item === 0 ? null : typeOf(item).type;
-						if (type === null || (element !== null && element !== type)) {
-							return UNKNOWN;
-						}
-						element = type;
+						const typed = item === 0 ? UNKNOWN : typeOf(item);
+						items.push([item, typed]);
+						element =
+							element === null ||
+							element.type === typed.type ||
+							(DOUBLES.has(/** @type {string} */ (element.type)) &&
+								DOUBLES.has(/** @type {string} */ (typed.type)))
+								? element === null
+									? typed
+									: unify(element, typed, item)
+								: UNKNOWN;
+						if (element.type === null) return UNKNOWN;
 					}
-					return element === null ? UNKNOWN : of(`Array<${element}>`);
+					arrayItems.set(node, items);
+					return element === null ? UNKNOWN : of(`Array<${element.type}>`);
 				}
 				case NodeType.ConditionalExpression:
 					condition(site.field(0, Field.test, node));

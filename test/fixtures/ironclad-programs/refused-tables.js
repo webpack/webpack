@@ -59,4 +59,42 @@ function temporary() {
 	return made().has(1);
 }
 
-module.exports = { WORDS, leftOut, noKey, notPair, otherItems, PAIRS, temporary };
+/**
+ * @param {i32} key a key
+ * @returns {i32} a value a map lends, read after the map changed
+ */
+function changedWhileLent(key) {
+	/** @mut @type {Map<i32, i32[]>} */
+	const lists = new Map();
+	const list = lists.get(key);
+	lists.set(key, [1]);
+	return list === undefined ? 0 : list[0];
+}
+
+/**
+ * @param {i32} key a key
+ * @returns {i32} a value a map lends, read again after a loop changes the map
+ */
+function changedInLoop(key) {
+	/** @mut @type {Map<i32, i32[]>} */
+	const lists = new Map();
+	const list = lists.get(key);
+	let total = 0;
+	for (let i = 0; i < 2; i++) {
+		if (list !== undefined) total += list.length;
+		lists.clear();
+	}
+	return total;
+}
+
+module.exports = {
+	WORDS,
+	changedInLoop,
+	changedWhileLent,
+	leftOut,
+	noKey,
+	notPair,
+	otherItems,
+	PAIRS,
+	temporary
+};

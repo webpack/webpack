@@ -1285,7 +1285,9 @@ describe("ironclad/compiled programs", () => {
 				"refused-tables.js:25:2: CallExpression is not supported yet",
 				"refused-tables.js:35:16: NewExpression is not supported yet",
 				"refused-tables.js:44:26: ArrayExpression is not supported yet",
-				"refused-tables.js:59:9: a borrowed array or object needs a binding: a temporary waits for drops"
+				"refused-tables.js:59:9: a borrowed array or object needs a binding: a temporary waits for drops",
+				"refused-tables.js:70:2: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable",
+				"refused-tables.js:85:3: error[E0502]: cannot borrow `lists` as mutable because it is also borrowed as immutable"
 			].join("\n")
 		);
 	});
@@ -2093,7 +2095,9 @@ describe("ironclad/compiled programs", () => {
 					[1, "abc"],
 					[1.5, "abc"]
 				]),
-				...callsOf("narrowedFloat", [[2]])
+				...callsOf("narrowedFloat", [[2]]),
+				...callsOf("listed", [[3], [-1]]),
+				...callsOf("pastRange", [[3], [255]])
 			])
 		).toEqual([
 			"narrowed(1.5, 'abc'): JavaScript 101, compiled threw 'unreachable'"
@@ -2217,6 +2221,11 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("chunk", [[0], [7], [30]]),
 				...callsOf("kind", [["if"], ["enum"], ["x"], [""]]),
 				...callsOf("nested", [[2], [3], [10]]),
+				...callsOf("lent", [
+					[4, 1],
+					[4, 7],
+					[0, 0]
+				]),
 				...callsOf("modifier", [
 					["public"],
 					["static"],
@@ -3061,6 +3070,9 @@ describe("ironclad/numbers", () => {
 					"	const word = text.slice(0, text.indexOf(' ', 1)) + '!';",
 					"	if (word) return word.charCodeAt(1.5);",
 					"	return word.length + text.unknown() + (text + 1).length;",
+					"	[text, 1];",
+					"	[1, text];",
+					"	[, 1];",
 					"}"
 				].join("\n")
 			)

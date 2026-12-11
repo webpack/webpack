@@ -3,7 +3,7 @@
 // Integers and doubles meeting as JavaScript's numbers do, and a double
 // stored where an integer goes, checked when it runs.
 
-/** @import { f32, f64, i32, u32 } from "../../../tooling/ironclad/numbers" */
+/** @import { f32, f64, i32, u8, u32 } from "../../../tooling/ironclad/numbers" */
 
 /**
  * @param {i32} count an integer
@@ -41,4 +41,35 @@ function narrowedFloat(small) {
 	return whole + 1;
 }
 
-module.exports = { mixed, narrowed, narrowedFloat };
+/**
+ * @param {i32} count an integer
+ * @returns {f64} a sum over lists of doubles written with integers
+ */
+function listed(count) {
+	/** @type {number[]} */
+	const values = [count, 1, count * 2];
+	/**
+	 * @type {Map<string, number[]>}
+	 * @mut
+	 */
+	const held = new Map();
+	held.set("a", [count, count + 1]);
+	const together = [count, 0.25];
+	let total = together[0] + together[1];
+	for (const value of values) total += value;
+	const kept = held.get("a");
+	if (kept !== undefined) total += kept[1];
+	return total;
+}
+
+/**
+ * @param {u8} small a byte
+ * @returns {f64} it with literals past its range: an integer, then a fraction
+ */
+function pastRange(small) {
+	/** @type {i32} */
+	const wider = small + 300;
+	return wider + small * 0.5;
+}
+
+module.exports = { listed, mixed, narrowed, narrowedFloat, pastRange };
