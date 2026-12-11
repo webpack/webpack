@@ -1515,7 +1515,7 @@ const compile = async (
 		/** @type {Map<string, string>} */
 		const filePrefixes = new Map();
 		// Each program file's prefix and module-level constants, by path, for the files importing them.
-		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, enums: Set<string> }>} */
+		/** @type {Map<string, { prefix: string, globals: Map<string, string>, values: Map<string, number | bigint>, texts: Map<string, string>, enums: Set<string>, unreadable: Map<string, string> }>} */
 		const fileGlobals = new Map();
 
 		/**
@@ -1865,6 +1865,12 @@ const compile = async (
 			// Each module-level constant's value, by name, for `case` tests.
 			/** @type {Map<string, number | bigint>} */
 			const globalValues = new Map();
+			// Each module-level string constant's text, by name.
+			/** @type {Map<string, string>} */
+			const textValues = new Map();
+			// Why each module-level constant was refused, raised only where it is read.
+			/** @type {Map<string, string>} */
+			const unreadable = new Map();
 			// Each constant another program file declares, by its name here: its global there.
 			/** @type {Map<string, string>} */
 			const foreignGlobals = new Map();
@@ -1914,7 +1920,11 @@ const compile = async (
 						foreignGlobals.set(here, theirs.prefix + name);
 						const value = theirs.values.get(name);
 						if (value !== undefined) globalValues.set(here, value);
+						const text = theirs.texts.get(name);
+						if (text !== undefined) textValues.set(here, text);
 					}
+					const why = theirs.unreadable.get(origin.name);
+					if (why !== undefined) unreadable.set(local, why);
 					if (theirs.enums.has(origin.name)) enums.add(local);
 				}
 			};
@@ -2066,6 +2076,27 @@ const compile = async (
 						);
 						continue;
 					}
+					const text =
+						site.type(init) === NodeType.Literal
+							? site.value(init)
+							: site.type(init) === NodeType.Identifier
+								? textValues.get(site.name(init))
+								: undefined;
+					// A string constant: its literal's address, laid out with the others.
+					if (
+						typeof text === "string" &&
+						(type === undefined || type === null || type === "string")
+					) {
+						textValues.set(site.name(id), text);
+						globals.set(site.name(id), "string");
+						module.addGlobal(
+							prefix + site.name(id),
+							binaryen.i32,
+							false,
+							module.i32.const(literalAddress(text))
+						);
+						continue;
+					}
 					if (type === "RegExp") {
 						addRegExp(
 							site.name(id),
@@ -2079,10 +2110,13 @@ const compile = async (
 							? null
 							: foldConstant(site, init, type);
 					if (type === undefined || type === null || number === null) {
-						throw new Refusal(
-							"a module-level constant needs a number type and a value computed from literals and constants",
-							site.start(declarator)
-						);
+						const why =
+							"a module-level constant needs a number type and a value computed from literals and constants";
+						if (site.type(id) !== NodeType.Identifier) {
+							throw new Refusal(why, site.start(declarator));
+						}
+						unreadable.set(site.name(id), why);
+						continue;
 					}
 					addConstant(site.name(id), type, number);
 				}
@@ -2679,6 +2713,10 @@ const compile = async (
 							name,
 							start: -1
 						};
+					}
+					const why = unreadable.get(name);
+					if (why !== undefined) {
+						throw new Refusal(`\`${name}\`: ${why}`, site.start(node));
 					}
 					throw new Refusal(
 						`\`${name}\` is not a local of a number type`,
@@ -9238,7 +9276,9 @@ const compile = async (
 				prefix,
 				globals,
 				values: globalValues,
-				enums
+				texts: textValues,
+				enums,
+				unreadable
 			});
 			return exports;
 		};
