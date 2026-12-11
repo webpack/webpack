@@ -23,6 +23,7 @@ const { constantRegExps, regexpProgram } = require("./regexp-program");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ARRAY_ELEMENTS,
+	CALLBACK_METHODS,
 	CLOSURE,
 	MATCH,
 	MODULE_EXPORT,
@@ -4155,6 +4156,22 @@ const compile = async (
 					const property = site.name(site.field(0, Field.property, callee));
 					const receiver = facts.types.get(rangeKey(site, object));
 					const listed = receiver === undefined ? null : listElement(receiver);
+					const callback = count === 1 ? args[0] : 0;
+					if (
+						listed !== null &&
+						CALLBACK_METHODS.has(property) &&
+						(site.type(callback) === NodeType.ArrowFunctionExpression ||
+							site.type(callback) === NodeType.FunctionExpression)
+					) {
+						return lowerArrayCallback(
+							node,
+							object,
+							/** @type {string} */ (receiver),
+							listed,
+							property,
+							callback
+						);
+					}
 					if (listed !== null && (property === "push" || property === "pop")) {
 						usesLists = true;
 						const array = addLocal(binaryen.i32);
@@ -6029,8 +6046,9 @@ const compile = async (
 				/**
 				 * Lifts a closure the function defines to a function of its own,
 				 * which gets the frame; each variable it names declared here gets a slot there.
-				 * @param {number} id its binding
+				 * @param {number} id its binding, `0` for a callback written in place
 				 * @param {number} fn the function
+				 * @returns {LiftedClosure} the closure
 				 */
 				const lowerClosure = (id, fn) => {
 					if (frameIndex === -1) frameIndex = addLocal(binaryen.i32);
@@ -6054,26 +6072,28 @@ const compile = async (
 					const key = `${CLOSURE}${rangeKey(site, fn)}`;
 					/** @type {LiftedClosure} */
 					const lifted = {
-						name: `${name}~${site.name(id)}@${site.start(fn)}`,
+						name: `${name}~${id === 0 ? "callback" : site.name(id)}@${site.start(fn)}`,
 						signature: /** @type {Signature} */ (facts.signatures.get(key)),
 						level,
 						reads
 					};
-					/** @type {Binding} */
-					const binding = {
-						index: -1,
-						type: key,
-						global: null,
-						owned: false,
-						mode: "value",
-						mutable: false,
-						name: site.name(id),
-						start: site.start(id),
-						closure: lifted
-					};
-					scopes[scopes.length - 1].set(site.name(id), binding);
-					// It may call itself.
-					captures.set(site.name(id), binding);
+					if (id !== 0) {
+						/** @type {Binding} */
+						const binding = {
+							index: -1,
+							type: key,
+							global: null,
+							owned: false,
+							mode: "value",
+							mutable: false,
+							name: site.name(id),
+							start: site.start(id),
+							closure: lifted
+						};
+						scopes[scopes.length - 1].set(site.name(id), binding);
+						// It may call itself.
+						captures.set(site.name(id), binding);
+					}
 					lowerFunction(site, fn, lifted.name, functions, thisType, {
 						key,
 						lifted,
@@ -6081,6 +6101,7 @@ const compile = async (
 						captures,
 						mutatesThis
 					});
+					return lifted;
 				};
 
 				/**
@@ -6098,6 +6119,41 @@ const compile = async (
 					if (!passes(args.length, calledSignature)) {
 						throw arityError(named.name, calledSignature, node);
 					}
+					/** @type {ExpressionRef[]} */
+					const code = [];
+					/** @type {ExpressionRef[]} */
+					const values = [];
+					// The arguments first: they may write what is spilled.
+					for (const [i, value] of argumentsOf(
+						args,
+						calledSignature,
+						[]
+					).entries()) {
+						const wasm = wasmType(
+							/** @type {string} */ (calledSignature.parameters[i]),
+							binaryen
+						);
+						const argument = addLocal(wasm);
+						code.push(module.local.set(argument, value));
+						values.push(module.local.get(argument, wasm));
+					}
+					const call = callClosure(called, values, node);
+					code.push(call.expression);
+					return {
+						expression: module.block(null, code, wasmType(call.type, binaryen)),
+						type: call.type,
+						fresh: call.type === "string"
+					};
+				};
+
+				/**
+				 * @param {LiftedClosure} called a closure
+				 * @param {ExpressionRef[]} values its arguments, read once spilled
+				 * @param {number} node where it is called
+				 * @returns {Lowered} the call, the slotted variables spilled around it
+				 */
+				const callClosure = (called, values, node) => {
+					const { signature: calledSignature } = called;
 					for (const read of called.reads) {
 						if (closure !== null) closure.lifted.reads.add(read);
 						const home = /** @type {Home} */ (tree.homes.get(read));
@@ -6115,21 +6171,7 @@ const compile = async (
 					/** @type {ExpressionRef[]} */
 					const passed =
 						thisType === null ? [] : [module.local.get(0, binaryen.i32)];
-					passed.push(framePointer(called.level));
-					// The arguments first: they may write what is spilled.
-					for (const [i, value] of argumentsOf(
-						args,
-						calledSignature,
-						[]
-					).entries()) {
-						const wasm = wasmType(
-							/** @type {string} */ (calledSignature.parameters[i]),
-							binaryen
-						);
-						const argument = addLocal(wasm);
-						code.push(module.local.set(argument, value));
-						passed.push(module.local.get(argument, wasm));
-					}
+					passed.push(framePointer(called.level), ...values);
 					/** @type {Binding[]} */
 					const spilled = [];
 					for (const scope of scopes) {
@@ -6159,6 +6201,241 @@ const compile = async (
 						expression: module.block(null, code, wasm),
 						type: returnType,
 						fresh: returnType === "string"
+					};
+				};
+
+				/**
+				 * An array's method taking a callback written in place: the callback
+				 * lifted as a closure, called by a loop over the items.
+				 * @param {number} node the call
+				 * @param {number} object the array
+				 * @param {string} type its type
+				 * @param {string} listed its item type
+				 * @param {string} property the method
+				 * @param {number} fn the callback
+				 * @returns {Lowered} the call
+				 */
+				const lowerArrayCallback = (
+					node,
+					object,
+					type,
+					listed,
+					property,
+					fn
+				) => {
+					usesLists = true;
+					const sorting = property === "sort";
+					if (property === "filter" && isOwned(listed)) {
+						throw new Refusal(
+							"`filter` over arrays or instances would own each kept one twice",
+							site.start(node)
+						);
+					}
+					const items = addLocal(binaryen.i32);
+					const index = addLocal(binaryen.i32);
+					const get = (/** @type {number} */ local) =>
+						module.local.get(local, binaryen.i32);
+					/** @type {ExpressionRef[]} */
+					const code = [
+						module.local.set(
+							items,
+							lendValue(object, type, sorting ? "borrowMut" : "borrow", [])
+						)
+					];
+					const lifted = lowerClosure(0, fn);
+					const { parameters } = lifted.signature;
+					const returnType = /** @type {string} */ (lifted.signature.returns);
+					const slot = (/** @type {ExpressionRef} */ at) =>
+						module.call(
+							`${ARRAYS_PREFIX}arraySlot`,
+							[get(items), at],
+							binaryen.i32
+						);
+					const length = () =>
+						module.call(
+							`${ARRAYS_PREFIX}arrayLength`,
+							[get(items)],
+							binaryen.i32
+						);
+					/**
+					 * @param {ExpressionRef[]} given what the callback may take, in order
+					 * @returns {ExpressionRef} the call, given what it declares
+					 */
+					const call = (given) =>
+						callClosure(lifted, given.slice(0, parameters.length), node)
+							.expression;
+					/**
+					 * @param {ExpressionRef} value what a comparator returned
+					 * @returns {ExpressionRef} whether it is above zero
+					 */
+					const above = (value) =>
+						lowerBinary(
+							">",
+							{ type: returnType, literal: false, emit: () => value },
+							{
+								type: returnType,
+								literal: true,
+								emit: (/** @type {string} */ as) => constant(as, 0)
+							},
+							node
+						).expression;
+					const label = `#each${site.start(node)}`;
+					const done = `${label}.done`;
+					/**
+					 * @param {number} counter the local counting up
+					 * @param {ExpressionRef} from where it starts
+					 * @param {ExpressionRef[]} body each turn, which may leave by `done`
+					 * @returns {ExpressionRef} the loop
+					 */
+					const each = (counter, from, body) =>
+						module.block(done, [
+							module.local.set(counter, from),
+							module.loop(
+								label,
+								module.block(null, [
+									module.br(done, module.i32.ge_s(get(counter), length())),
+									...body,
+									module.local.set(
+										counter,
+										module.i32.add(get(counter), module.i32.const(1))
+									),
+									module.br(label)
+								])
+							)
+						]);
+					const item = () => loadAt(listed, slot(get(index)));
+					if (sorting) {
+						// Insertion sort: stable, as `Array.prototype.sort` is.
+						const wasm = wasmType(listed, binaryen);
+						const held = addLocal(wasm);
+						const back = addLocal(binaryen.i32);
+						const shift = `${label}.shift`;
+						const shifted = `${shift}.done`;
+						const before = () =>
+							loadAt(
+								listed,
+								slot(module.i32.sub(get(back), module.i32.const(1)))
+							);
+						code.push(
+							each(index, module.i32.const(1), [
+								module.local.set(held, item()),
+								module.local.set(back, get(index)),
+								module.block(shifted, [
+									module.loop(
+										shift,
+										module.block(null, [
+											module.br(shifted, module.i32.eqz(get(back))),
+											module.br(
+												shifted,
+												module.i32.eqz(
+													above(call([before(), module.local.get(held, wasm)]))
+												)
+											),
+											storeAt(listed, slot(get(back)), before()),
+											module.local.set(
+												back,
+												module.i32.sub(get(back), module.i32.const(1))
+											),
+											module.br(shift)
+										])
+									)
+								]),
+								storeAt(listed, slot(get(back)), module.local.get(held, wasm))
+							])
+						);
+						return { expression: module.block(null, code), type: "void" };
+					}
+					const given = [item(), get(index)];
+					if (property === "forEach") {
+						const result = call(given);
+						code.push(
+							each(index, module.i32.const(0), [
+								returnType === "void" ? result : module.drop(result)
+							])
+						);
+						return { expression: module.block(null, code), type: "void" };
+					}
+					if (property === "map" || property === "filter") {
+						const element = property === "map" ? returnType : listed;
+						const made = addLocal(binaryen.i32);
+						code.push(
+							module.local.set(
+								made,
+								module.call(
+									`${ARRAYS_PREFIX}arrayNew`,
+									[module.i32.const(slotOf(element))],
+									binaryen.i32
+								)
+							)
+						);
+						const wasm = wasmType(element, binaryen);
+						const value = addLocal(wasm);
+						const push = () =>
+							storeAt(
+								element,
+								module.call(
+									`${ARRAYS_PREFIX}arrayPush`,
+									[get(made)],
+									binaryen.i32
+								),
+								module.local.get(value, wasm)
+							);
+						code.push(
+							each(
+								index,
+								module.i32.const(0),
+								property === "map"
+									? [module.local.set(value, call(given)), push()]
+									: [
+											module.if(
+												call(given),
+												module.block(null, [
+													module.local.set(value, item()),
+													// The kept string is held by both arrays.
+													...(listed === "string"
+														? [
+																stringCall("stringRetain", [
+																	module.local.get(value, wasm)
+																])
+															]
+														: []),
+													push()
+												])
+											)
+										]
+							),
+							get(made)
+						);
+						return {
+							expression: module.block(null, code, binaryen.i32),
+							type: `Array<${element}>`
+						};
+					}
+					// `some`, `every` and `findIndex` stop at the first answer.
+					const answer = addLocal(binaryen.i32);
+					const found =
+						property === "findIndex"
+							? get(index)
+							: module.i32.const(property === "some" ? 1 : 0);
+					const otherwise =
+						property === "findIndex" ? -1 : property === "every" ? 1 : 0;
+					const test = call(given);
+					code.push(
+						module.local.set(answer, module.i32.const(otherwise)),
+						each(index, module.i32.const(0), [
+							module.if(
+								property === "every" ? module.i32.eqz(test) : test,
+								module.block(null, [
+									module.local.set(answer, found),
+									module.br(done)
+								])
+							)
+						]),
+						get(answer)
+					);
+					return {
+						expression: module.block(null, code, binaryen.i32),
+						type: property === "findIndex" ? "i32" : "bool"
 					};
 				};
 
@@ -6305,6 +6582,8 @@ const compile = async (
 						}
 						case NodeType.ExpressionStatement:
 							lowerEffect(site.field(0, Field.expression, node));
+							// A loop's or branch's one statement releases its temporaries each turn.
+							flushTemps();
 							break;
 						case NodeType.ReturnStatement:
 							lowerReturn(site.field(0, Field.argument, node));
