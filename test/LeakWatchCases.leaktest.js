@@ -7,13 +7,22 @@ const path = require("path");
 const rimraf = require("rimraf");
 const copyDiff = require("./helpers/copyDiff");
 const currentWatchStep = require("./helpers/currentWatchStep");
-const { byCase, close, collect, snapshot } = require("./helpers/leakCheck");
+const {
+	activeResources,
+	byCase,
+	close,
+	collect,
+	leftOpen,
+	snapshot,
+	trackBuild
+} = require("./helpers/leakCheck");
 const loadWatchConfig = require("./helpers/loadWatchConfig");
 const prepareOptions = require("./helpers/prepareOptions");
 const supportsObjectHasOwn = require("./helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("./helpers/supportsOptionalChaining");
 
-/** @import { Compilation, Compiler, Configuration, FileCacheOptions, MultiCompiler } from ".." */
+/** @import { Tracked } from "./helpers/leakCheck.js" */
+/** @import { Compiler, Configuration, FileCacheOptions, MultiCompiler } from ".." */
 
 // Every watch case watched through all its steps, then closed: the watching must
 // free each build but the last, and a closed compiler must free everything.
@@ -112,7 +121,7 @@ const applyDefaults = (options, index, sourceDirectory, outputDirectory) => {
  * @param {string} sourceDirectory where its steps are copied
  * @param {string} outputDirectory where it emits
  * @param {string} name `category/name`, for its heap snapshot
- * @returns {Promise<{ heldPrevious: number, all: WeakRef<Compiler | Compilation>[] }>} how many earlier builds' compilations the watching kept after the last step, and everything the steps made
+ * @returns {Promise<{ heldPrevious: number, all: Tracked[] }>} how many earlier builds' compilations the watching kept after the last step, and everything the steps made
  */
 const watchSteps = async (
 	testDirectory,
@@ -145,7 +154,7 @@ const watchSteps = async (
 		applyDefaults(each, index, sourceDirectory, outputDirectory);
 	}
 
-	/** @type {WeakRef<Compiler | Compilation>[]} */
+	/** @type {Tracked[]} */
 	const all = [];
 	/** @type {Compiler | MultiCompiler} */
 	let compiler;
@@ -157,21 +166,25 @@ const watchSteps = async (
 		// an invalid configuration is the case's subject: nothing was built
 		return { heldPrevious: 0, all };
 	}
-	// each child's compilations, in build order
-	/** @type {WeakRef<Compilation>[][]} */
+	// each compiler's builds, in order, each with what it made
+	/** @type {Tracked[][][]} */
 	const perChild = [];
 	const builds = { started: 0, finished: 0, changed: Date.now() };
 	for (const each of "compilers" in compiler
 		? compiler.compilers
 		: [compiler]) {
 		all.push(new WeakRef(each));
-		/** @type {WeakRef<Compilation>[]} */
-		const compilations = [];
-		perChild.push(compilations);
+		/** @type {Tracked[][]} */
+		const compilerBuilds = [];
+		perChild.push(compilerBuilds);
 		each.hooks.thisCompilation.tap("LeakWatchCases", (compilation) => {
-			const ref = new WeakRef(compilation);
-			all.push(ref);
-			compilations.push(ref);
+			/** @type {Tracked[]} */
+			const build = [];
+			compilerBuilds.push(build);
+			trackBuild(compilation, (ref) => {
+				all.push(ref);
+				build.push(ref);
+			});
 		});
 		const start = () => {
 			builds.started++;
@@ -236,9 +249,7 @@ const watchSteps = async (
 			}
 		}
 		// the watching may keep each child's last build, and nothing before it
-		const previous = perChild.flatMap((compilations) =>
-			compilations.slice(0, -1)
-		);
+		const previous = perChild.flatMap((builds) => builds.slice(0, -1).flat());
 		heldPrevious = await collect(previous);
 		if (heldPrevious > 0) snapshot("LeakWatchCases", `${name}-rebuild`);
 	} finally {
@@ -266,9 +277,10 @@ const watchSteps = async (
 /**
  * @param {string} testDirectory the case
  * @param {string} name `category/name`
- * @returns {Promise<{ heldPrevious: number, alive: number }>} how many earlier builds' compilations the watching kept, and how many compilers and compilations outlived closing
+ * @returns {Promise<{ heldPrevious: number, alive: number, open: string[] }>} how many earlier builds' compilations the watching kept, how many compilers and compilations outlived closing, and what it left running
  */
 const leaked = async (testDirectory, name) => {
+	const before = activeResources();
 	const sourceDirectory = path.join(
 		__dirname,
 		"js",
@@ -288,7 +300,7 @@ const leaked = async (testDirectory, name) => {
 	);
 	const alive = await collect(all);
 	if (alive > 0) snapshot("LeakWatchCases", name);
-	return { heldPrevious, alive };
+	return { heldPrevious, alive, open: leftOpen(before) };
 };
 
 describe("LeakWatchCases", () => {
@@ -327,7 +339,8 @@ describe("LeakWatchCases", () => {
 					async () => {
 						expect(await leaked(testDirectory, name)).toEqual({
 							heldPrevious: 0,
-							alive: 0
+							alive: 0,
+							open: []
 						});
 					},
 					120000

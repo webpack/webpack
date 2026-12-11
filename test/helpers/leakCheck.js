@@ -3,7 +3,8 @@
 const fs = require("fs");
 const path = require("path");
 
-/** @import { Compilation, Compiler, MultiCompiler } from "../../" */
+/** @import { Chunk, ChunkGraph, ChunkGroup, CodeGenerationResults, Compilation, Compiler, ModuleGraph, MultiCompiler } from "../../" */
+/** @typedef {WeakRef<Compiler | Compilation | ModuleGraph | ChunkGraph | Chunk | ChunkGroup | CodeGenerationResults>} Tracked what a check holds weakly, to see whether it was freed */
 
 /**
  * @param {[string, string[]][]} groups each reason, with the cases it explains
@@ -19,7 +20,7 @@ const byCase = (groups) => {
 };
 
 /**
- * @param {WeakRef<Compiler | Compilation>[]} refs what should be collected
+ * @param {Tracked[]} refs what should be collected
  * @returns {Promise<number>} how many are still alive after ten collections 50ms apart, once the job that read them ended
  */
 const collect = async (refs) => {
@@ -71,4 +72,61 @@ const close = (compiler) =>
 		compiler.close(() => resolve());
 	});
 
-module.exports = { byCase, close, collect, snapshot };
+/**
+ * Tracks what one build makes that no later build reuses: the compilation, its
+ * module and chunk graphs, chunks, chunk groups and code generation results.
+ * @param {Compilation} compilation the build's compilation
+ * @param {(ref: Tracked) => void} add told of each one as the build makes it
+ * @returns {void}
+ */
+const trackBuild = (compilation, add) => {
+	add(new WeakRef(compilation));
+	add(new WeakRef(compilation.moduleGraph));
+	compilation.hooks.afterSeal.tap("LeakCheck", () => {
+		add(new WeakRef(compilation.chunkGraph));
+		for (const chunk of compilation.chunks) add(new WeakRef(chunk));
+		for (const group of compilation.chunkGroups) add(new WeakRef(group));
+		if (compilation.codeGenerationResults !== undefined) {
+			add(new WeakRef(compilation.codeGenerationResults));
+		}
+	});
+};
+
+/**
+ * Counts what keeps the process alive, by kind (`Timeout`, `TCPSocketWrap`, `FSEventWrap`, …).
+ * @returns {Map<string, number>} how many resources of each kind are active
+ */
+const activeResources = () => {
+	/** @type {Map<string, number>} */
+	const counts = new Map();
+	// Node.js 17 added it; older runtimes check nothing
+	if (typeof process.getActiveResourcesInfo !== "function") return counts;
+	for (const kind of process.getActiveResourcesInfo()) {
+		counts.set(kind, (counts.get(kind) || 0) + 1);
+	}
+	return counts;
+};
+
+/**
+ * @param {Map<string, number>} before what was active before the case started
+ * @returns {string[]} what the case left active after closing, as `<kind> x<count>`
+ */
+const leftOpen = (before) => {
+	/** @type {string[]} */
+	const left = [];
+	for (const [kind, count] of activeResources()) {
+		const extra = count - (before.get(kind) || 0);
+		if (extra > 0) left.push(`${kind} x${extra}`);
+	}
+	return left.sort();
+};
+
+module.exports = {
+	activeResources,
+	byCase,
+	close,
+	collect,
+	leftOpen,
+	snapshot,
+	trackBuild
+};
