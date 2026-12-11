@@ -813,6 +813,11 @@ const checkNumbers = (code, filename, facts) => {
 	// Each module-level regular expression's flags, by name: a global `match` gives every match.
 	/** @type {Map<string, string>} */
 	const regexpFlags = new Map();
+	// Before any walk, which folding one parses the file for: most files have none.
+	/** @type {Map<string, RegExp | string>} */
+	const foldedRegExps = code.includes("new RegExp")
+		? require("./regexp-program").constantRegExps(code, filename).regexps
+		: new Map();
 	// Each `@typedef {object}`'s properties as written: an object a host passes in.
 	/** @type {Map<string, Map<string, string>>} */
 	const hostTypes = new Map();
@@ -1436,11 +1441,15 @@ const checkNumbers = (code, filename, facts) => {
 						if (site.type(id) !== NodeType.Identifier) continue;
 						const value = literalOf(site, init);
 						// A regular expression is a `RegExp`; the compiler takes one character class.
+						// A `new RegExp(…)` whose pattern is known when the program compiles is one too.
+						const made = foldedRegExps.get(site.name(id));
 						const regexp =
 							site.type(init) === NodeType.Literal &&
 							site.value(init) instanceof RegExp
 								? /** @type {RegExp} */ (site.value(init))
-								: null;
+								: made instanceof RegExp
+									? made
+									: null;
 						if (regexp !== null) regexpFlags.set(site.name(id), regexp.flags);
 						const table =
 							regexp !== null ? "RegExp" : tableType(site, init, declared);

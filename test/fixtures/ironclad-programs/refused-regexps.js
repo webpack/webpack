@@ -4,9 +4,9 @@
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
 
-const BEHIND = /(?<=a)b/;
-const UNICODE = /\p{L}/u;
-const FOLDED_BACK = /(a)\1/i;
+const BEHIND = /(?<=a)b/u;
+const UNICODE = /\p{L}/iu;
+const FOLDED_BACK = /(a)(?<=\1)/i;
 
 /**
  * @param {string} text a text
@@ -29,6 +29,7 @@ function multiline(text) {
 }
 
 const STICKY = /a/y;
+const DYNAMIC = new RegExp(process.argv[0]);
 
 /**
  * @param {string} text a text
@@ -81,7 +82,15 @@ function searchFrom(text) {
 	return text.search(/a/, 1);
 }
 
+/**
+ * @returns {boolean} whether a pattern known only when the program runs matches
+ */
+function dynamic() {
+	return DYNAMIC.test("a");
+}
+
 module.exports = {
+	dynamic,
 	input,
 	multiline,
 	namedReplace,
