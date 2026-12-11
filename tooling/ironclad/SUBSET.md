@@ -341,6 +341,20 @@ hash and doubles them as they fill.
 `undefined` on Node.js. Compiled, it stops the program, as Rust's `m[&k]`
 panics; check with `has` first until `T | undefined` lands.
 
+A `Record<K, V>` is a dictionary, the same `Map`: `table[key]` reads its entry,
+`undefined` where it has none, and `table[key] = value` writes one.
+`Object.create(null)` makes an empty one, `Object.assign(Object.create(null),
+{ … })` or an object literal one of those entries, and `Object.keys(table)`
+lists its keys in insertion order. `const value = map.get(key)` of an array or
+instance lends the value while the binding is used, as Rust's `Option<&V>`.
+
+`text.split(separator)` gives the pieces between each separator; an empty
+separator, which splits into code units on Node.js, stops the program.
+
+**A prototype key differs:** an object literal has `Object`'s prototype, so
+`table["constructor"]` finds a function on Node.js. Compiled, a dictionary has
+no prototype and gives `undefined`, as `Object.create(null)` does.
+
 ## Iteration
 
 `for…of` walks an array's items, a string's code points, a set's items, a

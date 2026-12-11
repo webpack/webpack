@@ -2377,9 +2377,49 @@ describe("ironclad/compiled programs", () => {
 		expect(
 			await differences(
 				"dictionaries",
-				callsOf("lookup", [["clippath"], ["glyph"], ["no"]])
+				callsOf("lookup", [
+					["clippath"],
+					["glyph"],
+					["no"],
+					["$"],
+					["<"],
+					["opacity"],
+					["vector-effect"],
+					["constructor"]
+				]).concat(
+					callsOf("pieces", [
+						["a b  c", " "],
+						["", ","],
+						["abc", "bc"],
+						["x", "x"],
+						["x", ""]
+					])
+				)
 			)
-		).toEqual([]);
+		).toEqual([
+			// An object literal has a prototype; a dictionary has none.
+			"lookup('constructor'): JavaScript 1003, compiled 3",
+			// An empty separator splits into code units on Node.js; compiled, it stops.
+			"pieces('x', ''): JavaScript '1[x]', compiled threw 'unreachable'"
+		]);
+		const { checkNumbers } = require("../../../tooling/ironclad/typecheck");
+		expect(
+			checkNumbers(
+				[
+					"/** @type {Record<string, string>} */",
+					'const NUMBERED = { 1: "a" };',
+					"/** @type {Record<string, string>} */",
+					"const MERGED = Object.assign(Object.create(null), NUMBERED);",
+					"/** @type {Record<string, string>} */",
+					"const SPREAD = { ...MERGED };"
+				].join("\n"),
+				path.join(__dirname, "../../fixtures/ironclad-programs/numbered.js")
+			).map(({ line, column, message }) => `${line}:${column} ${message}`)
+		).toEqual([
+			"2:18 a dictionary's entries are an object literal of named or quoted keys",
+			"4:51 a dictionary's entries are an object literal of named or quoted keys",
+			"6:16 a dictionary's entries are an object literal of named or quoted keys"
+		]);
 	});
 
 	it("matches Node.js on functions typed by one `@type` function type", async () => {
