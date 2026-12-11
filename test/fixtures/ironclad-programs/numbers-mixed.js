@@ -86,7 +86,17 @@ function narrowedInteger(value) {
 	return byte + back;
 }
 
+/**
+ * @param {f64} a a double
+ * @param {f64} b another
+ * @returns {f64} the remainder of one by the other, plus one to the other's power
+ */
+function remainderPower(a, b) {
+	return (a % b) + a ** b;
+}
+
 module.exports = {
+	remainderPower,
 	listed,
 	mixed,
 	narrowed,

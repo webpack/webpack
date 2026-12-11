@@ -1100,6 +1100,28 @@ const compile = async (
 		// Each import of the host's `Math`, by its name and arity.
 		/** @type {Set<string>} */
 		const hostMath = new Set();
+
+		/**
+		 * @param {string} property what the host computes: a `Math` function, or `remainder`
+		 * @param {number} count how many doubles it takes
+		 * @returns {string} the import computing it, added on first use
+		 */
+		const hostMathFunction = (property, count) => {
+			const name = `ironclad.math.${property}/${count}`;
+			if (!hostMath.has(name)) {
+				hostMath.add(name);
+				module.addFunctionImport(
+					name,
+					"ironclad.math",
+					property,
+					binaryen.createType(
+						Array.from({ length: count }, () => binaryen.f64)
+					),
+					binaryen.f64
+				);
+			}
+			return name;
+		};
 		// Whether a program writes or reads numbers as text, so `numerals.js` is compiled in.
 		let usesNumerals = false;
 		// Whether an error may leave a function, so the tag and the error's readers exist.
@@ -2132,6 +2154,21 @@ const compile = async (
 					if (type === undefined || type === null || number === null) {
 						const why =
 							"a module-level constant needs a number type and a value computed from literals and constants";
+						// Each name taken apart, `{ a, b }`, is refused where it is read.
+						if (site.type(id) === NodeType.ObjectPattern) {
+							const parts = site.fieldCount(Field.properties, id);
+							for (let j = 0; j < parts; j++) {
+								const value = site.field(
+									0,
+									Field.value,
+									site.field(j, Field.properties, id)
+								);
+								if (site.type(value) === NodeType.Identifier) {
+									unreadable.set(site.name(value), why);
+								}
+							}
+							continue;
+						}
 						if (site.type(id) !== NodeType.Identifier) {
 							throw new Refusal(why, site.start(declarator));
 						}
@@ -3771,6 +3808,17 @@ const compile = async (
 							"*": module.f64.mul,
 							"/": module.f64.div
 						};
+						// A remainder and a power of doubles, exact as the host's.
+						if (operator === "%" || operator === "**") {
+							return {
+								expression: module.call(
+									hostMathFunction(operator === "%" ? "remainder" : "pow", 2),
+									[x, y],
+									binaryen.f64
+								),
+								type: "f64"
+							};
+						}
 						if (floatOps[operator] === undefined) {
 							throw new Refusal(
 								`\`${operator}\` on \`${type}\` is not supported yet`,
@@ -5708,22 +5756,9 @@ const compile = async (
 						}
 						// What WebAssembly has no instruction for, the host's `Math` computes.
 						if (HOST_MATH.has(property) && count > 0) {
-							const name = `ironclad.math.${property}/${count}`;
-							if (!hostMath.has(name)) {
-								hostMath.add(name);
-								module.addFunctionImport(
-									name,
-									"ironclad.math",
-									property,
-									binaryen.createType(
-										Array.from({ length: count }, () => binaryen.f64)
-									),
-									binaryen.f64
-								);
-							}
 							return {
 								expression: module.call(
-									name,
+									hostMathFunction(property, count),
 									args.map((arg) => valueAs(arg, "f64")),
 									binaryen.f64
 								),
@@ -7094,6 +7129,45 @@ const compile = async (
 					const made = site.name(callee);
 					if (ARRAY_ELEMENTS.has(made)) {
 						usesArrayHelpers = true;
+						const items = site.field(0, Field.arguments, node);
+						// From a list written in place: each item stored, wrapped as JavaScript's are.
+						if (site.type(items) === NodeType.ArrayExpression) {
+							const element = /** @type {string} */ (ARRAY_ELEMENTS.get(made));
+							const count = site.fieldCount(Field.elements, items);
+							const array = addLocal(binaryen.i32);
+							/** @type {ExpressionRef[]} */
+							const code = [
+								module.local.set(
+									array,
+									module.call(
+										NEW_ARRAY,
+										[module.i32.const(count), module.i32.const(shiftOf(made))],
+										binaryen.i32
+									)
+								)
+							];
+							for (let i = 0; i < count; i++) {
+								const item = site.field(i, Field.elements, items);
+								if (item === 0) throw notSupported(items);
+								code.push(
+									storeAt(
+										element,
+										module.call(
+											ELEMENT,
+											[
+												module.local.get(array, binaryen.i32),
+												module.i32.const(i),
+												module.i32.const(shiftOf(made))
+											],
+											binaryen.i32
+										),
+										valueAs(item, element)
+									)
+								);
+							}
+							code.push(module.local.get(array, binaryen.i32));
+							return module.block(null, code, binaryen.i32);
+						}
 						return module.call(
 							NEW_ARRAY,
 							[
@@ -10312,6 +10386,9 @@ const hostMathImports = () => {
 			Math[/** @type {keyof Math} */ (name)]
 		);
 	}
+	// JavaScript's `%` of doubles, which no WebAssembly instruction computes.
+	imports.remainder = (/** @type {number} */ a, /** @type {number} */ b) =>
+		a % b;
 	return imports;
 };
 
