@@ -203,6 +203,17 @@ const SMALL_INTEGER_BITS = new Map([
 
 const UNSIGNED = new Set(["u8", "u16", "u32", "u64"]);
 
+/**
+ * @param {string} type an integer type of 32 bits or fewer
+ * @returns {[number, number]} the least and greatest value it holds
+ */
+const integerRange = (type) => {
+	const bits = /** @type {number} */ (SMALL_INTEGER_BITS.get(type));
+	return UNSIGNED.has(type)
+		? [0, 2 ** bits - 1]
+		: [-(2 ** (bits - 1)), 2 ** (bits - 1) - 1];
+};
+
 // A named group's opening, `(?<name>`, not a lookbehind's.
 const NAMED_GROUP_REGEXP = /\(\?<(?![=!])/;
 
@@ -2787,6 +2798,44 @@ const compile = async (
 				};
 
 				/**
+				 * An integer where another integer type goes: the same value, or the
+				 * program stops, as Rust's `try_into().unwrap()` does.
+				 * @param {ExpressionRef} expression code
+				 * @param {string} from its integer type
+				 * @param {string} to the integer type wanted
+				 * @returns {ExpressionRef} the value, checked where `to` may not hold it
+				 */
+				const checkedInteger = (expression, from, to) => {
+					const [low, high] = integerRange(to);
+					const [fromLow, fromHigh] = integerRange(from);
+					if (fromLow >= low && fromHigh <= high) return expression;
+					const value = addLocal(binaryen.i32);
+					const wide = addLocal(binaryen.i64);
+					const get = () => module.local.get(wide, binaryen.i64);
+					return module.block(
+						null,
+						[
+							module.local.set(value, expression),
+							module.local.set(
+								wide,
+								UNSIGNED.has(from)
+									? module.i64.extend_u(module.local.get(value, binaryen.i32))
+									: module.i64.extend_s(module.local.get(value, binaryen.i32))
+							),
+							module.if(
+								module.i32.or(
+									module.i64.lt_s(get(), module.i64.const(BigInt(low))),
+									module.i64.gt_s(get(), module.i64.const(BigInt(high)))
+								),
+								module.unreachable()
+							),
+							module.local.get(value, binaryen.i32)
+						],
+						binaryen.i32
+					);
+				};
+
+				/**
 				 * @param {ExpressionRef} expression code
 				 * @param {string} from its type
 				 * @param {string} to the type wanted
@@ -2817,7 +2866,7 @@ const compile = async (
 						return expression;
 					}
 					if (SMALL_INTEGER_BITS.has(from) && SMALL_INTEGER_BITS.has(to)) {
-						return expression;
+						return checkedInteger(expression, from, to);
 					}
 					const unsigned = UNSIGNED.has(from);
 					if (SMALL_INTEGER_BITS.has(from) && to === "f64") {
@@ -3425,8 +3474,7 @@ const compile = async (
 					const bits = SMALL_INTEGER_BITS.get(type);
 					const { value } = literal;
 					if (bits === undefined || typeof value !== "number") return type;
-					const low = UNSIGNED.has(type) ? 0 : -(2 ** (bits - 1));
-					const high = 2 ** (UNSIGNED.has(type) ? bits : bits - 1) - 1;
+					const [low, high] = integerRange(type);
 					if (Number.isInteger(value) && value >= low && value <= high) {
 						return type;
 					}
@@ -4159,7 +4207,16 @@ const compile = async (
 								),
 								module.local.set(
 									next,
-									convert(result.expression, result.type, element, target)
+									// A typed array wraps an integer to its element, as JavaScript's does.
+									ARRAY_ELEMENTS.has(
+										/** @type {string} */ (
+											unwrapped(typeAt(site.field(0, Field.object, target)))
+										)
+									) &&
+										SMALL_INTEGER_BITS.has(result.type) &&
+										SMALL_INTEGER_BITS.has(element)
+										? result.expression
+										: convert(result.expression, result.type, element, target)
 								),
 								storeAt(
 									element,
@@ -4340,11 +4397,21 @@ const compile = async (
 						return lowerOwnedFieldWrite(left, right);
 					}
 					if (site.type(left) === NodeType.MemberExpression) {
+						// An integer keeps its type, for a typed array to wrap.
+						const written =
+							site.flag(Flag.computed, left) && !isLiteral(right)
+								? facts.types.get(rangeKey(site, right))
+								: undefined;
 						return lowerElementWrite(
 							left,
 							(old) =>
 								operator === "="
-									? { expression: valueAs(right, old.type), type: old.type }
+									? written !== undefined &&
+										written !== null &&
+										SMALL_INTEGER_BITS.has(written) &&
+										SMALL_INTEGER_BITS.has(old.type)
+										? { expression: valueAs(right, written), type: written }
+										: { expression: valueAs(right, old.type), type: old.type }
 									: lowerBinary(
 											operator.slice(0, -1),
 											old,

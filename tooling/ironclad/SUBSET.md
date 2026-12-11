@@ -79,6 +79,10 @@ and computes what Node.js does:
   32-bit or narrower integer is expected, checked when it runs: an exact
   integer in range passes, anything else stops the program, as Rust's
   `try_into().unwrap()` panics, where Node.js would read a fraction as a number.
+- **Integers where another integer goes:** an `i32` where a `u8` goes, or a
+  `u32` where an `i32` goes, is checked the same way: a value in range passes,
+  anything else stops the program. A typed array's element is the exception: it
+  wraps the value, as JavaScript's does.
 
 The result types follow what Node.js computes, so a compiled program gives the
 same answer:
