@@ -111,11 +111,11 @@ CI tests each PR against its own base only, so two PRs changing the same code ca
 **Overlap check**, before the first commit and again before opening. A session starts from a fresh clone of `main` and sees no other session's or tool's branches, so this check is the only way to find them. List the requester's open PRs and the files each touches:
 
 ```bash
-gh api 'repos/webpack/webpack/pulls?state=open&per_page=100' --jq '.[] | select(.user.login=="<requester>") | "\(.number) \(.head.ref) \(.title)"'
-gh api 'repos/webpack/webpack/pulls/<number>/files?per_page=100&page=1' --jq '.[].filename'
+gh api 'repos/webpack/webpack/pulls?state=open&per_page=100&page=<N>' --jq '.[] | select(.user.login=="<requester>") | "\(.number) \(.head.ref) \(.title)"'
+gh api 'repos/webpack/webpack/pulls/<number>/files?per_page=100&page=<N>' --jq '.[] | .filename, .previous_filename // empty'
 ```
 
-Compare them with `git diff --name-only origin/main...HEAD`, or with the files you plan to touch. Then classify each open PR:
+Raise `page` from 1 until a page returns fewer than 100 entries (`--paginate` can stop after the first page). Compare them with `git diff --name-only --no-renames origin/main...HEAD`, which lists both paths of a rename, or with the files you plan to touch. Then classify each open PR:
 
 - **Independent** (different code, neither needs the other, neither changes what the other prints or snapshots, either merge order is clean): branch from `main`.
 - **Dependent** (needs the other PR's change; edits the same functions, tests, snapshots or generated files; or changes the output of a printer, minifier, code generator or runtime template whose snapshots or fixtures the other PR adds or edits): branch from that PR's branch, open with it as the base and write `Stacked on #<number>` in the Summary. "Not behind `main`" above then means not behind that branch.
