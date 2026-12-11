@@ -102,3 +102,44 @@ Stylesheet[0,368]
 ```
 @layer base{a{color:green}}@media screen{b{color:red}@supports(display:grid){i{color:blue}}}@container x (width>=1px){u{color:green}}@scope(.a){s{color:green}}@starting-style{q{opacity:0}}p{color:red;&:hover{color:green}@media print{color:blue}}body{background:red}
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@layer base {
+a {
+color: green;
+}
+}@media screen {
+b {
+color: red;
+}
+@supports (display: grid) {
+i {
+color: blue;
+}
+}
+}@container x (min-width: 1px) {
+u {
+color: green;
+}
+}@scope (.a) {
+s {
+color: green;
+}
+}@starting-style {
+q {
+opacity: 0;
+}
+}p {
+color: red;
+&:hover {
+color: green;
+}
+@media print {
+color: blue;
+}
+}body {
+background: red;
+}
+```

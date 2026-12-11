@@ -20,13 +20,6 @@ Document[0,0]
 warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-tag-ignored warning[4,30]:unexpected-start-tag-ignored warning[34,39]:unexpected-end-tag warning[39,44]:unexpected-end-tag
 ```
 
-## prints {"mode":"minify"}: code
-
-```
-cell
-
-```
-
 ## prints {"print":"htmlMinify","as":"tbody"}: code
 
 ```
@@ -38,5 +31,12 @@ cell
 
 ```
 <tr><td background=cell.png>cell</tr>
+
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+cell
 
 ```

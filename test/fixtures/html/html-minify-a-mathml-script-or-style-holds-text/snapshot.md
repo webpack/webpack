@@ -47,3 +47,19 @@ javascript/script:"let a = 1;" css/embedded-stylesheet:"a { color: red }" svg/fo
 <svg><script>let a = 1;</script><style>a{color:red}</style></svg>
 
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+<!DOCTYPE html><math><script>More MathML text.</script><style>a { color: red }</style></math>
+<svg><script>let a = 1;</script><style>a { color: red }</style></svg>
+
+```
+
+## prints {"mode":"minify","renderEmbeddedSource":"offers"}: code
+
+```
+<!doctype html><math><script>More MathML text.</script><style>a { color: red }</style></math>
+<svg><script>let a = 1;</script><style>a { color: red }</style></svg>
+
+```

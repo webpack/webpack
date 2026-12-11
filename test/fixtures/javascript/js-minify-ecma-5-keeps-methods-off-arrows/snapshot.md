@@ -40,3 +40,18 @@ var object={read(){return 1}};console.log(object.read());
 ```
 var object={read:()=>1};console.log(object.read());
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+var object = {read() {
+return 1;
+}};
+console.log(object.read());
+```
+
+## prints {"print":"jsMinify","compress":{},"ecma":5}: code
+
+```
+var object={read(){return 1}};console.log(object.read());
+```
