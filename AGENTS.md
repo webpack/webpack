@@ -39,6 +39,8 @@ Share the plan in the reply, then continue unless a question in it blocks the wo
 - **Surgical changes.** Every changed line traces to the request. Don't "improve" adjacent code, comments or formatting; match the existing style. Remove imports, variables and functions your change made unused. Remove other dead code only when nothing uses it (no class, function, method or test) and it isn't public API (exported or re-exported, in `types.d.ts`, reachable through `package.json` `exports`, or a deep import `yarn find-deep-imports:check` reports); when unsure, ask.
 - **Push back.** Say when a simpler approach exists or the request looks wrong.
 
+**Keep the context lean**: hand read-heavy investigation (transcripts, large logs, wide searches) to a subagent so the reading stays out of this context. Run anything longer than about ten minutes once, in the background, with its output in a file and no progress polls. Never read a generated or very large file whole (type declarations, generated tables, snapshots): search for the symbol, then read that range.
+
 **A regression with a known cause in history is reverted first.** When `git log` shows the commit that introduced it, undo that part, push and let CI report what moved (corpus tables, snapshots, sizes); measure or improve only afterwards, in follow-up commits.
 
 ### Write plainly
@@ -60,14 +62,6 @@ Applies to everything you write: replies, docs, code comments, commit messages a
 - **Heavier pays** for work where one wrong step wastes the rest: cross-cutting design, a bug of unknown cause, parser, minifier or codegen correctness, cache and serialization, performance or memory investigation. Suggest a stronger model or higher effort.
 
 It is only a recommendation: keep working unless the requester switches.
-
-### Fresh sessions
-
-**Recommend a fresh session when it pays.** Every call re-reads the whole session, so a call at 500k tokens of context costs several times one in a fresh session. Recommend one when the task is done and the next needs little of this context, when the context is large or compacted and mostly no longer bears on the work, or when it is stale (the task changed direction, the base moved, earlier findings were superseded). Staying is right when the context saves explaining everything again.
-
-**Hand over with a brief** the requester can paste into the new session: the goal; what is done (branch, commits, PR, what is verified and what isn't); decisions and why, with dead ends ruled out; next steps in order; the files, docs and commands to start from. Link logs instead of pasting them.
-
-**Keep the context lean meanwhile**: hand read-heavy investigation (transcripts, large logs, wide searches) to a subagent so the reading stays out of this context. Run anything longer than about ten minutes once, in the background, with its output in a file and no progress polls. Never read a generated or very large file whole (type declarations, generated tables, snapshots): search for the symbol, then read that range.
 
 ## Commands
 
@@ -255,9 +249,9 @@ Read [docs/performance.md](./docs/performance.md) before claiming or measuring a
 
 - **Changeset**: every user-facing change needs one in `.changeset/`: one sentence, one per PR.
 - **Branch** `<type>/<short-description>`, the type picked from the diff and matching the PR's "What kind of change…" answer; never a `claude/`, `bot/`, `ai/` or other tool prefix. Rename before the first push; a task leaves one branch on `origin` and ends with a `Branches on origin:` line.
-- **Commit author** is the requester's GitHub account, never a bot; no `Co-authored-by` trailers; ask when the identity is unknown.
+- **Commit author** is the requester's GitHub account, never a bot; no `Co-authored-by` trailers; **look it up, don't ask**: `gh api user` gives login and id, so the email is `<id>+<login>@users.noreply.github.com`. Ask only when that fails or the token isn't the requester's; never guess.
 - **Open from a branch not behind `main`**: rebase, never merge `main` in. Before opening, rebase onto the PR's base (`origin/main`, or the branch a stacked PR depends on), resolve conflicts, re-run the checks, then `git push --force-with-lease -u origin <branch>` and open the PR. Force-pushing your own branch before its PR exists needs no asking.
-- **Stack a PR on the open PR it depends on** (needs it or changes the same code): branch from that PR's branch and use it as the base; branch from `main` only when the two are unrelated and merge cleanly in either order. Two PRs each green against `main` can still turn `main` red together ([details](./docs/pull-requests.md#stacked-prs)).
+- **Stack a PR on the open PR it depends on** (needs it, changes the same code, or changes output the other one snapshots): branch from that PR's branch and use it as the base; branch from `main` only when the two are unrelated and merge cleanly in either order. A fresh checkout sees no other session's work, so **run the [overlap check](./docs/pull-requests.md#stacked-prs) before the first commit and again before opening**; when unsure, stack. Two PRs each green against `main` can still turn `main` red together.
 - **PR body**: paste the org template yourself with every section, bold labels spelled exactly and `n/a` where one doesn't apply, including **Use of AI** and a **What kind of change…** answer matching the branch prefix. Keep it brief; for a fix or improvement, show a real before/after (code, output, size, memory or CPU) under **Summary**.
 - **Subscribe to every PR you open**; unsubscribe once CI is green and every automated review is handled, or the requester says stop. A PR waiting only on human review needs no live session.
 - **Never post to GitHub on your own initiative**: comments, review replies, PR body edits after opening (except installing the template over an auto-created body), replies to bots other than CodeRabbit. Bring the finding and your draft reply into the session.

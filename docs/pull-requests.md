@@ -62,8 +62,8 @@ A task leaves **one** branch on `origin`: its PR's. Merged PR heads are deleted 
 **Author identity (CLA)**: the CLA check matches the author email to a GitHub account with a signed CLA, so the author is the requester's GitHub account, never a bot. Resolve in order:
 
 1. An identity the user states in the task.
-2. The requester's GitHub login + public no-reply email `<USER_ID>+<login>@users.noreply.github.com` (`USER_ID` from REST `/users/<login>`).
-3. Otherwise **ask**.
+2. The requester's GitHub login + public no-reply email `<USER_ID>+<login>@users.noreply.github.com`. In a session whose GitHub token is the requester's own (a cloud session they started), `gh api user --jq '"\(.login) \(.id)"'` prints both; otherwise take `USER_ID` from REST `/users/<login>`.
+3. Otherwise **ask**. Never build a name from an email address, the git config or a guess: a wrong author fails the CLA check and gets the commit refused.
 
 ```bash
 git -c user.name="<login>" -c user.email="<email>" commit -m "…"
@@ -106,10 +106,22 @@ A stale base makes CI lie both ways: `Code Size` and benchmarks compare against 
 
 > [!REQUIRED]
 
-CI tests each PR against its own base only, so two PRs changing the same code can both be green and still break `main` once both land. Before branching, check the open PRs (yours and the requester's) for overlap:
+CI tests each PR against its own base only, so two PRs changing the same code can both be green and still break `main` once both land. #23954 (printer output) and #23949 (new printer snapshots) shared no file, merged 38 minutes apart and turned `unit` red with 13 stale snapshots.
 
-- **Independent** (different code, neither needs the other, either merge order is clean): branch from `main`.
-- **Dependent** (needs the other PR's change, or edits the same functions, tests, snapshots or generated files): branch from that PR's branch, open with it as the base and write `Stacked on #<number>` in the Summary. "Not behind `main`" above then means not behind that branch.
+**Overlap check**, before the first commit and again before opening. A session starts from a fresh clone of `main` and sees no other session's or tool's branches, so this check is the only way to find them. List the open PRs of the requester and of the session's GitHub account (`gh api user --jq .login`, when it differs) and the files each touches:
+
+```bash
+gh api -X GET search/issues -f q='repo:webpack/webpack is:pr is:open author:<login>' -f per_page=100 -f page=<N> --jq '"incomplete: \(.incomplete_results)", (.items[] | "\(.number) \(.title)")'
+gh api 'repos/webpack/webpack/pulls/<number>/files?per_page=100&page=<N>' --jq '.[] | .filename, .previous_filename // empty'
+```
+
+Run the search once per login; the server filters by author, so raise `page` from 1 until a page returns fewer than 100 entries, for both commands (`--paginate` can stop after the first page). A search that times out returns a partial page and prints `incomplete: true`: run it again, and report the check as incomplete if it stays true. Before the first commit, compare them with the files you plan to touch, since a committed diff is still empty. Before opening, commit everything (`git status --short` prints nothing), then use `git diff --name-only --no-renames <base>...HEAD`, which lists both paths of a rename. `<base>` is `origin/main`, or the lower PR's branch when stacked: diffing a stacked PR against `main` also lists the lower PR's files. Then classify each open PR:
+
+- **Independent** (different code, neither needs the other, neither changes what the other prints or snapshots, either merge order is clean): branch from `main`.
+- **Dependent** (needs the other PR's change; edits the same functions, tests, snapshots or generated files; or changes the output of a printer, minifier, code generator or runtime template whose snapshots or fixtures the other PR adds or edits): branch from that PR's branch, open with it as the base and write `Stacked on #<number>` in the Summary. "Not behind `main`" above then means not behind that branch.
+- **Unsure**: stack. A needless stack costs one rebase; a missed one turns `main` red for everyone.
+
+Found the overlap only after opening? Tell the requester which PR to merge first and propose retargeting; don't retarget unasked.
 
 When the lower PR merges, the upper one targets `main`; rebase it onto `main` as for any open PR: once the requester asks or it no longer merges cleanly ([below](#watching-a-pr-and-updating-its-branch)).
 
