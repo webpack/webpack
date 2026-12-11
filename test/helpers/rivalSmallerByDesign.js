@@ -31,7 +31,6 @@ const BY_DESIGN = [
 			"swc minifier: full/next-30498/1/input.js",
 			"swc minifier: mangle/issue-9542/input.js",
 			"swc minifier: pass-1/seq/1/input.js",
-			"swc exec: vercel_002",
 			"swc exec: terser_reduce_vars_shorthand_proto_null",
 			"swc exec: terser_harmony_issue_t80",
 			"oxc minifier: peephole/dead_code_elimination.rs:does_not_duplicate_large_tracked_strings_when_folding_addition:edc599d8",
