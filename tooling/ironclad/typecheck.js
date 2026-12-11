@@ -361,10 +361,19 @@ const listElement = (type) =>
 
 /**
  * @param {string | null} type a type
- * @returns {string | null} what it holds when it is `T | undefined`, else `null`
+ * @returns {string | null} what it holds when it is `T | undefined` or `T | null`, else `null`
  */
 const optionalBase = (type) =>
-	type !== null && type.endsWith(" | undefined") ? type.slice(0, -12) : null;
+	type === null
+		? null
+		: type.endsWith(" | undefined")
+			? type.slice(0, -12)
+			: type.endsWith(" | null")
+				? type.slice(0, -7)
+				: null;
+
+// What `exec` gives, owned: a match's text and its captures.
+const MATCH = "RegExpExecArray";
 
 /**
  * @param {string | null} type a type
@@ -801,6 +810,9 @@ const checkNumbers = (code, filename, facts) => {
 	const constants = facts ? facts.constants : new Map();
 	/** @type {Map<string, { filename: string, name: string }>} */
 	const origins = facts ? facts.origins : new Map();
+	// Each module-level regular expression's flags, by name: a global `match` gives every match.
+	/** @type {Map<string, string>} */
+	const regexpFlags = new Map();
 	// Each `@typedef {object}`'s properties as written: an object a host passes in.
 	/** @type {Map<string, Map<string, string>>} */
 	const hostTypes = new Map();
@@ -966,18 +978,21 @@ const checkNumbers = (code, filename, facts) => {
 	const typeIn = (written) => {
 		if (written === null) return null;
 		const trimmed = written.trim();
-		if (classes.has(trimmed) || hostTypes.has(trimmed)) return trimmed;
+		if (classes.has(trimmed) || hostTypes.has(trimmed) || trimmed === MATCH) {
+			return trimmed;
+		}
 		// `T | undefined` of something owned: a pointer that may be null, Rust's `Option<Box<T>>`.
-		const optional = /^(.+?)\s*\|\s*undefined$/.exec(trimmed);
+		const optional = /^(.+?)\s*\|\s*(undefined|null)$/.exec(trimmed);
 		if (optional !== null) {
 			const base = typeIn(optional[1]);
 			return base !== null &&
 				(classes.has(base) ||
+					base === MATCH ||
 					ARRAY_ELEMENTS.has(base) ||
 					listElement(base) !== null ||
 					mapTypes(base) !== null ||
 					setElement(base) !== null)
-				? `${base} | undefined`
+				? `${base} | ${optional[2]}`
 				: null;
 		}
 		const generic = /^(Map|Set)<(.+)>$/.exec(trimmed);
@@ -1421,11 +1436,14 @@ const checkNumbers = (code, filename, facts) => {
 						if (site.type(id) !== NodeType.Identifier) continue;
 						const value = literalOf(site, init);
 						// A regular expression is a `RegExp`; the compiler takes one character class.
-						const table =
+						const regexp =
 							site.type(init) === NodeType.Literal &&
 							site.value(init) instanceof RegExp
-								? "RegExp"
-								: tableType(site, init, declared);
+								? /** @type {RegExp} */ (site.value(init))
+								: null;
+						if (regexp !== null) regexpFlags.set(site.name(id), regexp.flags);
+						const table =
+							regexp !== null ? "RegExp" : tableType(site, init, declared);
 						if (table === null && addEnum(site, site.name(id), init)) {
 							constants.set(site.name(id), null);
 							continue;
@@ -1807,9 +1825,36 @@ const checkNumbers = (code, filename, facts) => {
 				return of(called.returns);
 			}
 			if (receiver === "RegExp") {
-				if (property !== "test" || args.length !== 1) return UNKNOWN;
+				if (args.length !== 1) return UNKNOWN;
+				if (property !== "test" && property !== "exec") return UNKNOWN;
 				store("string", args[0], site.field(0, Field.arguments, node));
-				return of("bool");
+				return of(property === "test" ? "bool" : `${MATCH} | null`);
+			}
+			// A regular expression's matches in a string: `match`, `search`, `replace`, `split`.
+			if (
+				receiver === "string" &&
+				args.length > 0 &&
+				args[0].type === "RegExp"
+			) {
+				const argument = (/** @type {number} */ i) =>
+					site.field(i, Field.arguments, node);
+				if (property === "match" && args.length === 1) {
+					const flags = regexpFlagsOf(argument(0));
+					if (flags === null) return UNKNOWN;
+					return of(
+						flags.includes("g") ? "Array<string> | null" : `${MATCH} | null`
+					);
+				}
+				if (property === "search" && args.length === 1) return of("i32");
+				if (property === "replace" && args.length === 2) {
+					store("string", args[1], argument(1));
+					return of("string");
+				}
+				if (property === "split" && args.length <= 2) {
+					if (args.length === 2) store("i32", args[1], argument(1));
+					return of("Array<string>");
+				}
+				return UNKNOWN;
 			}
 			if (receiver === "string") {
 				const method = STRING_METHODS.get(property);
@@ -1860,13 +1905,30 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * @param {number} node a regular expression, written in place or a module-level one
+		 * @returns {string | null} its flags, `null` when they are not known here
+		 */
+		const regexpFlagsOf = (node) => {
+			if (site.type(node) === NodeType.Literal) {
+				return /** @type {RegExp} */ (site.value(node)).flags;
+			}
+			const flags =
+				site.type(node) === NodeType.Identifier
+					? regexpFlags.get(site.name(node))
+					: undefined;
+			return flags === undefined ? null : flags;
+		};
+
+		/**
 		 * @param {number} node an expression
 		 * @returns {Typed} its type
 		 */
 		const typeOfNode = (node) => {
 			switch (site.type(node)) {
 				case NodeType.Literal:
-					return literalOf(site, node) || UNKNOWN;
+					return site.value(node) instanceof RegExp
+						? of("RegExp")
+						: literalOf(site, node) || UNKNOWN;
 				case NodeType.Identifier:
 					return of(lookup(site.name(node)));
 				case NodeType.UnaryExpression: {
@@ -2004,6 +2066,15 @@ const checkNumbers = (code, filename, facts) => {
 					}
 					if (array === "RegExp" && !site.flag(Flag.computed, node)) {
 						return site.name(property) === "lastIndex" ? of("i32") : UNKNOWN;
+					}
+					// A match's items are strings; a group that did not take part stops the program.
+					if (array === MATCH) {
+						if (site.flag(Flag.computed, node)) {
+							store("i32", typeOf(property), property);
+							return of("string");
+						}
+						const name = site.name(property);
+						return name === "index" || name === "length" ? of("i32") : UNKNOWN;
 					}
 					if (
 						(mapTypes(array) !== null || setElement(array) !== null) &&
@@ -2406,6 +2477,7 @@ const checkSubset = (code, filename, facts) => {
 
 module.exports = {
 	ARRAY_ELEMENTS,
+	MATCH,
 	MODULE_EXPORT,
 	RULES,
 	STRING_METHODS,
@@ -2418,5 +2490,6 @@ module.exports = {
 	listElement,
 	mapTypes,
 	optionalBase,
-	setElement
+	setElement,
+	unwrapped
 };
