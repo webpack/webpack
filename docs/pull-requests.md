@@ -111,11 +111,11 @@ CI tests each PR against its own base only, so two PRs changing the same code ca
 **Overlap check**, before the first commit and again before opening. A session starts from a fresh clone of `main` and sees no other session's or tool's branches, so this check is the only way to find them. List the open PRs of the requester and of the session's GitHub account (`gh api user --jq .login`, when it differs) and the files each touches:
 
 ```bash
-gh api 'repos/webpack/webpack/pulls?state=open&per_page=100&page=<N>' --jq '.[] | select(.user.login=="<requester>" or .user.login=="<session account>") | "\(.number) \(.head.ref) \(.title)"'
+gh api -X GET search/issues -f q='repo:webpack/webpack is:pr is:open author:<login>' -f per_page=100 -f page=<N> --jq '.items[] | "\(.number) \(.title)"'
 gh api 'repos/webpack/webpack/pulls/<number>/files?per_page=100&page=<N>' --jq '.[] | .filename, .previous_filename // empty'
 ```
 
-Raise `page` from 1 until a page returns fewer than 100 entries (`--paginate` can stop after the first page). Before the first commit, compare them with the files you plan to touch, since a committed diff is still empty. Afterwards, use `git diff --name-only --no-renames origin/main...HEAD`, which lists both paths of a rename. Then classify each open PR:
+Run the search once per login; the server filters by author, so raise `page` from 1 until a page returns fewer than 100 entries, for both commands (`--paginate` can stop after the first page). Before the first commit, compare them with the files you plan to touch, since a committed diff is still empty. Before opening, commit everything (`git status --short` prints nothing), then use `git diff --name-only --no-renames origin/main...HEAD`, which lists both paths of a rename. Then classify each open PR:
 
 - **Independent** (different code, neither needs the other, neither changes what the other prints or snapshots, either merge order is clean): branch from `main`.
 - **Dependent** (needs the other PR's change; edits the same functions, tests, snapshots or generated files; or changes the output of a printer, minifier, code generator or runtime template whose snapshots or fixtures the other PR adds or edits): branch from that PR's branch, open with it as the base and write `Stacked on #<number>` in the Summary. "Not behind `main`" above then means not behind that branch.
