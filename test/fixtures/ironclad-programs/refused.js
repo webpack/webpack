@@ -204,18 +204,6 @@ function regexpExec(text) {
 
 /**
  * @param {i32} n a number
- * @returns {i32} what a `catch` gives
- */
-function caught(n) {
-	try {
-		return n;
-	} catch {
-		return 0;
-	}
-}
-
-/**
- * @param {i32} n a number
  * @returns {i32} what leaving a `try` by `break` gives
  */
 function brokenOut(n) {
