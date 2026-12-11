@@ -23298,6 +23298,826 @@ declare interface MapOptions {
 	 */
 	scopes?: boolean;
 }
+type MarkdownChildType =
+	| 4
+	| 3
+	| 2
+	| 5
+	| 6
+	| 7
+	| 8
+	| 9
+	| 22
+	| 10
+	| 11
+	| 12
+	| 13
+	| 14
+	| 15
+	| 16
+	| 17
+	| 18
+	| 19
+	| 20
+	| 21
+	| 23
+	| 24
+	| 25
+	| 26;
+type MarkdownFrontmatterKind = "yaml" | "toml";
+type MarkdownNodePath<T = number, S = undefined> = Omit<
+	MarkdownSyntaxPath,
+	| "flag"
+	| "node"
+	| "fieldCount"
+	| "field"
+	| "textOf"
+	| "state"
+	| "within"
+	| "fieldNamed"
+	| "rangeOf"
+	| "startOf"
+	| "endOf"
+> & {
+	readonly node: TypedNode<number, T>;
+	readonly state: S;
+	within(type: MarkdownNodeType): boolean;
+	field<R extends number = TypedNode<number, T>, F extends number = number>(
+		i: number,
+		field: F &
+			PartOf<
+				R,
+				{
+					"1": 1;
+					"2": 1;
+					"3": 1;
+					"4": never;
+					"5": 1;
+					"6": 1;
+					"7": 1;
+					"8": never;
+					"9": never;
+					"10": 1;
+					"11": 1;
+					"12": never;
+					"13": 1;
+					"14": 1;
+					"15": never;
+					"16": never;
+					"17": never;
+					"18": 1;
+					"19": 1;
+					"20": never;
+					"21": 1;
+					"22": 1;
+					"23": 1;
+					"24": 1;
+					"25": 1;
+					"26": never;
+				},
+				1
+			>,
+		n?: R
+	): TypedNode<number, { [index: number]: number; "1": MarkdownChildType }[F]>;
+	fieldCount<R extends number = TypedNode<number, T>>(
+		field: PartOf<
+			R,
+			{
+				"1": 1;
+				"2": 1;
+				"3": 1;
+				"4": never;
+				"5": 1;
+				"6": 1;
+				"7": 1;
+				"8": never;
+				"9": never;
+				"10": 1;
+				"11": 1;
+				"12": never;
+				"13": 1;
+				"14": 1;
+				"15": never;
+				"16": never;
+				"17": never;
+				"18": 1;
+				"19": 1;
+				"20": never;
+				"21": 1;
+				"22": 1;
+				"23": 1;
+				"24": 1;
+				"25": 1;
+				"26": never;
+			},
+			1
+		>,
+		n?: R
+	): number;
+	fieldNamed<
+		R extends number = TypedNode<number, T>,
+		F extends number = number
+	>(
+		field: F &
+			PartOf<
+				R,
+				{
+					"1": 1;
+					"2": 1;
+					"3": 1;
+					"4": never;
+					"5": 1;
+					"6": 1;
+					"7": 1;
+					"8": never;
+					"9": never;
+					"10": 1;
+					"11": 1;
+					"12": never;
+					"13": 1;
+					"14": 1;
+					"15": never;
+					"16": never;
+					"17": never;
+					"18": 1;
+					"19": 1;
+					"20": never;
+					"21": 1;
+					"22": 1;
+					"23": 1;
+					"24": 1;
+					"25": 1;
+					"26": never;
+				},
+				1
+			>,
+		name: string,
+		n?: R
+	): TypedNode<number, { [index: number]: number; "1": MarkdownChildType }[F]>;
+	flag<R extends number = TypedNode<number, T>>(
+		flag: PartOf<
+			R,
+			{
+				"1": never;
+				"2": never;
+				"3": 2;
+				"4": never;
+				"5": never;
+				"6": 1 | 4;
+				"7": 4 | 128;
+				"8": 8;
+				"9": never;
+				"10": 64;
+				"11": 64;
+				"12": never;
+				"13": 16 | 32;
+				"14": never;
+				"15": never;
+				"16": never;
+				"17": never;
+				"18": never;
+				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
+				"25": never;
+				"26": never;
+			},
+			1 | 4 | 2 | 8 | 16 | 128 | 32 | 64
+		>,
+		n?: R
+	): boolean;
+	rangeOf<R extends number = TypedNode<number, T>>(
+		part: PartOf<
+			R,
+			{
+				"1": never;
+				"2": never;
+				"3": never;
+				"4": never;
+				"5": never;
+				"6": never;
+				"7": never;
+				"8": 4 | 3;
+				"9": never;
+				"10": never;
+				"11": never;
+				"12": never;
+				"13": 1 | 2;
+				"14": 1 | 2;
+				"15": never;
+				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
+				"25": never;
+				"26": never;
+			},
+			1 | 4 | 3 | 2
+		>,
+		n?: R
+	): null | [number, number];
+	startOf<R extends number = TypedNode<number, T>>(
+		part: PartOf<
+			R,
+			{
+				"1": never;
+				"2": never;
+				"3": never;
+				"4": never;
+				"5": never;
+				"6": never;
+				"7": never;
+				"8": 4 | 3;
+				"9": never;
+				"10": never;
+				"11": never;
+				"12": never;
+				"13": 1 | 2;
+				"14": 1 | 2;
+				"15": never;
+				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
+				"25": never;
+				"26": never;
+			},
+			1 | 4 | 3 | 2
+		>,
+		n?: R
+	): number;
+	endOf<R extends number = TypedNode<number, T>>(
+		part: PartOf<
+			R,
+			{
+				"1": never;
+				"2": never;
+				"3": never;
+				"4": never;
+				"5": never;
+				"6": never;
+				"7": never;
+				"8": 4 | 3;
+				"9": never;
+				"10": never;
+				"11": never;
+				"12": never;
+				"13": 1 | 2;
+				"14": 1 | 2;
+				"15": never;
+				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
+				"25": never;
+				"26": never;
+			},
+			1 | 4 | 3 | 2
+		>,
+		n?: R
+	): number;
+	textOf<R extends number = TypedNode<number, T>>(
+		part: PartOf<
+			R,
+			{
+				"1": never;
+				"2": never;
+				"3": never;
+				"4": never;
+				"5": never;
+				"6": never;
+				"7": never;
+				"8": 4 | 3;
+				"9": never;
+				"10": never;
+				"11": never;
+				"12": never;
+				"13": 1 | 2;
+				"14": 1 | 2;
+				"15": never;
+				"16": never;
+				"17": 1 | 2;
+				"18": never;
+				"19": never;
+				"20": never;
+				"21": never;
+				"22": never;
+				"23": never;
+				"24": never;
+				"25": never;
+				"26": never;
+			},
+			1 | 4 | 3 | 2
+		>,
+		n?: R
+	): null | string;
+};
+type MarkdownNodeType =
+	| 1
+	| 4
+	| 3
+	| 2
+	| 5
+	| 6
+	| 7
+	| 8
+	| 9
+	| 22
+	| 10
+	| 11
+	| 12
+	| 13
+	| 14
+	| 15
+	| 16
+	| 17
+	| 18
+	| 19
+	| 20
+	| 21
+	| 23
+	| 24
+	| 25
+	| 26;
+declare interface MarkdownParseOptions {
+	/**
+	 * `"commonmark"` (default) or `"gfm"`
+	 */
+	dialect?: "commonmark" | "gfm";
+
+	/**
+	 * recognize YAML/TOML at the document start
+	 */
+	frontmatter?: boolean | "yaml" | "toml" | MarkdownFrontmatterKind[];
+
+	/**
+	 * each parse problem
+	 */
+	parseError?: (
+		input: string,
+		code: string,
+		start: number,
+		end: number,
+		severity: ParseErrorSeverity
+	) => void;
+}
+
+/**
+ * Markdown's parts by node type, which type each visitor's path.
+ */
+declare interface MarkdownParts {
+	types: MarkdownNodeType;
+	field: 1;
+	flag: 1 | 4 | 2 | 8 | 16 | 128 | 32 | 64;
+	part: 1 | 4 | 3 | 2;
+	text: 1 | 4 | 3 | 2;
+	fields: {
+		"1": 1;
+		"2": 1;
+		"3": 1;
+		"4": never;
+		"5": 1;
+		"6": 1;
+		"7": 1;
+		"8": never;
+		"9": never;
+		"10": 1;
+		"11": 1;
+		"12": never;
+		"13": 1;
+		"14": 1;
+		"15": never;
+		"16": never;
+		"17": never;
+		"18": 1;
+		"19": 1;
+		"20": never;
+		"21": 1;
+		"22": 1;
+		"23": 1;
+		"24": 1;
+		"25": 1;
+		"26": never;
+	};
+	flags: {
+		"1": never;
+		"2": never;
+		"3": 2;
+		"4": never;
+		"5": never;
+		"6": 1 | 4;
+		"7": 4 | 128;
+		"8": 8;
+		"9": never;
+		"10": 64;
+		"11": 64;
+		"12": never;
+		"13": 16 | 32;
+		"14": never;
+		"15": never;
+		"16": never;
+		"17": never;
+		"18": never;
+		"19": never;
+		"20": never;
+		"21": never;
+		"22": never;
+		"23": never;
+		"24": never;
+		"25": never;
+		"26": never;
+	};
+	parts: {
+		"1": never;
+		"2": never;
+		"3": never;
+		"4": never;
+		"5": never;
+		"6": never;
+		"7": never;
+		"8": 4 | 3;
+		"9": never;
+		"10": never;
+		"11": never;
+		"12": never;
+		"13": 1 | 2;
+		"14": 1 | 2;
+		"15": never;
+		"16": never;
+		"17": 1 | 2;
+		"18": never;
+		"19": never;
+		"20": never;
+		"21": never;
+		"22": never;
+		"23": never;
+		"24": never;
+		"25": never;
+		"26": never;
+	};
+	texts: {
+		"1": never;
+		"2": never;
+		"3": never;
+		"4": never;
+		"5": never;
+		"6": never;
+		"7": never;
+		"8": 4 | 3;
+		"9": never;
+		"10": never;
+		"11": never;
+		"12": never;
+		"13": 1 | 2;
+		"14": 1 | 2;
+		"15": never;
+		"16": never;
+		"17": 1 | 2;
+		"18": never;
+		"19": never;
+		"20": never;
+		"21": never;
+		"22": never;
+		"23": never;
+		"24": never;
+		"25": never;
+		"26": never;
+	};
+	items: { [index: number]: number; "1": MarkdownChildType };
+}
+declare interface MarkdownPrintOptions {
+	/**
+	 * print mode
+	 */
+	mode?: "beautify" | "minify";
+}
+declare interface MarkdownProcessOptions {
+	/**
+	 * keep the parsed tree
+	 */
+	tree?: boolean;
+
+	/**
+	 * `"commonmark"` (default) or `"gfm"`
+	 */
+	dialect?: "commonmark" | "gfm";
+
+	/**
+	 * recognize YAML/TOML at the document start
+	 */
+	frontmatter?: boolean | "yaml" | "toml" | MarkdownFrontmatterKind[];
+
+	/**
+	 * each parse problem
+	 */
+	parseError?: (
+		input: string,
+		code: string,
+		start: number,
+		end: number,
+		severity: ParseErrorSeverity
+	) => void;
+}
+
+/**
+ * The generic visitor coordinator bound to the markdown grammar.
+ * @experimental exposed as `webpack.markdown.syntax.SourceProcessor`; unstable API
+ */
+declare class MarkdownSourceProcessor<
+	TState = undefined
+> extends SourceProcessor<
+	MarkdownSyntaxPath,
+	number,
+	string | number,
+	MarkdownProcessOptions,
+	MarkdownPrintOptions,
+	MarkdownParts,
+	TState,
+	MarkdownVisitorMap<TState>
+> {
+	constructor();
+	static EditContext: typeof EditContext;
+	static PrintContext: typeof PrintContext;
+	static declineDeferredWrites: (
+		text: string,
+		writes: DeferredWrite[]
+	) => string;
+	static deferredWrite: (id: number) => string;
+}
+
+/**
+ * Parse and walk state the hot paths read as a constant.
+ */
+declare class MarkdownSyntaxParser {
+	constructor();
+}
+
+/**
+ * The path object visitors and printers receive.
+ */
+declare abstract class MarkdownSyntaxPath {
+	get node(): number;
+	get parent(): null | number;
+	get index(): number;
+
+	/**
+	 * Do not descend into this node's children.
+	 */
+	skipChildren(): void;
+
+	/**
+	 * Stop the walk.
+	 */
+	stop(): void;
+	within(type: number): boolean;
+	type(n?: number): number;
+	range(n?: number): [number, number];
+	start(n?: number): number;
+	end(n?: number): number;
+	loc(n?: number): [number, number, number, number];
+	source(n?: number, end?: number): string;
+	name(n?: number): string;
+	value(n?: number): string | number;
+	childCount(n?: number): number;
+	child(i: number, n?: number): number;
+	children(n?: number): number[];
+	fieldCount(field: number, n?: number): number;
+	field(i: number, field: number, n?: number): number;
+	fieldNamed(field: number, name: string, n?: number): number;
+	flag(flag: number, n?: number): boolean;
+	rangeOf(part: number, n?: number): null | [number, number];
+	startOf(part: number, n?: number): number;
+	endOf(part: number, n?: number): number;
+	textOf(part: number, n?: number): null | string;
+	replaceWith(
+		replacement: string | number | (string | number)[],
+		n?: number
+	): number[];
+	insert(
+		where: number | "before" | "after",
+		nodes: string | number | (string | number)[],
+		n?: number
+	): number[];
+	remove(n?: number): void;
+	setValue(value: string | number, n?: number): void;
+	setFlag(flag: number, on: boolean, n?: number): void;
+	setText(part: number, text: string, n?: number): void;
+	setName(name: string, n?: number): void;
+}
+
+/**
+ * Parallel columns of the last parse. One node is one integer id.
+ */
+declare class MarkdownSyntaxTree {
+	constructor();
+
+	/**
+	 * Hand this tree's storage back.
+	 */
+	release(): void;
+}
+
+/**
+ * Callbacks the public tokenizer fires, micromark enter/exit style.
+ */
+declare interface MarkdownTokenCallbacks {
+	/**
+	 * open a token spanning `[start, end)`
+	 */
+	enter?: (input: string, type: number, start: number, end: number) => void;
+
+	/**
+	 * close a token spanning `[start, end)`
+	 */
+	exit?: (input: string, type: number, start: number, end: number) => void;
+
+	/**
+	 * a recoverable parse problem
+	 */
+	parseError?: (
+		input: string,
+		code: string,
+		start: number,
+		end: number,
+		severity: "error" | "warning"
+	) => void;
+}
+declare interface MarkdownVisitorMap<S = undefined> {
+	"1"?:
+		| VisitorFn<MarkdownNodePath<1, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<1, S>>;
+				exit?: VisitorFn<MarkdownNodePath<1, S>>;
+		  };
+	"2"?:
+		| VisitorFn<MarkdownNodePath<2, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<2, S>>;
+				exit?: VisitorFn<MarkdownNodePath<2, S>>;
+		  };
+	"3"?:
+		| VisitorFn<MarkdownNodePath<3, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<3, S>>;
+				exit?: VisitorFn<MarkdownNodePath<3, S>>;
+		  };
+	"4"?:
+		| VisitorFn<MarkdownNodePath<4, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<4, S>>;
+				exit?: VisitorFn<MarkdownNodePath<4, S>>;
+		  };
+	"5"?:
+		| VisitorFn<MarkdownNodePath<5, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<5, S>>;
+				exit?: VisitorFn<MarkdownNodePath<5, S>>;
+		  };
+	"6"?:
+		| VisitorFn<MarkdownNodePath<6, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<6, S>>;
+				exit?: VisitorFn<MarkdownNodePath<6, S>>;
+		  };
+	"7"?:
+		| VisitorFn<MarkdownNodePath<7, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<7, S>>;
+				exit?: VisitorFn<MarkdownNodePath<7, S>>;
+		  };
+	"8"?:
+		| VisitorFn<MarkdownNodePath<8, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<8, S>>;
+				exit?: VisitorFn<MarkdownNodePath<8, S>>;
+		  };
+	"9"?:
+		| VisitorFn<MarkdownNodePath<9, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<9, S>>;
+				exit?: VisitorFn<MarkdownNodePath<9, S>>;
+		  };
+	"10"?:
+		| VisitorFn<MarkdownNodePath<10, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<10, S>>;
+				exit?: VisitorFn<MarkdownNodePath<10, S>>;
+		  };
+	"11"?:
+		| VisitorFn<MarkdownNodePath<11, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<11, S>>;
+				exit?: VisitorFn<MarkdownNodePath<11, S>>;
+		  };
+	"12"?:
+		| VisitorFn<MarkdownNodePath<12, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<12, S>>;
+				exit?: VisitorFn<MarkdownNodePath<12, S>>;
+		  };
+	"13"?:
+		| VisitorFn<MarkdownNodePath<13, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<13, S>>;
+				exit?: VisitorFn<MarkdownNodePath<13, S>>;
+		  };
+	"14"?:
+		| VisitorFn<MarkdownNodePath<14, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<14, S>>;
+				exit?: VisitorFn<MarkdownNodePath<14, S>>;
+		  };
+	"15"?:
+		| VisitorFn<MarkdownNodePath<15, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<15, S>>;
+				exit?: VisitorFn<MarkdownNodePath<15, S>>;
+		  };
+	"16"?:
+		| VisitorFn<MarkdownNodePath<16, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<16, S>>;
+				exit?: VisitorFn<MarkdownNodePath<16, S>>;
+		  };
+	"17"?:
+		| VisitorFn<MarkdownNodePath<17, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<17, S>>;
+				exit?: VisitorFn<MarkdownNodePath<17, S>>;
+		  };
+	"18"?:
+		| VisitorFn<MarkdownNodePath<18, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<18, S>>;
+				exit?: VisitorFn<MarkdownNodePath<18, S>>;
+		  };
+	"19"?:
+		| VisitorFn<MarkdownNodePath<19, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<19, S>>;
+				exit?: VisitorFn<MarkdownNodePath<19, S>>;
+		  };
+	"20"?:
+		| VisitorFn<MarkdownNodePath<20, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<20, S>>;
+				exit?: VisitorFn<MarkdownNodePath<20, S>>;
+		  };
+	"21"?:
+		| VisitorFn<MarkdownNodePath<21, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<21, S>>;
+				exit?: VisitorFn<MarkdownNodePath<21, S>>;
+		  };
+	"22"?:
+		| VisitorFn<MarkdownNodePath<22, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<22, S>>;
+				exit?: VisitorFn<MarkdownNodePath<22, S>>;
+		  };
+	"23"?:
+		| VisitorFn<MarkdownNodePath<23, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<23, S>>;
+				exit?: VisitorFn<MarkdownNodePath<23, S>>;
+		  };
+	"24"?:
+		| VisitorFn<MarkdownNodePath<24, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<24, S>>;
+				exit?: VisitorFn<MarkdownNodePath<24, S>>;
+		  };
+	"25"?:
+		| VisitorFn<MarkdownNodePath<25, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<25, S>>;
+				exit?: VisitorFn<MarkdownNodePath<25, S>>;
+		  };
+	"26"?:
+		| VisitorFn<MarkdownNodePath<26, S>>
+		| {
+				enter?: VisitorFn<MarkdownNodePath<26, S>>;
+				exit?: VisitorFn<MarkdownNodePath<26, S>>;
+		  };
+}
 declare interface MatchObject {
 	test?:
 		| string
@@ -43116,6 +43936,151 @@ declare namespace exports {
 			export let filter: (name: string) => boolean;
 		}
 		export { HtmlModulesPlugin };
+	}
+	export namespace markdown {
+		export namespace syntax {
+			/** exposed as `webpack.markdown.syntax.parser`; unstable API @experimental */ export namespace parser {
+				export let A: MarkdownSyntaxPath;
+				export namespace Field {
+					export let children: 1;
+				}
+				export namespace Flag {
+					export let ordered: 1;
+					export let setext: 2;
+					export let spread: 4;
+					export let indented: 8;
+					export let autolink: 16;
+					export let email: 32;
+					export let underscore: 64;
+					export let task: 128;
+				}
+				export namespace NodeType {
+					export let Root: 1;
+					export let Paragraph: 2;
+					export let Heading: 3;
+					export let ThematicBreak: 4;
+					export let Blockquote: 5;
+					export let List: 6;
+					export let ListItem: 7;
+					export let Code: 8;
+					export let Text: 9;
+					export let Emphasis: 10;
+					export let Strong: 11;
+					export let InlineCode: 12;
+					export let Link: 13;
+					export let Image: 14;
+					export let Break: 15;
+					export let Html: 16;
+					export let Definition: 17;
+					export let LinkReference: 18;
+					export let ImageReference: 19;
+					export let Frontmatter: 20;
+					export let Delete: 21;
+					export let Table: 22;
+					export let TableRow: 23;
+					export let TableCell: 24;
+					export let FootnoteDefinition: 25;
+					export let FootnoteReference: 26;
+				}
+				export namespace Part {
+					export let url: 1;
+					export let title: 2;
+					export let lang: 3;
+					export let meta: 4;
+				}
+				export namespace ReferenceType {
+					export let full: 0;
+					export let collapsed: 1;
+					export let shortcut: 2;
+				}
+				export let TOKEN_NAME: Map<number, string>;
+				export namespace TokenType {
+					export let lineEnding: 1;
+					export let lineEndingBlank: 2;
+					export let atxHeading: 3;
+					export let atxHeadingSequence: 4;
+					export let atxHeadingText: 5;
+					export let thematicBreak: 6;
+					export let codeFenced: 7;
+					export let codeFencedFence: 8;
+					export let codeFencedFenceSequence: 9;
+					export let codeFencedFenceInfo: 10;
+					export let codeFencedValue: 11;
+					export let blockQuote: 12;
+					export let blockQuotePrefix: 13;
+					export let listOrdered: 14;
+					export let listUnordered: 15;
+					export let listItem: 16;
+					export let listItemPrefix: 17;
+					export let listItemMarker: 18;
+					export let listItemValue: 19;
+					export let paragraph: 20;
+					export let chunkText: 21;
+					export let data: 22;
+					export let characterEscape: 23;
+					export let codeText: 24;
+					export let codeTextSequence: 25;
+					export let codeTextData: 26;
+					export let emphasis: 27;
+					export let strong: 28;
+					export let attentionSequence: 29;
+					export let link: 30;
+					export let labelImage: 31;
+					export let labelLink: 32;
+					export let labelMarker: 33;
+					export let labelText: 34;
+					export let resource: 35;
+					export let resourceDestination: 36;
+					export let resourceTitle: 37;
+					export let hardBreakEscape: 38;
+					export let hardBreakTrailing: 39;
+					export let setextHeading: 40;
+					export let setextHeadingLine: 41;
+					export let htmlFlow: 42;
+					export let htmlText: 43;
+					export let codeIndented: 44;
+					export let autolink: 45;
+					export let autolinkProtocol: 46;
+					export let autolinkEmail: 47;
+				}
+				export let checkedOf: (n: number) => null | boolean;
+				export let grammar: (
+					input: string | KeptTree,
+					visitors: CompiledVisitorBucket<MarkdownSyntaxPath>[],
+					writer:
+						| undefined
+						| PrintContext<MarkdownSyntaxPath, number, MarkdownPrintOptions>,
+					options: MarkdownProcessOptions,
+					path?: MarkdownSyntaxPath
+				) => undefined | MarkdownSyntaxTree;
+				export let parseMarkdown: (
+					input: string,
+					pos?: number,
+					options?: MarkdownParseOptions
+				) => number;
+				export let readParsedTree: (tree: MarkdownSyntaxTree) => void;
+				export let referenceTypeOf: (
+					n: number
+				) => "full" | "collapsed" | "shortcut";
+				export let takeParsedTree: () => MarkdownSyntaxTree;
+				export let tokenize: (
+					input: string,
+					pos?: number,
+					callbacks?: MarkdownTokenCallbacks
+				) => number;
+				export {
+					MarkdownSyntaxParser as Parser,
+					MarkdownSyntaxTree as SyntaxTree
+				};
+			}
+			/** exposed as `webpack.markdown.syntax.printer`; unstable API @experimental */ export namespace printer {
+				export let printer: (
+					path: MarkdownSyntaxPath,
+					writer: PrintContext<MarkdownSyntaxPath, number, MarkdownPrintOptions>
+				) => string;
+			}
+			export { MarkdownSourceProcessor as SourceProcessor };
+		}
 	}
 	export namespace library {
 		export { AbstractLibraryPlugin, EnableLibraryPlugin };

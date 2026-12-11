@@ -11,7 +11,7 @@ const { namedRenderer } = require("./embeddedRenderers");
 const ROOT = path.join(__dirname, "..", "..");
 const FIXTURES = path.join(ROOT, "test", "fixtures");
 
-/** @typedef {"css" | "html" | "javascript" | "json" | "typescript" | "xml"} FixtureLanguage */
+/** @typedef {"css" | "html" | "javascript" | "json" | "markdown" | "typescript" | "xml"} FixtureLanguage */
 
 /** @type {Map<string, string>} */
 const cache = new Map();
@@ -32,7 +32,9 @@ const indexFile = (lang) =>
 		? "index.js"
 		: lang === "typescript"
 			? "index.ts"
-			: `index.${lang}`;
+			: lang === "markdown"
+				? "index.md"
+				: `index.${lang}`;
 
 /**
  * What a fixture directory's `fixture.js` exports, for what JSON cannot hold:
@@ -1202,7 +1204,9 @@ const lineStartsOf = (enums, input) => {
 			? /\r\n|[\n\r\f]/g
 			: "Program" in enums.NodeType
 				? /\r\n|[\n\r\u2028\u2029]/g
-				: /\r\n|[\n\r]/g;
+				: "Root" in enums.NodeType
+					? /\r\n|[\n\r]/g
+					: /\r\n|[\n\r]/g;
 	const starts = [0];
 	let match;
 	while ((match = breaks.exec(input)) !== null) {

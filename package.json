@@ -33,6 +33,7 @@
     "setup": "node ./setup/setup.js",
     "prelint": "yarn setup",
     "lint": "yarn lint:agents && yarn lint:special && node tooling/run-parallel.js lint:code lint:class-names lint:latin1 lint:syntax-test-inputs lint:module-loading lint:redundant-casts lint:declaration-casts lint:types-all fmt:check lint:spellcheck",
+    "lint:docs-links": "node tooling/check-doc-links.js",
     "lint:agents": "node tooling/check-agents-md-size.js",
     "lint:class-names": "node tooling/check-class-names.js",
     "lint:latin1": "node tooling/latin1-source.js",

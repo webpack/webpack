@@ -146,6 +146,11 @@ const LANGUAGE_SCENARIOS = {
 			{ mode: "beautify", xml: true }
 		);
 	},
+	"Markdown syntax": async () => {
+		new (webpack().markdown.syntax.SourceProcessor)().process("# Hello\n", {
+			mode: "beautify"
+		});
+	},
 	"JavaScript minifier": minify(
 		"javascript/jsMinify",
 		"a.js",
