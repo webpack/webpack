@@ -1373,6 +1373,10 @@ const compile = async (
 		const addProgramClasses = (facts, prefix, file) => {
 			for (const [className, fields] of facts.classes) {
 				if (facts.origins.has(className)) continue;
+				// A record's shape is one class, whichever file writes it.
+				if (className.startsWith("record#") && classPrefixes.has(className)) {
+					continue;
+				}
 				if (classPrefixes.has(className)) {
 					throw new Error(
 						`${file}: the class \`${className}\` is declared in another file of the program too`
@@ -1550,6 +1554,9 @@ const compile = async (
 		// Why each class left out was, by name: code using it refuses.
 		/** @type {Map<string, string>} */
 		const leftOutClasses = new Map();
+		// Each record whose drop glue is in the module.
+		/** @type {Set<string>} */
+		const gluedRecords = new Set();
 		// Each global module state in a `let` writes, by its name in the module.
 		/** @type {Set<string>} */
 		const mutableGlobals = new Set();
@@ -6973,6 +6980,56 @@ const compile = async (
 					if (site.type(node) === NodeType.Identifier) {
 						return moveValue(node, []);
 					}
+					// An object literal of a record: each field written, `undefined` where left out.
+					if (
+						site.type(node) === NodeType.ObjectExpression &&
+						type.startsWith("record#")
+					) {
+						const { size, fields } =
+							/** @type {{ size: number, fields: Map<string, { offset: number, type: string | null }> }} */ (
+								layouts.get(type)
+							);
+						/** @type {Map<string, number>} */
+						const written = new Map();
+						const count = site.fieldCount(Field.properties, node);
+						for (let i = 0; i < count; i++) {
+							const property = site.field(i, Field.properties, node);
+							written.set(
+								site.name(site.field(0, Field.key, property)),
+								site.field(0, Field.value, property)
+							);
+						}
+						usesHeap = true;
+						const record = addLocal(binaryen.i32);
+						const get = () => module.local.get(record, binaryen.i32);
+						/** @type {ExpressionRef[]} */
+						const code = [
+							module.local.set(
+								record,
+								module.call(
+									`${HEAP_PREFIX}allocate`,
+									[module.i32.const(size)],
+									binaryen.i32
+								)
+							),
+							module.if(module.i32.eqz(get()), module.unreachable())
+						];
+						for (const [name, { offset, type: field }] of fields) {
+							const fieldType = /** @type {string} */ (field);
+							const item = written.get(name);
+							code.push(
+								storeAt(
+									fieldType,
+									module.i32.add(get(), module.i32.const(offset)),
+									item === undefined
+										? absentValue(fieldType)
+										: ownedItem(item, fieldType)
+								)
+							);
+						}
+						code.push(get());
+						return module.block(null, code, binaryen.i32);
+					}
 					const listed = listElement(type);
 					if (listed !== null && site.type(node) === NodeType.ArrayExpression) {
 						usesLists = true;
@@ -9387,6 +9444,24 @@ const compile = async (
 							}
 						}
 						if (readsMemory || literals.size > 0) ensureMemory();
+						// Each record this file writes, its drop glue added once.
+						for (const className of facts.classes.keys()) {
+							// A runtime file's records are none of the program's.
+							if (
+								!className.startsWith("record#") ||
+								gluedRecords.has(className) ||
+								!layouts.has(className)
+							) {
+								continue;
+							}
+							gluedRecords.add(className);
+							addDropGlue(
+								className,
+								/** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
+									layouts.get(className)
+								).fields
+							);
+						}
 						const compileTimeOnly = compileTimeOnlyOf(code, filename);
 						for (const statement of statementsOf(site)) {
 							// What only a folded `new RegExp` read is not part of the program.

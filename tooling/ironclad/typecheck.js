@@ -557,7 +557,76 @@ const sameKind = (target, value) =>
  * @returns {string} how a message names its type
  */
 const describe = (value) =>
-	value.literal !== null ? `\`${value.literal}\`` : `\`${value.type}\``;
+	value.literal !== null
+		? `\`${value.literal}\``
+		: `\`${recordShape(/** @type {string} */ (value.type))}\``;
+
+// Each record shape, its fields in order of name, `a: T; b: U`: the class it compiles as.
+/** @type {Map<string, string>} */
+const RECORDS = new Map();
+// Each record's shape, by its class.
+/** @type {Map<string, string>} */
+const RECORD_SHAPES = new Map();
+
+/**
+ * @param {[string, string][]} fields a record's fields and their types
+ * @returns {string} the class it compiles as, one for each shape
+ */
+const recordName = (fields) => {
+	const shape = [...fields]
+		.sort(([a], [b]) => (a < b ? -1 : 1))
+		.map(([name, type]) => `${name}: ${type}`)
+		.join("; ");
+	let name = RECORDS.get(shape);
+	if (name === undefined) {
+		name = `record#${RECORDS.size + 1}`;
+		RECORDS.set(shape, name);
+		RECORD_SHAPES.set(name, `{ ${shape} }`);
+	}
+	return name;
+};
+
+/**
+ * @param {string} type a type
+ * @returns {string} it, a record written as its shape
+ */
+const recordShape = (type) =>
+	type.replace(
+		/record#\d+/g,
+		(name) => /** @type {string} */ (RECORD_SHAPES.get(name))
+	);
+
+/**
+ * @param {string} inner what is between an object type's braces
+ * @returns {string[]} its members, split at the commas and semicolons outside brackets
+ */
+const recordMembers = (inner) => {
+	/** @type {string[]} */
+	const parts = [];
+	let depth = 0;
+	let from = 0;
+	for (let i = 0; i <= inner.length; i++) {
+		const character = inner[i];
+		if ("<[({".includes(character) && i < inner.length) {
+			depth++;
+		} else if (
+			(character === ">" && inner[i - 1] !== "=") ||
+			character === "]" ||
+			character === ")" ||
+			character === "}"
+		) {
+			depth--;
+		} else if (
+			i === inner.length ||
+			((character === "," || character === ";") && depth === 0)
+		) {
+			const part = inner.slice(from, i).trim();
+			if (part !== "") parts.push(part);
+			from = i + 1;
+		}
+	}
+	return parts;
+};
 
 /**
  * @param {JavascriptPath} site the path
@@ -1038,6 +1107,21 @@ const checkNumbers = (code, filename, facts) => {
 	const signatures = facts ? facts.signatures : new Map();
 	/** @type {Map<string, Map<string, string | null>>} */
 	const classes = facts ? facts.classes : new Map();
+
+	/**
+	 * @param {[string, string][]} fields a record's fields and their types
+	 * @returns {string} the class it compiles as, its fields in order of name
+	 */
+	const addRecord = (fields) => {
+		const name = recordName(fields);
+		if (!classes.has(name)) {
+			classes.set(
+				name,
+				new Map([...fields].sort(([a], [b]) => (a < b ? -1 : 1)))
+			);
+		}
+		return name;
+	};
 	/** @type {Map<string, string>} */
 	const parents = facts ? facts.parents : new Map();
 	/** @type {Map<string, Map<string, HostMember>>} */
@@ -1055,7 +1139,8 @@ const checkNumbers = (code, filename, facts) => {
 	const foldedRegExps = code.includes("new RegExp")
 		? require("./regexp-program").constantRegExps(code, filename).regexps
 		: new Map();
-	// Each `@typedef {object}`'s properties as written: an object a host passes in.
+	// Each `@typedef {object}` with a function among its properties, as written:
+	// an object a host passes in. One holding data alone is a record.
 	/** @type {Map<string, Map<string, string>>} */
 	const hostTypes = new Map();
 	for (const comment of comments) {
@@ -1077,6 +1162,9 @@ const checkNumbers = (code, filename, facts) => {
 			if (name !== null) {
 				properties.set(name[1], text.slice(tag.lastIndex, end - 1));
 			}
+		}
+		if ([...properties.values()].every((type) => !type.includes("=>"))) {
+			continue;
 		}
 		hostTypes.set(named[1], properties);
 		if (!hosts.has(named[1])) hosts.set(named[1], new Map());
@@ -1232,6 +1320,22 @@ const checkNumbers = (code, filename, facts) => {
 			);
 		}
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
+		// `{ a: T, b?: U }`: a record, compiled as a class of those fields.
+		if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
+			/** @type {[string, string][]} */
+			const fields = [];
+			for (const member of recordMembers(trimmed.slice(1, -1))) {
+				const field =
+					/^(?:readonly\s+)?([A-Za-z_$][\w$]*)(\??)\s*:\s*([^]+)$/.exec(member);
+				const type =
+					field === null
+						? null
+						: typeIn(field[2] === "?" ? `${field[3]} | undefined` : field[3]);
+				if (field === null || type === null) return null;
+				fields.push([field[1], type]);
+			}
+			return addRecord(fields);
+		}
 		if (classes.has(trimmed) || hostTypes.has(trimmed) || trimmed === MATCH) {
 			return trimmed;
 		}
@@ -1280,8 +1384,21 @@ const checkNumbers = (code, filename, facts) => {
 			const element = typeIn(list[1]);
 			return element === null ? null : `Array<${element}>`;
 		}
-		return valueType(written, filename);
+		const value = valueType(written, filename);
+		if (value !== null || resolving.has(trimmed)) return value;
+		// A `@typedef` of an object type: the record it is, unless it names itself.
+		const record = types.recordType(trimmed, filename);
+		if (record === null) return null;
+		resolving.add(trimmed);
+		try {
+			return typeIn(record);
+		} finally {
+			resolving.delete(trimmed);
+		}
 	};
+	// Each `@typedef` being read as a record: one naming itself is no record.
+	/** @type {Set<string>} */
+	const resolving = new Set();
 
 	/**
 	 * @param {string} typeName an object type a host passes in
@@ -1878,6 +1995,9 @@ const checkNumbers = (code, filename, facts) => {
 		// Each array literal's items, typed, so one takes the items' type it is stored as.
 		/** @type {Map<number, [number, Typed][]>} */
 		const arrayItems = new Map();
+		// Each object literal's fields, typed, so one takes the record it is stored as.
+		/** @type {Map<number, [string, number, Typed][]>} */
+		const objectItems = new Map();
 
 		/**
 		 * @param {string | null} target the type a value is stored as
@@ -1886,6 +2006,42 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const store = (target, value, node) => {
 			if (target === null || target === "void" || value.type === null) return;
+			const fields = objectItems.get(node);
+			const record = RECORD_SHAPES.has(target)
+				? classes.get(target)
+				: undefined;
+			if (
+				fields !== undefined &&
+				record !== undefined &&
+				value.type !== target
+			) {
+				for (const [name, item, typed] of fields) {
+					const field = record.get(name);
+					if (field === undefined) {
+						report(
+							"mismatched-types",
+							site.start(item),
+							`\`${recordShape(target)}\` has no field \`${name}\``
+						);
+					} else {
+						store(field, typed, item);
+					}
+				}
+				for (const [name, field] of record) {
+					if (
+						optionalBase(field) === null &&
+						fields.every(([written]) => written !== name)
+					) {
+						report(
+							"mismatched-types",
+							site.start(node),
+							`the field \`${name}\` of \`${recordShape(target)}\` is missing`
+						);
+					}
+				}
+				if (facts) facts.types.set(rangeKey(site, node), target);
+				return;
+			}
 			const items = arrayItems.get(node);
 			const element = listElement(target);
 			if (items !== undefined && element !== null && value.type !== target) {
@@ -2645,6 +2801,36 @@ const checkNumbers = (code, filename, facts) => {
 					}
 					arrayItems.set(node, items);
 					return element === null ? UNKNOWN : of(`Array<${element.type}>`);
+				}
+				case NodeType.ObjectExpression: {
+					// A record of what its values are, as a struct literal is; or the record it is stored as.
+					const count = site.fieldCount(Field.properties, node);
+					/** @type {[string, number, Typed][]} */
+					const items = [];
+					for (let i = 0; i < count; i++) {
+						const property = site.field(i, Field.properties, node);
+						const key = site.field(0, Field.key, property);
+						const value = site.field(0, Field.value, property);
+						if (
+							site.type(property) !== NodeType.Property ||
+							site.flag(Flag.computed, property) ||
+							site.textOf(Part.kind, property) !== "init" ||
+							site.type(key) !== NodeType.Identifier
+						) {
+							return UNKNOWN;
+						}
+						items.push([site.name(key), value, typeOf(value)]);
+					}
+					objectItems.set(node, items);
+					if (items.some(([, , typed]) => typed.type === null)) return UNKNOWN;
+					return of(
+						addRecord(
+							items.map(([name, , typed]) => [
+								name,
+								/** @type {string} */ (typed.type)
+							])
+						)
+					);
 				}
 				case NodeType.ConditionalExpression:
 					condition(site.field(0, Field.test, node));

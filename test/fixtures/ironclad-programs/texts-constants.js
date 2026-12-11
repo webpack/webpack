@@ -37,4 +37,12 @@ function weight(index) {
 	return WEIGHTS[index];
 }
 
-module.exports = { CSS, KINDS, MARKUP, UNREAD, weight };
+/**
+ * @param {string} text a text
+ * @returns {{ length: i32 }} its length, in a record the other file writes too
+ */
+function measured(text) {
+	return { length: text.length };
+}
+
+module.exports = { CSS, KINDS, MARKUP, UNREAD, measured, weight };

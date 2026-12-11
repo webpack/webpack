@@ -4,7 +4,7 @@
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
 
-const { CSS, KINDS, MARKUP, weight } = require("./texts-constants");
+const { CSS, KINDS, MARKUP, measured, weight } = require("./texts-constants");
 
 /**
  * @param {readonly string[]} words words, only read
@@ -22,6 +22,10 @@ function lengthOf(words) {
  */
 function kindOf(kind) {
 	if (kind === CSS) return 1;
+	const measure = measured(kind);
+	/** @type {{ length: i32 }} */
+	const copy = { length: measure.length };
+	if (copy.length === 0) return 0;
 	/** @type {string[]} */
 	const words = [kind, MARKUP];
 	return KINDS.has(kind) ? 2 : lengthOf(words) + weight(2) * 100;

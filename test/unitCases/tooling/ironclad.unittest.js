@@ -2314,6 +2314,36 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on records: object literals written in place or named by a `@typedef`", async () => {
+		expect(
+			await differences("records", callsOf("records", [[3], [-4], [0]]))
+		).toEqual([]);
+		const { compile } = require("../../../tooling/ironclad/compile");
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"// Two records.",
+					"/** @returns {{ x: number, y: number }} a point with a field it has not */",
+					"function extra() {",
+					"\treturn { x: 1, y: 2, z: 3 };",
+					"}",
+					"/** @returns {{ x: number, y: number }} a point with a field missing */",
+					"function missing() {",
+					"\treturn { x: 1 };",
+					"}",
+					"module.exports = { extra, missing };"
+				].join("\n"),
+				"mistyped-records.js"
+			)
+		).rejects.toThrow(
+			[
+				"mistyped-records.js:5:26: `{ x: f64; y: f64 }` has no field `z` (mismatched-types)",
+				"mistyped-records.js:9:9: the field `y` of `{ x: f64; y: f64 }` is missing (mismatched-types)"
+			].join("\n")
+		);
+	});
+
 	it("matches Node.js on functions typed by one `@type` function type", async () => {
 		expect(
 			await differences(
