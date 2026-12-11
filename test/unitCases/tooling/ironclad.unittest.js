@@ -2373,6 +2373,15 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on dictionaries: `Record<string, V>` made, written and read by key", async () => {
+		expect(
+			await differences(
+				"dictionaries",
+				callsOf("lookup", [["clippath"], ["glyph"], ["no"]])
+			)
+		).toEqual([]);
+	});
+
 	it("matches Node.js on functions typed by one `@type` function type", async () => {
 		expect(
 			await differences(

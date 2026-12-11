@@ -1580,6 +1580,12 @@ const compile = async (
 		 */
 		const lowerFile = (code, file, filename, prefix, runtime) => {
 			const locations = new LocConverter(code, "javascript");
+			/**
+			 * @param {number} start where a node starts
+			 * @param {number} end where it ends
+			 * @returns {string} its source
+			 */
+			const sourceOf = (start, end) => code.slice(start, end);
 			const { problems, facts } = checked(code, filename, runtime);
 			for (const typeName of facts.hosts.keys()) hostTypes.add(typeName);
 			/** @type {number[]} */
@@ -3521,7 +3527,16 @@ const compile = async (
 							return result;
 						}
 						case NodeType.MemberExpression:
-							return lowerMember(node);
+							return dictionaryOf(node) === null
+								? lowerMember(node)
+								: lowerTableCall(
+										node,
+										site.field(0, Field.object, node),
+										/** @type {string} */ (dictionaryOf(node)),
+										"get",
+										[site.field(0, Field.property, node)],
+										true
+									);
 						case NodeType.ThisExpression:
 							if (thisType === null) throw notSupported(node);
 							return {
@@ -3535,12 +3550,29 @@ const compile = async (
 
 				/**
 				 * @param {number} node an expression
+				 * @returns {string | null} the dictionary's type when it is `table[key]`, else `null`
+				 */
+				const dictionaryOf = (node) => {
+					if (
+						site.type(node) !== NodeType.MemberExpression ||
+						!site.flag(Flag.computed, node)
+					) {
+						return null;
+					}
+					const type = facts.types.get(
+						rangeKey(site, site.field(0, Field.object, node))
+					);
+					return type === undefined || mapTypes(type) === null ? null : type;
+				};
+
+				/**
+				 * @param {number} node an expression
 				 * @returns {number} what it freezes when it is `Object.freeze(value)`, else `0`
 				 */
 				const frozenValue = (node) => {
 					if (site.type(node) !== NodeType.CallExpression) return 0;
 					const callee = site.field(0, Field.callee, node);
-					return code.slice(site.start(callee), site.end(callee)) ===
+					return sourceOf(site.start(callee), site.end(callee)) ===
 						"Object.freeze"
 						? site.field(0, Field.arguments, node)
 						: 0;
@@ -4578,6 +4610,17 @@ const compile = async (
 							),
 							type: "i32"
 						};
+					}
+					// `table[key] = value` sets a dictionary's entry.
+					const dictionary = dictionaryOf(left);
+					if (dictionary !== null && operator === "=") {
+						return lowerTableCall(
+							node,
+							site.field(0, Field.object, left),
+							dictionary,
+							"set",
+							[site.field(0, Field.property, left), right]
+						);
 					}
 					const setter =
 						site.type(left) === NodeType.MemberExpression
@@ -5707,6 +5750,37 @@ const compile = async (
 						TEXT_NUMBERS.has(receiver)
 					) {
 						return stringOf(object, node);
+					}
+					// `Object.keys(table)`: a new array of a dictionary's keys.
+					if (owner === "Object" && property === "keys" && count === 1) {
+						const type = typeAt(node);
+						const key = /** @type {string} */ (listElement(type));
+						const array = addLocal(binaryen.i32);
+						usesLists = true;
+						return {
+							expression: module.block(
+								null,
+								[
+									module.local.set(
+										array,
+										module.call(
+											`${ARRAYS_PREFIX}arrayNew`,
+											[module.i32.const(slotOf(key))],
+											binaryen.i32
+										)
+									),
+									spreadItems(
+										module.local.get(array, binaryen.i32),
+										args[0],
+										key,
+										true
+									),
+									module.local.get(array, binaryen.i32)
+								],
+								binaryen.i32
+							),
+							type
+						};
 					}
 					if (owner === "Math") {
 						if (property === "imul" && count === 2) {
@@ -6992,15 +7066,16 @@ const compile = async (
 				 * @param {ExpressionRef} array the array appended to
 				 * @param {number} source the spread array or set
 				 * @param {string} element the array's item type
+				 * @param {boolean=} keys whether a map gives its keys, as `Object.keys` does
 				 * @returns {ExpressionRef} the appending
 				 */
-				const spreadItems = (array, source, element) => {
+				const spreadItems = (array, source, element, keys) => {
 					const type = typeAt(source);
 					const keyed = keyOf(type);
 					if (
 						isOwned(element) ||
 						(keyed !== null &&
-							(tableValueOf(type) !== null ||
+							((tableValueOf(type) !== null && !keys) ||
 								wasmType(keyed, binaryen) !== binaryen.i32))
 					) {
 						throw new Refusal(
@@ -7200,7 +7275,17 @@ const compile = async (
 						return module.block(null, code, binaryen.i32);
 					}
 					const tableKey = keyOf(type);
-					if (tableKey !== null && site.type(node) === NodeType.NewExpression) {
+					// `Object.create(null)` is an empty dictionary, as `new Map()` is.
+					const created =
+						site.type(node) === NodeType.CallExpression &&
+						sourceOf(
+							site.start(site.field(0, Field.callee, node)),
+							site.end(site.field(0, Field.callee, node))
+						) === "Object.create";
+					if (
+						tableKey !== null &&
+						(site.type(node) === NodeType.NewExpression || created)
+					) {
 						usesTables = true;
 						const valueType = tableValueOf(type);
 						const table = addLocal(binaryen.i32);
@@ -7221,7 +7306,7 @@ const compile = async (
 								)
 							)
 						];
-						const count = site.fieldCount(Field.arguments, node);
+						const count = created ? 0 : site.fieldCount(Field.arguments, node);
 						const items =
 							count === 1 ? site.field(0, Field.arguments, node) : 0;
 						// A module-level array is a binding the checker typed, not an expression.
