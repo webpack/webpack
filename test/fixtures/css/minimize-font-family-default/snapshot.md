@@ -47,14 +47,14 @@ Stylesheet[79,418]
 
 ```
 /*! declined: `default` is reserved, so a family spelled so keeps its quotes */.a {
-font-family: "default", serif;
+  font-family: "default", serif;
 }/*! declined: ...in any case */.b {
-font-family: "Default", serif;
+  font-family: "Default", serif;
 }/*! declined: ...and as the family an `@font-face` declares */@font-face {
-font-family: "default";
-src: url(a.woff2);
+  font-family: "default";
+  src: url(a.woff2);
 }/*! font-family: a name only containing the word is unquoted as before */.c {
-font-family: "Defaults", serif;
+  font-family: "Defaults", serif;
 }
 ```
 
