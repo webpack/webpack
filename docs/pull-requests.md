@@ -108,14 +108,14 @@ A stale base makes CI lie both ways: `Code Size` and benchmarks compare against 
 
 CI tests each PR against its own base only, so two PRs changing the same code can both be green and still break `main` once both land. #23954 (printer output) and #23949 (new printer snapshots) shared no file, merged 38 minutes apart and turned `unit` red with 13 stale snapshots.
 
-**Overlap check**, before the first commit and again before opening. A session starts from a fresh clone of `main` and sees no other session's or tool's branches, so this check is the only way to find them. List the requester's open PRs and the files each touches:
+**Overlap check**, before the first commit and again before opening. A session starts from a fresh clone of `main` and sees no other session's or tool's branches, so this check is the only way to find them. List the open PRs of the requester and of the session's GitHub account (`gh api user --jq .login`, when it differs) and the files each touches:
 
 ```bash
-gh api 'repos/webpack/webpack/pulls?state=open&per_page=100&page=<N>' --jq '.[] | select(.user.login=="<requester>") | "\(.number) \(.head.ref) \(.title)"'
+gh api 'repos/webpack/webpack/pulls?state=open&per_page=100&page=<N>' --jq '.[] | select(.user.login=="<requester>" or .user.login=="<session account>") | "\(.number) \(.head.ref) \(.title)"'
 gh api 'repos/webpack/webpack/pulls/<number>/files?per_page=100&page=<N>' --jq '.[] | .filename, .previous_filename // empty'
 ```
 
-Raise `page` from 1 until a page returns fewer than 100 entries (`--paginate` can stop after the first page). Compare them with `git diff --name-only --no-renames origin/main...HEAD`, which lists both paths of a rename, or with the files you plan to touch. Then classify each open PR:
+Raise `page` from 1 until a page returns fewer than 100 entries (`--paginate` can stop after the first page). Before the first commit, compare them with the files you plan to touch, since a committed diff is still empty. Afterwards, use `git diff --name-only --no-renames origin/main...HEAD`, which lists both paths of a rename. Then classify each open PR:
 
 - **Independent** (different code, neither needs the other, neither changes what the other prints or snapshots, either merge order is clean): branch from `main`.
 - **Dependent** (needs the other PR's change; edits the same functions, tests, snapshots or generated files; or changes the output of a printer, minifier, code generator or runtime template whose snapshots or fixtures the other PR adds or edits): branch from that PR's branch, open with it as the base and write `Stacked on #<number>` in the Summary. "Not behind `main`" above then means not behind that branch.
