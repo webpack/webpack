@@ -2091,10 +2091,13 @@ describe("ironclad/compiled programs", () => {
 				]),
 				...callsOf("narrowedFloat", [[2]]),
 				...callsOf("listed", [[3], [-1]]),
-				...callsOf("pastRange", [[3], [255]])
+				...callsOf("pastRange", [[3], [255]]),
+				...callsOf("narrowedInteger", [[100], [300], [-1]])
 			])
 		).toEqual([
-			"narrowed(1.5, 'abc'): JavaScript 101, compiled threw 'unreachable'"
+			"narrowed(1.5, 'abc'): JavaScript 101, compiled threw 'unreachable'",
+			"narrowedInteger(300): JavaScript 601, compiled threw 'unreachable'",
+			"narrowedInteger(-1): JavaScript -1, compiled threw 'unreachable'"
 		]);
 	});
 
@@ -3064,7 +3067,7 @@ describe("ironclad/numbers", () => {
 					"	}",
 					"}",
 					"/**",
-					" * @returns {i32} rejected three times",
+					" * @returns {i32} rejected twice: an `i32` into a `u8` is checked when it runs",
 					" */",
 					"function use() {",
 					"	const point = new Point(1, 300);",
@@ -3075,7 +3078,6 @@ describe("ironclad/numbers", () => {
 			)
 		).toEqual([
 			"28:29 literal-out-of-range: `300` does not fit in `u8`",
-			"29:12 mismatched-types: expected `u8`, found `i32`",
 			"30:21 mismatched-types: expected `u8`, found `1.5`"
 		]);
 	});
