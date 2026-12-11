@@ -51,7 +51,8 @@ object literals of constants are enums, arrow functions are functions, and a
 typed array table can be filled by a loop there. A class field may hold a string, and an owned field may be
 `T | undefined`, a pointer that is null for `undefined`. A class may extend another: an overridden method is
 called through a dispatch function on the instance's class id, as a vtable does. A
-regular expression of one ASCII character class compiles to a scan. An
+regular expression of one ASCII character class compiles to a scan; any other
+runs in `regexps.js`, a backtracking matcher compiled in from the subset. An
 object a host passes in, such as a tokenizer's callbacks, is a handle whose
 properties are host imports; `lib/html/syntax-tokenizer.js` compiles whole. A top-level `class` compiles to a fixed layout: fields from
 its constructor, methods taking `this` first; an instance is owned like an
