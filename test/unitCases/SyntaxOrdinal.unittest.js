@@ -1,6 +1,6 @@
 "use strict";
 
-const { answerOf, fixtures } = require("../helpers/fixture");
+const { fixtures } = require("../helpers/fixture");
 const webpack = require("../..");
 
 /** @typedef {import("../../lib/css/syntax-parser").CssProcessOptions["skip"]} CssSkip */
@@ -95,36 +95,42 @@ const RUNS = {
  * @param {Run} run the language's run
  * @param {string} input the source
  * @param {RunOptions} options the run's options
- * @returns {Map<number, string> | string} the nodes, or why the run gave none: a throw, or two nodes sharing an ordinal
+ * @returns {Map<number, string> | string} the nodes, or why the run gave none: `refused:` and the parser's `SyntaxError`, else `throws:` and any other error, two nodes sharing an ordinal among them
  */
 const nodesOf = (run, input, options) => {
 	/** @type {Map<number, string>} */
 	const nodes = new Map();
-	const answer = answerOf(() => {
+	try {
 		run(input, options, (ordinal, node) => {
 			if (nodes.has(ordinal)) throw new Error(`duplicate ordinal ${ordinal}`);
 			nodes.set(ordinal, node);
 		});
-		return "";
-	});
-	return answer === "" ? nodes : String(answer);
+	} catch (err) {
+		const error = /** @type {Error} */ (err);
+		return `${error instanceof SyntaxError ? "refused" : "throws"}: ${
+			error.message
+		}`;
+	}
+	return nodes;
 };
 
 /**
  * Where two runs of the same kind number a node differently.
  * @param {Map<number, string> | string} first the nodes one run visited
  * @param {Map<number, string> | string} second the nodes the same run visited again
- * @returns {string | undefined} the first difference, or two nodes sharing an ordinal; undefined when both agree or both refuse the input alike
+ * @returns {string | undefined} the first difference, or why a run failed; undefined when both agree or the parser refuses the input alike in both
  */
 const differenceOf = (first, second) => {
 	if (typeof first === "string" || typeof second === "string") {
-		// A fixture the run refuses is skipped only when both runs refuse it alike.
-		if (first !== second) {
-			return `${typeof first === "string" ? first : "nodes"} != ${
-				typeof second === "string" ? second : "nodes"
-			}`;
-		}
-		return String(first).includes("duplicate") ? String(first) : undefined;
+		// Only the parser refusing an input, the same way twice, skips a fixture;
+		// where it runs out of stack depends on the stack, so no position is read.
+		const refusal = /^refused: ([\s\S]*?)(?: \(\d+:\d+\))?$/;
+		const one = typeof first === "string" ? refusal.exec(first) : null;
+		const two = typeof second === "string" ? refusal.exec(second) : null;
+		if (one !== null && two !== null && one[1] === two[1]) return undefined;
+		return `${typeof first === "string" ? first : "nodes"} != ${
+			typeof second === "string" ? second : "nodes"
+		}`;
 	}
 	if (first.size !== second.size) return `${first.size} != ${second.size}`;
 	for (const [ordinal, node] of first) {
