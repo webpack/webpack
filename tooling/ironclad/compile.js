@@ -123,20 +123,29 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @typedef {object} LiftedClosure
  * @property {string} name its function's name
  * @property {Signature} signature its signature
+ * @property {number} level its definer's depth: `0` for a top-level function
+ * @property {Set<Binding>} reads the declared variables it, or a closure it calls, may read
  */
 
 /**
- * A function's frame, shared by every closure it defines: a slot for each
- * variable they capture, spilled before a closure is called and reloaded after.
- * @typedef {object} Frame
- * @property {Map<Binding, number>} slots each capturing binding's offset in it
- * @property {number} size its size in bytes
+ * A captured variable's slot, in the frame of the function declaring it.
+ * @typedef {object} Home
+ * @property {number} level that function's depth
+ * @property {number} offset where in its frame
+ */
+
+/**
+ * What a top-level function and every closure inside it share.
+ * @typedef {object} ClosureTree
+ * @property {Map<Binding, Home>} homes each captured variable's slot, by its binding or a closure's copy of it
+ * @property {Map<Binding, Binding>} origins each copy's declared binding
  */
 
 /**
  * @typedef {object} ClosureContext
  * @property {string} key its signature's key
- * @property {Frame} frame the frame it gets first, after any `this`
+ * @property {LiftedClosure} lifted the closure
+ * @property {ClosureTree} tree what it shares with the functions around it
  * @property {Map<string, Binding>} captures what it reads of the functions around it, by name
  * @property {boolean} mutatesThis whether the method it is in may write `this`
  */
@@ -2287,21 +2296,50 @@ const compile = async (
 					return shift + parameterCount + localTypes.length - 1;
 				};
 
-				// The frame's pointer: a closure's parameter, or a local its definer allocates.
-				/** @type {Frame | null} */
-				let frame = closure === null ? null : closure.frame;
-				let frameIndex = closure === null ? -1 : shift - 1;
+				// A function defining closures has a frame, freed when it returns; a
+				// closure gets its definer's, and keeps it first in its own, so each
+				// frame out is a load away.
+				const level = closure === null ? 0 : closure.lifted.level + 1;
+				/** @type {ClosureTree} */
+				const tree =
+					closure === null
+						? { homes: new Map(), origins: new Map() }
+						: closure.tree;
+				const parentIndex = shift - 1;
+				let frameIndex = -1;
+				let frameSize = level === 0 ? 0 : 8;
 				// A closure's copies of what it captures, written back when it returns.
-				/** @type {[Binding, number][]} */
+				/** @type {Binding[]} */
 				const held = [];
 
 				/**
+				 * @param {number} depth a function's depth, this one's or one around it
+				 * @returns {ExpressionRef} the pointer to its frame
+				 */
+				const framePointer = (depth) => {
+					if (depth === level) {
+						return module.local.get(frameIndex, binaryen.i32);
+					}
+					let pointer = module.local.get(parentIndex, binaryen.i32);
+					for (let i = level - 1; i > depth; i--) {
+						pointer = module.i32.load(0, 4, pointer);
+					}
+					return pointer;
+				};
+
+				/**
+				 * @param {Binding} binding a captured binding or copy
+				 * @returns {Binding} the binding declaring it
+				 */
+				const originOf = (binding) => tree.origins.get(binding) || binding;
+
+				/**
 				 * @param {number} wasm a slot's WebAssembly type
-				 * @param {number} offset where it is in the frame
+				 * @param {Home} home the slot
 				 * @returns {ExpressionRef} its value
 				 */
-				const frameLoad = (wasm, offset) => {
-					const pointer = module.local.get(frameIndex, binaryen.i32);
+				const frameLoad = (wasm, { level: depth, offset }) => {
+					const pointer = framePointer(depth);
 					if (wasm === binaryen.f64) return module.f64.load(offset, 8, pointer);
 					if (wasm === binaryen.f32) return module.f32.load(offset, 4, pointer);
 					if (wasm === binaryen.i64) return module.i64.load(offset, 8, pointer);
@@ -2309,13 +2347,15 @@ const compile = async (
 				};
 
 				/**
-				 * @param {Binding} binding a capturing binding
-				 * @param {number} offset its slot
+				 * @param {Binding} binding a captured binding or copy
 				 * @returns {ExpressionRef} its local stored in its slot
 				 */
-				const frameStore = (binding, offset) => {
+				const frameStore = (binding) => {
+					const { level: depth, offset } = /** @type {Home} */ (
+						tree.homes.get(binding)
+					);
 					const wasm = wasmType(binding.type, binaryen);
-					const pointer = module.local.get(frameIndex, binaryen.i32);
+					const pointer = framePointer(depth);
 					const value = module.local.get(binding.index, wasm);
 					if (wasm === binaryen.f64) {
 						return module.f64.store(offset, 8, pointer, value);
@@ -2368,9 +2408,7 @@ const compile = async (
 							continue;
 						}
 						const wasm = wasmType(binding.type, binaryen);
-						const offset = /** @type {number} */ (
-							closure.frame.slots.get(binding)
-						);
+						const home = /** @type {Home} */ (tree.homes.get(binding));
 						/** @type {Binding} */
 						const copy = {
 							...binding,
@@ -2383,11 +2421,12 @@ const compile = async (
 										: "borrow"
 									: binding.mode
 						};
-						closure.frame.slots.set(copy, offset);
-						held.push([copy, offset]);
+						tree.homes.set(copy, home);
+						tree.origins.set(copy, originOf(binding));
+						held.push(copy);
 						scopes[0].set(captured, copy);
 						current.code.push(
-							module.local.set(copy.index, frameLoad(wasm, offset))
+							module.local.set(copy.index, frameLoad(wasm, home))
 						);
 					}
 				}
@@ -4969,8 +5008,7 @@ const compile = async (
 					}
 					if (
 						lent.some(({ index }) => index === binding.index) ||
-						isLent(binding.name) ||
-						(frame !== null && frame.slots.has(binding))
+						isLent(binding.name)
 					) {
 						borrowError(
 							"E0505",
@@ -5990,45 +6028,36 @@ const compile = async (
 
 				/**
 				 * Lifts a closure the function defines to a function of its own,
-				 * which gets the frame; each variable it names gets a slot there.
+				 * which gets the frame; each variable it names declared here gets a slot there.
 				 * @param {number} id its binding
 				 * @param {number} fn the function
 				 */
 				const lowerClosure = (id, fn) => {
-					if (frame === null) {
-						frame = { slots: new Map(), size: 0 };
-						frameIndex = addLocal(binaryen.i32);
-					}
-					const currentFrame = frame;
+					if (frameIndex === -1) frameIndex = addLocal(binaryen.i32);
 					/** @type {Set<string>} */
 					const names = new Set();
 					namesIn(fn, names);
 					/** @type {Map<string, Binding>} */
 					const captures = new Map();
+					/** @type {Set<Binding>} */
+					const reads = new Set();
 					for (const captured of names) {
 						if (!lookupLocal(captured)) continue;
 						const binding = lookup(captured, fn);
 						captures.set(captured, binding);
-						if (
-							binding.closure !== undefined ||
-							currentFrame.slots.has(binding)
-						) {
-							continue;
-						}
-						// A closure's own variables would share one slot between its calls.
-						if (closure !== null) {
-							throw new Refusal(
-								`a closure captures \`${captured}\` of another closure, which is not supported yet`,
-								site.start(fn)
-							);
-						}
-						currentFrame.slots.set(binding, currentFrame.size);
-						currentFrame.size += 8;
+						if (binding.closure !== undefined) continue;
+						reads.add(originOf(binding));
+						if (tree.homes.has(binding)) continue;
+						tree.homes.set(binding, { level, offset: frameSize });
+						frameSize += 8;
 					}
 					const key = `${CLOSURE}${rangeKey(site, fn)}`;
+					/** @type {LiftedClosure} */
 					const lifted = {
 						name: `${name}~${site.name(id)}@${site.start(fn)}`,
-						signature: /** @type {Signature} */ (facts.signatures.get(key))
+						signature: /** @type {Signature} */ (facts.signatures.get(key)),
+						level,
+						reads
 					};
 					/** @type {Binding} */
 					const binding = {
@@ -6047,15 +6076,17 @@ const compile = async (
 					captures.set(site.name(id), binding);
 					lowerFunction(site, fn, lifted.name, functions, thisType, {
 						key,
-						frame: currentFrame,
+						lifted,
+						tree,
 						captures,
 						mutatesThis
 					});
 				};
 
 				/**
-				 * Calls a closure: every variable with a slot is spilled to the
-				 * frame first, as it may read it, and reloaded after, as it may write it.
+				 * Calls a closure: every variable with a slot is spilled there first,
+				 * as it may read it, and reloaded after, as it may write it; what it
+				 * reads of this function's owners is used, so not moved before.
 				 * @param {Binding} named the closure's binding
 				 * @param {number[]} args its arguments
 				 * @param {number} node the call
@@ -6067,13 +6098,24 @@ const compile = async (
 					if (!passes(args.length, calledSignature)) {
 						throw arityError(named.name, calledSignature, node);
 					}
-					const currentFrame = /** @type {Frame} */ (frame);
+					for (const read of called.reads) {
+						if (closure !== null) closure.lifted.reads.add(read);
+						const home = /** @type {Home} */ (tree.homes.get(read));
+						if (home.level === level && read.mode === "own") {
+							current.events.push({
+								kind: "use",
+								index: read.index,
+								name: read.name,
+								start: site.start(node)
+							});
+						}
+					}
 					/** @type {ExpressionRef[]} */
 					const code = [];
 					/** @type {ExpressionRef[]} */
 					const passed =
 						thisType === null ? [] : [module.local.get(0, binaryen.i32)];
-					passed.push(module.local.get(frameIndex, binaryen.i32));
+					passed.push(framePointer(called.level));
 					// The arguments first: they may write what is spilled.
 					for (const [i, value] of argumentsOf(
 						args,
@@ -6088,27 +6130,27 @@ const compile = async (
 						code.push(module.local.set(argument, value));
 						passed.push(module.local.get(argument, wasm));
 					}
-					/** @type {[Binding, number][]} */
+					/** @type {Binding[]} */
 					const spilled = [];
 					for (const scope of scopes) {
 						for (const binding of scope.values()) {
-							const offset = currentFrame.slots.get(binding);
-							if (offset !== undefined) spilled.push([binding, offset]);
+							if (tree.homes.has(binding)) spilled.push(binding);
 						}
 					}
-					for (const [binding, offset] of spilled) {
-						code.push(frameStore(binding, offset));
-					}
+					for (const binding of spilled) code.push(frameStore(binding));
 					const returnType = /** @type {string} */ (calledSignature.returns);
 					const wasm = wasmType(returnType, binaryen);
 					const call = module.call(prefix + called.name, passed, wasm);
 					const result = returnType === "void" ? -1 : addLocal(wasm);
 					code.push(result === -1 ? call : module.local.set(result, call));
-					for (const [binding, offset] of spilled) {
+					for (const binding of spilled) {
 						code.push(
 							module.local.set(
 								binding.index,
-								frameLoad(wasmType(binding.type, binaryen), offset)
+								frameLoad(
+									wasmType(binding.type, binaryen),
+									/** @type {Home} */ (tree.homes.get(binding))
+								)
 							)
 						);
 					}
@@ -6471,8 +6513,9 @@ const compile = async (
 				}
 
 				checkMoves(blocks);
-				// Closures that capture nothing get a null frame, never read.
-				if (closure === null && frame !== null && frame.size > 0) {
+				// Closures of a top-level function that capture nothing get a null frame, never read.
+				const framed = frameIndex !== -1 && frameSize > 0;
+				if (framed) {
 					usesHeap = true;
 					const pointer = module.local.get(frameIndex, binaryen.i32);
 					blocks[0].code.unshift(
@@ -6480,11 +6523,21 @@ const compile = async (
 							frameIndex,
 							module.call(
 								`${HEAP_PREFIX}allocate`,
-								[module.i32.const(frame.size)],
+								[module.i32.const(frameSize)],
 								binaryen.i32
 							)
 						),
-						module.if(module.i32.eqz(pointer), module.unreachable())
+						module.if(module.i32.eqz(pointer), module.unreachable()),
+						...(level === 0
+							? []
+							: [
+									module.i32.store(
+										0,
+										4,
+										pointer,
+										module.local.get(parentIndex, binaryen.i32)
+									)
+								])
 					);
 				}
 				const relooper = new binaryen.Relooper(module);
@@ -6493,19 +6546,17 @@ const compile = async (
 					const code = [...block.code];
 					if (terminator !== null && terminator.kind === "return") {
 						let value = terminator.value;
-						// A closure writes back what it captured; its definer frees the frame.
-						const leaving =
-							closure !== null
-								? held.map(([binding, offset]) => frameStore(binding, offset))
-								: frame !== null && frame.size > 0
-									? [
-											module.call(
-												`${HEAP_PREFIX}release`,
-												[module.local.get(frameIndex, binaryen.i32)],
-												binaryen.none
-											)
-										]
-									: [];
+						// A closure writes back what it captured; a function frees its frame.
+						const leaving = held.map(frameStore);
+						if (framed) {
+							leaving.push(
+								module.call(
+									`${HEAP_PREFIX}release`,
+									[module.local.get(frameIndex, binaryen.i32)],
+									binaryen.none
+								)
+							);
+						}
 						if (leaving.length > 0 && value !== null) {
 							const wasm = wasmType(returns, binaryen);
 							const temporary = addLocal(wasm);

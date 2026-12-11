@@ -132,6 +132,66 @@ function doubled(word) {
 	return twice();
 }
 
+class Chunk {
+	/**
+	 * @param {i32} size its size
+	 */
+	constructor(size) {
+		this.size = size;
+	}
+}
+
+/**
+ * @param {Chunk} chunk a chunk, taken by move
+ * @returns {i32} its size
+ */
+function consume(chunk) {
+	return chunk.size;
+}
+
+/**
+ * @param {i32} size a size
+ * @returns {i32} a chunk's size read by a closure, then the chunk moved
+ * away after the closure's last call, as Rust's borrows end at their last use
+ */
+function movedAfter(size) {
+	const chunk = new Chunk(size);
+	/**
+	 * @returns {i32} the chunk's size
+	 */
+	const read = () => chunk.size;
+	const first = read();
+	return first + consume(chunk);
+}
+
+/**
+ * @param {i32} n how deep to recurse
+ * @returns {i32} a sum built by a recursive closure whose own variables
+ * a closure inside it captures, each call with a frame of its own
+ */
+function nested(n) {
+	let total = 0;
+	/**
+	 * @param {i32} k a depth
+	 * @returns {i32} what this depth adds
+	 */
+	const outer = (k) => {
+		let local = k * 10;
+		/**
+		 * @returns {void}
+		 */
+		const inner = () => {
+			local += k;
+			total += 1;
+		};
+		inner();
+		if (k > 0) local += outer(k - 1);
+		inner();
+		return local;
+	};
+	return outer(n) * 1000 + total;
+}
+
 class Tally {
 	constructor() {
 		/** @type {i32} */
@@ -170,6 +230,8 @@ module.exports = {
 	doubled,
 	factorial,
 	measured,
+	movedAfter,
+	nested,
 	scaled,
 	tallied,
 	vowels
