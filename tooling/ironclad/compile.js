@@ -2538,12 +2538,8 @@ const compile = async (
 						layouts.get(className)
 					);
 				for (const [field, { type }] of layout.fields) {
-					if (type === null) {
-						throw new Refusal(
-							`the field \`${field}\` needs a type: a number, a typed array or a class`,
-							site.start(node)
-						);
-					}
+					// A field of no type the compiler has is left out: code using it refuses.
+					if (type === null) continue;
 					if (dropMethods.has(type)) {
 						throw new Refusal(
 							`the field \`${field}\` holds a value with \`@drop\`, which only its holder's \`@drop\` could run: not supported yet`,
@@ -2955,10 +2951,48 @@ const compile = async (
 
 				/**
 				 * @param {number} node an expression
+				 * @returns {string | null} the field it names when that field is one a class left out, as `_parseError`
+				 */
+				const leftOutField = (node) => {
+					if (
+						site.type(node) !== NodeType.MemberExpression ||
+						site.flag(Flag.computed, node)
+					) {
+						return null;
+					}
+					const holder = facts.types.get(
+						rangeKey(site, site.field(0, Field.object, node))
+					);
+					const layout =
+						holder === undefined || holder === null
+							? undefined
+							: layouts.get(/** @type {string} */ (unwrapped(holder)));
+					const name = site.name(site.field(0, Field.property, node));
+					const field =
+						layout === undefined ? undefined : layout.fields.get(name);
+					return field !== undefined && field.type === null ? name : null;
+				};
+
+				/**
+				 * @param {number} node an expression
+				 */
+				const refuseLeftOut = (node) => {
+					const left = leftOutField(node);
+					if (left !== null) {
+						throw new Refusal(
+							`the field \`${left}\` is left out: it needs a type, a number, a string, an array, a table or a class`,
+							site.start(node)
+						);
+					}
+				};
+
+				/**
+				 * @param {number} node an expression
 				 * @returns {string} the type the checker gave it
 				 */
 				const typeAt = (node) => {
 					const type = facts.types.get(rangeKey(site, node));
+					refuseLeftOut(node);
 					if (type === undefined || type === null) {
 						throw new Refusal(
 							"an expression needs a number type",
@@ -4268,6 +4302,7 @@ const compile = async (
 				 * @returns {Lowered} its code and type
 				 */
 				const lowerMember = (node) => {
+					refuseLeftOut(node);
 					const owner = site.field(0, Field.object, node);
 					if (
 						site.type(owner) === NodeType.Identifier &&
@@ -4646,6 +4681,14 @@ const compile = async (
 							),
 							type: "i32"
 						};
+					}
+					// A left-out field set to nothing, as a constructor clears it: nothing to do.
+					if (
+						operator === "=" &&
+						leftOutField(left) !== null &&
+						isUndefined(right)
+					) {
+						return { expression: module.nop(), type: "void" };
 					}
 					// `table[key] = value` sets a dictionary's entry.
 					const dictionary = dictionaryOf(left);
