@@ -2785,6 +2785,46 @@ const compile = async (
 					if (from === "f32" && to === "f64") {
 						return module.f64.promote(expression);
 					}
+					// A double where an integer goes: an exact one, or the program stops.
+					if (
+						(from === "f64" || from === "f32") &&
+						SMALL_INTEGER_BITS.has(to)
+					) {
+						const double = addLocal(binaryen.f64);
+						const integer = addLocal(binaryen.i32);
+						const get = () => module.local.get(double, binaryen.f64);
+						const unsignedTarget = UNSIGNED.has(to);
+						return module.block(
+							null,
+							[
+								module.local.set(
+									double,
+									from === "f32" ? module.f64.promote(expression) : expression
+								),
+								module.local.set(
+									integer,
+									unsignedTarget
+										? module.i32.trunc_u_sat.f64(get())
+										: module.i32.trunc_s_sat.f64(get())
+								),
+								module.if(
+									module.f64.ne(
+										unsignedTarget
+											? module.f64.convert_u.i32(
+													module.local.get(integer, binaryen.i32)
+												)
+											: module.f64.convert_s.i32(
+													module.local.get(integer, binaryen.i32)
+												),
+										get()
+									),
+									module.unreachable()
+								),
+								module.local.get(integer, binaryen.i32)
+							],
+							binaryen.i32
+						);
+					}
 					throw new Refusal(
 						`a conversion from \`${from}\` to \`${to}\` is not supported yet`,
 						site.start(node)
@@ -3284,6 +3324,17 @@ const compile = async (
 					const rightBits = SMALL_INTEGER_BITS.get(right.type);
 					if (leftBits !== undefined && rightBits !== undefined) {
 						return leftBits >= rightBits ? left.type : right.type;
+					}
+					// An integer and a float meet as JavaScript's numbers do, as doubles.
+					if (
+						(leftBits !== undefined ||
+							left.type === "f32" ||
+							left.type === "f64") &&
+						(rightBits !== undefined ||
+							right.type === "f32" ||
+							right.type === "f64")
+					) {
+						return "f64";
 					}
 					throw new Refusal(
 						`\`${left.type}\` and \`${right.type}\` in one expression`,
