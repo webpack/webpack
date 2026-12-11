@@ -68,6 +68,13 @@ describe("document layout", () => {
 		).toMatchSnapshot();
 	});
 
+	it("preserves opaque string documents and their initial indentation", () => {
+		const text = "first\n raw\r\nlast\u2028line\u2029end";
+		expect(printDoc(text, { printWidth: 1 })).toBe(text);
+		expect(printDoc(text, { initialIndent: 4 })).toBe(`    ${text}`);
+		expect(printDoc("", { initialIndent: 4 })).toBe("");
+	});
+
 	it("records labels after indentation and line breaking", () => {
 		/** @type {Map<number, number>} */
 		const offsets = new Map();

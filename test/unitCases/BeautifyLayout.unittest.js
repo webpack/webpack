@@ -40,10 +40,13 @@ const processors = {
 
 describe("beautify document layout", () => {
 	for (const [language, name] of /** @type {const} */ ([
+		["css", "beautify-empty-rules"],
 		["javascript", "beautify-expression-layout"],
 		["javascript", "beautify-trailing-comments"],
 		["html", "beautify-packed-attributes"],
-		["xml", "beautify-packed-attributes"]
+		["xml", "beautify-packed-attributes"],
+		["html", "beautify-canonical-tags"],
+		["xml", "beautify-canonical-tags"]
 	])) {
 		it(`keeps ${language}/${name} stable across widths and kept trees`, () => {
 			const processor = processors[language]();
