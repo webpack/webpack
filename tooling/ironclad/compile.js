@@ -4139,9 +4139,17 @@ const compile = async (
 						};
 					}
 					const layout = layouts.get(type);
-					if (layout !== undefined && !site.flag(Flag.computed, node)) {
+					const property = site.field(0, Field.property, node);
+					// A tuple's item, `pair[0]`, is its field `0`.
+					const indexed =
+						site.flag(Flag.computed, node) &&
+						site.type(property) === NodeType.Literal;
+					if (
+						layout !== undefined &&
+						(indexed || !site.flag(Flag.computed, node))
+					) {
 						const field = layout.fields.get(
-							site.name(site.field(0, Field.property, node))
+							indexed ? String(site.value(property)) : site.name(property)
 						);
 						if (field === undefined || field.type === null) {
 							throw notSupported(node);
@@ -7311,8 +7319,10 @@ const compile = async (
 					const thawed = frozenValue(node);
 					if (thawed !== 0) return ownedValue(thawed, type);
 					// An object literal of a record: each field written, `undefined` where left out.
+					// Or an array literal of a tuple: each item its field, `0`, `1`, ….
 					if (
-						site.type(node) === NodeType.ObjectExpression &&
+						(site.type(node) === NodeType.ObjectExpression ||
+							site.type(node) === NodeType.ArrayExpression) &&
 						type.startsWith("record#")
 					) {
 						const { size, fields } =
@@ -7321,13 +7331,20 @@ const compile = async (
 							);
 						/** @type {Map<string, number>} */
 						const written = new Map();
-						const count = site.fieldCount(Field.properties, node);
-						for (let i = 0; i < count; i++) {
-							const property = site.field(i, Field.properties, node);
-							written.set(
-								site.name(site.field(0, Field.key, property)),
-								site.field(0, Field.value, property)
-							);
+						if (site.type(node) === NodeType.ArrayExpression) {
+							const count = site.fieldCount(Field.elements, node);
+							for (let i = 0; i < count; i++) {
+								written.set(String(i), site.field(i, Field.elements, node));
+							}
+						} else {
+							const count = site.fieldCount(Field.properties, node);
+							for (let i = 0; i < count; i++) {
+								const property = site.field(i, Field.properties, node);
+								written.set(
+									site.name(site.field(0, Field.key, property)),
+									site.field(0, Field.value, property)
+								);
+							}
 						}
 						usesHeap = true;
 						const record = addLocal(binaryen.i32);
@@ -7770,11 +7787,18 @@ const compile = async (
 					const id = declarator === 0 ? 0 : site.field(0, Field.id, declarator);
 					const pattern =
 						id !== 0 && site.type(id) === NodeType.ArrayPattern ? id : 0;
+					// An array of tuples is taken apart, `[kind, names]`, each a field.
+					const tuple =
+						pattern !== 0 && listed !== null && listed.startsWith("record#")
+							? /** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
+									layouts.get(listed)
+								).fields
+							: null;
 					if (
 						id === 0 ||
-						(part === "entries"
+						(part === "entries" && tuple === null
 							? pattern === 0 || site.fieldCount(Field.elements, id) !== 2
-							: site.type(id) !== NodeType.Identifier)
+							: tuple === null && site.type(id) !== NodeType.Identifier)
 					) {
 						throw new Refusal(
 							"`for…of` needs a `const` or `let` naming each item, or `[key, value]` for a map's entries",
@@ -7795,6 +7819,26 @@ const compile = async (
 							global: null,
 							owned: true,
 							mode: "value",
+							mutable: false,
+							name: "#iterated",
+							start: site.start(source)
+						});
+					} else if (
+						site.type(source) === NodeType.ArrayExpression ||
+						site.type(source) === NodeType.NewExpression ||
+						(site.type(source) === NodeType.CallExpression &&
+							tableReceiver(source) === source)
+					) {
+						// One made for the loop is owned by it, released when it ends.
+						current.code.push(
+							module.local.set(collection, ownedValue(source, type))
+						);
+						declare(scopes[scopes.length - 1], "#iterated", {
+							index: collection,
+							type,
+							global: null,
+							owned: true,
+							mode: "own",
 							mutable: false,
 							name: "#iterated",
 							start: site.start(source)
@@ -7906,7 +7950,41 @@ const compile = async (
 							start: site.start(name)
 						});
 					};
-					if (listed !== null) {
+					if (tuple !== null) {
+						const item = addLocal(binaryen.i32);
+						current.code.push(
+							module.local.set(
+								item,
+								module.i32.load(
+									0,
+									4,
+									module.call(
+										`${ARRAYS_PREFIX}arraySlot`,
+										[items(), at()],
+										binaryen.i32
+									)
+								)
+							)
+						);
+						const count = site.fieldCount(Field.elements, id);
+						for (let i = 0; i < count; i++) {
+							const field = tuple.get(String(i));
+							if (field === undefined) throw notSupported(id);
+							const type = /** @type {string} */ (field.type);
+							bind(
+								site.field(i, Field.elements, id),
+								type,
+								loadAt(
+									type,
+									module.i32.add(
+										module.local.get(item, binaryen.i32),
+										module.i32.const(field.offset)
+									)
+								),
+								false
+							);
+						}
+					} else if (listed !== null) {
 						bind(
 							id,
 							listed,
