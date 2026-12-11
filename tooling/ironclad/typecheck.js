@@ -262,6 +262,7 @@ const isPropertyName = (site) => {
  * @property {number} required how many leading parameters a call must pass, the rest written `{T=}`
  * @property {string=} thisType the class a function declared `@this {C}` takes as `this`, first, as `call` passes it
  * @property {boolean=} rest whether its last parameter is a rest parameter, an `Array<T>` of what is passed from there on
+ * @property {boolean=} lendsThis whether a method returns only `this`, lent back to the caller as Rust's `&Self`
  */
 
 /** @typedef {"move" | "moveMut" | "borrow" | "borrowMut"} ParameterMode */
@@ -878,6 +879,39 @@ const returnsValue = (site, node) => {
 };
 
 /**
+ * @param {JavascriptPath} site the path
+ * @param {number} node a method's body
+ * @returns {boolean} whether it returns, and every `return` in it, outside nested functions, returns `this`
+ */
+const returnsThis = (site, node) => {
+	let returns = false;
+	/**
+	 * @param {number} parent a node
+	 * @returns {boolean} whether no `return` in it returns anything but `this`
+	 */
+	const visit = (parent) => {
+		for (const child of site.children(parent)) {
+			const type = site.type(child);
+			if (type === NodeType.ReturnStatement) {
+				const argument = site.field(0, Field.argument, child);
+				if (argument === 0 || site.type(argument) !== NodeType.ThisExpression) {
+					return false;
+				}
+				returns = true;
+			} else if (
+				!isFunctionNodeAt(site, child) &&
+				type !== NodeType.FunctionDeclaration &&
+				!visit(child)
+			) {
+				return false;
+			}
+		}
+		return true;
+	};
+	return visit(node) && returns;
+};
+
+/**
  * A function typed as a whole, `@type {(a: A, b: B) => R}`, documented as its
  * own tags would; one with a block body returning no value returns `void`.
  * @param {string} doc the JSDoc before a function
@@ -1353,6 +1387,9 @@ const checkNumbers = (code, filename, facts) => {
 			return mode === "mut" ? "moveMut" : "move";
 		});
 		const drops = /(?:^|[\s*])@drop\b/.test(doc);
+		const body = site.field(0, Field.body, fn);
+		const lendsThis =
+			site.type(body) === NodeType.BlockStatement && returnsThis(site, body);
 		return {
 			names,
 			signature: {
@@ -1363,7 +1400,8 @@ const checkNumbers = (code, filename, facts) => {
 				mutatesThis: marked.get("this") === "mut",
 				drops,
 				required: rest ? names.length - 1 : requiredCount(doc, names),
-				...(rest && { rest })
+				...(rest && { rest }),
+				...(lendsThis && { lendsThis })
 			}
 		};
 	};
