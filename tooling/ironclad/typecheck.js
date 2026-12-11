@@ -497,8 +497,13 @@ const valueType = (written, filename) => {
 	if (type !== null) return type;
 	const trimmed = written.trim();
 	if (ARRAY_ELEMENTS.has(trimmed) || trimmed === "string") return trimmed;
-	// A union of string literals is a string, until such unions are enums.
-	if (types.literalUnion(trimmed, filename) !== null) return "string";
+	// A string literal, or a union of them, is a string, until such unions are enums.
+	if (
+		/^(["'])[^"']*\1$/.test(trimmed) ||
+		types.literalUnion(trimmed, filename) !== null
+	) {
+		return "string";
+	}
 	return trimmed === "boolean" ? "bool" : trimmed === "void" ? "void" : null;
 };
 
@@ -1183,6 +1188,16 @@ const checkNumbers = (code, filename, facts) => {
 	const typeIn = (written) => {
 		if (written === null) return null;
 		const trimmed = written.trim();
+		// What is only read: an owner lends it, as Rust's `&T` does.
+		const readonly = /^Readonly(Set|Map|Array)?<(.+)>$/.exec(trimmed);
+		if (readonly !== null) {
+			return typeIn(
+				readonly[1] === undefined
+					? readonly[2]
+					: `${readonly[1]}<${readonly[2]}>`
+			);
+		}
+		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
 		if (classes.has(trimmed) || hostTypes.has(trimmed) || trimmed === MATCH) {
 			return trimmed;
 		}

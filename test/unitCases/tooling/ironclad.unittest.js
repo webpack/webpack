@@ -939,20 +939,9 @@ describe("ironclad/compile", () => {
 				"refused.js:141:2: CallExpression is not supported yet",
 				"refused.js:149:2: CallExpression is not supported yet",
 				"refused.js:152:1: module state in a `let` is not supported yet: a `const` table is built once, at start",
-				"refused.js:153:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:159:2: `limit` is a module-level constant",
 				"refused.js:169:2: `MAXIMUM_PAGES` of memory.js is not supported yet",
 				"refused.js:173:18: an object at module level needs constant members, as an enum",
-				"refused.js:175:7: a module-level constant needs a number type and a value computed from literals and constants",
-				"refused.js:177:7: a module-level constant needs a number type and a value computed from literals and constants",
-				"refused.js:179:7: a module-level constant needs a number type and a value computed from literals and constants",
-				"refused.js:181:7: a module-level constant needs a number type and a value computed from literals and constants",
-				"refused.js:183:7: a module-level constant needs a number type and a value computed from literals and constants",
-				"refused.js:185:7: a module-level constant needs a number type and a value computed from literals and constants",
-				"refused.js:186:7: a module-level constant needs a number type and a value computed from literals and constants",
-				"refused.js:187:7: a module-level constant needs a number type and a value computed from literals and constants",
-				"refused.js:188:7: a module-level constant needs a number type and a value computed from literals and constants",
-				"refused.js:190:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:191:20: an object at module level needs constant members, as an enum",
 				"refused.js:201:2: a call's new array or object needs a `const` to own it",
 				"refused.js:213:15: leaving a `try` by `break` or `continue` is not supported yet",
@@ -960,9 +949,11 @@ describe("ironclad/compile", () => {
 				"refused.js:243:9: MemberExpression is not supported yet",
 				"refused.js:251:9: CallExpression is not supported yet",
 				"refused.js:259:9: CallExpression is not supported yet",
-				"refused.js:262:1: an export needs to name a function",
-				"refused.js:274:2: `missing` is not a function in this file",
-				"refused.js:287:2: an export needs to name a function"
+				"refused.js:266:9: `HALF`: a module-level constant needs a number type and a value computed from literals and constants",
+				"refused.js:269:1: an export needs to name a function",
+				"refused.js:281:2: `missing` is not a function in this file",
+				"refused.js:294:2: an export needs to name a function",
+				"refused.js:297:7: a module-level constant needs a number type and a value computed from literals and constants"
 			].join("\n")
 		);
 	});
@@ -1415,6 +1406,9 @@ describe("ironclad/compiled programs", () => {
 		};
 		await expect(compiled("linked-refused")).rejects.toThrow(
 			"linked-refused-back.js:7:1: `FRONT` is a constant of a file that requires this one: Node.js runs that file's top-level code after this file's"
+		);
+		await expect(compiled("linked-unreadable")).rejects.toThrow(
+			"linked-unreadable.js:13:9: `UNREAD`: a module-level constant needs a number type and a value computed from literals and constants"
 		);
 		await expect(compiled("linked-unknown")).rejects.toThrow(
 			"linked-unknown.js:8:1: `missing` is not a function, class or constant of the required file"
@@ -2121,6 +2115,15 @@ describe("ironclad/compiled programs", () => {
 					[9, "b", -2]
 				])
 			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on string constants another file declares", async () => {
+		expect(
+			await differences(
+				"texts",
+				callsOf("kindOf", [["css"], ["html"], ["xml"]])
+			)
 		).toEqual([]);
 	});
 
