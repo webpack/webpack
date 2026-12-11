@@ -30,7 +30,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_statements.rs:test_handle_switch_statement:8ad4ca33",
 			"oxc minifier: peephole/oxc.rs:integration:438e194f",
 			"oxc minifier: peephole/oxc.rs:integration:57a853fd",
-			"oxc minifier: peephole/remove_dead_code.rs:remove_unused_expressions_in_for:5b3fb43b",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_fold_iife:b7551dcf",
 			"oxc minifier: peephole/remove_unused_expression.rs:test_template_literal_drop_walks_removed_element_refs:939506c1",
 			"oxc minifier: peephole/statement_fusion.rs:fuse_into_label:0b9d916c",
@@ -235,7 +234,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc drops more unused expressions, as oxc's `peephole/remove_unused_expression.rs` tests show",
 		[
-			"oxc minifier: peephole/remove_unused_expression.rs:test_de_morgan_for_unused_expr:16fa2395",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:8afc5079",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:466a2c39",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_class_expression:8aac6e9f",
@@ -276,11 +274,7 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:bd27c609",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:83707411",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:a2352bc2",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan3:b95e2095",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan5:91f8b374",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_demorgan11:4f44734d",
 			"oxc minifier: peephole/minimize_conditions.rs:test_dangling_else:28d992b9",
-			"oxc minifier: peephole/minimize_conditions.rs:test_minimize_and_or1:e27b69d0",
 			"oxc minifier: peephole/minimize_conditions.rs:test_derived_constructor_this_captured_by_arrow:7be56e2e"
 		]
 	],
@@ -617,10 +611,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"terser compress: template-string/template_string_with_predefined_constants"
 		]
-	],
-	[
-		"where a declaration goes: a `let`, `var` or function declaration placed earlier or later, or its first value assigned apart",
-		["swc minifier: fixture/projects/backbone/12/input.js"]
 	],
 	[
 		"oxc drops what nothing reads or what has no effect: unused variables, functions, parameters and pure expressions",
