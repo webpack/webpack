@@ -38,16 +38,23 @@ module.exports = (options, minimizerOptions) => {
 		 */
 		apply(compiler) {
 			compiler.hooks.afterEnvironment.tap(PLUGIN_NAME, () => {
-				const { minimizeOptions } = compiler.options.optimization;
-				const javascript =
-					minimizerOptions || (minimizeOptions && minimizeOptions.javascript);
-				if (
-					typeof javascript === "object" &&
-					javascript.ecma === undefined &&
-					printsEs2020(compiler.options.output.environment)
-				) {
-					javascript.ecma = 2019;
+				if (!printsEs2020(compiler.options.output.environment)) return;
+				if (minimizerOptions) {
+					if (minimizerOptions.ecma === undefined) minimizerOptions.ecma = 2019;
+					return;
 				}
+				const { minimizeOptions } = compiler.options.optimization;
+				if (!minimizeOptions) return;
+				const { javascript } = minimizeOptions;
+				if (typeof javascript !== "object" || javascript.ecma !== undefined) {
+					return;
+				}
+				// The default minimizer keeps the capped copy it reads while plugins
+				// apply; the config gets its own object back for a case to read.
+				minimizeOptions.javascript = { ...javascript, ecma: 2019 };
+				compiler.hooks.afterPlugins.tap(PLUGIN_NAME, () => {
+					minimizeOptions.javascript = javascript;
+				});
 			});
 		}
 	});
