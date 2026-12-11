@@ -20,6 +20,5 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-a b:not(x) {
-}
+a b:not(x) {}
 ```

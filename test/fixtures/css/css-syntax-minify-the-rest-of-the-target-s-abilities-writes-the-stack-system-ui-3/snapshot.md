@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-font: 12px system-ui;
+  font: 12px system-ui;
 }
 ```
 

@@ -50,10 +50,10 @@ Program[0,152] sourceType="module"
 
 ```
 var made = function() {
-return function() {};
+  return function() {};
 }();
 var arrow = (() => () => 1)();
-console.log(made.name, arrow.name, [ (() => () => 1)() ][0].name);
+console.log(made.name, arrow.name, [(() => () => 1)()][0].name);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,8 +20,8 @@ Program[0,25] sourceType="module"
 
 ```
 switch (x) {
-case 1:
-y;
+  case 1:
+  y;
 }
 ```
 

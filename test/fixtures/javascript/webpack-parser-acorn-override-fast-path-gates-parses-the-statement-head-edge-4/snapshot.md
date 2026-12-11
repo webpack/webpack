@@ -24,10 +24,10 @@ Program[0,61] sourceType="module"
 
 ```
 outer: for (;;) {
-for (;;) {
-continue outer;
-}
-break outer;
+  for (;;) {
+    continue outer;
+  }
+  break outer;
 }
 ```
 

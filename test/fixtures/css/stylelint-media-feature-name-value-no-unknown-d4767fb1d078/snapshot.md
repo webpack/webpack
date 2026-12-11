@@ -21,6 +21,5 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (max-color-index: 30000) {
-}
+@media (max-color-index: 30000) {}
 ```

@@ -25,7 +25,7 @@ Stylesheet[0,28]
 
 ```
 a:is(.gone,.kept) {
-color: red;
+  color: red;
 }
 ```
 

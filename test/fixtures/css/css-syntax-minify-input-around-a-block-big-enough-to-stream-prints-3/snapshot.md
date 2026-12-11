@@ -25,36 +25,25 @@ value=":"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 59862, sha256 30f5fc927331dd9e
+length 60054, sha256 23d8b4112b6f0f33
 .p {
-@supports (display:grid) {
-@laye x {
-@layer x {
-}
-@layer x {
-@layer x, {
-}
-@laye x {
-@layer x {
-}
-@layer x {
-@layer x, {
-}
-}
-@media print {
-@media (width>=1px) {
-:--h {
-b: c;
-}
-}
-@custom-selector
+  @supports (display:grid) {
+    @laye x {
+      @layer x {}
+      @layer x {
+        @layer x, {}
+        @laye x {
+          @layer x {}
+          @layer x {
+            @layer x, {}
+          
 …
-.c1695>d1695{color:red;margin:1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}});
-}
-}
-}
-}
-}
+1696px}.c1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}});
+          }
+        }
+      }
+    }
+  }
 }
 ```
 

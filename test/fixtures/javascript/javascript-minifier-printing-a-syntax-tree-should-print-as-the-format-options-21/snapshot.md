@@ -22,7 +22,7 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ "a'", 'b"', '\'""', "c", "d" ];
+x = ["a'", 'b"', '\'""', "c", "d"];
 ```
 
 ## prints {"mode":"minify"}: code

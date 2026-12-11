@@ -41,8 +41,8 @@ Program[0,88] sourceType="module"
 
 ```
 function f(a) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : g();
-return a;
+  var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : g();
+  return a;
 }
 ```
 

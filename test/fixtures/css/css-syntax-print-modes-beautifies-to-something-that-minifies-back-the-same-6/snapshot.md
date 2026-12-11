@@ -29,9 +29,9 @@ Stylesheet[0,47]
 
 ```
 .a {
---x: 1px /*!k*/ 2px;
+  --x: 1px /*!k*/ 2px;
 }.b {
-content: 'y';
+  content: 'y';
 }
 ```
 

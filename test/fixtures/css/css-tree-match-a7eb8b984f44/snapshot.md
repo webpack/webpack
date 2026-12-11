@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 a {
-p: tan(45deg);
+  p: tan(45deg);
 }
 ```
 

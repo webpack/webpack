@@ -38,9 +38,15 @@ Program[0,102] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.defineProperty(Math, "abs", {value: function() {
-return 99;
-}});
+Object.defineProperty(
+  Math,
+  "abs",
+  {
+    value: function() {
+      return 99;
+    }
+  }
+);
 console.log(Math.abs(-1));
 ```
 

@@ -19,7 +19,7 @@ Program[0,29] sourceType="module"
 
 ```
 function f() {
-return /re/;
+  return /re/;
 }
 ```
 

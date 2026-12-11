@@ -23,7 +23,7 @@ Stylesheet[0,36]
 
 ```
 a {
-height: calc-size(auto, size);
+  height: calc-size(auto, size);
 }
 ```
 

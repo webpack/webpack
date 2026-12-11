@@ -31,11 +31,11 @@ Program[0,66] sourceType="module"
 
 ```
 try {
-doThat();
+  doThat();
 } catch (e) {
-say(e);
+  say(e);
 } finally {
-cleanup(stuff);
+  cleanup(stuff);
 }
 ```
 

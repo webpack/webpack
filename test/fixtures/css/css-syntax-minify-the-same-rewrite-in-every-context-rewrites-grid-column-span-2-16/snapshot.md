@@ -29,10 +29,10 @@ Stylesheet[0,53]
 
 ```
 .p {
-&:hover {
-grid-column: span 2/3;
-grid-column-start: 1;
-}
+  &:hover {
+    grid-column: span 2/3;
+    grid-column-start: 1;
+  }
 }
 ```
 

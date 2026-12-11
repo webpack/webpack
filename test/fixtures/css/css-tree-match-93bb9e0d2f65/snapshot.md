@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a {
-p: -webkit-calc(1% + 2%);
+  p: -webkit-calc(1% + 2%);
 }
 ```
 

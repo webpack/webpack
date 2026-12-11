@@ -36,7 +36,7 @@ Program[0,73] sourceType="module"
 
 ```
 window.Math.abs = function() {
-return 99;
+  return 99;
 };
 console.log(Math.abs(-1));
 ```

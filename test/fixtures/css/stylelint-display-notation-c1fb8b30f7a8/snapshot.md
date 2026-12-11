@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-display: list-item;
+  display: list-item;
 }
 ```
 

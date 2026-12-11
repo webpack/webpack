@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
-margin-block-start: 1px;
-margin-block-end: 2px;
+  margin-block-start: 1px;
+  margin-block-end: 2px;
 }
 ```
 

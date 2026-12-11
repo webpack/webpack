@@ -37,7 +37,7 @@ Program[0,48] sourceType="module"
 
 ```
 var a = function(o) {
-return o.x + o.y;
+  return o.x + o.y;
 }(r(1));
 use(a, a);
 ```

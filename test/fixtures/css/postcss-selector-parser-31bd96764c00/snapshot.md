@@ -27,7 +27,7 @@ Stylesheet[0,26]
 
 ```
 [ns | href =] {
-color: red;
+  color: red;
 }
 ```
 

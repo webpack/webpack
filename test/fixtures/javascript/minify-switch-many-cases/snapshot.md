@@ -73,16 +73,16 @@ Program[0,302] sourceType="module"
 ```
 var log = [];
 function pick(x) {
-switch (x) {
-case 0:
-log.push("zero");
-break;
-case 1:
-case 2:
-case 3:
-default:
-log.push("other");
-}
+  switch (x) {
+    case 0:
+    log.push("zero");
+    break;
+    case 1:
+    case 2:
+    case 3:
+    default:
+    log.push("other");
+  }
 }
 pick(0);
 pick(1);

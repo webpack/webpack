@@ -24,9 +24,9 @@ Stylesheet[0,36]
 
 ```
 @media (--qux) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

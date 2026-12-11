@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 .foo {
---bg-color: white;
+  --bg-color: white;
 }
 ```
 

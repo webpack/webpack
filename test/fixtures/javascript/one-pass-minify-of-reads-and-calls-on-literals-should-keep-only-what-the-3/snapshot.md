@@ -58,22 +58,29 @@ Program[0,156] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-[a];
-static b=f();
-}), class {
-[a];
-static {
-f();
-}
-}, class extends B {
-[a];
-}, class {
-static [f()]=1;
-}, class {
-static ["prototype"]() {}
-}, class C {
-[r(() => C)]() {}
+(
+  class {
+    [a];
+    static b=f();
+  }
+),
+class {
+  [a];
+  static {
+    f();
+  }
+},
+class extends B {
+  [a];
+},
+class {
+  static [f()]=1;
+},
+class {
+  static ["prototype"]() {}
+},
+class C {
+  [r(() => C)]() {}
 };
 ```
 

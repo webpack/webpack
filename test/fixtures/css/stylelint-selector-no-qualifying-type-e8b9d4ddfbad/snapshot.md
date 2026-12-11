@@ -21,6 +21,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-div:hover#thing a {
-}
+div:hover#thing a {}
 ```

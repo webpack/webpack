@@ -29,7 +29,7 @@ Stylesheet[0,45]
 
 ```
 @custom-selector :--a :--a .x;:--a {
-color: red;
+  color: red;
 }
 ```
 

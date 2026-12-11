@@ -36,8 +36,8 @@ Stylesheet[0,92]
 
 ```
 button {
---state: normal;
-background-color: if(style(--state: hover): gray; else: white;);
+  --state: normal;
+  background-color: if(style(--state: hover): gray; else: white;);
 }
 ```
 

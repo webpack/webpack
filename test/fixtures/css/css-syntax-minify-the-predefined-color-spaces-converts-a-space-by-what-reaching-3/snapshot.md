@@ -25,7 +25,7 @@ Stylesheet[0,38]
 
 ```
 a {
-color: color(display-p3 .05 .06 .07);
+  color: color(display-p3 .05 .06 .07);
 }
 ```
 

@@ -32,12 +32,12 @@ Program[0,118] sourceType="module"
 
 ```
 class Reflection {
-get attributes() {
-return this.#parseAttributes();
-}
-#parseAttributes() {
-111;
-}
+  get attributes() {
+    return this.#parseAttributes();
+  }
+  #parseAttributes() {
+    111;
+  }
 }
 ```
 

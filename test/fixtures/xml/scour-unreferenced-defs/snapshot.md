@@ -67,7 +67,10 @@ Document[0,729]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+>
   <defs>
     <linearGradient id="linearGradient">
       <stop offset="0"/>
@@ -78,7 +81,10 @@ Document[0,729]
       <stop offset="1" stop-color="blue"/>
     </radialGradient>
     <pattern id="pattern">
-      <polygon fill="none" points="71.125,-1.896 2.125,-1.896 2.125,-70.896 71.125,-70.896"/>
+      <polygon
+  fill="none"
+  points="71.125,-1.896 2.125,-1.896 2.125,-70.896 71.125,-70.896"
+/>
     </pattern>
     <rect id="rect" width="50" height="50"/>
     <circle id="circle" width="100" height="100"/>

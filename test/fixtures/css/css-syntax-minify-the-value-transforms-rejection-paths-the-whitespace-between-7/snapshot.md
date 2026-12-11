@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 a {
-transform: scale(2) rotate(45deg);
+  transform: scale(2) rotate(45deg);
 }
 ```
 

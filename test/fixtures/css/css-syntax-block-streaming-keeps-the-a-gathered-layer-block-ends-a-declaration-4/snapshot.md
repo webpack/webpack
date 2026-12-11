@@ -26,66 +26,50 @@ Stylesheet[0,54602]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 74266, sha256 6dc88fcd457d0dda
+length 100482, sha256 622b957785173ee0
 @layer outer {
-.f0 {
-color: red;
-}
-.f1 {
-color: red;
-}
-.f2 {
-color: red;
-}
-.f3 {
-color: red;
-}
-.f4 {
-color: red;
-}
-.f5 {
-color: red;
-}
-.f6 {
-color: red;
-}
-.f7 {
-color: red;
-}
-.f8 {
-color: red;
-}
-.f9 {
+  .f0 {
+    color: red;
+  }
+  .f1 {
+    color: red;
+  }
+  .f2 {
+    color: red;
+  }
+  .f3 {
+    color: red;
+  }
+  .f4 {
+    color: red;
+  }
+  .f5 {
+    color: red;
+  }
+  .f6 {
+    color
 …
-
-}
-.f3268 {
-color: red;
-}
-.f3269 {
-color: red;
-}
-.f3270 {
-color: red;
-}
-.f3271 {
-color: red;
-}
-.f3272 {
-color: red;
-}
-.f3273 {
-color: red;
-}
-@layer a {
-x: i;
-}
-.mid {
-margin: 0;
-}
-@layer a {
-y: j;
-}
+0 {
+    color: red;
+  }
+  .f3271 {
+    color: red;
+  }
+  .f3272 {
+    color: red;
+  }
+  .f3273 {
+    color: red;
+  }
+  @layer a {
+    x: i;
+  }
+  .mid {
+    margin: 0;
+  }
+  @layer a {
+    y: j;
+  }
 }
 ```
 

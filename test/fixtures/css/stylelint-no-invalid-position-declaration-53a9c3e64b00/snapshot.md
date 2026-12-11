@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 @media all {
-color: red;
+  color: red;
 }
 ```
 

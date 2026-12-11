@@ -51,7 +51,11 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-h((a, b, c) => !!({} === a || b === c), (a, b) => !!(a === b || b === 1), () => [ {value: 1} ][0].missing);
+h(
+  (a, b, c) => !!({} === a || b === c),
+  (a, b) => !!(a === b || b === 1),
+  () => [{ value: 1 }][0].missing
+);
 ```
 
 ## prints {"mode":"minify"}: code

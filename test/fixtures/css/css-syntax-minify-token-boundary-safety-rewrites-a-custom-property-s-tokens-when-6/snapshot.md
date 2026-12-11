@@ -21,7 +21,7 @@ Stylesheet[0,25]
 
 ```
 a {
---x: max(1px,0.0625rem);
+  --x: max(1px,0.0625rem);
 }
 ```
 

@@ -25,7 +25,7 @@ Program[0,41] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const t = () => ({v: v => v in z});
+const t = () => ({ v: v => v in z });
 ```
 
 ## prints {"mode":"minify"}: code

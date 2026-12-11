@@ -36,12 +36,12 @@ Program[0,71] sourceType="module"
 
 ```
 function f(a, b, c) {
-if (a) {
-if (b) return 1;
-if (c) return 4;
-return 2;
-}
-return 3;
+  if (a) {
+    if (b) return 1;
+    if (c) return 4;
+    return 2;
+  }
+  return 3;
 }
 ```
 

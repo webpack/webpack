@@ -35,7 +35,12 @@ Document[0,431]
     <style>
         @media screen and (max-width: 200px) { .st0 { display: none; } }
     </style>
-    <rect width="100" height="100" class="st0" style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"/>
+    <rect
+  width="100"
+  height="100"
+  class="st0"
+  style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"
+/>
 </svg>
 ```
 
@@ -43,4 +48,16 @@ Document[0,431]
 
 ```
 <svg id="test" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><style>.st0{fill:red;padding:1em}</style><style><![CDATA[@media screen and (width<=200px){.st0{display:none}}]]></style><rect class="st0" height="100" style="stroke-width:3;margin:1em" width="100"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg id="test" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <style>.st0{ fill:red; padding-top: 1em; padding-right: 1em; padding-bottom: 1em; padding-left: 1em; }</style>
+    <style>
+        @media screen and (max-width: 200px) { .st0 { display: none; } }
+    </style>
+    <rect width="100" height="100" class="st0" style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"/>
+</svg>
 ```

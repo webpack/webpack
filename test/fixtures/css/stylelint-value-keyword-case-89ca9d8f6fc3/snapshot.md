@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 a {
-display: t(fLeX);
+  display: t(fLeX);
 }
 ```
 

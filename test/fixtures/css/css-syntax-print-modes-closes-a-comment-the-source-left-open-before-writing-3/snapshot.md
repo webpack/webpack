@@ -21,7 +21,7 @@ warning[8,9]:missing-qualified-rule-block
 
 ```
  {
-y/**/;
+  y/**/;
 }
 ```
 

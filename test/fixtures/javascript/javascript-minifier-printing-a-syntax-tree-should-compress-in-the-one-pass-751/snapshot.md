@@ -35,14 +35,14 @@ Program[0,80] sourceType="module"
 
 ```
 function f(x) {
-switch (x) {
-case zero:
-return g();
-case one:
-return g();
-case two:
-h();
-}
+  switch (x) {
+    case zero:
+    return g();
+    case one:
+    return g();
+    case two:
+    h();
+  }
 }
 ```
 

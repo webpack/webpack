@@ -23,9 +23,11 @@ Program[0,50] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function fn(x = async function() {
-await 1;
-}) {}
+function fn(
+  x = async function() {
+    await 1;
+  }
+) {}
 ```
 
 ## prints {"mode":"minify"}: code

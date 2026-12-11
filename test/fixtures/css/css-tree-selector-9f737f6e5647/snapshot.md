@@ -26,7 +26,7 @@ Stylesheet[0,24]
 
 ```
 :has(>.a,+.b) {
-color: red;
+  color: red;
 }
 ```
 

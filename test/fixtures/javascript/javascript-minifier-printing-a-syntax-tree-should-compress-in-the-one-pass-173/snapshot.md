@@ -30,8 +30,8 @@ Program[0,32] sourceType="module"
 
 ```
 function f() {
-var b = {}.x = 1;
-b, g();
+  var b = {}.x = 1;
+  b, g();
 }
 ```
 

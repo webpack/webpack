@@ -20,7 +20,7 @@ Program[0,46] sourceType="module"
 
 ```
 async function f() {
-return await value;
+  return await value;
 }
 ```
 

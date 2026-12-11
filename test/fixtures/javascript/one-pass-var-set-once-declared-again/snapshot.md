@@ -115,28 +115,28 @@ Program[0,457] sourceType="module"
 
 ```
 function each(list) {
-var a;
-for (var key in list) {
-var a = key;
-console.log(a);
-}
+  var a;
+  for (var key in list) {
+    var a = key;
+    console.log(a);
+  }
 }
 function after(x) {
-var a = x + 1;
-var a;
-return a;
+  var a = x + 1;
+  var a;
+  return a;
 }
 function twice(list) {
-var a = 1;
-for (var key in list) {
-var a = key;
-console.log(a);
+  var a = 1;
+  for (var key in list) {
+    var a = key;
+    console.log(a);
+  }
+  return a;
 }
-return a;
-}
-each({p: 1, q: 2});
-each({r: 3});
-console.log(after(1), after(2), twice({s: 4}), twice({}));
+each({ p: 1, q: 2 });
+each({ r: 3 });
+console.log(after(1), after(2), twice({ s: 4 }), twice({}));
 ```
 
 ## prints {"mode":"minify"}: code

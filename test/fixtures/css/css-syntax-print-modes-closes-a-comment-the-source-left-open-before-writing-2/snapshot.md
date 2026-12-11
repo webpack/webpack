@@ -21,7 +21,7 @@ warning[6,7]:unexpected-right-curly-bracket
 
 ```
  {
-y/**/;
+  y/**/;
 }
 ```
 

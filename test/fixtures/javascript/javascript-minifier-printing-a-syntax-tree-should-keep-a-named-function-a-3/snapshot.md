@@ -29,9 +29,9 @@ Program[0,79] sourceType="module"
 
 ```
 result = function f() {
-return function() {
-return eval("typeof f");
-};
+  return function() {
+    return eval("typeof f");
+  };
 }()();
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,41]
 
 ```
 @font-face {
-font-family: "var(--foo)";
+  font-family: "var(--foo)";
 }
 ```
 

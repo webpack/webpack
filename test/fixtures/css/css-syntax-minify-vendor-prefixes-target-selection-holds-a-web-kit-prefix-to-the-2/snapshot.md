@@ -20,8 +20,8 @@ Stylesheet[0,50]
 
 ```
 a {
--webkit-font-kerning: normal;
-font-kerning: normal;
+  -webkit-font-kerning: normal;
+  font-kerning: normal;
 }
 ```
 

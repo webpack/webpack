@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 a {
-font-kerning: normal;
+  font-kerning: normal;
 }
 ```
 

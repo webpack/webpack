@@ -40,7 +40,7 @@ Stylesheet[0,62]
 
 ```
 [href*=test],[href^=test],[href$=test],[href|=test] {
-color: red;
+  color: red;
 }
 ```
 

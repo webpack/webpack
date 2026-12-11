@@ -25,6 +25,5 @@ Stylesheet[0,36]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen and (CUSTOM: 10px) {
-}
+@media screen and (CUSTOM: 10px) {}
 ```

@@ -101,28 +101,36 @@ Program[0,524] sourceType="module"
 
 ```
 var key = 1;
-(function(value) {
-return value[key];
-})(3);
-(function(value) {
-value.length;
-console.log(typeof value);
-})("text");
+(
+  function(value) {
+    return value[key];
+  }
+)(3);
+(
+  function(value) {
+    value.length;
+    console.log(typeof value);
+  }
+)("text");
 try {
-(function(value) {
-value.missing;
-})(null);
+  (
+    function(value) {
+      value.missing;
+    }
+  )(null);
 } catch (error) {
-console.log(error.name);
+  console.log(error.name);
 }
-(function(value) {
-arguments[0] = null;
-try {
-value.x;
-} catch (error) {
-console.log("threw");
-}
-})(3);
+(
+  function(value) {
+    arguments[0] = null;
+    try {
+      value.x;
+    } catch (error) {
+      console.log("threw");
+    }
+  }
+)(3);
 console.log(key);
 ```
 

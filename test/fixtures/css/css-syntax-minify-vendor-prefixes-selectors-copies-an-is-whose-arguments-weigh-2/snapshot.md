@@ -28,7 +28,7 @@ Stylesheet[0,39]
 
 ```
 :is([data-value="a,b"],.b) c {
-color: red;
+  color: red;
 }
 ```
 

@@ -22,7 +22,7 @@ Stylesheet[0,12]
 
 ```
 .a,.a {
-top: 0;
+  top: 0;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,40]
 
 ```
 a {
-animation-timing-function: linear;
+  animation-timing-function: linear;
 }
 ```
 

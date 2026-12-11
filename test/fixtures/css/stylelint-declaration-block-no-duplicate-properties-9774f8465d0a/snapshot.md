@@ -27,12 +27,12 @@ Stylesheet[0,49]
 
 ```
 a {
-color: pink;
- {
-&:hover {
-color: orange;
-}
-}
+  color: pink;
+   {
+    &:hover {
+      color: orange;
+    }
+  }
 }
 ```
 

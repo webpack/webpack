@@ -30,8 +30,8 @@ Stylesheet[0,98]
 
 ```
 a {
-background-image: linear-gradient(red,blue);
-background-image: linear-gradient(red 10px,blue 2cqw);
+  background-image: linear-gradient(red,blue);
+  background-image: linear-gradient(red 10px,blue 2cqw);
 }
 ```
 

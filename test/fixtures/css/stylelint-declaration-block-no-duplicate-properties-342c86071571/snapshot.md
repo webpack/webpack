@@ -29,8 +29,8 @@ Stylesheet[0,33]
 
 ```
 a {
-@less: 0;
-@less: @less + 1;
+  @less: 0;
+  @less: @less + 1;
 }
 ```
 

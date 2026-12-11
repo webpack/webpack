@@ -31,6 +31,5 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(.bar, .baz) .qux :not(.foo) {
-}
+:not(.bar, .baz) .qux :not(.foo) {}
 ```

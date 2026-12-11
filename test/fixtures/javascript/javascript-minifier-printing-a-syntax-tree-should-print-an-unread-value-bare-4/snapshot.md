@@ -75,30 +75,42 @@ Program[0,210] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-if (!w) return;
-function f() {}
-})();
+(
+  function() {
+    if (!w) return;
+    function f() {}
+  }
+)();
 a();
-(function() {
-return;
-var v;
-})();
+(
+  function() {
+    return;
+    var v;
+  }
+)();
 b();
-if (c) (function(r) {
-return;
-})(this);
-(() => {
-return;
-var v;
-})();
-(function() {
-if (1) return 2; else return 3;
-})();
-d(function() {
-return;
-var v;
-}());
+if (c) (
+  function(r) {
+    return;
+  }
+)(this);
+(
+  () => {
+    return;
+    var v;
+  }
+)();
+(
+  function() {
+    if (1) return 2; else return 3;
+  }
+)();
+d(
+  function() {
+    return;
+    var v;
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 a {
-border: 1px;
+  border: 1px;
 }
 ```
 

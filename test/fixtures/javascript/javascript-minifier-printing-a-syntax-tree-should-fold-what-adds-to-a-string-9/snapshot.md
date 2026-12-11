@@ -24,7 +24,7 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = typeof c + [ 1 ? null : null ];
+a = typeof c + [1 ? null : null];
 ```
 
 ## prints {"mode":"minify"}: code

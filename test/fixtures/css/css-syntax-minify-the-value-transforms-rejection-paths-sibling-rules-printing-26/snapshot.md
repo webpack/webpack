@@ -26,11 +26,11 @@ Stylesheet[0,34]
 
 ```
 a {
-color: red;
+  color: red;
 }a {
-&:hover {
-color: blue;
-}
+  &:hover {
+    color: blue;
+  }
 }
 ```
 

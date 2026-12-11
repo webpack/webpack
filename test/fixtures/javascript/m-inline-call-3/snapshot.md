@@ -88,36 +88,48 @@ Program[0,332] sourceType="module"
 
 ```
 function a() {
-(function() {
-x();
-})(function() {});
+  (
+    function() {
+      x();
+    }
+  )(function() {});
 }
 function b() {
-(function() {
-x();
-})(1, "s", () => {});
+  (
+    function() {
+      x();
+    }
+  )(1, "s", () => {});
 }
 function c() {
-return function() {
-return x;
-}(2);
+  return function() {
+    return x;
+  }(2);
 }
 function d() {
-(function() {
-x();
-})(y);
+  (
+    function() {
+      x();
+    }
+  )(y);
 }
 function e() {
-(function() {
-x();
-})(function() {
-y();
-});
+  (
+    function() {
+      x();
+    }
+  )(
+    function() {
+      y();
+    }
+  );
 }
 function f() {
-(function() {
-x(arguments);
-})(1);
+  (
+    function() {
+      x(arguments);
+    }
+  )(1);
 }
 ```
 

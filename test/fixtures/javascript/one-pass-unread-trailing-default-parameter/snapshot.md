@@ -140,21 +140,24 @@ Program[0,366] sourceType="module"
 
 ```
 function f(a, b = 3) {
-console.log(a);
+  console.log(a);
 }
 function g(a = 1, b, c = "x") {
-console.log(a);
+  console.log(a);
 }
 function h(a, b = 1) {
-console.log(a, arguments.length);
+  console.log(a, arguments.length);
 }
 function k(a, b = 1) {
-var b;
-console.log(a, b);
+  var b;
+  console.log(a, b);
 }
-var o = {set x(v = 1) {}, m(a, b = 2) {
-return a;
-}};
+var o = {
+  set x(v = 1) {},
+  m(a, b = 2) {
+    return a;
+  }
+};
 f(1);
 g();
 h(1, 2);

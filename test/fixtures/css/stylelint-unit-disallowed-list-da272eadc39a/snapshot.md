@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 .a10px {
-margin: 10em;
+  margin: 10em;
 }
 ```
 

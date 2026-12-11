@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 a {
-align-items: inherit;
+  align-items: inherit;
 }
 ```
 

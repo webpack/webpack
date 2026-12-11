@@ -21,7 +21,7 @@ warning[9,10]:unexpected-right-curly-bracket
 
 ```
 @media {
-.a;
+  .a;
 }
 ```
 

@@ -16,7 +16,7 @@ Stylesheet[0,13]
 
 ```
 @media {
-@page;
+  @page;
 }
 ```
 

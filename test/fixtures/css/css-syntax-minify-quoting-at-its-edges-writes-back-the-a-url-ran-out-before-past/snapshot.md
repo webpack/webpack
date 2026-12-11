@@ -24,7 +24,7 @@ error[20,20]:eof-in-url
 
 ```
 a {
-background: url(x\));
+  background: url(x\));
 }
 ```
 

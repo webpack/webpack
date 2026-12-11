@@ -22,7 +22,7 @@ Stylesheet[0,28]
 
 ```
 a {
-padding: var(--a) var(--b);
+  padding: var(--a) var(--b);
 }
 ```
 

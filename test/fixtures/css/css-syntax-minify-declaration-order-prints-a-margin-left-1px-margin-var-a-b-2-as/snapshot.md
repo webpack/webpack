@@ -23,9 +23,9 @@ Stylesheet[0,40]
 
 ```
 a {
-margin-left: 1px;
-margin: var(--a);
---b: 2;
+  margin-left: 1px;
+  margin: var(--a);
+  --b: 2;
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,33]
 
 ```
 :-moz-any(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 

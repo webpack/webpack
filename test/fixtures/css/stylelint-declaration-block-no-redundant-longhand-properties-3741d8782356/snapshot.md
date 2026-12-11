@@ -21,8 +21,8 @@ Stylesheet[0,51]
 
 ```
 a {
-inset-block-start: 1px;
-inset-block-end: 2px;
+  inset-block-start: 1px;
+  inset-block-end: 2px;
 }
 ```
 

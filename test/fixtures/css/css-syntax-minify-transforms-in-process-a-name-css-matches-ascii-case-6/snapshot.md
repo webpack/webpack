@@ -24,9 +24,9 @@ Stylesheet[0,38]
 
 ```
 @media (font-family:"My Font") {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

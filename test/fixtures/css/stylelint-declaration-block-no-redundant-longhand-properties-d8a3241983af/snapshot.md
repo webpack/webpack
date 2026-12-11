@@ -25,10 +25,10 @@ Stylesheet[0,75]
 
 ```
 a {
-margin-top: 0;
-margin-right: 0;
-margin-bottom: unset;
-margin-left: 0;
+  margin-top: 0;
+  margin-right: 0;
+  margin-bottom: unset;
+  margin-left: 0;
 }
 ```
 

@@ -30,7 +30,7 @@ Program[0,58] sourceType="module"
 
 ```
 async function f() {
-a ? b ? x = await y : c => d : e;
+  a ? b ? x = await y : c => d : e;
 }
 ```
 

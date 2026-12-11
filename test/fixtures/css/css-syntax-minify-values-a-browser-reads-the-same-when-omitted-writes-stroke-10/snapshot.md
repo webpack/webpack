@@ -23,7 +23,7 @@ Stylesheet[0,30]
 
 ```
 a {
-stroke-width: calc(1px + 1%);
+  stroke-width: calc(1px + 1%);
 }
 ```
 

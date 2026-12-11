@@ -30,10 +30,10 @@ Stylesheet[0,73]
 
 ```
 @media screen {
-color: GREEN;
-@media (min-width: 768px) {
-color: Red;
-}
+  color: GREEN;
+  @media (min-width: 768px) {
+    color: Red;
+  }
 }
 ```
 

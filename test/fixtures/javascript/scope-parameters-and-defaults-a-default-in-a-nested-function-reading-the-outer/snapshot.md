@@ -29,10 +29,10 @@ Program[0,60] sourceType="module"
 
 ```
 function outer() {
-function inner(p = q) {
-var q;
-}
-var q;
+  function inner(p = q) {
+    var q;
+  }
+  var q;
 }
 ```
 

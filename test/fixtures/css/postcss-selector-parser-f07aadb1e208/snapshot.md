@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 postcss|* {
-color: red;
+  color: red;
 }
 ```
 

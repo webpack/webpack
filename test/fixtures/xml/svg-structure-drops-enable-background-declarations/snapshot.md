@@ -29,7 +29,10 @@ Document[0,273]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100;">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  style="enable-background:new 0 0 100 100;"
+>
 	<g style="fill : red ; Enable-Background: new; opacity:.5"><rect width="1" height="1"/></g>
 	<g style="enable-background:new !important;opacity:.5"><rect width="1" height="1"/></g>
 </svg>
@@ -39,4 +42,13 @@ Document[0,273]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g style="fill:red;opacity:.5"><rect width="1" height="1"/></g><g style="enable-background:new!important;opacity:.5"><rect width="1" height="1"/></g></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100;">
+	<g style="fill : red ; Enable-Background: new; opacity:.5"><rect width="1" height="1"/></g>
+	<g style="enable-background:new !important;opacity:.5"><rect width="1" height="1"/></g>
+</svg>
 ```

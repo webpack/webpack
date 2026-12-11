@@ -28,7 +28,7 @@ Stylesheet[0,34]
 
 ```
 *.class,*.class,*.class {
-color: red;
+  color: red;
 }
 ```
 

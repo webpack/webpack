@@ -22,7 +22,7 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({set x(a = 0) {}});
+({ set x(a = 0) {} });
 ```
 
 ## prints {"mode":"minify"}: code

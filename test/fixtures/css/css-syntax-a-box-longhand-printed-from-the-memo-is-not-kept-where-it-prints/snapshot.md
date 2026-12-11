@@ -24,11 +24,11 @@ Stylesheet[0,49]
 
 ```
 a {
-margin-top: ;
-color: red;
+  margin-top: ;
+  color: red;
 }b {
-margin-top: ;
-color: blue;
+  margin-top: ;
+  color: blue;
 }
 ```
 

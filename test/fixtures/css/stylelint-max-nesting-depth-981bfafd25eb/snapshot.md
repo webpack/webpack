@@ -26,11 +26,11 @@ Stylesheet[0,35]
 
 ```
 a {
-@import print {
-b {
-top: 0;
-}
-}
+  @import print {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 

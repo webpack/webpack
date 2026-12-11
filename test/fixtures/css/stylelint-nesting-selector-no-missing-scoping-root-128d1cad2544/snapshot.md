@@ -27,9 +27,7 @@ Stylesheet[0,29]
 
 ```
 @media all {
-& {
-}
-.foo & {
-}
+  & {}
+  .foo & {}
 }
 ```

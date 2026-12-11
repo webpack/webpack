@@ -31,11 +31,13 @@ Program[0,64] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var f = () => {};
-var C = class extends f {};
-g();
-})();
+(
+  function() {
+    var f = () => {};
+    var C = class extends f {};
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

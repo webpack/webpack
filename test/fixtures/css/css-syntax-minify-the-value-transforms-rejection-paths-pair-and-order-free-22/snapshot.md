@@ -22,9 +22,9 @@ Stylesheet[0,58]
 
 ```
 a {
-outline-width: 3px;
-outline-style: auto;
-outline-color: auto;
+  outline-width: 3px;
+  outline-style: auto;
+  outline-color: auto;
 }
 ```
 

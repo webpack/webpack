@@ -37,12 +37,12 @@ Program[0,59] sourceType="module"
 
 ```
 function f() {
-var a = g();
-{
-var b = h(a);
-k(b);
-}
-return [ a, b ];
+  var a = g();
+  {
+    var b = h(a);
+    k(b);
+  }
+  return [a, b];
 }
 ```
 

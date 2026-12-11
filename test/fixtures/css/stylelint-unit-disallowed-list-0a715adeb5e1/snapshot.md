@@ -27,6 +27,5 @@ Stylesheet[0,49]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media speech and (device-aspect-ratio: 16/9) {
-}
+@media speech and (device-aspect-ratio: 16/9) {}
 ```

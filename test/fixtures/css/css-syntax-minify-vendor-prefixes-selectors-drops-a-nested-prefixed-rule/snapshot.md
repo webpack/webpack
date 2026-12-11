@@ -33,15 +33,15 @@ Stylesheet[0,89]
 
 ```
 @media screen {
-::-webkit-input-placeholder {
-color: red;
-}
-a {
-color: red;
-}
-::placeholder {
-color: red;
-}
+  ::-webkit-input-placeholder {
+    color: red;
+  }
+  a {
+    color: red;
+  }
+  ::placeholder {
+    color: red;
+  }
 }
 ```
 

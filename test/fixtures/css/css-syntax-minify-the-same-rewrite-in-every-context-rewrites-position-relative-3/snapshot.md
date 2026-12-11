@@ -32,12 +32,12 @@ Stylesheet[0,87]
 
 ```
 @media (width>=600px) {
-.a {
-cursor: pointer;
-line-height: 0;
-display: block;
-position: relative;
-}
+  .a {
+    cursor: pointer;
+    line-height: 0;
+    display: block;
+    position: relative;
+  }
 }
 ```
 

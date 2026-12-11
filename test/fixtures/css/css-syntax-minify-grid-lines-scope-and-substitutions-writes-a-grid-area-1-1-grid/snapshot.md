@@ -23,8 +23,8 @@ Stylesheet[0,34]
 
 ```
 .a {
-grid-area: 1/1;
-grid-row-start: 2;
+  grid-area: 1/1;
+  grid-row-start: 2;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 a {
-offset-anchor: left top;
+  offset-anchor: left top;
 }
 ```
 

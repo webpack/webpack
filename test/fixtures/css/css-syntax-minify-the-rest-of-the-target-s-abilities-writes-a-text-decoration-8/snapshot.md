@@ -20,7 +20,7 @@ Stylesheet[0,32]
 
 ```
 a {
-text-decoration: underline foo;
+  text-decoration: underline foo;
 }
 ```
 

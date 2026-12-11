@@ -21,9 +21,9 @@ Stylesheet[0,37]
 
 ```
 a {
-@starting-style {
-opacity: 0;
-}
+  @starting-style {
+    opacity: 0;
+  }
 }
 ```
 

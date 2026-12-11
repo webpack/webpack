@@ -37,7 +37,7 @@ Program[0,66] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ BigInt(0n), BigInt(-1n), BigInt(1), Boolean({}), Boolean({a: f()}) ];
+x = [BigInt(0n), BigInt(-1n), BigInt(1), Boolean({}), Boolean({ a: f() })];
 ```
 
 ## prints {"mode":"minify"}: code

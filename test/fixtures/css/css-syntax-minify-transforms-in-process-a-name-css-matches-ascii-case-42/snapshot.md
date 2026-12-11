@@ -21,7 +21,7 @@ Stylesheet[0,42]
 
 ```
 a {
-text-decoration-line: UNDERLINE var(--x);
+  text-decoration-line: UNDERLINE var(--x);
 }
 ```
 

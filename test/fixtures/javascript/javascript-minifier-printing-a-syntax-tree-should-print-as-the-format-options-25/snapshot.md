@@ -19,7 +19,7 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ /a/gi, /b/dgimsy ];
+x = [/a/gi, /b/dgimsy];
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-list-style: inherit;
+  list-style: inherit;
 }
 ```
 

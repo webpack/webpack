@@ -5070,8 +5070,8 @@ t`g\nh`;
 w = "		\niiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii";
 import("j\nk");
 u.v = 1;
-import k from "l\nm"with{type: "n\no"};
-({"p\nq": 1});
+import k from "l\nm"with{ type: "n\no" };
+({ "p\nq": 1 });
 "r\ns";
 x = `${"t\nu"}`;
 ```

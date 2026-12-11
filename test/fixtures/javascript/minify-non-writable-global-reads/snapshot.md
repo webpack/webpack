@@ -88,14 +88,14 @@ console.log(NaN);
 undefined = 0;
 console.log(undefined);
 function parameter(Infinity) {
-Infinity = 0;
-console.log(Infinity);
+  Infinity = 0;
+  console.log(Infinity);
 }
 parameter(1);
 function local() {
-var NaN = 1;
-NaN = 0;
-return NaN;
+  var NaN = 1;
+  NaN = 0;
+  return NaN;
 }
 console.log(local());
 ```

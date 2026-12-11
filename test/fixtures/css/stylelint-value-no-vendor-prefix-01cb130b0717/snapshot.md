@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-white-space: -pre-wrap;
+  white-space: -pre-wrap;
 }
 ```
 

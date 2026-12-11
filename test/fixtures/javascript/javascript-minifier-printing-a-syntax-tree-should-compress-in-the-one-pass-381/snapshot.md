@@ -26,7 +26,7 @@ Program[0,31] sourceType="module"
 
 ```
 function f(a, b) {
-return a ? a : b = 1;
+  return a ? a : b = 1;
 }
 ```
 

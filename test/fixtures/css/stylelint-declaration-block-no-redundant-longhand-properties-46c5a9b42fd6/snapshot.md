@@ -36,9 +36,9 @@ Stylesheet[0,176]
 
 ```
 a {
-grid-template-rows: var(--header-h) 1fr var(--footer-h);
-grid-template-columns: var(--toolbar-w) 1fr;
-grid-template-areas: "header header" "toolbar main" "footer footer";
+  grid-template-rows: var(--header-h) 1fr var(--footer-h);
+  grid-template-columns: var(--toolbar-w) 1fr;
+  grid-template-areas: "header header" "toolbar main" "footer footer";
 }
 ```
 

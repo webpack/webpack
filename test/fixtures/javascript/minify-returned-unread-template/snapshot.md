@@ -132,24 +132,32 @@ Program[0,645] sourceType="module"
 ```
 var log = [];
 function value(name) {
-return {toString: function() {
-log.push(name);
-return name;
-}};
+  return {
+    toString: function() {
+      log.push(name);
+      return name;
+    }
+  };
 }
-(function(first, second) {
-log.push("body");
-return `first ${first} then ${second ? "on" : "off"} and ${second}!`;
-})(value("a"), value("b"));
-(function(part) {
-return log.push("arrow"), `<${part}>`;
-})(value("c"));
-(function(part) {
-if (part) return `kept ${part}`;
-log.push("none");
-})(value("d"));
+(
+  function(first, second) {
+    log.push("body");
+    return `first ${first} then ${second ? "on" : "off"} and ${second}!`;
+  }
+)(value("a"), value("b"));
+(
+  function(part) {
+    return log.push("arrow"), `<${part}>`;
+  }
+)(value("c"));
+(
+  function(part) {
+    if (part) return `kept ${part}`;
+    log.push("none");
+  }
+)(value("d"));
 var read = function(part) {
-return `read ${part}`;
+  return `read ${part}`;
 }(value("e"));
 console.log(log.join(), read);
 ```

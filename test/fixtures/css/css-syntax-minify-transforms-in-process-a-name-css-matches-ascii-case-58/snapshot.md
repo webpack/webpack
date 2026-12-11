@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 @charset "iso-8859-1";a {
-b: c;
+  b: c;
 }
 ```
 

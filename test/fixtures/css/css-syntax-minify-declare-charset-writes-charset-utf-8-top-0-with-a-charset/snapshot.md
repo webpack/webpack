@@ -22,7 +22,7 @@ Stylesheet[0,27]
 
 ```
 @charset "UTF-8";.😀 {
-top: 0;
+  top: 0;
 }
 ```
 

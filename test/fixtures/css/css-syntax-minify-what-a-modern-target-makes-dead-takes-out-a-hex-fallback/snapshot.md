@@ -20,8 +20,8 @@ Stylesheet[0,54]
 
 ```
 a {
-background-color: #73859f;
-background-color: #73859f80;
+  background-color: #73859f;
+  background-color: #73859f80;
 }
 ```
 

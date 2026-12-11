@@ -23,9 +23,9 @@ Stylesheet[0,43]
 
 ```
 #header {
-.navigation {
-display: Block;
-}
+  .navigation {
+    display: Block;
+  }
 }
 ```
 

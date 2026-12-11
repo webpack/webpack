@@ -28,9 +28,9 @@ Stylesheet[0,75]
 
 ```
 @mixin --foo() {
-@supports (text-wrap: pretty) {
-text-wrap: pretty;
-}
+  @supports (text-wrap: pretty) {
+    text-wrap: pretty;
+  }
 }
 ```
 

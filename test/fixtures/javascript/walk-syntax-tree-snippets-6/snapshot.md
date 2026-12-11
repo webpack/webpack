@@ -46,7 +46,17 @@ Program[0,82] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fn([ 1, 2 ], [ ...a ], {}.x, a?.b, a?.b.c(), new Array(1), this, import.meta.url, 1n);
+fn(
+  [1, 2],
+  [...a],
+  {}.x,
+  a?.b,
+  a?.b.c(),
+  new Array(1),
+  this,
+  import.meta.url,
+  1n
+);
 ```
 
 ## prints {"mode":"minify"}: code

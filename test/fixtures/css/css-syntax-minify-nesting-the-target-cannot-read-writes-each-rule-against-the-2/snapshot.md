@@ -30,13 +30,13 @@ Stylesheet[0,35]
 
 ```
 x {
-& a {
-color: red;
-}
+  & a {
+    color: red;
+  }
 }y {
-& b {
-color: blue;
-}
+  & b {
+    color: blue;
+  }
 }
 ```
 

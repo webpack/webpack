@@ -25,9 +25,11 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {get m() {
-super.x;
-}};
+x = {
+  get m() {
+    super.x;
+  }
+};
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 a {
-p: test-test(n);
+  p: test-test(n);
 }
 ```
 

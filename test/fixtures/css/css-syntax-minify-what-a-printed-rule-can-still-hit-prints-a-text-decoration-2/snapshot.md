@@ -21,8 +21,8 @@ Stylesheet[0,57]
 
 ```
 a {
-text-decoration: underline;
-text-decoration-color: foo(1);
+  text-decoration: underline;
+  text-decoration-color: foo(1);
 }
 ```
 

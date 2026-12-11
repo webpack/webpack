@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-line-height: 0.1px;
+  line-height: 0.1px;
 }
 ```
 

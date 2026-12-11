@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-font-weight: 4e2;
+  font-weight: 4e2;
 }
 ```
 

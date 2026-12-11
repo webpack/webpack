@@ -33,8 +33,8 @@ Stylesheet[0,81]
 
 ```
 a {
-border-color: red green blue yellow;
-border-color: black white gray silver;
+  border-color: red green blue yellow;
+  border-color: black white gray silver;
 }
 ```
 

@@ -23,9 +23,9 @@ Stylesheet[0,39]
 
 ```
 @keyframes foo {
-from {
-color: red;
-}
+  from {
+    color: red;
+  }
 }
 ```
 

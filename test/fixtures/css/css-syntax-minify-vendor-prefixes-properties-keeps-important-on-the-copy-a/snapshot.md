@@ -18,7 +18,7 @@ Stylesheet[0,31]
 
 ```
 a {
-align-items: center !important;
+  align-items: center !important;
 }
 ```
 

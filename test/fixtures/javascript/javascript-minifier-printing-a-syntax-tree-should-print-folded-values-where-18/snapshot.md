@@ -28,7 +28,7 @@ Program[0,45] sourceType="module"
 
 ```
 export function f(o) {
-if (!!("a" in o)) g();
+  if (!!("a" in o)) g();
 }
 ```
 

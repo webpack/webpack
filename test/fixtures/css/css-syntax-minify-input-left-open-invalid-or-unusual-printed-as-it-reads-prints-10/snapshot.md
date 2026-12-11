@@ -25,8 +25,8 @@ warning[14,15]:unexpected-right-curly-bracket
 
 ```
 .z {
-color: t;
-eal;
+  color: t;
+  eal;
 }
 ```
 

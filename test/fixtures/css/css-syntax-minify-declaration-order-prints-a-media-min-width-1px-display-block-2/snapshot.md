@@ -27,10 +27,10 @@ Stylesheet[0,47]
 
 ```
 a {
-@media (width>=1px) {
-color: red;
-display: block;
-}
+  @media (width>=1px) {
+    color: red;
+    display: block;
+  }
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,38]
 
 ```
 a {
-content: counters(COUNTER-NAME);
+  content: counters(COUNTER-NAME);
 }
 ```
 

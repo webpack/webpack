@@ -25,8 +25,17 @@ Document[0,281]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="210" height="210">
-  <path stroke="yellow" fill="red" d="M100,100 L200.12345,200.12345 C215,205 185,195 200.12345,200.12345 Z"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="210"
+  height="210"
+>
+  <path
+  stroke="yellow"
+  fill="red"
+  d="M100,100 L200.12345,200.12345 C215,205 185,195 200.12345,200.12345 Z"
+/>
 </svg>
 ```
 

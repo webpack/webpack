@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 .foo !optional {
-color: red;
+  color: red;
 }
 ```
 

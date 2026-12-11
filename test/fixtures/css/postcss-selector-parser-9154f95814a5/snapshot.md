@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 .\#fake\-id {
-color: red;
+  color: red;
 }
 ```
 

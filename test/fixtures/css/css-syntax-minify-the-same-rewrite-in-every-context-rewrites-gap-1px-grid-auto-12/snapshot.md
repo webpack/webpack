@@ -25,10 +25,10 @@ Stylesheet[0,40]
 
 ```
 @keyframes k {
-0% {
-gap: 1px;
-grid: auto/auto;
-}
+  0% {
+    gap: 1px;
+    grid: auto/auto;
+  }
 }
 ```
 

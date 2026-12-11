@@ -28,7 +28,7 @@ Program[0,46] sourceType="module"
 
 ```
 a ? b ? x = 1 : c => {
-"use strict";
+  "use strict";
 } : e;
 ```
 

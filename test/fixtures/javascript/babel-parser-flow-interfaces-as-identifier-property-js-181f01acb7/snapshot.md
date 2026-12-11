@@ -18,7 +18,7 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({interface: "foo"});
+({ interface: "foo" });
 ```
 
 ## prints {"mode":"minify"}: code

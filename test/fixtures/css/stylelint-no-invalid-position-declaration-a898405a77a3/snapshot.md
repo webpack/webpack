@@ -22,9 +22,9 @@ Stylesheet[0,37]
 
 ```
 @--bar {
-@media all {
-color: red;
-}
+  @media all {
+    color: red;
+  }
 }
 ```
 

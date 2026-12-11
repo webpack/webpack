@@ -29,11 +29,11 @@ Program[0,40] sourceType="module"
 
 ```
 function f() {
-if (x) return; else {
-1;
-g();
-}
-w();
+  if (x) return; else {
+    1;
+    g();
+  }
+  w();
 }
 ```
 

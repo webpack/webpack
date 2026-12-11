@@ -31,11 +31,11 @@ Stylesheet[0,69]
 
 ```
 .a {
-flex-direction: row;
+  flex-direction: row;
 }.b {
-flex-flow: column wrap;
+  flex-flow: column wrap;
 }.c {
-flex-direction: row;
+  flex-direction: row;
 }
 ```
 

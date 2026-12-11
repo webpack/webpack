@@ -26,8 +26,8 @@ Stylesheet[0,104]
 
 ```
 a {
-background-image: linear-gradient(red,blue);
-background-image: linear-gradient(transparent,currentcolor);
+  background-image: linear-gradient(red,blue);
+  background-image: linear-gradient(transparent,currentcolor);
 }
 ```
 

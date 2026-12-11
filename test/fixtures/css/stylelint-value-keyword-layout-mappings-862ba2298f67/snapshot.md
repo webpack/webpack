@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-float: inline-start;
+  float: inline-start;
 }
 ```
 

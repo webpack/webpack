@@ -27,7 +27,25 @@ Program[0,129] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log([ 1001, 1e6, 255e3, 123e-8, 125e18, -1001, -0, 1001, 1e6, 255e3, 123e-8, 125e18, -1001, -0 ], {1e6: 1e6});
+console.log(
+  [
+    1001,
+    1e6,
+    255e3,
+    123e-8,
+    125e18,
+    -1001,
+    -0,
+    1001,
+    1e6,
+    255e3,
+    123e-8,
+    125e18,
+    -1001,
+    -0
+  ],
+  { 1e6: 1e6 }
+);
 ```
 
 ## prints {"mode":"minify"}: code

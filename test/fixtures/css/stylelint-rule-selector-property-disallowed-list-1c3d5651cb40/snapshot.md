@@ -25,9 +25,9 @@ Stylesheet[0,34]
 
 ```
 .search {
-& form {
-color: red;
-}
+  & form {
+    color: red;
+  }
 }
 ```
 

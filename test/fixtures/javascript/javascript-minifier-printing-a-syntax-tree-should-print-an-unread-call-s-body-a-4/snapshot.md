@@ -32,9 +32,9 @@ Program[0,52] sourceType="module"
 
 ```
 try {
-new RegExp("a", 5);
+  new RegExp("a", 5);
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 

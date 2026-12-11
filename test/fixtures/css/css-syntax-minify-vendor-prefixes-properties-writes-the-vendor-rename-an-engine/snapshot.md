@@ -20,8 +20,8 @@ Stylesheet[0,49]
 
 ```
 a {
-margin-inline-start: 1px;
-padding-inline-end: 2px;
+  margin-inline-start: 1px;
+  padding-inline-end: 2px;
 }
 ```
 

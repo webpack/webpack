@@ -26,7 +26,7 @@ Stylesheet[0,25]
 
 ```
 a:nth-child(1 of .x) {
-b: c;
+  b: c;
 }
 ```
 

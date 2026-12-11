@@ -33,7 +33,7 @@ Stylesheet[0,40]
 
 ```
 a {
-color: hsl(FROM lch(0 0 10) 0 s l);
+  color: hsl(FROM lch(0 0 10) 0 s l);
 }
 ```
 

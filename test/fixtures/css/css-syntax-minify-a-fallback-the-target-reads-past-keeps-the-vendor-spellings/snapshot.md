@@ -53,14 +53,14 @@ Stylesheet[0,142]
 
 ```
 a {
--webkit-box-shadow: 0 0 1px red;
-box-shadow: 0 0 1px red;
+  -webkit-box-shadow: 0 0 1px red;
+  box-shadow: 0 0 1px red;
 }e::-moz-selection {
-color: red;
+  color: red;
 }e::selection {
-color: red;
+  color: red;
 }e::-ms-input-placeholder {
-color: red;
+  color: red;
 }
 ```
 

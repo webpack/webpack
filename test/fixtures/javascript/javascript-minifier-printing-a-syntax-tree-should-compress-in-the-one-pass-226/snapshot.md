@@ -39,7 +39,12 @@ Program[0,106] sourceType="module"
 
 ```
 function f(a) {
-return [ typeof a == "undefined", "undefined" !== typeof a.b, typeof g() != "undefined", typeof c > "u" ];
+  return [
+    typeof a == "undefined",
+    "undefined" !== typeof a.b,
+    typeof g() != "undefined",
+    typeof c > "u"
+  ];
 }
 ```
 

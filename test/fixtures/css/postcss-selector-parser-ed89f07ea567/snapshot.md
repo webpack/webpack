@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 #\31 23 {
-color: red;
+  color: red;
 }
 ```
 

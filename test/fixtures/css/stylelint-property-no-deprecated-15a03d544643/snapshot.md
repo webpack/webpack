@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-grid-column-gap: 1px;
+  grid-column-gap: 1px;
 }
 ```
 

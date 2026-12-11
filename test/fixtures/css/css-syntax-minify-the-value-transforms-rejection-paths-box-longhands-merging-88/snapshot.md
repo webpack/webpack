@@ -21,7 +21,7 @@ Stylesheet[0,34]
 
 ```
 input::-moz-range-thumb {
-width: 1px;
+  width: 1px;
 }
 ```
 

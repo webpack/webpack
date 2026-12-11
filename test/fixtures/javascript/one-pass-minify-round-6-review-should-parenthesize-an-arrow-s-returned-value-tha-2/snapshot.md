@@ -44,7 +44,10 @@ Program[0,89] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log((() => [ {value: 1} ][0])().value, (() => [ {value: 1} ][0].missing)());
+console.log(
+  (() => [{ value: 1 }][0])().value,
+  (() => [{ value: 1 }][0].missing)()
+);
 ```
 
 ## prints {"mode":"minify"}: code

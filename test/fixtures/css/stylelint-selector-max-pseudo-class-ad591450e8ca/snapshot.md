@@ -22,6 +22,5 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-input:first-of-type:read-only:hover {
-}
+input:first-of-type:read-only:hover {}
 ```

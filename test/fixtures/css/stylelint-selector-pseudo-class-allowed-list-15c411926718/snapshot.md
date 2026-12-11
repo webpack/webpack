@@ -27,6 +27,5 @@ Stylesheet[15,73]
 ## prints {"mode":"beautify"}: code
 
 ```
-:focus, :focus, :focus {
-}
+:focus, :focus, :focus {}
 ```

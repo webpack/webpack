@@ -24,9 +24,9 @@ Stylesheet[0,31]
 
 ```
 .p {
-.a {
-column-rule: medium none;
-}
+  .a {
+    column-rule: medium none;
+  }
 }
 ```
 

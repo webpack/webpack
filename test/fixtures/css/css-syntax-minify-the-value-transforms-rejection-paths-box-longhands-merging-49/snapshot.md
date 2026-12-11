@@ -20,8 +20,8 @@ Stylesheet[0,42]
 
 ```
 a {
-transition: opacity;
-transition-delay: .1s;
+  transition: opacity;
+  transition-delay: .1s;
 }
 ```
 

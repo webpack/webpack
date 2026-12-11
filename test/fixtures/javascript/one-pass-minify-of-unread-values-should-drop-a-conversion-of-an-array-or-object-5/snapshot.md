@@ -18,11 +18,17 @@ Program[0,10] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-+{...null};
++{ ...null };
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
 +{};
+```
+
+## prints {"mode":"minify"}: code
+
+```
++{...null};
 ```

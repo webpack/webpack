@@ -23,7 +23,7 @@ Stylesheet[0,27]
 
 ```
 [postcss|href] {
-color: red;
+  color: red;
 }
 ```
 

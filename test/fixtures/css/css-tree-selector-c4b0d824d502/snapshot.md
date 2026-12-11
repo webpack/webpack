@@ -26,7 +26,7 @@ Stylesheet[0,34]
 
 ```
 :unknown([{}()[{[)]}]]) {
-color: red;
+  color: red;
 }
 ```
 

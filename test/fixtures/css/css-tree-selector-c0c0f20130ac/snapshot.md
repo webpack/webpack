@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 ::before {
-color: red;
+  color: red;
 }
 ```
 

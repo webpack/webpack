@@ -32,12 +32,12 @@ Program[0,48] sourceType="module"
 
 ```
 function f(x, g) {
-if (x) {
-void function() {
-0;
-}();
-g();
-}
+  if (x) {
+    void function() {
+      0;
+    }();
+    g();
+  }
 }
 ```
 

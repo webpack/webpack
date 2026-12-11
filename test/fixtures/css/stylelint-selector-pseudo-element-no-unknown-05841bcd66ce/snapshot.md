@@ -21,6 +21,5 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:hover::-moz-placeholder {
-}
+a:hover::-moz-placeholder {}
 ```

@@ -29,9 +29,9 @@ Stylesheet[0,68]
 
 ```
 a {
---foo: 10px;
---bar: 0;
-width: anchor-size(--bar width, --foo);
+  --foo: 10px;
+  --bar: 0;
+  width: anchor-size(--bar width, --foo);
 }
 ```
 

@@ -36,9 +36,9 @@ Program[0,41] sourceType="module"
 
 ```
 v = function(a, b) {
-"a" + +b;
-"a" + ++b;
-b++ + "a";
+  "a" + +b;
+  "a" + ++b;
+  b++ + "a";
 };
 ```
 

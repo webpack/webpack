@@ -22,7 +22,7 @@ error[16,16]:eof-in-comment error[16,16]:eof-in-qualified-rule
 
 ```
 a {
-!x/* c */ /* d*/;
+  !x/* c */ /* d*/;
 }
 ```
 

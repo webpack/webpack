@@ -25,10 +25,10 @@ Stylesheet[0,71]
 
 ```
 a {
-padding-top: foo(1px);
-padding-right: 0;
-padding-bottom: 0;
-padding-left: 0;
+  padding-top: foo(1px);
+  padding-right: 0;
+  padding-bottom: 0;
+  padding-left: 0;
 }
 ```
 

@@ -69,8 +69,20 @@ Program[0,179] sourceType="module"
 
 ```
 function f(o) {
-const S = "\\/", T = 64;
-return [ `[^${S}]`, `${o}{1,2}(?:[${S}]|$)`, 1024 * T, 64 * 1024, o["_" + "x"], a - (2 - 7), "_" + "check", 1 + 2, String.raw`${S}`, S, S ];
+  const S = "\\/", T = 64;
+  return [
+    `[^${S}]`,
+    `${o}{1,2}(?:[${S}]|$)`,
+    1024 * T,
+    64 * 1024,
+    o["_" + "x"],
+    a - (2 - 7),
+    "_" + "check",
+    1 + 2,
+    String.raw`${S}`,
+    S,
+    S
+  ];
 }
 ```
 

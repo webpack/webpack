@@ -38,11 +38,11 @@ Program[0,87] sourceType="module"
 
 ```
 function f() {
-try {
-g(() => later);
-} catch (e) {}
-let later = 1;
-return later;
+  try {
+    g(() => later);
+  } catch (e) {}
+  let later = 1;
+  return later;
 }
 it(f());
 ```

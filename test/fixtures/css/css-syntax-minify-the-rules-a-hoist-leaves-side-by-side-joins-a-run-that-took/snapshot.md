@@ -27,12 +27,12 @@ Stylesheet[0,26]
 
 ```
 b {
-top: 0;
+  top: 0;
 }a {
-top: 0;
-.x {
-top: 0;
-}
+  top: 0;
+  .x {
+    top: 0;
+  }
 }
 ```
 

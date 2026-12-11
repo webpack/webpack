@@ -31,9 +31,9 @@ Program[0,84] sourceType="module"
 
 ```
 class A {
-constructor() {}
-static constructor() {}
-async* [Symbol.iterator]() {}
+  constructor() {}
+  static constructor() {}
+  async* [Symbol.iterator]() {}
 }
 ```
 

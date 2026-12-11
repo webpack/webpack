@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 :matches(,.b) {
-color: red;
+  color: red;
 }
 ```
 

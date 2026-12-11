@@ -24,9 +24,9 @@ Stylesheet[0,51]
 
 ```
 @scope (.card) {
-.a {
-padding: env(safe-area-inset-top);
-}
+  .a {
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

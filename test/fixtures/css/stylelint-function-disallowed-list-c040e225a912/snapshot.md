@@ -20,7 +20,7 @@ Stylesheet[0,32]
 
 ```
 a {
-transform: ROTATEX(60deg);
+  transform: ROTATEX(60deg);
 }
 ```
 

@@ -23,9 +23,9 @@ Stylesheet[0,57]
 
 ```
 p {
-width: 100%;
-width: -moz-fit-content;
-height: 32px;
+  width: 100%;
+  width: -moz-fit-content;
+  height: 32px;
 }
 ```
 

@@ -21,9 +21,9 @@ Stylesheet[0,44]
 
 ```
 selector {
-@starting-style {
-color: red;
-}
+  @starting-style {
+    color: red;
+  }
 }
 ```
 

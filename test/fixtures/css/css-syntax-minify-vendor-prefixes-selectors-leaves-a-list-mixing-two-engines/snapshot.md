@@ -26,7 +26,7 @@ Stylesheet[0,70]
 
 ```
 input::-webkit-input-placeholder,textarea::-moz-placeholder {
-color: red;
+  color: red;
 }
 ```
 

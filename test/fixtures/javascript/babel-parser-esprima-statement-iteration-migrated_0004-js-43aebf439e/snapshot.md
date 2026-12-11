@@ -19,7 +19,7 @@ Program[0,23] sourceType="module"
 
 ```
 do {
-that();
+  that();
 } while (true);
 ```
 

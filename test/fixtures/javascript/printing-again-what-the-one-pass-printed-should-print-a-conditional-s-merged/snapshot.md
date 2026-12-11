@@ -36,7 +36,7 @@ Program[0,65] sourceType="module"
 
 ```
 function f(e, t) {
-t && (e ? console.error("a", e) : console.error("b", e));
+  t && (e ? console.error("a", e) : console.error("b", e));
 }
 ```
 

@@ -29,9 +29,9 @@ Program[0,44] sourceType="module"
 
 ```
 try {
-u();
-} catch ({v}) {} finally {
-w();
+  u();
+} catch ({ v }) {} finally {
+  w();
 }
 ```
 

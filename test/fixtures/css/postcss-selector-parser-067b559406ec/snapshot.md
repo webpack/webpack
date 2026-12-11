@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 .fo\o {
-color: red;
+  color: red;
 }
 ```
 

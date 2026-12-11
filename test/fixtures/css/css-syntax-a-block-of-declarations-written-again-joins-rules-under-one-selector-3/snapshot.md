@@ -29,11 +29,11 @@ Stylesheet[0,41]
 
 ```
 .b {
-color: red;
+  color: red;
 }.b {
-content: "\"'";
+  content: "\"'";
 }.b {
-top: 0;
+  top: 0;
 }
 ```
 

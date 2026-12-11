@@ -40,7 +40,7 @@ Program[0,77] sourceType="module"
 
 ```
 globalThis.String = function(v) {
-return "S" + v;
+  return "S" + v;
 };
 var x = 1;
 console.log(String("a" + x));

@@ -20,8 +20,8 @@ Stylesheet[0,55]
 
 ```
 @font-face {
-font-family: 'Arvo';
-font-weight: normal;
+  font-family: 'Arvo';
+  font-weight: normal;
 }
 ```
 

@@ -18,6 +18,5 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-input:-Ms-INPUT-placeholder {
-}
+input:-Ms-INPUT-placeholder {}
 ```

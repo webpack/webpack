@@ -32,12 +32,12 @@ warning[3,4]:invalid-escape
 
 ```
 a {
-b/**/\
+  b/**/\
  {
-color: red;
-}
+    color: red;
+  }
 }c {
-color: blue;
+  color: blue;
 }
 ```
 

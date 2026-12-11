@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-animation-name: none;
+  animation-name: none;
 }
 ```
 

@@ -20,7 +20,7 @@ Program[0,35] sourceType="module"
 
 ```
 async function f() {
-await /=a/g;
+  await /=a/g;
 }
 ```
 

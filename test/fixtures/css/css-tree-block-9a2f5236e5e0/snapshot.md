@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 a {
-bada: boom?;
+  bada: boom?;
 }
 ```
 

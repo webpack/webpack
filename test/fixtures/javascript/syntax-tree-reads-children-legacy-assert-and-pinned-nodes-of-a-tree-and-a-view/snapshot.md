@@ -27,8 +27,8 @@ Program[0,87] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import a from "./a"with{type: "json"};
-import b from "./b"with{type: "json"};
+import a from "./a"with{ type: "json" };
+import b from "./b"with{ type: "json" };
 ```
 
 ## prints {"mode":"minify"}: code

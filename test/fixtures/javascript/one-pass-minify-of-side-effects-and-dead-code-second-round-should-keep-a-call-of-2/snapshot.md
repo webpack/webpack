@@ -39,8 +39,8 @@ Program[0,78] sourceType="module"
 ```
 var g = globalThis;
 g.RegExp = function() {
-console.log("r");
-return [ "z" ];
+  console.log("r");
+  return ["z"];
 };
 RegExp("x");
 ```

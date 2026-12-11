@@ -41,17 +41,17 @@ Stylesheet[0,79]
 
 ```
 @layer a;@layer b {
-.x {
-color: red;
-}
+  .x {
+    color: red;
+  }
 }@layer a {
-.y {
-color: blue;
-}
+  .y {
+    color: blue;
+  }
 }@layer a {
-.z {
-color: red;
-}
+  .z {
+    color: red;
+  }
 }
 ```
 

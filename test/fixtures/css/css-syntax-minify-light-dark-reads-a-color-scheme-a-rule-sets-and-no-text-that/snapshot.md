@@ -23,8 +23,8 @@ Stylesheet[0,54]
 
 ```
 a {
-content: "color-scheme:x";
-color: light-dark(red,blue);
+  content: "color-scheme:x";
+  color: light-dark(red,blue);
 }
 ```
 

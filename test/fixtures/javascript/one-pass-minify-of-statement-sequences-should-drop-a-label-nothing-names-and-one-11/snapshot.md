@@ -25,7 +25,7 @@ Program[0,26] sourceType="module"
 
 ```
 L: for (;;) {
-continue L;
+  continue L;
 }
 U: x();
 ```

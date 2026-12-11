@@ -21,7 +21,7 @@ Stylesheet[0,26]
 
 ```
 a {
-padding: 10px --bar;
+  padding: 10px --bar;
 }
 ```
 

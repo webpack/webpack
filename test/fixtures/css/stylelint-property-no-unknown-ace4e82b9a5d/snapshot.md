@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 .foo {
-corner-shape: bevel;
+  corner-shape: bevel;
 }
 ```
 

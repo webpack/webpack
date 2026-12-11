@@ -21,7 +21,7 @@ Stylesheet[0,47]
 
 ```
 a {
-transition-timing-function: steps(3,jump-end);
+  transition-timing-function: steps(3,jump-end);
 }
 ```
 

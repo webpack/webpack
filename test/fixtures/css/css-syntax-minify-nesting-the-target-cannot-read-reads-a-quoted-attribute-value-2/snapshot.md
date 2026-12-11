@@ -26,9 +26,9 @@ Stylesheet[0,30]
 
 ```
 a[title="x>y"] {
-& b {
-color: red;
-}
+  & b {
+    color: red;
+  }
 }
 ```
 

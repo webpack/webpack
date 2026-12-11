@@ -38,11 +38,11 @@ Stylesheet[0,87]
 
 ```
 .a {
-fill: #FFFFFF;
+  fill: #FFFFFF;
 }text > tspan {
-stroke: red;
+  stroke: red;
 }a[href="x&y"] {
-fill: blue;
+  fill: blue;
 }
 ```
 

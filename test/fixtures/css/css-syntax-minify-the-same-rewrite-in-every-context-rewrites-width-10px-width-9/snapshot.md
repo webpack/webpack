@@ -26,9 +26,9 @@ Stylesheet[0,39]
 
 ```
 @layer base {
-.a {
-width: calc(var(--w)*2);
-}
+  .a {
+    width: calc(var(--w)*2);
+  }
 }
 ```
 

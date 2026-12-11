@@ -21,9 +21,9 @@ Stylesheet[0,32]
 
 ```
 @\6b eyframes x {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 

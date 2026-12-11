@@ -37,7 +37,7 @@ Stylesheet[0,63]
 
 ```
 a {
-border-radius: 1px 1px / calc(1px + 1px) calc(1px + 1px);
+  border-radius: 1px 1px / calc(1px + 1px) calc(1px + 1px);
 }
 ```
 

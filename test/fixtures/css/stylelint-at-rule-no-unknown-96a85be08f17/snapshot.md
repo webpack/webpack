@@ -20,9 +20,9 @@ Stylesheet[0,39]
 
 ```
 @page {
-@top-center {
-content: none;
-}
+  @top-center {
+    content: none;
+  }
 }
 ```
 

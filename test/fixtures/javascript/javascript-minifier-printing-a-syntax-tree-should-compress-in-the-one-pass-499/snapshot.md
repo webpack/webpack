@@ -32,14 +32,14 @@ Program[0,80] sourceType="module"
 
 ```
 for (;;) {
-if (x) break; else {
-function f() {}
-}
+  if (x) break; else {
+    function f() {}
+  }
 }
 for (;;) {
-if (y) {
-function g() {}
-} else break;
+  if (y) {
+    function g() {}
+  } else break;
 }
 ```
 

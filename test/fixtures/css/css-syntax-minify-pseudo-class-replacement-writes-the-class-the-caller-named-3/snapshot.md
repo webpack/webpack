@@ -22,7 +22,7 @@ Stylesheet[0,32]
 
 ```
 a:hover:focus-visible {
-color: red;
+  color: red;
 }
 ```
 

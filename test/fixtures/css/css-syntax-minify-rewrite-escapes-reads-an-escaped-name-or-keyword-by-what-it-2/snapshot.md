@@ -20,8 +20,8 @@ Stylesheet[0,21]
 
 ```
 a {
-\74 op: 1px;
-top: 2px;
+  \74 op: 1px;
+  top: 2px;
 }
 ```
 

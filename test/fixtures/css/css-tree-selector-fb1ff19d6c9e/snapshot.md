@@ -20,7 +20,7 @@ Stylesheet[0,20]
 
 ```
 :DiR(ltr) {
-color: red;
+  color: red;
 }
 ```
 

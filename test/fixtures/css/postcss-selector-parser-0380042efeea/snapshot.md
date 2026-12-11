@@ -27,11 +27,11 @@ Stylesheet[0,32011]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 28016, sha256 47e0ba15add30de1
+length 28018, sha256 aa089654cff7c180
 [a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b
 …
-()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]() {
-color: red;
+[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]() {
+  color: red;
 }
 ```
 

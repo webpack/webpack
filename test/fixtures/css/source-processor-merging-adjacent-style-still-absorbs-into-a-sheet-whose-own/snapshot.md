@@ -25,9 +25,9 @@ Stylesheet[0,44]
 
 ```
 @import url(x.css);a {
-color: red;
+  color: red;
 }b {
-color: #00f;
+  color: #00f;
 }
 ```
 

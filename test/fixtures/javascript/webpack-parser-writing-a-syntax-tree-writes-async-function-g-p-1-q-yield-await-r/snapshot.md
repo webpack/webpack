@@ -27,8 +27,8 @@ Program[0,51] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-async function* g(p = 1, {q}) {
-yield* await r;
+async function* g(p = 1, { q }) {
+  yield* await r;
 }
 ```
 

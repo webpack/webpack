@@ -25,10 +25,9 @@ Stylesheet[0,31]
 
 ```
 .a {
-x: 1;
-}@starting-style {
-}.b {
-y: 2;
+  x: 1;
+}@starting-style {}.b {
+  y: 2;
 }
 ```
 

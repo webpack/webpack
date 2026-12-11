@@ -32,6 +32,5 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (not (flex: 1)) or (grid: support) {
-}
+@supports (not (flex: 1)) or (grid: support) {}
 ```

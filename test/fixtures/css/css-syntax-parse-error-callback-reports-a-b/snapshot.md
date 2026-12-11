@@ -23,6 +23,5 @@ warning[1,2]:unexpected-right-curly-bracket
 ## prints {"mode":"beautify"}: code
 
 ```
-a}b {
-}
+a}b {}
 ```

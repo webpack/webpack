@@ -25,7 +25,7 @@ Stylesheet[0,35]
 
 ```
 a {
-clip-path: inset(1px round 0 5px);
+  clip-path: inset(1px round 0 5px);
 }
 ```
 

@@ -55,24 +55,26 @@ Program[0,157] sourceType="module"
 
 ```
 function f() {
-;"x";
+  ;"x";
 }
 function g() {
-"use strict";
-;;"y";
-"z";
+  "use strict";
+  ;;"y";
+  "z";
 }
-x = {m() {
-"use strict";
-;;"a";
-}};
+x = {
+  m() {
+    "use strict";
+    ;;"a";
+  }
+};
 class K {
-m() {
-;"b";
-}
+  m() {
+    ;"b";
+  }
 }
 () => {
-"not a directive";
+  "not a directive";
 };
 ```
 

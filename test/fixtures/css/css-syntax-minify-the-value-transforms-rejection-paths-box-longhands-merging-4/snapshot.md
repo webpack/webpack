@@ -24,8 +24,8 @@ Stylesheet[0,76]
 
 ```
 a {
-animation: placeholderShimmer 2s linear;
-animation-iteration-count: infinite;
+  animation: placeholderShimmer 2s linear;
+  animation-iteration-count: infinite;
 }
 ```
 

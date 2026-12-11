@@ -88,16 +88,16 @@ Program[0,282] sourceType="module"
 ```
 var log = [];
 function tested(x) {
-if (x) {}
-log.push("tested");
+  if (x) {}
+  log.push("tested");
 }
 function counted(x) {
-if (x) {}
-log.push(arguments.length);
+  if (x) {}
+  log.push(arguments.length);
 }
 function effect() {
-log.push("effect");
-return 1;
+  log.push("effect");
+  return 1;
 }
 tested(1);
 tested(effect());

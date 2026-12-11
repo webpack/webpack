@@ -44,13 +44,13 @@ Program[0,70] sourceType="module"
 
 ```
 function f() {
-if (x) {
-let a = f(), b = g();
-} else h();
-for (;;) {
-let q = f();
-g(q, q);
-}
+  if (x) {
+    let a = f(), b = g();
+  } else h();
+  for (;;) {
+    let q = f();
+    g(q, q);
+  }
 }
 ```
 

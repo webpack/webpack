@@ -61,16 +61,22 @@ Program[0,251] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.defineProperty(Object.prototype, "answer", {get() {
-console.log("object getter");
-return 1;
-}});
+Object.defineProperty(
+  Object.prototype,
+  "answer",
+  {
+    get() {
+      console.log("object getter");
+      return 1;
+    }
+  }
+);
 function key() {
-console.log("key");
-return "answer";
+  console.log("key");
+  return "answer";
 }
-({a: 1})[key()];
-[ 1, 2 ][key()];
+({ a: 1 })[key()];
+[1, 2][key()];
 ```
 
 ## prints {"mode":"minify"}: code

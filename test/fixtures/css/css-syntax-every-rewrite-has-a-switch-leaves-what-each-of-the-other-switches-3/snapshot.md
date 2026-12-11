@@ -28,8 +28,8 @@ Stylesheet[0,60]
 
 ```
 a {
-border: medium none currentcolor;
-transition: opacity .3s 0s;
+  border: medium none currentcolor;
+  transition: opacity .3s 0s;
 }
 ```
 

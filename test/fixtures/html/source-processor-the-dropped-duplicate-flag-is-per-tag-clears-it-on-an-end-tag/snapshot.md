@@ -30,10 +30,34 @@ warning[0,1393]:expected-doctype-but-got-start-tag warning[1043020,1043044]:end-
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1043020, sha256 2d168cb63e776f7c
-<i data-0-0="1" data-0-1="1" data-0-2="1" data-0-3="1" data-0-4="1" data-0-5="1" data-0-6="1" data-0-7="1" data-0-8="1" data-0-9="1" data-0-10="1" data-0-11="1" data-0-12="1" data-0-13="1" data-0-14="
+length 1175680, sha256 ef0c82c80dc44378
+<i
+  data-0-0="1"
+  data-0-1="1"
+  data-0-2="1"
+  data-0-3="1"
+  data-0-4="1"
+  data-0-5="1"
+  data-0-6="1"
+  data-0-7="1"
+  data-0-8="1"
+  data-0-9="1"
+  data-0-10="1"
+  data-0-11="1"
+  data-0-12="1"
 …
-"1" data-659-88="1" data-659-89="1" data-659-90="1" data-659-91="1" data-659-92="1" data-659-93="1" data-659-94="1" data-659-95="1" data-659-96="1" data-659-97="1" data-659-98="1" data-659-99="1"></i>
+ata-659-89="1"
+  data-659-90="1"
+  data-659-91="1"
+  data-659-92="1"
+  data-659-93="1"
+  data-659-94="1"
+  data-659-95="1"
+  data-659-96="1"
+  data-659-97="1"
+  data-659-98="1"
+  data-659-99="1"
+></i>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,9 +22,11 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function*(x, y, z) {
-yield* x;
-});
+(
+  function*(x, y, z) {
+    yield* x;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

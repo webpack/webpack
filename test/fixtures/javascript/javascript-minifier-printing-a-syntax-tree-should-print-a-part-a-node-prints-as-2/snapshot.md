@@ -26,9 +26,12 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-1, !!(function() {
-g();
-}() == x);
+1,
+!!(
+  function() {
+    g();
+  }() == x
+);
 ```
 
 ## prints {"mode":"minify"}: code

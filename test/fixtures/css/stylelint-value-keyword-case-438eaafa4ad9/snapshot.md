@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 a:hoverblock {
-display: BLOCK;
+  display: BLOCK;
 }
 ```
 

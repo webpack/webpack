@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 a {
-z-index: 0.2e1;
+  z-index: 0.2e1;
 }
 ```
 

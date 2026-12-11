@@ -26,6 +26,5 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo.class > .foo.class {
-}
+.foo.class > .foo.class {}
 ```

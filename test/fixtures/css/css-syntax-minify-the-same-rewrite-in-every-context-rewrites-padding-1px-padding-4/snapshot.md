@@ -28,10 +28,10 @@ Stylesheet[0,74]
 
 ```
 @supports (display:grid) {
-.a {
-padding: 1px;
-padding: env(safe-area-inset-top);
-}
+  .a {
+    padding: 1px;
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

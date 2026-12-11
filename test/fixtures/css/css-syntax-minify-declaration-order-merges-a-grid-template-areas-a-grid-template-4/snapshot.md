@@ -23,8 +23,8 @@ Stylesheet[0,40]
 
 ```
 a {
-grid-template: "a"1fr/1fr;
-grid-gap: 1px;
+  grid-template: "a"1fr/1fr;
+  grid-gap: 1px;
 }
 ```
 

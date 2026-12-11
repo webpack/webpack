@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 @property --foo {
-bar: 0;
+  bar: 0;
 }
 ```
 

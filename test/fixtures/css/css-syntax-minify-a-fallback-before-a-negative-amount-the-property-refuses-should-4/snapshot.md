@@ -22,9 +22,9 @@ Stylesheet[0,34]
 
 ```
 a {
-font-size: 12px;
+  font-size: 12px;
 }a {
-font-size: -1px;
+  font-size: -1px;
 }
 ```
 

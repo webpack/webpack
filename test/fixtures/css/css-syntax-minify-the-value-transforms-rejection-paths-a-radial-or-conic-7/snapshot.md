@@ -21,7 +21,7 @@ Stylesheet[0,40]
 
 ```
 a {
-background: radial-gradient(at center);
+  background: radial-gradient(at center);
 }
 ```
 

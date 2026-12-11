@@ -26,7 +26,7 @@ Stylesheet[0,32]
 
 ```
 .a:IS(.b)::-MS-EXPAND {
-color: red;
+  color: red;
 }
 ```
 

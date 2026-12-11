@@ -142,11 +142,13 @@ log.push(member, holder.value);
 var later, then = later = 4;
 later++;
 log.push(then);
-(function() {
-"use strict";
-var inner, value = inner = 5;
-log.push(value);
-})();
+(
+  function() {
+    "use strict";
+    var inner, value = inner = 5;
+    log.push(value);
+  }
+)();
 console.log(log.join());
 ```
 

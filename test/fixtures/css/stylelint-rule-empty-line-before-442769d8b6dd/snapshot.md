@@ -28,10 +28,10 @@ Stylesheet[0,63]
 
 ```
 .foo {
-text-align: center;
-.bar {
-font-style: italic;
-}
+  text-align: center;
+  .bar {
+    font-style: italic;
+  }
 }
 ```
 

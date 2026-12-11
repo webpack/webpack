@@ -24,7 +24,7 @@ Stylesheet[0,24]
 
 ```
 .a[x='<'] {
-color: red;
+  color: red;
 }
 ```
 

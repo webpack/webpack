@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 a {
-margin: +1.50px;
+  margin: +1.50px;
 }
 ```
 

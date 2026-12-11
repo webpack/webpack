@@ -22,7 +22,7 @@ Stylesheet[0,31]
 
 ```
 a {
-list-style: disc outside none;
+  list-style: disc outside none;
 }
 ```
 

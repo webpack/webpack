@@ -24,9 +24,9 @@ Stylesheet[0,39]
 
 ```
 @supports (height:10.50%) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

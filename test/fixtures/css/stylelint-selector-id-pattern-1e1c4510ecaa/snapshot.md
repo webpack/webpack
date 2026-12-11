@@ -20,7 +20,6 @@ Stylesheet[0,15]
 
 ```
 a {
-#ABABA {
-}
+  #ABABA {}
 }
 ```

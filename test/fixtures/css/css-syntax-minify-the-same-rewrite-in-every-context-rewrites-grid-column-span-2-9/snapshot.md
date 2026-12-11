@@ -24,9 +24,9 @@ Stylesheet[0,32]
 
 ```
 @layer base {
-.a {
-grid-column: 1/3;
-}
+  .a {
+    grid-column: 1/3;
+  }
 }
 ```
 

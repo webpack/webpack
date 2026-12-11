@@ -30,54 +30,40 @@ warning[42,43]:missing-qualified-rule-block
 ## prints {"mode":"beautify"}: code
 
 ```
-length 73248, sha256 da1eb832e2071436
+length 107308, sha256 60aee930f1d352e9
 @media print {
-.p {
-a {
-b: c;
-}
-@scope (.x) {
- {
-y/**/;
-}
-}
-a {
-b: c;
-}
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-color: red;
+  .p {
+    a {
+      b: c;
+    }
+    @scope (.x) {
+       {
+        y/**/;
+      }
+    }
+    a {
+      b: c;
+    }
+    .c0>d0 {
+      color: red;
+      margin: 1px;
+    }
+    .c1>d1 {
+ 
 …
-argin: 1696px;
-}
-.c1696>d1696 {
-color: red;
-margin: 1697px;
-}
-.c1697>d1697 {
-color: red;
-margin: 1698px;
-}
-.c1698>d1698 {
-color: red;
-margin: 1699px;
-}
-.c1699>d1699 {
-color: red;
-margin: 1700px;
-}
-}
+    .c1697>d1697 {
+      color: red;
+      margin: 1698px;
+    }
+    .c1698>d1698 {
+      color: red;
+      margin: 1699px;
+    }
+    .c1699>d1699 {
+      color: red;
+      margin: 1700px;
+    }
+  }
 }
 ```
 

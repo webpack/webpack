@@ -23,8 +23,8 @@ Stylesheet[0,73]
 
 ```
 a {
-contain-intrinsic-width: 100px;
-contain-intrinsic-size: auto 200px;
+  contain-intrinsic-width: 100px;
+  contain-intrinsic-size: auto 200px;
 }
 ```
 

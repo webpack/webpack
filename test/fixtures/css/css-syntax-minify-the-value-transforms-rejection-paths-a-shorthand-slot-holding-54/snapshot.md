@@ -28,7 +28,7 @@ Stylesheet[0,39]
 
 ```
 a {
-transition: ease 1s ease,ease 2s ease;
+  transition: ease 1s ease,ease 2s ease;
 }
 ```
 

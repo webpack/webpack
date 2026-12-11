@@ -25,10 +25,10 @@ Stylesheet[0,90]
 
 ```
 .a {
-display: -webkit-box;
-display: inline-flex;
--webkit-box-pack: center;
-justify-content: center;
+  display: -webkit-box;
+  display: inline-flex;
+  -webkit-box-pack: center;
+  justify-content: center;
 }
 ```
 

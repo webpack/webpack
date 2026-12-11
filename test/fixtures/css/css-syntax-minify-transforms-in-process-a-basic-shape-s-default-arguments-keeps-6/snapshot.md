@@ -21,7 +21,7 @@ Stylesheet[0,39]
 
 ```
 a {
-offset-path: path(nonzero,"M0 0H100");
+  offset-path: path(nonzero,"M0 0H100");
 }
 ```
 

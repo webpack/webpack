@@ -29,12 +29,12 @@ Stylesheet[0,65]
 
 ```
 .p {
-&:hover {
-margin: 0;
-padding: 0;
-list-style: none;
-margin-left: -15px;
-}
+  &:hover {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    margin-left: -15px;
+  }
 }
 ```
 

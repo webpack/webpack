@@ -24,10 +24,10 @@ Stylesheet[0,67]
 
 ```
 a {
-transition-delay: 1s;
-transition-property: opacity;
-height: 0;
-width: 0;
+  transition-delay: 1s;
+  transition-property: opacity;
+  height: 0;
+  width: 0;
 }
 ```
 

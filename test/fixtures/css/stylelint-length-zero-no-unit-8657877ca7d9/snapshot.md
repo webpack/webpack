@@ -25,7 +25,7 @@ Stylesheet[0,37]
 
 ```
 a {
-right: calc(max(100vw, 0rem)));
+  right: calc(max(100vw, 0rem)));
 }
 ```
 

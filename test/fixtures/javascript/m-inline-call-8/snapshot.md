@@ -75,26 +75,30 @@ Program[0,192] sourceType="module"
 
 ```
 function a() {
-(function f() {
-if (p) x();
-y();
-})();
-z();
+  (
+    function f() {
+      if (p) x();
+      y();
+    }
+  )();
+  z();
 }
 function b() {
-(function f() {
-if (p) f();
-y();
-})();
-z();
+  (
+    function f() {
+      if (p) f();
+      y();
+    }
+  )();
+  z();
 }
 function c() {
-var h = function f() {
-if (p) x();
-y();
-};
-h();
-z();
+  var h = function f() {
+    if (p) x();
+    y();
+  };
+  h();
+  z();
 }
 ```
 

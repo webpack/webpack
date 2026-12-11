@@ -28,11 +28,11 @@ Program[0,48] sourceType="module"
 
 ```
 function f(a) {
-if (a) return;
-switch (a) {
-case 1:
-g();
-}
+  if (a) return;
+  switch (a) {
+    case 1:
+    g();
+  }
 }
 ```
 

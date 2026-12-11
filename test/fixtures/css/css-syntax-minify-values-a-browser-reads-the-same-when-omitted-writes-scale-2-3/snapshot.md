@@ -22,7 +22,7 @@ Stylesheet[0,14]
 
 ```
 a {
-scale: 2 3 1;
+  scale: 2 3 1;
 }
 ```
 

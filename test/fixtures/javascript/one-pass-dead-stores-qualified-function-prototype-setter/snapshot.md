@@ -71,9 +71,16 @@ Program[0,371] sourceType="module"
 
 ```
 var hits = 0;
-Object.defineProperty(globalThis.Function.prototype, "x", {set(value) {
-hits += value;
-}, configurable: true});
+Object.defineProperty(
+  globalThis.Function.prototype,
+  "x",
+  {
+    set(value) {
+      hits += value;
+    },
+    configurable: true
+  }
+);
 (function() {}).x = 1;
 (() => 0).x = 2;
 console.log(hits);

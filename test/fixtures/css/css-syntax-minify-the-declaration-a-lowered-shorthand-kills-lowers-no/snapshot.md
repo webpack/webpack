@@ -21,8 +21,8 @@ Stylesheet[0,52]
 
 ```
 a {
-text-decoration: overline;
-text-decoration: var(--x);
+  text-decoration: overline;
+  text-decoration: var(--x);
 }
 ```
 

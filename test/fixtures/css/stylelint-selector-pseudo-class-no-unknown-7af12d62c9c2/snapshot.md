@@ -20,6 +20,5 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-::-webkit-scrollbar-thumb:window-inactive {
-}
+::-webkit-scrollbar-thumb:window-inactive {}
 ```

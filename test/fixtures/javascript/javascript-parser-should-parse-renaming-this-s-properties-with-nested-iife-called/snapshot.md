@@ -34,9 +34,9 @@ Program[0,187] sourceType="module"
 
 ```
 !function() {
-!function() {
-this.sub;
-}.call(this);
+  !function() {
+    this.sub;
+  }.call(this);
 }.call(ijk);
 ```
 

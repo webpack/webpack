@@ -26,10 +26,12 @@ Program[0,67] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(async function() {
-function f(_ = () => null) {}
-await null;
-});
+(
+  async function() {
+    function f(_ = () => null) {}
+    await null;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

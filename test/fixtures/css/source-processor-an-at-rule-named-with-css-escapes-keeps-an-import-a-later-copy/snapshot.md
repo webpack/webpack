@@ -27,11 +27,11 @@ Stylesheet[0,56]
 
 ```
 @media print {
-@\69 mport url(x);
-t {
-p: v;
-}
-@\69 mport url(x);
+  @\69 mport url(x);
+  t {
+    p: v;
+  }
+  @\69 mport url(x);
 }
 ```
 

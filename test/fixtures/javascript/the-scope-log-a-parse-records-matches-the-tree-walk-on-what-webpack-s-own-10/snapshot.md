@@ -39,11 +39,11 @@ Program[0,71] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({[k]: v} = o);
-({[k]: 1, [m]() {}});
+({ [k]: v } = o);
+({ [k]: 1, [m]() {} });
 class C {
-[m]() {}
-[p]=1;
+  [m]() {}
+  [p]=1;
 }
 ```
 

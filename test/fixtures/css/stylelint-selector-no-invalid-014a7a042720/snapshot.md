@@ -24,6 +24,5 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-:nth-child(2n of ::before) {
-}
+:nth-child(2n of ::before) {}
 ```

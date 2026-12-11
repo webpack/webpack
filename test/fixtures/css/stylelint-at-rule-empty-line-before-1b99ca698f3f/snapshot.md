@@ -17,8 +17,7 @@ Stylesheet[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes {
-}@someelement-mixin ();
+@keyframes {}@someelement-mixin ();
 ```
 
 ## prints {"mode":"minify"}: code

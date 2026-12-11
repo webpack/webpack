@@ -23,9 +23,9 @@ Stylesheet[0,49]
 
 ```
 @layer base {
-.a {
-padding: env(safe-area-inset-top);
-}
+  .a {
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

@@ -27,7 +27,7 @@ warning[1,2]:invalid-escape
 ```
 a/**/\
  {
-color: red;
+  color: red;
 }
 ```
 

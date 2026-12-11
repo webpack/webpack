@@ -26,7 +26,7 @@ error[18,18]:eof-in-comment
 
 ```
 a {
---x: calc(1px /*!*/);
+  --x: calc(1px /*!*/);
 }
 ```
 

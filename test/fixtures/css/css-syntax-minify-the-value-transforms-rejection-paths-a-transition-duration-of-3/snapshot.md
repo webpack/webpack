@@ -24,7 +24,7 @@ Stylesheet[0,36]
 
 ```
 a {
-transition: visibility 0s,color 0s;
+  transition: visibility 0s,color 0s;
 }
 ```
 

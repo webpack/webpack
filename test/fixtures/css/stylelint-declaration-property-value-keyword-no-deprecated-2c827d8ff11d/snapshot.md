@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 a {
-appearance: textfield;
+  appearance: textfield;
 }
 ```
 

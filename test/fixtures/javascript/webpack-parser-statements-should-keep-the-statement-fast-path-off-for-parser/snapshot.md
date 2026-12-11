@@ -29,11 +29,11 @@ Program[0,53] sourceType="module"
 
 ```
 if (a) {
-b();
+  b();
 }
 var x = 1;
 function f() {
-return x;
+  return x;
 }
 ```
 

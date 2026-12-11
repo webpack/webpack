@@ -21,7 +21,7 @@ Stylesheet[0,50]
 
 ```
 a {
-background: url("data:image/svg+xml,<svg/>" "x");
+  background: url("data:image/svg+xml,<svg/>" "x");
 }
 ```
 

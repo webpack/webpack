@@ -24,7 +24,7 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = "a".concat([ 1, 2 ], b);
+x = "a".concat([1, 2], b);
 ```
 
 ## prints {"mode":"minify"}: code

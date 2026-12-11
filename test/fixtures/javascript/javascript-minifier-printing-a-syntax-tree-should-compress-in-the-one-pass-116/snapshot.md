@@ -36,7 +36,7 @@ Program[0,61] sourceType="module"
 
 ```
 function f(a) {
-g(1 || -a ? 1 : 2, 1 || Math.PI ? 3 : 4);
+  g(1 || -a ? 1 : 2, 1 || Math.PI ? 3 : 4);
 }
 ```
 

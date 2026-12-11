@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 a {
-z-index: calc(2);
+  z-index: calc(2);
 }
 ```
 

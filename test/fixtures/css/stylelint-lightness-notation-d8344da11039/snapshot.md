@@ -24,7 +24,7 @@ Stylesheet[0,31]
 
 ```
 a {
-color: oklch(0.7 0.1 241);
+  color: oklch(0.7 0.1 241);
 }
 ```
 

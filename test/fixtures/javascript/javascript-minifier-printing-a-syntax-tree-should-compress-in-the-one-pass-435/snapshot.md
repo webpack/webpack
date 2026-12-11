@@ -26,12 +26,12 @@ Program[0,50] sourceType="module"
 
 ```
 function f() {
-switch (a) {
-case 1:
-b();
-break;
-default:
-}
+  switch (a) {
+    case 1:
+    b();
+    break;
+    default:
+  }
 }
 ```
 

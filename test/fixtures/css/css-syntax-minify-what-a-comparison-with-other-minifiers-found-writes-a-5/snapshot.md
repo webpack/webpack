@@ -28,7 +28,7 @@ Stylesheet[0,45]
 
 ```
 a {
-transform: translate3d(calc(0% - 16px),0,0);
+  transform: translate3d(calc(0% - 16px),0,0);
 }
 ```
 

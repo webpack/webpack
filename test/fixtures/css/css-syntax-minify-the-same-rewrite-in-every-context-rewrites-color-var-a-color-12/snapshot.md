@@ -24,10 +24,10 @@ Stylesheet[0,50]
 
 ```
 @starting-style {
-.a {
-color: var(--a);
-color: var(--b);
-}
+  .a {
+    color: var(--a);
+    color: var(--b);
+  }
 }
 ```
 

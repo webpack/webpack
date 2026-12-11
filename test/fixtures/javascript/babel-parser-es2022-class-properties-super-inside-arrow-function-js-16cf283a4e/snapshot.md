@@ -25,7 +25,7 @@ Program[0,47] sourceType="module"
 
 ```
 class A extends B {
-foo=() => super.x();
+  foo=() => super.x();
 }
 ```
 

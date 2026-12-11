@@ -30,9 +30,9 @@ Stylesheet[0,85]
 
 ```
 :root {
---foo-sub-color: #f00;
+  --foo-sub-color: #f00;
 }a {
-color: var(--foo-color, var(--foo-sub-color));
+  color: var(--foo-color, var(--foo-sub-color));
 }
 ```
 

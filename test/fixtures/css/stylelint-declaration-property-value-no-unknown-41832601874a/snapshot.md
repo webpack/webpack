@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-color: -moz-initial;
+  color: -moz-initial;
 }
 ```
 

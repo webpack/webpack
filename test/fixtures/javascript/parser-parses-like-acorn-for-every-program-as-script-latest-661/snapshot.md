@@ -26,9 +26,9 @@ Program[0,41] sourceType="module"
 
 ```
 class A {
-get=1;
-set() {}
-static get;
+  get=1;
+  set() {}
+  static get;
 }
 ```
 

@@ -22,8 +22,8 @@ Stylesheet[0,35]
 
 ```
 .a {
-content: "a";
-content: attr(title);
+  content: "a";
+  content: attr(title);
 }
 ```
 

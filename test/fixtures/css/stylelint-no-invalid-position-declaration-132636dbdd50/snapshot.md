@@ -21,8 +21,8 @@ Stylesheet[0,58]
 
 ```
 @font-face {
-font-family: "foo";
-src: url("bar.woff");
+  font-family: "foo";
+  src: url("bar.woff");
 }
 ```
 

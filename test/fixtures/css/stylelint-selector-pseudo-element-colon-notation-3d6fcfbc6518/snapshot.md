@@ -22,7 +22,7 @@ Stylesheet[0,34]
 
 ```
 a::spelling-error {
-color: pink;
+  color: pink;
 }
 ```
 

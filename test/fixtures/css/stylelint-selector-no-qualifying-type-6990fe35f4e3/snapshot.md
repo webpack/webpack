@@ -29,7 +29,6 @@ Stylesheet[0,48]
 
 ```
 @media (min-width: 700px) {
-a[href='place'] {
-}
+  a[href='place'] {}
 }
 ```

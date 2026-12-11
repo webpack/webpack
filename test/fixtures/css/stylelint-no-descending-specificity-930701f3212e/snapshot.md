@@ -32,9 +32,9 @@ Stylesheet[0,49]
 
 ```
 b > a[foo] {
-color: red;
+  color: red;
 }a[foo] {
-color: red;
+  color: red;
 }
 ```
 

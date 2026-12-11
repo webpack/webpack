@@ -31,7 +31,7 @@ Stylesheet[0,50]
 
 ```
 a:before, a:after, a:first-letter {
-color: pink;
+  color: pink;
 }
 ```
 

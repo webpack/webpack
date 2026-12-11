@@ -27,17 +27,6 @@ Document[0,89]
 ```
 <svg>
   <g fill="red">
-    <rect fill="blue" />
-    <circle fill="blue" />
-  </g>
-</svg>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<svg>
-  <g fill="red">
     <rect fill="blue"/>
     <circle fill="blue"/>
   </g>

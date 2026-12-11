@@ -29,15 +29,15 @@ Stylesheet[0,53]
 
 ```
 @media all {
-a {
-color: red !important;
-}
-b {
-x: 1;
-}
-a {
-color: blue;
-}
+  a {
+    color: red !important;
+  }
+  b {
+    x: 1;
+  }
+  a {
+    color: blue;
+  }
 }
 ```
 

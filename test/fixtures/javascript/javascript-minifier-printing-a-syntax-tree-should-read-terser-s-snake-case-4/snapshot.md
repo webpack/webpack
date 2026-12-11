@@ -21,8 +21,8 @@ Program[0,30] sourceType="module"
 
 ```
 function f() {
-debugger;
-g();
+  debugger;
+  g();
 }
 ```
 

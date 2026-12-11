@@ -37,9 +37,11 @@ Program[0,102] sourceType="module"
 
 ```
 function f() {
-return 1;
+  return 1;
 }
-console.log({__proto__: {veryLongPropertyName: 7}, a: f()}.veryLongPropertyName);
+console.log(
+  { __proto__: { veryLongPropertyName: 7 }, a: f() }.veryLongPropertyName
+);
 ```
 
 ## prints {"mode":"minify"}: code

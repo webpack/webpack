@@ -21,11 +21,13 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-static {
-let a = b;
-}
-});
+(
+  class {
+    static {
+      let a = b;
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

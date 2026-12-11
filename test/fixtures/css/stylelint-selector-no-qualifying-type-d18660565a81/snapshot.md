@@ -22,6 +22,5 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:hover ul.list {
-}
+a:hover ul.list {}
 ```

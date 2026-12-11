@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 .ablock {
-display: BLOCK;
+  display: BLOCK;
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,35]
 
 ```
 [href=""] {
-color: red;
+  color: red;
 }
 ```
 

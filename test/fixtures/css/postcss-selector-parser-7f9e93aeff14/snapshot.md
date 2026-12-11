@@ -21,7 +21,7 @@ Stylesheet[0,18]
 
 ```
 h1, #id {
-color: red;
+  color: red;
 }
 ```
 

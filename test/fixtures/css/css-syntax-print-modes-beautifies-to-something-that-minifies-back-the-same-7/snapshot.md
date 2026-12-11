@@ -29,11 +29,11 @@ Stylesheet[0,39]
 
 ```
 @supports (a:b) {
-.a {
-&:hover {
-color: red;
-}
-}
+  .a {
+    &:hover {
+      color: red;
+    }
+  }
 }
 ```
 

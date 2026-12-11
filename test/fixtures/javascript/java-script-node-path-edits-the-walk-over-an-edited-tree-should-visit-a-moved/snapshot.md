@@ -21,7 +21,7 @@ Program[0,11] sourceType="module"
 
 ```
 x = y;
-[ z ];
+[z];
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,7 +24,7 @@ Stylesheet[0,37]
 
 ```
 .a::placeholder:fullscreen {
-color: red;
+  color: red;
 }
 ```
 

@@ -32,9 +32,8 @@ Stylesheet[0,32]
 
 ```
 .cd {
-.de {
-&:hover > .fg {
-}
-}
+  .de {
+    &:hover > .fg {}
+  }
 }
 ```

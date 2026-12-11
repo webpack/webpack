@@ -27,12 +27,12 @@ Stylesheet[0,41]
 
 ```
 @media print {
-.a {
-color: red;
-}
-.a {
-color: redd;
-}
+  .a {
+    color: red;
+  }
+  .a {
+    color: redd;
+  }
 }
 ```
 

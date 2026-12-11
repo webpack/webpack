@@ -29,7 +29,7 @@ Program[0,51] sourceType="module"
 
 ```
 function* g() {
-a ? b ? x = yield : c => d : e;
+  a ? b ? x = yield : c => d : e;
 }
 ```
 

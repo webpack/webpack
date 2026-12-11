@@ -22,7 +22,7 @@ Program[0,35] sourceType="module"
 
 ```
 function m(RegExp) {
-new RegExp("a");
+  new RegExp("a");
 }
 ```
 

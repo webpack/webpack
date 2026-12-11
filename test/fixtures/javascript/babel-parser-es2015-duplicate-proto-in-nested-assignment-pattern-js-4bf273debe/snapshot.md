@@ -37,8 +37,8 @@ Program[0,77] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[{__proto__: a, __proto__: b}] = c;
-({x: {__proto__: a, __proto__: b}} = c);
+[{ __proto__: a, __proto__: b }] = c;
+({ x: { __proto__: a, __proto__: b } } = c);
 ```
 
 ## prints {"mode":"minify"}: code

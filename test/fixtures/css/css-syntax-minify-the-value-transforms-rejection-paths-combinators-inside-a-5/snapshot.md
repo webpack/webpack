@@ -26,7 +26,7 @@ Stylesheet[0,24]
 
 ```
 :not(.a + .b) {
-color: red;
+  color: red;
 }
 ```
 

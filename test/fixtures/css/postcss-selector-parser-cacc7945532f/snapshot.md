@@ -26,7 +26,7 @@ Stylesheet[0,25]
 
 ```
 [href |= en] {
-color: red;
+  color: red;
 }
 ```
 

@@ -26,11 +26,11 @@ Stylesheet[0,34]
 
 ```
 @media print {
-a {
-b {
-top: 0;
-}
-}
+  a {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 

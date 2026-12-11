@@ -24,8 +24,8 @@ Stylesheet[0,53]
 
 ```
 a {
-animation: x 1s paused;
-animation-play-state: running;
+  animation: x 1s paused;
+  animation-play-state: running;
 }
 ```
 

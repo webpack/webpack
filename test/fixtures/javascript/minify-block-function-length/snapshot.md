@@ -25,7 +25,7 @@ Program[0,32] sourceType="module"
 
 ```
 if (c) {
-function f(a) {}
+  function f(a) {}
 }
 f.length;
 ```

@@ -23,10 +23,10 @@ Program[0,39] sourceType="module"
 
 ```
 class A {
-static {
-class B {}
-/a/g;
-}
+  static {
+    class B {}
+    /a/g;
+  }
 }
 ```
 

@@ -60,20 +60,20 @@ Program[0,154] sourceType="module"
 
 ```
 export function run(f) {
-"use strict";
-f = eval;
-return f("this");
+  "use strict";
+  f = eval;
+  return f("this");
 }
 export function t(f) {
-g();
-f = missing;
-return typeof f;
+  g();
+  f = missing;
+  return typeof f;
 }
 export function d() {
-g();
-x = 1;
-return x;
-let x;
+  g();
+  x = 1;
+  return x;
+  let x;
 }
 ```
 

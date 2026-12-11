@@ -42,9 +42,9 @@ Stylesheet[0,65]
 
 ```
 @custom-media --m (a:1),(b:2);@media (--m) or (c:3) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

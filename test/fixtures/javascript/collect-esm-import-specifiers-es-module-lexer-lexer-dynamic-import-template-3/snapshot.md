@@ -24,7 +24,7 @@ Program[0,44] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import(`./x.js`, {with: {type: "json"}});
+import(`./x.js`, { with: { type: "json" } });
 ```
 
 ## prints {"mode":"minify"}: code

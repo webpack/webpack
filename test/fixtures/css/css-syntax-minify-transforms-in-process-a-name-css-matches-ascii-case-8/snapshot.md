@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 DIV linearGradient {
-a: b;
+  a: b;
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,26]
 
 ```
 a {
--webkit-appearance: none;
+  -webkit-appearance: none;
 }
 ```
 

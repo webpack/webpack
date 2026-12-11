@@ -27,8 +27,8 @@ Program[0,42] sourceType="module"
 
 ```
 function f(a) {
-var b = class {};
-return b.name;
+  var b = class {};
+  return b.name;
 }
 ```
 

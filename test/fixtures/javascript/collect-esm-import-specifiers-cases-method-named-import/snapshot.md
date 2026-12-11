@@ -24,9 +24,11 @@ Program[0,38] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const o = {import(x) {
-return x;
-}};
+const o = {
+  import(x) {
+    return x;
+  }
+};
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,9 +30,9 @@ Program[0,59] sourceType="module"
 
 ```
 class A {
-static a() {}
-static get a() {}
-static set a(b) {}
+  static a() {}
+  static get a() {}
+  static set a(b) {}
 }
 ```
 

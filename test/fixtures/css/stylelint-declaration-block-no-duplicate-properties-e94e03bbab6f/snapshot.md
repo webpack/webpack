@@ -21,8 +21,8 @@ Stylesheet[0,41]
 
 ```
 p {
-image: url(#foo);
-image: url(#bar);
+  image: url(#foo);
+  image: url(#bar);
 }
 ```
 

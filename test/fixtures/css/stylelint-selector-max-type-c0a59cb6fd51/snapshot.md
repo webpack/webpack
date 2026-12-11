@@ -24,10 +24,8 @@ Stylesheet[0,33]
 
 ```
 @keyframes spin {
-to {
-}
-from {
-}
+  to {}
+  from {}
 }
 ```
 

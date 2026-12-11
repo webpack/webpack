@@ -22,7 +22,7 @@ Program[0,31] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (var se = [ 1, 2 ]; false; ) ;
+for (var se = [1, 2]; false;) ;
 ```
 
 ## prints {"mode":"minify"}: code

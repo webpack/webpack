@@ -131,13 +131,16 @@ Program[0,501] sourceType="module"
 ```
 var log = [];
 function a(v) {
-return {x: function() {
-return this;
-}, y: v};
+  return {
+    x: function() {
+      return this;
+    },
+    y: v
+  };
 }
 function b() {
-log.push("b");
-return 2;
+  log.push("b");
+  return 2;
 }
 function K() {}
 a(1);

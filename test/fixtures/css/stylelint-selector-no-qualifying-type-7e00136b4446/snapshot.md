@@ -36,6 +36,5 @@ Stylesheet[0,33]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:is(:is(.b, .c), :is(.d, .e)) {
-}
+a:is(:is(.b, .c), :is(.d, .e)) {}
 ```

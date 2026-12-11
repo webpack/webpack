@@ -24,8 +24,8 @@ Stylesheet[0,88]
 
 ```
 @font-face {
-font-family: MyHelvetica;
-src: local("Helvetica"), url(MgOpenModern.ttf);
+  font-family: MyHelvetica;
+  src: local("Helvetica"), url(MgOpenModern.ttf);
 }
 ```
 

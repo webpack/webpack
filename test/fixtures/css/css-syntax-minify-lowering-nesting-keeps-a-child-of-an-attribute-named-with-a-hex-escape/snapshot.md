@@ -24,9 +24,9 @@ Stylesheet[0,35]
 
 ```
 [data\3a foo] {
-& .child {
-color: red;
-}
+  & .child {
+    color: red;
+  }
 }
 ```
 

@@ -20,6 +20,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(::first-line) {
-}
+:not(::first-line) {}
 ```

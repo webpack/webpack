@@ -23,7 +23,7 @@ Stylesheet[0,42]
 
 ```
 a {
--webkit-transition: foo 0.8s linear;
+  -webkit-transition: foo 0.8s linear;
 }
 ```
 

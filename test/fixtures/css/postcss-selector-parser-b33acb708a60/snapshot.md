@@ -20,7 +20,7 @@ Stylesheet[0,18]
 
 ```
 *#z98y {
-color: red;
+  color: red;
 }
 ```
 

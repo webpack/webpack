@@ -23,7 +23,7 @@ Program[0,39] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {["__proto__"]: 1, __proto__: 2};
+x = { ["__proto__"]: 1, __proto__: 2 };
 ```
 
 ## prints {"mode":"minify"}: code

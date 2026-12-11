@@ -20,6 +20,5 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-.class:is(a) {
-}
+.class:is(a) {}
 ```

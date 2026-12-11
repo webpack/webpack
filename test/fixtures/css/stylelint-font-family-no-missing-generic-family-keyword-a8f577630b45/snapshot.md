@@ -20,7 +20,7 @@ Stylesheet[0,48]
 
 ```
 @font-palette-values --foo {
-font-family: bar;
+  font-family: bar;
 }
 ```
 

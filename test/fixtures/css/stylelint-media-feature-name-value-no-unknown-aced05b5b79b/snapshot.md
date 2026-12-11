@@ -21,6 +21,5 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (video-color-gamut: srgb) {
-}
+@media (video-color-gamut: srgb) {}
 ```

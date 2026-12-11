@@ -24,8 +24,8 @@ Stylesheet[0,66]
 
 ```
 a {
-text-decoration: underline;
-text-decoration: underline dotted 1cap;
+  text-decoration: underline;
+  text-decoration: underline dotted 1cap;
 }
 ```
 

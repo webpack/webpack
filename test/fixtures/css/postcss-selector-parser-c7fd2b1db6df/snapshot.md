@@ -27,7 +27,7 @@ Stylesheet[0,35]
 
 ```
 h1[href *= "test"] {
-color: red;
+  color: red;
 }
 ```
 

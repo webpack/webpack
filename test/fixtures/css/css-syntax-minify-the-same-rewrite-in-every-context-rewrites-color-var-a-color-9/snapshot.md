@@ -23,9 +23,9 @@ Stylesheet[0,31]
 
 ```
 @layer base {
-.a {
-color: var(--b);
-}
+  .a {
+    color: var(--b);
+  }
 }
 ```
 

@@ -26,7 +26,7 @@ Stylesheet[0,36]
 
 ```
 a {
-opacity: progress(50, 0, 100);
+  opacity: progress(50, 0, 100);
 }
 ```
 

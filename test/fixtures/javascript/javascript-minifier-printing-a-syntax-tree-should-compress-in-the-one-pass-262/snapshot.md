@@ -35,8 +35,8 @@ Program[0,35] sourceType="module"
 
 ```
 function f() {
-0, {}.a.b;
-0, a(), {}.a.b;
+  0, {}.a.b;
+  0, a(), {}.a.b;
 }
 ```
 

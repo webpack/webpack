@@ -29,7 +29,14 @@ Document[0,208]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
-    <g class="test" clip-path="url(#clip1)" transform="rotate(45)" display="none" opacity="0.5" visibility="visible">
+    <g
+  class="test"
+  clip-path="url(#clip1)"
+  transform="rotate(45)"
+  display="none"
+  opacity="0.5"
+  visibility="visible"
+>
         <path d="M0 0 L 10 20"/>
     </g>
 </svg>
@@ -39,4 +46,14 @@ Document[0,208]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g class="test" clip-path="url(#clip1)" display="none" opacity=".5" transform="rotate(45)"><path d="M0 0l10 20"/></g></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g class="test" clip-path="url(#clip1)" transform="rotate(45)" display="none" opacity="0.5" visibility="visible">
+        <path d="M0 0 L 10 20"/>
+    </g>
+</svg>
 ```

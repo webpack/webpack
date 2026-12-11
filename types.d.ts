@@ -5727,6 +5727,17 @@ declare interface ConsumesObject {
 	[index: string]: ConsumesObjectValue;
 }
 type ConsumesObjectValue = string | ConsumesConfig;
+declare interface ContainerDoc {
+	/**
+	 * the layout command
+	 */
+	type: "group" | "indent";
+
+	/**
+	 * the nested document
+	 */
+	contents: Doc;
+}
 type ContainerOptionsFormat<T> = Item<T> | (string | Item<T>)[];
 declare class ContainerPlugin {
 	/**
@@ -7594,6 +7605,16 @@ declare interface CssPrintOptions {
 }
 declare interface CssProcessOptions {
 	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
+
+	/**
 	 * shared loc converter (default a fresh one over the input)
 	 */
 	locConverter?: LocConverter;
@@ -9371,6 +9392,11 @@ declare interface DllReferencePluginOptionsManifest {
 		| "umd2"
 		| "jsonp"
 		| "system";
+}
+type Doc = string | DocArray | ContainerDoc | LineDoc | LabelDoc;
+declare interface DocArray {
+	[index: number]: Doc;
+	length: number;
 }
 declare class DotenvPlugin {
 	/**
@@ -14466,6 +14492,16 @@ declare interface HtmlPrintOptions {
 	xmlQuote?: '"' | "'";
 }
 declare interface HtmlProcessOptions {
+	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
+
 	/**
 	 * context element tag name for fragment parsing (see `parseHtml`); the HTML analog of the CSS parser's `as` parse-mode option
 	 */
@@ -20172,6 +20208,16 @@ type JavascriptProcessOptions = JavascriptReadOptions &
  */
 declare interface JavascriptReadOptions {
 	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
+
+	/**
 	 * what the source is: a module (the default), a script, or a function's body, a CommonJS module's or an event handler's
 	 */
 	sourceType?: "module" | "commonjs" | "script" | "event-handler";
@@ -21650,6 +21696,22 @@ declare interface LStatSync {
 		options?: StatSyncOptions
 	): undefined | IStatsFs | IBigIntStatsFs;
 }
+declare interface LabelDoc {
+	/**
+	 * the layout command
+	 */
+	type: "label";
+
+	/**
+	 * the source-map label
+	 */
+	label: number;
+
+	/**
+	 * the labeled document
+	 */
+	contents: Doc;
+}
 
 /**
  * a label in scope, as any caller may hold one
@@ -22374,6 +22436,17 @@ declare interface LimitChunkCountPluginOptions {
 	 * Limit the maximum number of chunks using a value greater than or equal to 1.
 	 */
 	maxChunks: number;
+}
+declare interface LineDoc {
+	/**
+	 * the layout command
+	 */
+	type: "line";
+
+	/**
+	 * its flat and broken behavior
+	 */
+	kind: "normal" | "soft" | "hard";
 }
 
 /**
@@ -31169,6 +31242,16 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	dropStore(): void;
 
 	/**
+	 * Keep a structured beautify document alongside a node's serialized text.
+	 */
+	printedDocument(node: TNode, text: string, document: Doc): void;
+
+	/**
+	 * Read a node's layout, preserving opaque text for nodes without one.
+	 */
+	getDocument(node: TNode): Doc;
+
+	/**
 	 * Drop trailing `charCode`s from the end of the output at or after `from` -
 	 * the separator the piece before a terminator no longer needs. Walks back over
 	 * pieces emptied by {@link retract}, so it sees what the output reads as.
@@ -31379,13 +31462,26 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 
 /**
  * What every language's print options carry, read by the node printer via
- * `writer.options`. Only `mode` is here: what else a printer may be told is the
- * language's own business, and a language names it by instantiating
+ * `writer.options`. Layout settings are shared; other options are the
+ * language's own business, named by instantiating
  * {@link PrintContext} with its own type - nothing CSS reads belongs in a
  * typedef HTML also depends on.
  */
 declare interface PrintOptions {
+	/**
+	 * the print mode
+	 */
 	mode: "beautify" | "minify";
+
+	/**
+	 * preferred beautify line width (default 80)
+	 */
+	printWidth?: number;
+
+	/**
+	 * spaces per beautify indentation level (default 2)
+	 */
+	tabWidth?: number;
 }
 
 /**

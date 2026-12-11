@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
-content: attr(value-string);
+  content: attr(value-string);
 }
 ```
 

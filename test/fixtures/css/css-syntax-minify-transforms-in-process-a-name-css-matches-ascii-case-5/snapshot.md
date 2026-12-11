@@ -21,9 +21,9 @@ Stylesheet[0,24]
 
 ```
 @keyframes Spin {
-0% {
-a: b;
-}
+  0% {
+    a: b;
+  }
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 @page {
-margin-left: 0;
+  margin-left: 0;
 }
 ```
 

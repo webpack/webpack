@@ -28,7 +28,7 @@ Stylesheet[0,27]
 
 ```
 :is(:is(.s),.s select) {
-x: 1;
+  x: 1;
 }
 ```
 

@@ -34,7 +34,7 @@ Stylesheet[0,58]
 
 ```
 a {
-transition: foo 0.8s ease 200ms, bar 0.8s ease 20ms;
+  transition: foo 0.8s ease 200ms, bar 0.8s ease 20ms;
 }
 ```
 

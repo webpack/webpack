@@ -23,9 +23,9 @@ Program[0,21] sourceType="module"
 
 ```
 {
-i;
-let i = 20;
-i;
+  i;
+  let i = 20;
+  i;
 }
 ```
 

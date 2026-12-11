@@ -26,9 +26,9 @@ Stylesheet[0,66]
 
 ```
 @property --foo {
-syntax: "<color>";
+  syntax: "<color>";
 }:root {
---foo: red;
+  --foo: red;
 }
 ```
 

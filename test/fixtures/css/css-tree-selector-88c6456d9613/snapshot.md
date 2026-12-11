@@ -24,7 +24,7 @@ Stylesheet[0,30]
 
 ```
 :nth-child(3n - -1) {
-color: red;
+  color: red;
 }
 ```
 

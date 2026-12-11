@@ -18,7 +18,7 @@ Program[0,10] sourceType="module"
 
 ```
 {
-let x;
+  let x;
 }
 ```
 

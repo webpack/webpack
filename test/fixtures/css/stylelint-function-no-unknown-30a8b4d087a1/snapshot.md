@@ -21,7 +21,7 @@ Stylesheet[0,37]
 
 ```
 h1 {
-string-set: Chapter content();
+  string-set: Chapter content();
 }
 ```
 

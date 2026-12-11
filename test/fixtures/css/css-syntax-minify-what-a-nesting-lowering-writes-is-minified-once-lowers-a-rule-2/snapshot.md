@@ -25,7 +25,7 @@ Stylesheet[0,15]
 
 ```
 .v,.v .w {
-top: 0;
+  top: 0;
 }
 ```
 

@@ -23,7 +23,7 @@ Program[0,38] sourceType="module"
 
 ```
 var hello = function hi() {
-sayHi();
+  sayHi();
 };
 ```
 

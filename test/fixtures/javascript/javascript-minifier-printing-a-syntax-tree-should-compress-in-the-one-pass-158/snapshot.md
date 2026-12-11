@@ -26,8 +26,8 @@ Program[0,56] sourceType="module"
 
 ```
 function m() {
-var __proto__ = 1;
-return {["__proto__"]: __proto__};
+  var __proto__ = 1;
+  return { ["__proto__"]: __proto__ };
 }
 ```
 

@@ -21,8 +21,8 @@ Program[0,39] sourceType="module"
 
 ```
 class Foo {
-static accessor;
-bar;
+  static accessor;
+  bar;
 }
 ```
 

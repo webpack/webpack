@@ -26,10 +26,10 @@ Stylesheet[0,75]
 
 ```
 .a {
-background: url(./img\'img.png);
-content: ';color:red}.b{x:1;y:"';
+  background: url(./img\'img.png);
+  content: ';color:red}.b{x:1;y:"';
 }.a {
-top: 0;
+  top: 0;
 }
 ```
 

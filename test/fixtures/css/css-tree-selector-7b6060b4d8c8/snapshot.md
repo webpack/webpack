@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 :where(test) {
-color: red;
+  color: red;
 }
 ```
 

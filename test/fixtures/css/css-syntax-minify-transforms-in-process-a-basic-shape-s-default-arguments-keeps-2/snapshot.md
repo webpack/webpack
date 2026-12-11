@@ -21,7 +21,7 @@ Stylesheet[0,46]
 
 ```
 a {
-clip-path: circle(closest-side closest-side);
+  clip-path: circle(closest-side closest-side);
 }
 ```
 

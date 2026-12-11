@@ -29,9 +29,9 @@ Stylesheet[0,36]
 
 ```
 @layer x {
-:where(.a > .b) {
-color: red;
-}
+  :where(.a > .b) {
+    color: red;
+  }
 }
 ```
 

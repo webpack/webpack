@@ -17,8 +17,7 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes FOO-bar {
-}
+@keyframes FOO-bar {}
 ```
 
 ## prints {"mode":"minify"}: code

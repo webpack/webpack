@@ -28,7 +28,7 @@ Stylesheet[0,39]
 
 ```
 :nth-child(2n+1 of li,.test) {
-color: red;
+  color: red;
 }
 ```
 

@@ -32,11 +32,11 @@ Stylesheet[0,43]
 
 ```
 a b {
-top: 0;
+  top: 0;
 }a {
-b, c {
-color: pink;
-}
+  b, c {
+    color: pink;
+  }
 }
 ```
 

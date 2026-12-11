@@ -27,10 +27,10 @@ Stylesheet[0,42]
 
 ```
 .p {
-&:hover {
-color: var(--a);
-color: var(--b);
-}
+  &:hover {
+    color: var(--a);
+    color: var(--b);
+  }
 }
 ```
 

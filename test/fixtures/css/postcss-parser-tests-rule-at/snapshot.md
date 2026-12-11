@@ -29,11 +29,11 @@ Stylesheet[0,94]
 
 ```
 a {
-width: 10px;
-margin: 0 @width;
-@mixin mobile {
-height: 100px;
-}
+  width: 10px;
+  margin: 0 @width;
+  @mixin mobile {
+    height: 100px;
+  }
 }
 ```
 

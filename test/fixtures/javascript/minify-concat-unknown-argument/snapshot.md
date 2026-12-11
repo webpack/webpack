@@ -30,7 +30,7 @@ Program[0,49] sourceType="module"
 
 ```
 function f(x, y) {
-return [ 1 ].concat(x).concat(y);
+  return [1].concat(x).concat(y);
 }
 ```
 

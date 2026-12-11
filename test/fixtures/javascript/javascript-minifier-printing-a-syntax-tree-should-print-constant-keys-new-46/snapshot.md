@@ -23,9 +23,11 @@ Program[0,17] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-g();
-})();
+(
+  () => {
+    g();
+  }
+)();
 h();
 ```
 

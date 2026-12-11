@@ -96,23 +96,29 @@ Program[0,219] sourceType="module"
 ((x, y) => x + y)(1, 2);
 (x => x + 1)(1);
 (() => {})();
-(function() {
-return 1;
-})();
+(
+  function() {
+    return 1;
+  }
+)();
 x = (() => 2)();
 (() => g())();
 x = function() {
-f();
-return 1;
+  f();
+  return 1;
 }();
-(function() {
-"use strict";
-return 1;
-})();
-(function() {
-return;
-g();
-})();
+(
+  function() {
+    "use strict";
+    return 1;
+  }
+)();
+(
+  function() {
+    return;
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

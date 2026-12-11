@@ -38,7 +38,7 @@ Stylesheet[0,72]
 
 ```
 :not(:not(:not(:not(:not(:not(:not(:not(:not(:not(a)))))))))) {
-color: red;
+  color: red;
 }
 ```
 

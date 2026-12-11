@@ -24,9 +24,9 @@ Program[0,33] sourceType="module"
 
 ```
 class A {
-* g() {
-yield /re/g;
-}
+  * g() {
+    yield /re/g;
+  }
 }
 ```
 

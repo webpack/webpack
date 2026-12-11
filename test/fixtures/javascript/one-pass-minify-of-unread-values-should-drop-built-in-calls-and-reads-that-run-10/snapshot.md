@@ -32,7 +32,7 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.defineProperty(Object.prototype, "y", {get: f});
+Object.defineProperty(Object.prototype, "y", { get: f });
 Object.prototype.y;
 ```
 

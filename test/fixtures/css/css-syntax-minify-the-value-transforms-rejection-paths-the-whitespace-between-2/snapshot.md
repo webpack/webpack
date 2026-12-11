@@ -22,7 +22,7 @@ Stylesheet[0,48]
 
 ```
 a {
--webkit-transform: translateY(-14px) scale(.8);
+  -webkit-transform: translateY(-14px) scale(.8);
 }
 ```
 

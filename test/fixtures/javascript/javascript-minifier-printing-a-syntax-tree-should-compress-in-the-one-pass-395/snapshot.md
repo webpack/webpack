@@ -26,7 +26,7 @@ Program[0,43] sourceType="module"
 
 ```
 function f(n, o) {
-return n ? typeof o : typeof o;
+  return n ? typeof o : typeof o;
 }
 ```
 

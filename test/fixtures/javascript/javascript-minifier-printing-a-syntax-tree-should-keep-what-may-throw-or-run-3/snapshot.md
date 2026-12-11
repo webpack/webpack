@@ -39,12 +39,14 @@ Program[0,66] sourceType="module"
 
 ```
 var y = {};
-t(function() {
-0 == y;
-y < 1;
-y === 1;
-null == y;
-});
+t(
+  function() {
+    0 == y;
+    y < 1;
+    y === 1;
+    null == y;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,8 +26,8 @@ Stylesheet[0,39]
 
 ```
 a {
-inset: 10px;
-inset: 10px 20px 30px 40px;
+  inset: 10px;
+  inset: 10px 20px 30px 40px;
 }
 ```
 

@@ -37,9 +37,9 @@ Program[0,71] sourceType="module"
 
 ```
 Array.prototype.join = function() {
-return "j";
+  return "j";
 };
-console.log([ 1, 2 ].join("-"));
+console.log([1, 2].join("-"));
 ```
 
 ## prints {"mode":"minify"}: code

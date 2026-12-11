@@ -33,7 +33,7 @@ Program[0,52] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ x === y ? !0 : (g(), !0) ];
+  return [x === y ? !0 : (g(), !0)];
 }
 ```
 

@@ -27,11 +27,11 @@ Program[0,43] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-{
-let c;
-var d;
-}
+  case 1:
+  {
+    let c;
+    var d;
+  }
 }
 d;
 ```

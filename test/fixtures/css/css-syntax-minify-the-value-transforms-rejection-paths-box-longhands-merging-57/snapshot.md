@@ -23,8 +23,8 @@ Stylesheet[0,51]
 
 ```
 a {
-border-left: 1px solid;
-border-left-color: var(--a);
+  border-left: 1px solid;
+  border-left-color: var(--a);
 }
 ```
 

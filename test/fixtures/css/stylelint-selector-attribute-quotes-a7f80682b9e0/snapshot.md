@@ -19,6 +19,5 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-[data-attribute='component'] {
-}
+[data-attribute='component'] {}
 ```

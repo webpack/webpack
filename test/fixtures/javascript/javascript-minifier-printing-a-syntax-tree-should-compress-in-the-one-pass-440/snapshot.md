@@ -30,12 +30,12 @@ Program[0,50] sourceType="module"
 
 ```
 function f() {
-if (c) {
-switch (d) {
-case 1:
-b();
-}
-} else e();
+  if (c) {
+    switch (d) {
+      case 1:
+      b();
+    }
+  } else e();
 }
 ```
 

@@ -39,14 +39,14 @@ Stylesheet[0,101]
 
 ```
 a {
-&:fullscreen {
-color-scheme: light dark;
-}
-&:hover {
-color-scheme: light dark;
-}
+  &:fullscreen {
+    color-scheme: light dark;
+  }
+  &:hover {
+    color-scheme: light dark;
+  }
 }b {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 

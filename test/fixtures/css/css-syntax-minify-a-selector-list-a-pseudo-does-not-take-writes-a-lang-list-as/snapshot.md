@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a:lang(en) {
-color: red;
+  color: red;
 }
 ```
 

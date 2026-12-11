@@ -42,11 +42,11 @@ Program[0,134] sourceType="module"
 
 ```
 function identity(value) {
-return value;
+  return value;
 }
 let count = 0;
 function invoke() {
-count += 1;
+  count += 1;
 }
 identity(invoke)();
 console.log(count);

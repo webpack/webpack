@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 :not() {
-color: red;
+  color: red;
 }
 ```
 

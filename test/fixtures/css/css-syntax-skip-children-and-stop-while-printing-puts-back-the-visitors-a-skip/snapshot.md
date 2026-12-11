@@ -24,41 +24,34 @@ Stylesheet[0,71892]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 84689, sha256 3ffb099d5852c682
+length 103889, sha256 c0ffe8e3e890e653
 @media print {
-.c0>d0:hover {
-color: #ff0000;
-margin: 1px;
-}
-.c1>d1:hover {
-color: #ff0000;
-margin: 2px;
-}
-.c2>d2:hover {
-color: #ff0000;
-margin: 3px;
-}
-.c3>d3:hover {
-color: #ff0000;
-margin: 4px;
-}
-.
+  .c0>d0:hover {
+    color: #ff0000;
+    margin: 1px;
+  }
+  .c1>d1:hover {
+    color: #ff0000;
+    margin: 2px;
+  }
+  .c2>d2:hover {
+    color: #ff0000;
+    margin: 3px;
+  }
+  .c3>d3:ho
 …
-color: #ff0000;
-margin: 1597px;
-}
 .c1597>d1597:hover {
-color: #ff0000;
-margin: 1598px;
-}
-.c1598>d1598:hover {
-color: #ff0000;
-margin: 1599px;
-}
-.c1599>d1599:hover {
-color: #ff0000;
-margin: 1600px;
-}
+    color: #ff0000;
+    margin: 1598px;
+  }
+  .c1598>d1598:hover {
+    color: #ff0000;
+    margin: 1599px;
+  }
+  .c1599>d1599:hover {
+    color: #ff0000;
+    margin: 1600px;
+  }
 }
 ```
 

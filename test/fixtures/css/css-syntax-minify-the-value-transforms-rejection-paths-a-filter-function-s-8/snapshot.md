@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-filter: invert(1);
+  filter: invert(1);
 }
 ```
 

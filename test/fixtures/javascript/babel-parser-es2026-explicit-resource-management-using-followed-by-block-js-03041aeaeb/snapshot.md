@@ -20,7 +20,7 @@ Program[0,13] sourceType="module"
 ```
 using;
 {
-foo;
+  foo;
 }
 ```
 

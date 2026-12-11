@@ -97,7 +97,7 @@ Program[0,282] sourceType="module"
 
 ```
 function g() {
-console.log("g");
+  console.log("g");
 }
 if ((g(), "0b1") != 1) console.log("ne"); else console.log("eq");
 console.log((g(), "0o7") == 7 ? "y" : "n");

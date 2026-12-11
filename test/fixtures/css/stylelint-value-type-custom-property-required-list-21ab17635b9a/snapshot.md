@@ -27,8 +27,8 @@ Stylesheet[0,49]
 
 ```
 a {
---foo: 1px;
-width: calc(var(--foo) + 2rem);
+  --foo: 1px;
+  width: calc(var(--foo) + 2rem);
 }
 ```
 

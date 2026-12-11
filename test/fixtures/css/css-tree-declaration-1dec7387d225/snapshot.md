@@ -18,7 +18,7 @@ Stylesheet[0,23]
 
 ```
 a {
-property: value;
+  property: value;
 }
 ```
 

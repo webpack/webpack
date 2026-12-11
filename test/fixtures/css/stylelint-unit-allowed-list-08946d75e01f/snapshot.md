@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
-background-url: URL(10vmin);
+  background-url: URL(10vmin);
 }
 ```
 

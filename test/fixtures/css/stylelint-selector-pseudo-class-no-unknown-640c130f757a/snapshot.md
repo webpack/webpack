@@ -22,6 +22,5 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-::-webkit-scrollbar-button:horizontal:decrement {
-}
+::-webkit-scrollbar-button:horizontal:decrement {}
 ```

@@ -26,7 +26,6 @@ Stylesheet[0,194]
 
 ```
 a {
-b b b {
-}
+  b b b {}
 }
 ```

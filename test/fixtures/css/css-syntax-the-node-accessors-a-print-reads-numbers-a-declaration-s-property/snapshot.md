@@ -26,11 +26,11 @@ Stylesheet[0,62]
 
 ```
 a {
-color: red;
---x: 1;
-foo: 1;
--webkit-transform: none;
-transform: none;
+  color: red;
+  --x: 1;
+  foo: 1;
+  -webkit-transform: none;
+  transform: none;
 }
 ```
 

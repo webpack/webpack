@@ -22,8 +22,8 @@ Program[0,42] sourceType="module"
 
 ```
 class C {
-static foo() {}
-static {}
+  static foo() {}
+  static {}
 }
 ```
 

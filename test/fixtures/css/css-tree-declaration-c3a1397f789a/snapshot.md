@@ -23,7 +23,7 @@ Stylesheet[0,38]
 
 ```
 a {
-property: calc(1px + 1%) !important;
+  property: calc(1px + 1%) !important;
 }
 ```
 

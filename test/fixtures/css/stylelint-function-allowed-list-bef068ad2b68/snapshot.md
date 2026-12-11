@@ -26,7 +26,7 @@ Stylesheet[0,60]
 
 ```
 a {
-background: -webkit-radial-gradient(red, green, blue);
+  background: -webkit-radial-gradient(red, green, blue);
 }
 ```
 

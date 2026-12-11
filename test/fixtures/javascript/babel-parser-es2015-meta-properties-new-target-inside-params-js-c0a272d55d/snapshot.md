@@ -34,7 +34,7 @@ Program[0,74] sourceType="module"
 ```
 function Foo(x = new.target) {}
 function Bar() {
-(x = new.target) => {};
+  (x = new.target) => {};
 }
 ```
 

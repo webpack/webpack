@@ -27,9 +27,9 @@ Program[0,64] sourceType="module"
 
 ```
 class A extends B {
-foo() {
-new super.bar;
-}
+  foo() {
+    new super.bar;
+  }
 }
 ```
 

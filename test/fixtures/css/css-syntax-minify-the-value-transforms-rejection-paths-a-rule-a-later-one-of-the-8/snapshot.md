@@ -34,14 +34,14 @@ Stylesheet[0,51]
 
 ```
 a {
-width: var(--a);
+  width: var(--a);
 }b {
-x: 1;
+  x: 1;
 }a {
-width: var(--b);
-& c {
-top: 0;
-}
+  width: var(--b);
+  & c {
+    top: 0;
+  }
 }
 ```
 

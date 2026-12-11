@@ -19,7 +19,7 @@ Stylesheet[0,13]
 
 ```
 a {
-x: atan(.3);
+  x: atan(.3);
 }
 ```
 

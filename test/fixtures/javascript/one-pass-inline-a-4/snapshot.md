@@ -43,8 +43,8 @@ Program[0,100] sourceType="module"
 var e = Math.round(f());
 console.log(e);
 function f() {
-console.log = function() {};
-return 1;
+  console.log = function() {};
+  return 1;
 }
 ```
 

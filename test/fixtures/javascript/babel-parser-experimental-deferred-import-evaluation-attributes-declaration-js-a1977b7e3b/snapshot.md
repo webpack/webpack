@@ -20,7 +20,7 @@ Program[0,51] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import defer * as ns from "x"with{attr: "val"};
+import defer * as ns from "x"with{ attr: "val" };
 ```
 
 ## prints {"mode":"minify"}: code

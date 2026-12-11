@@ -23,7 +23,7 @@ Stylesheet[0,31]
 
 ```
 [xlink|href="#test"] {
-color: red;
+  color: red;
 }
 ```
 

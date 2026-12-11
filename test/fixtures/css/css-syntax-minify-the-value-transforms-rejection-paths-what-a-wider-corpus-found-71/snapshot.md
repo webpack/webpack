@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-width: .70710678em;
+  width: .70710678em;
 }
 ```
 

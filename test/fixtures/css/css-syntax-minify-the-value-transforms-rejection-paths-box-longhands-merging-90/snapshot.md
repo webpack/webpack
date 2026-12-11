@@ -24,7 +24,7 @@ Stylesheet[0,44]
 
 ```
 :where(.a,:-ms-input-placeholder) {
-color: red;
+  color: red;
 }
 ```
 

@@ -37,7 +37,7 @@ Stylesheet[0,81]
 
 ```
 a {
-grid-template: "a a a" 40px "b c c" 40px "b c c" 40px / 1fr 1fr 1fr;
+  grid-template: "a a a" 40px "b c c" 40px "b c c" 40px / 1fr 1fr 1fr;
 }
 ```
 

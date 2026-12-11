@@ -26,11 +26,11 @@ Stylesheet[0,180011]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 180015, sha256 6682d0df1276a815
+length 180017, sha256 8b101ecb8d312d96
 .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a
 …
-a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a {
-color: red;
+.a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a .a {
+  color: red;
 }
 ```
 

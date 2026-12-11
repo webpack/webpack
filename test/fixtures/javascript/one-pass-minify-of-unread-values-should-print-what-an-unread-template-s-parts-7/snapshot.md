@@ -20,17 +20,5 @@ Program[0,10] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`${[ f() ]}`;
-```
-
-## prints {"mode":"minify"}: code
-
-```
-`${[f()]}`;
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
 `${[f()]}`;
 ```

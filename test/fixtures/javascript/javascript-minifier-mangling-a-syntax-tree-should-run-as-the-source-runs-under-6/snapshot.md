@@ -39,11 +39,11 @@ Program[0,95] sourceType="module"
 
 ```
 result = function() {
-try {
-throw [ 1, 2 ];
-} catch ({length: n, 0: z}) {
-return n + z;
-}
+  try {
+    throw [1, 2];
+  } catch ({ length: n, 0: z }) {
+    return n + z;
+  }
 }();
 ```
 

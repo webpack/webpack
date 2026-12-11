@@ -21,6 +21,5 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (-webkit-hover: -webkit-hover) {
-}
+@media (-webkit-hover: -webkit-hover) {}
 ```

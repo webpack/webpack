@@ -20,8 +20,8 @@ Stylesheet[0,53]
 
 ```
 @fontface {
-src: url(font.eof);
-src: url(font.woff);
+  src: url(font.eof);
+  src: url(font.woff);
 }
 ```
 

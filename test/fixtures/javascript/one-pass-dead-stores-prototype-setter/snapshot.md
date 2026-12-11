@@ -64,9 +64,16 @@ Program[0,308] sourceType="module"
 
 ```
 var hits = 0;
-Object.defineProperty(Object.prototype, "x", {set() {
-hits++;
-}, configurable: true});
+Object.defineProperty(
+  Object.prototype,
+  "x",
+  {
+    set() {
+      hits++;
+    },
+    configurable: true
+  }
+);
 ({}).x = 1;
 (function() {}).x = 2;
 console.log(hits);

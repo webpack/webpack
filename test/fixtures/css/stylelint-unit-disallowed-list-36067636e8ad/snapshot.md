@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 a {
-margin: calc(max(50px));
+  margin: calc(max(50px));
 }
 ```
 

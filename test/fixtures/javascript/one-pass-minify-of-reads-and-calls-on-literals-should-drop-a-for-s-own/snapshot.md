@@ -67,13 +67,13 @@ Program[0,120] sourceType="module"
 
 ```
 function f() {
-for (var a, b = 1; ;) ;
+  for (var a, b = 1; ;) ;
 }
 function g() {
-for (let i = 0, n = h(); ;) k(i);
+  for (let i = 0, n = h(); ;) k(i);
 }
 function m() {
-for (let c = 32, d = 0; d < c; d++) k(d);
+  for (let c = 32, d = 0; d < c; d++) k(d);
 }
 k(f, g, m);
 ```

@@ -112,38 +112,44 @@ Program[0,580] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function f() {
-return x + 1;
-}
-try {
-f();
-console.log("no throw");
-} catch (e) {
-console.log(e.name);
-}
-const x = 1;
-})();
-(function() {
-function f() {
-return y + 1;
-}
-try {
-f();
-console.log("no throw");
-} catch (e) {
-console.log(e.name);
-}
-let y = 1;
-})();
-(function() {
-function f() {
-return z + 1;
-}
-const z = 1;
-f();
-console.log("after", z);
-})();
+(
+  function() {
+    function f() {
+      return x + 1;
+    }
+    try {
+      f();
+      console.log("no throw");
+    } catch (e) {
+      console.log(e.name);
+    }
+    const x = 1;
+  }
+)();
+(
+  function() {
+    function f() {
+      return y + 1;
+    }
+    try {
+      f();
+      console.log("no throw");
+    } catch (e) {
+      console.log(e.name);
+    }
+    let y = 1;
+  }
+)();
+(
+  function() {
+    function f() {
+      return z + 1;
+    }
+    const z = 1;
+    f();
+    console.log("after", z);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

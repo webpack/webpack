@@ -61,15 +61,23 @@ Program[0,199] sourceType="module"
 
 ```
 function f(a, b, c) {
-return 1 + -(a * b() * c);
+  return 1 + -(a * b() * c);
 }
-console.log(f({valueOf() {
-console.log("a");
-return 2;
-}}, function() {
-console.log("b");
-return 3;
-}, 4));
+console.log(
+  f(
+    {
+      valueOf() {
+        console.log("a");
+        return 2;
+      }
+    },
+    function() {
+      console.log("b");
+      return 3;
+    },
+    4
+  )
+);
 ```
 
 ## prints {"mode":"minify"}: code

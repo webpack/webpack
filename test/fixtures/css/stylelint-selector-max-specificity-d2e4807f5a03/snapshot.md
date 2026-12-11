@@ -34,11 +34,10 @@ Stylesheet[0,43]
 
 ```
 .cd {
-@media print {
-.de {
-& + .fg {
-}
-}
-}
+  @media print {
+    .de {
+      & + .fg {}
+    }
+  }
 }
 ```

@@ -27,10 +27,12 @@ Program[0,37] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-if (x) return;
-(a(), b) + c;
-})();
+(
+  function() {
+    if (x) return;
+    (a(), b) + c;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 a {
-opacity: calc(1/3);
+  opacity: calc(1/3);
 }
 ```
 

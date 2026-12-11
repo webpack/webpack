@@ -39,6 +39,5 @@ Stylesheet[55,211]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(a, div), :not(a, div), :not(a, div) {
-}
+:not(a, div), :not(a, div), :not(a, div) {}
 ```

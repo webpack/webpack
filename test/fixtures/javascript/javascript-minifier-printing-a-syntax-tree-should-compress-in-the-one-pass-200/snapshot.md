@@ -29,9 +29,9 @@ Program[0,60] sourceType="module"
 
 ```
 function f(a, b) {
-if (a) return true;
-if (b) return 1;
-return false;
+  if (a) return true;
+  if (b) return 1;
+  return false;
 }
 ```
 

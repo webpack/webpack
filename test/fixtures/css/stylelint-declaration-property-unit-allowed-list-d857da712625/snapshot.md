@@ -43,7 +43,7 @@ Stylesheet[0,97]
 
 ```
 a {
-background-image: linear-gradient(hsla(162deg, 51%, 35%, 0.8), hsla(62deg, 51%, 35%, 0.8));
+  background-image: linear-gradient(hsla(162deg, 51%, 35%, 0.8), hsla(62deg, 51%, 35%, 0.8));
 }
 ```
 

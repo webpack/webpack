@@ -21,7 +21,7 @@ Stylesheet[0,26]
 
 ```
 a {
-margin: 1vmin 1vmax;
+  margin: 1vmin 1vmax;
 }
 ```
 

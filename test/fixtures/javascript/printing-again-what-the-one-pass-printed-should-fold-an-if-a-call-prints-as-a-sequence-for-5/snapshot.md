@@ -36,8 +36,8 @@ Program[0,63] sourceType="module"
 
 ```
 function m() {
-({a: g()}).b.c();
-return 1;
+  ({ a: g() }).b.c();
+  return 1;
 }
 if (m()) x();
 ```

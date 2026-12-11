@@ -21,8 +21,8 @@ Stylesheet[0,51]
 
 ```
 @font-face {
-font-family: x;
-unicode-range: U+0131-0140;
+  font-family: x;
+  unicode-range: U+0131-0140;
 }
 ```
 

@@ -29,9 +29,9 @@ Stylesheet[0,46]
 
 ```
 @media screen and (width>=480px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

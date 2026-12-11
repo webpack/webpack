@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 :host(foo,bar) {
-color: red;
+  color: red;
 }
 ```
 

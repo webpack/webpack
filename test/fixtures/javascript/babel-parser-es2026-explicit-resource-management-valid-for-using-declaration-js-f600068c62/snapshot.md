@@ -22,7 +22,7 @@ Program[0,38] sourceType="module"
 
 ```
 {
-for (using basic = reader(); ;) ;
+  for (using basic = reader(); ;) ;
 }
 ```
 

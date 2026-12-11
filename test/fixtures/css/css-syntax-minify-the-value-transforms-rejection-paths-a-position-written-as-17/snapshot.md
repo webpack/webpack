@@ -20,7 +20,7 @@ Stylesheet[0,30]
 
 ```
 a {
-perspective-origin: left top;
+  perspective-origin: left top;
 }
 ```
 

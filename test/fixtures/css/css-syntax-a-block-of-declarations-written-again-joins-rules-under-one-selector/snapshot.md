@@ -30,12 +30,12 @@ Stylesheet[0,85]
 
 ```
 .a {
-margin-top: 1px;
+  margin-top: 1px;
 }.a {
-margin-right: 2px;
-margin-bottom: 3px;
-margin-left: 4px;
-z: url(a\'b);
+  margin-right: 2px;
+  margin-bottom: 3px;
+  margin-left: 4px;
+  z: url(a\'b);
 }
 ```
 

@@ -23,7 +23,7 @@ Stylesheet[0,14]
 
 ```
 a {
---x: a {b} c;
+  --x: a {b} c;
 }
 ```
 

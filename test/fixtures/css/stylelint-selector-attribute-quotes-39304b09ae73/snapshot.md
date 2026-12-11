@@ -22,6 +22,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[title=flower] {
-}
+a[title=flower] {}
 ```

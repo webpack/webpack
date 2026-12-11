@@ -58,10 +58,10 @@ Program[0,187] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var items = [ 3, 2, 1 ];
+var items = [3, 2, 1];
 var total = 0;
 function next() {
-return items.pop();
+  return items.pop();
 }
 var item;
 console.log("counting");

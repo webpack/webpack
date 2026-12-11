@@ -21,7 +21,7 @@ Stylesheet[0,39]
 
 ```
 a {
-transition: -webkit-Transform 2s;
+  transition: -webkit-Transform 2s;
 }
 ```
 

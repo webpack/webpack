@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 input::placeholder {
-color: pink;
+  color: pink;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 &_foo {
-color: red;
+  color: red;
 }
 ```
 

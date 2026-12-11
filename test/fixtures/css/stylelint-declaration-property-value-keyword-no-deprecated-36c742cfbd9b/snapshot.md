@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-zOom: reset;
+  zOom: reset;
 }
 ```
 

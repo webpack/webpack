@@ -34,12 +34,12 @@ Program[0,52] sourceType="module"
 
 ```
 function f() {
-for (k in o) {
-{
-var b = 5;
-while (--b > 0) g();
-}
-}
+  for (k in o) {
+    {
+      var b = 5;
+      while (--b > 0) g();
+    }
+  }
 }
 ```
 

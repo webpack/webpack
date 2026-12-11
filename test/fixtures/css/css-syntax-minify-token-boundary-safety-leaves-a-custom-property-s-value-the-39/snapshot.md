@@ -25,8 +25,8 @@ warning[10,11]:missing-qualified-rule-block
 
 ```
 .f {
-&:is(a);
-color: red;
+  &:is(a);
+  color: red;
 }
 ```
 

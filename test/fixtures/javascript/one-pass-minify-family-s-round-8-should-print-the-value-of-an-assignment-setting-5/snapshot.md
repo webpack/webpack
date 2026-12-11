@@ -35,9 +35,9 @@ Program[0,51] sourceType="module"
 
 ```
 export function r() {
-var i;
-o = i = a.b;
-return o();
+  var i;
+  o = i = a.b;
+  return o();
 }
 var o;
 ```

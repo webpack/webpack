@@ -19,7 +19,7 @@ Stylesheet[0,21]
 
 ```
 a {
-text-wrap: foo;
+  text-wrap: foo;
 }
 ```
 

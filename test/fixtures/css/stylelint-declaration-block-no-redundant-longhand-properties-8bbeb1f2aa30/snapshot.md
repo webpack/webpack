@@ -23,9 +23,9 @@ Stylesheet[0,87]
 
 ```
 a {
-border-block-color: blue;
-border-block-style: dashed;
-border-block-width: medium;
+  border-block-color: blue;
+  border-block-style: dashed;
+  border-block-width: medium;
 }
 ```
 

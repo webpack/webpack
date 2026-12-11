@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 a {
-z-index: sibling-index();
+  z-index: sibling-index();
 }
 ```
 

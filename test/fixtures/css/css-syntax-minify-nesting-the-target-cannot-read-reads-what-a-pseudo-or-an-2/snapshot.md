@@ -24,9 +24,9 @@ Stylesheet[0,23]
 
 ```
 a[href] {
-& b {
-color: red;
-}
+  & b {
+    color: red;
+  }
 }
 ```
 

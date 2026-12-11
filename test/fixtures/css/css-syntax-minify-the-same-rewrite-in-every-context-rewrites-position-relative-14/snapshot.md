@@ -28,12 +28,12 @@ Stylesheet[0,68]
 
 ```
 .p {
-.a {
-position: relative;
-display: block;
-cursor: pointer;
-line-height: 0;
-}
+  .a {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    line-height: 0;
+  }
 }
 ```
 

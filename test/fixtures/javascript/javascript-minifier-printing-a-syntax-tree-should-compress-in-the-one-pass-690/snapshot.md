@@ -44,7 +44,7 @@ Program[0,89] sourceType="module"
 ```
 Reflect["set"](Math, "sign", f);
 Object["assign"](Number, o);
-x = [ Math.sign(1), Number.isNaN(1) ];
+x = [Math.sign(1), Number.isNaN(1)];
 ```
 
 ## prints {"mode":"minify"}: code

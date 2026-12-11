@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 :host(test) {
-color: red;
+  color: red;
 }
 ```
 

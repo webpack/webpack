@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
--wEbKiT-tRaNsFoRm: scale(1);
+  -wEbKiT-tRaNsFoRm: scale(1);
 }
 ```
 

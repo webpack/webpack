@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-min-width: initial;
+  min-width: initial;
 }
 ```
 

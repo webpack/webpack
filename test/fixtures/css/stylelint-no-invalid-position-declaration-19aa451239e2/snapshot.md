@@ -23,9 +23,9 @@ Stylesheet[0,36]
 
 ```
 a {
-@media all {
-color: red;
-}
+  @media all {
+    color: red;
+  }
 }
 ```
 

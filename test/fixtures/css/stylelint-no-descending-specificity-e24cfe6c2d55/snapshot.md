@@ -47,16 +47,16 @@ Stylesheet[0,102]
 
 ```
 a {
-b:first-of-type {
-&:hover i::after {
-color: red;
-}
-}
-b:last-of-type {
-i::after {
-color: red;
-}
-}
+  b:first-of-type {
+    &:hover i::after {
+      color: red;
+    }
+  }
+  b:last-of-type {
+    i::after {
+      color: red;
+    }
+  }
 }
 ```
 

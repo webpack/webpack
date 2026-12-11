@@ -29,9 +29,9 @@ Stylesheet[0,55]
 
 ```
 @scope (.card) {
-.a {
-transform: translateZ(calc(0% + 1px));
-}
+  .a {
+    transform: translateZ(calc(0% + 1px));
+  }
 }
 ```
 

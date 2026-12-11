@@ -24,7 +24,7 @@ Stylesheet[0,16]
 
 ```
 a:not(* .g) {
-b: c;
+  b: c;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
--webkit-background-size: initial;
+  -webkit-background-size: initial;
 }
 ```
 

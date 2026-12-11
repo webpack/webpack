@@ -23,9 +23,9 @@ Stylesheet[0,42]
 
 ```
 @MEDIA print {
-body {
-font-size: 60dpi;
-}
+  body {
+    font-size: 60dpi;
+  }
 }
 ```
 

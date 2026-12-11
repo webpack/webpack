@@ -25,9 +25,9 @@ Stylesheet[0,34]
 
 ```
 @scope (.card) {
-.a {
-grid-column: 1/3;
-}
+  .a {
+    grid-column: 1/3;
+  }
 }
 ```
 

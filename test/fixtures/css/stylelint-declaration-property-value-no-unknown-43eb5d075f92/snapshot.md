@@ -26,9 +26,9 @@ Stylesheet[0,70]
 
 ```
 @property --foo {
-syntax: "<custom-ident>";
+  syntax: "<custom-ident>";
 }a {
-color: var(--foo);
+  color: var(--foo);
 }
 ```
 

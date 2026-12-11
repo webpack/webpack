@@ -62,13 +62,13 @@ Program[0,164] sourceType="module"
 ```
 var result = [];
 var named = function foo() {
-result.push(foo);
+  result.push(foo);
 };
-[ 0, 1 ].map(() => named());
+[0, 1].map(() => named());
 var bare = function() {
-result.push(1);
+  result.push(1);
 };
-[ 0, 1 ].map(() => bare());
+[0, 1].map(() => bare());
 ```
 
 ## prints {"mode":"minify"}: code

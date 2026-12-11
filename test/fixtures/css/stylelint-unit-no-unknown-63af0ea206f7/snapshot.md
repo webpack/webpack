@@ -22,7 +22,7 @@ Stylesheet[0,28]
 
 ```
 a {
-margin: calc(2*10pix);
+  margin: calc(2*10pix);
 }
 ```
 

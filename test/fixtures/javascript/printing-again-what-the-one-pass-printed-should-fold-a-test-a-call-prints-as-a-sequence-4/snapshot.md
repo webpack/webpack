@@ -48,15 +48,19 @@ Program[0,110] sourceType="module"
 
 ```
 function m() {
-g();
-h();
-return 1;
+  g();
+  h();
+  return 1;
 }
 f(!m() ? a : b);
-f((() => {
-g();
-return 0;
-})() ? a : b);
+f(
+  (
+    () => {
+      g();
+      return 0;
+    }
+  )() ? a : b
+);
 ```
 
 ## prints {"mode":"minify"}: code

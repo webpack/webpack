@@ -34,12 +34,12 @@ warning[28,29]:missing-qualified-rule-block
 
 ```
 a {
-color: var(--a);
+  color: var(--a);
 }b {
-x: 1;
+  x: 1;
 }a {
-foo;
-color: var(--b);
+  foo;
+  color: var(--b);
 }
 ```
 

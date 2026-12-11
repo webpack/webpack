@@ -26,7 +26,7 @@ Stylesheet[0,40]
 
 ```
 a {
-color: light-dark(oklch(.7 .1 20),red);
+  color: light-dark(oklch(.7 .1 20),red);
 }
 ```
 

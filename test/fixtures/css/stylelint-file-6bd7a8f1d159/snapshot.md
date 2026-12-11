@@ -32,14 +32,11 @@ Stylesheet[35,280]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}a {
-color: red;
-}a {
-}a {
-color: red;
-}a {
-}
+a {}a {
+  color: red;
+}a {}a {
+  color: red;
+}a {}
 ```
 
 ## prints {"mode":"minify"}: code

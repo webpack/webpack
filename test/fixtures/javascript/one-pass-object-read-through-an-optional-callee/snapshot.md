@@ -51,11 +51,14 @@ Program[0,122] sourceType="module"
 
 ```
 function f() {
-const o = {x: 1, f: function() {
-this.x = 2;
-}};
-(o?.f)();
-return o.x;
+  const o = {
+    x: 1,
+    f: function() {
+      this.x = 2;
+    }
+  };
+  (o?.f)();
+  return o.x;
 }
 console.log(f());
 ```

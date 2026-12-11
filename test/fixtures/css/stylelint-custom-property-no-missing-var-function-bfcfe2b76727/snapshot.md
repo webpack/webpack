@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 a {
-color: var(--foo);
+  color: var(--foo);
 }
 ```
 

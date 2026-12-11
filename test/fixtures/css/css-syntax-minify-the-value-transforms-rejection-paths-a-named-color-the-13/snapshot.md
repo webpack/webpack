@@ -18,7 +18,7 @@ Stylesheet[0,23]
 
 ```
 a {
-animation-name: white;
+  animation-name: white;
 }
 ```
 

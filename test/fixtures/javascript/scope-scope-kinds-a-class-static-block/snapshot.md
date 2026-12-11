@@ -20,9 +20,9 @@ Program[0,25] sourceType="module"
 
 ```
 class C {
-static {
-x;
-}
+  static {
+    x;
+  }
 }
 ```
 

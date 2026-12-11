@@ -21,7 +21,7 @@ Program[0,31] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ "\v", "a'", 'b"', '\'""' ];
+x = ["\v", "a'", 'b"', '\'""'];
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 [type="text"] {
-top: 1px;
+  top: 1px;
 }
 ```
 

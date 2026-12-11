@@ -21,7 +21,7 @@ Stylesheet[0,26]
 
 ```
 [x="\00D800 b"] {
-color: red;
+  color: red;
 }
 ```
 

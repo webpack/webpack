@@ -33,6 +33,5 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-a :is(a, [attribute]):is(b, .class) a {
-}
+a :is(a, [attribute]):is(b, .class) a {}
 ```

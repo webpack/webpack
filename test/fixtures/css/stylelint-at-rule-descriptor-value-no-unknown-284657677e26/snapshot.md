@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 @counter-style foo {
-system: bar;
+  system: bar;
 }
 ```
 

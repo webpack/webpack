@@ -34,15 +34,15 @@ Stylesheet[0,65]
 
 ```
 a {
-b {
-.some-selector {
-.some-sel {
-.my-selector {
-top: 0;
-}
-}
-}
-}
+  b {
+    .some-selector {
+      .some-sel {
+        .my-selector {
+          top: 0;
+        }
+      }
+    }
+  }
 }
 ```
 

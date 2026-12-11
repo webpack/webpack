@@ -333,61 +333,113 @@ Program[0,1476] sourceType="module"
 
 ```
 var log = [];
-console.log({p: function() {
-return 42;
-}}.p());
-console.log({p: "FAIL", p: function() {
-return 42;
-}}.p());
-console.log({q: 1, p: () => 42}.p());
-console.log({p: function(x) {
-return x * 2;
-}}.p(21));
-({p: function() {
-log.push("statement");
-}}).p();
+console.log(
+  {
+    p: function() {
+      return 42;
+    }
+  }.p()
+);
+console.log(
+  {
+    p: "FAIL",
+    p: function() {
+      return 42;
+    }
+  }.p()
+);
+console.log({ q: 1, p: () => 42 }.p());
+console.log(
+  {
+    p: function(x) {
+      return x * 2;
+    }
+  }.p(21)
+);
+(
+  {
+    p: function() {
+      log.push("statement");
+    }
+  }
+).p();
 console.log(log.join());
 function moved(x) {
-var o = {p: function(y) {
-return y * 2;
-}};
-return o.p(x);
+  var o = {
+    p: function(y) {
+      return y * 2;
+    }
+  };
+  return o.p(x);
 }
 console.log(moved(21));
 function movedStatement() {
-var o = {p: function() {
-log.push("moved");
-}};
-o.p();
+  var o = {
+    p: function() {
+      log.push("moved");
+    }
+  };
+  o.p();
 }
 movedStatement();
 function movedObject() {
-var o = {p: function() {
-return {a: 1};
-}};
-return o.p().a;
+  var o = {
+    p: function() {
+      return { a: 1 };
+    }
+  };
+  return o.p().a;
 }
 console.log(movedObject());
 console.log(log.join());
-console.log({p: () => 1, get q() {
-log.push("getter");
-return 2;
-}}.p());
-console.log({p: function() {
-return this.q;
-}, q: 1}.p());
-console.log({q: log.push("value"), p: function() {
-return 1;
-}}.p());
-console.log({p() {
-return 3;
-}}.p());
-console.log({__proto__: {p: function() {
-return 4;
-}}}.p());
-console.log({p: function() {
-return arguments.length;
-}}.p(1, 2));
+console.log(
+  {
+    p: () => 1,
+    get q() {
+      log.push("getter");
+      return 2;
+    }
+  }.p()
+);
+console.log(
+  {
+    p: function() {
+      return this.q;
+    },
+    q: 1
+  }.p()
+);
+console.log(
+  {
+    q: log.push("value"),
+    p: function() {
+      return 1;
+    }
+  }.p()
+);
+console.log(
+  {
+    p() {
+      return 3;
+    }
+  }.p()
+);
+console.log(
+  {
+    __proto__: {
+      p: function() {
+        return 4;
+      }
+    }
+  }.p()
+);
+console.log(
+  {
+    p: function() {
+      return arguments.length;
+    }
+  }.p(1, 2)
+);
 console.log(log.join());
 ```
 

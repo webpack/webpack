@@ -29,8 +29,8 @@ Stylesheet[0,53]
 
 ```
 p {
-width: min(10px, 11px);
-width: max(10px, 11px);
+  width: min(10px, 11px);
+  width: max(10px, 11px);
 }
 ```
 

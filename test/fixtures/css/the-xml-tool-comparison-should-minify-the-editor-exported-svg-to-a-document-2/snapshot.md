@@ -26,7 +26,7 @@ Stylesheet[0,36]
 
 ```
 a {
-enable-background: new 0 0 200 120;
+  enable-background: new 0 0 200 120;
 }
 ```
 

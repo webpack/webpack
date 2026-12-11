@@ -27,12 +27,12 @@ Stylesheet[0,47]
 
 ```
 @media print {
-.gone {
-color: red;
-}
-.kept {
-color: blue;
-}
+  .gone {
+    color: red;
+  }
+  .kept {
+    color: blue;
+  }
 }
 ```
 

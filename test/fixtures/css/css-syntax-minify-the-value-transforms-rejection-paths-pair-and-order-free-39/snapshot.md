@@ -24,10 +24,10 @@ Stylesheet[0,113]
 
 ```
 a {
-text-decoration-line: none;
-text-decoration-style: solid;
-text-decoration-color: #123;
-text-decoration-thickness: 10%;
+  text-decoration-line: none;
+  text-decoration-style: solid;
+  text-decoration-color: #123;
+  text-decoration-thickness: 10%;
 }
 ```
 

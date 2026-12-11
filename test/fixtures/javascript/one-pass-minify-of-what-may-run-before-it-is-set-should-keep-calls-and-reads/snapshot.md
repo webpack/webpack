@@ -29,9 +29,9 @@ Program[0,72] sourceType="module"
 
 ```
 function f() {
-var s = function() {};
-eval("s=g");
-s();
+  var s = function() {};
+  eval("s=g");
+  s();
 }
 ```
 

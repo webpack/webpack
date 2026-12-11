@@ -28,12 +28,12 @@ Stylesheet[0,77]
 
 ```
 @layer base {
-.a {
-position: relative;
-display: block;
-cursor: pointer;
-line-height: 0;
-}
+  .a {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    line-height: 0;
+  }
 }
 ```
 

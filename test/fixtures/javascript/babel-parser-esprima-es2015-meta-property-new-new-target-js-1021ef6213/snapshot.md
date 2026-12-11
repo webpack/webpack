@@ -22,7 +22,7 @@ Program[0,37] sourceType="module"
 
 ```
 function f() {
-new new.target;
+  new new.target;
 }
 ```
 

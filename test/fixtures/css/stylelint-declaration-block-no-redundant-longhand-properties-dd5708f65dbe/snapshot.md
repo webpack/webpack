@@ -41,18 +41,18 @@ Stylesheet[0,328]
 
 ```
 a {
-border-top-width: 1px;
-border-top-style: dotted;
-border-top-color: red;
-border-bottom-width: 3px;
-border-bottom-style: dashed;
-border-bottom-color: blue;
-border-right-width: 2px;
-border-right-style: solid;
-border-right-color: green;
-border-left-width: 4px;
-border-left-style: double;
-border-left-color: yellow;
+  border-top-width: 1px;
+  border-top-style: dotted;
+  border-top-color: red;
+  border-bottom-width: 3px;
+  border-bottom-style: dashed;
+  border-bottom-color: blue;
+  border-right-width: 2px;
+  border-right-style: solid;
+  border-right-color: green;
+  border-left-width: 4px;
+  border-left-style: double;
+  border-left-color: yellow;
 }
 ```
 

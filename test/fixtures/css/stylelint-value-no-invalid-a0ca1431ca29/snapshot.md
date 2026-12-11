@@ -25,7 +25,7 @@ Stylesheet[0,32]
 
 ```
 a {
-top: calc(var(--foo) + 2);
+  top: calc(var(--foo) + 2);
 }
 ```
 

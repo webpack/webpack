@@ -73,8 +73,8 @@ Program[0,231] sourceType="module"
 ```
 var log = [];
 function* tested() {
-if (yield 1) return;
-log.push("ran");
+  if (yield 1) return;
+  log.push("ran");
 }
 var generator = tested();
 log.push(generator.next().value);

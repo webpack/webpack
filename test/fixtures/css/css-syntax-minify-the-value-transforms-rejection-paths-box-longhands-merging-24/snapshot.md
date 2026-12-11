@@ -20,8 +20,8 @@ Stylesheet[0,54]
 
 ```
 a {
-text-decoration: underline;
-text-decoration-color: red;
+  text-decoration: underline;
+  text-decoration-color: red;
 }
 ```
 

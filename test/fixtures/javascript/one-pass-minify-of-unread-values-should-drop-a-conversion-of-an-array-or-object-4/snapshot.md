@@ -18,5 +18,17 @@ Program[0,7] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
++{ ...a };
+```
+
+## prints {"mode":"minify"}: code
+
+```
++{...a};
+```
+
+## prints {"mode":"minify","compress":{},"mangle":false}: code
+
+```
 +{...a};
 ```

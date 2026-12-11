@@ -42,10 +42,10 @@ Program[0,67] sourceType="module"
 
 ```
 function f() {
-var x = 123;
-var z = 0;
-z = x && (z = 2);
-return z;
+  var x = 123;
+  var z = 0;
+  z = x && (z = 2);
+  return z;
 }
 console.log(f());
 ```

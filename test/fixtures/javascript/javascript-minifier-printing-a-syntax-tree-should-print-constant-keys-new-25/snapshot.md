@@ -29,12 +29,14 @@ Program[0,37] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-if (x) {
-let y = g();
-h(y);
-}
-})();
+(
+  function() {
+    if (x) {
+      let y = g();
+      h(y);
+    }
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

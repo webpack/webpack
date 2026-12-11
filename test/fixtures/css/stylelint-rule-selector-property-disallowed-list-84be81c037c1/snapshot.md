@@ -23,9 +23,9 @@ Stylesheet[0,47]
 
 ```
 @keyframes fade-in {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 

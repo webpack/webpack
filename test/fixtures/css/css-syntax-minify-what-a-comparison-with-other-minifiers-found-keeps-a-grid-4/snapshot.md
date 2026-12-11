@@ -25,9 +25,9 @@ Stylesheet[0,85]
 
 ```
 a {
-grid-template-areas: "a";
-grid-template-rows: 1fr;
-grid-template-columns: repeat(2,1fr);
+  grid-template-areas: "a";
+  grid-template-rows: 1fr;
+  grid-template-columns: repeat(2,1fr);
 }
 ```
 

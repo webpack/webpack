@@ -23,7 +23,7 @@ Stylesheet[0,28]
 
 ```
 a {
---foo: min(50%, 10px);
+  --foo: min(50%, 10px);
 }
 ```
 

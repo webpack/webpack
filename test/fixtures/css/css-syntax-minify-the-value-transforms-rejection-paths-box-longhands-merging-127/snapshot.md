@@ -20,8 +20,8 @@ Stylesheet[0,25]
 
 ```
 a {
-gap: 1px;
-column-gap: 2px;
+  gap: 1px;
+  column-gap: 2px;
 }
 ```
 

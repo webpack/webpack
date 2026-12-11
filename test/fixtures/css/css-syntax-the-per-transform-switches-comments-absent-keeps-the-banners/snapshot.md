@@ -18,7 +18,7 @@ Stylesheet[38,73]
 
 ```
 /*! banner *//* @license L */a {
-b: c;
+  b: c;
 }
 ```
 

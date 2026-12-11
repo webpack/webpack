@@ -25,66 +25,49 @@ prelude[1]: Ident[100964,100965] value="q"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 137009, sha256 ba282a20eee0ebd7
+length 185067, sha256 bb21d45012989ef1
 @layer outer {
-.f0 {
-color: red;
-}
-.f1 {
-color: red;
-}
-.f2 {
-color: red;
-}
-.f3 {
-color: red;
-}
-.f4 {
-color: red;
-}
-.f5 {
-color: red;
-}
-.f6 {
-color: red;
-}
-.f7 {
-color: red;
-}
-.f8 {
-color: red;
-}
-.f9 {
+  .f0 {
+    color: red;
+  }
+  .f1 {
+    color: red;
+  }
+  .f2 {
+    color: red;
+  }
+  .f3 {
+    color: red;
+  }
+  .f4 {
+    color: red;
+  }
+  .f5 {
+    color: red;
+  }
+  .f6 {
+    color
 …
-;
-}
-.f5996 {
-color: red;
-}
-.f5997 {
-color: red;
-}
-.f5998 {
-color: red;
-}
-.f5999 {
-color: red;
-}
-@layer a {
-.p {
-color: teal;
-}
-}
-.mid {
-margin: 0;
-}
-@layer a {
-@media print {
-.q {
-color: teal;
-}
-}
-}
+d;
+  }
+  .f5999 {
+    color: red;
+  }
+  @layer a {
+    .p {
+      color: teal;
+    }
+  }
+  .mid {
+    margin: 0;
+  }
+  @layer a {
+    @media print {
+      .q {
+        color: teal;
+      }
+    }
+  }
 }
 ```
 

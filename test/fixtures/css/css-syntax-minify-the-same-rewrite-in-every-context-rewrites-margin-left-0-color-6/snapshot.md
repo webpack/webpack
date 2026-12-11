@@ -34,12 +34,12 @@ Stylesheet[0,97]
 
 ```
 @container card (width>=400px) {
-.a {
-margin-left: 0;
-color: red;
-margin-inline-start: 8px;
-display: block;
-}
+  .a {
+    margin-left: 0;
+    color: red;
+    margin-inline-start: 8px;
+    display: block;
+  }
 }
 ```
 

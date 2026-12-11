@@ -22,7 +22,7 @@ Stylesheet[0,16]
 
 ```
 a {
-flex: 0 0 auto;
+  flex: 0 0 auto;
 }
 ```
 

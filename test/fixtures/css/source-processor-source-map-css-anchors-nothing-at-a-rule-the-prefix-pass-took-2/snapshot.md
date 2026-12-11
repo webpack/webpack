@@ -21,9 +21,9 @@ Stylesheet[0,31]
 
 ```
 @keyframes a {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 

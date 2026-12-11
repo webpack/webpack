@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 a {
---x: system-ui;
+  --x: system-ui;
 }
 ```
 

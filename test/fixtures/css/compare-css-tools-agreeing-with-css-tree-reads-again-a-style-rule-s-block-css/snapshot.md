@@ -32,14 +32,14 @@ Stylesheet[0,44]
 
 ```
 .a {
-color: red;
-.b {
-x: y;
-}
-@media (x) {
-top: 0;
-}
-left: 0;
+  color: red;
+  .b {
+    x: y;
+  }
+  @media (x) {
+    top: 0;
+  }
+  left: 0;
 }
 ```
 

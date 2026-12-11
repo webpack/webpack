@@ -27,9 +27,9 @@ Stylesheet[0,42]
 
 ```
 @keyframes k {
-:is(from,to),from {
-opacity: 0;
-}
+  :is(from,to),from {
+    opacity: 0;
+  }
 }
 ```
 

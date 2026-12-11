@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 :after {
-color: red;
+  color: red;
 }
 ```
 

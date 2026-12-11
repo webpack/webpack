@@ -25,7 +25,7 @@ Stylesheet[0,31]
 
 ```
 a {
-color: color(srgb 100% 0% 0%);
+  color: color(srgb 100% 0% 0%);
 }
 ```
 

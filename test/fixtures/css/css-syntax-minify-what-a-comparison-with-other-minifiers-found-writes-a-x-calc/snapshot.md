@@ -23,7 +23,7 @@ Stylesheet[0,29]
 
 ```
 a {
---x: calc(calc(var(--a)*2));
+  --x: calc(calc(var(--a)*2));
 }
 ```
 

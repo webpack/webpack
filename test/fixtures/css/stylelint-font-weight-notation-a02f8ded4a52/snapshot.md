@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-fOnT-wEiGhT: 100;
+  fOnT-wEiGhT: 100;
 }
 ```
 

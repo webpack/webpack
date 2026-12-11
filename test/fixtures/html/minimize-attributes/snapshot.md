@@ -261,19 +261,22 @@ b">newline in a value</p>
 	<p data-dq="a&quot;b">double quote in a value</p>
 	<p data-sq='a"b'>the other quote wins</p>
 	<p data-amp="a?b&c" data-ref="a&amp;b">raw value bytes</p>
-	<p data-keep="&amp;copy x" data-num="&amp;#38;" data-bare="&amp;zz" data-query="x?a=1&amp;b=2">ampersands</p>
+	<p
+  data-keep="&amp;copy x"
+  data-num="&amp;#38;"
+  data-bare="&amp;zz"
+  data-query="x?a=1&amp;b=2"
+>ampersands</p>
 	<input type="text" value="" disabled="disabled" checked>
 	<!-- an enumerated attribute names a keyword, so the space is not spare: this
 	     input is a `text` one, and trimming would make it a `time` one -->
 	<input type="time " id="padded-type">
 	<input type="TIME" id="cased-type">
-	<div   class="a"
-		id="b"
-		>collapsed attribute whitespace</div>
+	<div class="a" id="b">collapsed attribute whitespace</div>
 	<div
 	>no attributes</div>
 	<br />
-	<img src="data:image/gif;base64,R0lGOD" alt='say "hi"' />
+	<img src="data:image/gif;base64,R0lGOD" alt='say "hi"'/>
 	<svg viewBox="0 0 8 8"><rect x="1" y="2"/><circle R="1"/></svg>
 	<DIV CLASS="a">source casing</DIV>
 	<p a=1 a=2>duplicate attribute</p>

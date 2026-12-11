@@ -19,7 +19,7 @@ Program[0,17] sourceType="module"
 
 ```
 {
-const x = 42;
+  const x = 42;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 a {
-x: steps(calc(1));
+  x: steps(calc(1));
 }
 ```
 

@@ -41,7 +41,7 @@ Program[0,69] sourceType="module"
 
 ```
 "use strict";
-let {a, b: [c = 1, ...d], ...e} = f;
+let { a, b: [c = 1, ...d], ...e } = f;
 g = h, i += 2;
 ```
 

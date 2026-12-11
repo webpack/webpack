@@ -28,11 +28,11 @@ Stylesheet[0,42]
 
 ```
 a {
-b {
-&::selection {
-color: #64FFDA;
-}
-}
+  b {
+    &::selection {
+      color: #64FFDA;
+    }
+  }
 }
 ```
 

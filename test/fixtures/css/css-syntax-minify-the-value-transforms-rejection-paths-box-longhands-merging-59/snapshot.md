@@ -22,8 +22,8 @@ Stylesheet[0,33]
 
 ```
 a {
-animation: x 1s;
-animation-foo: b;
+  animation: x 1s;
+  animation-foo: b;
 }
 ```
 

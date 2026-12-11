@@ -18,6 +18,5 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-:dir(foo) {
-}
+:dir(foo) {}
 ```

@@ -21,9 +21,9 @@ Stylesheet[0,35]
 
 ```
 @starting-style {
-.a {
-color: var(--c);
-}
+  .a {
+    color: var(--c);
+  }
 }
 ```
 

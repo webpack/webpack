@@ -28,7 +28,7 @@ warning[75,76]:newline-in-string warning[80,81]:newline-in-string
 
 ```
 .foo {
-content: "horse 
+  content: "horse 
  "; }
 ;
 }

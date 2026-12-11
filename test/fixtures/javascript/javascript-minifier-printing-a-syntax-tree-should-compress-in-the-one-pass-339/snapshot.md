@@ -33,11 +33,17 @@ Program[0,54] sourceType="module"
 
 ```
 function f() {
-(function(o) {
-g(o);
-})({get h() {
-return 1;
-}});
+  (
+    function(o) {
+      g(o);
+    }
+  )(
+    {
+      get h() {
+        return 1;
+      }
+    }
+  );
 }
 ```
 

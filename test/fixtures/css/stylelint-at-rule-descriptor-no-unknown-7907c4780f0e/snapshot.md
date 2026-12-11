@@ -18,7 +18,7 @@ Stylesheet[0,26]
 
 ```
 @page {
-size: landscape;
+  size: landscape;
 }
 ```
 

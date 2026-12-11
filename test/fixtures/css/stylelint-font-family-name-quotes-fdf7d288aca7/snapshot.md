@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-font-family: 'Something6';
+  font-family: 'Something6';
 }
 ```
 

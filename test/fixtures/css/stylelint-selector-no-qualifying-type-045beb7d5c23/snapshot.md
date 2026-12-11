@@ -27,6 +27,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo:has(a.bar, a.baz) {
-}
+.foo:has(a.bar, a.baz) {}
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 a {
-timeline-scope: --foo;
+  timeline-scope: --foo;
 }
 ```
 

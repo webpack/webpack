@@ -21,6 +21,5 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (-WEBKIT-MIN-DEVICE-PIXEL-RATIO: 1) {
-}
+@media (-WEBKIT-MIN-DEVICE-PIXEL-RATIO: 1) {}
 ```

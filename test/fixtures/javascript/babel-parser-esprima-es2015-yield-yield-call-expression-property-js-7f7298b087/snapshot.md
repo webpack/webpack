@@ -22,7 +22,7 @@ Program[0,31] sourceType="module"
 
 ```
 function* g() {
-obj.yield();
+  obj.yield();
 }
 ```
 

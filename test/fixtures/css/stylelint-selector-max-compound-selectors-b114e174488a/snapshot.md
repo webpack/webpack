@@ -27,6 +27,5 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo .bar ::v-deep .baz {
-}
+.foo .bar ::v-deep .baz {}
 ```

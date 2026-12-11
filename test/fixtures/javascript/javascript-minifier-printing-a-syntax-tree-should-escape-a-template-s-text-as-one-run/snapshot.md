@@ -38,10 +38,12 @@ Program[0,135] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-const text = "{globalThis.flag=1}";
-console.log("%s", `${globalThis.name} has $${text} left`, globalThis.flag);
-})();
+(
+  function() {
+    const text = "{globalThis.flag=1}";
+    console.log("%s", `${globalThis.name} has $${text} left`, globalThis.flag);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

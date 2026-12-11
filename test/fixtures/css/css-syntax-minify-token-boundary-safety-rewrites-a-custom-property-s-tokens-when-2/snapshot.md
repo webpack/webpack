@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 a {
---x: #ffffff00;
+  --x: #ffffff00;
 }
 ```
 

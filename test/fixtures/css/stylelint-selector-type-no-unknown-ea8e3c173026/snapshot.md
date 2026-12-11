@@ -31,7 +31,6 @@ Stylesheet[0,49]
 
 ```
 @media only screen and (min-width: 35em) {
-a {
-}
+  a {}
 }
 ```

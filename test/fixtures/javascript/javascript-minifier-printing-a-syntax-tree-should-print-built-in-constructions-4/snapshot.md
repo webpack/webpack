@@ -69,7 +69,18 @@ Program[0,158] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Array(-0), new Array(-0), Array(-1), Array(...[ 3 ], ...[]), Array(...[], 2), Array(...[ -0 ]), Array(...[ 6 ]), Array(...[ 1.5 ]), Array(...[ 3 ], ...a), Array(...[ 3 ]) ];
+x = [
+  Array(-0),
+  new Array(-0),
+  Array(-1),
+  Array(...[3], ...[]),
+  Array(...[], 2),
+  Array(...[-0]),
+  Array(...[6]),
+  Array(...[1.5]),
+  Array(...[3], ...a),
+  Array(...[3])
+];
 ```
 
 ## prints {"mode":"minify"}: code

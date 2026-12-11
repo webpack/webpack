@@ -41,9 +41,11 @@ Program[0,85] sourceType="module"
 ```
 !f(g(), h());
 !f((g(), h()));
-f(function() {
-g();
-}());
+f(
+  function() {
+    g();
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code

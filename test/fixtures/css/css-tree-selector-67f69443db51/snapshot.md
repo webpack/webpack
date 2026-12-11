@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 ::slotted() {
-color: red;
+  color: red;
 }
 ```
 

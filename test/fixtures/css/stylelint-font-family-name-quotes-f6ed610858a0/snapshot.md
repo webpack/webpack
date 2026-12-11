@@ -29,7 +29,7 @@ Stylesheet[0,49]
 
 ```
 a {
-font: 1em Lucida Grande, Arial, sans-serif;
+  font: 1em Lucida Grande, Arial, sans-serif;
 }
 ```
 

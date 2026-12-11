@@ -19,7 +19,7 @@ Stylesheet[0,56]
 
 ```
 a {
-grid-template-areas: "";
+  grid-template-areas: "";
 }
 ```
 

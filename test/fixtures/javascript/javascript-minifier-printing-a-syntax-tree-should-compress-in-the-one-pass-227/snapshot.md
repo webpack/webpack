@@ -65,8 +65,13 @@ Program[0,178] sourceType="module"
 
 ```
 function f(o, p) {
-if (typeof o == "object" && o !== null) g();
-return [ typeof o === "object" && null != o, typeof o != "object" || o === null, typeof o == "object" && p !== null, typeof o == "function" && o !== null ];
+  if (typeof o == "object" && o !== null) g();
+  return [
+    typeof o === "object" && null != o,
+    typeof o != "object" || o === null,
+    typeof o == "object" && p !== null,
+    typeof o == "function" && o !== null
+  ];
 }
 ```
 

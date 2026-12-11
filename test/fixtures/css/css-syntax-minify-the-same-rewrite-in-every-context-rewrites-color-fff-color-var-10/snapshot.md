@@ -27,10 +27,10 @@ Stylesheet[0,45]
 
 ```
 @scope (.card) {
-.a {
-color: #fff;
-color: var(--c);
-}
+  .a {
+    color: #fff;
+    color: var(--c);
+  }
 }
 ```
 

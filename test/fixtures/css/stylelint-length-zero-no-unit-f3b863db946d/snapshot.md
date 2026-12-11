@@ -24,7 +24,7 @@ Stylesheet[0,31]
 
 ```
 a {
-right: max(100vw, 0rem));
+  right: max(100vw, 0rem));
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 

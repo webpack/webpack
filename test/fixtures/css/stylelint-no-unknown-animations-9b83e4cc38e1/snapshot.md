@@ -23,9 +23,8 @@ Stylesheet[0,44]
 
 ```
 a {
-animation-name: foo;
-}@keyframes foo {
-}
+  animation-name: foo;
+}@keyframes foo {}
 ```
 
 ## prints {"mode":"minify"}: code

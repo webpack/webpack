@@ -23,10 +23,12 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-if (x) return;
-g();
-})();
+(
+  () => {
+    if (x) return;
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

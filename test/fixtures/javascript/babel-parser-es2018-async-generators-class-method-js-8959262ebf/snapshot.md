@@ -36,11 +36,11 @@ Program[0,131] sourceType="module"
 
 ```
 class Query {
-async* queryAll(ids) {
-for (const id of ids) {
-yield await this.query(id);
-}
-}
+  async* queryAll(ids) {
+    for (const id of ids) {
+      yield await this.query(id);
+    }
+  }
 }
 ```
 

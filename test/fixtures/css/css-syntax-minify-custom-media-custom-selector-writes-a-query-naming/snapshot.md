@@ -35,9 +35,9 @@ Stylesheet[0,81]
 
 ```
 @custom-media --m (width>400px),(orientation:portrait);@media (--m) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

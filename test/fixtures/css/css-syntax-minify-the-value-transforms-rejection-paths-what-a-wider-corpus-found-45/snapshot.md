@@ -30,12 +30,12 @@ Stylesheet[0,86]
 
 ```
 .a {
-padding-top: 0;
-padding: 1px;
+  padding-top: 0;
+  padding: 1px;
 }.a {
-padding-bottom: 2px;
-padding-left: 2px;
-padding-right: 2px;
+  padding-bottom: 2px;
+  padding-left: 2px;
+  padding-right: 2px;
 }
 ```
 

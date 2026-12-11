@@ -193,48 +193,48 @@ Stylesheet[0,1037]
 
 ```
 @custom-media --wide (width>400px);.a {
-color: red;
-& .b {
-color: blue;
-}
-&.c {
-color: green;
-}
+  color: red;
+  & .b {
+    color: blue;
+  }
+  &.c {
+    color: green;
+  }
 }.d, .e {
-& .f {
-color: teal;
-}
+  & .f {
+    color: teal;
+  }
 }.g:dir(rtl) {
-color: navy;
+  color: navy;
 }@media (--wide) {
-.h {
-color: olive;
-}
+  .h {
+    color: olive;
+  }
 }.i {
-color: color-mix(in oklch, red, blue);
+  color: color-mix(in oklch, red, blue);
 }.j {
-color: red;
-& .k {
-color: blue;
-}
-color: green;
+  color: red;
+  & .k {
+    color: blue;
+  }
+  color: green;
 }.l {
-color: red;
-@media print {
-color: blue;
-}
+  color: red;
+  @media print {
+    color: blue;
+  }
 }.m {
-color: color-mix(in srgb, currentcolor, red);
+  color: color-mix(in srgb, currentcolor, red);
 }@custom-media --either (width>400px), (orientation: portrait);@media (--either) {
-.n {
-color: red;
-}
+  .n {
+    color: red;
+  }
 }@media screen and (--either) {
-.o {
-color: red;
-}
+  .o {
+    color: red;
+  }
 }@custom-selector :--picked h1, h2;:--picked {
-color: purple;
+  color: purple;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 a {
-rotate: asin(1);
+  rotate: asin(1);
 }
 ```
 

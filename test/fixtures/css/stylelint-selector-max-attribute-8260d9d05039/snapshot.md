@@ -17,6 +17,5 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-[my-other-attr] {
-}
+[my-other-attr] {}
 ```

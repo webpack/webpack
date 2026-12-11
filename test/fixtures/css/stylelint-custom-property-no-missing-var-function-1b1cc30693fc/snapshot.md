@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-animation-timeline: --foo;
+  animation-timeline: --foo;
 }
 ```
 

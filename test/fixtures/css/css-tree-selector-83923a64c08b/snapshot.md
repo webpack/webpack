@@ -22,7 +22,7 @@ Stylesheet[0,18]
 
 ```
 a > b {
-color: red;
+  color: red;
 }
 ```
 

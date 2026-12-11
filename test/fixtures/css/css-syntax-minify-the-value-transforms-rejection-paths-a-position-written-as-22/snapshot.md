@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-background-position: 50%left;
+  background-position: 50%left;
 }
 ```
 

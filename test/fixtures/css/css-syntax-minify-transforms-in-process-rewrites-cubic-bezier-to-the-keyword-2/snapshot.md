@@ -25,7 +25,7 @@ Stylesheet[0,56]
 
 ```
 a {
-transition-timing-function: cubic-bezier(.25,.1,.25,1);
+  transition-timing-function: cubic-bezier(.25,.1,.25,1);
 }
 ```
 

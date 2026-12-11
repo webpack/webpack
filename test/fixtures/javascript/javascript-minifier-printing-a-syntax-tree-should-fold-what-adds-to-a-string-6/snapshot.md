@@ -35,7 +35,7 @@ Program[0,47] sourceType="module"
 ```
 const A = Array;
 A.prototype.join = () => "x";
-a = [ 1 ] + "";
+a = [1] + "";
 ```
 
 ## prints {"mode":"minify"}: code

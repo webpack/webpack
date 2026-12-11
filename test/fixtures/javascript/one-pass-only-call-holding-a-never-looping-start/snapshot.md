@@ -30,10 +30,12 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-for (var start = 5; 0; ) ;
-console.log(start);
-})();
+(
+  function() {
+    for (var start = 5; 0;) ;
+    console.log(start);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

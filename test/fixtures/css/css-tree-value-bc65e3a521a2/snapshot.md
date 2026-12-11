@@ -23,7 +23,7 @@ Stylesheet[0,22]
 
 ```
 a {
-p: expression(a = 5);
+  p: expression(a = 5);
 }
 ```
 

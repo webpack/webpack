@@ -41,8 +41,8 @@ Program[0,78] sourceType="module"
 
 ```
 export const h = (e, t) => {
-const y = t?.get("type");
-y && (o = o.push(1));
+  const y = t?.get("type");
+  y && (o = o.push(1));
 };
 ```
 

@@ -29,8 +29,8 @@ Program[0,31] sourceType="module"
 
 ```
 function f(o, p) {
-var x = p;
-o.f(x);
+  var x = p;
+  o.f(x);
 }
 ```
 

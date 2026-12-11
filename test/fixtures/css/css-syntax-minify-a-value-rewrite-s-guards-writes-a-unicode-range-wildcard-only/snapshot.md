@@ -35,7 +35,7 @@ Stylesheet[0,61]
 
 ```
 @font-face {
-unicode-range: U+00??,U+??,U+1000-ff,U+0-f,U+10-1f;
+  unicode-range: U+00??,U+??,U+1000-ff,U+0-f,U+10-1f;
 }
 ```
 

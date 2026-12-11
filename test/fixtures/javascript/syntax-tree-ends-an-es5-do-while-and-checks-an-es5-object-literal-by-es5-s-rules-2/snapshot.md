@@ -20,7 +20,7 @@ Program[0,18] sourceType="module"
 
 ```
 do {
-x;
+  x;
 } while (y);
 z;
 ```

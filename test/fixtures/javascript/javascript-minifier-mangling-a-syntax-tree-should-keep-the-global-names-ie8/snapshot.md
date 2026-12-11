@@ -41,12 +41,12 @@ Program[0,119] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ undefined, Infinity, o.default, "\v" ];
+x = [undefined, Infinity, o.default, "\v"];
 if (a) do {
-b();
+  b();
 } while (c); else d();
 async function f(x) {
-return !await x;
+  return !await x;
 }
 ```
 

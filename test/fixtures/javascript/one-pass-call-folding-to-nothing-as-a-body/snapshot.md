@@ -27,10 +27,10 @@ Program[0,143] sourceType="module"
 
 ```
 function f(a) {
-function k() {
-return a;
-}
-for (;;) k();
+  function k() {
+    return a;
+  }
+  for (;;) k();
 }
 ```
 

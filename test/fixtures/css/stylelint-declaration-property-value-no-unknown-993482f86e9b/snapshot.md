@@ -32,12 +32,12 @@ Stylesheet[0,121]
 
 ```
 @property --foo {
-syntax: "<color> | <length>";
-inherits: false;
-initial-value: red;
+  syntax: "<color> | <length>";
+  inherits: false;
+  initial-value: red;
 }a {
---foo: 1px;
-top: var(--foo);
+  --foo: 1px;
+  top: var(--foo);
 }
 ```
 

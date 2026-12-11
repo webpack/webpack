@@ -61,13 +61,13 @@ Program[0,142] sourceType="module"
 ```
 const key = "FOO", p = "__proto__", c = "constructor", n = 12;
 class X {
-[key]=1;
-static get [key]() {
-return 2;
+  [key]=1;
+  static get [key]() {
+    return 2;
+  }
+  [c]() {}
 }
-[c]() {}
-}
-console.log(new X, {[key]: 1, [p]: 2, [n]: 3});
+console.log(new X, { [key]: 1, [p]: 2, [n]: 3 });
 ```
 
 ## prints {"mode":"minify"}: code

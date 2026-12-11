@@ -20,7 +20,7 @@ Stylesheet[0,37]
 
 ```
 a {
-top: env(titlebar-area-height);
+  top: env(titlebar-area-height);
 }
 ```
 

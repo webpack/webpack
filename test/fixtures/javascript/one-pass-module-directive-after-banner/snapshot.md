@@ -36,7 +36,7 @@ Program[0,206] sourceType="module"
 "use strict";
 "use strict";
 function read(value) {
-return value + 1;
+  return value + 1;
 }
 console.log(read(1));
 ```

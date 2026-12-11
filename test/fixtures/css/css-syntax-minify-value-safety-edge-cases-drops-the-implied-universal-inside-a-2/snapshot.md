@@ -27,7 +27,7 @@ Stylesheet[0,18]
 
 ```
 a:is(*.g,*.h) {
-b: c;
+  b: c;
 }
 ```
 

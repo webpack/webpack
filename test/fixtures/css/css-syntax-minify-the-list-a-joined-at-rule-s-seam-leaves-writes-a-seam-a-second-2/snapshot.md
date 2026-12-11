@@ -33,11 +33,11 @@ Stylesheet[0,80]
 
 ```
 @layer u {
-@starting-style {
-.modal-toggle:checked+.modal,.modal:target {
-opacity: 0;
-}
-}
+  @starting-style {
+    .modal-toggle:checked+.modal,.modal:target {
+      opacity: 0;
+    }
+  }
 }
 ```
 

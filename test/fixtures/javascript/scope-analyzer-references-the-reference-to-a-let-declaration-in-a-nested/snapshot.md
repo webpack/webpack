@@ -28,10 +28,10 @@ Program[0,100] sourceType="module"
 
 ```
 function foo() {
-let a = 0;
-function bar() {
-let b = a;
-}
+  let a = 0;
+  function bar() {
+    let b = a;
+  }
 }
 ```
 

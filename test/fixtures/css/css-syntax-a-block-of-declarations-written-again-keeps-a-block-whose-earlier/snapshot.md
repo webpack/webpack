@@ -32,11 +32,11 @@ Stylesheet[0,61]
 
 ```
 .b {
-display: none;
+  display: none;
 }.a::-ms-clear {
-display: none;
+  display: none;
 }.c {
-display: none;
+  display: none;
 }
 ```
 

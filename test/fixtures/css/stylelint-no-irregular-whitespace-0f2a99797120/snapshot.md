@@ -23,6 +23,5 @@ Stylesheet[15,72]
 ## prints {"mode":"beautify"}: code
 
 ```
- @media   only screen {
-}
+ @media   only screen {}
 ```

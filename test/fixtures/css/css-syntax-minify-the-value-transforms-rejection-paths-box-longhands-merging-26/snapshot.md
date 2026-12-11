@@ -20,8 +20,8 @@ Stylesheet[0,40]
 
 ```
 a {
-transition: .2s;
-transition-duration: 0s;
+  transition: .2s;
+  transition-duration: 0s;
 }
 ```
 

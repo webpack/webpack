@@ -25,9 +25,9 @@ Stylesheet[0,27]
 
 ```
 a {
-top: 0;
+  top: 0;
 }b:hover(odd) {
-top: 0;
+  top: 0;
 }
 ```
 

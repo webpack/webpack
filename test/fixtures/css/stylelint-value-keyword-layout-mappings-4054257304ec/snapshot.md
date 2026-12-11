@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-clear: inline-end;
+  clear: inline-end;
 }
 ```
 

@@ -79,11 +79,13 @@ Program[0,141] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {f() {
-console.log(this === o);
-}};
+var o = {
+  f() {
+    console.log(this === o);
+  }
+};
 function f() {
-console.log("f");
+  console.log("f");
 }
 (0 || 1 && f)();
 (1 ? 0 ? o : f : o)();

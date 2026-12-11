@@ -217,80 +217,80 @@ Stylesheet[147,1108]
 
 ```
 .a {
-width: 1px;
-.x {
-color: red;
-}
+  width: 1px;
+  .x {
+    color: red;
+  }
 }.mid {
-color: teal;
+  color: teal;
 }.a {
-height: 2px;
-.x {
-color: red;
-}
+  height: 2px;
+  .x {
+    color: red;
+  }
 }.p {
-color: blue;
+  color: blue;
 }.q {
-.r {
-color: blue;
-}
-.s {
-color: green;
-}
+  .r {
+    color: blue;
+  }
+  .s {
+    color: green;
+  }
 }.t {
-.u {
-color: navy;
-}
+  .u {
+    color: navy;
+  }
 }.t {
---c: 1;
-color: navy;
-.u {
-color: navy;
-}
+  --c: 1;
+  color: navy;
+  .u {
+    color: navy;
+  }
 }.v {
-.w {
-top: 0;
-}
-top: 0;
-.w {
-top: 0;
-}
+  .w {
+    top: 0;
+  }
+  top: 0;
+  .w {
+    top: 0;
+  }
 }.y {
---c: 1;
-color: olive;
+  --c: 1;
+  color: olive;
 }.z {
-top: 1px;
+  top: 1px;
 }.y {
---c: 1;
-.y {
-color: olive;
-}
-color: olive;
+  --c: 1;
+  .y {
+    color: olive;
+  }
+  color: olive;
 }.y {
-.y {
-color: olive;
-}
---c: 1;
-color: olive;
+  .y {
+    color: olive;
+  }
+  --c: 1;
+  color: olive;
 }.k .l {
-left: 0;
+  left: 0;
 }@media print {
-.k .l {
-left: 0;
-}
+  .k .l {
+    left: 0;
+  }
 }.l .m {
-left: 0;
+  left: 0;
 }@media print {
-.k .l {
-left: 0;
-}
+  .k .l {
+    left: 0;
+  }
 }.e {
-f: (1) [2], {
-g: h;
-}
-.i {
-top: 0;
-}
+  f: (1) [2], {
+    g: h;
+  }
+  .i {
+    top: 0;
+  }
 }
 ```
 

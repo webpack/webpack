@@ -25,9 +25,9 @@ Stylesheet[0,52]
 
 ```
 @supports selector(:nth-child(+2n+01)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

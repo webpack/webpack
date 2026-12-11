@@ -28,13 +28,13 @@ Stylesheet[0,28]
 
 ```
 a {
-top: 0;
-.b {
-top: 0;
-.c {
-top: 0;
-}
-}
+  top: 0;
+  .b {
+    top: 0;
+    .c {
+      top: 0;
+    }
+  }
 }
 ```
 

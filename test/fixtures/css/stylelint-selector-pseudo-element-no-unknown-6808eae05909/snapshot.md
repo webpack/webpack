@@ -19,6 +19,5 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::grammar-error {
-}
+a::grammar-error {}
 ```

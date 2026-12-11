@@ -22,7 +22,7 @@ Program[0,15] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-void ({a} = g());
+void ({ a } = g());
 ```
 
 ## prints {"mode":"minify"}: code

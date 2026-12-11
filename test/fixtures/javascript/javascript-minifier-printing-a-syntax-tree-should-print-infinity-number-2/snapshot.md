@@ -57,14 +57,14 @@ Program[0,139] sourceType="module"
 
 ```
 try {
-Infinity();
+  Infinity();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 try {
-new Infinity;
+  new Infinity;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 console.log(Infinity.toString(), typeof Infinity);
 ```

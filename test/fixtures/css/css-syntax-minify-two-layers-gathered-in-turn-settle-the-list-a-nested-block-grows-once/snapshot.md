@@ -26,53 +26,41 @@ Stylesheet[0,943]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 1193, sha256 dfc52af29c76f245
+length 1655, sha256 741ac46c7d67a93c
 @layer a {
-@media print {
-.a10 {
-color: red;
-}
-}
+  @media print {
+    .a10 {
+      color: red;
+    }
+  }
 }@layer b {
-@media print {
-@supports (display:grid) {
-.b10 {
-color: red;
-}
-}
-}
+  @media print {
+    @supports (display:grid) {
+      .b10 {
+        color: red;
+      }
+    }
+  }
 }@layer a {
-@media print {
-.a9 {
-color: red;
-}
-}
-}@layer b {
-@media prin
+  @media p
 …
-color: red;
-}
-}
-}@layer b {
-@media screen {
-.d4 {
-color: red;
-}
-}
+ red;
+    }
+  }
 }@layer a {
-@media print {
-.c1,.c2 {
-color: blue;
-}
-}
+  @media print {
+    .c1,.c2 {
+      color: blue;
+    }
+  }
 }@layer b {
-@media screen {
-@supports (display:grid) {
-.d1 {
-color: red;
-}
-}
-}
+  @media screen {
+    @supports (display:grid) {
+      .d1 {
+        color: red;
+      }
+    }
+  }
 }
 ```
 

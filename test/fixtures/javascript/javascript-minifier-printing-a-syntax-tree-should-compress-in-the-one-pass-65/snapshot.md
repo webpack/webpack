@@ -49,16 +49,16 @@ Program[0,141] sourceType="module"
 
 ```
 function f() {
-var m = function() {};
-h(m);
+  var m = function() {};
+  h(m);
 }
 function i() {
-function k() {}
-h(k);
+  function k() {}
+  h(k);
 }
 function j() {
-var n = function() {};
-for (;;) h(n);
+  var n = function() {};
+  for (;;) h(n);
 }
 ```
 

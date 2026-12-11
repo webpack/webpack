@@ -43,12 +43,12 @@ Program[0,80] sourceType="module"
 
 ```
 function f() {
-var a = "x" in o;
-for (;;a++) use(a);
+  var a = "x" in o;
+  for (;;a++) use(a);
 }
 function h() {
-a = "x" in o;
-for (;;) use();
+  a = "x" in o;
+  for (;;) use();
 }
 ```
 

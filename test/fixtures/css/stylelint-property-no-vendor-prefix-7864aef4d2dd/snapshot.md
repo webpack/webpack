@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
--moz-columns: 2;
+  -moz-columns: 2;
 }
 ```
 

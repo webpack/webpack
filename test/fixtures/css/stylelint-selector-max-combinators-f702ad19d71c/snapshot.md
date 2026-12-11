@@ -27,7 +27,6 @@ Stylesheet[0,24]
 
 ```
 foo, bar {
-& > quux {
-}
+  & > quux {}
 }
 ```

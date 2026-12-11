@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 @atrule {
-a: 1;
+  a: 1;
 }
 ```
 

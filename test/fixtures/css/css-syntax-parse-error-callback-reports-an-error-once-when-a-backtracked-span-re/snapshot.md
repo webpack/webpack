@@ -28,8 +28,7 @@ warning[7,8]:newline-in-string
 
 ```
 .x {
-a:"q
- {
-}
+  a:"q
+ {}
 }
 ```

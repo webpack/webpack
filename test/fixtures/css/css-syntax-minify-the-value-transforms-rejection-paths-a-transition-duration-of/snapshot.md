@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 a {
--webkit-transition: visibility 0s;
+  -webkit-transition: visibility 0s;
 }
 ```
 

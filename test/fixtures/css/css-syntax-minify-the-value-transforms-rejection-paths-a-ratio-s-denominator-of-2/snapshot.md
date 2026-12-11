@@ -22,7 +22,7 @@ Stylesheet[0,21]
 
 ```
 a {
-aspect-ratio: 2 / 1;
+  aspect-ratio: 2 / 1;
 }
 ```
 

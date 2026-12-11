@@ -21,6 +21,5 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-[frame="hsides" i] {
-}
+[frame="hsides" i] {}
 ```

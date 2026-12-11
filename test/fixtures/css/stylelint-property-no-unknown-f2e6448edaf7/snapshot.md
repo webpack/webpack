@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
--webkit-overflow-scrolling: auto;
+  -webkit-overflow-scrolling: auto;
 }
 ```
 

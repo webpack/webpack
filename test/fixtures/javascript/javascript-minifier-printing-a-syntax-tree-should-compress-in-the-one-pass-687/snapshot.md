@@ -31,7 +31,7 @@ Program[0,40] sourceType="module"
 
 ```
 Array.prototype.concat = f;
-x = [ 1 ].concat(2);
+x = [1].concat(2);
 ```
 
 ## prints {"mode":"minify"}: code

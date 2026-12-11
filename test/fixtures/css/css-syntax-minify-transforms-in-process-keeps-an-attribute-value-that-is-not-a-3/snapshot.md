@@ -22,7 +22,7 @@ Stylesheet[0,17]
 
 ```
 a[href="1x"] {
-b: c;
+  b: c;
 }
 ```
 

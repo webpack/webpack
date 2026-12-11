@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 a {
-width: calc();
+  width: calc();
 }
 ```
 

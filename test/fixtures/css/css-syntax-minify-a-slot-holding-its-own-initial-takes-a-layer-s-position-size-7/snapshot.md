@@ -20,7 +20,7 @@ Stylesheet[0,28]
 
 ```
 a {
-background: red border-box;
+  background: red border-box;
 }
 ```
 

@@ -28,7 +28,7 @@ Document[0,175]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 9"><g id="g132"><rect x="0" y="0" width="22" height="9" /><text x="1" y="8">132</text></g></svg>
+<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 22 9"><g id="g132"><rect x="0" y="0" width="22" height="9"/><text x="1" y="8">132</text></g></svg>
 ```
 
 ## prints {"mode":"minify"}: code

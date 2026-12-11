@@ -31,54 +31,44 @@ warning[70710,70711]:missing-qualified-rule-block warning[70721,70722]:missing-q
 ## prints {"mode":"beautify"}: code
 
 ```
-length 86751, sha256 b1cd611e0f0f3726
+length 110778, sha256 de71f68117718e0e
 @layer x {
-.p {
-@-webkit-keyframes k {
-}
-}
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-color: red;
-margin: 4px;
-}
-.c4>d4 {
-colo
+  .p {
+    @-webkit-keyframes k {}
+  }
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+    margin: 2px;
+  }
+  .c2>d2 {
+    color: red;
+    margin: 3px;
+  }
+  .c3>
 …
-color: red;
-margin: 1997px;
-}
-.c1997>d1997 {
-color: red;
-margin: 1998px;
-}
-.c1998>d1998 {
-color: red;
-margin: 1999px;
-}
-.c1999>d1999 {
-color: red;
-margin: 2000px;
-}
-b,;
-a,b {
-c: 1;
-}
-b,;
-b {
-c: 1;
-}
+: red;
+    margin: 1998px;
+  }
+  .c1998>d1998 {
+    color: red;
+    margin: 1999px;
+  }
+  .c1999>d1999 {
+    color: red;
+    margin: 2000px;
+  }
+  b,;
+  a,b {
+    c: 1;
+  }
+  b,;
+  b {
+    c: 1;
+  }
 }
 ```
 

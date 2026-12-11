@@ -25,7 +25,7 @@ Stylesheet[0,34]
 
 ```
 a {
-color: if(media(all): red;);
+  color: if(media(all): red;);
 }
 ```
 

@@ -54,11 +54,11 @@ Program[0,119] sourceType="module"
 
 ```
 function f(a) {
-return [ ...h(a) ];
+  return [...h(a)];
 }
 function* h(a) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : g();
-yield a + b;
+  var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : g();
+  yield a + b;
 }
 ```
 

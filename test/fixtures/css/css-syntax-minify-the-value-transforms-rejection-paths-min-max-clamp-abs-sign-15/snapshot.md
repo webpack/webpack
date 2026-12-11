@@ -23,7 +23,7 @@ Stylesheet[0,21]
 
 ```
 a {
-x: min(3px,2px,1px);
+  x: min(3px,2px,1px);
 }
 ```
 

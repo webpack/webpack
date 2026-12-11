@@ -31,7 +31,7 @@ warning[5,6]:invalid-escape
 ```
 a[x=y/**/\
 ] {
-color: red;
+  color: red;
 }
 ```
 

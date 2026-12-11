@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 a:nth-child(2n+4) {
-b: c;
+  b: c;
 }
 ```
 

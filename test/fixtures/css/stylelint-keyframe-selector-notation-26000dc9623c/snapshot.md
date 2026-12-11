@@ -29,8 +29,7 @@ Stylesheet[0,227]
 
 ```
 @keyframes foo {
-from, from, from {
-}
+  from, from, from {}
 }
 ```
 

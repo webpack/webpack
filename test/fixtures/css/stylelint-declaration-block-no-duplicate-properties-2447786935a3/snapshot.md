@@ -21,8 +21,8 @@ Stylesheet[0,54]
 
 ```
 p {
-width: 100% !important;
-width: -moz-fit-content;
+  width: 100% !important;
+  width: -moz-fit-content;
 }
 ```
 

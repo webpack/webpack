@@ -26,7 +26,7 @@ Stylesheet[0,60]
 
 ```
 a {
-background: -WEBKIT-radial-gradient(red, green, blue);
+  background: -WEBKIT-radial-gradient(red, green, blue);
 }
 ```
 

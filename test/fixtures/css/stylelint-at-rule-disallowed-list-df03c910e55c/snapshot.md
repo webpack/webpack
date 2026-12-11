@@ -28,12 +28,12 @@ Stylesheet[0,99]
 
 ```
 @-WEBKIT-KEYFRAMES name {
-from {
-top: 10px;
-}
-to {
-top: 20px;
-}
+  from {
+    top: 10px;
+  }
+  to {
+    top: 20px;
+  }
 }
 ```
 

@@ -24,9 +24,8 @@ Stylesheet[0,29]
 
 ```
 .foo {
-color: pink;
-}.bar {
-}
+  color: pink;
+}.bar {}
 ```
 
 ## prints {"mode":"minify"}: code

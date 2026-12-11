@@ -23,7 +23,11 @@ Document[0,203]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
-    <path d="M32 4a4 4 0 0 0-4-4H8a4 4 0 0 1-4 4v28a4 4 0 0 1 4 4h20a4 4 0 0 0 4-4V4z" fill="#888" transform="matrix(1 0 0 -1 0 36)"/>
+    <path
+  d="M32 4a4 4 0 0 0-4-4H8a4 4 0 0 1-4 4v28a4 4 0 0 1 4 4h20a4 4 0 0 0 4-4V4z"
+  fill="#888"
+  transform="matrix(1 0 0 -1 0 36)"
+/>
 </svg>
 ```
 
@@ -31,4 +35,12 @@ Document[0,203]
 
 ```
 <svg viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg"><path d="M32 4a4 4 0 00-4-4h-20a4 4 0 01-4 4v28a4 4 0 014 4h20a4 4 0 004-4" fill="#888" transform="matrix(1 0 0 -1 0 36)"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36">
+    <path d="M32 4a4 4 0 0 0-4-4H8a4 4 0 0 1-4 4v28a4 4 0 0 1 4 4h20a4 4 0 0 0 4-4V4z" fill="#888" transform="matrix(1 0 0 -1 0 36)"/>
+</svg>
 ```

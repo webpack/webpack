@@ -405,111 +405,105 @@ Stylesheet[0,1083]
 ## prints {"mode":"beautify"}: code
 
 ```
-@unknown;@unknown x y;@unknown "blah";@unknown \"blah\";@unknown;@unknown x y;@unknown;@unknown x y;@unknown {
-}@\unknown {
-}@unknown a b {
-}@unknown {
-p: v;
+@unknown;@unknown x y;@unknown "blah";@unknown \"blah\";@unknown;@unknown x y;@unknown;@unknown x y;@unknown {}@\unknown {}@unknown a b {}@unknown {
+  p: v;
 }@unknown x y {
-p: v;
+  p: v;
 }@unknown x, y x(1) {
-p: v;
+  p: v;
 }@unknown x, y x(1+2) {
-p: v;
+  p: v;
 }@unknown {
-p: v;
+  p: v;
 }@unknown x y {
-p: v;
+  p: v;
 }@unknown x,y x(1+ 2) {
-p: v;
+  p: v;
 }@unknown {
-p: v;
+  p: v;
 }@unknown x y {
-p: v;
+  p: v;
 }@unknown x , y x(1 + 2) {
-p: v;
+  p: v;
 }@unknown {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown x y {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown x, y f(1) {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown x, y f(1+2) {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown {
-.a {
-p: v;
-}
-.b {
-p: v;
-}
+  .a {
+    p: v;
+  }
+  .b {
+    p: v;
+  }
 }@unknown {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown x y {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown x,y f(1+ 2) {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown x y {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown x , y f(1) {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown x , y f(1 2) {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }@unknown {
---> {
-}
-<!-- {
-}
+  --> {}
+  <!-- {}
 }@unknown {
-@unknown {
-s {
-p: v;
-}
-}
+  @unknown {
+    s {
+      p: v;
+    }
+  }
 }@unknown {
-@unknown {
-s {
-p: v;
-}
-}
-color: red;
+  @unknown {
+    s {
+      p: v;
+    }
+  }
+  color: red;
 }.foo {
-@unknown {
-s {
-p: v;
-}
-}
-color: red;
+  @unknown {
+    s {
+      p: v;
+    }
+  }
+  color: red;
 }@unknown x (a , b);@unknown x (a , b) {
-foo: bar;
+  foo: bar;
 }@unknown x(a, b) {
-foo: bar;
-}@unknown x (a + b);@unknown x (a - b);@unknown x (a * b);@unknown x (a / b);@unknown {
-}
+  foo: bar;
+}@unknown x (a + b);@unknown x (a - b);@unknown x (a * b);@unknown x (a / b);@unknown {}
 ```
 
 ## prints {"mode":"minify"}: code

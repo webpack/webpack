@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a {
-x: paint(w,#ffffff);
+  x: paint(w,#ffffff);
 }
 ```
 

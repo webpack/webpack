@@ -23,9 +23,9 @@ Stylesheet[0,34]
 
 ```
 .a {
-color: red;
-grid-area: a\;b;
-top: 0;
+  color: red;
+  grid-area: a\;b;
+  top: 0;
 }
 ```
 

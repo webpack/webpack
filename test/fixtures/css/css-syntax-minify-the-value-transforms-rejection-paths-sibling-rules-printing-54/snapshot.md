@@ -34,13 +34,13 @@ Stylesheet[0,46]
 
 ```
 @supports (a:b) {
-i {
-t: 0;
-}
+  i {
+    t: 0;
+  }
 }@supports (a:b) {
-j {
-t: 0;
-}
+  j {
+    t: 0;
+  }
 }
 ```
 

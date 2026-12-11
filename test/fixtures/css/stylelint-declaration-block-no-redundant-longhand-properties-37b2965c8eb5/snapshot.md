@@ -25,8 +25,8 @@ Stylesheet[0,82]
 
 ```
 div {
-contain-intrinsic-height: auto 200px;
-contain-intrinsic-width: auto 300px;
+  contain-intrinsic-height: auto 200px;
+  contain-intrinsic-width: auto 300px;
 }
 ```
 

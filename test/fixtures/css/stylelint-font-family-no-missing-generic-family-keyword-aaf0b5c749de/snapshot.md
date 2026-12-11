@@ -25,7 +25,7 @@ Stylesheet[0,31]
 
 ```
 a {
-font: math / normal math;
+  font: math / normal math;
 }
 ```
 

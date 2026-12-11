@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
-counter-reset: counter-name;
+  counter-reset: counter-name;
 }
 ```
 

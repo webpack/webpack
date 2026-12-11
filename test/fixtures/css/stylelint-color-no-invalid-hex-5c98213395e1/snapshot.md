@@ -25,7 +25,7 @@ Stylesheet[0,56]
 
 ```
 a {
-background-image: svg-load('x.svg', fill=url(#a));
+  background-image: svg-load('x.svg', fill=url(#a));
 }
 ```
 

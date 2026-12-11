@@ -22,7 +22,7 @@ Stylesheet[0,32]
 
 ```
 a {
-content: attr(data-foo) );
+  content: attr(data-foo) );
 }
 ```
 

@@ -29,9 +29,9 @@ Stylesheet[0,46]
 
 ```
 @supports selector(a:has(> b)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

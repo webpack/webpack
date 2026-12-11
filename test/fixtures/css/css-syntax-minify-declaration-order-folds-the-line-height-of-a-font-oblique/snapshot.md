@@ -28,8 +28,8 @@ Stylesheet[0,48]
 
 ```
 a {
-font: oblique 10deg 12px/1 serif;
-line-height: 2;
+  font: oblique 10deg 12px/1 serif;
+  line-height: 2;
 }
 ```
 

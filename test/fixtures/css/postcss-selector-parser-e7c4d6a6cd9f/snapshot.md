@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 [@{attr}] {
-color: red;
+  color: red;
 }
 ```
 

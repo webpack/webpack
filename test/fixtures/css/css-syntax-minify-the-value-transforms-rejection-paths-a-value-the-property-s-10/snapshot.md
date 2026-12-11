@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-padding-inline: 1rem 1rem;
+  padding-inline: 1rem 1rem;
 }
 ```
 

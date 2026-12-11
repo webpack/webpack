@@ -25,7 +25,7 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(a, async (x, y) => await ([ x, y ]), b);
+f(a, async (x, y) => await ([x, y]), b);
 ```
 
 ## prints {"mode":"minify"}: code

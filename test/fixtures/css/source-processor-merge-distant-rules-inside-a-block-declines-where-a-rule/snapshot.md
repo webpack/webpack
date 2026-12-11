@@ -32,15 +32,15 @@ Stylesheet[0,76]
 
 ```
 @media screen {
-.aaaaaaaa {
-color: red;
-}
-.bbbbbbbb {
-color: blue;
-}
-.cccccccc {
-color: red;
-}
+  .aaaaaaaa {
+    color: red;
+  }
+  .bbbbbbbb {
+    color: blue;
+  }
+  .cccccccc {
+    color: red;
+  }
 }
 ```
 

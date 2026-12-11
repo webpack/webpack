@@ -39,15 +39,15 @@ Stylesheet[0,162]
 
 ```
 @mixin --qux-baz(@contents) {
-@supports (overflow-anchor: auto) {
-@contents;
-}
+  @supports (overflow-anchor: auto) {
+    @contents;
+  }
 }body {
-@apply --qux-baz {
-@font-face {
-ascent-override: foo;
-}
-}
+  @apply --qux-baz {
+    @font-face {
+      ascent-override: foo;
+    }
+  }
 }
 ```
 

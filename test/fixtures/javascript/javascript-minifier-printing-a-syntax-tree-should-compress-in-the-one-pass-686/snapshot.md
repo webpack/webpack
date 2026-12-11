@@ -45,7 +45,7 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ [ 1 ].concat(y, ...[ 2, 3 ]), [ 1 ].concat(y, ...[], z), [ 1 ].concat(...[ 2 ], y) ];
+x = [[1].concat(y, ...[2, 3]), [1].concat(y, ...[], z), [1].concat(...[2], y)];
 ```
 
 ## prints {"mode":"minify"}: code

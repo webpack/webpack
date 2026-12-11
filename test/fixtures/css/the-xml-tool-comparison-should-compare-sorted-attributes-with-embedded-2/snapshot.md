@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 path {
-fill: red;
+  fill: red;
 }
 ```
 

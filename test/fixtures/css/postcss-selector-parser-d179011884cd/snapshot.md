@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 [href\^] {
-color: red;
+  color: red;
 }
 ```
 

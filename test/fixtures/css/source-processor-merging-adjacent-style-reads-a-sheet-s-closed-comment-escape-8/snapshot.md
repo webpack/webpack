@@ -21,9 +21,8 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[x] {
-}c {
-color: #00f;
+a[x] {}c {
+  color: #00f;
 }
 ```
 

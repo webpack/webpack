@@ -31,6 +31,5 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-.cd .de, .cd .ef > b {
-}
+.cd .de, .cd .ef > b {}
 ```

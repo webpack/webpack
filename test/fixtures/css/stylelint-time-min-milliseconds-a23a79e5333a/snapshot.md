@@ -19,7 +19,7 @@ Stylesheet[0,41]
 
 ```
 a {
--webkit-transition-duration: 0.15s;
+  -webkit-transition-duration: 0.15s;
 }
 ```
 

@@ -35,7 +35,7 @@ Stylesheet[0,32]
 
 ```
 :is(.a > .b, .c ~ .d) {
-color: red;
+  color: red;
 }
 ```
 

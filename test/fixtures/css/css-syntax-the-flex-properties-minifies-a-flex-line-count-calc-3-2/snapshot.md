@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 a {
-flex-line-count: calc(3/2);
+  flex-line-count: calc(3/2);
 }
 ```
 

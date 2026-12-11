@@ -28,8 +28,7 @@ Stylesheet[0,41]
 
 ```
 @keyframes a {
-entry 0%, exit 48.59% {
-}
+  entry 0%, exit 48.59% {}
 }
 ```
 

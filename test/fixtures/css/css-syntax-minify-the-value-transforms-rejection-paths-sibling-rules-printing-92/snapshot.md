@@ -22,9 +22,9 @@ Stylesheet[0,41]
 
 ```
 a {
-background: red;
+  background: red;
 }a {
-background-image: none;
+  background-image: none;
 }
 ```
 

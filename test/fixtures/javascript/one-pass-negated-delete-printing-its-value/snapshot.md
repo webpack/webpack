@@ -40,8 +40,8 @@ Program[0,96] sourceType="module"
 
 ```
 function run(a) {
-if (delete (a += 1)) ; else console.log("never");
-console.log(a);
+  if (delete (a += 1)) ; else console.log("never");
+  console.log(a);
 }
 run(1);
 ```

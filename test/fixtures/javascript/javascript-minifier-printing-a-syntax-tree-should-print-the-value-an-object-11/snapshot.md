@@ -29,7 +29,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f(x, g) {
-return [ {["k" + 1]: 3}.k1 ];
+  return [{ ["k" + 1]: 3 }.k1];
 }
 ```
 

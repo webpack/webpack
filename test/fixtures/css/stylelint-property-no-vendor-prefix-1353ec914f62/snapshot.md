@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
--webkit-border-radius: 10px;
+  -webkit-border-radius: 10px;
 }
 ```
 

@@ -26,9 +26,9 @@ Stylesheet[0,72]
 
 ```
 @property --foo {
-syntax: "<color> | <length>";
+  syntax: "<color> | <length>";
 }a {
-top: var(--foo);
+  top: var(--foo);
 }
 ```
 

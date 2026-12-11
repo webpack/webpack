@@ -28,9 +28,9 @@ Program[0,23] sourceType="module"
 
 ```
 f = x => {
-a();
-return b;
-g();
+  a();
+  return b;
+  g();
 };
 ```
 

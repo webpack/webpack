@@ -24,10 +24,10 @@ Program[0,85] sourceType="module"
 
 ```
 async function fn() {
-{
-await using i = 42;
-i;
-}
+  {
+    await using i = 42;
+    i;
+  }
 }
 ```
 

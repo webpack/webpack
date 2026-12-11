@@ -18,6 +18,6 @@ Stylesheet[0,16]
 
 ```
 a {
-display: ;
+  display: ;
 }
 ```

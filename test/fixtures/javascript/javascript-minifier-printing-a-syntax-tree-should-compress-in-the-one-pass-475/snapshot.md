@@ -122,61 +122,61 @@ Program[0,285] sourceType="module"
 
 ```
 l: for (;;) {
-if (b) {
-x();
-continue l;
-}
-y();
-}
-for (;;) {
-if (b) {
-x();
-continue;
-}
-y();
+  if (b) {
+    x();
+    continue l;
+  }
+  y();
 }
 for (;;) {
-if (b) {
-if (c) x();
-continue;
-}
-y();
-}
-for (;;) {
-if (b) {
-x();
-continue;
-}
-function q() {}
-q();
+  if (b) {
+    x();
+    continue;
+  }
+  y();
 }
 for (;;) {
-if (b) {
-x();
-continue;
+  if (b) {
+    if (c) x();
+    continue;
+  }
+  y();
 }
-y();
-y();
+for (;;) {
+  if (b) {
+    x();
+    continue;
+  }
+  function q() {}
+  q();
+}
+for (;;) {
+  if (b) {
+    x();
+    continue;
+  }
+  y();
+  y();
 }
 function f() {
-if (1) {
-x();
-return;
-}
-y();
+  if (1) {
+    x();
+    return;
+  }
+  y();
 }
 function g(a) {
-if (a) {
-x();
-return 1;
-}
-y();
+  if (a) {
+    x();
+    return 1;
+  }
+  y();
 }
 for (;;) {
-if (b) {
-continue;
-}
-y();
+  if (b) {
+    continue;
+  }
+  y();
 }
 ```
 

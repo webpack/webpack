@@ -22,8 +22,8 @@ Stylesheet[0,31]
 
 ```
 a {
-width: var(--a);
-size: var(--b);
+  width: var(--a);
+  size: var(--b);
 }
 ```
 

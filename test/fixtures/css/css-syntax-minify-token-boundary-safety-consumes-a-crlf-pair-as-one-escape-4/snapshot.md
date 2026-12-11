@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 .\41	bc {
-color: red;
+  color: red;
 }
 ```
 

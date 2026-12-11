@@ -32,7 +32,7 @@ Stylesheet[0,38]
 
 ```
 a {
-color: rgb(from lab(50 20 30) r g b);
+  color: rgb(from lab(50 20 30) r g b);
 }
 ```
 

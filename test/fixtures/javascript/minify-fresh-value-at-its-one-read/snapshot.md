@@ -92,32 +92,32 @@ Program[0,440] sourceType="module"
 ```
 function h() {}
 function g1() {
-var o = {};
-h();
-return o;
+  var o = {};
+  h();
+  return o;
 }
 function g2() {
-var o = [];
-for (;;) {
-return o;
-}
+  var o = [];
+  for (;;) {
+    return o;
+  }
 }
 function g3() {
-var o = [ 1 ];
-{
-h();
-}
-return o;
+  var o = [1];
+  {
+    h();
+  }
+  return o;
 }
 function g5() {
-var o = {};
-return o;
+  var o = {};
+  return o;
 }
 function g6() {
-var o = [];
-return function() {
-return o;
-};
+  var o = [];
+  return function() {
+    return o;
+  };
 }
 console.log(g1(), g2(), g3(), g5(), g6()());
 ```

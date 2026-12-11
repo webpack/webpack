@@ -32,9 +32,9 @@ Program[0,198] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({set [f](a) {}});
-({get [f]() {}});
-({get [f]() {}});
+({ set [f](a) {} });
+({ get [f]() {} });
+({ get [f]() {} });
 ```
 
 ## prints {"mode":"minify"}: code

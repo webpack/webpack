@@ -26,9 +26,9 @@ Stylesheet[0,40]
 
 ```
 @media (aspect-ratio:16/9) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

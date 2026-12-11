@@ -31,13 +31,13 @@ Stylesheet[0,47]
 
 ```
 .z {
-top: 1px;
+  top: 1px;
 }.y {
-.y {
-color: olive;
-}
---c: 1;
-color: olive;
+  .y {
+    color: olive;
+  }
+  --c: 1;
+  color: olive;
 }
 ```
 

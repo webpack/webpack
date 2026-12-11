@@ -58,28 +58,28 @@ Program[0,120] sourceType="module"
 
 ```
 for (;;) {
-if (b) {
-x();
-continue;
-}
-y();
+  if (b) {
+    x();
+    continue;
+  }
+  y();
 }
 function f(a) {
-if (a) {
-x();
-return;
-}
-y();
+  if (a) {
+    x();
+    return;
+  }
+  y();
 }
 function g(a) {
-if (a) {
-x();
-return;
-}
-if (a) {
-x();
-return;
-}
+  if (a) {
+    x();
+    return;
+  }
+  if (a) {
+    x();
+    return;
+  }
 }
 ```
 

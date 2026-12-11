@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 h1\  {
-color: red;
+  color: red;
 }
 ```
 

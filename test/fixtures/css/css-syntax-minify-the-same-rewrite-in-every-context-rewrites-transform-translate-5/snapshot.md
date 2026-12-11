@@ -28,9 +28,9 @@ Stylesheet[0,59]
 
 ```
 @supports (display:grid) {
-.a {
-transform: translate(1px,-2vw);
-}
+  .a {
+    transform: translate(1px,-2vw);
+  }
 }
 ```
 

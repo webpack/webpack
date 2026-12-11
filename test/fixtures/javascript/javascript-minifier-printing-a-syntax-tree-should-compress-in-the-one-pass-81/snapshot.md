@@ -31,10 +31,10 @@ Program[0,58] sourceType="module"
 
 ```
 export function h(e) {
-function M() {
-return 1 / 3;
-}
-return e / M();
+  function M() {
+    return 1 / 3;
+  }
+  return e / M();
 }
 ```
 

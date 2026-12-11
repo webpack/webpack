@@ -22,7 +22,7 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({* foo(x, y, z) {}});
+({ * foo(x, y, z) {} });
 ```
 
 ## prints {"mode":"minify"}: code

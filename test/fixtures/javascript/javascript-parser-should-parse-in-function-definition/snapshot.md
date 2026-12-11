@@ -44,13 +44,15 @@ Program[0,227] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(abc, cde, fgh) {
-abc("test");
-cde.abc("test");
-cde.ddd.abc("test");
-fgh;
-fgh.sub;
-})();
+(
+  function(abc, cde, fgh) {
+    abc("test");
+    cde.abc("test");
+    cde.ddd.abc("test");
+    fgh;
+    fgh.sub;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

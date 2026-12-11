@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 #\#test {
-color: red;
+  color: red;
 }
 ```
 

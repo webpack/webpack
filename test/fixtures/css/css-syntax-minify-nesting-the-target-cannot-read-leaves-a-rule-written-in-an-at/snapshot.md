@@ -23,10 +23,10 @@ Stylesheet[0,37]
 
 ```
 a {
-color: red;
-@media print {
-color: blue;
-}
+  color: red;
+  @media print {
+    color: blue;
+  }
 }
 ```
 

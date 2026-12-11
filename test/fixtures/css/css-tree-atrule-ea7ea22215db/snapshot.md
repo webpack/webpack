@@ -32,6 +32,5 @@ Stylesheet[0,69]
 ## prints {"mode":"beautify"}: code
 
 ```
-@container card (inline-size > 30em) and style(--responsive: true) {
-}
+@container card (inline-size > 30em) and style(--responsive: true) {}
 ```

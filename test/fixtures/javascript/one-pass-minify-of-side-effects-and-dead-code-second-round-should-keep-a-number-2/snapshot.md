@@ -35,7 +35,7 @@ Program[0,69] sourceType="module"
 
 ```
 var g = globalThis;
-g.Number = {MIN_VALUE: 1};
+g.Number = { MIN_VALUE: 1 };
 console.log(Number.MIN_VALUE);
 ```
 

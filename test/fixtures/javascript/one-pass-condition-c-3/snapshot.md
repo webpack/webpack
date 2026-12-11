@@ -87,8 +87,8 @@ Program[0,222] sourceType="module"
 ```
 var n = 0;
 function inc(s) {
-n++;
-return s;
+  n++;
+  return s;
 }
 (inc(`,`), !n) ? console.log("a", n) : console.log("b", n);
 (inc(/,/), !n) ? console.log("c", n) : console.log("d", n);

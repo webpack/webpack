@@ -24,7 +24,7 @@ Stylesheet[0,76]
 
 ```
 a {
-margin-top: calc(var(--some-variable) + var(--some-other-variable));
+  margin-top: calc(var(--some-variable) + var(--some-other-variable));
 }
 ```
 

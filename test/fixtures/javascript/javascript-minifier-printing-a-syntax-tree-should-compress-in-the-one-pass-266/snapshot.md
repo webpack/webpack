@@ -52,18 +52,22 @@ Program[0,88] sourceType="module"
 
 ```
 function f() {
-return [ x => {
-a();
-return b;
-}, x => {
-a();
-b();
-return {c: 1};
-}, x => {
-a();
-var y;
-return y;
-} ];
+  return [
+    x => {
+      a();
+      return b;
+    },
+    x => {
+      a();
+      b();
+      return { c: 1 };
+    },
+    x => {
+      a();
+      var y;
+      return y;
+    }
+  ];
 }
 ```
 

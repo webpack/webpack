@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 :host-context(,.b) {
-color: red;
+  color: red;
 }
 ```
 

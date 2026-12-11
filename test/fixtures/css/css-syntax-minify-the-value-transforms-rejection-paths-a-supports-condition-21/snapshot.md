@@ -29,9 +29,9 @@ Stylesheet[0,58]
 
 ```
 @supports (display:grid)and/**/(gap:1px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

@@ -25,8 +25,8 @@ warning[4,5]:missing-qualified-rule-block
 
 ```
 .x {
-a;
-b: c;
+  a;
+  b: c;
 }
 ```
 

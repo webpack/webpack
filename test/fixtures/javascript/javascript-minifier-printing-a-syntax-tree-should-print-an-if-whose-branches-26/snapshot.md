@@ -38,11 +38,11 @@ Program[0,52] sourceType="module"
 
 ```
 function f(c) {
-if (c) {
-({}).a(), h();
-} else {
-({}).a(), h();
-}
+  if (c) {
+    ({}).a(), h();
+  } else {
+    ({}).a(), h();
+  }
 }
 ```
 

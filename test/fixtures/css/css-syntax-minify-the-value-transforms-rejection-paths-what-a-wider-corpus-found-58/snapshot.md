@@ -49,23 +49,23 @@ Stylesheet[0,94]
 
 ```
 @media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }@media x {
-@layer y {
-.c {
-top: 1px;
-}
-}
+  @layer y {
+    .c {
+      top: 1px;
+    }
+  }
 }.b {
-top: 0;
+  top: 0;
 }@media x {
-@layer y {
-.c {
-top: 1px;
-}
-}
+  @layer y {
+    .c {
+      top: 1px;
+    }
+  }
 }
 ```
 

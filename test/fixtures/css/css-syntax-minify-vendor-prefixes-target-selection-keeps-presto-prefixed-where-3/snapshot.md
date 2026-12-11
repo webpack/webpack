@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 a {
-text-overflow: ellipsis;
+  text-overflow: ellipsis;
 }
 ```
 

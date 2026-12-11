@@ -25,7 +25,12 @@ Document[0,166]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0, 0, 20, 20">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0, 0, 20, 20"
+>
     <rect width="20" height="20" fill="rgba(255,255,255,.85)" rx="20"/>
 </svg>
 ```
@@ -34,4 +39,12 @@ Document[0,166]
 
 ```
 <svg height="20" width="20" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><rect height="20" width="20" fill="rgba(255,255,255,.85)" rx="20"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0, 0, 20, 20">
+    <rect width="20" height="20" fill="rgba(255,255,255,.85)" rx="20"/>
+</svg>
 ```

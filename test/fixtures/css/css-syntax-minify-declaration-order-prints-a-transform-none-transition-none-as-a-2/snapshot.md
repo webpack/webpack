@@ -20,8 +20,8 @@ Stylesheet[0,33]
 
 ```
 a {
-transition: none;
-transform: none;
+  transition: none;
+  transform: none;
 }
 ```
 

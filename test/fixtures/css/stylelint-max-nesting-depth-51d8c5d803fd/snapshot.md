@@ -40,17 +40,17 @@ Stylesheet[0,59]
 
 ```
 a {
-b {
-&:hover {
-&:focus {
-&:otherone {
-c {
-top: 0;
-}
-}
-}
-}
-}
+  b {
+    &:hover {
+      &:focus {
+        &:otherone {
+          c {
+            top: 0;
+          }
+        }
+      }
+    }
+  }
 }
 ```
 

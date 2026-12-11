@@ -27,6 +27,5 @@ Stylesheet[66,232]
 ## prints {"mode":"beautify"}: code
 
 ```
-:unknown, :unknown, :unknown {
-}
+:unknown, :unknown, :unknown {}
 ```

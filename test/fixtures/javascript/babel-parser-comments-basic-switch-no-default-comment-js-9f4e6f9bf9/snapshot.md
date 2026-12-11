@@ -19,8 +19,8 @@ Program[0,59] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-break;
+  case 1:
+  break;
 }
 ```
 

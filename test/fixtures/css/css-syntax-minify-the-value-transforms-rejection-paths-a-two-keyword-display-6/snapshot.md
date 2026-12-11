@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-display: inline ruby;
+  display: inline ruby;
 }
 ```
 

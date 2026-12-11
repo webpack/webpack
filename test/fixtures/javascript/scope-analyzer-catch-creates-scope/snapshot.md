@@ -22,9 +22,11 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-try {} catch (e) {}
-})();
+(
+  function() {
+    try {} catch (e) {}
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

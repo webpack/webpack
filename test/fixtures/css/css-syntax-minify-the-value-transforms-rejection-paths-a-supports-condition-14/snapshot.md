@@ -25,9 +25,9 @@ Stylesheet[0,44]
 
 ```
 @supports selector([href="x"]) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

@@ -17,9 +17,11 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-static {}
-});
+(
+  class {
+    static {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,9 +23,9 @@ Stylesheet[0,34]
 
 ```
 a {
-@apply --foo {
-color: red;
-}
+  @apply --foo {
+    color: red;
+  }
 }
 ```
 

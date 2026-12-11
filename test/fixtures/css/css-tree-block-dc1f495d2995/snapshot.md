@@ -19,9 +19,8 @@ Stylesheet[0,17]
 
 ```
 a {
-@foo {
-}
-test: 123;
+  @foo {}
+  test: 123;
 }
 ```
 

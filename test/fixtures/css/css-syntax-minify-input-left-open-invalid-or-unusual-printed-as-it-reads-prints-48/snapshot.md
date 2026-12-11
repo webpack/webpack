@@ -30,11 +30,11 @@ Stylesheet[0,30]
 
 ```
 a {
-b: c;
+  b: c;
 }a[href="ab\\"] {
-b:ca {
-b: c;
-}
+  b:ca {
+    b: c;
+  }
 }
 ```
 

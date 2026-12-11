@@ -22,7 +22,7 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const map = {[age <= 17]: "Too young"};
+const map = { [age <= 17]: "Too young" };
 ```
 
 ## prints {"mode":"minify"}: code

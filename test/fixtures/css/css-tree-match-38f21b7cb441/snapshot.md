@@ -22,7 +22,7 @@ Stylesheet[0,15]
 
 ```
 a {
-p: func(a, b);
+  p: func(a, b);
 }
 ```
 

@@ -24,7 +24,7 @@ error[5,5]:eof-in-string
 
 ```
 a {
-b: '';
+  b: '';
 }
 ```
 

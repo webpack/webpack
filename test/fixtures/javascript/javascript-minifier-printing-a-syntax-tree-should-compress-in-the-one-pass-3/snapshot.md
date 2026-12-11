@@ -34,15 +34,15 @@ Program[0,62] sourceType="module"
 
 ```
 if (s) {
-if (a) {
-f();
+  if (a) {
+    f();
+  } else {
+    if (b) {
+      g();
+    }
+  }
 } else {
-if (b) {
-g();
-}
-}
-} else {
-h();
+  h();
 }
 ```
 

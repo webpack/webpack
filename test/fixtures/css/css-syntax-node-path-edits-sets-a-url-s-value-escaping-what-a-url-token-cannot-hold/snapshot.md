@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 a {
-b: url(u) url(u) url(u);
+  b: url(u) url(u) url(u);
 }
 ```
 

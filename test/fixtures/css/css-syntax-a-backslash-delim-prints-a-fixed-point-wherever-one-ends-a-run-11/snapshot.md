@@ -25,7 +25,7 @@ warning[11,12]:invalid-escape
 
 ```
 a {
-color: red \
+  color: red \
  !important;
 }
 ```

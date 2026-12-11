@@ -39,10 +39,10 @@ Program[0,70] sourceType="module"
 
 ```
 L: for (var i = 0; i < 3; i++) switch (i) {
-case 1:
-break L;
-default:
-console.log(i);
+  case 1:
+  break L;
+  default:
+  console.log(i);
 }
 ```
 

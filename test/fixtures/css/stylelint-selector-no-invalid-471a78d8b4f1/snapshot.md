@@ -20,6 +20,5 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-:NOT(::BEFORE) {
-}
+:NOT(::BEFORE) {}
 ```

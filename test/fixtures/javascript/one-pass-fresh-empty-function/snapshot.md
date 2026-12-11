@@ -52,16 +52,20 @@ Program[0,299] sourceType="module"
 
 ```
 function once(run) {
-run();
+  run();
 }
 once(function() {});
-(function(run) {
-run();
-})(function() {});
-(function(run) {
-run();
-console.log("after");
-})(() => {});
+(
+  function(run) {
+    run();
+  }
+)(function() {});
+(
+  function(run) {
+    run();
+    console.log("after");
+  }
+)(() => {});
 ```
 
 ## prints {"mode":"minify"}: code

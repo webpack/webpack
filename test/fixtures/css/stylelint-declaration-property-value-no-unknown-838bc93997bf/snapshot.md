@@ -24,7 +24,7 @@ Stylesheet[0,35]
 
 ```
 a {
-line-height: calc(1.5 * 1.2);
+  line-height: calc(1.5 * 1.2);
 }
 ```
 

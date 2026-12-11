@@ -340,26 +340,44 @@ console.log(JSON.stringify("​a".trim()));
 console.log(JSON.stringify("xé ".trim()));
 console.log(JSON.stringify("é x".trim()));
 console.log(JSON.stringify("é".toUpperCase()));
-console.log("abc[object Object]".indexOf({a: 2}));
+console.log("abc[object Object]".indexOf({ a: 2 }));
 console.log("x[object Object]".lastIndexOf({}));
-console.log("[object Object]".indexOf({a: 1, b: "c", d: [ 1 ]}));
+console.log("[object Object]".indexOf({ a: 1, b: "c", d: [1] }));
 console.log("a".concat({}));
-console.log("x[object Object]".indexOf({toString: function() {
-return "x";
-}}));
-console.log("[object Object]".indexOf({valueOf: function() {
-return "Object";
-}}));
-console.log("[object Object]".indexOf({get a() {
-return 1;
-}}));
-console.log("[object Object]".indexOf({[Symbol.toStringTag]: "Tag"}));
+console.log(
+  "x[object Object]".indexOf(
+    {
+      toString: function() {
+        return "x";
+      }
+    }
+  )
+);
+console.log(
+  "[object Object]".indexOf(
+    {
+      valueOf: function() {
+        return "Object";
+      }
+    }
+  )
+);
+console.log(
+  "[object Object]".indexOf(
+    {
+      get a() {
+        return 1;
+      }
+    }
+  )
+);
+console.log("[object Object]".indexOf({ [Symbol.toStringTag]: "Tag" }));
 try {
-console.log("[object Object]".indexOf({__proto__: null}));
+  console.log("[object Object]".indexOf({ __proto__: null }));
 } catch (err) {
-console.log(err instanceof TypeError);
+  console.log(err instanceof TypeError);
 }
-console.log("[object Object]".indexOf({a: console.log("runs")}));
+console.log("[object Object]".indexOf({ a: console.log("runs") }));
 ```
 
 ## prints {"mode":"minify"}: code

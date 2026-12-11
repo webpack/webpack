@@ -32,7 +32,7 @@ Program[0,60] sourceType="module"
 
 ```
 function f(a) {
-return [ a / -Infinity, -Infinity / a, (-Infinity).x ];
+  return [a / -Infinity, -Infinity / a, (-Infinity).x];
 }
 ```
 

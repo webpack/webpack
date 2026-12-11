@@ -26,7 +26,7 @@ Stylesheet[0,28]
 
 ```
 .b:autofill,.a:autofill {
-x: 1;
+  x: 1;
 }
 ```
 

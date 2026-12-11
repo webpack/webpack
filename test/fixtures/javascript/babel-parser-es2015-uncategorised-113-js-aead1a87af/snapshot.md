@@ -21,7 +21,7 @@ Program[0,18] sourceType="module"
 
 ```
 class A {
-get() {}
+  get() {}
 }
 ```
 

@@ -1,0 +1,46 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`document layout accounts for initial indentation when wrapping 1`] = `
+"    render(
+      first,
+      second
+    )"
+`;
+
+exports[`document layout breaks and indents a group that does not fit 1`] = `
+"render(
+    first,
+    second
+)"
+`;
+
+exports[`document layout breaks nested groups independently 1`] = `
+"[
+  render(first, second),
+  last
+]"
+`;
+
+exports[`document layout includes the continuation when choosing a group layout 1`] = `
+"render(
+  first,
+  second
+);"
+`;
+
+exports[`document layout keeps a group flat at the width boundary 1`] = `"render(first, second)"`;
+
+exports[`document layout keeps hard lines and avoids trailing indentation 1`] = `
+"{
+  body
+  }
+"
+`;
+
+exports[`document layout preserves line breaks and spaces inside opaque text 1`] = `
+"{
+  \`first
+ raw
+last\`
+}"
+`;

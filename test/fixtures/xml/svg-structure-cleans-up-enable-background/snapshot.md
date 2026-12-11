@@ -39,7 +39,12 @@ Document[0,333]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50" enable-background="new 0 0 100 50">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="100"
+  height="50"
+  enable-background="new 0 0 100 50"
+>
 	<g enable-background="accumulate"><rect width="10" height="10"/></g>
 	<mask id="m" width="100" height="50" enable-background="new 0 0 100 50"><rect width="1" height="1"/></mask>
 	<rect width="10" height="10" mask="url(#m)"/>
@@ -50,4 +55,14 @@ Document[0,333]
 
 ```
 <svg height="50" width="100" xmlns="http://www.w3.org/2000/svg"><rect height="10" width="10"/><mask height="50" width="100" id="m"><rect height="1" width="1"/></mask><rect height="10" width="10" mask="url(#m)"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50" enable-background="new 0 0 100 50">
+	<g enable-background="accumulate"><rect width="10" height="10"/></g>
+	<mask id="m" width="100" height="50" enable-background="new 0 0 100 50"><rect width="1" height="1"/></mask>
+	<rect width="10" height="10" mask="url(#m)"/>
+</svg>
 ```

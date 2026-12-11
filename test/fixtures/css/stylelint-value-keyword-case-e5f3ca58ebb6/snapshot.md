@@ -19,7 +19,7 @@ Stylesheet[0,41]
 
 ```
 a {
-text-rendering: geometricprecision;
+  text-rendering: geometricprecision;
 }
 ```
 

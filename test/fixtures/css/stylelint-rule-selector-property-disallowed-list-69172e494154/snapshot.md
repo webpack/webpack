@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-padding-top: 0px;
+  padding-top: 0px;
 }
 ```
 

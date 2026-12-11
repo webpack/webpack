@@ -23,8 +23,8 @@ Program[0,32] sourceType="module"
 
 ```
 class C {
-f=g;
-static s=h;
+  f=g;
+  static s=h;
 }
 ```
 

@@ -48,11 +48,11 @@ Stylesheet[0,122]
 
 ```
 :root {
---zero-size: {
+  --zero-size: {
     width: 0;
     height: 0;
   };
---small-icon: {
+  --small-icon: {
     width: 16px;
     height: 16px;
   };

@@ -17,7 +17,7 @@ Stylesheet[0,50]
 
 ```
 @test {
-p: v;
+  p: v;
 }
 ```
 

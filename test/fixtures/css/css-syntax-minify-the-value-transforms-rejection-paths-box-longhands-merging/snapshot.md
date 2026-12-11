@@ -22,8 +22,8 @@ Stylesheet[0,68]
 
 ```
 a {
--webkit-animation: x 1s;
--webkit-animation-iteration-count: infinite;
+  -webkit-animation: x 1s;
+  -webkit-animation-iteration-count: infinite;
 }
 ```
 

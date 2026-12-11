@@ -21,7 +21,7 @@ Stylesheet[8,33]
 
 ```
 /*! h */@charset "utf-8";a {
-top: 0;
+  top: 0;
 }
 ```
 

@@ -51,16 +51,16 @@ Program[0,213] sourceType="module"
 
 ```
 class Foo {
-async* #readLines(path) {
-let file = await fileOpen(path);
-try {
-while (!file.EOF) {
-yield await file.readLine();
-}
-} finally {
-await file.close();
-}
-}
+  async* #readLines(path) {
+    let file = await fileOpen(path);
+    try {
+      while (!file.EOF) {
+        yield await file.readLine();
+      }
+    } finally {
+      await file.close();
+    }
+  }
 }
 ```
 

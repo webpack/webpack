@@ -28,13 +28,13 @@ Stylesheet[0,64]
 
 ```
 @keyframes gone {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }@keyframes stay {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 

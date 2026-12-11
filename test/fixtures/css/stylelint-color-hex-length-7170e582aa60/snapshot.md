@@ -19,7 +19,7 @@ Stylesheet[0,42]
 
 ```
 a {
-background: url(somefile.swvg#abcdef);
+  background: url(somefile.swvg#abcdef);
 }
 ```
 

@@ -26,7 +26,7 @@ Stylesheet[0,62]
 
 ```
 a {
-background: -webkit-linear-gradient(bottom, #000, #fff);
+  background: -webkit-linear-gradient(bottom, #000, #fff);
 }
 ```
 

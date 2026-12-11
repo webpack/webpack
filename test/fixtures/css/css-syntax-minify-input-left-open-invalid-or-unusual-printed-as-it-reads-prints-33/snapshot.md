@@ -32,11 +32,9 @@ Stylesheet[0,36]
 
 ```
 @scope (.x) {
-b c {
-}
+  b c {}
 }@scope (.x) {
-b c {
-}
+  b c {}
 }
 ```
 

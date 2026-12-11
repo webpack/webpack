@@ -23,7 +23,7 @@ warning[5,6]:unexpected-right-curly-bracket
 
 ```
 .x {
-a;
+  a;
 }
 ```
 

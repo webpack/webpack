@@ -26,10 +26,10 @@ Stylesheet[0,30]
 
 ```
 :fullscreen {
-top: 0;
-& .c {
-top: 0;
-}
+  top: 0;
+  & .c {
+    top: 0;
+  }
 }
 ```
 

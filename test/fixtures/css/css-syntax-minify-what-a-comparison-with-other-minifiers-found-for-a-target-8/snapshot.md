@@ -26,8 +26,8 @@ Stylesheet[0,106]
 
 ```
 a {
-background-image: -webkit-linear-gradient(red,#ffffff26);
-background-image: linear-gradient(red,#ffffff26);
+  background-image: -webkit-linear-gradient(red,#ffffff26);
+  background-image: linear-gradient(red,#ffffff26);
 }
 ```
 

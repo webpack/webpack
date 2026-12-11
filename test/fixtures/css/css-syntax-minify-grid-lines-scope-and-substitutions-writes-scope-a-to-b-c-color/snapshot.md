@@ -30,9 +30,9 @@ Stylesheet[0,34]
 
 ```
 @scope (.a) to (.b) {
-.c {
-color: red;
-}
+  .c {
+    color: red;
+  }
 }
 ```
 

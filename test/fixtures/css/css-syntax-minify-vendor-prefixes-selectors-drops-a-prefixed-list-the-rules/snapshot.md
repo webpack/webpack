@@ -44,11 +44,11 @@ Stylesheet[0,105]
 
 ```
 .a::-moz-placeholder,.b::-moz-placeholder {
-opacity: 1;
+  opacity: 1;
 }.a::placeholder {
-color: red;
+  color: red;
 }.b::placeholder {
-color: #00f;
+  color: #00f;
 }
 ```
 

@@ -49,12 +49,12 @@ Program[0,121] sourceType="module"
 
 ```
 export function f(p) {
-var b = undefined;
-return [ b[p], 1 ];
+  var b = undefined;
+  return [b[p], 1];
 }
 export function g(p) {
-var b = undefined;
-return b(p);
+  var b = undefined;
+  return b(p);
 }
 export const h = + -0;
 ```

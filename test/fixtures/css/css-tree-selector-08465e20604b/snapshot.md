@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 :lang(1) {
-color: red;
+  color: red;
 }
 ```
 

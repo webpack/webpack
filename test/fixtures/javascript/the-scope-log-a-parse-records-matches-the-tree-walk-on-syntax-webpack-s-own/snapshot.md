@@ -55,18 +55,18 @@ Program[0,162] sourceType="module"
 
 ```
 var f = async function() {
-return a;
+  return a;
 };
 var g = async x => x + b;
 class C {
-x=c;
-static {
-let q = d;
-}
+  x=c;
+  static {
+    let q = d;
+  }
 }
 switch (e) {
-case 1:
-let h = i;
+  case 1:
+  let h = i;
 }
 let a;
 export { a };

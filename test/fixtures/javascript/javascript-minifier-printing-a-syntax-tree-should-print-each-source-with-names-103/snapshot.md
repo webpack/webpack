@@ -60,13 +60,13 @@ Program[0,98] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ ,  ];
-y = [ a, ,  ];
-z = [ , a ];
-w = [ a, b ];
-v = [ ...a, ...b ];
+x = [,];
+y = [a, ,];
+z = [, a];
+w = [a, b];
+v = [...a, ...b];
 f(...a);
-({...a, b: b});
+({ ...a, b: b });
 [];
 ({});
 ```

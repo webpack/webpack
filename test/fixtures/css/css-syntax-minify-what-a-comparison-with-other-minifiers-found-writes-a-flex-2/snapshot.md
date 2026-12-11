@@ -18,7 +18,7 @@ Stylesheet[0,12]
 
 ```
 a {
-flex: 100%;
+  flex: 100%;
 }
 ```
 

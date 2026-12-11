@@ -70,22 +70,22 @@ Program[0,363] sourceType="module"
 
 ```
 function chosen(flag) {
-var kind;
-if (flag) {
-kind = "on";
-} else {
-kind = "off";
-}
-return kind;
+  var kind;
+  if (flag) {
+    kind = "on";
+  } else {
+    kind = "off";
+  }
+  return kind;
 }
 function licensed(flag) {
-var kind;
-if (flag) {
-kind = "on";
-} else {
-kind = "off";
-}
-return kind;
+  var kind;
+  if (flag) {
+    kind = "on";
+  } else {
+    kind = "off";
+  }
+  return kind;
 }
 console.log(chosen(1), chosen(0), licensed(1));
 ```

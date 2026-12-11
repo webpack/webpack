@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-border-radius: 50%;
+  border-radius: 50%;
 }
 ```
 

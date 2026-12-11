@@ -39,7 +39,7 @@ Stylesheet[0,103]
 
 ```
 a {
-background-image: linear-gradient(to right, hsl(270 60% 70%) lch(56.29% 19.86 236.62));
+  background-image: linear-gradient(to right, hsl(270 60% 70%) lch(56.29% 19.86 236.62));
 }
 ```
 

@@ -29,10 +29,10 @@ Program[0,54] sourceType="module"
 
 ```
 x = class {
-static #a;
-static m() {
-return this.#a;
-}
+  static #a;
+  static m() {
+    return this.#a;
+  }
 };
 ```
 

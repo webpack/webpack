@@ -34,11 +34,11 @@ Program[0,58] sourceType="module"
 
 ```
 function f(a, b) {
-void function() {
-0;
-}();
-if (a) return;
-if (b) g();
+  void function() {
+    0;
+  }();
+  if (a) return;
+  if (b) g();
 }
 ```
 

@@ -20,8 +20,8 @@ Stylesheet[0,31]
 
 ```
 a {
-grid-row: \31 a;
-grid-column: 1;
+  grid-row: \31 a;
+  grid-column: 1;
 }
 ```
 

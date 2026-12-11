@@ -20,9 +20,9 @@ Stylesheet[0,39]
 
 ```
 @page {
-@top-left {
-margin-left: 0;
-}
+  @top-left {
+    margin-left: 0;
+  }
 }
 ```
 

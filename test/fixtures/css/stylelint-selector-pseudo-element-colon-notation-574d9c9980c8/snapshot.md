@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 a::grammar-error {
-color: pink;
+  color: pink;
 }
 ```
 

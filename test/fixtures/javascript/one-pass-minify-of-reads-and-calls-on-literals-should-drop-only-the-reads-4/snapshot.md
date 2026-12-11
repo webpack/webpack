@@ -95,23 +95,27 @@ Program[0,284] sourceType="module"
 ```
 var log = [], value = null, other;
 function factory() {
-log.push("factory");
-return {};
+  log.push("factory");
+  return {};
 }
 try {
-value.x;
+  value.x;
 } catch (e) {
-log.push(e.name);
+  log.push(e.name);
 }
 try {
-other.y;
+  other.y;
 } catch (e) {
-log.push(e.name);
+  log.push(e.name);
 }
-factory()[{toString: function() {
-log.push("key");
-return "k";
-}}];
+factory()[
+  {
+    toString: function() {
+      log.push("key");
+      return "k";
+    }
+  }
+];
 console.log(log.join());
 ```
 

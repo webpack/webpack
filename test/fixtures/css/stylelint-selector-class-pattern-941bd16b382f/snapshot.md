@@ -21,8 +21,7 @@ Stylesheet[0,23]
 
 ```
 @keyframes a {
-.5% {
-}
+  .5% {}
 }
 ```
 

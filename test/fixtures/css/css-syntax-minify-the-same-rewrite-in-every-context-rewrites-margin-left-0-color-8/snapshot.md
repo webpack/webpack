@@ -28,12 +28,12 @@ Stylesheet[0,78]
 
 ```
 @layer base {
-.a {
-margin-left: 0;
-color: red;
-margin-inline-start: 8px;
-display: block;
-}
+  .a {
+    margin-left: 0;
+    color: red;
+    margin-inline-start: 8px;
+    display: block;
+  }
 }
 ```
 

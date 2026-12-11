@@ -34,9 +34,11 @@ Program[0,65] sourceType="module"
 
 ```
 export function f(e) {
-if (a) b(); else (function(e) {
-g(e);
-})(e);
+  if (a) b(); else (
+    function(e) {
+      g(e);
+    }
+  )(e);
 }
 ```
 

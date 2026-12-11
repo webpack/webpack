@@ -22,9 +22,9 @@ Program[0,41] sourceType="module"
 
 ```
 switch (answer) {
-case 42:
-hi();
-break;
+  case 42:
+  hi();
+  break;
 }
 ```
 

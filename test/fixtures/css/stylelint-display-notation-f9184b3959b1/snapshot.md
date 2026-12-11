@@ -21,7 +21,7 @@ Stylesheet[0,35]
 
 ```
 a {
-display: flow-root list-item;
+  display: flow-root list-item;
 }
 ```
 

@@ -21,6 +21,5 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width: getDefaultWidth()) {
-}
+@media (min-width: getDefaultWidth()) {}
 ```

@@ -24,7 +24,6 @@ Stylesheet[0,39]
 
 ```
 ::-webkit-scrollbar {
-&:horizontal {
-}
+  &:horizontal {}
 }
 ```

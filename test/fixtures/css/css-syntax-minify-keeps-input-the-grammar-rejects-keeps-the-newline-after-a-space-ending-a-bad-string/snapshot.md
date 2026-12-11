@@ -26,10 +26,10 @@ warning[5,6]:newline-in-string warning[6,7]:unexpected-right-curly-bracket
 
 ```
 x {
-'a 
+  'a 
 ;
 }y {
-color: red;
+  color: red;
 }
 ```
 

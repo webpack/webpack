@@ -19,8 +19,7 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer foo.Bar {
-}
+@layer foo.Bar {}
 ```
 
 ## prints {"mode":"minify"}: code

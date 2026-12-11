@@ -23,7 +23,7 @@ Program[0,52] sourceType="module"
 
 ```
 var foo = async function(promise) {
-await promise;
+  await promise;
 };
 ```
 

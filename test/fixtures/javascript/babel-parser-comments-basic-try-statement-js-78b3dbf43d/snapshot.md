@@ -22,7 +22,7 @@ Program[0,154] sourceType="module"
 
 ```
 try {
-throw "no";
+  throw "no";
 } catch (e) {} finally {}
 ```
 

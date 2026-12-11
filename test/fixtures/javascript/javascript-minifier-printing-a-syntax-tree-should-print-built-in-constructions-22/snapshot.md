@@ -51,12 +51,12 @@ Program[0,85] sourceType="module"
 
 ```
 function f(a) {
-var x = g();
-(a, x) + c;
+  var x = g();
+  (a, x) + c;
 }
 function k(a) {
-var x = a.b;
-Object(x)(1);
+  var x = a.b;
+  Object(x)(1);
 }
 Object(1 / 0)(1);
 ```

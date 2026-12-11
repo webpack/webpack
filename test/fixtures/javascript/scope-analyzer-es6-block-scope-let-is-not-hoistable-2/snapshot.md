@@ -43,21 +43,23 @@ Program[0,242] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var i = 42;
-i;
-{
-i;
-{
-i;
-let i = 20;
-i;
-}
-let i = 30;
-i;
-}
-i;
-})();
+(
+  function() {
+    var i = 42;
+    i;
+    {
+      i;
+      {
+        i;
+        let i = 20;
+        i;
+      }
+      let i = 30;
+      i;
+    }
+    i;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

@@ -32,15 +32,15 @@ Stylesheet[0,70]
 
 ```
 i {
-top: 0;
+  top: 0;
 }@-webkit-keyframes s {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }@keyframes s {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }
 ```
 

@@ -25,9 +25,9 @@ Stylesheet[0,46]
 
 ```
 @supports (display:grid) {
-.a {
-column-rule: none;
-}
+  .a {
+    column-rule: none;
+  }
 }
 ```
 

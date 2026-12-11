@@ -29,11 +29,11 @@ Program[0,36] sourceType="module"
 
 ```
 function f() {
-try {
-g();
-} catch (r) {
-h(r);
-}
+  try {
+    g();
+  } catch (r) {
+    h(r);
+  }
 }
 ```
 

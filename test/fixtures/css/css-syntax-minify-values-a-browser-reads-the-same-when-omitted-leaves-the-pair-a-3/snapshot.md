@@ -20,8 +20,8 @@ Stylesheet[0,38]
 
 ```
 a {
---webpack-light: 1;
---webpack-light: 2;
+  --webpack-light: 1;
+  --webpack-light: 2;
 }
 ```
 

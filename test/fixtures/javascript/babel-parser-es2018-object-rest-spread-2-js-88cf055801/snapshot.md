@@ -22,7 +22,7 @@ Program[0,17] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let {x, ...y} = z;
+let { x, ...y } = z;
 ```
 
 ## prints {"mode":"minify"}: code

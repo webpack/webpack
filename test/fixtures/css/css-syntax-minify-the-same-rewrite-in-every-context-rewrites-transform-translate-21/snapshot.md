@@ -24,9 +24,9 @@ Stylesheet[0,47]
 
 ```
 @keyframes k {
-0% {
-transform: translate(1px,-2vw);
-}
+  0% {
+    transform: translate(1px,-2vw);
+  }
 }
 ```
 

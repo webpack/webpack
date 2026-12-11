@@ -19,7 +19,7 @@ Stylesheet[0,14]
 
 ```
 .dot {
-fill: red;
+  fill: red;
 }
 ```
 

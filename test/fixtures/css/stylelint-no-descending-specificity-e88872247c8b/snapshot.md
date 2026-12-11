@@ -44,19 +44,19 @@ Stylesheet[0,157]
 
 ```
 nav {
-a {
-color: green;
-&:hover {
-background-color: #ccc;
-}
-}
+  a {
+    color: green;
+    &:hover {
+      background-color: #ccc;
+    }
+  }
 }aside {
-a {
-color: blue;
-&:hover {
-text-decoration: underline;
-}
-}
+  a {
+    color: blue;
+    &:hover {
+      text-decoration: underline;
+    }
+  }
 }
 ```
 

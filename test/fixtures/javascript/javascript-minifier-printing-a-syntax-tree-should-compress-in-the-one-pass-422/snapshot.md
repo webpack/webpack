@@ -27,11 +27,11 @@ Program[0,42] sourceType="module"
 
 ```
 function f() {
-while (foo) {
-x();
-y();
-continue;
-}
+  while (foo) {
+    x();
+    y();
+    continue;
+  }
 }
 ```
 

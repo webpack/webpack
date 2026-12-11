@@ -21,9 +21,9 @@ Stylesheet[0,40]
 
 ```
 @-webkit-keyframes gone {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 

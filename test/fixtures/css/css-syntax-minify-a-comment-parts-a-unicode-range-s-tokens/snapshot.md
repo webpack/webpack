@@ -28,9 +28,9 @@ Stylesheet[0,40]
 
 ```
 .a {
-unicode-range: U+0//**/*x;
+  unicode-range: U+0//**/*x;
 }.next {
-top: 0;
+  top: 0;
 }
 ```
 

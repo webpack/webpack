@@ -137,32 +137,32 @@ Program[0,352] sourceType="module"
 ```
 let use = q();
 function f(a) {
-let c = a.b;
-return c``;
+  let c = a.b;
+  return c``;
 }
 function g(a, t) {
-let c = a.b();
-return t`${c}${d()}`;
+  let c = a.b();
+  return t`${c}${d()}`;
 }
 function i(a, t) {
-let c = a.b();
-return t`${d()}${c}`;
+  let c = a.b();
+  return t`${d()}${c}`;
 }
 function h(a) {
-let x = a.foo;
-return new x.bar;
+  let x = a.foo;
+  return new x.bar;
 }
 function k(a) {
-let x = a.foo();
-return new x.bar;
+  let x = a.foo();
+  return new x.bar;
 }
 function m(v) {
-let r = !v;
-use(r);
+  let r = !v;
+  use(r);
 }
 function n(v) {
-let r = v.x;
-use(r);
+  let r = v.x;
+  use(r);
 }
 ```
 

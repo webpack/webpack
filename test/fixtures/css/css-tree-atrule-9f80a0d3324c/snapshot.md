@@ -33,7 +33,7 @@ Stylesheet[0,45]
 
 ```
 @test x , y x(  1  +  2  ) {
-p: v;
+  p: v;
 }
 ```
 

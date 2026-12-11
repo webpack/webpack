@@ -32,7 +32,7 @@ Stylesheet[0,65]
 
 ```
 a {
-color: hsl(var(--hue) var(--sat) var(--sat) / var(--alpha));
+  color: hsl(var(--hue) var(--sat) var(--sat) / var(--alpha));
 }
 ```
 

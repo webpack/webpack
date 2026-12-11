@@ -33,7 +33,7 @@ Program[0,53] sourceType="module"
 
 ```
 function f(a, c) {
-return c ? a : a;
+  return c ? a : a;
 }
 console.log(f(1, 1));
 ```

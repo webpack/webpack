@@ -31,15 +31,15 @@ Stylesheet[0,42]
 
 ```
 a {
-@media x {
-c: 1;
-}
-@media x {
-d: 2;
-}
-@media x {
-e: 3;
-}
+  @media x {
+    c: 1;
+  }
+  @media x {
+    d: 2;
+  }
+  @media x {
+    e: 3;
+  }
 }
 ```
 

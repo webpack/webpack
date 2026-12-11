@@ -22,7 +22,7 @@ Stylesheet[0,30]
 
 ```
 a::before {
-content: "#ABA";
+  content: "#ABA";
 }
 ```
 

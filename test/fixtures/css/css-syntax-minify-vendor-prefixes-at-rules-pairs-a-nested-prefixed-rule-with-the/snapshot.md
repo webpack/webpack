@@ -31,16 +31,16 @@ Stylesheet[0,77]
 
 ```
 @media screen {
-@keyframes s {
-to {
-opacity: 1;
-}
-}
-@-webkit-keyframes s {
-to {
-opacity: 1;
-}
-}
+  @keyframes s {
+    to {
+      opacity: 1;
+    }
+  }
+  @-webkit-keyframes s {
+    to {
+      opacity: 1;
+    }
+  }
 }
 ```
 

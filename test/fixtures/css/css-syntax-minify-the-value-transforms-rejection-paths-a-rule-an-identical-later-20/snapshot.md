@@ -31,14 +31,14 @@ Stylesheet[0,46]
 
 ```
 @media all {
-@layer x {
-c: 1;
-d: 2;
-}
-@layer x {
-c: 1;
-d: 2;
-}
+  @layer x {
+    c: 1;
+    d: 2;
+  }
+  @layer x {
+    c: 1;
+    d: 2;
+  }
 }
 ```
 

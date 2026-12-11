@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
-font-weight: 400;
+  font-weight: 400;
 }
 ```
 

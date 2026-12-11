@@ -29,11 +29,11 @@ Stylesheet[0,101]
 
 ```
 a {
---foo: 10px;
+  --foo: 10px;
 }@property --foo {
-syntax: "<color>";
-inherits: false;
-initial-value: #c0ffee;
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #c0ffee;
 }
 ```
 

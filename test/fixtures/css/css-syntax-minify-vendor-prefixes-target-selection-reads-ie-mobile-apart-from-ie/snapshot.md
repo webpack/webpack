@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 ```
 

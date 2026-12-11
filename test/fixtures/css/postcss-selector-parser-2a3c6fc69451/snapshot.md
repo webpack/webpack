@@ -25,7 +25,7 @@ Stylesheet[0,30]
 
 ```
 [name="james"] > h1 {
-color: red;
+  color: red;
 }
 ```
 

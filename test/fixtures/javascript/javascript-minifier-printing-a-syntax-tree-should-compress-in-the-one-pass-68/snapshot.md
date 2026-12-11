@@ -51,17 +51,17 @@ Program[0,112] sourceType="module"
 
 ```
 function f() {
-function bar(k) {
-console.log(k);
-}
-function foo(x) {
-return bar(x);
-}
-function baz(a) {
-foo(a);
-}
-baz(42);
-baz(1);
+  function bar(k) {
+    console.log(k);
+  }
+  function foo(x) {
+    return bar(x);
+  }
+  function baz(a) {
+    foo(a);
+  }
+  baz(42);
+  baz(1);
 }
 ```
 

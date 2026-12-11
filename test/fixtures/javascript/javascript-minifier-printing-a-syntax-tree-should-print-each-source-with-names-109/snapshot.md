@@ -23,8 +23,8 @@ Program[0,41] sourceType="module"
 
 ```
 function f() {
-var x = 1.5;
-"use asm";
+  var x = 1.5;
+  "use asm";
 }
 ```
 

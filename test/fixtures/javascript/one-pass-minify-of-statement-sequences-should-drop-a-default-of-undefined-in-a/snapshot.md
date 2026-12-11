@@ -68,9 +68,9 @@ Program[0,113] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var {c = void 0, d = 1} = {}, [x = void 0] = [];
-function f(a = void 0, {b = void 0} = {}) {
-return [ a, b ];
+var { c = void 0, d = 1 } = {}, [x = void 0] = [];
+function f(a = void 0, { b = void 0 } = {}) {
+  return [a, b];
 }
 console.log(c, d, x, f.length, f());
 ```

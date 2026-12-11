@@ -28,9 +28,9 @@ Stylesheet[0,54]
 
 ```
 @layer base {
-.a {
-transform: translateX(calc(1rem - 0%));
-}
+  .a {
+    transform: translateX(calc(1rem - 0%));
+  }
 }
 ```
 

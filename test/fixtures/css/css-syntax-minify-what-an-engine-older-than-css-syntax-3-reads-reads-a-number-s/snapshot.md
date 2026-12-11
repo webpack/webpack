@@ -42,11 +42,11 @@ Stylesheet[0,89]
 
 ```
 a {
-x: 1-a 2;
-margin: 0 -.5em;
-content: "a\"b'" x;
-border: 1px solid #000;
-box-shadow: 0 0 1px #777;
+  x: 1-a 2;
+  margin: 0 -.5em;
+  content: "a\"b'" x;
+  border: 1px solid #000;
+  box-shadow: 0 0 1px #777;
 }
 ```
 

@@ -50,7 +50,11 @@ Document[0,502]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="0 0 120 120"
+>
     <style>
         svg .hidden { display: none; }
         svg .hidden:target { display: inline; }
@@ -70,4 +74,23 @@ Document[0,502]
 
 ```
 <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><style>svg .hidden{display:none}svg .hidden:target{display:inline}</style><defs><circle id="circle" fill="red" cx="60" cy="60" r="50"/><rect id="rect" fill="blue" height="100" width="100" x="10" y="10"/></defs><g id="pre1_figure" class="hidden"><use xlink:href="#circle"/><use href="#rect"/></g></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 120">
+    <style>
+        svg .hidden { display: none; }
+        svg .hidden:target { display: inline; }
+    </style>
+    <defs>
+        <circle id="circle" fill="red" cx="60" cy="60" r="50"/>
+        <rect id="rect" fill="blue" x="10" y="10" width="100" height="100"/>
+    </defs>
+    <g id="pre1_figure" class="hidden">
+        <use xlink:href="#circle"/>
+        <use href="#rect"/>
+    </g>
+</svg>
 ```

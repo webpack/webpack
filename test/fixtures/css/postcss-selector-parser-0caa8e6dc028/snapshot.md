@@ -35,7 +35,7 @@ Stylesheet[0,47]
 
 ```
 .one, .two, .three:not(.four, .five) {
-color: red;
+  color: red;
 }
 ```
 

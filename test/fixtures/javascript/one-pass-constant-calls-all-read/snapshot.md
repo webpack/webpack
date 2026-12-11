@@ -144,25 +144,25 @@ Program[0,647] sourceType="module"
 ```
 function x() {}
 function y() {
-return "foo";
+  return "foo";
 }
 console.log(x() || true || y());
 console.log((y() || true) && x());
 console.log(x() && false || y());
 console.log((x() || false) && y());
-console.log(x(), typeof x(), [ y() ], y().length);
+console.log(x(), typeof x(), [y()], y().length);
 function held() {
-return "held";
+  return "held";
 }
 var h = held;
 console.log(held(), held(), h());
 function written() {
-return "w";
+  return "w";
 }
 console.log(written(), written());
 written = 1;
 function long() {
-return "a long string";
+  return "a long string";
 }
 console.log(long(), long(), long(), long());
 ```

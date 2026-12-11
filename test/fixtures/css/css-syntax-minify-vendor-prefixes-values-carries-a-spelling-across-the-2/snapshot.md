@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 a {
-block-size: max-content;
+  block-size: max-content;
 }
 ```
 

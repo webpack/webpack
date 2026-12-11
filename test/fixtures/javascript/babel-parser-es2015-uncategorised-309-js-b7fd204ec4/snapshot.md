@@ -27,7 +27,7 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[a, {b: {c = 1}}] = arr;
+[a, { b: { c = 1 } }] = arr;
 ```
 
 ## prints {"mode":"minify"}: code

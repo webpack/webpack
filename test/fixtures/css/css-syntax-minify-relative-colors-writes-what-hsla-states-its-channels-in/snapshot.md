@@ -27,7 +27,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: hsla(from #808080 h s l);
+  color: hsla(from #808080 h s l);
 }
 ```
 

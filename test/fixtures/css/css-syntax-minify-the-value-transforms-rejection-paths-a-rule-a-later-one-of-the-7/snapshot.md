@@ -29,15 +29,15 @@ Stylesheet[0,44]
 
 ```
 @media all {
-a {
-all: unset;
-}
-b {
-x: 1;
-}
-a {
-all: initial;
-}
+  a {
+    all: unset;
+  }
+  b {
+    x: 1;
+  }
+  a {
+    all: initial;
+  }
 }
 ```
 

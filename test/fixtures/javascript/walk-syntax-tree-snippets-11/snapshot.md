@@ -33,11 +33,11 @@ Program[0,88] sourceType="module"
 
 ```
 label: for (const k in a) {
-if (k) continue label;
+  if (k) continue label;
 }
 for (;;) break;
 do {
-fn();
+  fn();
 } while (0);
 ```
 

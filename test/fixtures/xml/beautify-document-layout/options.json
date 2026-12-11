@@ -1,0 +1,5 @@
+[
+	{ "mode": "beautify", "printWidth": 40, "tabWidth": 4 },
+	{ "mode": "beautify", "printWidth": 120 },
+	{ "mode": "minify", "printWidth": 10, "tabWidth": 8 }
+]

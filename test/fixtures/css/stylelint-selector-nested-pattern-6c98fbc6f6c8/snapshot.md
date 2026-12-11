@@ -23,9 +23,8 @@ Stylesheet[0,25]
 
 ```
 a {
-DIV {
-span {
-}
-}
+  DIV {
+    span {}
+  }
 }
 ```

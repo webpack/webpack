@@ -144,51 +144,51 @@ Stylesheet[0,409]
 
 ```
 .a {
-color: red;
+  color: red;
 }@media print {
-.a {
-top: 0;
-}
+  .a {
+    top: 0;
+  }
 }.a {
-left: 0;
+  left: 0;
 }.b {
-color: red;
+  color: red;
 }@media print {
-.b {
-left: 1px;
-}
+  .b {
+    left: 1px;
+  }
 }.b {
-left: 0;
+  left: 0;
 }.c {
-font-family: x;
+  font-family: x;
 }@media print {
-.c {
-font-family: y;
-}
+  .c {
+    font-family: y;
+  }
 }.c {
-font-weight: 700;
+  font-weight: 700;
 }.d {
-color: red;
+  color: red;
 }@font-face {
-font-family: x;
+  font-family: x;
 }.d {
-top: 0;
+  top: 0;
 }.e {
-color: red;
+  color: red;
 }.f {
-top: 1px;
+  top: 1px;
 }.e {
-top: 0;
+  top: 0;
 }.p {
-left: 0;
+  left: 0;
 }.q {
-top: 0;
+  top: 0;
 }.r {
-height: 0;
+  height: 0;
 }.q {
-color: red;
+  color: red;
 }.p {
-color: blue;
+  color: blue;
 }
 ```
 

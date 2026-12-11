@@ -24,7 +24,7 @@ error[6,7]:eof-in-escape
 
 ```
 a {
-b: 1p�;
+  b: 1p�;
 }
 ```
 

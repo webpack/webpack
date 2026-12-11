@@ -25,7 +25,7 @@ Stylesheet[0,35]
 
 ```
 a {
-color: color-mix(in hwb,red,blue);
+  color: color-mix(in hwb,red,blue);
 }
 ```
 

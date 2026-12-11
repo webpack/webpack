@@ -23,7 +23,7 @@ Stylesheet[0,54]
 
 ```
 a {
-background: -webkit-linear-gradient(180deg,red,blue);
+  background: -webkit-linear-gradient(180deg,red,blue);
 }
 ```
 

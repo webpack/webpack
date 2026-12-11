@@ -24,11 +24,11 @@ Stylesheet[0,69]
 
 ```
 @starting-style {
-.a {
-margin: 0;
-margin-inline-start: 2px;
-margin-left: 3px;
-}
+  .a {
+    margin: 0;
+    margin-inline-start: 2px;
+    margin-left: 3px;
+  }
 }
 ```
 

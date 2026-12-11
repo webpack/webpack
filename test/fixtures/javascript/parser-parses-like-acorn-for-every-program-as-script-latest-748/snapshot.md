@@ -25,9 +25,9 @@ Program[0,42] sourceType="module"
 
 ```
 {
-using x = y;
-using;
-z = y;
+  using x = y;
+  using;
+  z = y;
 }
 ```
 

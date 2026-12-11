@@ -26,9 +26,8 @@ Stylesheet[0,31]
 
 ```
 .ab {
-@media print {
-.cd {
-}
-}
+  @media print {
+    .cd {}
+  }
 }
 ```

@@ -19,6 +19,5 @@ Stylesheet[0,11]
 ## prints {"mode":"beautify"}: code
 
 ```
-a url(x) b {
-}
+a url(x) b {}
 ```

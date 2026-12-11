@@ -22,8 +22,8 @@ Stylesheet[0,58]
 
 ```
 a {
-outline: 1px solid !important;
-outline-color: red !important;
+  outline: 1px solid !important;
+  outline-color: red !important;
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,44]
 
 ```
 a {
-GRID-COLUMN-START: SPAN camelCaseArea;
+  GRID-COLUMN-START: SPAN camelCaseArea;
 }
 ```
 

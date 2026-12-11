@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: var(--x,transparent);
+  color: var(--x,transparent);
 }
 ```
 

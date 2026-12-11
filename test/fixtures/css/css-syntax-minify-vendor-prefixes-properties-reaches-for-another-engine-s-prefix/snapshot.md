@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-line-clamp: 2;
+  line-clamp: 2;
 }
 ```
 

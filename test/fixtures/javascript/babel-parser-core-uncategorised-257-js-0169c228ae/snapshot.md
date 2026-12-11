@@ -23,7 +23,7 @@ Program[0,52] sourceType="module"
 
 ```
 target1: target2: while (true) {
-continue target1;
+  continue target1;
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,45]
 
 ```
 -moz-osx-font-smoothing: grayscale {
-color: red;
+  color: red;
 }
 ```
 

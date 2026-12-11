@@ -37,11 +37,11 @@ Stylesheet[0,112]
 
 ```
 a:fullscreen {
-color-scheme: light dark;
+  color-scheme: light dark;
 }a:-webkit-full-screen {
-color-scheme: light dark;
+  color-scheme: light dark;
 }b {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 

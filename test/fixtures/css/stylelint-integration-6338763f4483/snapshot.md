@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-animation-name: baz;
+  animation-name: baz;
 }
 ```
 

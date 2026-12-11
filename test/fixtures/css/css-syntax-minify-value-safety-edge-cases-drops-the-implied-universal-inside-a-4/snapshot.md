@@ -21,7 +21,7 @@ Stylesheet[0,13]
 
 ```
 a:not(*) {
-b: c;
+  b: c;
 }
 ```
 

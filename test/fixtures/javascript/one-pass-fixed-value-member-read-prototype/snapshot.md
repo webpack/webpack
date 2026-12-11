@@ -46,12 +46,14 @@ Program[0,206] sourceType="module"
 
 ```
 function prototype() {
-var o = {};
-o.__proto__ = {get b() {
-console.log("prototype getter");
-}};
-o.b;
-return o;
+  var o = {};
+  o.__proto__ = {
+    get b() {
+      console.log("prototype getter");
+    }
+  };
+  o.b;
+  return o;
 }
 prototype();
 ```

@@ -29,9 +29,9 @@ Stylesheet[0,68]
 
 ```
 @container card (width>=400px) {
-.a {
-padding: env(safe-area-inset-top);
-}
+  .a {
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

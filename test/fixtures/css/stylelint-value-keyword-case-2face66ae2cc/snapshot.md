@@ -24,7 +24,7 @@ Stylesheet[0,70]
 
 ```
 a {
-list-style: cUsToM-cOuNtEr-StYlE url('../img/dino.png') outside;
+  list-style: cUsToM-cOuNtEr-StYlE url('../img/dino.png') outside;
 }
 ```
 

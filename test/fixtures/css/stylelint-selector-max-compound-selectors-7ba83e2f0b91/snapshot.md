@@ -32,7 +32,7 @@ Stylesheet[0,47]
 
 ```
 a.class#id[type = "value"]::before {
-top: 0;
+  top: 0;
 }
 ```
 

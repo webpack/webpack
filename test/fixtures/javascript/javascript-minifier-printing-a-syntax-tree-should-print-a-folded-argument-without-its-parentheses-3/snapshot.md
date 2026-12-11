@@ -30,7 +30,7 @@ Program[0,72] sourceType="module"
 
 ```
 export const value = function(r) {
-return -r;
+  return -r;
 }(1 && globalThis.a);
 ```
 

@@ -21,8 +21,8 @@ Stylesheet[0,49]
 
 ```
 p {
-animation-name: red;
-animation-name: black;
+  animation-name: red;
+  animation-name: black;
 }
 ```
 

@@ -22,7 +22,7 @@ Stylesheet[0,26]
 
 ```
 a {
-x: calc(cos(180deg)*1px);
+  x: calc(cos(180deg)*1px);
 }
 ```
 

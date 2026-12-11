@@ -30,13 +30,13 @@ Stylesheet[0,38]
 
 ```
 @layer a {
-i {
-top: 0;
-}
+  i {
+    top: 0;
+  }
 }@layer a.b {
-j {
-top: 0;
-}
+  j {
+    top: 0;
+  }
 }
 ```
 

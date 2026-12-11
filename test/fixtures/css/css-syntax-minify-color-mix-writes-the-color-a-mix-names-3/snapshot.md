@@ -29,7 +29,7 @@ Stylesheet[0,42]
 
 ```
 a {
-color: color-mix(in srgb, red 25%, blue);
+  color: color-mix(in srgb, red 25%, blue);
 }
 ```
 

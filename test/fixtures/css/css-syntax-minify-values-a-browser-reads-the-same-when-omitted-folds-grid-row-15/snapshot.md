@@ -20,7 +20,7 @@ Stylesheet[0,16]
 
 ```
 a {
-grid-area: 2/1;
+  grid-area: 2/1;
 }
 ```
 

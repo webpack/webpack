@@ -45,26 +45,26 @@ Stylesheet[0,75]
 
 ```
 .z {
-@layer x {
-a {
-b: c;
-}
-}
-@media p {
-q {
-r: URL( /*);
-}
-@layer x {
-d {
-e: f;
-}
-}
-}
-@layer x {
-d {
-e: g;
-}
-}
+  @layer x {
+    a {
+      b: c;
+    }
+  }
+  @media p {
+    q {
+      r: URL( /*);
+    }
+    @layer x {
+      d {
+        e: f;
+      }
+    }
+  }
+  @layer x {
+    d {
+      e: g;
+    }
+  }
 }
 ```
 

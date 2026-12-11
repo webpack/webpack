@@ -21,8 +21,8 @@ Stylesheet[0,63]
 
 ```
 a {
--WEBKIT-border-radius: 12px;
--webkit-BORDER-radius: 10px;
+  -WEBKIT-border-radius: 12px;
+  -webkit-BORDER-radius: 10px;
 }
 ```
 

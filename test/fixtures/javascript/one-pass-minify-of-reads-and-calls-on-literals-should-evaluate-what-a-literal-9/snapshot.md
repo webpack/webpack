@@ -46,10 +46,10 @@ Program[0,105] sourceType="module"
 
 ```
 Array.prototype.join = function() {
-return "patched";
+  return "patched";
 };
 function f(x) {
-return [ +x, "a" ].join("");
+  return [+x, "a"].join("");
 }
 console.log(f(1));
 ```

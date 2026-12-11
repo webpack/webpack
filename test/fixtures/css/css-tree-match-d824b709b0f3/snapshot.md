@@ -23,6 +23,6 @@ warning[5,6]:unexpected-right-curly-bracket error[6,6]:eof-in-qualified-rule
 
 ```
 a {
-p: ;
+  p: ;
 }
 ```

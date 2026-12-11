@@ -32,7 +32,7 @@ Stylesheet[0,39]
 
 ```
 a {
-color: RGB(from blue 0 0 0 / 0.5);
+  color: RGB(from blue 0 0 0 / 0.5);
 }
 ```
 

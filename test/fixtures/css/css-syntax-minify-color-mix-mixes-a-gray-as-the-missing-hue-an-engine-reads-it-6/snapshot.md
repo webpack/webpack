@@ -32,7 +32,7 @@ Stylesheet[0,51]
 
 ```
 a {
-color: color-mix(in hsl,#ff0 12%,hsl(280 0% 50%));
+  color: color-mix(in hsl,#ff0 12%,hsl(280 0% 50%));
 }
 ```
 

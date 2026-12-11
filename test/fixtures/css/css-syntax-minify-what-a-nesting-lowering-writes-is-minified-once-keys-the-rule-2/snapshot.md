@@ -29,10 +29,10 @@ Stylesheet[0,37]
 
 ```
 .t {
---c: 1;
-color: navy;
+  --c: 1;
+  color: navy;
 }.t .u {
-color: navy;
+  color: navy;
 }
 ```
 

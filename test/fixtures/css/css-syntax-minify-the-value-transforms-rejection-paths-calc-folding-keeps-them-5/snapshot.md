@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 a {
-x: STEPS(calc(1),JUMP-NONE);
+  x: STEPS(calc(1),JUMP-NONE);
 }
 ```
 

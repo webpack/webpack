@@ -35,7 +35,7 @@ Program[0,51] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log([ 1, , 2 ][1], [ 1, 2 ][-2], [ 1, 2 ][1.5]);
+console.log([1, , 2][1], [1, 2][-2], [1, 2][1.5]);
 ```
 
 ## prints {"mode":"minify"}: code

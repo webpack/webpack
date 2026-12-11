@@ -33,7 +33,7 @@ Stylesheet[0,52]
 
 ```
 a {
-color: color(rgba(0, 0, 0, 0) lightness(50%));
+  color: color(rgba(0, 0, 0, 0) lightness(50%));
 }
 ```
 

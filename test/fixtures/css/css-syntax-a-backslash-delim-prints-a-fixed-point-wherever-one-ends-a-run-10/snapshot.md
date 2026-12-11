@@ -32,7 +32,7 @@ warning[6,7]:invalid-escape
 ```
 a[x=y \
 ] {
-color: red;
+  color: red;
 }
 ```
 

@@ -98,28 +98,28 @@ Program[0,437] sourceType="module"
 ```
 var log = [];
 function f(v) {
-log.push(v);
-return v;
+  log.push(v);
+  return v;
 }
 switch (f(1)) {
-default:
-var b;
+  default:
+  var b;
 }
 switch (f(2)) {
-case 1:
-default:
-f(3);
-var c;
-f(4);
+  case 1:
+  default:
+  f(3);
+  var c;
+  f(4);
 }
 if (log.length) switch (f(5)) {
-default:
-f(6);
-var d;
+  default:
+  f(6);
+  var d;
 }
 if (log.length) switch (f(7)) {
-default:
-var e;
+  default:
+  var e;
 }
 console.log(log.join(), b, c, d, e);
 ```

@@ -21,6 +21,5 @@ Stylesheet[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-.ab.cd.ef {
-}
+.ab.cd.ef {}
 ```

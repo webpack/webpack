@@ -27,11 +27,11 @@ Program[0,46] sourceType="module"
 
 ```
 for (;;) {
-if (a()) {
-b();
-continue;
-}
-c();
+  if (a()) {
+    b();
+    continue;
+  }
+  c();
 }
 ```
 

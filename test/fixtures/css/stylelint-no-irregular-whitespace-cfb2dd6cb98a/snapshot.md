@@ -20,6 +20,5 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[attr="test"] {
-}
+a[attr="test"] {}
 ```

@@ -23,7 +23,7 @@ Stylesheet[0,23]
 
 ```
 div:has(a,) {
-color: red;
+  color: red;
 }
 ```
 

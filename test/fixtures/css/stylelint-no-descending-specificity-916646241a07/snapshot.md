@@ -49,17 +49,17 @@ Stylesheet[0,80]
 
 ```
 .foo {
-& h2 {
-& + p {
-color: red;
-}
-}
+  & h2 {
+    & + p {
+      color: red;
+    }
+  }
 }h1 {
-& h2 {
-& + #baz {
-color: red;
-}
-}
+  & h2 {
+    & + #baz {
+      color: red;
+    }
+  }
 }
 ```
 

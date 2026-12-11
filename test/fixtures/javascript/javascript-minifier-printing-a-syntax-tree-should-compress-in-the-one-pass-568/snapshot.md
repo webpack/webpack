@@ -68,27 +68,27 @@ Program[0,173] sourceType="module"
 
 ```
 while (a && b) {
-if (delete x.a) {} else {
-break;
-}
-f();
-}
-while (a) {
-if (c) ; else break;
-f();
-}
-for (;;) {
-if (c) {} else break;
-f();
+  if (delete x.a) {} else {
+    break;
+  }
+  f();
 }
 while (a) {
-if (c) {
-var q;
-} else break;
-f();
+  if (c) ; else break;
+  f();
 }
 for (;;) {
-if (x) {} else break;
+  if (c) {} else break;
+  f();
+}
+while (a) {
+  if (c) {
+    var q;
+  } else break;
+  f();
+}
+for (;;) {
+  if (x) {} else break;
 }
 ```
 

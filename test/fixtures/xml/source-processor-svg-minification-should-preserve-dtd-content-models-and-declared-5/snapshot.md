@@ -20,5 +20,14 @@ Document[0,207]
 ## prints {"mode":"beautify"}: code
 
 ```
+<!DOCTYPE svg [<!ENTITY % defaults SYSTEM "defaults.dtd">%defaults;]><svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:e="http://www.inkscape.org/namespaces/inkscape"
+><metadata>required</metadata><e:view/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <!DOCTYPE svg [<!ENTITY % defaults SYSTEM "defaults.dtd">%defaults;]><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><metadata>required</metadata><e:view/></svg>
 ```

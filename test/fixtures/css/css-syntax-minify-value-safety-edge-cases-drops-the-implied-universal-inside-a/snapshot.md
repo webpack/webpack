@@ -23,7 +23,7 @@ Stylesheet[0,15]
 
 ```
 a:not(*.g) {
-b: c;
+  b: c;
 }
 ```
 

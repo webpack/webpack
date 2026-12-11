@@ -23,10 +23,10 @@ Stylesheet[0,65]
 
 ```
 @starting-style {
-.a {
-padding: 1px;
-padding: env(safe-area-inset-top);
-}
+  .a {
+    padding: 1px;
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

@@ -38,15 +38,19 @@ Program[0,118] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-"use strict";
-})();
-(() => {
-"use strict";
-})();
+(
+  function() {
+    "use strict";
+  }
+)();
+(
+  () => {
+    "use strict";
+  }
+)();
 y = function() {
-"use strict";
-return 1;
+  "use strict";
+  return 1;
 }();
 x();
 ```

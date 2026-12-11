@@ -20,6 +20,5 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[data-foo=":-webkit-full-screen"] {
-}
+a[data-foo=":-webkit-full-screen"] {}
 ```

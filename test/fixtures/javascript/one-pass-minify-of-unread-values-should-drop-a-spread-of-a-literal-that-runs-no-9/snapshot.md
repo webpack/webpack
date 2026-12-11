@@ -19,12 +19,6 @@ Program[0,10] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ ...[ i++ ] ];
-```
-
-## prints {"mode":"minify"}: code
-
-```
 [...[i++]];
 ```
 

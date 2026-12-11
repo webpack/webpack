@@ -27,9 +27,9 @@ Stylesheet[0,59]
 
 ```
 .p {
-@media (width>=600px) {
-padding: env(safe-area-inset-top);
-}
+  @media (width>=600px) {
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

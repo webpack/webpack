@@ -22,8 +22,8 @@ Stylesheet[0,46]
 
 ```
 a {
-column-rule: 1px solid;
-column-rule-color: red;
+  column-rule: 1px solid;
+  column-rule-color: red;
 }
 ```
 

@@ -28,10 +28,10 @@ Stylesheet[0,57]
 
 ```
 @layer base {
-.a {
-grid-column: span 2/3;
-grid-column-start: 1;
-}
+  .a {
+    grid-column: span 2/3;
+    grid-column-start: 1;
+  }
 }
 ```
 

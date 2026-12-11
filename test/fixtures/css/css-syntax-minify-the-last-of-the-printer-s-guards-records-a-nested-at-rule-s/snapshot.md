@@ -22,9 +22,9 @@ Stylesheet[0,34]
 
 ```
 .p {
-@media print {
-user-select: none;
-}
+  @media print {
+    user-select: none;
+  }
 }
 ```
 

@@ -41,14 +41,14 @@ Program[0,165] sourceType="module"
 
 ```
 class Foo {
-foo() {
-switch (1) {
-case MatrixType.IsScaling | MatrixType.IsTranslation:
-}
-}
-bar() {
-switch (typeA << 4 | typeB) {}
-}
+  foo() {
+    switch (1) {
+      case MatrixType.IsScaling | MatrixType.IsTranslation:
+    }
+  }
+  bar() {
+    switch (typeA << 4 | typeB) {}
+  }
 }
 ```
 

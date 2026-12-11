@@ -18,7 +18,7 @@ Stylesheet[14,20]
 
 ```
 /* @LICENSE */a {
-x: 1;
+  x: 1;
 }
 ```
 

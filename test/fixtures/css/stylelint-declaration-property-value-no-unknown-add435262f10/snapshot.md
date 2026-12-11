@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-text-spacing-trim: bar;
+  text-spacing-trim: bar;
 }
 ```
 

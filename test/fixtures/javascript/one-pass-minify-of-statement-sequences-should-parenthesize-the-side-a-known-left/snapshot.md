@@ -67,13 +67,15 @@ Program[0,119] sourceType="module"
 ```
 var x;
 0 || function() {
-console.log(1);
+  console.log(1);
 }.call();
-1 && {f() {
-console.log(2);
-}}.f();
+1 && {
+  f() {
+    console.log(2);
+  }
+}.f();
 x = 0 || function() {
-return 4;
+  return 4;
 }.call();
 console.log(x);
 ```

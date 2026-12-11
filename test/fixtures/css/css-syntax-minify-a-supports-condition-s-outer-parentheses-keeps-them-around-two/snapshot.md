@@ -30,9 +30,9 @@ Stylesheet[0,31]
 
 ```
 @supports ((a:b) (c:d)) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

@@ -23,7 +23,7 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({__proto__: null, set __proto__(x) {}});
+({ __proto__: null, set __proto__(x) {} });
 ```
 
 ## prints {"mode":"minify"}: code

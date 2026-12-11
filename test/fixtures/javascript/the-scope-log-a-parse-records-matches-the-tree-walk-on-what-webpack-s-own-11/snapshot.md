@@ -35,17 +35,17 @@ Program[0,70] sourceType="module"
 
 ```
 {
-let x;
+  let x;
 }
 {
-x;
-class D {}
+  x;
+  class D {}
 }
 switch (y) {
-case 1:
-;
-case 2:
-let z;
+  case 1:
+  ;
+  case 2:
+  let z;
 }
 ```
 

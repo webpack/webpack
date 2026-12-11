@@ -24,7 +24,7 @@ warning[20,21]:missing-qualified-rule-block
 
 ```
 .foo {
-*width: 100px;
+  *width: 100px;
 }
 ```
 

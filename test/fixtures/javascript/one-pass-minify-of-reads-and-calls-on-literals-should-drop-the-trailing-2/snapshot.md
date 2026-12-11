@@ -29,7 +29,7 @@ Program[0,46] sourceType="module"
 
 ```
 function f(a, b) {
-return a;
+  return a;
 }
 console.log(f.length);
 ```

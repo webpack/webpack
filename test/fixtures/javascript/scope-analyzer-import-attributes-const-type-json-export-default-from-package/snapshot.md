@@ -26,7 +26,7 @@ Program[0,84] sourceType="module"
 
 ```
 const type = "json";
-export { default } from "./package.json"with{type: "json"};
+export { default } from "./package.json"with{ type: "json" };
 ```
 
 ## prints {"mode":"minify"}: code

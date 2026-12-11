@@ -31,9 +31,9 @@ Stylesheet[0,67]
 
 ```
 @supports (display:grid) {
-.a {
-transform: translateX(calc(1rem - 0%));
-}
+  .a {
+    transform: translateX(calc(1rem - 0%));
+  }
 }
 ```
 

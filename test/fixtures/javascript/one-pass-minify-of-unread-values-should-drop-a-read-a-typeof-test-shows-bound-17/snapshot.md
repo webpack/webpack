@@ -25,7 +25,7 @@ Program[0,30] sourceType="module"
 
 ```
 function f(y) {
-typeof x === y && x;
+  typeof x === y && x;
 }
 ```
 

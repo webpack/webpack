@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
-my-prop: 3.1%;
+  my-prop: 3.1%;
 }
 ```
 

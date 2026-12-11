@@ -63,13 +63,20 @@ Program[0,186] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.defineProperty(Object.prototype, "b", {get() {
-this.x = 2;
-return 5;
-}, configurable: true});
+Object.defineProperty(
+  Object.prototype,
+  "b",
+  {
+    get() {
+      this.x = 2;
+      return 5;
+    },
+    configurable: true
+  }
+);
 function f() {
-const o = {x: 1};
-return [ o.b, o.x ];
+  const o = { x: 1 };
+  return [o.b, o.x];
 }
 console.log(f());
 ```

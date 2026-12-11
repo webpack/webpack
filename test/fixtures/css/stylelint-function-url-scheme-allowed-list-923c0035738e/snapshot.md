@@ -20,7 +20,7 @@ Stylesheet[0,56]
 
 ```
 a {
-background-image: url('https://example.com:3000');
+  background-image: url('https://example.com:3000');
 }
 ```
 

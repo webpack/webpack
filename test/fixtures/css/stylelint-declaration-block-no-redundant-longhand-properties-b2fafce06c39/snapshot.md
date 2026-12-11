@@ -28,10 +28,10 @@ Stylesheet[0,143]
 
 ```
 a {
-transition-delay: 500ms;
-transition-duration: 250ms;
-transition-timing-function: ease-in-out;
-transition-property: transform, visibility;
+  transition-delay: 500ms;
+  transition-duration: 250ms;
+  transition-timing-function: ease-in-out;
+  transition-property: transform, visibility;
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,9]
 
 ```
 a {
-p: from;
+  p: from;
 }
 ```
 

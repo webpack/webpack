@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
-width: -webkit-max-content;
-width: max-content;
+  width: -webkit-max-content;
+  width: max-content;
 }
 ```
 

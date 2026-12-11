@@ -25,7 +25,7 @@ Stylesheet[0,68]
 
 ```
 a {
-border-color: tRaNsPaReNt tRaNsPaReNt tRaNsPaReNt tRaNsPaReNt;
+  border-color: tRaNsPaReNt tRaNsPaReNt tRaNsPaReNt tRaNsPaReNt;
 }
 ```
 

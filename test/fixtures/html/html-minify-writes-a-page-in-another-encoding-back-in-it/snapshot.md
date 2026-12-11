@@ -30,7 +30,7 @@ warning[0,26]:expected-doctype-but-got-start-tag
 ```
 <meta charset="shift_jis">
 <!-- a comment -->
-<p   title="ú{" >ºÐ &amp; © A</p>
+<p title="ú{">ºÐ &amp; © A</p>
 ```
 
 ## prints {"mode":"minify"}: code

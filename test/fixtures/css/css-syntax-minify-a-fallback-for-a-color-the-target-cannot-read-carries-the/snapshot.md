@@ -26,7 +26,7 @@ Stylesheet[0,53]
 
 ```
 a {
-background: linear-gradient(oklch(0.7 0.1 20),#fff);
+  background: linear-gradient(oklch(0.7 0.1 20),#fff);
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 div .foo {
-color: red;
+  color: red;
 }
 ```
 

@@ -17,7 +17,7 @@ Stylesheet[0,30]
 
 ```
 @font-face {
-font-family: "name";
+  font-family: "name";
 }
 ```
 

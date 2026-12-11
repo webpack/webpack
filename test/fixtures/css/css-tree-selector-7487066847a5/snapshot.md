@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 :has {
-color: red;
+  color: red;
 }
 ```
 

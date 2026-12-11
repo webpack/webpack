@@ -21,7 +21,7 @@ Stylesheet[0,25]
 
 ```
 a:dir(rtl) {
-color: red;
+  color: red;
 }
 ```
 

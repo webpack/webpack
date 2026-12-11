@@ -57,12 +57,14 @@ Program[0,96] sourceType="module"
 
 ```
 L: for (var i = 0; i < 2; i++) {
-(function() {
-M: for (var j = 0; j < 3; j++) {
-if (j == 1) break M;
-console.log(i, j);
-}
-})();
+  (
+    function() {
+      M: for (var j = 0; j < 3; j++) {
+        if (j == 1) break M;
+        console.log(i, j);
+      }
+    }
+  )();
 }
 ```
 

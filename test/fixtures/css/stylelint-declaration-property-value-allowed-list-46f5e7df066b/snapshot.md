@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 div {
-whitespace: pre;
+  whitespace: pre;
 }
 ```
 

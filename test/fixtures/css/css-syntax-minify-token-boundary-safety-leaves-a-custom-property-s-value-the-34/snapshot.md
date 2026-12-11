@@ -24,7 +24,7 @@ error[11,11]:eof-in-url
 
 ```
 a {
-b: URL(./i);
+  b: URL(./i);
 }
 ```
 

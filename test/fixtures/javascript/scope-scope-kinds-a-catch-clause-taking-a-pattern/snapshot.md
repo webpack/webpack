@@ -34,10 +34,10 @@ Program[0,45] sourceType="module"
 
 ```
 try {
-a;
-} catch ({m, s: [t] = u}) {
-m;
-t;
+  a;
+} catch ({ m, s: [t] = u }) {
+  m;
+  t;
 }
 ```
 

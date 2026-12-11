@@ -31,15 +31,15 @@ Stylesheet[0,32]
 
 ```
 a {
-.x {
-top: 0;
-}
-.y {
-top: 1px;
-}
-.z {
-top: 0;
-}
+  .x {
+    top: 0;
+  }
+  .y {
+    top: 1px;
+  }
+  .z {
+    top: 0;
+  }
 }
 ```
 

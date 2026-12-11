@@ -26,7 +26,7 @@ warning[12,13]:newline-in-string
 
 ```
 a {
-p: foo 'asd
+  p: foo 'asd
 ;
 }
 ```

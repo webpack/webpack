@@ -24,9 +24,11 @@ Program[0,39] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-[a, b, c] = array;
-})();
+(
+  function() {
+    [a, b, c] = array;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,10 +26,12 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-define(() => {
-var w = 42;
-return w + l;
-});
+define(
+  () => {
+    var w = 42;
+    return w + l;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,7 +30,7 @@ Stylesheet[0,57]
 
 ```
 @media (min-width: 700px), (min-height: 400px) {
-color: red;
+  color: red;
 }
 ```
 

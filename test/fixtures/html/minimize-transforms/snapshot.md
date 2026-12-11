@@ -554,7 +554,10 @@ warning[2080,2084]:unexpected-cell-in-table-body
 ```
 <!DOCTYPE HTML><html lang="en"><head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+>
 	<meta name="description" content="a,  b kept as written">
 	<title>Transform corpus</title>
 	<style type="text/css">
@@ -605,7 +608,10 @@ warning[2080,2084]:unexpected-cell-in-table-body
 	</form>
 	<div checked="checked">not boolean here</div>
 	<img srcset="a.png 1x,   b.png 2x" src="a.png" alt="unquoted where legal">
-	<img srcset="  bare.png   ,  next.png 2x  " alt="descriptor-less keeps its space">
+	<img
+  srcset="  bare.png   ,  next.png 2x  "
+  alt="descriptor-less keeps its space"
+>
 	<img srcset="a.png 100w 2x" alt="invalid srcset kept">
 	<img srcset="data:image/gif;base64,R0lGOD 1x, b.png 2x" alt="comma in url">
 	<a rel="noopener   noreferrer" ping="  /a    /b  " href="x">token lists collapse</a>
@@ -614,7 +620,11 @@ warning[2080,2084]:unexpected-cell-in-table-body
 	<output for="a   b">for is a token list here</output>
 	<link rel="  stylesheet  " sizes="  16x16   32x32  " href="s.css">
 	<link rel="preload" as="script" blocking="  render   render  " href="p.js">
-	<div part="  a   b  " itemscope="itemscope" itemtype="  https://schema.org/Thing  ">globals</div>
+	<div
+  part="  a   b  "
+  itemscope="itemscope"
+  itemtype="  https://schema.org/Thing  "
+>globals</div>
 	<div headingreset="headingreset" headingoffset="  02  " tabindex=" -01 ">heading globals</div>
 	<table><tr><th id="h">h</th><td headers="  h   h2  " rowspan="  02 ">headers is a token list</td></tr></table>
 	<ol><li value=" +5 ">li value is signed</li></ol>
@@ -622,7 +632,14 @@ warning[2080,2084]:unexpected-cell-in-table-body
 	<div dir="RTL" translate="NO" contenteditable="TRUE">enumerated values fold</div>
 	<ol type="A"><li>A and a are two keywords, so type stays</li></ol>
 	<a target="MyFrame" href="x">a named target is not a keyword</a>
-	<img src="a.png" hspace=" 04 " vspace="  0 " longdesc="  d.html " lowsrc=" l.png " alt="legacy img attributes">
+	<img
+  src="a.png"
+  hspace=" 04 "
+  vspace="  0 "
+  longdesc="  d.html "
+  lowsrc=" l.png "
+  alt="legacy img attributes"
+>
 	<object codebase="  c/ " data=" o.bin " width=" 08 " hspace=" 02 "></object>
 	<a href="  trimmed.html  ">url ends trimmed</a>
 	<img src=" a.png " width="  10  " height=" 020 " alt="  alt keeps its spaces  ">
@@ -630,11 +647,15 @@ warning[2080,2084]:unexpected-cell-in-table-body
 	<textarea rows=" 3 " cols=" 04 ">x</textarea>
 	<input type="file" accept="  .png ,  .jpg  ">
 	<map><area coords=" 1 , 2 , 3 " shape="rect"></map>
-	<img sizes="(max-width: 100px)   100px ,   200px" srcset="s.png 1x" alt="sizes keeps its media condition">
+	<img
+  sizes="(max-width: 100px)   100px ,   200px"
+  srcset="s.png 1x"
+  alt="sizes keeps its media condition"
+>
 	<a href="x?a=1" title="quoted: has =">kept quoted</a>
 	<a href="plain.html">unquoted</a>
 	<br/>
-	<input type="text" />
+	<input type="text"/>
 	<svg viewBox="0 0 8 8"><rect x="1" y="2" class="a    b"/><circle R="1"/><myCustomThing/></svg>
 	<script type="application/json">{ "a" : 1 ,  "b" : [ 1 , 2 ] , "s" : "keep   spaces" }</script>
 	<script type="application/ld+json">{ "@context" : "https://schema.org" , "big" : 12345678901234567890 , "n" : 1.0 }</script>
@@ -665,7 +686,10 @@ warning[2080,2084]:unexpected-cell-in-table-body
 	<input type="file" accept=" image/ png , .jpg ">
 	<map><area shape="poly" coords=" 1 2 , 3 , 4 5 "></map>
 	<input type="checkbox" alpha="alpha">
-	<template shadowrootclonable="shadowrootclonable" shadowrootserializable="shadowrootserializable"><span>a</span></template>
+	<template
+  shadowrootclonable="shadowrootclonable"
+  shadowrootserializable="shadowrootserializable"
+><span>a</span></template>
 	<img controls="controls" src="a.png" alt="controls is boolean on img now">
 	<table><tr><td nowrap="nowrap">obsolete but still boolean</td></tr></table>
 	<hr noshade="noshade">

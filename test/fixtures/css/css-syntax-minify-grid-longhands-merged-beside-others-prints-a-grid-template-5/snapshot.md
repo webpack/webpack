@@ -22,9 +22,9 @@ Stylesheet[0,105]
 
 ```
 a {
-grid-template-rows: 1px !important;
-grid-template-columns: 3px !important;
-grid-template-areas: "a" !important;
+  grid-template-rows: 1px !important;
+  grid-template-columns: 3px !important;
+  grid-template-areas: "a" !important;
 }
 ```
 

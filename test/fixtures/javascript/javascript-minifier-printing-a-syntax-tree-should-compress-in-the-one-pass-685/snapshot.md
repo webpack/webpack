@@ -61,7 +61,12 @@ Program[0,109] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ [ g() ].concat(1).join(), [ 1 ].concat([ g() ]).join(), [ 1 ].concat((g(), 2)).join(), [ 1 ].concat(void 0, null).join() ];
+x = [
+  [g()].concat(1).join(),
+  [1].concat([g()]).join(),
+  [1].concat((g(), 2)).join(),
+  [1].concat(void 0, null).join()
+];
 ```
 
 ## prints {"mode":"minify"}: code

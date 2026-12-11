@@ -22,7 +22,7 @@ Stylesheet[0,41]
 
 ```
 .firstClass .secondClass {
-color: pink;
+  color: pink;
 }
 ```
 

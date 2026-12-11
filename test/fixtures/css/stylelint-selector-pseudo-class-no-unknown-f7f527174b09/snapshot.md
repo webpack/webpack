@@ -19,8 +19,7 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page :nth(2n) {
-}
+@page :nth(2n) {}
 ```
 
 ## prints {"mode":"minify"}: code

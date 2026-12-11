@@ -21,7 +21,7 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ ...items ].length = 0;
+[...items].length = 0;
 ```
 
 ## prints {"mode":"minify"}: code

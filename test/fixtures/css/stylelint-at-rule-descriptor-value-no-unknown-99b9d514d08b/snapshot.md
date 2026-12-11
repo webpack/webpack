@@ -22,8 +22,8 @@ Stylesheet[0,47]
 
 ```
 @property --foo {
-syntax: bar;
-inherits: baz;
+  syntax: bar;
+  inherits: baz;
 }
 ```
 

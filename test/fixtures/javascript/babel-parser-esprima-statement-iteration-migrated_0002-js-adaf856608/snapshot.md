@@ -25,8 +25,8 @@ Program[0,32] sourceType="module"
 
 ```
 do {
-x++;
-y--;
+  x++;
+  y--;
 } while (x < 10);
 ```
 

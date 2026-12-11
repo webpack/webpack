@@ -26,8 +26,8 @@ Program[0,45] sourceType="module"
 
 ```
 function m() {
-new RegExp("[");
-RegExp("a", "q");
+  new RegExp("[");
+  RegExp("a", "q");
 }
 ```
 

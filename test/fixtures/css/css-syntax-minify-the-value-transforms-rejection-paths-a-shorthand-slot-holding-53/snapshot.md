@@ -29,7 +29,7 @@ Stylesheet[0,44]
 
 ```
 a {
-transition: opacity 1s ease,,color 2s ease;
+  transition: opacity 1s ease,,color 2s ease;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 div {
-whitespace: nowrap;
+  whitespace: nowrap;
 }
 ```
 

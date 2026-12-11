@@ -29,11 +29,11 @@ Stylesheet[0,33]
 
 ```
 .a {
-inset: 0;
+  inset: 0;
 }.b {
-top: 1px;
+  top: 1px;
 }.c {
-inset: 0;
+  inset: 0;
 }
 ```
 

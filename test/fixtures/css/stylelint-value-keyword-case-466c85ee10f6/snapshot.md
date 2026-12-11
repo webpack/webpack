@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 ol {
-list-style-type: SOMALI;
+  list-style-type: SOMALI;
 }
 ```
 

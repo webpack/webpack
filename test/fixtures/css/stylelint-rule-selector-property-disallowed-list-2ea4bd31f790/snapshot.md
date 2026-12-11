@@ -24,10 +24,10 @@ Stylesheet[0,35]
 
 ```
 a {
-b {
-width: 100%;
-}
-color: red;
+  b {
+    width: 100%;
+  }
+  color: red;
 }
 ```
 

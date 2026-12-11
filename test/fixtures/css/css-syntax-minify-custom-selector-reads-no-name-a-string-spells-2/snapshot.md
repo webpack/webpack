@@ -37,7 +37,7 @@ Stylesheet[0,102]
 
 ```
 @custom-selector :--bar h1;@custom-selector :--foo .a\:--bar,[data-z="a\"b' :--bar"];:--foo {
-color: red;
+  color: red;
 }
 ```
 

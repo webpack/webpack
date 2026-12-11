@@ -30,9 +30,9 @@ Stylesheet[0,31]
 
 ```
 .x {
-&:where(.a > .b) {
-color: red;
-}
+  &:where(.a > .b) {
+    color: red;
+  }
 }
 ```
 

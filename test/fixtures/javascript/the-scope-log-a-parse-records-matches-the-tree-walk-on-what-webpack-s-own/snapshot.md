@@ -37,7 +37,7 @@ Program[0,49] sourceType="module"
 
 ```
 [a = b] = c;
-({d = e} = f);
+({ d = e } = f);
 for ([g = h] of i) ;
 ```
 

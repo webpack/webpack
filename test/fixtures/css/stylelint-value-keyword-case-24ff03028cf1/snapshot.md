@@ -20,7 +20,7 @@ Stylesheet[0,32]
 
 ```
 a {
-display: bar(--camelCase);
+  display: bar(--camelCase);
 }
 ```
 

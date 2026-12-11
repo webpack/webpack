@@ -28,10 +28,12 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(() => {
-if (s) a(); else b();
-return x;
-});
+f(
+  () => {
+    if (s) a(); else b();
+    return x;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

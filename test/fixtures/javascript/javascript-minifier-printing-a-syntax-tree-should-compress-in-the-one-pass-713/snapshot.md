@@ -30,10 +30,12 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-let a = f();
-g(a, a);
-})();
+(
+  function() {
+    let a = f();
+    g(a, a);
+  }
+)();
 x();
 ```
 

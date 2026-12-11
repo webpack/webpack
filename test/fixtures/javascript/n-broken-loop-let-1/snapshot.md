@@ -79,8 +79,8 @@ Program[0,348] sourceType="module"
 ```
 var log = [];
 function f(v) {
-log.push(v);
-return v;
+  log.push(v);
+  return v;
 }
 const a = 9;
 for (const a = 1; a < 3; f(0)) break;

@@ -37,7 +37,7 @@ Program[0,46] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {k: 0 || (() => 1), [0 || (() => 1)]: 1}, y = [ 0 || (() => 1) ];
+x = { k: 0 || (() => 1), [0 || (() => 1)]: 1 }, y = [0 || (() => 1)];
 ```
 
 ## prints {"mode":"minify"}: code

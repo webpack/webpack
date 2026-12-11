@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
-z-index: sign(5px);
+  z-index: sign(5px);
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 a {
-translate: 1px;
+  translate: 1px;
 }
 ```
 

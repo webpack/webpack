@@ -41,15 +41,15 @@ Stylesheet[0,96]
 
 ```
 @\6d edia (min-width:1px) {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }.b {
-color: green;
+  color: green;
 }@\6d edia (min-width:1px) {
-.c {
-color: blue;
-}
+  .c {
+    color: blue;
+  }
 }
 ```
 

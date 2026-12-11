@@ -43,7 +43,7 @@ Program[0,101] sourceType="module"
 ```
 let a, c;
 function n() {
-new.target;
+  new.target;
 }
 import.meta.url;
 export { a as b, c };

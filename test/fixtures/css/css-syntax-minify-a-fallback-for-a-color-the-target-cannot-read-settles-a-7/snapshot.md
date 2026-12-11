@@ -36,8 +36,8 @@ Stylesheet[0,67]
 
 ```
 a {
-color: #ba00c2;
-color: rgb(from color-mix(in oklch,red,blue) r g b);
+  color: #ba00c2;
+  color: rgb(from color-mix(in oklch,red,blue) r g b);
 }
 ```
 

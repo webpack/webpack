@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 :LanG(en-US) {
-color: red;
+  color: red;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,16]
 
 ```
 a {
-animation: 1 2;
+  animation: 1 2;
 }
 ```
 

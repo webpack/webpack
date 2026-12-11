@@ -22,7 +22,7 @@ Stylesheet[0,31]
 
 ```
 a {
-grid-auto-flow: row row dense;
+  grid-auto-flow: row row dense;
 }
 ```
 

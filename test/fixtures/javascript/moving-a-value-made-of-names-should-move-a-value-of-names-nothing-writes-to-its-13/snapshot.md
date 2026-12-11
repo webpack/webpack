@@ -45,13 +45,13 @@ Program[0,86] sourceType="module"
 
 ```
 function f(p) {
-async function i() {
-var n = !r;
-await p;
-return n;
-}
-var t = i(), r = 1;
-return t;
+  async function i() {
+    var n = !r;
+    await p;
+    return n;
+  }
+  var t = i(), r = 1;
+  return t;
 }
 f(0);
 ```

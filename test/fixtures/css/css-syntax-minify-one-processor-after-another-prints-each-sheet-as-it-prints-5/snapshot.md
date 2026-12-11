@@ -28,9 +28,9 @@ Stylesheet[0,52]
 
 ```
 a::-webkit-input-placeholder {
-x: 1;
+  x: 1;
 }a::placeholder {
-x: 1;
+  x: 1;
 }
 ```
 

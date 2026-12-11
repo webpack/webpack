@@ -31,8 +31,8 @@ Stylesheet[0,60]
 
 ```
 a {
-margin: 0 1px 2px 3px;
-transition: margin-left 0 ease;
+  margin: 0 1px 2px 3px;
+  transition: margin-left 0 ease;
 }
 ```
 

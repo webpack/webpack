@@ -22,7 +22,6 @@ Stylesheet[0,22]
 
 ```
 label {
-&:enabled {
-}
+  &:enabled {}
 }
 ```

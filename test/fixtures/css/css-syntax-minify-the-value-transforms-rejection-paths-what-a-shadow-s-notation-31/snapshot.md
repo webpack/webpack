@@ -22,7 +22,7 @@ Stylesheet[0,21]
 
 ```
 a {
-box-shadow: 0 0 red;
+  box-shadow: 0 0 red;
 }
 ```
 

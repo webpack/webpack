@@ -25,11 +25,11 @@ Program[0,42] sourceType="module"
 
 ```
 function f() {
-for (;;) {
-break;
-var x;
-}
-return x;
+  for (;;) {
+    break;
+    var x;
+  }
+  return x;
 }
 ```
 

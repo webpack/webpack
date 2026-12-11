@@ -24,10 +24,9 @@ Stylesheet[0,27]
 
 ```
 a {
-color: red;
-}i {
-}b {
-color: red;
+  color: red;
+}i {}b {
+  color: red;
 }
 ```
 

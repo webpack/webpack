@@ -29,13 +29,13 @@ Stylesheet[0,59]
 
 ```
 a {
-color: pink;
-b {
-color: red;
-}
-c {
-color: blue;
-}
+  color: pink;
+  b {
+    color: red;
+  }
+  c {
+    color: blue;
+  }
 }
 ```
 

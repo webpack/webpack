@@ -30,12 +30,12 @@ Program[0,41] sourceType="module"
 
 ```
 class A extends B {
-constructor() {
-a;
-}
-m() {
-a;
-}
+  constructor() {
+    a;
+  }
+  m() {
+    a;
+  }
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,25]
 
 ```
 [data-foo=bar] {
-color: red;
+  color: red;
 }
 ```
 

@@ -30,11 +30,11 @@ Program[0,100] sourceType="module"
 
 ```
 function f() {
-function g() {
-let b = 0;
-return b + b;
-}
-return g;
+  function g() {
+    let b = 0;
+    return b + b;
+  }
+  return g;
 }
 ```
 

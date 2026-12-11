@@ -32,7 +32,7 @@ Stylesheet[0,42]
 
 ```
 a {
-color: hsl(from red calc(h + 40deg) s l);
+  color: hsl(from red calc(h + 40deg) s l);
 }
 ```
 

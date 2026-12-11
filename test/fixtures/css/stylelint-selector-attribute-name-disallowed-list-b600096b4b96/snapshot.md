@@ -21,6 +21,5 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-div[lang~="en-us"] {
-}
+div[lang~="en-us"] {}
 ```

@@ -41,12 +41,14 @@ Program[0,115] sourceType="module"
 
 ```
 try {
-(function() {
-const {} = Object;
-console.log("no throw");
-})();
+  (
+    function() {
+      const {} = Object;
+      console.log("no throw");
+    }
+  )();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 

@@ -26,7 +26,7 @@ error[8,9]:eof-in-escape error[9,9]:eof-in-qualified-rule
 
 ```
 a {
-b: c d;
+  b: c d;
 }
 ```
 

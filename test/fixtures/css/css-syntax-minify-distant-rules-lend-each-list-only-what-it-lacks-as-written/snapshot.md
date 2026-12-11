@@ -85,33 +85,33 @@ Stylesheet[0,211]
 
 ```
 .a {
-margin: 0;
-padding: 0;
-color: red;
+  margin: 0;
+  padding: 0;
+  color: red;
 }.x {
-top: 1px;
+  top: 1px;
 }.b {
-margin: 0;
-padding: 0;
-color: red;
+  margin: 0;
+  padding: 0;
+  color: red;
 }.y {
-top: 2px;
+  top: 2px;
 }.c {
-margin: 0;
-padding: 0;
-color: red;
+  margin: 0;
+  padding: 0;
+  color: red;
 }.z {
-top: 3px;
+  top: 3px;
 }.a,.c {
-margin: 0;
-padding: 0;
-color: red;
+  margin: 0;
+  padding: 0;
+  color: red;
 }.w {
-top: 4px;
+  top: 4px;
 }.b,.c {
-margin: 0;
-padding: 0;
-color: red;
+  margin: 0;
+  padding: 0;
+  color: red;
 }
 ```
 

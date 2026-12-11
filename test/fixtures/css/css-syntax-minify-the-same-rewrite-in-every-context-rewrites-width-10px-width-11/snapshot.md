@@ -27,9 +27,9 @@ Stylesheet[0,41]
 
 ```
 @scope (.card) {
-.a {
-width: calc(var(--w)*2);
-}
+  .a {
+    width: calc(var(--w)*2);
+  }
 }
 ```
 

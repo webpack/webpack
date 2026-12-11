@@ -24,7 +24,7 @@ error[9,9]:eof-in-url
 
 ```
 a {
-b: url(x);
+  b: url(x);
 }
 ```
 

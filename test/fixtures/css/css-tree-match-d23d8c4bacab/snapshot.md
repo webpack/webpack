@@ -18,7 +18,7 @@ Stylesheet[0,10]
 
 ```
 a {
-p: bar12;
+  p: bar12;
 }
 ```
 

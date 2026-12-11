@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 .\1F600  {
-color: red;
+  color: red;
 }
 ```
 

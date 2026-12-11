@@ -29,11 +29,11 @@ Stylesheet[0,53]
 
 ```
 .p {
-&:hover {
-grid-area: 1/1;
-color: red;
-grid-row-start: 2;
-}
+  &:hover {
+    grid-area: 1/1;
+    color: red;
+    grid-row-start: 2;
+  }
 }
 ```
 

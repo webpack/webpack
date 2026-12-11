@@ -23,6 +23,5 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:not(:first-child:lang(en)) {
-}
+a:not(:first-child:lang(en)) {}
 ```

@@ -26,54 +26,44 @@ Stylesheet[0,70692]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 86709, sha256 b332eafec65382ab
+length 110727, sha256 2c71836011d12921
 .p {
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-color: red;
-margin: 4px;
-}
-.c4>d4 {
-color: red;
-margin: 5px;
-}
-.c5>d5 {
-color:
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+    margin: 2px;
+  }
+  .c2>d2 {
+    color: red;
+    margin: 3px;
+  }
+  .c3>d3 {
+    color: red;
+    margin: 4px;
+  }
+  .
 …
-6 {
-color: red;
-margin: 1997px;
-}
-.c1997>d1997 {
-color: red;
-margin: 1998px;
-}
-.c1998>d1998 {
-color: red;
-margin: 1999px;
-}
-.c1999>d1999 {
-color: red;
-margin: 2000px;
-}
-b {
-x: 1;
-}
-a {
-x: 1;
-}
-c: d;
+ color: red;
+    margin: 1998px;
+  }
+  .c1998>d1998 {
+    color: red;
+    margin: 1999px;
+  }
+  .c1999>d1999 {
+    color: red;
+    margin: 2000px;
+  }
+  b {
+    x: 1;
+  }
+  a {
+    x: 1;
+  }
+  c: d;
 }
 ```
 

@@ -23,7 +23,7 @@ Program[0,35] sourceType="module"
 
 ```
 class A extends B {
-#a=super.b;
+  #a=super.b;
 }
 ```
 

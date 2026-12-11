@@ -31,9 +31,9 @@ Program[0,28] sourceType="module"
 
 ```
 f = x => {
-a();
-({}).b = x;
-return 1;
+  a();
+  ({}).b = x;
+  return 1;
 };
 ```
 

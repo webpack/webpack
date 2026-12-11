@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
--ms-flex-align: start;
-align-items: flex-start;
+  -ms-flex-align: start;
+  align-items: flex-start;
 }
 ```
 

@@ -34,7 +34,7 @@ Stylesheet[0,52]
 
 ```
 a {
-color: color(from blue display-p3 0 0 0 / 0.5);
+  color: color(from blue display-p3 0 0 0 / 0.5);
 }
 ```
 

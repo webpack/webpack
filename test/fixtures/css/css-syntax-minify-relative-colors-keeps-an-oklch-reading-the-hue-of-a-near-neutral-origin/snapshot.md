@@ -88,11 +88,11 @@ Stylesheet[0,198]
 
 ```
 a {
-color: oklch(from hsl(299.61 9.16% 89.28%) calc(l * .95) c calc(h - 30));
+  color: oklch(from hsl(299.61 9.16% 89.28%) calc(l * .95) c calc(h - 30));
 }b {
-color: oklch(from #808080 calc(l * .95) c calc(h - 30));
+  color: oklch(from #808080 calc(l * .95) c calc(h - 30));
 }c {
-color: oklch(from hsl(299.61 9.16% 89.28%) calc(l * .95) c 20);
+  color: oklch(from hsl(299.61 9.16% 89.28%) calc(l * .95) c 20);
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,36]
 
 ```
 .a label {
-color: red;
+  color: red;
 }
 ```
 

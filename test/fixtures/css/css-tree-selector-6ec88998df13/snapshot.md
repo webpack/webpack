@@ -21,7 +21,7 @@ Stylesheet[0,34]
 
 ```
 :nth-last-of-type(2n+1) {
-color: red;
+  color: red;
 }
 ```
 

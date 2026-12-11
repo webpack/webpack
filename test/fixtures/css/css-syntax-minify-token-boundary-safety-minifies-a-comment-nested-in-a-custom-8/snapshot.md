@@ -22,7 +22,7 @@ Stylesheet[0,21]
 
 ```
 a {
---x: foo( /*c*/ a );
+  --x: foo( /*c*/ a );
 }
 ```
 

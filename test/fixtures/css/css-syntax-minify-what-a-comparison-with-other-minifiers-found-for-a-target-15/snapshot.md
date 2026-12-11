@@ -24,9 +24,9 @@ Stylesheet[0,35]
 
 ```
 @supports (mask-image:none) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 

@@ -23,8 +23,7 @@ Stylesheet[0,27]
 
 ```
 @keyframes foo {
-0%,to {
-}
+  0%,to {}
 }
 ```
 

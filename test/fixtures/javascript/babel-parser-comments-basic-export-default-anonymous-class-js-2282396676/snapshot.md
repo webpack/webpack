@@ -21,7 +21,7 @@ Program[0,122] sourceType="module"
 
 ```
 export default class {
-method1() {}
+  method1() {}
 }
 ```
 

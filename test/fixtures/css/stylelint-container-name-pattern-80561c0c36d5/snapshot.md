@@ -23,6 +23,5 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-@container foo-bar scroll-state(stuck: top) {
-}
+@container foo-bar scroll-state(stuck: top) {}
 ```

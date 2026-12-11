@@ -85,8 +85,8 @@ Program[0,186] sourceType="module"
 ```
 Date();
 new Array(4);
-String({a: 1, b: [ 2 ]});
-Number([ 1 ]);
+String({ a: 1, b: [2] });
+Number([1]);
 Boolean(function() {});
 new Error("m");
 Math.max(1, "2");

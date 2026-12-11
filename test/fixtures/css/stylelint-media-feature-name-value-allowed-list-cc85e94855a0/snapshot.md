@@ -19,6 +19,5 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (update /* pw:need */) {
-}
+@media (update /* pw:need */) {}
 ```

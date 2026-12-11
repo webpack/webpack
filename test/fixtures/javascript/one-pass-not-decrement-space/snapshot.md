@@ -138,7 +138,7 @@ x = a < (!++b ? 0 : 1);
 console.log(x, b);
 x = !!--b;
 console.log(x, b);
-x = [ a < !--b, a <= !--b, - --b, + ++b, !-b ];
+x = [a < !--b, a <= !--b, - --b, + ++b, !-b];
 console.log(x.join());
 ```
 

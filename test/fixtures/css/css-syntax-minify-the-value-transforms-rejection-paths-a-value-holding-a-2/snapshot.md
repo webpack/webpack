@@ -21,7 +21,7 @@ Stylesheet[0,36]
 
 ```
 a {
-transform: var(--a)translateX(1px);
+  transform: var(--a)translateX(1px);
 }
 ```
 

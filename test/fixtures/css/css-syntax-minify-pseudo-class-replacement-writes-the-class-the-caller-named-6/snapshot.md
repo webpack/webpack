@@ -25,7 +25,7 @@ Stylesheet[0,26]
 
 ```
 a:is(:hover,.x) {
-color: red;
+  color: red;
 }
 ```
 

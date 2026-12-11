@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 :nth-child(xxx) {
-color: red;
+  color: red;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-container-name: foo;
+  container-name: foo;
 }
 ```
 

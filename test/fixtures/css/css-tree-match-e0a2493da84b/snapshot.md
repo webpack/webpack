@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 a {
-p: sqrt(1rad);
+  p: sqrt(1rad);
 }
 ```
 

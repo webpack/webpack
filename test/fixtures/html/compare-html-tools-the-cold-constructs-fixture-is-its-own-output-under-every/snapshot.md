@@ -165,7 +165,22 @@ Document[0,1705]
 ## prints {"mode":"beautify"}: code
 
 ```
-<!doctype html><html lang=en><meta charset=utf-8><title>Cold constructs</title><style>.a{color:red;.b{color:blue}}.c{color:light-dark(#fff,#000)}@layer x{.d,.e{top:0}}.f{text-decoration:underline;text-decoration:underline dotted}.g{inset:1px 2px}.h{>.i{top:0}}</style><search><form><fieldset><legend>Legend</legend><label>Number<input name=n autocapitalize=none enterkeyhint=done inputmode=numeric list=opts spellcheck=false writingsuggestions=false></label><datalist id=opts><option value=a></option><option value=b></option></datalist><select><optgroup label=g><option>x</option></optgroup></select><output name=o for=n>0</output><progress value=1 max=2></progress><meter value=1 max=2 min=0></meter></fieldset></form></search><hgroup><h1>Title</h1><p>Subhead</p></hgroup><menu><li><button popovertarget=p popovertargetaction=toggle>open</button></li></menu><div id=p popover=auto>popped</div><dialog open><p>dialog</p></dialog><details open><summary>Summary</summary><p>body</p></details><picture><source type=image/avif srcset=a.avif><img alt decoding=async fetchpriority=low loading=lazy referrerpolicy=no-referrer src=a.png></picture><p><bdi>עברית</bdi><bdo dir=rtl>rtl</bdo>long<wbr>word<ruby>漢<rt>kan</rt></ruby></p><p accesskey=k contenteditable=true draggable=true inert translate=no>attributes</p><table><caption>Caption</caption><col span=2><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody><tfoot><tr><td>3</td><td>4</td></tr></tfoot></table><noscript><p>no script</p></noscript><template id=t><slot name=s></slot></template><span exportparts="label: outer" is=my-el part=label slot=s>slotted</span><script type=application/ld+json nomodule>{"a":1}</script><script type=importmap>{"imports":{"a":"./a.js"}}</script><script type=speculationrules>{"prerender":[{"where":{"href_matches":"/x"}}]}</script></html>
+<!doctype html><html lang=en><meta charset=utf-8><title>Cold constructs</title><style>.a{color:red;.b{color:blue}}.c{color:light-dark(#fff,#000)}@layer x{.d,.e{top:0}}.f{text-decoration:underline;text-decoration:underline dotted}.g{inset:1px 2px}.h{>.i{top:0}}</style><search><form><fieldset><legend>Legend</legend><label>Number<input
+  name=n
+  autocapitalize=none
+  enterkeyhint=done
+  inputmode=numeric
+  list=opts
+  spellcheck=false
+  writingsuggestions=false
+></label><datalist id=opts><option value=a></option><option value=b></option></datalist><select><optgroup label=g><option>x</option></optgroup></select><output name=o for=n>0</output><progress value=1 max=2></progress><meter value=1 max=2 min=0></meter></fieldset></form></search><hgroup><h1>Title</h1><p>Subhead</p></hgroup><menu><li><button popovertarget=p popovertargetaction=toggle>open</button></li></menu><div id=p popover=auto>popped</div><dialog open><p>dialog</p></dialog><details open><summary>Summary</summary><p>body</p></details><picture><source type=image/avif srcset=a.avif><img
+  alt
+  decoding=async
+  fetchpriority=low
+  loading=lazy
+  referrerpolicy=no-referrer
+  src=a.png
+></picture><p><bdi>עברית</bdi><bdo dir=rtl>rtl</bdo>long<wbr>word<ruby>漢<rt>kan</rt></ruby></p><p accesskey=k contenteditable=true draggable=true inert translate=no>attributes</p><table><caption>Caption</caption><col span=2><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody><tfoot><tr><td>3</td><td>4</td></tr></tfoot></table><noscript><p>no script</p></noscript><template id=t><slot name=s></slot></template><span exportparts="label: outer" is=my-el part=label slot=s>slotted</span><script type=application/ld+json nomodule>{"a":1}</script><script type=importmap>{"imports":{"a":"./a.js"}}</script><script type=speculationrules>{"prerender":[{"where":{"href_matches":"/x"}}]}</script></html>
 ```
 
 ## prints {"mode":"minify"}: code

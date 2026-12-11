@@ -22,9 +22,9 @@ Stylesheet[0,22]
 
 ```
 a {
-&:fullscreen {
-top: 0;
-}
+  &:fullscreen {
+    top: 0;
+  }
 }
 ```
 

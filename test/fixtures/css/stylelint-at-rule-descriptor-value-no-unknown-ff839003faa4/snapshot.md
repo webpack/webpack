@@ -26,9 +26,9 @@ Stylesheet[0,58]
 
 ```
 @font-face {
-@supports (foo: 0) {
-ascent-override: baz;
-}
+  @supports (foo: 0) {
+    ascent-override: baz;
+  }
 }
 ```
 

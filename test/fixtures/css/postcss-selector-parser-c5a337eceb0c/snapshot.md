@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 [f\oo |bar] {
-color: red;
+  color: red;
 }
 ```
 

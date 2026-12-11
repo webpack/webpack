@@ -69,36 +69,36 @@ Program[0,217] sourceType="module"
 
 ```
 switch (foo) {
-case "bar":
-bar();
-break;
-case "moo":
-case moo:
-case "baz":
-break;
+  case "bar":
+  bar();
+  break;
+  case "moo":
+  case moo:
+  case "baz":
+  break;
 }
 switch (a) {
-case 1:
-b();
-break;
-case 2:
-c();
-break;
-case 3:
+  case 1:
+  b();
+  break;
+  case 2:
+  c();
+  break;
+  case 3:
 }
 switch (a) {
-case 1:
-b();
-break;
-default:
-break;
-case g():
+  case 1:
+  b();
+  break;
+  default:
+  break;
+  case g():
 }
 switch (a) {
-case 1:
-b();
-break;
-case g():
+  case 1:
+  b();
+  break;
+  case g():
 }
 ```
 

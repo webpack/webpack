@@ -27,7 +27,7 @@ Program[0,42] sourceType="module"
 
 ```
 function f(b, c) {
-return [ typeof b + "x" + "" ];
+  return [typeof b + "x" + ""];
 }
 ```
 

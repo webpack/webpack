@@ -19,8 +19,8 @@ Stylesheet[0,26]
 
 ```
 a {
-grid-row: ;
-grid-column: 1;
+  grid-row: ;
+  grid-column: 1;
 }
 ```
 

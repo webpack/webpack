@@ -24,9 +24,9 @@ Stylesheet[0,31]
 
 ```
 @supports (z-index:0.0) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

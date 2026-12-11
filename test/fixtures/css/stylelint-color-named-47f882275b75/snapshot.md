@@ -25,7 +25,7 @@ Stylesheet[0,34]
 
 ```
 a {
-color: red var(--foo, blue);
+  color: red var(--foo, blue);
 }
 ```
 

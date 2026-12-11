@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 a {
-p: exp(1turn);
+  p: exp(1turn);
 }
 ```
 

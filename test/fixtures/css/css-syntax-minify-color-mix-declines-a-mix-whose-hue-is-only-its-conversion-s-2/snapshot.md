@@ -37,7 +37,7 @@ Stylesheet[0,73]
 
 ```
 a {
-color: color-mix(in hsl,lab(50 0 0) 50%,oklch(.280497 .052616 353.043));
+  color: color-mix(in hsl,lab(50 0 0) 50%,oklch(.280497 .052616 353.043));
 }
 ```
 

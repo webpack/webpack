@@ -57,10 +57,10 @@ Program[0,170] sourceType="module"
 
 ```
 function pick(source) {
-var _a;
-return (_a = source.value) !== null && _a !== void 0 ? _a : "none";
+  var _a;
+  return (_a = source.value) !== null && _a !== void 0 ? _a : "none";
 }
-console.log(pick({value: 0}), pick({value: null}), pick({}));
+console.log(pick({ value: 0 }), pick({ value: null }), pick({}));
 ```
 
 ## prints {"mode":"minify"}: code

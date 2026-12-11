@@ -94,12 +94,16 @@ Program[0,455] sourceType="module"
 
 ```
 function plus(flag, other) {
-return [ +[ flag === 1, other === 2 ], +[ 0, ...[ flag ? "flag" : "" ], 1 ], -[ typeof flag, null, undefined ] ];
+  return [
+    +[flag === 1, other === 2],
+    +[0, ...[flag ? "flag" : ""], 1],
+    -[typeof flag, null, undefined]
+  ];
 }
 function kept(flag, other) {
-return [ +[ flag ? {} : 1, 2 ], +[ 1, , 2 ], +[ other === 3 ], +[ flag, other ] ];
+  return [+[flag ? {} : 1, 2], +[1, , 2], +[other === 3], +[flag, other]];
 }
-console.log(plus(1, 2), kept(1, 3), kept(0, {toString: () => "4"}));
+console.log(plus(1, 2), kept(1, 3), kept(0, { toString: () => "4" }));
 ```
 
 ## prints {"mode":"minify"}: code

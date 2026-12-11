@@ -26,7 +26,7 @@ Stylesheet[0,37]
 
 ```
 a {
-width: clamp(10px, 50%, 100px);
+  width: clamp(10px, 50%, 100px);
 }
 ```
 

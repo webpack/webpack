@@ -27,7 +27,7 @@ Stylesheet[0,44]
 
 ```
 a {
-font: normal normal 400 1.2em cursive;
+  font: normal normal 400 1.2em cursive;
 }
 ```
 

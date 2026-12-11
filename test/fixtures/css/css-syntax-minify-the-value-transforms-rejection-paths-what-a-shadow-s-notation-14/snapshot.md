@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 a {
-text-shadow: CurrentColor 1px 1px;
+  text-shadow: CurrentColor 1px 1px;
 }
 ```
 

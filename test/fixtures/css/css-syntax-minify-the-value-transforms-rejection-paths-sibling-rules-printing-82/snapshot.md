@@ -24,9 +24,9 @@ Stylesheet[0,33]
 
 ```
 a {
-top: 0;
+  top: 0;
 }::-moz-placeholder {
-top: 0;
+  top: 0;
 }
 ```
 

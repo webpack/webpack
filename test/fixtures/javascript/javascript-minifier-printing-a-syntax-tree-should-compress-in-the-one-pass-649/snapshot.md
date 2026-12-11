@@ -33,7 +33,7 @@ Program[0,67] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Number(+"0b1"), -"0o7", "0b1" * 1, "0b1" === "0b1", typeof "0b1", !"0b1" ];
+x = [Number(+"0b1"), -"0o7", "0b1" * 1, "0b1" === "0b1", typeof "0b1", !"0b1"];
 ```
 
 ## prints {"mode":"minify"}: code

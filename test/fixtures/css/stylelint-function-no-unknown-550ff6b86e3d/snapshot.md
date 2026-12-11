@@ -20,7 +20,7 @@ Stylesheet[0,20]
 
 ```
 a {
-top: bar(5px);
+  top: bar(5px);
 }
 ```
 

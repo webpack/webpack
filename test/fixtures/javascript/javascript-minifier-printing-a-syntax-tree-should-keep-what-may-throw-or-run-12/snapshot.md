@@ -28,11 +28,13 @@ Program[0,49] sourceType="module"
 
 ```
 class C {
-constructor() {
-t(() => {
-this;
-});
-}
+  constructor() {
+    t(
+      () => {
+        this;
+      }
+    );
+  }
 }
 ```
 

@@ -83,29 +83,37 @@ Program[0,338] sourceType="module"
 ```
 var log = console.log;
 function run(factory) {
-factory();
-log("after");
+  factory();
+  log("after");
 }
-run(function() {
-return function(fn) {
-fn();
-}(function() {
-return 1;
-});
-});
+run(
+  function() {
+    return function(fn) {
+      fn();
+    }(
+      function() {
+        return 1;
+      }
+    );
+  }
+);
 function call(f) {
-f();
+  f();
 }
 try {
-call(function() {
-return function(fn) {
-fn();
-}(function() {
-throw "thrown";
-});
-});
+  call(
+    function() {
+      return function(fn) {
+        fn();
+      }(
+        function() {
+          throw "thrown";
+        }
+      );
+    }
+  );
 } catch (e) {
-log("caught", e);
+  log("caught", e);
 }
 ```
 

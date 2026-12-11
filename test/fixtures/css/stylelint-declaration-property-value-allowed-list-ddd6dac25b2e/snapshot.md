@@ -23,7 +23,7 @@ Stylesheet[0,41]
 
 ```
 a {
--webkit-transform: translate(1, 1);
+  -webkit-transform: translate(1, 1);
 }
 ```
 

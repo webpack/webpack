@@ -153,44 +153,44 @@ Program[0,668] sourceType="module"
 ```
 var log = [];
 function f(v) {
-log.push(v);
+  log.push(v);
 }
 function a(t) {
-switch (1) {
-case t:
-f("t");
-break;
-case 1:
-f("one");
-}
+  switch (1) {
+    case t:
+    f("t");
+    break;
+    case 1:
+    f("one");
+  }
 }
 function b(t) {
-switch (1) {
-case t:
-f("t");
-case 1:
-f("one");
-}
+  switch (1) {
+    case t:
+    f("t");
+    case 1:
+    f("one");
+  }
 }
 function c(t, u) {
-switch (true) {
-case u:
-f("u");
-break;
-case t:
-default:
-f("d");
-}
+  switch (true) {
+    case u:
+    f("u");
+    break;
+    case t:
+    default:
+    f("d");
+  }
 }
 function d(t, u) {
-switch (u) {
-case t:
-default:
-f("e");
-break;
-case 1:
-f("1");
-}
+  switch (u) {
+    case t:
+    default:
+    f("e");
+    break;
+    case 1:
+    f("1");
+  }
 }
 a(1);
 a(2);

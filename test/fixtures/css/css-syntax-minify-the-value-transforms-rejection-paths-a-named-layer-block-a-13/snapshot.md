@@ -27,16 +27,16 @@ Stylesheet[0,52]
 
 ```
 @media all {
-@layer {
-a {
-color: red;
-}
-}
-@layer {
-b {
-color: red;
-}
-}
+  @layer {
+    a {
+      color: red;
+    }
+  }
+  @layer {
+    b {
+      color: red;
+    }
+  }
 }
 ```
 

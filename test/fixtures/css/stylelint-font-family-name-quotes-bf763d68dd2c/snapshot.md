@@ -27,7 +27,7 @@ Stylesheet[0,53]
 
 ```
 a {
-fOnT: 1em "Lucida Grande", "Arial", sans-serif;
+  fOnT: 1em "Lucida Grande", "Arial", sans-serif;
 }
 ```
 

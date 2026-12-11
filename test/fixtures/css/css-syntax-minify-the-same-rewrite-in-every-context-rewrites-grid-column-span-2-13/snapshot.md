@@ -22,9 +22,9 @@ Stylesheet[0,36]
 
 ```
 @starting-style {
-.a {
-grid-column: 1/3;
-}
+  .a {
+    grid-column: 1/3;
+  }
 }
 ```
 

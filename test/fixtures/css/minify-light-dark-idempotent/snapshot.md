@@ -81,23 +81,23 @@ Stylesheet[141,918]
 
 ```
 .a {
-color: light-dark(#fff, #000);
+  color: light-dark(#fff, #000);
 }:root {
-color-scheme: light dark;
---own: 1;
+  color-scheme: light dark;
+  --own: 1;
 }.scheme-written {
-color-scheme: light dark;
---webpack-light: initial;
---webpack-dark: ;
+  color-scheme: light dark;
+  --webpack-light: initial;
+  --webpack-dark: ;
 }.written {
-color: light-dark(#eee, #111);
+  color: light-dark(#eee, #111);
 }.scheme-light-dark {
-color: red;
+  color: red;
 }.authored {
-color-scheme: light dark;
---webpack-light: red;
+  color-scheme: light dark;
+  --webpack-light: red;
 }.shouted {
-color: LIGHT-DARK(#abc, #123);
+  color: LIGHT-DARK(#abc, #123);
 }
 ```
 

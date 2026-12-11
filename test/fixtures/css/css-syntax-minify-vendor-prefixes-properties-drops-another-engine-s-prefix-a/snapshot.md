@@ -20,8 +20,8 @@ Stylesheet[0,41]
 
 ```
 a {
--moz-user-select: none;
-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
 }
 ```
 

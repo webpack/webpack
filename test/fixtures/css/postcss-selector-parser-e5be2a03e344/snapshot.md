@@ -18,7 +18,7 @@ Stylesheet[0,19]
 
 ```
 @media {
-color: red;
+  color: red;
 }
 ```
 

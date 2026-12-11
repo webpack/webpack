@@ -26,11 +26,11 @@ Stylesheet[0,29]
 
 ```
 a {
-@nest b {
-c {
-top: 0;
-}
-}
+  @nest b {
+    c {
+      top: 0;
+    }
+  }
 }
 ```
 

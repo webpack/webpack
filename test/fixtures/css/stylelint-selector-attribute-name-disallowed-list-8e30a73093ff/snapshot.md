@@ -42,7 +42,7 @@ Stylesheet[15,119]
 
 ```
 div[class*="foo"], div[id*="foo"], div[data-foo*="foo"] {
-color: red;
+  color: red;
 }
 ```
 

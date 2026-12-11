@@ -21,7 +21,7 @@ Stylesheet[0,33]
 
 ```
 a {
-unicode-range: U+0100-024F;
+  unicode-range: U+0100-024F;
 }
 ```
 

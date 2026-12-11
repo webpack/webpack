@@ -32,9 +32,9 @@ Stylesheet[0,48]
 
 ```
 @supports selector(:IS(.a > .b)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

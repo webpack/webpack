@@ -18,6 +18,6 @@ Stylesheet[0,15]
 
 ```
 a {
-margin: ;
+  margin: ;
 }
 ```

@@ -23,7 +23,7 @@ Program[0,41] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({async get() {}, async set() {}});
+({ async get() {}, async set() {} });
 ```
 
 ## prints {"mode":"minify"}: code

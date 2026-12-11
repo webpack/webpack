@@ -23,7 +23,7 @@ Stylesheet[0,44]
 
 ```
 a {
--webkit-animation: foo 1s ease-in-out;
+  -webkit-animation: foo 1s ease-in-out;
 }
 ```
 

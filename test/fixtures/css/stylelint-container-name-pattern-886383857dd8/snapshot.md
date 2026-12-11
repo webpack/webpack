@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a {
-container-name: bar baz;
+  container-name: bar baz;
 }
 ```
 

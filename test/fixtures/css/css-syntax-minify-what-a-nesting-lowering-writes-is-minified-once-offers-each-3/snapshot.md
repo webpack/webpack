@@ -32,14 +32,14 @@ Stylesheet[0,47]
 
 ```
 .p {
-color: blue;
+  color: blue;
 }.q {
-.r {
-color: blue;
-}
-.s {
-color: green;
-}
+  .r {
+    color: blue;
+  }
+  .s {
+    color: green;
+  }
 }
 ```
 

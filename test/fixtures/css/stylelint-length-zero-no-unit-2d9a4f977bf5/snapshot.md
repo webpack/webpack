@@ -21,7 +21,7 @@ Stylesheet[0,34]
 
 ```
 a {
-grId-tEMplate-Rows: 0fr 1fr;
+  grId-tEMplate-Rows: 0fr 1fr;
 }
 ```
 

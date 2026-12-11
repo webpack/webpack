@@ -27,12 +27,12 @@ Program[0,29] sourceType="module"
 
 ```
 function f() {
-if (a) {
-{
-g();
-}
-h();
-}
+  if (a) {
+    {
+      g();
+    }
+    h();
+  }
 }
 ```
 

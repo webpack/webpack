@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 :nth-child(even) {
-color: red;
+  color: red;
 }
 ```
 

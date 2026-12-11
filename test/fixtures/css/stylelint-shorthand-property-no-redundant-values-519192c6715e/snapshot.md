@@ -29,7 +29,7 @@ Stylesheet[0,45]
 
 ```
 a {
-font: 12pt/10pt 'Font', 'Font', 'Font';
+  font: 12pt/10pt 'Font', 'Font', 'Font';
 }
 ```
 

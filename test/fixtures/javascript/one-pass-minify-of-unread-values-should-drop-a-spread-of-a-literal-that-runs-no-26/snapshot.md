@@ -29,7 +29,7 @@ Program[0,43] sourceType="module"
 
 ```
 Array.prototype[Symbol.iterator] = f;
-[ ...[ 1 ] ];
+[...[1]];
 ```
 
 ## prints {"mode":"minify"}: code

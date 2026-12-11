@@ -27,11 +27,13 @@ Program[0,49] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-class C extends K {}
-class K {}
-g();
-})();
+(
+  function() {
+    class C extends K {}
+    class K {}
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

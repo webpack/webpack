@@ -286,76 +286,76 @@ Program[0,699] sourceType="module"
 
 ```
 function a(b, c) {
-var j = b - c;
-return 10 - j;
+  var j = b - c;
+  return 10 - j;
 }
 function d(b, c) {
-var j = b - c;
-return j - 10;
+  var j = b - c;
+  return j - 10;
 }
 function e(b, c) {
-var j = b + c;
-return j * 2;
+  var j = b + c;
+  return j * 2;
 }
 function h(b, c) {
-var j = b ?? c;
-return j || 3;
+  var j = b ?? c;
+  return j || 3;
 }
 function k(b, c) {
-var j = b ** c;
-return j ** 2;
+  var j = b ** c;
+  return j ** 2;
 }
 function l(b, c) {
-var j = b + c;
-return j(1);
+  var j = b + c;
+  return j(1);
 }
 function m(b, c) {
-var j = b && c;
-return j.x;
+  var j = b && c;
+  return j.x;
 }
 function n(b, c) {
-var j = b + c;
-return g(j, 1);
+  var j = b + c;
+  return g(j, 1);
 }
 function o(b, c) {
-var j = b + c;
-throw j;
+  var j = b + c;
+  throw j;
 }
 function p(b, c) {
-var j = b + c;
-return [ j ];
+  var j = b + c;
+  return [j];
 }
 function q(b, c) {
-var j = b + c;
-return `${j}`;
+  var j = b + c;
+  return `${j}`;
 }
 function r(b, c) {
-var j = b + c;
-return j ? 1 : 2;
+  var j = b + c;
+  return j ? 1 : 2;
 }
 function s(b, c) {
-var j = b + c;
-return {x: j};
+  var j = b + c;
+  return { x: j };
 }
 function t(b, c) {
-var j = b + c;
-return {[j]: 1};
+  var j = b + c;
+  return { [j]: 1 };
 }
 function v(b, c) {
-var j = b + c;
-return [ ...j ];
+  var j = b + c;
+  return [...j];
 }
 function w(b, c) {
-var j = b + c;
-return new G(j);
+  var j = b + c;
+  return new G(j);
 }
 function x(b, c) {
-var j = function() {} + c;
-return j;
+  var j = function() {} + c;
+  return j;
 }
 function y(b, c) {
-var j = b + c, z = j;
-return z;
+  var j = b + c, z = j;
+  return z;
 }
 ```
 

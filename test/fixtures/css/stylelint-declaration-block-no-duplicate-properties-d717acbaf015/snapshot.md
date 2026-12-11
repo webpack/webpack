@@ -31,13 +31,13 @@ Stylesheet[0,72]
 
 ```
 a {
-color: pink;
-@media {
-color: orange;
-&::before {
-color: black;
-}
-}
+  color: pink;
+  @media {
+    color: orange;
+    &::before {
+      color: black;
+    }
+  }
 }
 ```
 

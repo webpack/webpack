@@ -28,12 +28,12 @@ Stylesheet[0,69]
 
 ```
 .p {
-.a {
-margin-left: 0;
-color: red;
-margin-inline-start: 8px;
-display: block;
-}
+  .a {
+    margin-left: 0;
+    color: red;
+    margin-inline-start: 8px;
+    display: block;
+  }
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-caption-side: block-start;
+  caption-side: block-start;
 }
 ```
 

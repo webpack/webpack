@@ -32,7 +32,7 @@ Program[0,55] sourceType="module"
 
 ```
 var f = function g(a, b) {
-return typeof g;
+  return typeof g;
 };
 console.log(f());
 ```

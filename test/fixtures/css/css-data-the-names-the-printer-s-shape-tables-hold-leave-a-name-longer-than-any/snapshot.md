@@ -20,8 +20,8 @@ Stylesheet[0,48]
 
 ```
 a {
-abcdefghijklmnopqrstuvwxyzabcdefgh: 1;
-margin: 0;
+  abcdefghijklmnopqrstuvwxyzabcdefgh: 1;
+  margin: 0;
 }
 ```
 

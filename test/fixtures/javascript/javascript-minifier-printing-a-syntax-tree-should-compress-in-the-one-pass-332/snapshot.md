@@ -29,9 +29,11 @@ Program[0,45] sourceType="module"
 
 ```
 function f() {
-(function(o) {
-for (;;) g(o);
-})([ 1 ]);
+  (
+    function(o) {
+      for (;;) g(o);
+    }
+  )([1]);
 }
 ```
 

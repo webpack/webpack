@@ -23,9 +23,8 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-.bar {
-}.baz {
-background: orange;
+.bar {}.baz {
+  background: orange;
 }
 ```
 

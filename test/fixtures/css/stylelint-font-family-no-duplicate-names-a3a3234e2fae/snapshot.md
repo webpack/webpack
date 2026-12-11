@@ -34,7 +34,7 @@ Stylesheet[0,87]
 
 ```
 b {
-font: normal 14px/32px -apple-system, BlinkMacSystemFont, sans-serif, sans-serif;
+  font: normal 14px/32px -apple-system, BlinkMacSystemFont, sans-serif, sans-serif;
 }
 ```
 

@@ -25,9 +25,9 @@ Program[0,41] sourceType="module"
 
 ```
 () => class {
-async m() {
-await 42;
-}
+  async m() {
+    await 42;
+  }
 };
 ```
 

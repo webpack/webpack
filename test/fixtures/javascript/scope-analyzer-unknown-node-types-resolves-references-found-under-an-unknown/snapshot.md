@@ -25,7 +25,7 @@ Program[0,62] sourceType="module"
 ```
 let a;
 function foo() {
-return bar(a);
+  return bar(a);
 }
 ```
 

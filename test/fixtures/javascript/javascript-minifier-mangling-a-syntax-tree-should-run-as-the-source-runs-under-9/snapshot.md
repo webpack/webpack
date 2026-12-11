@@ -67,11 +67,11 @@ Program[0,156] sourceType="module"
 
 ```
 result = function(a) {
-var s = 0;
-for (let a = 0; a < 3; a++) s += a;
-for (const k of [ 1, 2 ]) s += k;
-for (let p in {x: 1}) s += p;
-return s + a;
+  var s = 0;
+  for (let a = 0; a < 3; a++) s += a;
+  for (const k of [1, 2]) s += k;
+  for (let p in { x: 1 }) s += p;
+  return s + a;
 }(10);
 ```
 

@@ -39,7 +39,7 @@ Stylesheet[0,110]
 
 ```
 @custom-selector :--bar h1;@custom-selector :--foo [data-x=":--bar x"],[data-y='a\' :--bar'];:--foo {
-color: red;
+  color: red;
 }
 ```
 

@@ -22,9 +22,9 @@ Stylesheet[0,25]
 
 ```
 @foo {
-.foo {
-bar: 0;
-}
+  .foo {
+    bar: 0;
+  }
 }
 ```
 

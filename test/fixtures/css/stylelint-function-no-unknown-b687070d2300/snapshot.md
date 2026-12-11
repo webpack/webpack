@@ -19,7 +19,7 @@ Stylesheet[0,40]
 
 ```
 @top-right {
-content: string(Chapter);
+  content: string(Chapter);
 }
 ```
 

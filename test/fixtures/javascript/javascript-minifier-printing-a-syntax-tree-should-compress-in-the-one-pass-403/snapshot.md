@@ -21,7 +21,7 @@ Program[0,17] sourceType="module"
 
 ```
 {
-"use strict";
+  "use strict";
 }
 x = 1;
 ```

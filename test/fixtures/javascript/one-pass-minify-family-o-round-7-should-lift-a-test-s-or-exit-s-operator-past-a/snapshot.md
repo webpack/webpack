@@ -26,7 +26,7 @@ Program[0,39] sourceType="module"
 
 ```
 async function f() {
-if (await (a(), b)) c();
+  if (await (a(), b)) c();
 }
 ```
 

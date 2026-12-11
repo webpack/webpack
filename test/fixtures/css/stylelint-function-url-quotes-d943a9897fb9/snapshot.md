@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-cursor: url(foo.png);
+  cursor: url(foo.png);
 }
 ```
 

@@ -41,15 +41,15 @@ Stylesheet[0,87]
 
 ```
 @media (min-width:1px) {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }.b {
-margin: 0;
+  margin: 0;
 }@media (min-width:1px) {
-.c {
-color: blue;
-}
+  .c {
+    color: blue;
+  }
 }
 ```
 

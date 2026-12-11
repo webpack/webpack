@@ -38,7 +38,10 @@ Document[0,373]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+>
     <defs>
         <path id="path2" d="M200 200 l50 -300" style="opacity:0"/>
     </defs>
@@ -59,4 +62,20 @@ Document[0,373]
         this is path 2
         </textPath>
     </text><path d="M200 200l50-300" id="path1" style="opacity:0"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <path id="path2" d="M200 200 l50 -300" style="opacity:0"/>
+    </defs>
+    <text style="font-size:24px;">
+        <textPath xlink:href="#path2">
+        this is path 2
+        </textPath>
+    </text>
+    <path id="path1" d="M200 200 l50 -300" style="opacity:0"/>
+</svg>
 ```

@@ -28,9 +28,9 @@ Stylesheet[0,42]
 
 ```
 @media print,all and (color) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

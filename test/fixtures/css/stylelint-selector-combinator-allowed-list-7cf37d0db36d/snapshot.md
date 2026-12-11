@@ -23,6 +23,5 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:not(b > c) {
-}
+a:not(b > c) {}
 ```

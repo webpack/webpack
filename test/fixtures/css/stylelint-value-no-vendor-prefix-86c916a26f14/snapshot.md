@@ -22,8 +22,8 @@ Stylesheet[0,44]
 
 ```
 .foo {
-color: pink;
-display: -webkit-flex;
+  color: pink;
+  display: -webkit-flex;
 }
 ```
 

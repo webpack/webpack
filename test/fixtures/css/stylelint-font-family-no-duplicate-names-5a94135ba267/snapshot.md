@@ -25,7 +25,7 @@ Stylesheet[0,67]
 
 ```
 a {
-fOnT-fAmIlY: '  Lucida Grande ', "Lucida Grande", sans-serif;
+  fOnT-fAmIlY: '  Lucida Grande ', "Lucida Grande", sans-serif;
 }
 ```
 

@@ -36,12 +36,12 @@ warning[76,77]:newline-in-string
 
 ```
 .a {
-margin-top: 1px;
-margin-right: 2px;
-margin-bottom: 3px;
+  margin-top: 1px;
+  margin-right: 2px;
+  margin-bottom: 3px;
 }.a {
-margin-left: 4px;
-z: "x
+  margin-left: 4px;
+  z: "x
 ;
 }
 ```

@@ -20,8 +20,8 @@ Stylesheet[0,26]
 
 ```
 a {
-font: menu;
-line-height: 2;
+  font: menu;
+  line-height: 2;
 }
 ```
 

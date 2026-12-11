@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 :-webkit-any(test) {
-color: red;
+  color: red;
 }
 ```
 

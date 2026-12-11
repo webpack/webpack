@@ -22,10 +22,10 @@ Program[0,26] sourceType="module"
 
 ```
 {
-var a;
-{
-let a;
-}
+  var a;
+  {
+    let a;
+  }
 }
 ```
 

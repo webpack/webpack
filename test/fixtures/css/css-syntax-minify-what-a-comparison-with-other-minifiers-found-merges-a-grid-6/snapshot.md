@@ -23,8 +23,8 @@ Stylesheet[0,37]
 
 ```
 a {
-color: red;
-grid-template: "a"1fr/1fr;
+  color: red;
+  grid-template: "a"1fr/1fr;
 }
 ```
 

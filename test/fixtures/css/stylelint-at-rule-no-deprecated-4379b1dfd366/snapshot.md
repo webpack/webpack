@@ -24,8 +24,7 @@ Stylesheet[0,21]
 
 ```
 a {
-@NEST .foo & {
-}
+  @NEST .foo & {}
 }
 ```
 

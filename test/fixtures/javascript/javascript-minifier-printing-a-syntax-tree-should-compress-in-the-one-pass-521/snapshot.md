@@ -26,8 +26,8 @@ Program[0,52] sourceType="module"
 ```
 "use strict";
 export function foo() {
-"use strict";
-g();
+  "use strict";
+  g();
 }
 ```
 

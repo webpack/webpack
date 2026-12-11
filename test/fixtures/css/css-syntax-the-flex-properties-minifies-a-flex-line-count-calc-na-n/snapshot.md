@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 a {
-flex-line-count: calc(NaN);
+  flex-line-count: calc(NaN);
 }
 ```
 

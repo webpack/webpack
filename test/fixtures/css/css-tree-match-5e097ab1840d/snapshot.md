@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 a {
-p: #abcdef1z;
+  p: #abcdef1z;
 }
 ```
 

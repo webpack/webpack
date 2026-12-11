@@ -19,6 +19,5 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-[href=\"test\"] {
-}
+[href=\"test\"] {}
 ```

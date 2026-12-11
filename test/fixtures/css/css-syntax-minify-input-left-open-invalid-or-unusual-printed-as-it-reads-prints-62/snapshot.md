@@ -26,8 +26,8 @@ Stylesheet[0,40]
 
 ```
 a {
-grid-row: 1 !imptant;
-grid-row-end: 3 !im;
+  grid-row: 1 !imptant;
+  grid-row-end: 3 !im;
 }
 ```
 

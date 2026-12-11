@@ -27,10 +27,10 @@ Stylesheet[0,58]
 
 ```
 @keyframes k {
-0% {
-grid-column: span 2/3;
-grid-column-start: 1;
-}
+  0% {
+    grid-column: span 2/3;
+    grid-column-start: 1;
+  }
 }
 ```
 

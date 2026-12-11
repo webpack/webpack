@@ -22,7 +22,7 @@ Document[0,145]
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="5 0 3 3">
-  <path d="M10000,0" />
+  <path d="M10000,0"/>
 </svg>
 ```
 

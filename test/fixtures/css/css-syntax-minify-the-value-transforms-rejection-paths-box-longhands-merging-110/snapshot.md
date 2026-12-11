@@ -20,8 +20,8 @@ Stylesheet[0,31]
 
 ```
 a {
-padding: 0;
-padding-bottom: .25;
+  padding: 0;
+  padding-bottom: .25;
 }
 ```
 

@@ -44,18 +44,18 @@ Program[0,314] sourceType="module"
 
 ```
 async function f() {
-{
-await using b = f();
-}
-{
-for (await using b = x; ;) ;
-}
-{
-for (await using b of x) ;
-}
-{
-for await (await using b of x) ;
-}
+  {
+    await using b = f();
+  }
+  {
+    for (await using b = x; ;) ;
+  }
+  {
+    for (await using b of x) ;
+  }
+  {
+    for await (await using b of x) ;
+  }
 }
 ```
 

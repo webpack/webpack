@@ -34,8 +34,8 @@ Program[0,109] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import a from "b"with{type: "json",other: "x"};
-export { c } from "d"with{type: "json",other: "y"};
+import a from "b"with{ type: "json", other: "x" };
+export { c } from "d"with{ type: "json", other: "y" };
 ```
 
 ## prints {"mode":"minify"}: code

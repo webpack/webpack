@@ -28,9 +28,9 @@ Stylesheet[0,47]
 
 ```
 @container (width > 10em) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

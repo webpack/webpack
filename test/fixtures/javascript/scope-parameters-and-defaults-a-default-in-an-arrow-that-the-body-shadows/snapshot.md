@@ -27,8 +27,8 @@ Program[0,42] sourceType="module"
 
 ```
 const g = (a = b) => {
-let b;
-return a;
+  let b;
+  return a;
 };
 ```
 

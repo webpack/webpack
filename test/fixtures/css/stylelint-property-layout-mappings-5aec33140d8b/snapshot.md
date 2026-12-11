@@ -24,7 +24,7 @@ Stylesheet[0,36]
 
 ```
 a {
-transition: var(--foo) 0 ease;
+  transition: var(--foo) 0 ease;
 }
 ```
 

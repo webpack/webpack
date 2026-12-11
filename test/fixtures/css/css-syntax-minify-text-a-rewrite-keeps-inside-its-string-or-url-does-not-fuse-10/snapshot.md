@@ -22,9 +22,9 @@ Stylesheet[0,21]
 
 ```
 .a {
-&\31 x {
-color: red;
-}
+  &\31 x {
+    color: red;
+  }
 }
 ```
 

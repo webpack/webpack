@@ -24,7 +24,7 @@ Stylesheet[0,43]
 
 ```
 a {
-text-decoration: underline 2px dotted red;
+  text-decoration: underline 2px dotted red;
 }
 ```
 

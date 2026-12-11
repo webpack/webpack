@@ -29,7 +29,7 @@ Program[0,39] sourceType="module"
 
 ```
 function f(x, g) {
-return [ {a: true}.a.x ];
+  return [{ a: true }.a.x];
 }
 ```
 

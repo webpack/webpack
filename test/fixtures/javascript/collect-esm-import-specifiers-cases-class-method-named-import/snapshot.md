@@ -26,8 +26,8 @@ Program[0,36] sourceType="module"
 
 ```
 class A {
-import(a) {}
-export() {}
+  import(a) {}
+  export() {}
 }
 ```
 

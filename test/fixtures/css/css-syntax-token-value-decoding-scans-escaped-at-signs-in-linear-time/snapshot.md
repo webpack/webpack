@@ -25,7 +25,7 @@ error[1013,1013]:eof-in-qualified-rule
 
 ```
 .a {
-color: red;
+  color: red;
 }
 ```
 

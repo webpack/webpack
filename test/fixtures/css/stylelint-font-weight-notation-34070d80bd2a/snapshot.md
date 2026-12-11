@@ -25,7 +25,7 @@ Stylesheet[0,34]
 
 ```
 a {
-font: normal 16px/3 cursive;
+  font: normal 16px/3 cursive;
 }
 ```
 

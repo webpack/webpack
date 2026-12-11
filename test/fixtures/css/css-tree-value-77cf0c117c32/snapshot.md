@@ -18,7 +18,7 @@ Stylesheet[0,19]
 
 ```
 a {
-p: url(a - b.png);
+  p: url(a - b.png);
 }
 ```
 

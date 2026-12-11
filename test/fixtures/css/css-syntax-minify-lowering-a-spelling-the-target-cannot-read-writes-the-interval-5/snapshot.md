@@ -34,9 +34,9 @@ Stylesheet[0,53]
 
 ```
 @media screen and not (1px<=width<=2px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

@@ -22,9 +22,9 @@ Stylesheet[0,18]
 
 ```
 a {
-color: red;
+  color: red;
 }b {
-x: y;
+  x: y;
 }
 ```
 

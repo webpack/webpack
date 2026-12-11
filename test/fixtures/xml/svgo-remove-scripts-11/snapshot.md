@@ -68,7 +68,12 @@ Document[0,735]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:custom="https://example.com/custom">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:custom="https://example.com/custom"
+>
   <svg:a xlink:href="javascript:alert(1)">
     <text y="10">Prefixed anchor</text>
   </svg:a>
@@ -96,4 +101,29 @@ Document[0,735]
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:custom="https://example.com/custom" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><svg:a xlink:href="javascript:alert(1)"><text y="10">Prefixed anchor</text></svg:a><alias:a href="javascript:alert(1)" xmlns:alias="http://www.w3.org/2000/svg"><text y="20">Locally declared prefix</text></alias:a><a href="java&#9;script:alert(1)"><text y="30">Tab</text></a><a href="java&#10;script:alert(1)"><text y="40">Line feed</text></a><a href="java&#13;script:alert(1)"><text y="50">Carriage return</text></a><custom:a href="javascript:alert(1)">
     <text y="60">Custom anchor</text>
   </custom:a></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:custom="https://example.com/custom">
+  <svg:a xlink:href="javascript:alert(1)">
+    <text y="10">Prefixed anchor</text>
+  </svg:a>
+  <alias:a xmlns:alias="http://www.w3.org/2000/svg" href="javascript:alert(1)">
+    <text y="20">Locally declared prefix</text>
+  </alias:a>
+  <a href="java&#9;script:alert(1)">
+    <text y="30">Tab</text>
+  </a>
+  <a href="java&#10;script:alert(1)">
+    <text y="40">Line feed</text>
+  </a>
+  <a href="java&#13;script:alert(1)">
+    <text y="50">Carriage return</text>
+  </a>
+  <custom:a href="javascript:alert(1)">
+    <text y="60">Custom anchor</text>
+  </custom:a>
+</svg>
 ```

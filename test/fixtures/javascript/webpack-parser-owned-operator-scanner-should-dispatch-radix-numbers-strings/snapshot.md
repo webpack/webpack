@@ -23,7 +23,7 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const a = [ 255, 15, 3, 0, "d", "s" ];
+const a = [255, 15, 3, 0, "d", "s"];
 ```
 
 ## prints {"mode":"minify"}: code

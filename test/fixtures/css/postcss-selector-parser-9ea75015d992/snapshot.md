@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 [\31 \#\32 |href] {
-color: red;
+  color: red;
 }
 ```
 

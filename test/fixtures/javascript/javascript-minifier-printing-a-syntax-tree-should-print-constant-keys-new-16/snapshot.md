@@ -22,7 +22,7 @@ Program[0,33] sourceType="module"
 
 ```
 export class C {
-#a() {}
+  #a() {}
 }
 ```
 

@@ -27,7 +27,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: rgb(from red url(x) g b);
+  color: rgb(from red url(x) g b);
 }
 ```
 

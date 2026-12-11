@@ -20,7 +20,7 @@ Stylesheet[0,15]
 
 ```
 ns|E {
-color: red;
+  color: red;
 }
 ```
 

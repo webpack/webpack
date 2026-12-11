@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-align-items: normal;
+  align-items: normal;
 }
 ```
 

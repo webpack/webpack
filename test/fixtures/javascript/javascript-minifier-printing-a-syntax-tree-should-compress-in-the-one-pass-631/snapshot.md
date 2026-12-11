@@ -48,12 +48,12 @@ Program[0,89] sourceType="module"
 
 ```
 function f() {
-var a = 0;
-for (;a < 9; a++) use(a);
+  var a = 0;
+  for (;a < 9; a++) use(a);
 }
 function h() {
-var a = 0;
-for (;a < 9; a++) use(a);
+  var a = 0;
+  for (;a < 9; a++) use(a);
 }
 ```
 

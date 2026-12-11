@@ -32,12 +32,14 @@ Program[0,58] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-class K {}
-K = h();
-class C extends K {}
-g();
-})();
+(
+  function() {
+    class K {}
+    K = h();
+    class C extends K {}
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,7 +22,7 @@ Stylesheet[0,18]
 
 ```
 a {
-grid-area: a/c/b;
+  grid-area: a/c/b;
 }
 ```
 

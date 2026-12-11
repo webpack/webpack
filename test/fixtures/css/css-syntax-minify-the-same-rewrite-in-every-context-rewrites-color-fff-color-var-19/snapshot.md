@@ -27,9 +27,9 @@ Stylesheet[0,41]
 
 ```
 .p {
-@media (width>=600px) {
-color: var(--c);
-}
+  @media (width>=600px) {
+    color: var(--c);
+  }
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,59]
 
 ```
 @property {
-syntax: "<length> | <color># | <percentage>";
+  syntax: "<length> | <color># | <percentage>";
 }
 ```
 

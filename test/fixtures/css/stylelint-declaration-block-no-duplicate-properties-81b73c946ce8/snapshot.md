@@ -23,10 +23,10 @@ Stylesheet[0,44]
 
 ```
 a {
-color: pink;
-@media {
-color: orange;
-}
+  color: pink;
+  @media {
+    color: orange;
+  }
 }
 ```
 

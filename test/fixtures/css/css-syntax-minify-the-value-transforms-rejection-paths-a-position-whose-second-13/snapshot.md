@@ -20,7 +20,7 @@ Stylesheet[0,33]
 
 ```
 a {
-background-repeat: round center;
+  background-repeat: round center;
 }
 ```
 

@@ -33,7 +33,7 @@ Program[0,58] sourceType="module"
 
 ```
 for (let i = 0; i < require("foo").bar; i++) {
-x(i);
+  x(i);
 }
 ```
 

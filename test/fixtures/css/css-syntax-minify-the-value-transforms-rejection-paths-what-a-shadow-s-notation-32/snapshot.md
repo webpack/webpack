@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-box-shadow: none;
+  box-shadow: none;
 }
 ```
 

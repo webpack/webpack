@@ -30,10 +30,10 @@ Stylesheet[0,136]
 
 ```
 a {
-transition-delay: 500ms, 1s;
-transition-duration: 250ms,2s;
-transition-timing-function: ease-in-out;
-transition-property: inherit;
+  transition-delay: 500ms, 1s;
+  transition-duration: 250ms,2s;
+  transition-timing-function: ease-in-out;
+  transition-property: inherit;
 }
 ```
 

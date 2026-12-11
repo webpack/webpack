@@ -19,7 +19,7 @@ Stylesheet[33,47]
 
 ```
 .v {
-color: red;
+  color: red;
 }
 ```
 

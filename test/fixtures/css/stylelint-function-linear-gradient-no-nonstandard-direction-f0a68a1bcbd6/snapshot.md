@@ -29,7 +29,7 @@ Stylesheet[0,60]
 
 ```
 .foo {
-background: linear-gradient(to bottom, #fff, #000);
+  background: linear-gradient(to bottom, #fff, #000);
 }
 ```
 

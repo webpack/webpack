@@ -33,9 +33,11 @@ Program[0,130] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-({shorthand, key: value, hello: {world}} = object);
-})();
+(
+  function() {
+    ({ shorthand, key: value, hello: { world } } = object);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

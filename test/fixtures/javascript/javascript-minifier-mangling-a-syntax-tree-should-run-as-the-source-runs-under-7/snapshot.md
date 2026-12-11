@@ -45,16 +45,16 @@ Program[0,128] sourceType="module"
 
 ```
 result = function() {
-function k() {
-let e = 1;
-const g = () => e;
-try {
-throw 2;
-} catch (e) {
-return g();
-}
-}
-return k();
+  function k() {
+    let e = 1;
+    const g = () => e;
+    try {
+      throw 2;
+    } catch (e) {
+      return g();
+    }
+  }
+  return k();
 }();
 ```
 

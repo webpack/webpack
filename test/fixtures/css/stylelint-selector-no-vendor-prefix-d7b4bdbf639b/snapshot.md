@@ -26,6 +26,5 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-input::-ms-clear + input::-moz-placeholder {
-}
+input::-ms-clear + input::-moz-placeholder {}
 ```

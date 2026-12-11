@@ -37,7 +37,7 @@ Program[0,55] sourceType="module"
 
 ```
 Reflect.get(Math, "max");
-x = [ [ 1 ].concat(2), Math.max(1, 2) ];
+x = [[1].concat(2), Math.max(1, 2)];
 ```
 
 ## prints {"mode":"minify"}: code

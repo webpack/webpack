@@ -20,7 +20,7 @@ Stylesheet[0,17]
 
 ```
 ::test {
-color: red;
+  color: red;
 }
 ```
 

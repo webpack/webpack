@@ -18,7 +18,7 @@ Stylesheet[0,27]
 
 ```
 a {
-background-position: left;
+  background-position: left;
 }
 ```
 

@@ -22,8 +22,8 @@ Stylesheet[0,25]
 
 ```
 @media x {
-@layer y;
-b: blue;
+  @layer y;
+  b: blue;
 }
 ```
 

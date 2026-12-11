@@ -302,95 +302,95 @@ Program[0,1290] sourceType="module"
 ```
 var log = [];
 function g(value) {
-log.push(value);
-return value;
+  log.push(value);
+  return value;
 }
 function first(a) {
-if (a) {
-x: g(1);
-g(2);
-} else g(3);
+  if (a) {
+    x: g(1);
+    g(2);
+  } else g(3);
 }
 function last(a) {
-if (a) {
-g(4);
-x: {
-g(5);
-g(6);
-}
-} else g(7);
+  if (a) {
+    g(4);
+    x: {
+      g(5);
+      g(6);
+    }
+  } else g(7);
 }
 function nested(a) {
-if (a) {
-x: y: {
-g(8);
-g(9);
-}
-} else g(10);
+  if (a) {
+    x: y: {
+      g(8);
+      g(9);
+    }
+  } else g(10);
 }
 function deep(a) {
-if (a) {
-g(14);
-x: {
-y: {
-g(15);
-g(16);
-}
-g(17);
-}
-} else g(18);
+  if (a) {
+    g(14);
+    x: {
+      y: {
+        g(15);
+        g(16);
+      }
+      g(17);
+    }
+  } else g(18);
 }
 function leading(a) {
-if (a) {
-x: {
-y: {
-g(19);
-g(20);
-}
-}
-g(21);
-} else g(22);
+  if (a) {
+    x: {
+      y: {
+        g(19);
+        g(20);
+      }
+    }
+    g(21);
+  } else g(22);
 }
 function exits(a) {
-if (a) {
-x: {
-y: g(23);
-}
-return g(24);
-}
-return g(25);
+  if (a) {
+    x: {
+      y: g(23);
+    }
+    return g(24);
+  }
+  return g(25);
 }
 function statement(a) {
-if (a) {
-g(11);
-x: g(12);
-}
-g(13);
+  if (a) {
+    g(11);
+    x: g(12);
+  }
+  g(13);
 }
 function returned(s) {
-s = function() {
-return g(14);
-};
-return s;
+  s = function() {
+    return g(14);
+  };
+  return s;
 }
 function thrown(s) {
-s = class {};
-throw s;
+  s = class {};
+  throw s;
 }
 for (var a = 0; a < 2; a++) {
-first(a);
-last(a);
-nested(a);
-statement(a);
-deep(a);
-leading(a);
-exits(a);
-returned(a)();
-try {
-thrown(a);
-} catch (e) {
-g(typeof e);
-}
+  first(a);
+  last(a);
+  nested(a);
+  statement(a);
+  deep(a);
+  leading(a);
+  exits(a);
+  returned(a)();
+  try {
+    thrown(a);
+  } catch (e) {
+    g(typeof e);
+  }
 }
 console.log(log.join());
 ```
@@ -412,46 +412,54 @@ var log=[];function g(value){return log.push(value),value}function first(a){a?(g
 ```
 var log = [];
 function g(value) {
-return log.push(value), value;
+  return log.push(value),
+  value;
 }
 function first(a) {
-a ? (g(1),g(2)) : g(3);
+  a ? (g(1), g(2)) : g(3);
 }
 function last(a) {
-a ? (g(4),g(5),g(6)) : g(7);
+  a ? (g(4), g(5), g(6)) : g(7);
 }
 function nested(a) {
-a ? (g(8),g(9)) : g(10);
+  a ? (g(8), g(9)) : g(10);
 }
 function deep(a) {
-a ? (g(14),g(15),g(16),g(17)) : g(18);
+  a ? (g(14), g(15), g(16), g(17)) : g(18);
 }
 function leading(a) {
-a ? (g(19),g(20),g(21)) : g(22);
+  a ? (g(19), g(20), g(21)) : g(22);
 }
 function exits(a) {
-return a ? (g(23),g(24)) : 
-g(25);
+  return a ? (g(23), g(24)) : 
+  g(25);
 }
 function statement(a) {
-if (a) g(11),g(12);
-g(13);
+  if (a) g(11), g(12);
+  g(13);
 }
 function returned(s) {
-return function() {
+  return function() {
 return g(14);
 };
 }
 function thrown(s) {
-throw class {};
+  throw class {};
 }
 for (var a = 0; a < 2; a++) {
-first(a), last(a), nested(a), statement(a), deep(a), leading(a), exits(a), returned()();
-try {
-thrown();
-} catch (e) {
-g(typeof e);
-}
+  first(a),
+  last(a),
+  nested(a),
+  statement(a),
+  deep(a),
+  leading(a),
+  exits(a),
+  returned()();
+  try {
+    thrown();
+  } catch (e) {
+    g(typeof e);
+  }
 }
 console.log(log.join());
 ```

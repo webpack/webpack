@@ -45,18 +45,18 @@ Stylesheet[0,88]
 
 ```
 .a {
-color: red;
-margin: 0;
+  color: red;
+  margin: 0;
 }.b {
-padding: 0;
+  padding: 0;
 }.a {
-color: red;
-margin: 0;
+  color: red;
+  margin: 0;
 }.d {
-top: 0;
+  top: 0;
 }.c {
-color: red;
-margin: 0;
+  color: red;
+  margin: 0;
 }
 ```
 

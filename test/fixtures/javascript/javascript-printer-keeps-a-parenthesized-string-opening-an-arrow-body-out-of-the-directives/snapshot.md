@@ -41,18 +41,24 @@ Program[0,130] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-;"use strict";
-return this;
-})();
-(async () => {
-;"use strict";
-x = 1;
-})();
-(() => {
-"use strict";
-x = 1;
-})();
+(
+  () => {
+    ;"use strict";
+    return this;
+  }
+)();
+(
+  async () => {
+    ;"use strict";
+    x = 1;
+  }
+)();
+(
+  () => {
+    "use strict";
+    x = 1;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

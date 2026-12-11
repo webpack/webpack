@@ -39,7 +39,11 @@ Document[0,407]
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 352">
   <switch>
     <g requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"/>
-    <a transform="translate(0,-5)" href="https://www.diagrams.net/doc/faq/svg-export-text-problems" target="_blank">
+    <a
+  transform="translate(0,-5)"
+  href="https://www.diagrams.net/doc/faq/svg-export-text-problems"
+  target="_blank"
+>
       <text text-anchor="middle" font-size="10px" x="50%" y="100%">Viewer does not support full SVG 1.1</text>
     </a>
   </switch>
@@ -55,4 +59,17 @@ Document[0,407]
       <text font-size="10" text-anchor="middle" x="50%" y="100%">Viewer does not support full SVG 1.1</text>
     </a>
   </switch></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 462 352">
+  <switch>
+    <g requiredFeatures="http://www.w3.org/TR/SVG11/feature#Extensibility"/>
+    <a transform="translate(0,-5)" href="https://www.diagrams.net/doc/faq/svg-export-text-problems" target="_blank">
+      <text text-anchor="middle" font-size="10px" x="50%" y="100%">Viewer does not support full SVG 1.1</text>
+    </a>
+  </switch>
+</svg>
 ```

@@ -29,9 +29,9 @@ Stylesheet[0,56]
 
 ```
 a {
-a: var(--x);
-b: calc(1px + env(safe-area-inset-top));
-c: 0;
+  a: var(--x);
+  b: calc(1px + env(safe-area-inset-top));
+  c: 0;
 }
 ```
 

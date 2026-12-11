@@ -29,10 +29,10 @@ Stylesheet[0,109]
 
 ```
 a {
-border-top-color: rgb(1 2 3);
-border-right-color: currentColor;
-border-bottom-color: #fff;
-border-left-color: red;
+  border-top-color: rgb(1 2 3);
+  border-right-color: currentColor;
+  border-bottom-color: #fff;
+  border-left-color: red;
 }
 ```
 

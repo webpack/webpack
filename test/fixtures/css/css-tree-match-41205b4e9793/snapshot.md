@@ -25,7 +25,7 @@ Stylesheet[0,14]
 
 ```
 a {
-p: (a, a, b);
+  p: (a, a, b);
 }
 ```
 

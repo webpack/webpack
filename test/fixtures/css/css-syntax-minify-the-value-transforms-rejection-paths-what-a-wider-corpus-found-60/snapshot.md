@@ -46,21 +46,21 @@ Stylesheet[0,86]
 
 ```
 @media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }@media x {
-@media y {
-.c {
-top: 1px;
-}
-}
+  @media y {
+    .c {
+      top: 1px;
+    }
+  }
 }.b {
-top: 0;
+  top: 0;
 }@media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

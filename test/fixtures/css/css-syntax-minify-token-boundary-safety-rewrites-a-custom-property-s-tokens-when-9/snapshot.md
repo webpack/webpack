@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
---x: some-fn(#ffffff);
+  --x: some-fn(#ffffff);
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 12.5% {
-color: red;
+  color: red;
 }
 ```
 

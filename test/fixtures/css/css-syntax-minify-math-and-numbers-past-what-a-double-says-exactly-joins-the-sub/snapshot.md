@@ -25,12 +25,12 @@ Stylesheet[0,36]
 
 ```
 @font-feature-values F {
-x {
-a: 1;
-}
-y {
-a: 1;
-}
+  x {
+    a: 1;
+  }
+  y {
+    a: 1;
+  }
 }
 ```
 

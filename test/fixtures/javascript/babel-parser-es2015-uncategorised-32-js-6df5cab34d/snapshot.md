@@ -20,7 +20,7 @@ Program[0,12] sourceType="module"
 
 ```
 e => {
-42;
+  42;
 };
 ```
 

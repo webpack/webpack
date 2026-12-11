@@ -24,7 +24,7 @@ value[2]: Delim[42,43] value="+"
 
 ```
 a {
-margin-top: calc(var(--some-variable) + var(--some-other-variable));
+  margin-top: calc(var(--some-variable) + var(--some-other-variable));
 }
 ```
 

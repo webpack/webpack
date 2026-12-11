@@ -33,8 +33,8 @@ Program[0,30] sourceType="module"
 
 ```
 f = x => {
-a();
-return b;
+  a();
+  return b;
 };
 g((0, a).b);
 ```

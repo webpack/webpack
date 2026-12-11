@@ -24,7 +24,7 @@ Stylesheet[0,45]
 
 ```
 .bordered {
-border-bottom: Solid 2px black;
+  border-bottom: Solid 2px black;
 }
 ```
 

@@ -22,9 +22,8 @@ Stylesheet[0,46]
 
 ```
 b {
-color: pink;
-}a {
-}
+  color: pink;
+}a {}
 ```
 
 ## prints {"mode":"minify"}: code

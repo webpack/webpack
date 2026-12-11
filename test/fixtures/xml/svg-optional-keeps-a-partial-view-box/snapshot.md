@@ -18,5 +18,22 @@ Document[0,84]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="100"
+  height="50"
+  viewBox="0 0 100"
+/>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50" viewBox="0 0 100"/>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"removeSvgViewBox":true}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" width="100" height="50" viewBox="0 0 100"/>
 ```

@@ -23,7 +23,7 @@ Stylesheet[0,25]
 
 ```
 a {
-color: lab(40% 56.6 39);
+  color: lab(40% 56.6 39);
 }
 ```
 

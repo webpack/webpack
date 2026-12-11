@@ -22,10 +22,10 @@ Stylesheet[0,39]
 
 ```
 @media print {
-a {
-margin: ;
-margin-top: 2px;
-}
+  a {
+    margin: ;
+    margin-top: 2px;
+  }
 }
 ```
 

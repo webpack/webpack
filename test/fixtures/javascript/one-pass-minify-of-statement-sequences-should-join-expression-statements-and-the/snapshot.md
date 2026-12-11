@@ -35,11 +35,11 @@ Program[0,39] sourceType="module"
 
 ```
 function f(a) {
-a();
-b();
-var x = 1;
-c();
-d(x);
+  a();
+  b();
+  var x = 1;
+  c();
+  d(x);
 }
 ```
 

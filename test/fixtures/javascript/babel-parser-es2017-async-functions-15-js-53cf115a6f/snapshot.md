@@ -28,9 +28,12 @@ Program[0,54] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {a: 1, async foo(promise) {
-await promise;
-}};
+var o = {
+  a: 1,
+  async foo(promise) {
+    await promise;
+  }
+};
 ```
 
 ## prints {"mode":"minify"}: code

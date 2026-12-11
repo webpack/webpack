@@ -22,7 +22,7 @@ Stylesheet[0,45]
 
 ```
 a {
-background: url(img.gif), url(img.gif);
+  background: url(img.gif), url(img.gif);
 }
 ```
 

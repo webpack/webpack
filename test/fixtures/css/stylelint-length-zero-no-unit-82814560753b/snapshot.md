@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-transition-duration: 0s;
+  transition-duration: 0s;
 }
 ```
 

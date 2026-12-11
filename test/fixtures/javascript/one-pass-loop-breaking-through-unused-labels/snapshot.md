@@ -54,16 +54,16 @@ Program[0,140] sourceType="module"
 ```
 var log = [];
 a: while (1) {
-b: {
-break a;
-}
+  b: {
+    break a;
+  }
 }
 c: for (;;) {
-d: {
-break d;
-}
-log.push("after");
-break;
+  d: {
+    break d;
+  }
+  log.push("after");
+  break;
 }
 console.log(log.join());
 ```

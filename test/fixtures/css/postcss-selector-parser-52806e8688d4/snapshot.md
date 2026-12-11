@@ -22,7 +22,7 @@ Stylesheet[0,18]
 
 ```
 h1 ~ h2 {
-color: red;
+  color: red;
 }
 ```
 

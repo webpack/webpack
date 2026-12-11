@@ -27,8 +27,8 @@ Program[0,35] sourceType="module"
 
 ```
 function f(a) {
-var b = -a;
-return b ** 2;
+  var b = -a;
+  return b ** 2;
 }
 ```
 

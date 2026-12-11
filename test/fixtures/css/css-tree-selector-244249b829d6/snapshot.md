@@ -20,7 +20,7 @@ Stylesheet[0,30]
 
 ```
 :host-context(test) {
-color: red;
+  color: red;
 }
 ```
 

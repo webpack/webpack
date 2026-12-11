@@ -18,7 +18,7 @@ Stylesheet[0,19]
 
 ```
 a {
-object-fit: cover;
+  object-fit: cover;
 }
 ```
 

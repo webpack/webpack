@@ -34,11 +34,11 @@ Stylesheet[0,73]
 
 ```
 @supports (display:grid) {
-.a {
-margin: 0 0 0-15px;
-padding: 0;
-list-style: none;
-}
+  .a {
+    margin: 0 0 0-15px;
+    padding: 0;
+    list-style: none;
+  }
 }
 ```
 

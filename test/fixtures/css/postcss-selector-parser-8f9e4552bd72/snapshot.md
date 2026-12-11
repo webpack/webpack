@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 div .foo {
-color: red;
+  color: red;
 }
 ```
 

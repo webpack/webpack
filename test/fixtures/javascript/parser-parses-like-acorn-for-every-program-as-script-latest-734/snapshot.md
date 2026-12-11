@@ -21,7 +21,7 @@ Program[0,17] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ a + b, c ];
+x = [a + b, c];
 ```
 
 ## prints {"mode":"minify"}: code

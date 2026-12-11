@@ -21,7 +21,7 @@ Stylesheet[0,33]
 
 ```
 a {
-property: [value] !important;
+  property: [value] !important;
 }
 ```
 

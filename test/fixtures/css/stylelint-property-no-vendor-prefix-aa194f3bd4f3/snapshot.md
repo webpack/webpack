@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
--wEbKiT-tOuCh-CaLlOuT: none;
+  -wEbKiT-tOuCh-CaLlOuT: none;
 }
 ```
 

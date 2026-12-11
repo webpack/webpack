@@ -24,7 +24,7 @@ Program[0,30] sourceType="module"
 
 ```
 function f(b, c) {
-return [ 1n + [] ];
+  return [1n + []];
 }
 ```
 

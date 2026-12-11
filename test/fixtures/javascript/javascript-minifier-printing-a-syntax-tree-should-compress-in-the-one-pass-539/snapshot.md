@@ -67,26 +67,26 @@ Program[0,151] sourceType="module"
 
 ```
 if (xxx) {
-foo;
+  foo;
 } else if (false) {
-bar;
+  bar;
 }
 if (xxx) {
-foo;
+  foo;
 } else if (false) {
-bar;
+  bar;
 } else {
-baz;
+  baz;
 }
 if (xxx) {
-foo;
+  foo;
 } else if (true) {
-bar;
+  bar;
 } else if (false) {
-baz;
+  baz;
 }
 if (x) a(); else if (0) {
-var q = 1;
+  var q = 1;
 }
 ```
 

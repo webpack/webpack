@@ -36,7 +36,7 @@ Program[0,77] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const {0: a, .5: b, 1e3: c, 1: d, 255: e} = o, f = 1;
+export const { 0: a, .5: b, 1e3: c, 1: d, 255: e } = o, f = 1;
 ```
 
 ## prints {"mode":"minify"}: code

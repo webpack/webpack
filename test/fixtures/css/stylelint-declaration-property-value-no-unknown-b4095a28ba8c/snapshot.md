@@ -42,7 +42,7 @@ Stylesheet[0,93]
 
 ```
 a {
-transition-timing-function: linear(0 0%, 0.999 44.8%, 0.866 58.4%, 0.998 77.2%, 1 100%);
+  transition-timing-function: linear(0 0%, 0.999 44.8%, 0.866 58.4%, 0.998 77.2%, 1 100%);
 }
 ```
 

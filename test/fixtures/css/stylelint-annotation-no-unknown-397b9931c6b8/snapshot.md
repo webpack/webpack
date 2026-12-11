@@ -22,7 +22,7 @@ Stylesheet[0,28]
 
 ```
 a {
-color: green !imprtant;
+  color: green !imprtant;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 @bar {
-baz: qux(5px);
+  baz: qux(5px);
 }
 ```
 

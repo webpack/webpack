@@ -28,9 +28,9 @@ Stylesheet[0,63]
 
 ```
 @property --foo, --bar {
-syntax: "<color>";
+  syntax: "<color>";
 }a {
---bar: 1px;
+  --bar: 1px;
 }
 ```
 

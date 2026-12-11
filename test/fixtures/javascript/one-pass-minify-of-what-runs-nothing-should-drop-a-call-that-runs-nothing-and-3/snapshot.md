@@ -26,8 +26,8 @@ Program[0,32] sourceType="module"
 
 ```
 f = b => {
-(function() {})();
-return b;
+  (function() {})();
+  return b;
 };
 ```
 

@@ -99,22 +99,24 @@ Program[0,358] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var list = [ 1, 2 ];
+var list = [1, 2];
 console.log(list.join("-"));
 function joined(parts) {
-return parts.join();
+  return parts.join();
 }
 console.log(joined([]));
-console.log(function(parts) {
-return parts.join("+") + typeof parts;
-}([ 3, 4 ]));
+console.log(
+  function(parts) {
+    return parts.join("+") + typeof parts;
+  }([3, 4])
+);
 function later() {
-var kept = [ "a" ];
-sideEffect();
-return kept.join();
+  var kept = ["a"];
+  sideEffect();
+  return kept.join();
 }
 function sideEffect() {
-console.log("side");
+  console.log("side");
 }
 console.log(later());
 ```

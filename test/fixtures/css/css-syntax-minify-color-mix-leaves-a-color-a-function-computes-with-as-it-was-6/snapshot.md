@@ -32,7 +32,7 @@ Stylesheet[0,53]
 
 ```
 a {
-color: color-mix(in oklch,hsl(0 100% 50%) 20%,#00f);
+  color: color-mix(in oklch,hsl(0 100% 50%) 20%,#00f);
 }
 ```
 

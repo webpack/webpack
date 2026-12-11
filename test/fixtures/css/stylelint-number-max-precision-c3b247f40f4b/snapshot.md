@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-color: ONE(1.1);
+  color: ONE(1.1);
 }
 ```
 

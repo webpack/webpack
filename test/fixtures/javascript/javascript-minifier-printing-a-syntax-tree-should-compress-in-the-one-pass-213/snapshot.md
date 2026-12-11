@@ -33,12 +33,12 @@ Program[0,79] sourceType="module"
 
 ```
 function m() {
-function g() {
-return greeting;
-}
-f();
-var greeting = "hello";
-g(greeting);
+  function g() {
+    return greeting;
+  }
+  f();
+  var greeting = "hello";
+  g(greeting);
 }
 ```
 

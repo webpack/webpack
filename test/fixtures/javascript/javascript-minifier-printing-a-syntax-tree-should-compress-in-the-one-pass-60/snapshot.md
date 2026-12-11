@@ -45,15 +45,15 @@ Program[0,89] sourceType="module"
 ```
 var a = 1;
 class C {
-static {
-h(a);
-}
-x=a;
+  static {
+    h(a);
+  }
+  x=a;
 }
 h();
 var b = 2;
 function q() {
-return b;
+  return b;
 }
 h();
 ```

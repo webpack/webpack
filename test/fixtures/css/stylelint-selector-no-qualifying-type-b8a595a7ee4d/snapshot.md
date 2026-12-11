@@ -24,6 +24,5 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-div:hover a[href='place'] {
-}
+div:hover a[href='place'] {}
 ```

@@ -28,7 +28,7 @@ Stylesheet[0,36]
 
 ```
 *:target::before, a:after {
-color: red;
+  color: red;
 }
 ```
 

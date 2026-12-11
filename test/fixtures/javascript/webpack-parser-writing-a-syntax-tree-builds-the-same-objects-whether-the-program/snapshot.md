@@ -34,7 +34,7 @@ Program[0,49] sourceType="module"
 ```
 x = /re/g + 10n;
 if (y) {
-z(1, 2, 3, 4, [ , 5 ]);
+  z(1, 2, 3, 4, [, 5]);
 }
 ```
 

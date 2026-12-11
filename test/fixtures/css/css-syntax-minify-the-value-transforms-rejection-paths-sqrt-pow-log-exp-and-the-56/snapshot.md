@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 a {
-x: calc(tan(30deg)*1px);
+  x: calc(tan(30deg)*1px);
 }
 ```
 

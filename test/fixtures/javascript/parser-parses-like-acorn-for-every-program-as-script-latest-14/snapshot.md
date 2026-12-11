@@ -25,7 +25,7 @@ Program[0,42] sourceType="module"
 
 ```
 function f(a, b = 1, ...rest) {
-return a;
+  return a;
 }
 ```
 

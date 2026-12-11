@@ -20,7 +20,7 @@ Stylesheet[0,30]
 
 ```
 a {
-grid-auto-flow: column dense;
+  grid-auto-flow: column dense;
 }
 ```
 

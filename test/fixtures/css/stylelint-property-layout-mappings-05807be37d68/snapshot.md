@@ -22,7 +22,7 @@ Stylesheet[0,60]
 
 ```
 a {
-transition-property: margin-inline-start, inline-size;
+  transition-property: margin-inline-start, inline-size;
 }
 ```
 

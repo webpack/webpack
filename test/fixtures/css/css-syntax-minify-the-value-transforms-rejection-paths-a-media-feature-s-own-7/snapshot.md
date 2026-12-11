@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 li:nth-child(2n+3) {
-color: red;
+  color: red;
 }
 ```
 

@@ -25,67 +25,45 @@ elude[1]: Ident[59037,59038] value="y"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 79475, sha256 c7dab31afd64ddd4
+length 127115, sha256 09a55ac40cfc2d8d
 @media all {
-@layer a {
-.x {
-color: red;
-}
-}
-@layer a {
-.f0 {
-top: 1px;
-}
-.f1 {
-top: 2px;
-}
-.f2 {
-top: 3px;
-}
-.f3 {
-top: 4px;
-}
-.f4 {
-top: 5px;
-}
-.f5 {
-top: 6px;
-}
-.f6 {
-top: 7px;
-}
-.f7 {
-top: 8px;
-}
-
+  @layer a {
+    .x {
+      color: red;
+    }
+  }
+  @layer a {
+    .f0 {
+      top: 1px;
+    }
+    .f1 {
+      top: 2px;
+    }
+    .f2 {
+      top: 3px;
+    }
+    .f3 {
+      top: 4px;
+  
 …
-93 {
-top: 3394px;
-}
-.f3394 {
-top: 3395px;
-}
-.f3395 {
-top: 3396px;
-}
-.f3396 {
-top: 3397px;
-}
-.f3397 {
-top: 3398px;
-}
-.f3398 {
-top: 3399px;
-}
-.f3399 {
-top: 3400px;
-}
-}
-@layer a {
-.y {
-color: #00f;
-}
-}
+96 {
+      top: 3397px;
+    }
+    .f3397 {
+      top: 3398px;
+    }
+    .f3398 {
+      top: 3399px;
+    }
+    .f3399 {
+      top: 3400px;
+    }
+  }
+  @layer a {
+    .y {
+      color: #00f;
+    }
+  }
 }
 ```
 

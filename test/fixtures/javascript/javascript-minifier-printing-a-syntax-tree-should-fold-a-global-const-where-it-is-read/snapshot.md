@@ -90,7 +90,7 @@ log(some + 1);
 f();
 const early = 2;
 function f() {
-return early + 1;
+  return early + 1;
 }
 ```
 

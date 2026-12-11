@@ -28,8 +28,8 @@ Program[0,30] sourceType="module"
 
 ```
 f = b => {
-console.log(1);
-return b;
+  console.log(1);
+  return b;
 };
 ```
 

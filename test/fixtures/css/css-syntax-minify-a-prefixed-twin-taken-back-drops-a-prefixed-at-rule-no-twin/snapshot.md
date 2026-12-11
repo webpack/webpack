@@ -28,13 +28,13 @@ Stylesheet[0,54]
 
 ```
 @-webkit-keyframes b {
-from {
-x: 1;
-}
+  from {
+    x: 1;
+  }
 }@keyframes a {
-from {
-x: 1;
-}
+  from {
+    x: 1;
+  }
 }
 ```
 

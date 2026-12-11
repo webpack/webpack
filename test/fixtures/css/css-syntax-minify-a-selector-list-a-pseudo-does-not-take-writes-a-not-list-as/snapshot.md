@@ -25,7 +25,7 @@ Stylesheet[0,41]
 
 ```
 p:not(:first-child,.lead) {
-margin-top: 1em;
+  margin-top: 1em;
 }
 ```
 

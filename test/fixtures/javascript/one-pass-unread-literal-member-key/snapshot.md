@@ -134,25 +134,35 @@ Program[0,671] sourceType="module"
 
 ```
 function key(label) {
-console.log(label);
-return "a";
+  console.log(label);
+  return "a";
 }
-({a: 1, b: 2})[key("object")];
-[ 1, 2 ][key("array")];
-({get a() {
-console.log("getter");
-return 1;
-}})[key("getter")];
-({a: key("value")})[key("valued")];
+({ a: 1, b: 2 })[key("object")];
+[1, 2][key("array")];
+(
+  {
+    get a() {
+      console.log("getter");
+      return 1;
+    }
+  }
+)[key("getter")];
+({ a: key("value") })[key("valued")];
 try {
-({__proto__: {get a() {
-throw new Error("inherited");
-}}})[key("inherited")];
+  (
+    {
+      __proto__: {
+        get a() {
+          throw new Error("inherited");
+        }
+      }
+    }
+  )[key("inherited")];
 } catch (error) {
-console.log(error.message);
+  console.log(error.message);
 }
-({__proto__: null, b: 1})[key("null prototype")];
-var read = {a: 3}[key("read")];
+({ __proto__: null, b: 1 })[key("null prototype")];
+var read = { a: 3 }[key("read")];
 console.log(read);
 ```
 

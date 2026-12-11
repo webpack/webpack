@@ -21,7 +21,7 @@ Stylesheet[0,31]
 
 ```
 a {
-myprop: 6.123px 3.1234px;
+  myprop: 6.123px 3.1234px;
 }
 ```
 

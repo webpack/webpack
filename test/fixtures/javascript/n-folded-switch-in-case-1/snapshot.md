@@ -99,30 +99,30 @@ Program[0,454] sourceType="module"
 ```
 var log = [];
 function g(a) {
-switch (a) {
-case 1:
-switch (1) {
-case 1:
-switch (a) {
-case 2:
-log.push("h");
-}
-return;
-}
-}
-log.push("k");
+  switch (a) {
+    case 1:
+    switch (1) {
+      case 1:
+      switch (a) {
+        case 2:
+        log.push("h");
+      }
+      return;
+    }
+  }
+  log.push("k");
 }
 function h(a) {
-switch (a) {
-case 1:
-switch (a) {
-default:
-log.push("d");
-case 2:
-return;
-}
-}
-log.push("e");
+  switch (a) {
+    case 1:
+    switch (a) {
+      default:
+      log.push("d");
+      case 2:
+      return;
+    }
+  }
+  log.push("e");
 }
 g(1);
 g(2);

@@ -18,7 +18,7 @@ Stylesheet[0,30]
 
 ```
 a {
-content: "\1F600 a\1F600  b";
+  content: "\1F600 a\1F600  b";
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 .not-pseudo\:\:focus {
-color: red;
+  color: red;
 }
 ```
 

@@ -69,21 +69,21 @@ Stylesheet[0,156]
 
 ```
 .p {
-.a::-moz-placeholder,.b::-moz-placeholder {
-x: 1;
-}
-.a::-moz-placeholder,.c::-moz-placeholder {
-y: 1;
-}
-.a::placeholder {
-z: 1;
-}
-.b::placeholder {
-z: 1;
-}
-.c::placeholder {
-z: 1;
-}
+  .a::-moz-placeholder,.b::-moz-placeholder {
+    x: 1;
+  }
+  .a::-moz-placeholder,.c::-moz-placeholder {
+    y: 1;
+  }
+  .a::placeholder {
+    z: 1;
+  }
+  .b::placeholder {
+    z: 1;
+  }
+  .c::placeholder {
+    z: 1;
+  }
 }
 ```
 

@@ -23,7 +23,7 @@ Program[0,40] sourceType="module"
 
 ```
 const A = function() {
-new.target;
+  new.target;
 };
 ```
 

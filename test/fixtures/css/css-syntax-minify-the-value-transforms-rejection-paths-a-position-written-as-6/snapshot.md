@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
-background-position: left bottom;
+  background-position: left bottom;
 }
 ```
 

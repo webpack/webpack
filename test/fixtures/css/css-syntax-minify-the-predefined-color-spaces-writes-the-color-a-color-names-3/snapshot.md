@@ -25,7 +25,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: color(rec2020 0 0 0);
+  color: color(rec2020 0 0 0);
 }
 ```
 

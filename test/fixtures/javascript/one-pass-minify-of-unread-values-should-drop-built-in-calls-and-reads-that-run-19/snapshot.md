@@ -21,17 +21,5 @@ Program[0,21] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.entries([ f() ]);
-```
-
-## prints {"mode":"minify"}: code
-
-```
-Object.entries([f()]);
-```
-
-## prints {"mode":"minify","compress":{},"mangle":false}: code
-
-```
 Object.entries([f()]);
 ```

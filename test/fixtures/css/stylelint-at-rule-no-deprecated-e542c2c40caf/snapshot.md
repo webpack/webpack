@@ -18,7 +18,7 @@ Stylesheet[0,37]
 
 ```
 @viewport {
-orientation: landscape;
+  orientation: landscape;
 }
 ```
 

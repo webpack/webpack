@@ -22,7 +22,7 @@ Stylesheet[0,21]
 
 ```
 .gone,.kept {
-margin: 0;
+  margin: 0;
 }
 ```
 

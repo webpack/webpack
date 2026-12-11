@@ -21,7 +21,7 @@ Stylesheet[0,33]
 
 ```
 a {
-list-style: square outside;
+  list-style: square outside;
 }
 ```
 

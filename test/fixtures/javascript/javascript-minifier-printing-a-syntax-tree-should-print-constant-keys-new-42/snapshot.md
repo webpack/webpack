@@ -43,12 +43,12 @@ Program[0,66] sourceType="module"
 
 ```
 function f(a) {
-var x = (0, a.b);
-x();
+  var x = (0, a.b);
+  x();
 }
 function g(s) {
-var e = (0, eval);
-e(s);
+  var e = (0, eval);
+  e(s);
 }
 ```
 

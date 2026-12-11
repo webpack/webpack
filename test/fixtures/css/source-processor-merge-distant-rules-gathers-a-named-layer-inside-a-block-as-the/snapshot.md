@@ -38,19 +38,19 @@ Stylesheet[0,77]
 
 ```
 @layer w {
-@layer inner {
-.b {
-margin: 0;
-}
-}
-.c {
-color: blue;
-}
-@layer inner {
-.d {
-padding: 0;
-}
-}
+  @layer inner {
+    .b {
+      margin: 0;
+    }
+  }
+  .c {
+    color: blue;
+  }
+  @layer inner {
+    .d {
+      padding: 0;
+    }
+  }
 }
 ```
 

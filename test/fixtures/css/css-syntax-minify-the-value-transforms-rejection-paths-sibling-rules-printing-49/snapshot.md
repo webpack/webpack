@@ -36,17 +36,17 @@ Stylesheet[0,54]
 
 ```
 @media a {
-@media b {
-.x {
-t: 0;
-}
-}
+  @media b {
+    .x {
+      t: 0;
+    }
+  }
 }@media a {
-@media b {
-.y {
-t: 0;
-}
-}
+  @media b {
+    .y {
+      t: 0;
+    }
+  }
 }
 ```
 

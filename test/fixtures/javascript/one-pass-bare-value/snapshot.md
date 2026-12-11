@@ -198,42 +198,45 @@ Program[0,846] sourceType="module"
 
 ```
 function named(x, y) {
-var a, r = x + y;
-a = r;
-return a + 7;
+  var a, r = x + y;
+  a = r;
+  return a + 7;
 }
-console.log([ 1, 2 ].map(named));
+console.log([1, 2].map(named));
 function member(o) {
-var a;
-a = o.v;
-return a + 1;
+  var a;
+  a = o.v;
+  return a + 1;
 }
-console.log([ {v: 1}, {v: 2} ].map(member));
-var box = {v: 3, get: function() {
-return this === box ? "this" : "value";
-}};
+console.log([{ v: 1 }, { v: 2 }].map(member));
+var box = {
+  v: 3,
+  get: function() {
+    return this === box ? "this" : "value";
+  }
+};
 function called(o) {
-var a;
-a = o.get;
-return a();
+  var a;
+  a = o.get;
+  return a();
 }
-console.log([ box, box ].map(called));
+console.log([box, box].map(called));
 function typed(flag) {
-var a;
-try {
-a = flag ? box : missing;
-return typeof a;
-} catch (e) {
-return e.name;
+  var a;
+  try {
+    a = flag ? box : missing;
+    return typeof a;
+  } catch (e) {
+    return e.name;
+  }
 }
-}
-console.log([ 0, 1 ].map(typed));
+console.log([0, 1].map(typed));
 function evaluated(s) {
-var s2 = "inner", a;
-a = eval;
-return a(s) + s2;
+  var s2 = "inner", a;
+  a = eval;
+  return a(s) + s2;
 }
-console.log([ "typeof s2", "typeof s2" ].map(evaluated));
+console.log(["typeof s2", "typeof s2"].map(evaluated));
 ```
 
 ## prints {"mode":"minify"}: code

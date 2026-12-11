@@ -17,7 +17,7 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\ncontent: \"\\1F600\r\nx\";\n}"
+"a {\n  content: \"\\1F600\r\nx\";\n}"
 ```
 
 ## prints {"mode":"minify"}: code

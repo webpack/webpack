@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
--moz-user-select: -moz-all;
+  -moz-user-select: -moz-all;
 }
 ```
 

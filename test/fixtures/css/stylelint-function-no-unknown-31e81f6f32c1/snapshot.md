@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a {
-transform: bar(1px);
+  transform: bar(1px);
 }
 ```
 

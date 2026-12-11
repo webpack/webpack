@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-font-family: inherit;
+  font-family: inherit;
 }
 ```
 

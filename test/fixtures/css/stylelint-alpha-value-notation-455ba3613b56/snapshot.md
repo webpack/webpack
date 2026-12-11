@@ -29,7 +29,7 @@ Stylesheet[0,48]
 
 ```
 a {
-color: lch(56.29% 19.86 10 / var(--alpha));
+  color: lch(56.29% 19.86 10 / var(--alpha));
 }
 ```
 

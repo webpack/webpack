@@ -30,9 +30,9 @@ Stylesheet[0,74]
 
 ```
 .tip {
-margin: a\22 url(x ")" ";color:red}body{display:none;x:");
+  margin: a\22 url(x ")" ";color:red}body{display:none;x:");
 }.tip {
-top: 0;
+  top: 0;
 }
 ```
 

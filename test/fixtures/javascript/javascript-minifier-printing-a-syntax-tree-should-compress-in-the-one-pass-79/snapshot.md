@@ -24,7 +24,7 @@ Program[0,42] sourceType="module"
 
 ```
 function f(b) {
-return b + 1;
+  return b + 1;
 }
 export default f;
 ```

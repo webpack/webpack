@@ -30,10 +30,10 @@ Program[0,71] sourceType="module"
 
 ```
 function f() {
-while (a()) [];
+  while (a()) [];
 }
 function g() {
-for (x in a) ({});
+  for (x in a) ({});
 }
 ```
 

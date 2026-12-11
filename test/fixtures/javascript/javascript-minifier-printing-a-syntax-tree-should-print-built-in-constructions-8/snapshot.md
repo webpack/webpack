@@ -31,7 +31,7 @@ Program[0,38] sourceType="module"
 
 ```
 window.Array = f;
-x = [ Array(1, 2), Array(0) ];
+x = [Array(1, 2), Array(0)];
 ```
 
 ## prints {"mode":"minify"}: code

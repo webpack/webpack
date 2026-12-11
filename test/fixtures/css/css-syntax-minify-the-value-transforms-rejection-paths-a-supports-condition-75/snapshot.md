@@ -28,9 +28,9 @@ Stylesheet[0,41]
 
 ```
 @supports selector(.a , .b) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

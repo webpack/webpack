@@ -28,9 +28,9 @@ Stylesheet[0,47]
 
 ```
 @container card (width>=400px) {
-.a {
-border: none;
-}
+  .a {
+    border: none;
+  }
 }
 ```
 

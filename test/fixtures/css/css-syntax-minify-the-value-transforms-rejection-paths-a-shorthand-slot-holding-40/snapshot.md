@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 a {
-transition: all;
+  transition: all;
 }
 ```
 

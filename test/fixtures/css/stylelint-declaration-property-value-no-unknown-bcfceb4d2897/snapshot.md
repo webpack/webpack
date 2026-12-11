@@ -23,7 +23,7 @@ Stylesheet[0,28]
 
 ```
 a {
-color: random(10, 50);
+  color: random(10, 50);
 }
 ```
 

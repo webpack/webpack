@@ -42,10 +42,10 @@ Program[0,71] sourceType="module"
 
 ```
 function f(o, t) {
-var w = typeof o === "string" ? !o : void 0;
-g();
-t.w = w;
-return t;
+  var w = typeof o === "string" ? !o : void 0;
+  g();
+  t.w = w;
+  return t;
 }
 ```
 

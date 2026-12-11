@@ -34,18 +34,18 @@ Stylesheet[0,43]
 
 ```
 a {
-.x {
-top: 0;
-i {
-top: 1px;
-}
-}
-.y {
-top: 0;
-i {
-top: 1px;
-}
-}
+  .x {
+    top: 0;
+    i {
+      top: 1px;
+    }
+  }
+  .y {
+    top: 0;
+    i {
+      top: 1px;
+    }
+  }
 }
 ```
 

@@ -34,7 +34,7 @@ Stylesheet[0,64]
 
 ```
 [name="james"][name="ed"],[name="snakeman"][name="a"] {
-color: red;
+  color: red;
 }
 ```
 

@@ -118,13 +118,17 @@ Document[0,1662]
 
  <!-- all consecutive lineto commands pointing into the sam direction
       should be collapsed into a single (implicit if possible) lineto command -->
- <path d="m 0 0 l 10 20 0.25 0.5 l 0.75 1.5 l 5 10 0.2 0.4 l 3 6 0.8 1.6 l 0 1 l 1 2 9 18"/>
+ <path
+  d="m 0 0 l 10 20 0.25 0.5 l 0.75 1.5 l 5 10 0.2 0.4 l 3 6 0.8 1.6 l 0 1 l 1 2 9 18"
+/>
  <!-- must not be collapsed (same slope, but different direction) -->
  <path d="m 0 0 10 10 -20 -20 l 10 10 -20 -20"/>
  <!-- first parameter pair of a moveto subpath must not be collapsed as it's not drawn on canvas -->
  <path d="m0 0 1 2 m 1 2 1 2l 1 2 m 1 2 1 2 1 2"/>
  <!-- real world example of straight path with multiple nodes -->
- <path d="m 6.3227953,7.1547422 10.6709787,5.9477588 9.20334,5.129731 22.977448,12.807101 30.447251,16.970601 7.898986,4.402712"/>
+ <path
+  d="m 6.3227953,7.1547422 10.6709787,5.9477588 9.20334,5.129731 22.977448,12.807101 30.447251,16.970601 7.898986,4.402712"
+/>
 </svg>
 ```
 

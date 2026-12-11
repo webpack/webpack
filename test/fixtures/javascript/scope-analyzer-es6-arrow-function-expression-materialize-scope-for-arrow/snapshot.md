@@ -33,9 +33,9 @@ Program[0,88] sourceType="module"
 
 ```
 var arrow = () => {
-let i = 0;
-var j = 20;
-console.log(i);
+  let i = 0;
+  var j = 20;
+  console.log(i);
 };
 ```
 

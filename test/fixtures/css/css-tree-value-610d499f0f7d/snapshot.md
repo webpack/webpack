@@ -25,7 +25,7 @@ Stylesheet[0,105]
 
 ```
 a {
-p: test(10px,'test'test(x),89%);
+  p: test(10px,'test'test(x),89%);
 }
 ```
 

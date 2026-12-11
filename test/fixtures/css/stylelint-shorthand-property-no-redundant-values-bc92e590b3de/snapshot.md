@@ -23,7 +23,7 @@ Stylesheet[0,42]
 
 ```
 a {
-margin: var(--margin) var(--margin);
+  margin: var(--margin) var(--margin);
 }
 ```
 

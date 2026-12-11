@@ -27,10 +27,10 @@ Program[0,24] sourceType="module"
 
 ```
 class A {
-#a;
-m() {
-this.#a;
-}
+  #a;
+  m() {
+    this.#a;
+  }
 }
 ```
 

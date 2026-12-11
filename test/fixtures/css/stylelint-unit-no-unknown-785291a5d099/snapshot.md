@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-margin: url(13pix);
+  margin: url(13pix);
 }
 ```
 

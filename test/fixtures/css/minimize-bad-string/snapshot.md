@@ -60,17 +60,17 @@ warning[187,188]:newline-in-string warning[191,192]:newline-in-string warning[23
 
 ```
 .t1::before {
-content: "tes
+  content: "tes
  t";
  color: red;
 }.t2::after {
-content: "x\"
+  content: "x\"
 ;
 }.t3 {
-background: url("
+  background: url("
 );
 }.ok {
-color: green;
+  color: green;
 }
 ```
 

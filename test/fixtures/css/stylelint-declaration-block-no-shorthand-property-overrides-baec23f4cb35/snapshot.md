@@ -26,8 +26,8 @@ Stylesheet[0,67]
 
 ```
 a {
-border-image-source: url("foo.png");
-border: 1px solid black;
+  border-image-source: url("foo.png");
+  border: 1px solid black;
 }
 ```
 

@@ -24,6 +24,5 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-[type="text"] [type="number"] {
-}
+[type="text"] [type="number"] {}
 ```

@@ -24,7 +24,7 @@ Stylesheet[0,37]
 
 ```
 pre {
-font: 1em monospace, monospace;
+  font: 1em monospace, monospace;
 }
 ```
 

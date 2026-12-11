@@ -34,7 +34,7 @@ Stylesheet[0,39]
 
 ```
 a {
-p: calc(1px + (2px / 3) + 10%) normal;
+  p: calc(1px + (2px / 3) + 10%) normal;
 }
 ```
 

@@ -37,18 +37,18 @@ Document[0,392]
 <!doctype html><html><body>
     <picture>
       <source
-        type="image/avif"
-        srcset="hero.avif 1x, hero@2x.avif 2x"
-        sizes="(min-width: 60em) 50vw, 100vw"
-      />
+  type="image/avif"
+  srcset="hero.avif 1x, hero@2x.avif 2x"
+  sizes="(min-width: 60em) 50vw, 100vw"
+/>
       <img
-        src="hero.jpg"
-        srcset="hero.jpg 1x, hero@2x.jpg 2x"
-        alt="demo"
-        width="640"
-        height="360"
-        loading="lazy"
-      />
+  src="hero.jpg"
+  srcset="hero.jpg 1x, hero@2x.jpg 2x"
+  alt="demo"
+  width="640"
+  height="360"
+  loading="lazy"
+/>
     </picture>
   
 

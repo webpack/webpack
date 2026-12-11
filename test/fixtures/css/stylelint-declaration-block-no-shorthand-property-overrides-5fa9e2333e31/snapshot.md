@@ -26,10 +26,10 @@ Stylesheet[0,80]
 
 ```
 a {
-@media (color) {
-background-repeat: no-repeat;
-background: url(lion.png);
-}
+  @media (color) {
+    background-repeat: no-repeat;
+    background: url(lion.png);
+  }
 }
 ```
 

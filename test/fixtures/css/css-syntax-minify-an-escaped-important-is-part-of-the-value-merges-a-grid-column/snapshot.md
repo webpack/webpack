@@ -21,8 +21,8 @@ Stylesheet[0,52]
 
 ```
 .a {
-grid-column-start: x\!important;
-grid-column-end: y;
+  grid-column-start: x\!important;
+  grid-column-end: y;
 }
 ```
 

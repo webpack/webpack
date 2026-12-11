@@ -28,8 +28,8 @@ Program[0,39] sourceType="module"
 
 ```
 for (const i of x) {
-let k;
-var j;
+  let k;
+  var j;
 }
 j;
 ```

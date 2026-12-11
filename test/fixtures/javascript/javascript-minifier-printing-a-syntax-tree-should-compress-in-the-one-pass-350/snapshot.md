@@ -31,9 +31,11 @@ Program[0,44] sourceType="module"
 
 ```
 function f() {
-(function(o, p) {
-g(o, p);
-})([ 1 ], h);
+  (
+    function(o, p) {
+      g(o, p);
+    }
+  )([1], h);
 }
 ```
 

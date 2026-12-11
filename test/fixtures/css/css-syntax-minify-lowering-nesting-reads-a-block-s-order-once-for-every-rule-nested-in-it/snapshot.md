@@ -26,52 +26,53 @@ alue: Dimension[201,204] name="px" value=2 integer name[202,204] value[201,202]
 ## prints {"mode":"beautify"}: code
 
 ```
+length 414, sha256 9be7a203ac117491
 .p {
-.a {
-top: 0;
-}
-.c0 {
-z-index: 0;
-}
-.c1 {
-z-index: 1;
-}
-.c2 {
-z-index: 2;
-}
-.c3 {
-z-index: 3;
-}
-color: red;
-.c0 {
-z-index: 0;
-}
-.c1 {
-z-index: 1;
-}
-.c2 {
-z-index: 2;
-}
-.c3 {
-z-index: 3;
-}
-.a {
-top: 0;
-}
+  .a {
+    top: 0;
+  }
+  .c0 {
+    z-index: 0;
+  }
+  .c1 {
+    z-index: 1;
+  }
+  .c2 {
+    z-index: 2;
+  }
+  .c3 {
+    z-index: 3;
+  }
+  color: red;
+  .c0 {
+    z-index: 0;
+  }
+  .c1 {
+    z-inde
+…
+2 {
+    z-index: 2;
+  }
+  .c3 {
+    z-index: 3;
+  }
+  .a {
+    top: 0;
+  }
 }.q {
-.b {
-top: 0;
-}
-color: red;
-.d0 {
-left: 0px;
-}
-.d1 {
-left: 1px;
-}
-.d2 {
-left: 2px;
-}
+  .b {
+    top: 0;
+  }
+  color: red;
+  .d0 {
+    left: 0px;
+  }
+  .d1 {
+    left: 1px;
+  }
+  .d2 {
+    left: 2px;
+  }
 }
 ```
 

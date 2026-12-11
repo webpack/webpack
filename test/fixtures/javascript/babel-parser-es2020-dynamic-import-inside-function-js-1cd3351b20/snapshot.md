@@ -24,7 +24,7 @@ Program[0,66] sourceType="module"
 
 ```
 function loadImport(file) {
-return import(`test/${file}.js`);
+  return import(`test/${file}.js`);
 }
 ```
 

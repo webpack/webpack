@@ -29,7 +29,7 @@ Stylesheet[0,34]
 
 ```
 *|*:is(:hover, :focus) {
-color: red;
+  color: red;
 }
 ```
 

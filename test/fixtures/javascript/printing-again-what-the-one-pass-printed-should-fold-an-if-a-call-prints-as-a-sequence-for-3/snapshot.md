@@ -53,15 +53,15 @@ Program[0,128] sourceType="module"
 
 ```
 function m() {
-g();
-return t();
+  g();
+  return t();
 }
 function n() {
-h();
-return t();
+  h();
+  return t();
 }
 if (m()) x(), y(); else z();
-for (;n() ? a : b; ) x();
+for (;n() ? a : b;) x();
 ```
 
 ## prints {"mode":"minify"}: code

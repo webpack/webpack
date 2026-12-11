@@ -24,8 +24,8 @@ Stylesheet[0,38]
 
 ```
 a {
-grid-column: 1/2/3;
-grid-column-end: 4;
+  grid-column: 1/2/3;
+  grid-column-end: 4;
 }
 ```
 

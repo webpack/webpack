@@ -19,7 +19,7 @@ Program[0,19] sourceType="module"
 
 ```
 {
-using 𐐀𐐁 = a;
+  using 𐐀𐐁 = a;
 }
 ```
 

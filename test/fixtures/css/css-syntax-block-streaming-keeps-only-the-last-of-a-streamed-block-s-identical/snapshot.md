@@ -25,62 +25,48 @@ Stylesheet[0,57810]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 75816, sha256 2009fb22da07d7f5
+length 99820, sha256 d37712feece739bf
 .root {
-color: red;
-& .m0 {
-top: 1px;
-}
-& .m1 {
-top: 2px;
-}
-& .m2 {
-top: 3px;
-}
-& .m3 {
-top: 4px;
-}
-& .m4 {
-top: 5px;
-}
-& .m5 {
-top: 6px;
-}
-& .m6 {
-top: 7px;
-}
-& .m7 {
-top: 8px;
-}
-& .m8 {
-top: 9px;
-}
+  color: red;
+  & .m0 {
+    top: 1px;
+  }
+  & .m1 {
+    top: 2px;
+  }
+  & .m2 {
+    top: 3px;
+  }
+  & .m3 {
+    top: 4px;
+  }
+  & .m4 {
+    top: 5px;
+  }
+  & .m5 {
+    top: 6px;
+  }
+  & .m6 {
 
 …
-x;
-}
-& .m2993 {
-top: 2994px;
-}
-& .m2994 {
-top: 2995px;
-}
-& .m2995 {
-top: 2996px;
-}
-& .m2996 {
-top: 2997px;
-}
-& .m2997 {
-top: 2998px;
-}
-& .m2998 {
-top: 2999px;
-}
-& .m2999 {
-top: 3000px;
-}
-color: red;
+p: 2995px;
+  }
+  & .m2995 {
+    top: 2996px;
+  }
+  & .m2996 {
+    top: 2997px;
+  }
+  & .m2997 {
+    top: 2998px;
+  }
+  & .m2998 {
+    top: 2999px;
+  }
+  & .m2999 {
+    top: 3000px;
+  }
+  color: red;
 }
 ```
 

@@ -25,11 +25,11 @@ Stylesheet[0,45]
 
 ```
 @media print {
-a {
-width: 3px;
-}
+  a {
+    width: 3px;
+  }
 }/*! banner */a {
-b: c;
+  b: c;
 }
 ```
 

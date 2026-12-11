@@ -19,9 +19,7 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-@kEyFrAmEs foo {
-}@MeDia {
-}
+@kEyFrAmEs foo {}@MeDia {}
 ```
 
 ## prints {"mode":"minify"}: code

@@ -32,10 +32,10 @@ Stylesheet[0,134]
 
 ```
 a {
-border-top-left-radius: 1px 2px;
-border-top-right-radius: 1px 2px;
-border-bottom-right-radius: 1px 2px;
-border-bottom-left-radius: 1px 2px;
+  border-top-left-radius: 1px 2px;
+  border-top-right-radius: 1px 2px;
+  border-bottom-right-radius: 1px 2px;
+  border-bottom-left-radius: 1px 2px;
 }
 ```
 

@@ -25,11 +25,11 @@ Stylesheet[0,56]
 
 ```
 .a {
-&url(/*) {
-color: red;
-}
+  &url(/*) {
+    color: red;
+  }
 }.w {
-content: "*/}.x{color:red}.z{";
+  content: "*/}.x{color:red}.z{";
 }
 ```
 

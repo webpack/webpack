@@ -24,9 +24,9 @@ Stylesheet[0,33]
 
 ```
 @supports (opacity:0.2e1) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

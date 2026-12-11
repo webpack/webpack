@@ -25,9 +25,8 @@ error[9,9]:eof-in-string
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}b {
-c: "d";
+a {}b {
+  c: "d";
 }
 ```
 

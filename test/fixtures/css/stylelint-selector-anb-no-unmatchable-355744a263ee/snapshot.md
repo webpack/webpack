@@ -23,6 +23,5 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:nth-child(1 of a) {
-}
+a:nth-child(1 of a) {}
 ```

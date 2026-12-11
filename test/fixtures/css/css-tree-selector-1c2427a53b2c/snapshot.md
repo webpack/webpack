@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 ::slotted(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,38]
 
 ```
 a {
-color: -moz-NativeHyperlinkText;
+  color: -moz-NativeHyperlinkText;
 }
 ```
 

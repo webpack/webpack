@@ -27,7 +27,7 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const q = [ "a", 'b"' ];
+export const q = ["a", 'b"'];
 g("d'");
 import("x");
 ```

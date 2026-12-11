@@ -44,13 +44,13 @@ Program[0,104] sourceType="module"
 
 ```
 function k(e) {
-let a = e;
-g(a);
-try {
-throw 2;
-} catch (e) {
-return a;
-}
+  let a = e;
+  g(a);
+  try {
+    throw 2;
+  } catch (e) {
+    return a;
+  }
 }
 function g() {}
 result = k(1);

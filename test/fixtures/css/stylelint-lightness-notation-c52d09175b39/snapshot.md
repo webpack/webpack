@@ -28,7 +28,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: lab(FROM red .5 a b);
+  color: lab(FROM red .5 a b);
 }
 ```
 

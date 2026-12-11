@@ -20,8 +20,8 @@ Stylesheet[0,39]
 
 ```
 a {
-border-left: none;
-border-left-width: 0;
+  border-left: none;
+  border-left-width: 0;
 }
 ```
 

@@ -29,13 +29,13 @@ Program[0,53] sourceType="module"
 
 ```
 function f() {
-switch (a) {
-case 1:
-b();
-break;
-default:
-c();
-}
+  switch (a) {
+    case 1:
+    b();
+    break;
+    default:
+    c();
+  }
 }
 ```
 

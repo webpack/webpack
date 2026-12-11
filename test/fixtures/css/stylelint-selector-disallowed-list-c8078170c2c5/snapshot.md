@@ -22,7 +22,6 @@ Stylesheet[0,16]
 
 ```
 .bar {
-.foo {
-}
+  .foo {}
 }
 ```

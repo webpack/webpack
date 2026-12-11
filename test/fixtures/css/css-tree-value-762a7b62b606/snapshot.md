@@ -24,7 +24,7 @@ warning[16,17]:unexpected-character-in-url
 
 ```
 a {
-p: url(/*test*/'http://test.com'/*test*/);
+  p: url(/*test*/'http://test.com'/*test*/);
 }
 ```
 

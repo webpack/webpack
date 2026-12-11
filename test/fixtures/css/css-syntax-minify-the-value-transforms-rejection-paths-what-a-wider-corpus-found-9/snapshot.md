@@ -24,8 +24,8 @@ Stylesheet[0,55]
 
 ```
 a {
-animation: x 1s linear;
-animation-timing-function: ease;
+  animation: x 1s linear;
+  animation-timing-function: ease;
 }
 ```
 

@@ -24,9 +24,9 @@ Stylesheet[0,164]
 
 ```
 a {
-background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>");
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>");
 }b {
-background: url("data:text/css,a { color : red }");
+  background: url("data:text/css,a { color : red }");
 }
 ```
 

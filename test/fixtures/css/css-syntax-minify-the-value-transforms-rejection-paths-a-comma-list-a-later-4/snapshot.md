@@ -49,8 +49,8 @@ Stylesheet[0,107]
 
 ```
 a {
-transition: a cubic-bezier(.1,0,1,1);
-transition: a cubic-bezier(.1,0,1,1),-webkit-a cubic-bezier(.1,0,1,1);
+  transition: a cubic-bezier(.1,0,1,1);
+  transition: a cubic-bezier(.1,0,1,1),-webkit-a cubic-bezier(.1,0,1,1);
 }
 ```
 

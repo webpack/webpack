@@ -24,7 +24,6 @@ Stylesheet[0,21]
 
 ```
 a::before {
-.foo {
-}
+  .foo {}
 }
 ```

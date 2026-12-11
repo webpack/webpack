@@ -34,7 +34,7 @@ Program[0,62] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {get [a]() {}, set [b](v) {}, async [c]() {}, * [d]() {}};
+x = { get [a]() {}, set [b](v) {}, async [c]() {}, * [d]() {} };
 ```
 
 ## prints {"mode":"minify"}: code

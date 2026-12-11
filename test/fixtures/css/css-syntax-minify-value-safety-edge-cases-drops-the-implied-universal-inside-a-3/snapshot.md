@@ -23,7 +23,7 @@ Stylesheet[0,15]
 
 ```
 a:has(*.g) {
-b: c;
+  b: c;
 }
 ```
 

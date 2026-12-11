@@ -24,9 +24,9 @@ warning[5,6]:invalid-escape warning[7,8]:missing-qualified-rule-block
 
 ```
 a {
-foo\
+  foo\
 ;
-color: red;
+  color: red;
 }
 ```
 

@@ -28,13 +28,13 @@ Stylesheet[0,55]
 
 ```
 @keyframes s {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }@keyframes s {
-to {
-opacity: .5;
-}
+  to {
+    opacity: .5;
+  }
 }
 ```
 

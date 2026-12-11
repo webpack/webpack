@@ -43,11 +43,11 @@ error[84,84]:eof-in-qualified-rule
 
 ```
 a:hover::before {
-color: red;
+  color: red;
 }a::before {
-color: red;
+  color: red;
 }a {
-color: red;
+  color: red;
 }
 ```
 

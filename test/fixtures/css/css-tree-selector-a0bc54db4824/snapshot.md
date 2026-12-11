@@ -24,9 +24,8 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-[ns|*=b] {
-} {
-color: red;
+[ns|*=b] {} {
+  color: red;
 }
 ```
 

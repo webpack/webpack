@@ -30,7 +30,7 @@ Stylesheet[0,25]
 
 ```
 [a | b |= c] {
-color: red;
+  color: red;
 }
 ```
 

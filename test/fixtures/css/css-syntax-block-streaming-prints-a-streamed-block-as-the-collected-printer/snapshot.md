@@ -47,19 +47,19 @@ Stylesheet[0,81]
 
 ```
 .root {
-color: red;
-& .n0 {
-color: red;
-}
-& .n1 {
-color: red;
-}
-& .n2 {
-color: red;
-}
-& .n3 {
-color: red;
-}
+  color: red;
+  & .n0 {
+    color: red;
+  }
+  & .n1 {
+    color: red;
+  }
+  & .n2 {
+    color: red;
+  }
+  & .n3 {
+    color: red;
+  }
 }
 ```
 

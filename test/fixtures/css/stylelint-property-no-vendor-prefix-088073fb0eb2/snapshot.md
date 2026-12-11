@@ -20,7 +20,7 @@ Stylesheet[0,42]
 
 ```
 a {
--WEBKIT-tranSFoRM: translateY(-50%);
+  -WEBKIT-tranSFoRM: translateY(-50%);
 }
 ```
 

@@ -35,7 +35,7 @@ Stylesheet[0,93]
 
 ```
 .foo {
-background: url(foo.png), -moz-linear-gradient(to bottom, #fff, #000), url(foo.png);
+  background: url(foo.png), -moz-linear-gradient(to bottom, #fff, #000), url(foo.png);
 }
 ```
 

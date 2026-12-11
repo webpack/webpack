@@ -26,7 +26,7 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<p   hidden   class='x'>t</p>
+<p hidden class='x'>t</p>
 ```
 
 ## prints {"mode":"minify"}: code

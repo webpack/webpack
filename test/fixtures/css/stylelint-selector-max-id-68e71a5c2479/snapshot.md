@@ -24,7 +24,6 @@ Stylesheet[0,20]
 
 ```
 #foo {
-#bar > & {
-}
+  #bar > & {}
 }
 ```

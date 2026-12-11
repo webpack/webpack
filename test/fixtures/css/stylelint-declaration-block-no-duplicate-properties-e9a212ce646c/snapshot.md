@@ -31,8 +31,8 @@ Stylesheet[0,57]
 
 ```
 p {
-width: calc(10px + 4rem);
-width: calc(10px + 2rem);
+  width: calc(10px + 4rem);
+  width: calc(10px + 2rem);
 }
 ```
 

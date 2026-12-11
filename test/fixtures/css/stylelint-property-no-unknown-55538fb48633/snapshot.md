@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
--moz-align-self: center;
+  -moz-align-self: center;
 }
 ```
 

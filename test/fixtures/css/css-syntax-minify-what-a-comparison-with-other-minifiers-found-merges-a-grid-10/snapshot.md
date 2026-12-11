@@ -23,7 +23,7 @@ Stylesheet[0,34]
 
 ```
 a {
-grid-template: 1fr/repeat(3,1fr);
+  grid-template: 1fr/repeat(3,1fr);
 }
 ```
 

@@ -30,9 +30,9 @@ Stylesheet[0,49]
 
 ```
 @media (width>=600px) {
-.a {
-width: calc(var(--w)*2);
-}
+  .a {
+    width: calc(var(--w)*2);
+  }
 }
 ```
 

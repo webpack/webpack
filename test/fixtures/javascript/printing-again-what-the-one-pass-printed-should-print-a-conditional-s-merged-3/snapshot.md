@@ -38,7 +38,7 @@ Program[0,60] sourceType="module"
 
 ```
 function f(e, t, g) {
-x = new (e ? g("aaaa", e, t, 1) : g("bbbb", e, t, 1));
+  x = new (e ? g("aaaa", e, t, 1) : g("bbbb", e, t, 1));
 }
 ```
 

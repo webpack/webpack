@@ -34,13 +34,13 @@ Program[0,75] sourceType="module"
 
 ```
 class C {
-static {
-var a;
-let b;
-const c = 1;
-function d() {}
-class e {}
-}
+  static {
+    var a;
+    let b;
+    const c = 1;
+    function d() {}
+    class e {}
+  }
 }
 ```
 

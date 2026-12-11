@@ -22,7 +22,6 @@ Stylesheet[0,20]
 
 ```
 [target] {
-&#id {
-}
+  &#id {}
 }
 ```

@@ -40,14 +40,21 @@ Program[0,62] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var o = {m() {
-return p;
-}}, p = {m() {
-return o;
-}};
-g(p);
-})();
+(
+  function() {
+    var o = {
+      m() {
+        return p;
+      }
+    },
+    p = {
+      m() {
+        return o;
+      }
+    };
+    g(p);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

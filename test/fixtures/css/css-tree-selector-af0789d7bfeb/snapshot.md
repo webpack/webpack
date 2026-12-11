@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 \123456 123 {
-color: red;
+  color: red;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-opacity: var(--alpha);
+  opacity: var(--alpha);
 }
 ```
 

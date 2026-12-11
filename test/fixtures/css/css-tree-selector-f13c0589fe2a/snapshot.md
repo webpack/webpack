@@ -20,7 +20,7 @@ Stylesheet[0,18]
 
 ```
 :dir(1) {
-color: red;
+  color: red;
 }
 ```
 

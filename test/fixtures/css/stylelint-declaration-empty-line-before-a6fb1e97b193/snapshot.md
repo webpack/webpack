@@ -23,8 +23,8 @@ value=15 integer name[11,13] value[9,11]
 
 ```
 a {
-top: 15px;
-bottom: 5px;
+  top: 15px;
+  bottom: 5px;
 }
 ```
 

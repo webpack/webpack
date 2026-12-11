@@ -33,14 +33,14 @@ Stylesheet[0,57]
 
 ```
 @media print {
-@supports (a:b) {
-.a {
-color: red;
-}
-}
-.a {
-color: red;
-}
+  @supports (a:b) {
+    .a {
+      color: red;
+    }
+  }
+  .a {
+    color: red;
+  }
 }
 ```
 

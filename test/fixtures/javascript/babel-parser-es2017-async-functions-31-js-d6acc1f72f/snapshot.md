@@ -25,8 +25,8 @@ Program[0,56] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const foo = async ({async: bar}) => {
-await baz;
+const foo = async ({ async: bar }) => {
+  await baz;
 };
 ```
 

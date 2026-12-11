@@ -25,7 +25,7 @@ Stylesheet[0,48]
 
 ```
 a {
-Grid-TEMplate-cOlumns: repeat(10, 0fr);
+  Grid-TEMplate-cOlumns: repeat(10, 0fr);
 }
 ```
 

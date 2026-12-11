@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 [ns|href] {
-color: red;
+  color: red;
 }
 ```
 

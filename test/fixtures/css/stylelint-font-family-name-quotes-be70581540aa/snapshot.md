@@ -25,7 +25,7 @@ Stylesheet[0,49]
 
 ```
 a {
-font-family: "Comic" Sans, serif;
+  font-family: "Comic" Sans, serif;
 }
 ```
 

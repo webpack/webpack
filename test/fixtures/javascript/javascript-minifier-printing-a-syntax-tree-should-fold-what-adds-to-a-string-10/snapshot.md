@@ -42,12 +42,12 @@ Program[0,61] sourceType="module"
 
 ```
 function f() {
-g();
-var x = "ab";
-h(x, x, x);
-function g() {
-a = "" + x;
-}
+  g();
+  var x = "ab";
+  h(x, x, x);
+  function g() {
+    a = "" + x;
+  }
 }
 f();
 ```

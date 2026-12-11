@@ -18,7 +18,7 @@ Stylesheet[0,31]
 
 ```
 @starting-style {
-opacity: 0;
+  opacity: 0;
 }
 ```
 

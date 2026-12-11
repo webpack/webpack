@@ -20,8 +20,8 @@ Stylesheet[0,39]
 
 ```
 a {
-container-type: size;
-container-name: a;
+  container-type: size;
+  container-name: a;
 }
 ```
 

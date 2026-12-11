@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 a {
-co�lor: red;
+  co�lor: red;
 }
 ```
 

@@ -36,11 +36,11 @@ Stylesheet[0,73]
 
 ```
 a[x$="$&"] {
-&:hover {
-color-scheme: light dark;
-}
+  &:hover {
+    color-scheme: light dark;
+  }
 }b {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 

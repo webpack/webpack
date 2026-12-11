@@ -21,7 +21,7 @@ Program[0,45] sourceType="module"
 
 ```
 __proto__: while (true) {
-break __proto__;
+  break __proto__;
 }
 ```
 

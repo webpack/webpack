@@ -21,9 +21,11 @@ Program[0,116] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-#f(a) {}
-});
+(
+  class {
+    #f(a) {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

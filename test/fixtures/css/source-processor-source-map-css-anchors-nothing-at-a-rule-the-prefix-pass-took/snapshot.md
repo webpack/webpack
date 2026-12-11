@@ -28,13 +28,13 @@ Stylesheet[0,68]
 
 ```
 @-webkit-keyframes a {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }@keyframes a {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 

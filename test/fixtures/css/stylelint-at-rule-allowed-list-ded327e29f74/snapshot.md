@@ -28,12 +28,12 @@ Stylesheet[0,91]
 
 ```
 @Keyframes name {
-from {
-top: 10px;
-}
-to {
-top: 20px;
-}
+  from {
+    top: 10px;
+  }
+  to {
+    top: 20px;
+  }
 }
 ```
 

@@ -26,7 +26,7 @@ Stylesheet[0,31]
 
 ```
 a {
-clip-path: rect(0 0 0 0);
+  clip-path: rect(0 0 0 0);
 }
 ```
 

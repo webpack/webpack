@@ -30,11 +30,11 @@ Stylesheet[0,60]
 
 ```
 @scope (.card) {
-.a {
-grid-area: 1/1;
-color: red;
-grid-row-start: 2;
-}
+  .a {
+    grid-area: 1/1;
+    color: red;
+    grid-row-start: 2;
+  }
 }
 ```
 

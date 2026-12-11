@@ -17,7 +17,7 @@ Program[0,8] sourceType="module"
 
 ```
 {
-foo;
+  foo;
 }
 ```
 

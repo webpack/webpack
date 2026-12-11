@@ -1,0 +1,99 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`beautify document layout formats visitor edits through the same document layout 1`] = `
+"export function render(
+  firstArgument,
+  secondArgument,
+  thirdArgument
+) {
+  if (firstArgument) {
+    return {
+      items: [
+        firstArgument,
+        secondArgument,
+        thirdArgument
+      ],
+      text: tag\`first line
+  raw line \${firstArgument + secondArgument}
+last line\`
+    };
+  }
+  return paint(
+    firstArgument,
+    secondArgument,
+    thirdArgument
+  );
+}"
+`;
+
+exports[`beautify document layout preserves css meaning across widths and kept trees 1`] = `
+"@media (min-width:600px) {
+    .card,.panel {
+        color: red;
+        --tokens: first
+  second;
+        content: \\"first\\\\
+second\\";
+        &:hover {
+            margin: 0;
+        }
+    }
+}"
+`;
+
+exports[`beautify document layout preserves html meaning across widths and kept trees 1`] = `
+"<!doctype html><p
+    class=\\"first second third\\"
+    title=\\"a quoted > value\\"
+    data-lines=\\"first
+  second\\"
+>Hello <b>world</b>!</p><pre
+    class=\\"first second third\\"
+    title=\\"a long attribute\\"
+>first
+  second</pre><script data-name=\\"first second third\\">const text = \`first
+  second\`;</script><input
+    disabled
+    data-name=first-second-third
+><a href=x/>text</a>
+"
+`;
+
+exports[`beautify document layout preserves javascript meaning across widths and kept trees 1`] = `
+"export function render(
+    firstArgument,
+    secondArgument,
+    thirdArgument
+) {
+    if (firstArgument) {
+        return {
+            items: [
+                firstArgument,
+                secondArgument,
+                thirdArgument
+            ],
+            text: tag\`first line
+  raw line \${firstArgument + secondArgument}
+last line\`
+        };
+    }
+    return draw(
+        firstArgument,
+        secondArgument,
+        thirdArgument
+    );
+}"
+`;
+
+exports[`beautify document layout preserves xml meaning across widths and kept trees 1`] = `
+"<root
+    first=\\"first second third\\"
+    second=\\"a quoted > value\\"
+    lines=\\"first
+  second\\"
+>Hello <b>world</b>!<![CDATA[first
+  second]]><child
+    first=\\"first second third\\"
+    second=\\"another long attribute\\"
+/></root>"
+`;

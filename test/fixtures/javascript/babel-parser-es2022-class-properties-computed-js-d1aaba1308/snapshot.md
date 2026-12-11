@@ -30,12 +30,12 @@ Program[0,62] sourceType="module"
 
 ```
 class Foo {
-[x];
-["y"];
+  [x];
+  ["y"];
 }
 class Foo2 {
-[p];
-[m]() {}
+  [p];
+  [m]() {}
 }
 ```
 

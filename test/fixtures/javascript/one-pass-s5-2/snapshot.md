@@ -97,27 +97,27 @@ Program[0,455] sourceType="module"
 
 ```
 function show(value) {
-return value.name;
+  return value.name;
 }
 function assigned() {
-var made;
-made = function() {};
-return show(made);
+  var made;
+  made = function() {};
+  return show(made);
 }
 function inPlace(made) {
-return (made = function() {}).name;
+  return (made = function() {}).name;
 }
 function chained() {
-var inner;
-outer = inner = function() {};
-return outer.name;
+  var inner;
+  outer = inner = function() {};
+  return outer.name;
 }
 function calledAssigned() {
-var made;
-made = function() {
-return "called";
-};
-return made();
+  var made;
+  made = function() {
+    return "called";
+  };
+  return made();
 }
 var outer;
 console.log(assigned(), inPlace(), chained(), calledAssigned());

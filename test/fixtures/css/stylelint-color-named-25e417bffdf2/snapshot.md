@@ -28,7 +28,7 @@ Stylesheet[0,42]
 
 ```
 a {
-background: #302, rgb(0 , 0 , 0);
+  background: #302, rgb(0 , 0 , 0);
 }
 ```
 

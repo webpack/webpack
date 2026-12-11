@@ -23,7 +23,7 @@ Stylesheet[0,48]
 
 ```
 a {
--webkit-animation: animation-name 3s ease;
+  -webkit-animation: animation-name 3s ease;
 }
 ```
 

@@ -61,10 +61,16 @@ Program[0,147] sourceType="module"
 ```
 var y = 0;
 function g() {
-console.log("g");
-return 2;
+  console.log("g");
+  return 2;
 }
-console.log((y++, null) ?? 1, void y++ ?? 1, (y++, null) || g(), void (y, g()) ?? 3, y);
+console.log(
+  (y++, null) ?? 1,
+  void y++ ?? 1,
+  (y++, null) || g(),
+  void (y, g()) ?? 3,
+  y
+);
 ```
 
 ## prints {"mode":"minify"}: code

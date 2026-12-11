@@ -31,7 +31,7 @@ Stylesheet[0,61]
 
 ```
 a {
-color: color-mix(in hsl decreasing hue,#804d4d 30%,#4d8080);
+  color: color-mix(in hsl decreasing hue,#804d4d 30%,#4d8080);
 }
 ```
 

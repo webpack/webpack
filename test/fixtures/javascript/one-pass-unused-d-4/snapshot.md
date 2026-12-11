@@ -53,13 +53,13 @@ Program[0,121] sourceType="module"
 
 ```
 function f() {
-let i;
-for (;g(); ) i = 0;
+  let i;
+  for (;g();) i = 0;
 }
-for (let j; g(); ) j = h();
+for (let j; g();) j = h();
 while (g()) 1;
 for (x in y) 2;
-for (;g(); ) a;
+for (;g();) a;
 ```
 
 ## prints {"mode":"minify"}: code

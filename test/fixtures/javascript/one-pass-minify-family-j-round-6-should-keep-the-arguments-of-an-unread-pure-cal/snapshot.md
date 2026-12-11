@@ -22,7 +22,7 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (f(g(), h()); a; ) ;
+for (f(g(), h()); a;) ;
 ```
 
 ## prints {"mode":"minify"}: code

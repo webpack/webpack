@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-font-stretch: expanded;
+  font-stretch: expanded;
 }
 ```
 

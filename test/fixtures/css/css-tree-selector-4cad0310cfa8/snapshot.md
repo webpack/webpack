@@ -24,7 +24,7 @@ Stylesheet[0,22]
 
 ```
 :HaS(.a,.b) {
-color: red;
+  color: red;
 }
 ```
 

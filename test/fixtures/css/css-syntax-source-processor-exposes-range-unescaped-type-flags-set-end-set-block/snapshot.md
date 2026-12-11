@@ -23,9 +23,9 @@ Stylesheet[0,43]
 
 ```
 a {
-z-index: 5;
-content: "x";
-color: #123;
+  z-index: 5;
+  content: "x";
+  color: #123;
 }
 ```
 

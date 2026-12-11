@@ -20,8 +20,8 @@ Stylesheet[0,51]
 
 ```
 @font-face {
-font-family: foo;
-src: url(foo.ttf);
+  font-family: foo;
+  src: url(foo.ttf);
 }
 ```
 

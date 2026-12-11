@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 a {
-mask-position: left top;
+  mask-position: left top;
 }
 ```
 

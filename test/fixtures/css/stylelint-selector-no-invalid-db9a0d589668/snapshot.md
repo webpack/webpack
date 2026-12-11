@@ -25,6 +25,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-::slotted(a .foo) .foo {
-}
+::slotted(a .foo) .foo {}
 ```

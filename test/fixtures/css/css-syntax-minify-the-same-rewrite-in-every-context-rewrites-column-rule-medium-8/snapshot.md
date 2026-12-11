@@ -24,9 +24,9 @@ Stylesheet[0,40]
 
 ```
 @layer base {
-.a {
-column-rule: medium none;
-}
+  .a {
+    column-rule: medium none;
+  }
 }
 ```
 

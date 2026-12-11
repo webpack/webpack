@@ -22,10 +22,10 @@ Program[0,37] sourceType="module"
 
 ```
 switch (a()) {
-default:
-{
-let y;
-}
+  default:
+  {
+    let y;
+  }
 }
 ```
 

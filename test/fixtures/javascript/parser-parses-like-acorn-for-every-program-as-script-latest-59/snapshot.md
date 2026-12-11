@@ -39,7 +39,7 @@ Program[0,94] sourceType="module"
 
 ```
 x = function f() {
-f = 1;
+  f = 1;
 };
 x = function() {};
 x = async function() {};

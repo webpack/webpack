@@ -22,7 +22,7 @@ Stylesheet[0,32]
 
 ```
 a {
-anchor-name: --bar, --qux;
+  anchor-name: --bar, --qux;
 }
 ```
 

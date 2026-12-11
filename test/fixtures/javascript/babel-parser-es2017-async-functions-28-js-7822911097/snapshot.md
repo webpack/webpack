@@ -22,7 +22,7 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const foo = ({async: bar}) => {};
+const foo = ({ async: bar }) => {};
 ```
 
 ## prints {"mode":"minify"}: code

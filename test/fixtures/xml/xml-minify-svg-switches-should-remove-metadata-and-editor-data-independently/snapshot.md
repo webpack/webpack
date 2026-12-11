@@ -21,5 +21,15 @@ Document[0,157]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:e="http://www.inkscape.org/namespaces/inkscape"
+  e:version="1"
+><metadata>editor</metadata><e:view/><path/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" e:version="1"><metadata>editor</metadata><e:view/><path/></svg>
 ```

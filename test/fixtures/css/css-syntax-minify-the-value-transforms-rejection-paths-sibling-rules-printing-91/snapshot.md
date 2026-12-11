@@ -24,9 +24,9 @@ Stylesheet[0,20]
 
 ```
 a {
-top: 0;
+  top: 0;
 }[c] b {
-top: 0;
+  top: 0;
 }
 ```
 

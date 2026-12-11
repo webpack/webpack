@@ -24,9 +24,9 @@ Stylesheet[0,15]
 
 ```
 a {
-b,c,d {
-top: 0;
-}
+  b,c,d {
+    top: 0;
+  }
 }
 ```
 

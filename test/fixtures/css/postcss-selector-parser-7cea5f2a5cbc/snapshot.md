@@ -25,7 +25,7 @@ Stylesheet[0,48]
 
 ```
 :BEFORE:AFTER:FIRST-LETTER:FIRST-LINE {
-color: red;
+  color: red;
 }
 ```
 

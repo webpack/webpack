@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a {
-container: x/inline-size;
+  container: x/inline-size;
 }
 ```
 

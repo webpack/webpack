@@ -21,7 +21,7 @@ Stylesheet[0,34]
 
 ```
 html[data-foo] {
-font-size: 1px;
+  font-size: 1px;
 }
 ```
 

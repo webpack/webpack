@@ -22,6 +22,5 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (-o-device-pixel-ratio > 1) {
-}
+@media (-o-device-pixel-ratio > 1) {}
 ```

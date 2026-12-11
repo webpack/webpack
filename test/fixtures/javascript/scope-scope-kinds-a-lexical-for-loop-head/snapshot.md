@@ -30,7 +30,7 @@ Program[0,53] sourceType="module"
 
 ```
 for (let i = 0; i < 10; i++) {
-setTimeout(() => i);
+  setTimeout(() => i);
 }
 ```
 

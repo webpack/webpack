@@ -29,7 +29,7 @@ Program[0,32] sourceType="module"
 
 ```
 String.prototype.trim = f;
-a = [ 1 ] + "";
+a = [1] + "";
 ```
 
 ## prints {"mode":"minify"}: code

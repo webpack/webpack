@@ -20,8 +20,8 @@ Stylesheet[0,24]
 
 ```
 a {
---l: 1;
---l: 2 !important;
+  --l: 1;
+  --l: 2 !important;
 }
 ```
 

@@ -27,7 +27,6 @@ Stylesheet[0,24]
 
 ```
 .foo(@a, @b) {
-&.bar {
-}
+  &.bar {}
 }
 ```

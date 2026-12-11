@@ -73,14 +73,21 @@ Program[0,404] sourceType="module"
 
 ```
 var hits = 0;
-Object.defineProperty(Object.prototype, "polyfilled", {set() {
-hits++;
-}, configurable: true});
+Object.defineProperty(
+  Object.prototype,
+  "polyfilled",
+  {
+    set() {
+      hits++;
+    },
+    configurable: true
+  }
+);
 function store() {
-({}).polyfilled = 1;
-var fresh = {};
-fresh.polyfilled = 2;
-return hits;
+  ({}).polyfilled = 1;
+  var fresh = {};
+  fresh.polyfilled = 2;
+  return hits;
 }
 console.log(store());
 delete Object.prototype.polyfilled;

@@ -94,14 +94,14 @@ Program[0,154] sourceType="module"
 +(a(), 1);
 -(a(), -b);
 x = -(a(), b);
--({[f()]: 0}, g());
+-({ [f()]: 0 }, g());
 async function h() {
-await (c(), d);
-await (c(), d + e);
+  await (c(), d);
+  await (c(), d + e);
 }
 function* k() {
-yield (c(), d);
-yield* (c(), d);
+  yield (c(), d);
+  yield* (c(), d);
 }
 ```
 

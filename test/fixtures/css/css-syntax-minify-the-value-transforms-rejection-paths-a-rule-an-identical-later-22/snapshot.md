@@ -30,13 +30,13 @@ Stylesheet[0,38]
 
 ```
 @media all {
-.x {
-c: 1;
-}
+  .x {
+    c: 1;
+  }
 }@media all {
-.x {
-c: 1;
-}
+  .x {
+    c: 1;
+  }
 }
 ```
 

@@ -29,9 +29,9 @@ Program[0,43] sourceType="module"
 
 ```
 do {
-a();
+  a();
 } while (b);
-var o = {d: 1, e: 2};
+var o = { d: 1, e: 2 };
 ```
 
 ## prints {"mode":"minify"}: code

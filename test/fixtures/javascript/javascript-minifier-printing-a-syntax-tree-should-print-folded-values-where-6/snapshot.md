@@ -29,8 +29,8 @@ Program[0,52] sourceType="module"
 
 ```
 export const f = l => {
-var m = 42 + l;
-return m;
+  var m = 42 + l;
+  return m;
 };
 ```
 

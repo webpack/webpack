@@ -28,8 +28,16 @@ Document[0,160]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns:editor2="link" fill="" b="" xmlns:xlink="" xmlns:editor1="link" xmlns="" d="">
-  <rect editor2:b="" editor1:b="" editor2:a="" editor1:a="" />
+<svg
+  xmlns:editor2="link"
+  fill=""
+  b=""
+  xmlns:xlink=""
+  xmlns:editor1="link"
+  xmlns=""
+  d=""
+>
+  <rect editor2:b="" editor1:b="" editor2:a="" editor1:a=""/>
 </svg>
 ```
 

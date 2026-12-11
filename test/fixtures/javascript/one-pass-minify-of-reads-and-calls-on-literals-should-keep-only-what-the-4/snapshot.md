@@ -26,9 +26,11 @@ Program[0,34] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class C {
-[r(() => eval("C"))]() {}
-});
+(
+  class C {
+    [r(() => eval("C"))]() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

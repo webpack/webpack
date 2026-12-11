@@ -85,14 +85,14 @@ Program[0,241] sourceType="module"
 ```
 var log = [];
 function use(name) {
-log.push(name);
+  log.push(name);
 }
 function nested(a, b, c) {
-if (a) if (b) if (c) use("all");
-if (!a) {
-if (!b) use("none");
-}
-return a;
+  if (a) if (b) if (c) use("all");
+  if (!a) {
+    if (!b) use("none");
+  }
+  return a;
 }
 nested(1, 1, 1);
 nested(0, 0, 0);

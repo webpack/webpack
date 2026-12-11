@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-margin-inline-start: 0svw;
+  margin-inline-start: 0svw;
 }
 ```
 

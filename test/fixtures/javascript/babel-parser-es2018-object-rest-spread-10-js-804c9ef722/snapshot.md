@@ -23,7 +23,7 @@ Program[0,21] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let {x, y} = obj;
+let { x, y } = obj;
 ```
 
 ## prints {"mode":"minify"}: code

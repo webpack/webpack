@@ -55,7 +55,7 @@ Program[0,168] sourceType="module"
 
 ```
 async () => {
-for await (const a of b) ;
+  for await (const a of b) ;
 };
 async x => x;
 async (a, b) => a;

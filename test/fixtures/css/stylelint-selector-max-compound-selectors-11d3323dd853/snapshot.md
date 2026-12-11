@@ -28,7 +28,7 @@ Stylesheet[0,22]
 
 ```
 a b, a b.c {
-top: 0;
+  top: 0;
 }
 ```
 

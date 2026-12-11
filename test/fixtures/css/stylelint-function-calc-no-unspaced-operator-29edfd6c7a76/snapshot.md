@@ -41,7 +41,7 @@ Stylesheet[0,63]
 
 ```
 a {
-padding: calc(calc(1em * 2) / 3) calc(calc(1em * 2) / 3);
+  padding: calc(calc(1em * 2) / 3) calc(calc(1em * 2) / 3);
 }
 ```
 

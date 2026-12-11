@@ -24,9 +24,9 @@ Stylesheet[0,40]
 
 ```
 @media (--unknown) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

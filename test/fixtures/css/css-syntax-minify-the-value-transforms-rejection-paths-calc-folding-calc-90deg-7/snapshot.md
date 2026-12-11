@@ -21,7 +21,7 @@ Stylesheet[0,18]
 
 ```
 a {
-x: calc(90deg/7);
+  x: calc(90deg/7);
 }
 ```
 

@@ -24,7 +24,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: color(red s(-10%));
+  color: color(red s(-10%));
 }
 ```
 

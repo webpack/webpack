@@ -23,7 +23,7 @@ Stylesheet[0,36]
 
 ```
 a {
-TRANSITION: foo 0.008s linear;
+  TRANSITION: foo 0.008s linear;
 }
 ```
 

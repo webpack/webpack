@@ -22,7 +22,7 @@ Stylesheet[0,26]
 
 ```
 a:link.external {
-color: red;
+  color: red;
 }
 ```
 

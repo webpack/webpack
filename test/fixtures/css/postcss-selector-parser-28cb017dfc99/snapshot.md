@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 aaaaaaaaaaa {
-color: red;
+  color: red;
 }
 ```
 

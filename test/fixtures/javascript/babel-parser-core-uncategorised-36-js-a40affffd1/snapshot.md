@@ -21,7 +21,7 @@ Program[0,19] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {get 10() {}};
+x = { get 10() {} };
 ```
 
 ## prints {"mode":"minify"}: code

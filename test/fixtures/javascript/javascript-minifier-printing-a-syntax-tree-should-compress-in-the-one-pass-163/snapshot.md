@@ -63,13 +63,13 @@ Program[0,133] sourceType="module"
 
 ```
 function m(o) {
-var add = g(), b = h();
-function f(a) {
-o.x(a);
-}
-var c = "x";
-var __proto__ = g();
-return {add: add, b: b, f: f, c: c, ["__proto__"]: __proto__};
+  var add = g(), b = h();
+  function f(a) {
+    o.x(a);
+  }
+  var c = "x";
+  var __proto__ = g();
+  return { add: add, b: b, f: f, c: c, ["__proto__"]: __proto__ };
 }
 ```
 

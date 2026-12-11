@@ -36,6 +36,5 @@ Stylesheet[58,205]
 ## prints {"mode":"beautify"}: code
 
 ```
-.ab .ab, .ab .ab, .ab .ab {
-}
+.ab .ab, .ab .ab, .ab .ab {}
 ```

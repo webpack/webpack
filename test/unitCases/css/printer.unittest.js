@@ -743,7 +743,9 @@ describe("CssSyntax — block streaming", () => {
 			),
 			{ mode: "beautify" }
 		).code;
-		expect(out).toContain(".z1 {\nleft: 0;\n}\n.z2 {\nleft: 0;\n}");
+		expect(out).toContain(
+			"  .z1 {\n    left: 0;\n  }\n  .z2 {\n    left: 0;\n  }"
+		);
 	});
 
 	it("declines to stream a block a longhand family could still merge in", () => {

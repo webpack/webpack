@@ -23,7 +23,7 @@ Stylesheet[0,29]
 
 ```
 a {
-margin: 1px 2px 1px 2px;
+  margin: 1px 2px 1px 2px;
 }
 ```
 

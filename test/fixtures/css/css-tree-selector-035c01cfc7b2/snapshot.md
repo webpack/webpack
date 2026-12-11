@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 :not(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 

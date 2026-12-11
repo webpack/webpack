@@ -21,9 +21,9 @@ Stylesheet[0,34]
 
 ```
 @keyframes k {
-0% {
-column-rule: none;
-}
+  0% {
+    column-rule: none;
+  }
 }
 ```
 

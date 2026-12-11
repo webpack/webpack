@@ -21,9 +21,9 @@ Stylesheet[0,27]
 
 ```
 @supports screen {
-a {
-b: blue;
-}
+  a {
+    b: blue;
+  }
 }
 ```
 

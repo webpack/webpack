@@ -56,19 +56,19 @@ Stylesheet[0,140]
 
 ```
 .a {
-top: 0;
+  top: 0;
 }.b {
-c\6flor: blue;
+  c\6flor: blue;
 }.a {
-color: red;
+  color: red;
 }.d {
-color: red !important;
+  color: red !important;
 }.e {
-top: 0;
+  top: 0;
 }.d {
-left: 0;
+  left: 0;
 }.d {
-color: red !important;
+  color: red !important;
 }
 ```
 

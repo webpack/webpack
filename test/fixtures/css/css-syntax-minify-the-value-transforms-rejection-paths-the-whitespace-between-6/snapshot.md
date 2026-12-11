@@ -25,7 +25,7 @@ Stylesheet[0,56]
 
 ```
 a {
-transform: scale(.85) translateY(-.5rem) rotate(45deg);
+  transform: scale(.85) translateY(-.5rem) rotate(45deg);
 }
 ```
 

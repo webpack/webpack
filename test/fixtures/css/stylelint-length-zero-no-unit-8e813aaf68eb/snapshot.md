@@ -24,7 +24,7 @@ Stylesheet[0,31]
 
 ```
 a {
-padding: cAlc(0px + 0px);
+  padding: cAlc(0px + 0px);
 }
 ```
 

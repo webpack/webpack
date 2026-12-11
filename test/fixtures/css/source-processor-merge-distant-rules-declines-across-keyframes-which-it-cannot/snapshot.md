@@ -31,13 +31,13 @@ Stylesheet[0,55]
 
 ```
 .a {
-color: red;
+  color: red;
 }@keyframes k {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }.c {
-color: red;
+  color: red;
 }
 ```
 

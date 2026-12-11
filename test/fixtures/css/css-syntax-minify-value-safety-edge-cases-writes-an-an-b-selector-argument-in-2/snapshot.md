@@ -21,7 +21,7 @@ Stylesheet[0,22]
 
 ```
 a:nth-child(even) {
-b: c;
+  b: c;
 }
 ```
 

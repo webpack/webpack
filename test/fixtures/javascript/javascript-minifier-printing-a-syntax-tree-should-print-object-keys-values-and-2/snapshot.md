@@ -43,7 +43,11 @@ Program[0,87] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(Object.keys([ 1, 2 ]).join(), Object.keys("ab").join(), Object.keys(5).length);
+console.log(
+  Object.keys([1, 2]).join(),
+  Object.keys("ab").join(),
+  Object.keys(5).length
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,10 +26,10 @@ Stylesheet[0,40]
 
 ```
 @layer base {
-.a {
-color: red;
-grid-area: 2/1;
-}
+  .a {
+    color: red;
+    grid-area: 2/1;
+  }
 }
 ```
 

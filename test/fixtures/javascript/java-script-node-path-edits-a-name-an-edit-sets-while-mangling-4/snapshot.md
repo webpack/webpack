@@ -25,9 +25,11 @@ Program[0,65] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(longParameter) {
-return obj.x(longParameter);
-})(1);
+(
+  function(longParameter) {
+    return obj.x(longParameter);
+  }
+)(1);
 ```
 
 ## prints {"mode":"minify"}: code

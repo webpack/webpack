@@ -23,9 +23,8 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo {
-}a {
-color: var(--foo);
+@property --foo {}a {
+  color: var(--foo);
 }
 ```
 

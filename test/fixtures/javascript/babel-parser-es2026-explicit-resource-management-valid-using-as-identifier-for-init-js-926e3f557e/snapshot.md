@@ -20,7 +20,7 @@ Program[0,41] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (using; reader = getReader(); ) ;
+for (using; reader = getReader();) ;
 ```
 
 ## prints {"mode":"minify"}: code

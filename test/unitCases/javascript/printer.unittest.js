@@ -306,8 +306,8 @@ describe("JavaScript minifier printing a SyntaxTree", () => {
 				mangle: false
 			})
 		).code;
-		expect(beautified).toContain("function e(v) {\nswitch (v) {");
-		expect(beautified).toContain("function f(v) {\nswitch (v) {");
+		expect(beautified).toContain("function e(v) {\n  switch (v) {");
+		expect(beautified).toContain("function f(v) {\n  switch (v) {");
 		expect(runProgram(beautified)).toBe(runProgram(source));
 	});
 

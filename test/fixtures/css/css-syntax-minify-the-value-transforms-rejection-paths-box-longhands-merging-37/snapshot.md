@@ -22,8 +22,8 @@ Stylesheet[0,46]
 
 ```
 a {
-transition: Opacity .2s;
-transition-delay: .1s;
+  transition: Opacity .2s;
+  transition-delay: .1s;
 }
 ```
 

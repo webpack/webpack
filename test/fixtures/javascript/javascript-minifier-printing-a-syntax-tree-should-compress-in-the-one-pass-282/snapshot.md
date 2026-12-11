@@ -24,8 +24,8 @@ Program[0,17] sourceType="module"
 
 ```
 f = x => {
-a();
-return;
+  a();
+  return;
 };
 ```
 

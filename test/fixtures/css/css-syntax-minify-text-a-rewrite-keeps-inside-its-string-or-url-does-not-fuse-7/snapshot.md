@@ -24,9 +24,9 @@ Stylesheet[0,24]
 
 ```
 .a {
-&svg|rect {
-color: red;
-}
+  &svg|rect {
+    color: red;
+  }
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-transform: scale(0px);
+  transform: scale(0px);
 }
 ```
 

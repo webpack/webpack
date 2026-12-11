@@ -29,7 +29,7 @@ Stylesheet[0,39]
 
 ```
 a {
-color: color(from #808080 srgb r g b);
+  color: color(from #808080 srgb r g b);
 }
 ```
 

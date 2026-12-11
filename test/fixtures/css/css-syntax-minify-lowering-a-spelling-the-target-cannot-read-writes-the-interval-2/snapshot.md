@@ -32,9 +32,9 @@ Stylesheet[0,52]
 
 ```
 @media (color) or/**/(1px<=width<=2px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

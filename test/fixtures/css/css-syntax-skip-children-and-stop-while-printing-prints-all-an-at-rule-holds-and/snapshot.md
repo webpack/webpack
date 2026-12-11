@@ -29,9 +29,9 @@ Stylesheet[0,34]
 
 ```
 @media (x:calc(1px + 2px)) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

@@ -29,6 +29,5 @@ Stylesheet[0,41]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media not print, ( min-width  : 1px ) {
-}
+@media not print, ( min-width  : 1px ) {}
 ```

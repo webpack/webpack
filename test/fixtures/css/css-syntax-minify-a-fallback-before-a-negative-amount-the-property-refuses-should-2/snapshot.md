@@ -20,8 +20,8 @@ Stylesheet[0,24]
 
 ```
 a {
-width: 12px;
-width: -1px;
+  width: 12px;
+  width: -1px;
 }
 ```
 

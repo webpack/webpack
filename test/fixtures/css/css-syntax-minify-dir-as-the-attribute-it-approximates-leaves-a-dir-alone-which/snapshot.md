@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 a::dir(rtl) {
-color: red;
+  color: red;
 }
 ```
 

@@ -24,7 +24,7 @@ error[10,10]:eof-in-string
 
 ```
 a {
-b: "open";
+  b: "open";
 }
 ```
 

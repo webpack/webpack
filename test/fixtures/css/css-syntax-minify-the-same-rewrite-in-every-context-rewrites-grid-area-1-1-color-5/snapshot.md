@@ -29,10 +29,10 @@ Stylesheet[0,53]
 
 ```
 @supports (display:grid) {
-.a {
-color: red;
-grid-area: 2/1;
-}
+  .a {
+    color: red;
+    grid-area: 2/1;
+  }
 }
 ```
 

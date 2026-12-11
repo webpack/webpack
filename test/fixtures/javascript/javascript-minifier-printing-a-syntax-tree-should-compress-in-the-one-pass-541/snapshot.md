@@ -66,22 +66,22 @@ Program[0,130] sourceType="module"
 
 ```
 for (;;) if (1) {
-var x = 1;
-y(x);
+  var x = 1;
+  y(x);
 } else {
-var z;
+  var z;
 }
 for (;;) if (1) {
-let q = f();
-y(q, q);
+  let q = f();
+  y(q, q);
 } else {
-var w;
+  var w;
 }
 for (;;) if (1) {} else {
-var u;
+  var u;
 }
 for (;;) if (1) a(); else {
-var t;
+  var t;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,39]
 
 ```
 [my-attr] {
---custom-property-set: {};
+  --custom-property-set: {};
 }
 ```
 

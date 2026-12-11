@@ -23,7 +23,7 @@ Stylesheet[0,19]
 
 ```
 a:NOT(b:HOVER) {
-c: d;
+  c: d;
 }
 ```
 

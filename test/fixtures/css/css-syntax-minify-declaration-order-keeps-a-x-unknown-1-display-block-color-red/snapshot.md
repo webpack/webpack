@@ -22,9 +22,9 @@ Stylesheet[0,38]
 
 ```
 a {
-x-unknown: 1;
-display: block;
-color: red;
+  x-unknown: 1;
+  display: block;
+  color: red;
 }
 ```
 

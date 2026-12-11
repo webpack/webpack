@@ -93,10 +93,17 @@ Program[0,346] sourceType="module"
 
 ```
 var hits = 0;
-Object.defineProperty(Function.prototype, "x", {configurable: true, get: function() {
-hits++;
-return 1;
-}});
+Object.defineProperty(
+  Function.prototype,
+  "x",
+  {
+    configurable: true,
+    get: function() {
+      hits++;
+      return 1;
+    }
+  }
+);
 function declared() {}
 declared.x;
 class Plain {}

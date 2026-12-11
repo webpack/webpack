@@ -237,48 +237,50 @@ Program[0,971] sourceType="module"
 
 ```
 function returned(x) {
-var a;
-return a = [ x ], a.join("-");
+  var a;
+  return a = [x], a.join("-");
 }
-console.log([ 1, 2 ].map(returned));
+console.log([1, 2].map(returned));
 function log(value, other) {
-console.log(value, other);
+  console.log(value, other);
 }
 function branch(x) {
-var a, b;
-if (x) a = [ x ], log(a); else b = [ 0 ], log(b, x);
+  var a, b;
+  if (x) a = [x], log(a); else b = [0], log(b, x);
 }
 branch(1);
 branch(0);
 function looped(n) {
-var a;
-for (var i = 0; i < n; i++) a = [ i ], console.log(a);
+  var a;
+  for (var i = 0; i < n; i++) a = [i], console.log(a);
 }
 looped(2);
 looped(1);
 function cased(n) {
-var a;
-switch (n) {
-case 1:
-a = [ n ], console.log(a);
-}
+  var a;
+  switch (n) {
+    case 1:
+    a = [n], console.log(a);
+  }
 }
 cased(1);
 cased(2);
-var box = {get: function() {
-return this === box ? "this" : "value";
-}};
+var box = {
+  get: function() {
+    return this === box ? "this" : "value";
+  }
+};
 function called(o) {
-var a;
-return a = o.get, a();
+  var a;
+  return a = o.get, a();
 }
-console.log([ box, box ].map(called));
+console.log([box, box].map(called));
 function again(x) {
-var a;
-if (x) a = [ x ], console.log(a);
-return a;
+  var a;
+  if (x) a = [x], console.log(a);
+  return a;
 }
-console.log([ 3, 0 ].map(again));
+console.log([3, 0].map(again));
 ```
 
 ## prints {"mode":"minify"}: code

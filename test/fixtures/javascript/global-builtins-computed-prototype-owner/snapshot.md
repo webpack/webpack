@@ -36,7 +36,7 @@ Program[0,115] sourceType="module"
 
 ```
 globalThis["String"]["prototype"].toLowerCase = function() {
-return "patched";
+  return "patched";
 };
 console.log("A".toLowerCase());
 ```

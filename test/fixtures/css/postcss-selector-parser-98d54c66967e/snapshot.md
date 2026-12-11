@@ -24,7 +24,7 @@ Stylesheet[0,28]
 
 ```
 [lang=#{$locale}] {
-color: red;
+  color: red;
 }
 ```
 

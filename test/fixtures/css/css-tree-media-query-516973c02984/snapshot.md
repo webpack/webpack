@@ -34,6 +34,5 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (calc(1   +   2) < calc() < max(1, 2)) {
-}
+@media (calc(1   +   2) < calc() < max(1, 2)) {}
 ```

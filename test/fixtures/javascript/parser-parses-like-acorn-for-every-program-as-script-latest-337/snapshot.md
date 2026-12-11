@@ -22,9 +22,9 @@ Program[0,33] sourceType="module"
 
 ```
 class A {
-static {
-new.target;
-}
+  static {
+    new.target;
+  }
 }
 ```
 

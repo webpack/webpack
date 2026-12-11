@@ -25,7 +25,7 @@ Stylesheet[0,21]
 
 ```
 a {
-margin: 0 0 0 0;
+  margin: 0 0 0 0;
 }
 ```
 

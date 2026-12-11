@@ -24,8 +24,8 @@ Stylesheet[0,65]
 
 ```
 a {
-text-decoration: none;
-text-decoration: underline overline dotted;
+  text-decoration: none;
+  text-decoration: underline overline dotted;
 }
 ```
 

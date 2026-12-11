@@ -34,11 +34,11 @@ Program[0,93] sourceType="module"
 
 ```
 var g = function*() {
-yield* a;
+  yield* a;
 };
 async function h() {
-await a;
-for await (const z of b) ;
+  await a;
+  for await (const z of b) ;
 }
 ```
 

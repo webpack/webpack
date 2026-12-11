@@ -19,7 +19,7 @@ Stylesheet[0,48]
 
 ```
 a {
--webkit-animation-timing-function: linear;
+  -webkit-animation-timing-function: linear;
 }
 ```
 

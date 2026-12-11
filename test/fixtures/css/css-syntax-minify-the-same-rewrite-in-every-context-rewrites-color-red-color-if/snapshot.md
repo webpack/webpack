@@ -31,8 +31,8 @@ Stylesheet[0,50]
 
 ```
 .a {
-color: red;
-color: if(style(--x:1):red;else:blue);
+  color: red;
+  color: if(style(--x:1):red;else:blue);
 }
 ```
 

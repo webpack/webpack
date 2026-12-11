@@ -45,18 +45,20 @@ Program[0,137] sourceType="module"
 
 ```
 function a() {
-if (c) return;
-if (void g()) {
-h();
-}
+  if (c) return;
+  if (void g()) {
+    h();
+  }
 }
 function b() {
-if (c) return;
-if (void function() {
-c;
-}()) {
-h();
-}
+  if (c) return;
+  if (
+    void function() {
+      c;
+    }()
+  ) {
+    h();
+  }
 }
 ```
 

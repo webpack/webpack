@@ -22,8 +22,8 @@ Stylesheet[0,38]
 
 ```
 a {
-font: 12px serif;
-line-height: inherit;
+  font: 12px serif;
+  line-height: inherit;
 }
 ```
 

@@ -22,7 +22,7 @@ Program[0,19] sourceType="module"
 
 ```
 e => {
-label: 42;
+  label: 42;
 };
 ```
 

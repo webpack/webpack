@@ -25,7 +25,7 @@ Program[0,29] sourceType="module"
 
 ```
 function f(n) {
-return n ? -1 : -1;
+  return n ? -1 : -1;
 }
 ```
 

@@ -26,9 +26,9 @@ Program[0,42] sourceType="module"
 
 ```
 class A extends B {
-X() {
-super.yield;
-}
+  X() {
+    super.yield;
+  }
 }
 ```
 

@@ -25,9 +25,9 @@ Program[0,56] sourceType="module"
 
 ```
 class Hotel {
-* #evil() {
-yield notReally();
-}
+  * #evil() {
+    yield notReally();
+  }
 }
 ```
 

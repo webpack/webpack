@@ -22,7 +22,7 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (const {a} of /b/) {}
+for (const { a } of /b/) {}
 ```
 
 ## prints {"mode":"minify"}: code

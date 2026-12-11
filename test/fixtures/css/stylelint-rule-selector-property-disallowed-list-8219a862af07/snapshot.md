@@ -25,9 +25,9 @@ Stylesheet[0,32]
 
 ```
 input {
-& .foo {
-color: red;
-}
+  & .foo {
+    color: red;
+  }
 }
 ```
 

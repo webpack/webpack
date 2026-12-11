@@ -31,12 +31,12 @@ Stylesheet[0,54]
 
 ```
 a {
-.bar & {
-color: green;
-}
-div:hover {
-color: red;
-}
+  .bar & {
+    color: green;
+  }
+  div:hover {
+    color: red;
+  }
 }
 ```
 

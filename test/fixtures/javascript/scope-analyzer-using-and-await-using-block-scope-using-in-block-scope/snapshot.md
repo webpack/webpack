@@ -21,8 +21,8 @@ Program[0,43] sourceType="module"
 
 ```
 {
-using i = 42;
-i;
+  using i = 42;
+  i;
 }
 ```
 

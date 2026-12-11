@@ -20,7 +20,7 @@ Stylesheet[0,39]
 
 ```
 .foo {
--webkit-user-select: -moz-all;
+  -webkit-user-select: -moz-all;
 }
 ```
 

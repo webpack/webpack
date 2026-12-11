@@ -26,62 +26,49 @@ Stylesheet[0,59073]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 79493, sha256 a09d34c640713e80
+length 106719, sha256 3de2f2a9ce20f626
 .p {
-.f0 {
-top: 1px;
-}
-.f1 {
-top: 2px;
-}
-.f2 {
-top: 3px;
-}
-.f3 {
-top: 4px;
-}
-.f4 {
-top: 5px;
-}
-.f5 {
-top: 6px;
-}
-.f6 {
-top: 7px;
-}
-.f7 {
-top: 8px;
-}
-.f8 {
-top: 9px;
-}
-.f9 {
-top: 10px;
-}
-.f10 {
-top: 11
+  .f0 {
+    top: 1px;
+  }
+  .f1 {
+    top: 2px;
+  }
+  .f2 {
+    top: 3px;
+  }
+  .f3 {
+    top: 4px;
+  }
+  .f4 {
+    top: 5px;
+  }
+  .f5 {
+    top: 6px;
+  }
+  .f6 {
+    top: 7px;
+  }
+  .f7 {
+    t
 …
-f3396 {
-top: 3397px;
-}
-.f3397 {
-top: 3398px;
-}
-.f3398 {
-top: 3399px;
-}
-.f3399 {
-top: 3400px;
-}
-a:hover {
-color: red;
-outline: 1px solid blue;
-}
-q: 2;
-b:hover {
-color: red;
-outline: 1px solid blue;
-}
+
+  }
+  .f3398 {
+    top: 3399px;
+  }
+  .f3399 {
+    top: 3400px;
+  }
+  a:hover {
+    color: red;
+    outline: 1px solid blue;
+  }
+  q: 2;
+  b:hover {
+    color: red;
+    outline: 1px solid blue;
+  }
 }
 ```
 

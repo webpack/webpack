@@ -31,11 +31,11 @@ Stylesheet[0,69]
 
 ```
 a {
-&:fullscreen {
-color-scheme: light dark;
-}
+  &:fullscreen {
+    color-scheme: light dark;
+  }
 }b {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 

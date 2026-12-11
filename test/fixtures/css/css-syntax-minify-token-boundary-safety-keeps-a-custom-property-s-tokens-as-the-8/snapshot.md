@@ -25,9 +25,9 @@ Stylesheet[6,58]
 
 ```
 /*!t*/a {
---x: 1px/*!k*/2px;
---y: 3px/*c*/4px;
---z: 5px/*!j*/6px;
+  --x: 1px/*!k*/2px;
+  --y: 3px/*c*/4px;
+  --z: 5px/*!j*/6px;
 }
 ```
 

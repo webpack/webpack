@@ -22,9 +22,9 @@ Stylesheet[0,38]
 
 ```
 a {
-user-select: none;
+  user-select: none;
 }b {
-user-select: auto;
+  user-select: auto;
 }
 ```
 

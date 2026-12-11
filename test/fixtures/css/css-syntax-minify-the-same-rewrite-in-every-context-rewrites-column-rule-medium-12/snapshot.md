@@ -22,9 +22,9 @@ Stylesheet[0,44]
 
 ```
 @starting-style {
-.a {
-column-rule: medium none;
-}
+  .a {
+    column-rule: medium none;
+  }
 }
 ```
 

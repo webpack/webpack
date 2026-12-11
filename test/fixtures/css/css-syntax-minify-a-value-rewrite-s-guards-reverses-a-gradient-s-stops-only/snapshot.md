@@ -32,7 +32,7 @@ Stylesheet[0,66]
 
 ```
 a {
-background: linear-gradient(to top,color(display-p3 1 0 0),blue);
+  background: linear-gradient(to top,color(display-p3 1 0 0),blue);
 }
 ```
 

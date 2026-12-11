@@ -24,7 +24,7 @@ Program[0,66] sourceType="module"
 
 ```
 export default function f() {
-g();
+  g();
 }
 f();
 ```

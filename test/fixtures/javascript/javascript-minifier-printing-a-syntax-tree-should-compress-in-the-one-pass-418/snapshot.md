@@ -27,11 +27,11 @@ Program[0,38] sourceType="module"
 
 ```
 function f() {
-g();
-{
-a();
-}
-h();
+  g();
+  {
+    a();
+  }
+  h();
 }
 ```
 

@@ -62,7 +62,11 @@ Program[0,129] sourceType="module"
 
 ```
 console.log(typeof Object);
-console.log(Object.keys({a: 1, b: 2}).join(), Object.values({a: 3}).join(), Object.entries({c: 4}).join());
+console.log(
+  Object.keys({ a: 1, b: 2 }).join(),
+  Object.values({ a: 3 }).join(),
+  Object.entries({ c: 4 }).join()
+);
 ```
 
 ## prints {"mode":"minify"}: code

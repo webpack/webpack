@@ -22,7 +22,7 @@ Stylesheet[0,26]
 
 ```
 input .foo {
-color: red;
+  color: red;
 }
 ```
 

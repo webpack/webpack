@@ -33,13 +33,13 @@ Stylesheet[0,73]
 
 ```
 a {
-color: blue;
-&:hover {
-color: green;
-}
-@nest :not(&) {
-color: red;
-}
+  color: blue;
+  &:hover {
+    color: green;
+  }
+  @nest :not(&) {
+    color: red;
+  }
 }
 ```
 

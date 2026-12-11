@@ -25,8 +25,8 @@ Stylesheet[0,59]
 
 ```
 a {
-background: red;
-background: linear-gradient(red 1foo,blue);
+  background: red;
+  background: linear-gradient(red 1foo,blue);
 }
 ```
 

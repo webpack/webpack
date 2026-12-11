@@ -35,17 +35,17 @@ Stylesheet[0,48]
 
 ```
 @media x {
-a {
-t: 0;
-}
+  a {
+    t: 0;
+  }
 }@media x {
-b {
-c: d;
-}
+  b {
+    c: d;
+  }
 }@media x {
-i {
-c: d;
-}
+  i {
+    c: d;
+  }
 }
 ```
 

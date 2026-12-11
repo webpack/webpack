@@ -34,7 +34,7 @@ Program[0,88] sourceType="module"
 
 ```
 export const value = function(r) {
-return -r;
+  return -r;
 }(0 || (globalThis.a, globalThis.b));
 ```
 

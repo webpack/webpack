@@ -22,8 +22,8 @@ Program[0,30] sourceType="module"
 
 ```
 label: {
-let a;
-break label;
+  let a;
+  break label;
 }
 ```
 

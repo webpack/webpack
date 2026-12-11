@@ -30,7 +30,6 @@ Stylesheet[0,33]
 
 ```
 a {
-& .foo, & .baz {
-}
+  & .foo, & .baz {}
 }
 ```

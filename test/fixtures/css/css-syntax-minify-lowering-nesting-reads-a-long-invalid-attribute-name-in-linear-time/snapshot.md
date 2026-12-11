@@ -38,13 +38,13 @@ Stylesheet[0,124]
 
 ```
 [aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa!] {
-& .c {
-color: red;
-}
+  & .c {
+    color: red;
+  }
 }[-=----------------------------------------!] {
-& .c {
-color: red;
-}
+  & .c {
+    color: red;
+  }
 }
 ```
 

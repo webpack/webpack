@@ -24,7 +24,7 @@ Stylesheet[0,70]
 
 ```
 a {
-list-style: custom-counter-style url('../img/dino.png') OUTSIDE;
+  list-style: custom-counter-style url('../img/dino.png') OUTSIDE;
 }
 ```
 

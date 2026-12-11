@@ -23,7 +23,7 @@ Stylesheet[0,29]
 
 ```
 a {
-width: max(10px, 20px);
+  width: max(10px, 20px);
 }
 ```
 

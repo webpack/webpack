@@ -27,11 +27,11 @@ Stylesheet[0,101]
 
 ```
 a {
-margin-left: 40px;
-margin-right: 10px;
-margin-top: 20px;
-color: blue;
-margin-bottom: 30px;
+  margin-left: 40px;
+  margin-right: 10px;
+  margin-top: 20px;
+  color: blue;
+  margin-bottom: 30px;
 }
 ```
 

@@ -23,9 +23,9 @@ Stylesheet[0,28]
 
 ```
 a {
-&::placeholder {
-color: red;
-}
+  &::placeholder {
+    color: red;
+  }
 }
 ```
 

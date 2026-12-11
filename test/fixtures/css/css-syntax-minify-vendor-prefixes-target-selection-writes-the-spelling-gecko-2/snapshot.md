@@ -20,8 +20,8 @@ Stylesheet[0,51]
 
 ```
 a {
--moz-text-size-adjust: none;
-text-size-adjust: none;
+  -moz-text-size-adjust: none;
+  text-size-adjust: none;
 }
 ```
 

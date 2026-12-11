@@ -31,9 +31,9 @@ Stylesheet[0,26]
 
 ```
 .a[x=1] {
-top: 0;
+  top: 0;
 }.b>.c {
-top: 0;
+  top: 0;
 }
 ```
 

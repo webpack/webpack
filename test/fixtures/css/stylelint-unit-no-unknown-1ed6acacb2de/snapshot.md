@@ -39,7 +39,7 @@ Stylesheet[0,88]
 
 ```
 a {
-background: image-set('img1x.png' 1x, 'img2x.png' 2x) left 20x / 15% 60% repeat-x;
+  background: image-set('img1x.png' 1x, 'img2x.png' 2x) left 20x / 15% 60% repeat-x;
 }
 ```
 

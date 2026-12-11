@@ -31,7 +31,7 @@ Stylesheet[0,64]
 
 ```
 a {
-margin: some-function(1px + 1px) some-function(1px + 1px);
+  margin: some-function(1px + 1px) some-function(1px + 1px);
 }
 ```
 

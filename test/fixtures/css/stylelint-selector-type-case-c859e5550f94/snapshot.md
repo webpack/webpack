@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 myFoo {
-color: pink;
+  color: pink;
 }
 ```
 

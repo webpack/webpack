@@ -30,9 +30,9 @@ Program[0,28] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(a, [ b ]);
+f(a, [b]);
 {
-c: d;
+  c: d;
 }
 x = y.z;
 ```

@@ -29,8 +29,8 @@ Program[0,29] sourceType="module"
 
 ```
 function f(x) {
-x = x >>> g();
-h(x);
+  x = x >>> g();
+  h(x);
 }
 ```
 

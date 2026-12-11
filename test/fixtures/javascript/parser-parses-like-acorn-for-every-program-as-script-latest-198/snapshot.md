@@ -23,8 +23,8 @@ Program[0,23] sourceType="module"
 
 ```
 class A {
-a=1;
-b=2;
+  a=1;
+  b=2;
 }
 ```
 

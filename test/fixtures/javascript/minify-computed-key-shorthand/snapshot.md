@@ -37,8 +37,8 @@ Program[0,130] sourceType="module"
 
 ```
 function computedDefaults(source) {
-const {["first"]: first = 1} = source;
-return first;
+  const { ["first"]: first = 1 } = source;
+  return first;
 }
 console.log(computedDefaults({}));
 ```

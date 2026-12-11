@@ -39,8 +39,8 @@ Program[0,71] sourceType="module"
 
 ```
 function f(a, b) {
-if (a == b) return;
-g(!c ? 1 : 2, a === b ? x : !0);
+  if (a == b) return;
+  g(!c ? 1 : 2, a === b ? x : !0);
 }
 ```
 

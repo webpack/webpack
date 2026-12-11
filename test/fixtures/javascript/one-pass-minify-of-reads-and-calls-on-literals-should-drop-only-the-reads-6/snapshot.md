@@ -150,32 +150,32 @@ Program[0,439] sourceType="module"
 ```
 var log = [], empty = null, unset, held, flag = log.length > 5;
 function record() {
-log.push("record");
+  log.push("record");
 }
 try {
-(record(), empty).a;
+  (record(), empty).a;
 } catch (e) {
-log.push(e.name);
+  log.push(e.name);
 }
 try {
-(flag ? record() : empty).b;
+  (flag ? record() : empty).b;
 } catch (e) {
-log.push(e.name);
+  log.push(e.name);
 }
 try {
-(flag || empty).c;
+  (flag || empty).c;
 } catch (e) {
-log.push(e.name);
+  log.push(e.name);
 }
 try {
-(record(), unset).d;
+  (record(), unset).d;
 } catch (e) {
-log.push(e.name);
+  log.push(e.name);
 }
 try {
-(held = empty).e;
+  (held = empty).e;
 } catch (e) {
-log.push(e.name);
+  log.push(e.name);
 }
 console.log(log.join());
 ```

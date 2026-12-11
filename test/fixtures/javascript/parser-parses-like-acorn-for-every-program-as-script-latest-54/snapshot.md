@@ -20,8 +20,8 @@ Program[0,25] sourceType="module"
 
 ```
 function f() {
-return;
-1;
+  return;
+  1;
 }
 ```
 

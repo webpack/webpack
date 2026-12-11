@@ -26,9 +26,9 @@ Stylesheet[0,59]
 
 ```
 :root {
---foo-color: #f00;
+  --foo-color: #f00;
 }a {
-color: var(--boo-color);
+  color: var(--boo-color);
 }
 ```
 

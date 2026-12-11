@@ -65,14 +65,14 @@ Program[0,197] sourceType="module"
 
 ```
 try {
-Number.POSITIVE_INFINITY();
+  Number.POSITIVE_INFINITY();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 try {
-new Number.NEGATIVE_INFINITY;
+  new Number.NEGATIVE_INFINITY;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 console.log(Number.POSITIVE_INFINITY.toString(), -Number.NEGATIVE_INFINITY);
 ```

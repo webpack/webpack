@@ -25,7 +25,7 @@ error[13,14]:eof-in-escape
 
 ```
 a {
-b: "x\a{b:"x�;
+  b: "x\a{b:"x�;
 }
 ```
 

@@ -43,8 +43,8 @@ Program[0,69] sourceType="module"
 
 ```
 function g(a, b) {
-var r = a + b;
-return [ r ][0].toFixed(1);
+  var r = a + b;
+  return [r][0].toFixed(1);
 }
 console.log(g(1, 2));
 ```

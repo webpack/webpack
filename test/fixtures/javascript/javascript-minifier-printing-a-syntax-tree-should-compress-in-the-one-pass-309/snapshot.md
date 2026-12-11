@@ -31,8 +31,8 @@ Program[0,33] sourceType="module"
 
 ```
 function f(o, p) {
-var x = p.q;
-o.f(x);
+  var x = p.q;
+  o.f(x);
 }
 ```
 

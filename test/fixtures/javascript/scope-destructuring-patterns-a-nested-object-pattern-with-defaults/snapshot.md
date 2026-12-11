@@ -30,7 +30,7 @@ Program[0,38] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var {a: {b: [c = d] = e} = f} = g;
+var { a: { b: [c = d] = e } = f } = g;
 ```
 
 ## prints {"mode":"minify"}: code

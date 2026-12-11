@@ -18,7 +18,7 @@ Stylesheet[0,8]
 
 ```
 a {
-x: 0ms;
+  x: 0ms;
 }
 ```
 

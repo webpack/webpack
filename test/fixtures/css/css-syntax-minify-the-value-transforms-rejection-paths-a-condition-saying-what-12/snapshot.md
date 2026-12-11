@@ -28,9 +28,9 @@ Stylesheet[0,41]
 
 ```
 @media only all and (color) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

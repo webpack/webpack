@@ -45,19 +45,21 @@ Program[0,117] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function $(same_name) {
-console.log(same_name);
-a();
-}
-function a() {
-return b();
-}
-function b() {
-same_name();
-}
-$();
-})();
+(
+  function() {
+    function $(same_name) {
+      console.log(same_name);
+      a();
+    }
+    function a() {
+      return b();
+    }
+    function b() {
+      same_name();
+    }
+    $();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

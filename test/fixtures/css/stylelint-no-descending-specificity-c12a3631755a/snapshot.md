@@ -26,9 +26,9 @@ Stylesheet[0,40]
 
 ```
 a[foo] {
-color: red;
+  color: red;
 }a {
-color: red;
+  color: red;
 }
 ```
 

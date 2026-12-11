@@ -39,19 +39,19 @@ Stylesheet[0,115]
 
 ```
 @media screen {
-.aaaaaaaa {
-color: red;
-background: blue;
-}
-@media print {
-.x {
-color: #0f0;
-}
-}
-.cccccccc {
-color: red;
-background: blue;
-}
+  .aaaaaaaa {
+    color: red;
+    background: blue;
+  }
+  @media print {
+    .x {
+      color: #0f0;
+    }
+  }
+  .cccccccc {
+    color: red;
+    background: blue;
+  }
 }
 ```
 

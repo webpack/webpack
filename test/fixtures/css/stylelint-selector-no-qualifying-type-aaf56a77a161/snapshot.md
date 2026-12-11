@@ -24,7 +24,6 @@ Stylesheet[0,25]
 
 ```
 div a {
-&[attribute] {
-}
+  &[attribute] {}
 }
 ```

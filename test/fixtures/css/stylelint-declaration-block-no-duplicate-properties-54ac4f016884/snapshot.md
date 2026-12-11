@@ -21,8 +21,8 @@ Stylesheet[0,39]
 
 ```
 p {
-font-size: 16px;
-font-size: 1rem;
+  font-size: 16px;
+  font-size: 1rem;
 }
 ```
 

@@ -25,7 +25,7 @@ Stylesheet[0,124]
 
 ```
 @test x,y x(/*test*/1/*test*/+/*test*/2/*test*/) {
-p: v;
+  p: v;
 }
 ```
 

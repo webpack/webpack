@@ -22,7 +22,7 @@ Stylesheet[0,34]
 
 ```
 a::beforeBLOCK {
-display: block;
+  display: block;
 }
 ```
 

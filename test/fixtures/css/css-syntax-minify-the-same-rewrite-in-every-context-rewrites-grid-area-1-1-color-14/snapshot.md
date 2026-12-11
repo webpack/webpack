@@ -28,11 +28,11 @@ Stylesheet[0,48]
 
 ```
 .p {
-.a {
-grid-area: 1/1;
-color: red;
-grid-row-start: 2;
-}
+  .a {
+    grid-area: 1/1;
+    color: red;
+    grid-row-start: 2;
+  }
 }
 ```
 

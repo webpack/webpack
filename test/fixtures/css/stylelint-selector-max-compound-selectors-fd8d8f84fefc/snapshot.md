@@ -28,6 +28,5 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-.thing div, .burgers .bacon a {
-}
+.thing div, .burgers .bacon a {}
 ```

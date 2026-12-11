@@ -25,7 +25,7 @@ Stylesheet[0,29]
 
 ```
 a {
-p: round(nearest, 1px, 2px);
+  p: round(nearest, 1px, 2px);
 }
 ```
 

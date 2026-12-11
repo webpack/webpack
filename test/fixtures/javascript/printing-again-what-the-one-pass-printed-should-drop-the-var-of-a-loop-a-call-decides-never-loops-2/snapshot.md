@@ -41,8 +41,8 @@ Program[0,76] sourceType="module"
 
 ```
 function m() {
-g();
-return 0;
+  g();
+  return 0;
 }
 a();
 for (var i = 0; m(); i++) x(i);

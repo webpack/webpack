@@ -19,7 +19,7 @@ Stylesheet[0,38]
 
 ```
 a {
-fOnT-fAmIlY: '  Lucida Grande ';
+  fOnT-fAmIlY: '  Lucida Grande ';
 }
 ```
 

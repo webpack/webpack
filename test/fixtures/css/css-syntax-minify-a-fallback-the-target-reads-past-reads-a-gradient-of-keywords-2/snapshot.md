@@ -38,8 +38,8 @@ Stylesheet[0,135]
 
 ```
 a {
-background-image: -o-linear-gradient(45deg,#fff 25%,transparent 25%);
-background-image: linear-gradient(45deg,#fff 25%,transparent 25%);
+  background-image: -o-linear-gradient(45deg,#fff 25%,transparent 25%);
+  background-image: linear-gradient(45deg,#fff 25%,transparent 25%);
 }
 ```
 

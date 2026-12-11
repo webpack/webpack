@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 :hOsT(.a) {
-color: red;
+  color: red;
 }
 ```
 

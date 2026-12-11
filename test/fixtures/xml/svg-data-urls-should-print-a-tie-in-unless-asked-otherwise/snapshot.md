@@ -15,17 +15,11 @@ Document[0,12]
 ## prints {"mode":"beautify"}: code
 
 ```
-<a  b='c' />
+<a b='c'/>
 ```
 
 ## prints {"mode":"minify"}: code
 
 ```
 <a b="c"/>
-```
-
-## prints {"mode":"minify","xmlQuote":"'"}: code
-
-```
-<a b='c'/>
 ```

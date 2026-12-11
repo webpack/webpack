@@ -33,9 +33,9 @@ Stylesheet[0,38]
 
 ```
 .p,.q .r {
-color: blue;
+  color: blue;
 }.q .s {
-color: green;
+  color: green;
 }
 ```
 

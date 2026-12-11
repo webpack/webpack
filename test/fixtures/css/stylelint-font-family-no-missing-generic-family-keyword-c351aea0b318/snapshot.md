@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 a {
-font: "font", @font-family;
+  font: "font", @font-family;
 }
 ```
 

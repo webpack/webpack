@@ -23,7 +23,7 @@ Stylesheet[0,52]
 
 ```
 a {
-border-color: #FFFFFF transparent transparent;
+  border-color: #FFFFFF transparent transparent;
 }
 ```
 

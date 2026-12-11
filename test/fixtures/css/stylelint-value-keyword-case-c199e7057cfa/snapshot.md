@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 a {
-display: BLOCK !import;
+  display: BLOCK !import;
 }
 ```
 

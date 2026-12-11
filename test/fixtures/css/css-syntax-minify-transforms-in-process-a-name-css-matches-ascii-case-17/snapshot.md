@@ -20,7 +20,7 @@ Stylesheet[0,12]
 
 ```
 A:HOVER {
-b: c;
+  b: c;
 }
 ```
 

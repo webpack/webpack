@@ -74,9 +74,13 @@ Program[0,150] sourceType="module"
 ```
 Object.keys++;
 try {
-console.log(Object.keys({a: 1, b: 2}).join(), Object.values({a: 3}).join(), Object.entries({c: 4}).join());
+  console.log(
+    Object.keys({ a: 1, b: 2 }).join(),
+    Object.values({ a: 3 }).join(),
+    Object.entries({ c: 4 }).join()
+  );
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 

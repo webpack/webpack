@@ -21,8 +21,8 @@ Stylesheet[0,53]
 
 ```
 a {
-margin-block-start: 1px;
-margin-block-end: 2px;
+  margin-block-start: 1px;
+  margin-block-end: 2px;
 }
 ```
 

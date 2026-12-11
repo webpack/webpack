@@ -19,6 +19,5 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-::view-transition-group(qux) {
-}
+::view-transition-group(qux) {}
 ```

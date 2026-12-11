@@ -36,15 +36,15 @@ Program[0,77] sourceType="module"
 
 ```
 function f() {
-try {
-return g();
-} catch (e) {
-return 0;
-}
-let x = 1;
-function g() {
-return x;
-}
+  try {
+    return g();
+  } catch (e) {
+    return 0;
+  }
+  let x = 1;
+  function g() {
+    return x;
+  }
 }
 ```
 

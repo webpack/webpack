@@ -25,7 +25,7 @@ Stylesheet[0,35]
 
 ```
 a {
-color: rgb(VaR(--foo) / 0.5);
+  color: rgb(VaR(--foo) / 0.5);
 }
 ```
 

@@ -68,15 +68,15 @@ Program[0,483] sourceType="module"
 
 ```
 var Instance = function(...rest) {
-return class {
-value=rest;
-};
+  return class {
+    value=rest;
+  };
 }();
 console.log((new Instance).value === (new Instance).value);
 var Static = function(...rest) {
-return class {
-static value=rest;
-};
+  return class {
+    static value=rest;
+  };
 }();
 console.log(Static.value === Static.value);
 ```

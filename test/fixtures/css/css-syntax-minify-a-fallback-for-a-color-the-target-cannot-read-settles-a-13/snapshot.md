@@ -34,8 +34,8 @@ Stylesheet[0,52]
 
 ```
 a {
-color: #a16945;
-color: rgb(from lab(50 20 30) r g b);
+  color: #a16945;
+  color: rgb(from lab(50 20 30) r g b);
 }
 ```
 

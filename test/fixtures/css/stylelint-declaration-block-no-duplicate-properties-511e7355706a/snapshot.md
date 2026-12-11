@@ -23,9 +23,9 @@ Stylesheet[0,57]
 
 ```
 p {
-color: pink;
-background: orange;
-background: white;
+  color: pink;
+  background: orange;
+  background: white;
 }
 ```
 

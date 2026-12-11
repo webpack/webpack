@@ -24,9 +24,9 @@ Stylesheet[0,27]
 
 ```
 .held {
-left: 0;
+  left: 0;
 }.threw {
-left: 0;
+  left: 0;
 }
 ```
 

@@ -26,12 +26,12 @@ Stylesheet[0,29]
 
 ```
 a {
-@media x {
-c: 1;
-}
-@media x {
-d: 2;
-}
+  @media x {
+    c: 1;
+  }
+  @media x {
+    d: 2;
+  }
 }
 ```
 

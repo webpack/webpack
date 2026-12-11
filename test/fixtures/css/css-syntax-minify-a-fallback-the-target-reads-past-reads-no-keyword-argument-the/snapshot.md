@@ -23,8 +23,8 @@ Stylesheet[0,46]
 
 ```
 a {
-color: red;
-color: light-dark(canvastext,#000);
+  color: red;
+  color: light-dark(canvastext,#000);
 }
 ```
 

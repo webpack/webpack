@@ -24,8 +24,8 @@ warning[8,9]:missing-qualified-rule-block
 
 ```
 a {
-foo\\;
-color: red;
+  foo\\;
+  color: red;
 }
 ```
 

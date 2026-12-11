@@ -138,22 +138,24 @@ Program[0,645] sourceType="module"
 
 ```
 const id = x => x;
-var o = {m: function() {
-return this === o;
-}};
+var o = {
+  m: function() {
+    return this === o;
+  }
+};
 var count = 0;
 function side() {
-count++;
-return count;
+  count++;
+  return count;
 }
-console.log(id(side()), id(), id(undefined), id(count, 1), [ id(o) ][0] === o);
+console.log(id(side()), id(), id(undefined), id(count, 1), [id(o)][0] === o);
 console.log(id(o.m)(), id(side)(), id(o["m"])());
 const named = id(function() {});
 console.log(named.name, id(count) + 1, id(() => 2)(), typeof id(function() {}));
 try {
-id()();
+  id()();
 } catch (error) {
-console.log(error.name);
+  console.log(error.name);
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,46]
 
 ```
 a {
-list-style-type: -moz-ethiopic-halehame;
+  list-style-type: -moz-ethiopic-halehame;
 }
 ```
 

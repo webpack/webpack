@@ -29,13 +29,13 @@ Stylesheet[0,28]
 
 ```
 .v {
-.w {
-top: 0;
-}
-top: 0;
-.x {
-top: 0;
-}
+  .w {
+    top: 0;
+  }
+  top: 0;
+  .x {
+    top: 0;
+  }
 }
 ```
 

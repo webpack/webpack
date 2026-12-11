@@ -61,19 +61,19 @@ Stylesheet[0,226]
 
 ```
 a:fullscreen {
-color: red;
+  color: red;
 }a:-webkit-full-screen {
-color: red;
+  color: red;
 }b:fullscreen {
-color: red;
+  color: red;
 }b:-webkit-full-screen {
-color: blue;
+  color: blue;
 }c:fullscreen {
-color-scheme: light dark;
+  color-scheme: light dark;
 }c:-webkit-full-screen {
-color-scheme: light dark;
+  color-scheme: light dark;
 }d {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 

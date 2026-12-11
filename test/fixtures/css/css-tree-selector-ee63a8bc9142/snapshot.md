@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 .abc {
-color: red;
+  color: red;
 }
 ```
 

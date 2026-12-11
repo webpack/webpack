@@ -24,51 +24,37 @@ Stylesheet[0,59598]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 73210, sha256 702d1fdcea32d7b7
+length 107222, sha256 ebe9e906a872bf59
 @scope (.x) {
-a {
-b: c;
-}
-a {
-mara.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-color: red;
-margin: 4px;
-}
-.c4>d4 {
-color: red;
-m
+  a {
+    b: c;
+  }
+  a {
+    mara.c0>d0 {
+      color: red;
+      margin: 1px;
+    }
+    .c1>d1 {
+      color: red;
+      margin: 2px;
+    }
+    .c2>d2 {
+      color: red;
+      margin:
 …
-argin: 1696px;
-}
-.c1696>d1696 {
-color: red;
-margin: 1697px;
-}
-.c1697>d1697 {
-color: red;
-margin: 1698px;
-}
-.c1698>d1698 {
-color: red;
-margin: 1699px;
-}
-.c1699>d1699 {
-color: red;
-margin: 1700px;
-}
-}
+    .c1697>d1697 {
+      color: red;
+      margin: 1698px;
+    }
+    .c1698>d1698 {
+      color: red;
+      margin: 1699px;
+    }
+    .c1699>d1699 {
+      color: red;
+      margin: 1700px;
+    }
+  }
 }
 ```
 

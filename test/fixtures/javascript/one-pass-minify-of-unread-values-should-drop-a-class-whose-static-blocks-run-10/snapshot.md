@@ -22,11 +22,13 @@ Program[0,38] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-static {
-class D extends(f()){}
-}
-});
+(
+  class {
+    static {
+      class D extends(f()){}
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

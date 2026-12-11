@@ -25,7 +25,7 @@ Stylesheet[0,24]
 
 ```
 ::test(1 + 2) {
-color: red;
+  color: red;
 }
 ```
 

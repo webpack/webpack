@@ -24,7 +24,7 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a: [a, b]}, ...c) => {};
+({ a: [a, b] }, ...c) => {};
 ```
 
 ## prints {"mode":"minify"}: code

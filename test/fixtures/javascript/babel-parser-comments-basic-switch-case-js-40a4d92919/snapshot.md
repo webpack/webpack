@@ -26,11 +26,11 @@ Program[0,234] sourceType="module"
 
 ```
 foo: switch (false) {
-case false:
-break foo;
-default:
-case false:
-{}
+  case false:
+  break foo;
+  default:
+  case false:
+  {}
 }
 ```
 

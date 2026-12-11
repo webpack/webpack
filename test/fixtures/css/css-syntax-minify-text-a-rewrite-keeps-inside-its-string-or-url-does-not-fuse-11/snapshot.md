@@ -25,9 +25,9 @@ Stylesheet[0,20]
 
 ```
 .a {
-&x|.b {
-color: red;
-}
+  &x|.b {
+    color: red;
+  }
 }
 ```
 

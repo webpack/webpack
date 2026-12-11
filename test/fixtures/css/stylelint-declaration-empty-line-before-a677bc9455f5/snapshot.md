@@ -22,8 +22,8 @@ Stylesheet[0,33]
 
 ```
 a {
-@extends .class;
-top: 15px;
+  @extends .class;
+  top: 15px;
 }
 ```
 

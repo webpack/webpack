@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-background: none;
+  background: none;
 }
 ```
 

@@ -22,9 +22,9 @@ Stylesheet[0,35]
 
 ```
 @foo {
-@media all {
-color: red;
-}
+  @media all {
+    color: red;
+  }
 }
 ```
 

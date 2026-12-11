@@ -42,17 +42,17 @@ Stylesheet[0,61]
 
 ```
 @layer a.b {
-.x {
-top: 0;
-}
+  .x {
+    top: 0;
+  }
 }@layer a {
-.y {
-top: 0;
-}
+  .y {
+    top: 0;
+  }
 }@layer a.b {
-.z {
-top: 0;
-}
+  .z {
+    top: 0;
+  }
 }
 ```
 

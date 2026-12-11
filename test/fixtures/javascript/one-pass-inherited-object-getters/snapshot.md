@@ -70,12 +70,19 @@ Program[0,247] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.defineProperty(Object.prototype, "x", {configurable: true, get: function() {
-console.log("got inherited");
-}});
+Object.defineProperty(
+  Object.prototype,
+  "x",
+  {
+    configurable: true,
+    get: function() {
+      console.log("got inherited");
+    }
+  }
+);
 const plain = {};
 plain.x;
-const quiet = {a: 1};
+const quiet = { a: 1 };
 var unread = quiet.a;
 delete Object.prototype.x;
 console.log("end");

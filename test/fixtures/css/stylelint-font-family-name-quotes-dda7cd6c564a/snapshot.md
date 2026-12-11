@@ -25,7 +25,7 @@ Stylesheet[0,43]
 
 ```
 a {
-font-family: "Times", 'Arial', serif;
+  font-family: "Times", 'Arial', serif;
 }
 ```
 

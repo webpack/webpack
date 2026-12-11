@@ -69,8 +69,8 @@ a ?? (b || c);
 a ** -b;
 (-a) ** b;
 async () => {
-await (a, b);
-(await x) ** 2;
+  await (a, b);
+  (await x) ** 2;
 };
 ```
 

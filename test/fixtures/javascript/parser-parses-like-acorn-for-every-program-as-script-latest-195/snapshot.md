@@ -34,10 +34,10 @@ Program[0,74] sourceType="module"
 
 ```
 class A {
-static static() {}
-async async() {}
-get get() {}
-set set(v) {}
+  static static() {}
+  async async() {}
+  get get() {}
+  set set(v) {}
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,16]
 
 ```
 a {
-p: U+FF00-FF10;
+  p: U+FF00-FF10;
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 :is(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 

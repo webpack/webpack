@@ -18,7 +18,7 @@ Stylesheet[0,29]
 
 ```
 \--\+\a \d \30 asd {
-color: red;
+  color: red;
 }
 ```
 

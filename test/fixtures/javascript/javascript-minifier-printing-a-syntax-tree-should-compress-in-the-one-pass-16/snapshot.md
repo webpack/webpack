@@ -37,9 +37,9 @@ Program[0,64] sourceType="module"
 ```
 const a = 1;
 function f() {
-const b = g();
-h(b);
-return b;
+  const b = g();
+  h(b);
+  return b;
 }
 f(a);
 ```

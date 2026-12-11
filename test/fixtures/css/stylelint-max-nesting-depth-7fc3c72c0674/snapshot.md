@@ -26,11 +26,11 @@ Stylesheet[0,36]
 
 ```
 a {
-.some-selector {
-b {
-top: 0;
-}
-}
+  .some-selector {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 

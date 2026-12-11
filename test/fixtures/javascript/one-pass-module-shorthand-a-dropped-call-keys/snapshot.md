@@ -61,11 +61,11 @@ Program[0,243] sourceType="module"
 ```
 import { writeFileSync as write } from "fs";
 function doNothing(object) {}
-const {writeFileSync = write} = {};
-doNothing({writeFileSync: writeFileSync});
+const { writeFileSync = write } = {};
+doNothing({ writeFileSync: writeFileSync });
 {
-const {writeFileSync = write} = {};
-doNothing({writeFileSync: writeFileSync});
+  const { writeFileSync = write } = {};
+  doNothing({ writeFileSync: writeFileSync });
 }
 export { writeFileSync };
 ```

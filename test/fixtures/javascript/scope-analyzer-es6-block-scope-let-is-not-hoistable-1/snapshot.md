@@ -31,9 +31,9 @@ Program[0,120] sourceType="module"
 var i = 42;
 1;
 {
-i;
-let i = 20;
-i;
+  i;
+  let i = 20;
+  i;
 }
 ```
 

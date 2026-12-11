@@ -39,9 +39,9 @@ Program[0,67] sourceType="module"
 
 ```
 function f(v) {
-var x;
-if (v) x = class {}.a; else x = class {}.a;
-return x;
+  var x;
+  if (v) x = class {}.a; else x = class {}.a;
+  return x;
 }
 ```
 

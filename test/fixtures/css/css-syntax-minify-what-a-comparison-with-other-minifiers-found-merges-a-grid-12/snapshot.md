@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-grid-template: none;
+  grid-template: none;
 }
 ```
 

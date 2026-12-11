@@ -22,7 +22,7 @@ Stylesheet[0,23]
 
 ```
 :lang(en en) {
-color: red;
+  color: red;
 }
 ```
 

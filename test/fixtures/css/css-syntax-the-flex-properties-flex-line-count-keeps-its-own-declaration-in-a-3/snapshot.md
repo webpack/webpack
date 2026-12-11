@@ -24,10 +24,10 @@ Stylesheet[0,59]
 
 ```
 a {
-flex-grow: 1;
-flex-shrink: 1;
-flex-basis: 0;
-flex-line-count: 2;
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0;
+  flex-line-count: 2;
 }
 ```
 

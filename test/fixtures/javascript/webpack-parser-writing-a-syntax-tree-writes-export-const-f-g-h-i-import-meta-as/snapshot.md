@@ -29,7 +29,7 @@ Program[0,44] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const {f, g: [h]} = i;
+export const { f, g: [h] } = i;
 import.meta;
 ```
 

@@ -24,9 +24,9 @@ Stylesheet[0,35]
 
 ```
 @supports (position:sticky) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 

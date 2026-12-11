@@ -28,10 +28,10 @@ Stylesheet[0,70]
 
 ```
 @font-feature-values fancy {
-@styleset {
-MULTI-def2: 2 6;
-multi-def2: 3 4 5;
-}
+  @styleset {
+    MULTI-def2: 2 6;
+    multi-def2: 3 4 5;
+  }
 }
 ```
 

@@ -40,10 +40,12 @@ Program[0,63] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {h() {
-var e = eval;
-return e("this") === o;
-}};
+var o = {
+  h() {
+    var e = eval;
+    return e("this") === o;
+  }
+};
 console.log(o.h());
 ```
 

@@ -22,7 +22,7 @@ Program[0,15] sourceType="module"
 
 ```
 a: b: for (;;) {
-x;
+  x;
 }
 ```
 

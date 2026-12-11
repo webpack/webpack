@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 @page {
-bar: 0;
+  bar: 0;
 }
 ```
 

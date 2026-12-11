@@ -24,7 +24,6 @@ Stylesheet[0,26]
 
 ```
 a {
-& :host {
-}
+  & :host {}
 }
 ```

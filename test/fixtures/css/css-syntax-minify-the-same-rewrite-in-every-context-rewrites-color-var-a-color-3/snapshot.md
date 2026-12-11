@@ -27,9 +27,9 @@ Stylesheet[0,41]
 
 ```
 @media (width>=600px) {
-.a {
-color: var(--b);
-}
+  .a {
+    color: var(--b);
+  }
 }
 ```
 

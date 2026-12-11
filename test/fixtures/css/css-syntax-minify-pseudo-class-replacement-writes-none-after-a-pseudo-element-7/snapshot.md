@@ -24,7 +24,7 @@ Stylesheet[0,30]
 
 ```
 a::slotted(b):hover {
-color: red;
+  color: red;
 }
 ```
 

@@ -31,11 +31,11 @@ Stylesheet[0,55]
 
 ```
 a {
-&:--custom-pseudo, .my-selector {
-b {
-top: 0;
-}
-}
+  &:--custom-pseudo, .my-selector {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 

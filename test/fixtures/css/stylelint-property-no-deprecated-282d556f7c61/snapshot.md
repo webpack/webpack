@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-ime-mode: active;
+  ime-mode: active;
 }
 ```
 

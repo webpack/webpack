@@ -80,17 +80,17 @@ Program[0,293] sourceType="module"
 
 ```
 function pick(value) {
-var hook;
-return hook ? hook(value) : value;
+  var hook;
+  return hook ? hook(value) : value;
 }
 function wrap(value) {
-let hook;
-if (hook) hook(value);
-return hook ?? value;
+  let hook;
+  if (hook) hook(value);
+  return hook ?? value;
 }
 function count(value) {
-var hook;
-return [ hook ? 1 : 2, !hook, hook == null, hook || value ];
+  var hook;
+  return [hook ? 1 : 2, !hook, hook == null, hook || value];
 }
 console.log(pick(1), wrap(2), count(3));
 ```

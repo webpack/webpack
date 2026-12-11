@@ -21,7 +21,7 @@ Stylesheet[0,37]
 
 ```
 :host-context(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 

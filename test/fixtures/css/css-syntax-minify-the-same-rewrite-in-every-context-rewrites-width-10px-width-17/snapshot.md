@@ -27,9 +27,9 @@ Stylesheet[0,35]
 
 ```
 .p {
-&:hover {
-width: calc(var(--w)*2);
-}
+  &:hover {
+    width: calc(var(--w)*2);
+  }
 }
 ```
 

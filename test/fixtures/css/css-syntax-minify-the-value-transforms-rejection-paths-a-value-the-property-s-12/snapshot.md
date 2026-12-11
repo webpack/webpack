@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-text-align: initial;
+  text-align: initial;
 }
 ```
 

@@ -23,7 +23,7 @@ Stylesheet[0,25]
 
 ```
 a {
-color: hwb(120 20% 30%);
+  color: hwb(120 20% 30%);
 }
 ```
 

@@ -30,7 +30,7 @@ Stylesheet[0,42]
 
 ```
 a {
-color: color(display-p3 0 0 0 / 0.5);
+  color: color(display-p3 0 0 0 / 0.5);
 }
 ```
 

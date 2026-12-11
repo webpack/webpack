@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-my-other-property: blue;
+  my-other-property: blue;
 }
 ```
 

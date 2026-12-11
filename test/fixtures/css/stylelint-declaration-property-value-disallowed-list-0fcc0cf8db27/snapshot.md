@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-text-transform: uppercase;
+  text-transform: uppercase;
 }
 ```
 

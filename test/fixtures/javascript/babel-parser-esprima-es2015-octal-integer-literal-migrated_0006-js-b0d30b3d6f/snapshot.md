@@ -21,8 +21,8 @@ Program[0,38] sourceType="module"
 
 ```
 function test() {
-"use strict";
-0;
+  "use strict";
+  0;
 }
 ```
 

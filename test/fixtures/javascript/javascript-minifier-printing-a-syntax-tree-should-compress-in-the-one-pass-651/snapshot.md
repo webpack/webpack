@@ -37,7 +37,7 @@ Program[0,75] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ "a".repeat(99), 1..toPrecision(22), 1.5.toPrecision(2), 1..toFixed(20) ];
+x = ["a".repeat(99), 1..toPrecision(22), 1.5.toPrecision(2), 1..toFixed(20)];
 ```
 
 ## prints {"mode":"minify"}: code

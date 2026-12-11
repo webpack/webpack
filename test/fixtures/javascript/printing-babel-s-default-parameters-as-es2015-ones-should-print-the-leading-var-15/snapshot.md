@@ -51,11 +51,11 @@ Program[0,129] sourceType="module"
 
 ```
 function f(a) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
-function k() {
-return arguments.length;
-}
-return [ b, k(1) ];
+  var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
+  function k() {
+    return arguments.length;
+  }
+  return [b, k(1)];
 }
 ```
 

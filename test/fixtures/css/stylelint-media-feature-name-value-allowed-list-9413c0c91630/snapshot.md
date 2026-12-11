@@ -28,6 +28,5 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media screen and ( min-resolution :  2dpcm ) {
-}
+@media screen and ( min-resolution :  2dpcm ) {}
 ```

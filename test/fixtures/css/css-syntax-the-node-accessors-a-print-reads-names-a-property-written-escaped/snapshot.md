@@ -20,8 +20,8 @@ Stylesheet[0,23]
 
 ```
 a {
-\2d -x: 1;
-\63olor: red;
+  \2d -x: 1;
+  \63olor: red;
 }
 ```
 

@@ -26,7 +26,7 @@ Stylesheet[0,31]
 
 ```
 .a .b :x(url(p.png)) {
-color: red;
+  color: red;
 }
 ```
 

@@ -30,10 +30,10 @@ Stylesheet[0,49]
 
 ```
 .p {
-@media (width>=600px) {
-gap: 1px;
-grid: auto/auto;
-}
+  @media (width>=600px) {
+    gap: 1px;
+    grid: auto/auto;
+  }
 }
 ```
 

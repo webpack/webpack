@@ -20,7 +20,7 @@ Stylesheet[0,32]
 
 ```
 @property --foo {
-syntax: bar;
+  syntax: bar;
 }
 ```
 

@@ -69,23 +69,23 @@ Program[0,154] sourceType="module"
 
 ```
 x = () => {
-function nested() {}
-nested();
+  function nested() {}
+  nested();
 };
 y = () => {
-var n = function() {};
-n();
-g();
+  var n = function() {};
+  n();
+  g();
 };
 function f() {
-function n() {}
-if (a) {
-n();
-} else b();
+  function n() {}
+  if (a) {
+    n();
+  } else b();
 }
 function k() {
-function n() {}
-h(n(g()));
+  function n() {}
+  h(n(g()));
 }
 ```
 

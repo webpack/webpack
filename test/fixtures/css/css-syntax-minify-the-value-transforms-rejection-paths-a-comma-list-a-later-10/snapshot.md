@@ -22,8 +22,8 @@ Stylesheet[0,79]
 
 ```
 a {
-transition-timing-function: ease;
-transition-timing-function: ease,-webkit-ease;
+  transition-timing-function: ease;
+  transition-timing-function: ease,-webkit-ease;
 }
 ```
 

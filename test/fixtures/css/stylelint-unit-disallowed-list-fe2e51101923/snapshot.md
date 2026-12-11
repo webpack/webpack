@@ -49,9 +49,9 @@ Stylesheet[0,131]
 
 ```
 @media only screen and (min-width: 320px) and (height: 480px) and (-webkit-min-device-pixel-ratio: 2) {
-body {
-line-height: 1.4;
-}
+  body {
+    line-height: 1.4;
+  }
 }
 ```
 

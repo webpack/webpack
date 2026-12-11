@@ -32,11 +32,11 @@ Program[0,40] sourceType="module"
 
 ```
 f = b => {
-void function() {
-0;
-}();
-g();
-return b;
+  void function() {
+    0;
+  }();
+  g();
+  return b;
 };
 ```
 

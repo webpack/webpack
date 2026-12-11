@@ -70,28 +70,28 @@ Stylesheet[161,771]
 
 ```
 .clamp {
-display: -webkit-box;
--webkit-box-orient: vertical;
-flex-direction: column;
--webkit-line-clamp: 2;
-overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  flex-direction: column;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }.pack {
-display: -webkit-box;
--webkit-box-pack: center;
-justify-content: center;
+  display: -webkit-box;
+  -webkit-box-pack: center;
+  justify-content: center;
 }.important {
-display: -webkit-box !important;
-display: flex;
--webkit-box-align: center;
-align-items: center;
+  display: -webkit-box !important;
+  display: flex;
+  -webkit-box-align: center;
+  align-items: center;
 }.flex {
-display: -webkit-box;
-display: flex;
--webkit-box-pack: center;
-justify-content: center;
+  display: -webkit-box;
+  display: flex;
+  -webkit-box-pack: center;
+  justify-content: center;
 }.utility {
--webkit-box-pack: center;
-justify-content: center;
+  -webkit-box-pack: center;
+  justify-content: center;
 }
 ```
 

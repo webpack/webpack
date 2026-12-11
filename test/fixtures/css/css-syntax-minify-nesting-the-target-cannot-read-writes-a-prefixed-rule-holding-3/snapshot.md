@@ -27,11 +27,11 @@ Stylesheet[0,29]
 
 ```
 a {
-&:fullscreen {
-& .c {
-left: 0;
-}
-}
+  &:fullscreen {
+    & .c {
+      left: 0;
+    }
+  }
 }
 ```
 

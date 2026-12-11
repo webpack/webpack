@@ -23,7 +23,7 @@ Stylesheet[0,28]
 
 ```
 a {
-width: calc(1e3px + 1e-2%);
+  width: calc(1e3px + 1e-2%);
 }
 ```
 

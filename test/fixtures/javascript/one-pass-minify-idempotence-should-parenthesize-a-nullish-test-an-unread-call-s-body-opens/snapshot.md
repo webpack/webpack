@@ -34,10 +34,12 @@ Program[0,54] sourceType="module"
 
 ```
 function g(a) {
-(function() {
-if (a ?? c) return;
-b();
-})();
+  (
+    function() {
+      if (a ?? c) return;
+      b();
+    }
+  )();
 }
 g(0);
 ```

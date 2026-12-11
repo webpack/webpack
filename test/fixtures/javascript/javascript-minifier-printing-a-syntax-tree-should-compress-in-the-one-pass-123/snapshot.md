@@ -55,16 +55,16 @@ Program[0,141] sourceType="module"
 
 ```
 async function f() {
-await using x = g();
-h(x);
+  await using x = g();
+  h(x);
 }
 async function k() {
-await using y = g(), z = q(y);
-h(z);
+  await using y = g(), z = q(y);
+  h(z);
 }
 function m() {
-using w = g();
-h(w);
+  using w = g();
+  h(w);
 }
 ```
 

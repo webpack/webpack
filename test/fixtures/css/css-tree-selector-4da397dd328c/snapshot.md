@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 :bEfOrE {
-color: red;
+  color: red;
 }
 ```
 

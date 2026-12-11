@@ -40,11 +40,11 @@ Stylesheet[0,59]
 
 ```
 .a:hover,.b:hover {
-x: 1;
+  x: 1;
 }.b:-moz-any-link {
-x: 1;
+  x: 1;
 }.b:any-link {
-x: 1;
+  x: 1;
 }
 ```
 

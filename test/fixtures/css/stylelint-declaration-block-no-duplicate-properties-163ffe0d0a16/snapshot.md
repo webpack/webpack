@@ -23,8 +23,8 @@ Stylesheet[0,52]
 
 ```
 a {
-border-color: red yellow;
-border-color: green;
+  border-color: red yellow;
+  border-color: green;
 }
 ```
 

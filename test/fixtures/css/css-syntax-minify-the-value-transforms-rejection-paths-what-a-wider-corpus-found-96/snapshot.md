@@ -38,17 +38,17 @@ Stylesheet[0,57]
 
 ```
 @media x {
-.c {
-.d {
-top: 1px;
-}
-}
+  .c {
+    .d {
+      top: 1px;
+    }
+  }
 }.b {
-top: 0;
+  top: 0;
 }@media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

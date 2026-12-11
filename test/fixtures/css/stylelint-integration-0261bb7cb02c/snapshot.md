@@ -22,8 +22,8 @@ Stylesheet[0,41]
 
 ```
 a {
-color: #fff;
-transform: scale(0.7);
+  color: #fff;
+  transform: scale(0.7);
 }
 ```
 

@@ -46,12 +46,12 @@ Program[0,156] sourceType="module"
 
 ```
 out.t = new function() {
-eval("this.n = arguments.length");
+  eval("this.n = arguments.length");
 }(1, 2);
 out.c = new class {
-constructor() {
-eval("this.n = arguments.length");
-}
+  constructor() {
+    eval("this.n = arguments.length");
+  }
 }(1, 2);
 ```
 

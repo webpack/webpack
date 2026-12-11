@@ -21,7 +21,7 @@ Program[0,21] sourceType="module"
 ```
 x;
 let x;
-export { };
+export {};
 ```
 
 ## prints {"mode":"minify"}: code

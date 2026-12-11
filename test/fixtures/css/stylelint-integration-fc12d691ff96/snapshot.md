@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 @foo {
-foo: bar;
+  foo: bar;
 }
 ```
 

@@ -22,9 +22,9 @@ Stylesheet[0,43]
 
 ```
 @keyframes k {
-0% {
-transform: translate(1rem);
-}
+  0% {
+    transform: translate(1rem);
+  }
 }
 ```
 

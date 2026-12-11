@@ -20,8 +20,8 @@ Stylesheet[0,36]
 
 ```
 a {
--webkit-line-clamp: 2;
-line-clamp: 2;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 ```
 

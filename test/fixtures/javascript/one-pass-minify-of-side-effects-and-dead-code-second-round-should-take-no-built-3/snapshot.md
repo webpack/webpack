@@ -31,7 +31,7 @@ Program[0,60] sourceType="module"
 
 ```
 this.isFinite = function() {
-return "f";
+  return "f";
 };
 console.log(isFinite(1));
 ```

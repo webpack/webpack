@@ -37,15 +37,15 @@ Stylesheet[0,190]
 
 ```
 a {
---custom-prop: value;
---custom-prop2: value;
---custom-prop3: value;
-@extends 'x';
---custom-prop4: value;
-& b {
-prop: value;
-}
---custom-prop5: value;
+  --custom-prop: value;
+  --custom-prop2: value;
+  --custom-prop3: value;
+  @extends 'x';
+  --custom-prop4: value;
+  & b {
+    prop: value;
+  }
+  --custom-prop5: value;
 }
 ```
 

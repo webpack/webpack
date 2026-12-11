@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 [title="a:-\\b"] {
-color: red;
+  color: red;
 }
 ```
 

@@ -26,7 +26,7 @@ warning[21,22]:newline-in-string
 
 ```
 .foo {
-value: "string
+  value: "string
 ;
 }
 ```

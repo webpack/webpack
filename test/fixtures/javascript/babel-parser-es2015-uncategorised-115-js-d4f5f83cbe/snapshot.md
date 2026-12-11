@@ -22,7 +22,7 @@ Program[0,32] sourceType="module"
 
 ```
 class A extends B {
-get foo() {}
+  get foo() {}
 }
 ```
 

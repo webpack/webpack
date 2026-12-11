@@ -42,13 +42,13 @@ Program[0,75] sourceType="module"
 
 ```
 function f() {
-var r = function() {
-var k = 2;
-var v;
-v = g(k);
-return v;
-}();
-return [ r, r ];
+  var r = function() {
+    var k = 2;
+    var v;
+    v = g(k);
+    return v;
+  }();
+  return [r, r];
 }
 ```
 

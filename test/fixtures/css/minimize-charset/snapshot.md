@@ -30,9 +30,9 @@ Stylesheet[0,67]
 
 ```
 .icon:before {
-content: "\F0A86";
+  content: "\F0A86";
 }.accent:before {
-content: "é";
+  content: "é";
 }
 ```
 

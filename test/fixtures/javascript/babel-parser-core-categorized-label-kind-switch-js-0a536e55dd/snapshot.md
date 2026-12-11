@@ -19,7 +19,7 @@ Program[0,25] sourceType="module"
 
 ```
 {
-a: switch (i) {}
+  a: switch (i) {}
 }
 ```
 

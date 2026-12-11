@@ -23,9 +23,9 @@ Stylesheet[0,65]
 
 ```
 @property --x {
-syntax: "*";
-inherits: false;
-initial-v\61 lue: #FFFFFF;
+  syntax: "*";
+  inherits: false;
+  initial-v\61 lue: #FFFFFF;
 }
 ```
 

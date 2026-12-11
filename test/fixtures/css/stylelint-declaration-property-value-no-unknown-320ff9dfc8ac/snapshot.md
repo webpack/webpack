@@ -23,7 +23,7 @@ Stylesheet[0,33]
 
 ```
 a {
-font-size: min(1rem, 3rem);
+  font-size: min(1rem, 3rem);
 }
 ```
 

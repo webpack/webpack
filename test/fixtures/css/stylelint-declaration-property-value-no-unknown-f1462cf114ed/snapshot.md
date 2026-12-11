@@ -25,7 +25,7 @@ Stylesheet[0,35]
 
 ```
 a {
-height: calc(var(--foo) * 2);
+  height: calc(var(--foo) * 2);
 }
 ```
 

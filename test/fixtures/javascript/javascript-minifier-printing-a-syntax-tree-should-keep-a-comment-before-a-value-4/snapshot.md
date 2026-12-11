@@ -30,7 +30,7 @@ Program[0,63] sourceType="module"
 
 ```
 function f() {
-return new Error("x");
+  return new Error("x");
 }
 console.log(f().message);
 ```

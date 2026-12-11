@@ -22,8 +22,8 @@ Stylesheet[0,62]
 
 ```
 a {
--webkit-transition: opacity .2s;
--webkit-transition-delay: .1s;
+  -webkit-transition: opacity .2s;
+  -webkit-transition-delay: .1s;
 }
 ```
 

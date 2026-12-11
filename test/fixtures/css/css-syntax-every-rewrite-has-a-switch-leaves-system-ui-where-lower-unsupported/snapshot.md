@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-font-family: system-ui;
+  font-family: system-ui;
 }
 ```
 

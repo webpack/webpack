@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 ::selection {
-color: pink;
+  color: pink;
 }
 ```
 

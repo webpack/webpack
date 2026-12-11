@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 button.btn-primary {
-color: red;
+  color: red;
 }
 ```
 

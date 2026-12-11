@@ -28,7 +28,7 @@ Stylesheet[0,50]
 
 ```
 a:before, a[data-before='before'] {
-color: pink;
+  color: pink;
 }
 ```
 

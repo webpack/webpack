@@ -23,7 +23,7 @@ Program[0,44] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-async ({__proto__: x, __proto__: y}) => {};
+async ({ __proto__: x, __proto__: y }) => {};
 ```
 
 ## prints {"mode":"minify"}: code

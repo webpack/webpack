@@ -101,16 +101,16 @@ x = 1["k"];
 o["k"];
 o[1];
 function f() {
-return void 0;
+  return void 0;
 }
 function g() {
-return undefined;
+  return undefined;
 }
 function h() {
-return void x();
+  return void x();
 }
 function k() {
-return void 0;
+  return void 0;
 }
 ```
 

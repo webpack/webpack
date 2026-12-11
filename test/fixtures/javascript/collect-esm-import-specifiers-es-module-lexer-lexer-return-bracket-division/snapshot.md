@@ -23,7 +23,7 @@ Program[0,35] sourceType="module"
 
 ```
 function variance() {
-return s / (a - 1);
+  return s / (a - 1);
 }
 ```
 

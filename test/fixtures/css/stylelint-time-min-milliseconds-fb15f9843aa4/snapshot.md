@@ -34,7 +34,7 @@ Stylesheet[0,57]
 
 ```
 a {
-animation: foo 0.8s ease 0.1s, bar 0.8s ease 0.01s;
+  animation: foo 0.8s ease 0.1s, bar 0.8s ease 0.01s;
 }
 ```
 

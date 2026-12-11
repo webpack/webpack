@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 :matches(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 

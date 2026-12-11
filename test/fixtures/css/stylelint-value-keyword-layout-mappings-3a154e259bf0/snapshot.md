@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-text-align-last: end;
+  text-align-last: end;
 }
 ```
 

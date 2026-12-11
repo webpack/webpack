@@ -41,10 +41,10 @@ Program[0,63] sourceType="module"
 
 ```
 function f(t) {
-function h(t) {
-return !!(t.a || t.b);
-}
-if (c || h(t)) k();
+  function h(t) {
+    return !!(t.a || t.b);
+  }
+  if (c || h(t)) k();
 }
 ```
 

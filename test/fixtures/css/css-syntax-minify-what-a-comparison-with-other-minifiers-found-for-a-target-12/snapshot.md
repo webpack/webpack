@@ -31,9 +31,9 @@ Stylesheet[0,66]
 
 ```
 @supports (-webkit-mask-image:none) or (mask-image:url(x)) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 

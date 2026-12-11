@@ -30,7 +30,7 @@ Stylesheet[0,46]
 
 ```
 a[type = "value"].class[data-val] {
-top: 0;
+  top: 0;
 }
 ```
 

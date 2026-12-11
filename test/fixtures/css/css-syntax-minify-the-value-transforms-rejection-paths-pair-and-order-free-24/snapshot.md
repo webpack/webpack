@@ -23,9 +23,9 @@ Stylesheet[0,51]
 
 ```
 a {
-flex-grow: var(--g);
-flex-shrink: 1;
-flex-basis: auto;
+  flex-grow: var(--g);
+  flex-shrink: 1;
+  flex-basis: auto;
 }
 ```
 

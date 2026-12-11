@@ -31,10 +31,10 @@ Program[0,42] sourceType="module"
 
 ```
 export class C {
-#a() {}
-m(o) {
-return #a in o;
-}
+  #a() {}
+  m(o) {
+    return #a in o;
+  }
 }
 ```
 

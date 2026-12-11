@@ -30,7 +30,7 @@ Stylesheet[0,49]
 
 ```
 a {
-FONT: italic 300 16px/30px Arial, " Arial";
+  FONT: italic 300 16px/30px Arial, " Arial";
 }
 ```
 

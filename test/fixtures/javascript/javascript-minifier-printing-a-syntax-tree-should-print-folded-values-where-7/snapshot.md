@@ -29,8 +29,8 @@ Program[0,51] sourceType="module"
 
 ```
 export function g() {
-var x = import.meta;
-x.url();
+  var x = import.meta;
+  x.url();
 }
 ```
 

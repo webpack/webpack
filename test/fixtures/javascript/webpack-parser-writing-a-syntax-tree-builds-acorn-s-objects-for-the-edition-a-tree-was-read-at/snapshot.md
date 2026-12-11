@@ -31,7 +31,7 @@ Program[0,50] sourceType="module"
 ```
 "use strict";
 a.b(c);
-({d: 1});
+({ d: 1 });
 function e() {}
 ```
 

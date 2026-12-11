@@ -37,10 +37,10 @@ Program[0,88] sourceType="module"
 ```
 var a = 1;
 var c = function() {
-{
-return;
-}
-return a++;
+  {
+    return;
+  }
+  return a++;
 }();
 console.log(a, c);
 ```

@@ -33,10 +33,12 @@ Program[0,176] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(function() {
-var unsetName;
-return Object.keys({[unsetName]: 1});
-}());
+console.log(
+  function() {
+    var unsetName;
+    return Object.keys({ [unsetName]: 1 });
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code

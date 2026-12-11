@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 html {
---foo: 1px;
+  --foo: 1px;
 }
 ```
 

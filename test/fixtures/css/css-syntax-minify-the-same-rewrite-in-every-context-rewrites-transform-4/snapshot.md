@@ -40,9 +40,9 @@ Stylesheet[0,84]
 
 ```
 @supports (display:grid) {
-.a {
-transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
-}
+  .a {
+    transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
+  }
 }
 ```
 

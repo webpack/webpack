@@ -23,7 +23,7 @@ Stylesheet[0,34]
 
 ```
 a {
-border-left: 1px solid #ccc;
+  border-left: 1px solid #ccc;
 }
 ```
 

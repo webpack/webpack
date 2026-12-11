@@ -28,6 +28,5 @@ error[27,27]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (--bar), (--baz) {
-}
+@media (--bar), (--baz) {}
 ```

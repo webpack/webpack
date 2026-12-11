@@ -18,7 +18,7 @@ Stylesheet[0,12]
 
 ```
 a {
-columns: 2;
+  columns: 2;
 }
 ```
 

@@ -22,10 +22,10 @@ Stylesheet[0,57]
 
 ```
 @page {
-size: 11in;
-@top-right {
-content: "foo";
-}
+  size: 11in;
+  @top-right {
+    content: "foo";
+  }
 }
 ```
 

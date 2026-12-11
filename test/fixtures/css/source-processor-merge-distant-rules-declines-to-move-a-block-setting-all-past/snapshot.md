@@ -28,11 +28,11 @@ Stylesheet[0,38]
 
 ```
 .a {
-all: unset;
+  all: unset;
 }p {
-color: red;
+  color: red;
 }.b {
-all: unset;
+  all: unset;
 }
 ```
 

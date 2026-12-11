@@ -28,7 +28,7 @@ Stylesheet[0,38]
 
 ```
 a {
-height: calc(min(1px + 1, 2px));
+  height: calc(min(1px + 1, 2px));
 }
 ```
 

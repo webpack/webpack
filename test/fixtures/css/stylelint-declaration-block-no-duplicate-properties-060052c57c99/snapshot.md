@@ -25,10 +25,10 @@ Stylesheet[0,80]
 
 ```
 p {
-display: inline-block;
-font-size: 16px;
-font-weight: 400;
-font-size: 1rem;
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 400;
+  font-size: 1rem;
 }
 ```
 

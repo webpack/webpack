@@ -23,8 +23,8 @@ Program[0,20] sourceType="module"
 
 ```
 {
-let a;
-var b;
+  let a;
+  var b;
 }
 b;
 ```

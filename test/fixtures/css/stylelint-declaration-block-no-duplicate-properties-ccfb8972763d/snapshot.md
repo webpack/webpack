@@ -27,8 +27,8 @@ Stylesheet[0,63]
 
 ```
 p {
-border-color: yellow green #000 red;
-border-color: black;
+  border-color: yellow green #000 red;
+  border-color: black;
 }
 ```
 

@@ -41,7 +41,7 @@ Stylesheet[0,73]
 
 ```
 a {
-color: color-mix(in hsl longer hue,hsl(30 50% 40%) 30%,hsl(60 50% 40%));
+  color: color-mix(in hsl longer hue,hsl(30 50% 40%) 30%,hsl(60 50% 40%));
 }
 ```
 

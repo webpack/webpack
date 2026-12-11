@@ -23,7 +23,7 @@ Program[0,56] sourceType="module"
 
 ```
 async function f() {
-for await (await using x of y) {}
+  for await (await using x of y) {}
 }
 ```
 

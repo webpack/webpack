@@ -29,7 +29,7 @@ Stylesheet[0,35]
 
 ```
 a {
-color: color(from red --my r g b);
+  color: color(from red --my r g b);
 }
 ```
 

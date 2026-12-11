@@ -28,7 +28,7 @@ Stylesheet[0,59]
 
 ```
 a {
-font: normal normal normal 24px/1 "Material Design Icons";
+  font: normal normal normal 24px/1 "Material Design Icons";
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 @page {
-content: "foo";
+  content: "foo";
 }
 ```
 

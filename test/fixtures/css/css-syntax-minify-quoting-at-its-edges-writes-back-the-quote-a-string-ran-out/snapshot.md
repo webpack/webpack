@@ -24,7 +24,7 @@ error[15,15]:eof-in-string
 
 ```
 a {
-content: "a\"}";
+  content: "a\"}";
 }
 ```
 

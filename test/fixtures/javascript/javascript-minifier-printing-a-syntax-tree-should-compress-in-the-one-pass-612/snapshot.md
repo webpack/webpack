@@ -75,21 +75,21 @@ Program[0,170] sourceType="module"
 
 ```
 function f() {
-var x = a || b;
-if (x) if (c) d();
+  var x = a || b;
+  if (x) if (c) d();
 }
 function g() {
-if (c) if ((() => a || b)()) d();
+  if (c) if ((() => a || b)()) d();
 }
 function h() {
-if (y) return;
-if ((() => a || b)()) d();
+  if (y) return;
+  if ((() => a || b)()) d();
 }
 function k() {
-while ((() => a || b)()) {
-if (x) break;
-g();
-}
+  while ((() => a || b)()) {
+    if (x) break;
+    g();
+  }
 }
 ```
 

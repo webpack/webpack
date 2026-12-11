@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 .a {
-background: url(a\)b)c;
+  background: url(a\)b)c;
 }
 ```
 

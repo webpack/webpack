@@ -36,13 +36,13 @@ Stylesheet[0,60]
 
 ```
 @media print {
-.a,.b {
-color: red;
-}
+  .a,.b {
+    color: red;
+  }
 }@media print {
-.b,.c {
-color: red;
-}
+  .b,.c {
+    color: red;
+  }
 }
 ```
 

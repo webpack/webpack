@@ -26,12 +26,12 @@ Stylesheet[0,81]
 
 ```
 @starting-style {
-.a {
-position: relative;
-display: block;
-cursor: pointer;
-line-height: 0;
-}
+  .a {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    line-height: 0;
+  }
 }
 ```
 

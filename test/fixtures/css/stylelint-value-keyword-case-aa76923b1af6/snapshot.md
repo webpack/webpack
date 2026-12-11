@@ -27,7 +27,7 @@ Stylesheet[0,57]
 
 ```
 a {
-grid-area: [linename1] 100px [linename2 linename3];
+  grid-area: [linename1] 100px [linename2 linename3];
 }
 ```
 

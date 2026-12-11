@@ -26,7 +26,7 @@ Stylesheet[0,35]
 
 ```
 a {
-inset: calc(1px + 1%) anchor(top);
+  inset: calc(1px + 1%) anchor(top);
 }
 ```
 

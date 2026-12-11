@@ -26,7 +26,7 @@ Program[0,50] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({...require("./a"), x: foo.require("./nope")});
+({ ...require("./a"), x: foo.require("./nope") });
 ```
 
 ## prints {"mode":"minify"}: code

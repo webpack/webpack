@@ -18,7 +18,7 @@ Stylesheet[0,23]
 
 ```
 html {
-color-scheme: dark;
+  color-scheme: dark;
 }
 ```
 

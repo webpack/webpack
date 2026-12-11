@@ -44,19 +44,19 @@ Stylesheet[0,95]
 
 ```
 a {
-i {
-color: red;
-&:hover {
-color: red;
-}
-}
+  i {
+    color: red;
+    &:hover {
+      color: red;
+    }
+  }
 }b {
-i {
-color: red;
-&:hover {
-color: red;
-}
-}
+  i {
+    color: red;
+    &:hover {
+      color: red;
+    }
+  }
 }
 ```
 

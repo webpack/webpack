@@ -22,7 +22,7 @@ Program[0,20] sourceType="module"
 
 ```
 class A {
-set(v) {}
+  set(v) {}
 }
 ```
 

@@ -39,7 +39,7 @@ Stylesheet[0,81]
 
 ```
 a {
-color: color-mix(in display-p3,color(display-p3 1 0 0),color(display-p3 0 0 1));
+  color: color-mix(in display-p3,color(display-p3 1 0 0),color(display-p3 0 0 1));
 }
 ```
 

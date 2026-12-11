@@ -29,11 +29,11 @@ Program[0,55] sourceType="module"
 
 ```
 function f() {
-if (x) {
-let a;
-var b = 1;
-}
-return b;
+  if (x) {
+    let a;
+    var b = 1;
+  }
+  return b;
 }
 ```
 

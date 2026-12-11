@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-box-sizing: border-box;
+  box-sizing: border-box;
 }
 ```
 

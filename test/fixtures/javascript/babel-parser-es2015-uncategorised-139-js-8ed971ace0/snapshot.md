@@ -25,8 +25,8 @@ Program[0,33] sourceType="module"
 
 ```
 class A {
-foo() {}
-get foo() {}
+  foo() {}
+  get foo() {}
 }
 ```
 

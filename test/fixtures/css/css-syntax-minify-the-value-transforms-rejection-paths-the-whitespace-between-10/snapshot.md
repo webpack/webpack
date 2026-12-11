@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-filter: blur(2px);
+  filter: blur(2px);
 }
 ```
 

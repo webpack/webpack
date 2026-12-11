@@ -30,10 +30,10 @@ Program[0,88] sourceType="module"
 
 ```
 async function* g() {
-return undefined;
+  return undefined;
 }
 async function h() {
-return void 0;
+  return void 0;
 }
 t(g, h);
 ```

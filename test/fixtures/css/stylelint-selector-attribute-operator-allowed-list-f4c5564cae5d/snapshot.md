@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 html {
---custom-property-set: {};
+  --custom-property-set: {};
 }
 ```
 

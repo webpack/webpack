@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 em@il.com {
-color: red;
+  color: red;
 }
 ```
 

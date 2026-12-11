@@ -20,7 +20,7 @@ Stylesheet[6,28]
 
 ```
 /*!k*/.a {
-color: #ff0000;
+  color: #ff0000;
 }
 ```
 

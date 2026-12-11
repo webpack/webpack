@@ -26,10 +26,12 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-while (function() {
-tick();
-return ready();
-}()) work();
+while (
+  function() {
+    tick();
+    return ready();
+  }()
+) work();
 ```
 
 ## prints {"mode":"minify"}: code

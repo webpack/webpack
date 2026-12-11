@@ -29,12 +29,12 @@ Program[0,52] sourceType="module"
 
 ```
 function s(x) {
-switch (1) {
-case 1:
-return x;
-case 2:
-y();
-}
+  switch (1) {
+    case 1:
+    return x;
+    case 2:
+    y();
+  }
 }
 ```
 

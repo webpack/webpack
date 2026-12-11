@@ -24,9 +24,9 @@ Stylesheet[0,25]
 
 ```
 a {
-color: red;
+  color: red;
 }b {
---x: f( g);
+  --x: f( g);
 }
 ```
 

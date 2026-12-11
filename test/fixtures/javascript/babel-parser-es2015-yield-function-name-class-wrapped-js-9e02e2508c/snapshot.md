@@ -24,9 +24,9 @@ Program[0,47] sourceType="module"
 
 ```
 function* wrap() {
-class A {
-* yield() {}
-}
+  class A {
+    * yield() {}
+  }
 }
 ```
 

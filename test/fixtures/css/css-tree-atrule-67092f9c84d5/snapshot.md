@@ -15,8 +15,7 @@ Stylesheet[0,9]
 ## prints {"mode":"beautify"}: code
 
 ```
-@atrule {
-}
+@atrule {}
 ```
 
 ## prints {"mode":"minify"}: code

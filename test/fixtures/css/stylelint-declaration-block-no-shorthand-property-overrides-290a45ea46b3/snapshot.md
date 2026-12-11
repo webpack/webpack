@@ -21,8 +21,8 @@ Stylesheet[0,46]
 
 ```
 a {
-overflow: auto;
-overflow-inline: hidden;
+  overflow: auto;
+  overflow-inline: hidden;
 }
 ```
 

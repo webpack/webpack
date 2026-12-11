@@ -33,7 +33,7 @@ Stylesheet[0,21]
 
 ```
 a {
-p: a, a, a, a, a, a;
+  p: a, a, a, a, a, a;
 }
 ```
 

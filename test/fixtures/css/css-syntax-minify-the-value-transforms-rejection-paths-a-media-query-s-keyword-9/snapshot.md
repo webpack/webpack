@@ -23,9 +23,9 @@ Stylesheet[0,35]
 
 ```
 @media not/**/(hover) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

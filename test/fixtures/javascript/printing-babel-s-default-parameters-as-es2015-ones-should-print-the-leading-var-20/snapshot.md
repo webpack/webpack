@@ -59,9 +59,9 @@ Program[0,151] sourceType="module"
 
 ```
 function f(a) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
-var c = arguments.length > 2 ? arguments[2] : void 0;
-return [ b, c, arguments.length ];
+  var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
+  var c = arguments.length > 2 ? arguments[2] : void 0;
+  return [b, c, arguments.length];
 }
 ```
 

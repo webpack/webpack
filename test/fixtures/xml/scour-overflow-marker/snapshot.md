@@ -45,7 +45,10 @@ Document[0,438]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+>
  <defs>
   <marker id="m1" style="overflow:visible">
    <rect width="200" height="100"/>
@@ -54,7 +57,12 @@ Document[0,438]
    <rect width="200" height="100"/>
   </marker>
  </defs>
- <line x2="100" y2="100" style="marker-start:url(#m1);marker-end:url(#m2)" stroke="#000" />
+ <line
+  x2="100"
+  y2="100"
+  style="marker-start:url(#m1);marker-end:url(#m2)"
+  stroke="#000"
+/>
 </svg>
 ```
 

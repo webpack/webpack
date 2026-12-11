@@ -56,10 +56,10 @@ Program[0,146] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const name = 1, foo = {name: name};
-const flag = !0, bar = {a: flag};
+const name = 1, foo = { name: name };
+const flag = !0, bar = { a: flag };
 var pattern;
-({a: pattern} = bar);
+({ a: pattern } = bar);
 console.log(foo.name, bar.a, pattern);
 ```
 

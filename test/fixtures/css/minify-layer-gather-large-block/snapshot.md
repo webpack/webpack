@@ -25,66 +25,45 @@ Stylesheet[219,59534]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 79538, sha256 79154fb11cb86212
+length 127190, sha256 8ac74a4e8918bafe
 @layer app {
-@layer a {
-.first {
-top: 0;
-}
-}
-@layer a {
-.f0 {
-top: 1px;
-}
-.f1 {
-top: 2px;
-}
-.f2 {
-top: 3px;
-}
-.f3 {
-top: 4px;
-}
-.f4 {
-top: 5px;
-}
-.f5 {
-top: 6px;
-}
-.f6 {
-top: 7px;
-}
-.f7 {
-top: 8px;
-}
-
+  @layer a {
+    .first {
+      top: 0;
+    }
+  }
+  @layer a {
+    .f0 {
+      top: 1px;
+    }
+    .f1 {
+      top: 2px;
+    }
+    .f2 {
+      top: 3px;
+    }
+    .f3 {
+      top: 4px;
+  
 …
-x;
-}
-.f3396 {
-top: 3397px;
-}
-.f3397 {
-top: 3398px;
-}
-.f3398 {
-top: 3399px;
-}
-.f3399 {
-top: 3400px;
-}
-.last {
-bottom: 0;
-}
-}
+398 {
+      top: 3399px;
+    }
+    .f3399 {
+      top: 3400px;
+    }
+    .last {
+      bottom: 0;
+    }
+  }
 }@layer solo {
-.kept {
-left: 0;
-}
+  .kept {
+    left: 0;
+  }
 }@layer other {
-.elsewhere {
-right: 0;
-}
+  .elsewhere {
+    right: 0;
+  }
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,86]
 
 ```
 a {
-background: url('data:image/svg+xml;utf8,<svg height="100" width="100"></svg>');
+  background: url('data:image/svg+xml;utf8,<svg height="100" width="100"></svg>');
 }
 ```
 

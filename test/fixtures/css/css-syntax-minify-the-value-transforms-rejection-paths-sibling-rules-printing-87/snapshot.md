@@ -27,9 +27,9 @@ Stylesheet[0,31]
 
 ```
 a {
-top: 0;
+  top: 0;
 }b:nth-child(3 n) {
-top: 0;
+  top: 0;
 }
 ```
 

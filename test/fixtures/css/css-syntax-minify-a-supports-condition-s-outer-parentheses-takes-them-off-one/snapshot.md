@@ -25,9 +25,9 @@ Stylesheet[0,34]
 
 ```
 @supports ((display:grid)) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

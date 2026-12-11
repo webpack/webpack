@@ -26,10 +26,10 @@ Program[0,63] sourceType="module"
 
 ```
 class C {
-static foo() {}
-static {
-const C = {};
-}
+  static foo() {}
+  static {
+    const C = {};
+  }
 }
 ```
 

@@ -66,11 +66,11 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ [ f() ] ];
-({a: {b: f()}});
-[ [ 1, [ g() ] ], {a: h(), b: [ 1 ]} ];
-x = [ [ f() ] ];
-[ {a: {b: f()}, c: [ 1, g() ]} ];
+[[f()]];
+({ a: { b: f() } });
+[[1, [g()]], { a: h(), b: [1] }];
+x = [[f()]];
+[{ a: { b: f() }, c: [1, g()] }];
 ```
 
 ## prints {"mode":"minify"}: code

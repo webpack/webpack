@@ -43,10 +43,10 @@ Program[0,86] sourceType="module"
 init();
 var A = 4;
 export function f() {
-return A;
+  return A;
 }
 function g() {
-return A;
+  return A;
 }
 console.log(g(), g());
 ```

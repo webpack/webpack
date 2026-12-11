@@ -25,7 +25,7 @@ Program[0,90] sourceType="module"
 
 ```
 class Derived extends Base {
-constructor() {}
+  constructor() {}
 }
 new Derived;
 ```

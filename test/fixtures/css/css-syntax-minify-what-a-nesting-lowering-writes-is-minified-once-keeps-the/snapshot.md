@@ -43,16 +43,16 @@ Stylesheet[0,53]
 
 ```
 a {
-.b {
-x: y;
-}
-.c {
-z: w;
-}
+  .b {
+    x: y;
+  }
+  .c {
+    z: w;
+  }
 }@namespace url(x);a .b {
-x: y;
+  x: y;
 }a .c {
-z: w;
+  z: w;
 }
 ```
 

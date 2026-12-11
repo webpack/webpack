@@ -18,6 +18,6 @@ Stylesheet[0,28]
 
 ```
 a {
-view-transition-name: ;
+  view-transition-name: ;
 }
 ```

@@ -44,16 +44,16 @@ Stylesheet[0,115]
 
 ```
 .a {
-margin: 0px auto;
-color: #ff0000;
+  margin: 0px auto;
+  color: #ff0000;
 }.b {
-margin: 0px auto;
-color: #ff0000;
+  margin: 0px auto;
+  color: #ff0000;
 }@media print {
-.c {
-margin: 0px auto;
-color: #ff0000;
-}
+  .c {
+    margin: 0px auto;
+    color: #ff0000;
+  }
 }
 ```
 

@@ -23,7 +23,7 @@ Stylesheet[0,22]
 
 ```
 a {
-p: '(' attr(foo) ')';
+  p: '(' attr(foo) ')';
 }
 ```
 

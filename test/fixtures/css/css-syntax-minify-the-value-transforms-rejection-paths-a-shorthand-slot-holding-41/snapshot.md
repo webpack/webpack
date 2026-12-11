@@ -22,7 +22,7 @@ Stylesheet[0,30]
 
 ```
 a {
-transition: height .35s ease;
+  transition: height .35s ease;
 }
 ```
 

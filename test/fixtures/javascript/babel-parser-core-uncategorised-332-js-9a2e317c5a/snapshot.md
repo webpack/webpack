@@ -18,8 +18,8 @@ Program[0,10] sourceType="module"
 
 ```
 {
-{}
-/foo/;
+  {}
+  /foo/;
 }
 ```
 

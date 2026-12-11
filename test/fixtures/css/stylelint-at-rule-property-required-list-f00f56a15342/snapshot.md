@@ -20,7 +20,7 @@ Stylesheet[0,42]
 
 ```
 @counter-style counter {
-system: cyclic;
+  system: cyclic;
 }
 ```
 

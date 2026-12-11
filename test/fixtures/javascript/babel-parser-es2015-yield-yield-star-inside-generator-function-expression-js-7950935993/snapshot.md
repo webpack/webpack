@@ -19,9 +19,11 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function*() {
-yield* v;
-});
+(
+  function*() {
+    yield* v;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

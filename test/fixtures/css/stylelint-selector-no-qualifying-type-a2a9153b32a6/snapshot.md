@@ -20,6 +20,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-div#thing::before {
-}
+div#thing::before {}
 ```

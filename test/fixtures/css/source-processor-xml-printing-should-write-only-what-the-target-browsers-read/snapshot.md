@@ -51,13 +51,13 @@ Stylesheet[0,104]
 
 ```
 g > .b {
-fill: rgba(0,0,255,0.5);
+  fill: rgba(0,0,255,0.5);
 }@media (min-width: 0px) {
-.e {
-fill: red;
-}
+  .e {
+    fill: red;
+  }
 }.p {
-user-select: none;
+  user-select: none;
 }
 ```
 

@@ -27,7 +27,7 @@ warning[0,1]:unexpected-right-curly-bracket warning[1,2]:unexpected-right-curly-
 
 ```
 }} a {
-color: red;
+  color: red;
 }
 ```
 

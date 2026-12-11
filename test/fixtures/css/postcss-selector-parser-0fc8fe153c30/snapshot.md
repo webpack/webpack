@@ -23,7 +23,7 @@ Stylesheet[0,25]
 
 ```
 .one.two.three {
-color: red;
+  color: red;
 }
 ```
 

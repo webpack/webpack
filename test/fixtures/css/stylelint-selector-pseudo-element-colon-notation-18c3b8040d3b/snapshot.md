@@ -29,7 +29,7 @@ Stylesheet[0,51]
 
 ```
 a::before, a[data-before='before'] {
-color: pink;
+  color: pink;
 }
 ```
 

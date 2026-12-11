@@ -33,7 +33,7 @@ Program[0,47] sourceType="module"
 
 ```
 class K {
-m() {}
+  m() {}
 }
 o.a;
 new RegExp;

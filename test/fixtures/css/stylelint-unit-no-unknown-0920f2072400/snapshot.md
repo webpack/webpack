@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 a {
-width: foo(1x);
+  width: foo(1x);
 }
 ```
 

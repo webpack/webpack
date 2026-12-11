@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-anchor-name: foo;
+  anchor-name: foo;
 }
 ```
 

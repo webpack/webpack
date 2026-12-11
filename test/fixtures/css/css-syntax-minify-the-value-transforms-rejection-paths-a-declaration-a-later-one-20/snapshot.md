@@ -30,17 +30,17 @@ Stylesheet[0,75]
 
 ```
 @layer {
-#t {
-color: red;
-}
+  #t {
+    color: red;
+  }
 }@layer {
-#t {
-color: green;
-}
-#t {
-color: red;
-color: revert-rule;
-}
+  #t {
+    color: green;
+  }
+  #t {
+    color: red;
+    color: revert-rule;
+  }
 }
 ```
 

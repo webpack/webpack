@@ -32,13 +32,13 @@ Program[0,52] sourceType="module"
 
 ```
 function f() {
-d();
-function c() {
-x();
-}
-function d() {
-c();
-}
+  d();
+  function c() {
+    x();
+  }
+  function d() {
+    c();
+  }
 }
 ```
 

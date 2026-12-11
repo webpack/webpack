@@ -33,15 +33,17 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function a() {
-return b();
-}
-function b() {
-return a();
-}
-g(a);
-})();
+(
+  function() {
+    function a() {
+      return b();
+    }
+    function b() {
+      return a();
+    }
+    g(a);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

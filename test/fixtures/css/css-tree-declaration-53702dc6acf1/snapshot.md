@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 a {
-filter: chroma(color=red);
+  filter: chroma(color=red);
 }
 ```
 

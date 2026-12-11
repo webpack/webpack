@@ -32,9 +32,9 @@ Program[0,66] sourceType="module"
 
 ```
 function f() {
-const b = 2;
-var u = 1;
-return void 0;
+  const b = 2;
+  var u = 1;
+  return void 0;
 }
 f(undefined);
 ```

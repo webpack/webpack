@@ -27,9 +27,11 @@ Program[0,49] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-[a, b, ...obj.rest] = array;
-})();
+(
+  function() {
+    [a, b, ...obj.rest] = array;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

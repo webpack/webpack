@@ -20,7 +20,7 @@ Stylesheet[0,18]
 
 ```
 a {
-inset: .2em .4em;
+  inset: .2em .4em;
 }
 ```
 

@@ -23,8 +23,8 @@ Program[0,35] sourceType="module"
 
 ```
 {
-await using;
-using = h();
+  await using;
+  using = h();
 }
 ```
 

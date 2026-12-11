@@ -33,11 +33,11 @@ Stylesheet[0,121]
 
 ```
 .a {
-color: red;
+  color: red;
 }.b {
-background: url("data:image/svg+xml,<svg>    <rect/>    </svg>");
+  background: url("data:image/svg+xml,<svg>    <rect/>    </svg>");
 }.c {
-color: blue;
+  color: blue;
 }
 ```
 

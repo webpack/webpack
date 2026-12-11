@@ -28,7 +28,7 @@ Stylesheet[0,52]
 
 ```
 .a::-moz-placeholder,.b::-moz-placeholder {
-opacity: 1;
+  opacity: 1;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 a {
-font: small serif;
+  font: small serif;
 }
 ```
 

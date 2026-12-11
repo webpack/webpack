@@ -41,8 +41,8 @@ Program[0,51] sourceType="module"
 
 ```
 x = ([a]) => 1;
-x = ({a}) => 1;
-x = ({a = 1}) => 1;
+x = ({ a }) => 1;
+x = ({ a = 1 }) => 1;
 ```
 
 ## prints {"mode":"minify"}: code

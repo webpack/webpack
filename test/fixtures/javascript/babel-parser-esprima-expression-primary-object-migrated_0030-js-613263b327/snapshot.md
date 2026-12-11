@@ -26,7 +26,7 @@ Program[0,24] sourceType="module"
 
 ```
 "use strict";
-x = {y: 1, y: 1};
+x = { y: 1, y: 1 };
 ```
 
 ## prints {"mode":"minify"}: code

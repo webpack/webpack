@@ -14,6 +14,5 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-@starting-style {
-}
+@starting-style {}
 ```

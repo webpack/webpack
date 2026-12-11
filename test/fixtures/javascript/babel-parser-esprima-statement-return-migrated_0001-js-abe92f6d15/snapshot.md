@@ -17,9 +17,11 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-return;
-});
+(
+  function() {
+    return;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

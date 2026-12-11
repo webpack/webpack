@@ -30,7 +30,7 @@ Stylesheet[0,18]
 
 ```
 a {
-p: a b c d e f a;
+  p: a b c d e f a;
 }
 ```
 

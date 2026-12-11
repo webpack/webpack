@@ -26,9 +26,9 @@ Stylesheet[0,37]
 
 ```
 .foo {
-top: 0;
+  top: 0;
 }.foo {
-bottom: 0;
+  bottom: 0;
 }
 ```
 

@@ -37,8 +37,7 @@ Stylesheet[0,82]
 ## prints {"mode":"beautify"}: code
 
 ```
-@custom-media --modern (color), (hover);@media (--modern) and (width > 1024px) {
-}
+@custom-media --modern (color), (hover);@media (--modern) and (width > 1024px) {}
 ```
 
 ## prints {"mode":"minify"}: code

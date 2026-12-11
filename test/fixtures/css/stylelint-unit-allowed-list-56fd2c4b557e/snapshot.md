@@ -19,7 +19,7 @@ Stylesheet[0,21]
 
 ```
 a {
-width: 100vmin;
+  width: 100vmin;
 }
 ```
 

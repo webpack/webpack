@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
---var: calc(1) !important;
+  --var: calc(1) !important;
 }
 ```
 

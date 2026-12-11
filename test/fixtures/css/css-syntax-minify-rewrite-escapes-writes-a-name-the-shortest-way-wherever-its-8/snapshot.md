@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
-width: --F\6f o(1px);
+  width: --F\6f o(1px);
 }
 ```
 

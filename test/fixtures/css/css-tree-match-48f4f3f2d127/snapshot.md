@@ -20,7 +20,7 @@ Stylesheet[0,12]
 
 ```
 a {
-p: foo 123;
+  p: foo 123;
 }
 ```
 

@@ -70,25 +70,27 @@ Program[0,245] sourceType="module"
 
 ```
 function a(...r) {
-return 1;
+  return 1;
 }
 function b(x, ...r) {
-return x;
+  return x;
 }
 function c(...[x]) {
-return 1;
+  return 1;
 }
 function d(...r) {
-return r;
+  return r;
 }
 function e(x, ...r) {
-return arguments;
+  return arguments;
 }
-(function(...r) {
-g();
-})(1, 2);
+(
+  function(...r) {
+    g();
+  }
+)(1, 2);
 function f(...r) {
-return 1;
+  return 1;
 }
 ```
 

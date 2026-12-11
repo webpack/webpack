@@ -23,7 +23,7 @@ Stylesheet[0,41]
 
 ```
 a {
--wEbKiT-tRaNsFoRm: translate(0, 0);
+  -wEbKiT-tRaNsFoRm: translate(0, 0);
 }
 ```
 

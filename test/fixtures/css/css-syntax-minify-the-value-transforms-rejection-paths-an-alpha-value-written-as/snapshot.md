@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-opacity: -50%;
+  opacity: -50%;
 }
 ```
 

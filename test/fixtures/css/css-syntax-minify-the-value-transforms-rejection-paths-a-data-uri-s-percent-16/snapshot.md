@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
-background: url("data:t,a%5Cb");
+  background: url("data:t,a%5Cb");
 }
 ```
 

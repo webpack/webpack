@@ -36,8 +36,8 @@ Program[0,65] sourceType="module"
 
 ```
 var zKey = read();
-var {zOther} = zKey;
-sink({zKey: zKey, zOther: zOther});
+var { zOther } = zKey;
+sink({ zKey: zKey, zOther: zOther });
 ```
 
 ## prints {"mode":"minify"}: code

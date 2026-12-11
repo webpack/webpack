@@ -18,7 +18,7 @@ Stylesheet[0,10]
 
 ```
 a {
-p: 1VMIN;
+  p: 1VMIN;
 }
 ```
 

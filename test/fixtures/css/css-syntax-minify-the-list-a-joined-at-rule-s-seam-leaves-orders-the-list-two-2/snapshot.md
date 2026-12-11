@@ -30,13 +30,13 @@ Stylesheet[0,46]
 
 ```
 @layer a {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }@layer a {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

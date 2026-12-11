@@ -21,7 +21,7 @@ Program[0,41] sourceType="module"
 
 ```
 const f = async function() {
-return 1;
+  return 1;
 };
 ```
 

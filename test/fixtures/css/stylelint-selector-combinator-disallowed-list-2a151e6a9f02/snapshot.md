@@ -36,6 +36,5 @@ Stylesheet[69,232]
 ## prints {"mode":"beautify"}: code
 
 ```
-a + b, a + b, a + b {
-}
+a + b, a + b, a + b {}
 ```

@@ -81,17 +81,22 @@ Program[0,389] sourceType="module"
 ```
 var log = [];
 function read(object) {
-object?.first;
-object?.["second"];
-object?.first.length;
-return 1;
+  object?.first;
+  object?.["second"];
+  object?.first.length;
+  return 1;
 }
-read({get first() {
-log.push("first");
-return "";
-}, get second() {
-log.push("second");
-}});
+read(
+  {
+    get first() {
+      log.push("first");
+      return "";
+    },
+    get second() {
+      log.push("second");
+    }
+  }
+);
 read(null);
 console.log(log.join());
 ```

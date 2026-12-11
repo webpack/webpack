@@ -16,6 +16,5 @@ Stylesheet[0,5]
 ## prints {"mode":"beautify"}: code
 
 ```
-d {
-}
+d {}
 ```

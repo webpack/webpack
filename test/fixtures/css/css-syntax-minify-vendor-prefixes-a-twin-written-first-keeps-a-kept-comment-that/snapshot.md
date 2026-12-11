@@ -28,13 +28,13 @@ Stylesheet[0,75]
 
 ```
 @-webkit-keyframes s {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }/*! banner */@keyframes s {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }
 ```
 

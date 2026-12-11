@@ -31,14 +31,14 @@ Stylesheet[0,53]
 
 ```
 .a {
-color: red;
-.b {
-color: blue;
-}
-.b {
-color: blue;
-}
-color: green;
+  color: red;
+  .b {
+    color: blue;
+  }
+  .b {
+    color: blue;
+  }
+  color: green;
 }
 ```
 

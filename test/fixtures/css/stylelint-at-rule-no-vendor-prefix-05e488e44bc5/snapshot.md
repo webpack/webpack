@@ -21,9 +21,9 @@ Stylesheet[0,37]
 
 ```
 @-WEBKIT-KEYFRAMES {
-0% {
-top: 0;
-}
+  0% {
+    top: 0;
+  }
 }
 ```
 

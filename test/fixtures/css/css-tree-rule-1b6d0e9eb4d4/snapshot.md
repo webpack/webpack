@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 .test {
-@test;
+  @test;
 }
 ```
 

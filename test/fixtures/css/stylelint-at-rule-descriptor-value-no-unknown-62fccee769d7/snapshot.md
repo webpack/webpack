@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 @property --foo {
-syntax: cyclic;
+  syntax: cyclic;
 }
 ```
 

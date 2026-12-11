@@ -99,41 +99,41 @@ Program[0,270] sourceType="module"
 
 ```
 do {
-foo();
-break;
+  foo();
+  break;
 } while (0);
 do {
-break;
+  break;
 } while (!new Date);
 do {
-foo();
-break;
+  foo();
+  break;
 } while (x());
 if (a) do {
-f();
-g();
-break;
+  f();
+  g();
+  break;
 } while (x); else h();
 for (;;) do {
-break;
+  break;
 } while (x);
 do {
-let q = f(), r = g();
-h(q, r, q, r);
-break;
+  let q = f(), r = g();
+  h(q, r, q, r);
+  break;
 } while (x);
 do {
-a = {};
-break;
+  a = {};
+  break;
 } while (x);
 do {
-for (;;) {}
-break;
+  for (;;) {}
+  break;
 } while (x);
 do {
-if (a) break;
-f();
-break;
+  if (a) break;
+  f();
+  break;
 } while (x);
 ```
 

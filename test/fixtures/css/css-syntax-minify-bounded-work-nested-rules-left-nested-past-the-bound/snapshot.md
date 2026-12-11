@@ -24,35 +24,29 @@ Stylesheet[0,32599]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 38745, sha256 022d56bf6be85b4d
+length 46937, sha256 0a01bf6095053661
 .aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 …
-5px;
-}
-.c1016 {
-top: 1016px;
-}
-.c1017 {
-top: 1017px;
-}
-.c1018 {
-top: 1018px;
-}
-.c1019 {
-top: 1019px;
-}
-.c1020 {
-top: 1020px;
-}
-.c1021 {
-top: 1021px;
-}
-.c1022 {
-top: 1022px;
-}
-.c1023 {
-top: 1023px;
-}
+x;
+  }
+  .c1018 {
+    top: 1018px;
+  }
+  .c1019 {
+    top: 1019px;
+  }
+  .c1020 {
+    top: 1020px;
+  }
+  .c1021 {
+    top: 1021px;
+  }
+  .c1022 {
+    top: 1022px;
+  }
+  .c1023 {
+    top: 1023px;
+  }
 }
 ```
 

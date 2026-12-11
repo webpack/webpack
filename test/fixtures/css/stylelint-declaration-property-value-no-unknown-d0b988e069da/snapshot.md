@@ -34,13 +34,13 @@ Stylesheet[0,133]
 
 ```
 a {
---foo: 10px;
+  --foo: 10px;
 }a {
---foo: 10%;
+  --foo: 10%;
 }@property --foo {
-syntax: "<length> | <percentage>";
-inherits: false;
-initial-value: 10px;
+  syntax: "<length> | <percentage>";
+  inherits: false;
+  initial-value: 10px;
 }
 ```
 

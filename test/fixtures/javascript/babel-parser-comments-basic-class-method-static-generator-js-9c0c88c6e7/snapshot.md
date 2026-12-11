@@ -20,9 +20,11 @@ Program[0,112] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-static * f() {}
-});
+(
+  class {
+    static * f() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

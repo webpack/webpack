@@ -19,7 +19,7 @@ Stylesheet[0,53]
 
 ```
 a {
-content: url(http://www.example.com/test.png);
+  content: url(http://www.example.com/test.png);
 }
 ```
 

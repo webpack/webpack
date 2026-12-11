@@ -23,8 +23,8 @@ Program[0,14] sourceType="module"
 
 ```
 if (a) {
-L: {}
-b();
+  L: {}
+  b();
 }
 ```
 

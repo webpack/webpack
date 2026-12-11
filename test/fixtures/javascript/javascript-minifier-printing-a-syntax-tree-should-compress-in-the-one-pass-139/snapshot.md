@@ -24,7 +24,7 @@ Program[0,32] sourceType="module"
 ```
 u();
 function u() {
-return g();
+  return g();
 }
 ```
 

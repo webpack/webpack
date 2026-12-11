@@ -19,5 +19,21 @@ Document[0,109]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  viewBox="0 0 100 100"
+  overflow="visible"
+  xmlns="http://www.w3.org/2000/svg"
+><path d="M-90 10h1"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg viewBox="0 0 100 100" overflow="visible" xmlns="http://www.w3.org/2000/svg"><path d="M-90 10h1"/></svg>
+```
+
+## prints {"mode":"minify","removeOffCanvasSvgPaths":true}: code
+
+```
 <svg viewBox="0 0 100 100" overflow="visible" xmlns="http://www.w3.org/2000/svg"><path d="M-90 10h1"/></svg>
 ```

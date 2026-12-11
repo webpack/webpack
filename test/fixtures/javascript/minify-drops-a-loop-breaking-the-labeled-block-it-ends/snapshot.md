@@ -98,29 +98,29 @@ Program[0,418] sourceType="module"
 
 ```
 function ended() {
-block: {
-for (;;) break block;
-}
-console.log("ended");
+  block: {
+    for (;;) break block;
+  }
+  console.log("ended");
 }
 function kept() {
-block: {
-for (;;) break block;
-console.log("skipped");
-}
-console.log("kept");
+  block: {
+    for (;;) break block;
+    console.log("skipped");
+  }
+  console.log("kept");
 }
 function joined() {
-block: {
-console.log("first");
-for (;;) break block;
-}
+  block: {
+    console.log("first");
+    for (;;) break block;
+  }
 }
 function declared() {
-block: {
-for (var i = console.log("declared"); ;) break block;
-}
-return [ i, i ];
+  block: {
+    for (var i = console.log("declared"); ;) break block;
+  }
+  return [i, i];
 }
 ended();
 kept();

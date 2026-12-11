@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 input::placeholder {
-color: red;
+  color: red;
 }
 ```
 

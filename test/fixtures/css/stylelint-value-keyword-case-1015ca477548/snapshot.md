@@ -33,7 +33,7 @@ Stylesheet[0,68]
 
 ```
 a {
-animation: 3s ease-in 1s 2 reverse both paused ANIMATION-NAME;
+  animation: 3s ease-in 1s 2 reverse both paused ANIMATION-NAME;
 }
 ```
 

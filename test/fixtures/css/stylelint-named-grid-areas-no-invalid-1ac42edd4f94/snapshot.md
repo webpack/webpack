@@ -25,7 +25,7 @@ Stylesheet[0,37]
 
 ```
 a {
-grid: "" 200px "b" min-content;
+  grid: "" 200px "b" min-content;
 }
 ```
 

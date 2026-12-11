@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-font-smooth: always;
+  font-smooth: always;
 }
 ```
 

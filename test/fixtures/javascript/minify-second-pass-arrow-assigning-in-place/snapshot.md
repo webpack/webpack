@@ -36,12 +36,16 @@ Program[0,84] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(b) {
-(() => {
-b = 2;
-})();
-console.log(arguments.length, b);
-})(1);
+(
+  function(b) {
+    (
+      () => {
+        b = 2;
+      }
+    )();
+    console.log(arguments.length, b);
+  }
+)(1);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,9 +26,9 @@ Program[0,34] sourceType="module"
 
 ```
 function f() {
-g();
-"a" + "b";
-return h;
+  g();
+  "a" + "b";
+  return h;
 }
 ```
 

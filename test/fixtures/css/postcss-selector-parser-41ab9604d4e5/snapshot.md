@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 h1::before {
-color: red;
+  color: red;
 }
 ```
 

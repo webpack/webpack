@@ -46,6 +46,44 @@ Document[0,445]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="0 0 348.61 100"
+>
+  <defs>
+    <linearGradient
+  id="a"
+  x1="263.36"
+  y1="14.74"
+  x2="333.47"
+  y2="84.85"
+  gradientUnits="userSpaceOnUse"
+>
+      <stop offset="0" stop-color="#45afe4"/>
+      <stop offset="1" stop-color="#364f9e"/>
+    </linearGradient>
+    <linearGradient
+  id="b"
+  x1="262.64"
+  y1="15.46"
+  x2="332.75"
+  y2="85.57"
+  xlink:href="#a"
+/>
+  </defs>
+</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
+
+```
+<svg viewBox="0 0 348.61 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><linearGradient id="a" x1="263.36" x2="333.47" y1="14.74" y2="84.85" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#45afe4"/><stop offset="1" stop-color="#364f9e"/></linearGradient><linearGradient id="b" x1="262.64" x2="332.75" y1="15.46" y2="85.57" xlink:href="#a"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 348.61 100">
   <defs>
     <linearGradient id="a" x1="263.36" y1="14.74" x2="333.47" y2="84.85" gradientUnits="userSpaceOnUse">
@@ -55,10 +93,4 @@ Document[0,445]
     <linearGradient id="b" x1="262.64" y1="15.46" x2="332.75" y2="85.57" xlink:href="#a"/>
   </defs>
 </svg>
-```
-
-## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true,"sortAttributes":true}: code
-
-```
-<svg viewBox="0 0 348.61 100" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><linearGradient id="a" x1="263.36" x2="333.47" y1="14.74" y2="84.85" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#45afe4"/><stop offset="1" stop-color="#364f9e"/></linearGradient><linearGradient id="b" x1="262.64" x2="332.75" y1="15.46" y2="85.57" xlink:href="#a"/></svg>
 ```

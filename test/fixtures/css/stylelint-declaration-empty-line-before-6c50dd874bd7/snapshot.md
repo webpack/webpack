@@ -19,7 +19,7 @@ Stylesheet[0,41]
 
 ```
 a {
-bottom: 5px;
+  bottom: 5px;
 }
 ```
 

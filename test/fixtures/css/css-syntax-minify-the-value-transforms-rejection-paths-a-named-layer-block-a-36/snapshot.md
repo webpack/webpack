@@ -24,64 +24,43 @@ ations: Declaration[373793,373805] name="left" name[373793,373797] value[373798,
 ## prints {"mode":"beautify"}: code
 
 ```
-length 496219, sha256 8977eb483dd3b613
+length 781828, sha256 7c8d8aa33f1c99dc
 @layer u {
-@layer a {
-}
-@layer a {
-.f0 {
-top: 1px;
-}
-.f1 {
-top: 2px;
-}
-.f2 {
-top: 3px;
-}
-.f3 {
-top: 4px;
-}
-.f4 {
-top: 5px;
-}
-.f5 {
-top: 6px;
-}
-.f6 {
-top: 7px;
-}
-.f7 {
-top: 8px;
-}
-.f8 {
-top: 9px;
-}
-.f9
+  @layer a {}
+  @layer a {
+    .f0 {
+      top: 1px;
+    }
+    .f1 {
+      top: 2px;
+    }
+    .f2 {
+      top: 3px;
+    }
+    .f3 {
+      top: 4px;
+    }
+    .f4 {
+      top: 5px;
+    }
+  
 …
-93px;
-}
-.g10193 {
-left: 10194px;
-}
-.g10194 {
-left: 10195px;
-}
-.g10195 {
-left: 10196px;
-}
-.g10196 {
-left: 10197px;
-}
-.g10197 {
-left: 10198px;
-}
-.g10198 {
-left: 10199px;
-}
-.g10199 {
-left: 10200px;
-}
-}
+5 {
+      left: 10196px;
+    }
+    .g10196 {
+      left: 10197px;
+    }
+    .g10197 {
+      left: 10198px;
+    }
+    .g10198 {
+      left: 10199px;
+    }
+    .g10199 {
+      left: 10200px;
+    }
+  }
 }
 ```
 

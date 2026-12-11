@@ -21,7 +21,7 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new Set([ foo(), bar() ]);
+new Set([foo(), bar()]);
 ```
 
 ## prints {"mode":"minify"}: code

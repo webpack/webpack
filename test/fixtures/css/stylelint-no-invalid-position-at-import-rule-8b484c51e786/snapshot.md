@@ -22,8 +22,7 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}@import 'foo.css';@import 'bar.css';
+a {}@import 'foo.css';@import 'bar.css';
 ```
 
 ## prints {"mode":"minify"}: code

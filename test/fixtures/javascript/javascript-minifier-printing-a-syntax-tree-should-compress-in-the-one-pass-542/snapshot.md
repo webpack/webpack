@@ -40,9 +40,9 @@ Program[0,57] sourceType="module"
 
 ```
 function f(p3) {
-[ , b + 1 ], g();
-({a: h()});
-[ k(), , m() ];
+  [, b + 1], g();
+  ({ a: h() });
+  [k(), , m()];
 }
 ```
 

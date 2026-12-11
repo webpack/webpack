@@ -122,27 +122,27 @@ Program[0,311] sourceType="module"
 
 ```
 function C() {
-this.v = 1;
+  this.v = 1;
 }
 function x() {
-console.log("x");
-return C;
+  console.log("x");
+  return C;
 }
 function* y() {
-var t = yield x();
-return new t;
+  var t = yield x();
+  return new t;
 }
 function g() {
-var t = x();
-return new t(1).v;
+  var t = x();
+  return new t(1).v;
 }
 function h() {
-var t = x();
-return new t.prototype.constructor;
+  var t = x();
+  return new t.prototype.constructor;
 }
 function k() {
-var t = C;
-return new C(x(), t);
+  var t = C;
+  return new C(x(), t);
 }
 var it = y();
 it.next();

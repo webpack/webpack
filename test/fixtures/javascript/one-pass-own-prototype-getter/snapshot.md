@@ -79,9 +79,16 @@ Program[0,326] sourceType="module"
 ```
 var hits = 0;
 var proto = Function.prototype;
-Object.defineProperty(proto, "prototype", {configurable: true, get: function() {
-hits++;
-}});
+Object.defineProperty(
+  proto,
+  "prototype",
+  {
+    configurable: true,
+    get: function() {
+      hits++;
+    }
+  }
+);
 (function() {}).prototype;
 (function*() {}).prototype;
 (class {}).prototype;

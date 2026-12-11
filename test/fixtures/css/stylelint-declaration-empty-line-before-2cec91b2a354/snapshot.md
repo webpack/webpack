@@ -23,8 +23,8 @@ alue=15 integer name[13,15] value[11,13]
 
 ```
 a {
-top: 15px;
-bottom: 5px;
+  top: 15px;
+  bottom: 5px;
 }
 ```
 

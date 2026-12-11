@@ -50,12 +50,12 @@ Program[0,117] sourceType="module"
 
 ```
 function m() {
-g();
-return t();
+  g();
+  return t();
 }
 function n() {
-h();
-return t();
+  h();
+  return t();
 }
 while (m() && t()) x();
 if (n() || t()) y();

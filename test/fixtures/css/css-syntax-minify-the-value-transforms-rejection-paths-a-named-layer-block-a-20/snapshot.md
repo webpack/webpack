@@ -36,19 +36,19 @@ Stylesheet[0,83]
 
 ```
 @media all {
-@layer x {
-a {
-color: red;
-}
-}
-.b {
-content: "'\"@layer x{";
-}
-@layer x {
-c {
-color: lime;
-}
-}
+  @layer x {
+    a {
+      color: red;
+    }
+  }
+  .b {
+    content: "'\"@layer x{";
+  }
+  @layer x {
+    c {
+      color: lime;
+    }
+  }
 }
 ```
 

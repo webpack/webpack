@@ -22,9 +22,8 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-:lang(var(--test)) {
-} {
-color: red;
+:lang(var(--test)) {} {
+  color: red;
 }
 ```
 

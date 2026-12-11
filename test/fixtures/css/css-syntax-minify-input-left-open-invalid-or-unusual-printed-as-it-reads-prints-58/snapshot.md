@@ -22,7 +22,7 @@ error[7,7]:eof-in-qualified-rule
 
 ```
 a {
-b(:1});
+  b(:1});
 }
 ```
 

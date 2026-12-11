@@ -21,7 +21,7 @@ Program[0,15] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ , a, , b ];
+x = [, a, , b];
 ```
 
 ## prints {"mode":"minify"}: code

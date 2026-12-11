@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
-overflow-wrap: anywhere;
-word-wrap: break-word;
+  overflow-wrap: anywhere;
+  word-wrap: break-word;
 }
 ```
 

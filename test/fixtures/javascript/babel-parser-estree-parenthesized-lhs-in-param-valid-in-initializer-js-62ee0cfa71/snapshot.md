@@ -59,9 +59,9 @@ Program[0,117] sourceType="module"
 
 ```
 (x = (a = 1)) => {};
-({x = ({y: a} = 1)}) => {};
-({[a = 1]: x}) => {};
-function f({x = ({y: a} = 1)}) {}
+({ x = ({ y: a } = 1) }) => {};
+({ [a = 1]: x }) => {};
+function f({ x = ({ y: a } = 1) }) {}
 ```
 
 ## prints {"mode":"minify"}: code

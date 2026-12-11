@@ -34,11 +34,11 @@ Stylesheet[0,76]
 
 ```
 @container card (width>=400px) {
-.a {
-grid-area: 1/1;
-color: red;
-grid-row-start: 2;
-}
+  .a {
+    grid-area: 1/1;
+    color: red;
+    grid-row-start: 2;
+  }
 }
 ```
 

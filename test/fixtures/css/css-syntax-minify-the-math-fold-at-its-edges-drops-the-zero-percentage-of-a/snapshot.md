@@ -38,7 +38,7 @@ Stylesheet[0,64]
 
 ```
 a {
---x: translate(calc(0% - -5px),calc(0% - +5px),calc(0% - 5px));
+  --x: translate(calc(0% - -5px),calc(0% - +5px),calc(0% - 5px));
 }
 ```
 

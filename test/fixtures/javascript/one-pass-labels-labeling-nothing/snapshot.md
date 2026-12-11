@@ -122,36 +122,36 @@ Program[0,682] sourceType="module"
 
 ```
 function nested(list) {
-outer: inner: break outer;
-first: {
-second: {
-list.push("block");
-break first;
-}
-}
-return list;
+  outer: inner: break outer;
+  first: {
+    second: {
+      list.push("block");
+      break first;
+    }
+  }
+  return list;
 }
 function body(list) {
-let count = 0;
-while (count++ < 2) step: {
-break step;
-}
-for (const item of list) skip: {
-break skip;
-}
-return count;
+  let count = 0;
+  while (count++ < 2) step: {
+    break step;
+  }
+  for (const item of list) skip: {
+    break skip;
+  }
+  return count;
 }
 function kept(list) {
-outer: {
-inner: {
-if (list.length) break outer;
-list.push("inner");
+  outer: {
+    inner: {
+      if (list.length) break outer;
+      list.push("inner");
+    }
+    console.log(list.length);
+  }
+  return list;
 }
-console.log(list.length);
-}
-return list;
-}
-console.log(nested([]), body([ 1, 2 ]), kept([]), kept([ 0 ]));
+console.log(nested([]), body([1, 2]), kept([]), kept([0]));
 ```
 
 ## prints {"mode":"minify"}: code

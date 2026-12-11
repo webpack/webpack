@@ -33,13 +33,13 @@ warning[10,11]:missing-qualified-rule-block warning[53,54]:missing-qualified-rul
 
 ```
 .a {
-*zoom:1;
-_display: inline;
--webkit-box: 2;
---v: 3;
--1x:4;
-\61: 5;
--\62: 6;
+  *zoom:1;
+  _display: inline;
+  -webkit-box: 2;
+  --v: 3;
+  -1x:4;
+  \61: 5;
+  -\62: 6;
 }
 ```
 

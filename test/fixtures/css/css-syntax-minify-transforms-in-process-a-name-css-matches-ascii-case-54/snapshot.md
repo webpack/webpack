@@ -21,8 +21,8 @@ Stylesheet[0,30]
 
 ```
 a {
-color: VAR(--x);
-display: GRID;
+  color: VAR(--x);
+  display: GRID;
 }
 ```
 

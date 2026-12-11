@@ -23,9 +23,9 @@ Stylesheet[0,33]
 
 ```
 .p {
-.a {
-transform: translate(1rem);
-}
+  .a {
+    transform: translate(1rem);
+  }
 }
 ```
 

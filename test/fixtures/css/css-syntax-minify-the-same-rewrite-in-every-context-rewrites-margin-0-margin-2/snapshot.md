@@ -30,11 +30,11 @@ Stylesheet[0,75]
 
 ```
 @media (width>=600px) {
-.a {
-margin: 0;
-margin-inline-start: 2px;
-margin-left: 3px;
-}
+  .a {
+    margin: 0;
+    margin-inline-start: 2px;
+    margin-left: 3px;
+  }
 }
 ```
 

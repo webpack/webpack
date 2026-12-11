@@ -35,15 +35,15 @@ Stylesheet[0,87]
 
 ```
 @-moz-document url-prefix() {
-.a {
-top: 0;
-}
+  .a {
+    top: 0;
+  }
 }.b {
-top: 1px;
+  top: 1px;
 }@-moz-document url-prefix() {
-.a {
-top: 0;
-}
+  .a {
+    top: 0;
+  }
 }
 ```
 

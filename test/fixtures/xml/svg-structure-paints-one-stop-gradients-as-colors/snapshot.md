@@ -281,7 +281,11 @@ Document[0,3437]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 100 100">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+  viewBox="0 0 100 100"
+>
 	<defs>
 		<linearGradient id="fill"><stop offset="0" stop-color="#ff0000"/></linearGradient>
 		<linearGradient id="styled"><stop style="stop-color:#00ff00;stop-opacity:1"/></linearGradient>

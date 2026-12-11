@@ -30,9 +30,9 @@ Stylesheet[0,56]
 
 ```
 @scope (.card) {
-.a {
-transform: translateZ(calc(0% + 1px));
-}
+  .a {
+    transform: translateZ(calc(0% + 1px));
+  }
 }
 ```
 

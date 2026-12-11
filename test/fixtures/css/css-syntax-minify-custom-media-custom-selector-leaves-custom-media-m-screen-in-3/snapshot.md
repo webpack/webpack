@@ -32,9 +32,9 @@ Stylesheet[0,62]
 
 ```
 @custom-media --m screen;@media (hover) or (--m) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

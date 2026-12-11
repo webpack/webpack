@@ -33,9 +33,9 @@ Stylesheet[0,68]
 
 ```
 @custom-media --m screen;@media ((--nope) and (hover)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

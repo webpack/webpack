@@ -23,8 +23,8 @@ Stylesheet[0,54]
 
 ```
 .class {
-color: red;
-background: url('image.png');
+  color: red;
+  background: url('image.png');
 }
 ```
 

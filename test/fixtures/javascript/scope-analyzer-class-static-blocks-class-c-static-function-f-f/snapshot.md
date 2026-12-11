@@ -24,10 +24,10 @@ Program[0,42] sourceType="module"
 
 ```
 class C {
-static {
-function f() {}
-f();
-}
+  static {
+    function f() {}
+    f();
+  }
 }
 ```
 

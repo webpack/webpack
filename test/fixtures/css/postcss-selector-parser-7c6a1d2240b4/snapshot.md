@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 .\1D306  {
-color: red;
+  color: red;
 }
 ```
 

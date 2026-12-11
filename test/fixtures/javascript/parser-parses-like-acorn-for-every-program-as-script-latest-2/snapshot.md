@@ -25,7 +25,7 @@ Program[0,36] sourceType="module"
 
 ```
 if (a) b; else if (c) d; else {
-e;
+  e;
 }
 ```
 

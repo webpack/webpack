@@ -28,8 +28,8 @@ Stylesheet[0,54]
 
 ```
 a {
-border-radius: 4px 4px 0;
-border-bottom: 1px solid red;
+  border-radius: 4px 4px 0;
+  border-bottom: 1px solid red;
 }
 ```
 

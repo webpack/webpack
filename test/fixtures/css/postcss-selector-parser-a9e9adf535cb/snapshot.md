@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 f\oo|h1.foo {
-color: red;
+  color: red;
 }
 ```
 

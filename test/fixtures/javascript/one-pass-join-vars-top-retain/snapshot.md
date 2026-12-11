@@ -59,8 +59,8 @@ console.log("slot", slot);
 var count = 0;
 count = 1;
 for (count = 2; ;) {
-console.log("loop", count);
-break;
+  console.log("loop", count);
+  break;
 }
 ```
 

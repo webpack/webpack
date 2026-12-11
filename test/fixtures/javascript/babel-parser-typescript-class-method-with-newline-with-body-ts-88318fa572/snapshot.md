@@ -21,7 +21,7 @@ Program[0,32] sourceType="module"
 
 ```
 class C {
-m() {}
+  m() {}
 }
 ```
 

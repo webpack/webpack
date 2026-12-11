@@ -102,31 +102,31 @@ Stylesheet[231,1146]
 
 ```
 /*! kept: chrome 60 reads no `lab()`, so the hex is the only color it gets */.t01 {
-color: #c65d06;
-color: lab(50% 100 -100);
+  color: #c65d06;
+  color: lab(50% 100 -100);
 }/*! ...nor `oklch()` */.t02 {
-color: #7d2181;
-color: oklch(90% .3 140);
+  color: #7d2181;
+  color: oklch(90% .3 140);
 }/*! ...nor `lch()` */.t03 {
-color: red;
-color: lch(50% 130 20);
+  color: red;
+  color: lch(50% 130 20);
 }/*! ...and an `!important` later one it cannot read is still unreadable */.t04 {
-color: red;
-color: oklch(90% .3 140) !important;
+  color: red;
+  color: oklch(90% .3 140) !important;
 }/*! ...nor `light-dark()`, whose arguments this can name either way */.t04a {
-color: red;
-color: light-dark(#fff, #000);
+  color: red;
+  color: light-dark(#fff, #000);
 }/*! a keyword every selected engine does read is dropped here as well, the
    question being the target rather than the age of the spelling */.t05 {
-display: block;
-display: flex;
+  display: block;
+  display: flex;
 }/*! ...where one of them does not, the fallback stands (and the spelling it
    reads is written beside it) */.t06 {
-overflow: hidden;
-overflow: clip;
+  overflow: hidden;
+  overflow: clip;
 }/*! ...same */.t07 {
-width: auto;
-width: fit-content;
+  width: auto;
+  width: fit-content;
 }
 ```
 

@@ -29,7 +29,7 @@ Program[0,36] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ x < 1 !== y > 2 ];
+  return [x < 1 !== y > 2];
 }
 ```
 

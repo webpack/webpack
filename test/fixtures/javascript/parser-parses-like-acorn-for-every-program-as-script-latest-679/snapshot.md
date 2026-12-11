@@ -21,10 +21,10 @@ Program[0,29] sourceType="module"
 
 ```
 function f() {
-return;
-{
-a;
-}
+  return;
+  {
+    a;
+  }
 }
 ```
 

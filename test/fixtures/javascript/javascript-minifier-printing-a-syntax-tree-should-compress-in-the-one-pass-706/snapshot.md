@@ -21,7 +21,7 @@ Program[0,44] sourceType="module"
 
 ```
 function f() {
-return /(?<a>x)|(?<a>y)/.source;
+  return /(?<a>x)|(?<a>y)/.source;
 }
 ```
 

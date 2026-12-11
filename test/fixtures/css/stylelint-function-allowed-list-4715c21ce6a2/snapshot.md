@@ -25,8 +25,8 @@ Stylesheet[0,41]
 
 ```
 a {
---foo: 10px;
---foo: min(50%, 10px);
+  --foo: 10px;
+  --foo: min(50%, 10px);
 }
 ```
 

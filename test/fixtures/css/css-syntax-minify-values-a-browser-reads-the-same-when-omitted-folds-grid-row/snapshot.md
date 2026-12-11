@@ -20,8 +20,8 @@ Stylesheet[0,33]
 
 ```
 a {
-grid-row: inherit;
-grid-column: 1;
+  grid-row: inherit;
+  grid-column: 1;
 }
 ```
 

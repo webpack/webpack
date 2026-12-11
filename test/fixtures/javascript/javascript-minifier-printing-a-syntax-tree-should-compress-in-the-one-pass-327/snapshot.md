@@ -37,10 +37,10 @@ Program[0,62] sourceType="module"
 
 ```
 function f() {
-function g(a, {b}) {
-return a;
-}
-return [ g(1, 2), g(3, 4) ];
+  function g(a, { b }) {
+    return a;
+  }
+  return [g(1, 2), g(3, 4)];
 }
 ```
 

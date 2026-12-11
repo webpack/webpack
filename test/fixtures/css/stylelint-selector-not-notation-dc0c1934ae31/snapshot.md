@@ -24,6 +24,5 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(a).foo:not(:empty) {
-}
+:not(a).foo:not(:empty) {}
 ```

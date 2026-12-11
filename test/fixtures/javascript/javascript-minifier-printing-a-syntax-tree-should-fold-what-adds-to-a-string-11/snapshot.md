@@ -36,11 +36,11 @@ Program[0,63] sourceType="module"
 
 ```
 function f() {
-var value = "abc";
-g();
-function g() {
-a = value + " y";
-}
+  var value = "abc";
+  g();
+  function g() {
+    a = value + " y";
+  }
 }
 f();
 ```

@@ -200,10 +200,10 @@ v = void 0 == foo;
 v = !0 == y;
 v = false != y;
 function* g() {
-yield void 0;
-yield* void 0;
-x = yield undefined;
-yield void f();
+  yield void 0;
+  yield* void 0;
+  x = yield undefined;
+  yield void f();
 }
 ```
 

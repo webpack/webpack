@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-border-bottom-width: 6rem;
+  border-bottom-width: 6rem;
 }
 ```
 

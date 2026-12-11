@@ -21,8 +21,7 @@ Stylesheet[0,29]
 
 ```
 @keyframes fade-in {
-to {
-}
+  to {}
 }
 ```
 

@@ -27,7 +27,7 @@ Stylesheet[0,31]
 
 ```
 [#{$attr}=#{$value}] {
-color: red;
+  color: red;
 }
 ```
 

@@ -24,9 +24,9 @@ Stylesheet[0,52]
 
 ```
 @-moz-document url-prefix() {
-.foo {
-colr: blue;
-}
+  .foo {
+    colr: blue;
+  }
 }
 ```
 

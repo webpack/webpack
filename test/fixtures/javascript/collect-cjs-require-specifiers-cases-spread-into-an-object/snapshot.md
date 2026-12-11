@@ -23,7 +23,7 @@ Program[0,39] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-module.exports = {...require("./a")};
+module.exports = { ...require("./a") };
 ```
 
 ## prints {"mode":"minify"}: code

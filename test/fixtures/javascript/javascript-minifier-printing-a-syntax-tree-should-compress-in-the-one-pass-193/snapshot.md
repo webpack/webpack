@@ -25,7 +25,7 @@ Program[0,27] sourceType="module"
 
 ```
 function f() {
-if (1 || x()) g();
+  if (1 || x()) g();
 }
 ```
 

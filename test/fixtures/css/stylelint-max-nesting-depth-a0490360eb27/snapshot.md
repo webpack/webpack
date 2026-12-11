@@ -23,9 +23,9 @@ Stylesheet[0,24]
 
 ```
 a {
-@nest b {
-top: 0;
-}
+  @nest b {
+    top: 0;
+  }
 }
 ```
 

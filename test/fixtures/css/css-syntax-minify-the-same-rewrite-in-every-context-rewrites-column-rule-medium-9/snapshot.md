@@ -22,9 +22,9 @@ Stylesheet[0,33]
 
 ```
 @layer base {
-.a {
-column-rule: none;
-}
+  .a {
+    column-rule: none;
+  }
 }
 ```
 

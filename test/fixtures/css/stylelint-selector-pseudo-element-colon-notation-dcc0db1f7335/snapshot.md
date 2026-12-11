@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 a:first-line {
-color: pink;
+  color: pink;
 }
 ```
 

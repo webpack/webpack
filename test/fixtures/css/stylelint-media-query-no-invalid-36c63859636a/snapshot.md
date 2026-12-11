@@ -29,6 +29,5 @@ Stylesheet[0,63]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width: theme(screens.md) and fooFunction(300px)) {
-}
+@media (min-width: theme(screens.md) and fooFunction(300px)) {}
 ```

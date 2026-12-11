@@ -23,10 +23,10 @@ Program[0,42] sourceType="module"
 
 ```
 function f() {
-switch (g()) {
-case 2:
-debugger;
-}
+  switch (g()) {
+    case 2:
+    debugger;
+  }
 }
 ```
 

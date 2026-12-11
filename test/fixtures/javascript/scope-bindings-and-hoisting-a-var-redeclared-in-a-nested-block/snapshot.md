@@ -24,7 +24,7 @@ Program[0,20] sourceType="module"
 ```
 var a;
 {
-var a;
+  var a;
 }
 a;
 ```

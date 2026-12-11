@@ -46,14 +46,14 @@ Program[0,98] sourceType="module"
 
 ```
 function c() {
-return 1;
+  return 1;
 }
 function p() {
-console.log(c());
+  console.log(c());
 }
 p();
 function u() {
-return 2;
+  return 2;
 }
 console.log(u(), u());
 ```

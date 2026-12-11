@@ -90,9 +90,11 @@ Program[0,276] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-new Promise(function() {
-g();
-});
+new Promise(
+  function() {
+    g();
+  }
+);
 new Proxy(1, {});
 new WeakRef(1);
 new Iterator;
@@ -102,8 +104,8 @@ decodeURI("%");
 new parseInt;
 Int8Array(1);
 Uint8Array(1);
-new Int8Array([ 1, 2 ]);
-new Int8Array([ 1n ]);
+new Int8Array([1, 2]);
+new Int8Array([1n]);
 new ArrayBuffer(8);
 new TypeError;
 Error("a");

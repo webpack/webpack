@@ -22,9 +22,9 @@ Stylesheet[0,79]
 
 ```
 a {
-grid-template-areas: inherit;
-grid-template-rows: 1fr;
-grid-template-columns: 1fr;
+  grid-template-areas: inherit;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
 }
 ```
 

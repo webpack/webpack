@@ -30,9 +30,9 @@ Program[0,54] sourceType="module"
 
 ```
 function m() {
-f();
-var greeting = "hello";
-g(greeting + "!");
+  f();
+  var greeting = "hello";
+  g(greeting + "!");
 }
 ```
 

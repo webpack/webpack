@@ -26,9 +26,9 @@ Stylesheet[0,56]
 
 ```
 html {
-color-scheme: var(--x);
+  color-scheme: var(--x);
 }a {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 

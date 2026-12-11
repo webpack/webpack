@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 root {
---margin: 10pix;
+  --margin: 10pix;
 }
 ```
 

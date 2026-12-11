@@ -29,9 +29,9 @@ Stylesheet[0,31]
 
 ```
 @supports ((a:b) and c) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

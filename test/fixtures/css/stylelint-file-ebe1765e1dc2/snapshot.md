@@ -19,7 +19,5 @@ Stylesheet[35,131]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}a {
-}
+a {}a {}
 ```

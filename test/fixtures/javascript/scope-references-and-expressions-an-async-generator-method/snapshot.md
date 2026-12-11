@@ -27,10 +27,12 @@ Program[0,47] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const o = {async* m() {
-await a;
-yield b;
-}};
+const o = {
+  async* m() {
+    await a;
+    yield b;
+  }
+};
 ```
 
 ## prints {"mode":"minify"}: code

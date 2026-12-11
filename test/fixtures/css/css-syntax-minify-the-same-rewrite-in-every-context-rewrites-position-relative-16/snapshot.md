@@ -29,12 +29,12 @@ Stylesheet[0,73]
 
 ```
 .p {
-&:hover {
-position: relative;
-display: block;
-cursor: pointer;
-line-height: 0;
-}
+  &:hover {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    line-height: 0;
+  }
 }
 ```
 

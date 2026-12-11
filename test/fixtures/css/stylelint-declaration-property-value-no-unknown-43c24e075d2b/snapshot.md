@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-word-break: auto-phrase;
+  word-break: auto-phrase;
 }
 ```
 

@@ -27,7 +27,7 @@ Program[0,35] sourceType="module"
 
 ```
 a ? b ? x : c => {
-let x;
+  let x;
 } : e;
 ```
 

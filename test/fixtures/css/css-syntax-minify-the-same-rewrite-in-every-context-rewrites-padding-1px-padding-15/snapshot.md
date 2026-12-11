@@ -23,9 +23,9 @@ Stylesheet[0,40]
 
 ```
 .p {
-.a {
-padding: env(safe-area-inset-top);
-}
+  .a {
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

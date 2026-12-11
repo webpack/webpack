@@ -21,6 +21,5 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (overflow-inline: scroll) {
-}
+@media (overflow-inline: scroll) {}
 ```

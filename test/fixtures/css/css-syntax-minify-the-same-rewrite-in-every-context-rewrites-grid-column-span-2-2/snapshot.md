@@ -32,10 +32,10 @@ Stylesheet[0,67]
 
 ```
 @media (width>=600px) {
-.a {
-grid-column: span 2/3;
-grid-column-start: 1;
-}
+  .a {
+    grid-column: span 2/3;
+    grid-column-start: 1;
+  }
 }
 ```
 

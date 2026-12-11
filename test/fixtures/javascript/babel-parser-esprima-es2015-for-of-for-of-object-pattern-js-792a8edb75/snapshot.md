@@ -23,7 +23,7 @@ Program[0,19] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for ({x, y} of z) ;
+for ({ x, y } of z) ;
 ```
 
 ## prints {"mode":"minify"}: code

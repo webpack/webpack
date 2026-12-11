@@ -35,13 +35,12 @@ Stylesheet[0,70]
 
 ```
 .foo {
-color: red;
+  color: red;
 }div {
-color: red;
+  color: red;
 }.class {
-color: red;
-}.test {
-}
+  color: red;
+}.test {}
 ```
 
 ## prints {"mode":"minify"}: code

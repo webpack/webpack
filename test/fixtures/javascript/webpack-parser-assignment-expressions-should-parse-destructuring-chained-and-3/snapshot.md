@@ -22,7 +22,7 @@ Program[0,35] sourceType="module"
 
 ```
 function* g() {
-const x = yield 1;
+  const x = yield 1;
 }
 ```
 

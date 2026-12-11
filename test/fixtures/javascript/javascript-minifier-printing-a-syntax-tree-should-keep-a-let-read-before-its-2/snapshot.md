@@ -33,9 +33,9 @@ Program[0,67] sourceType="module"
 
 ```
 function f() {
-let later = 1;
-g(() => later);
-return later;
+  let later = 1;
+  g(() => later);
+  return later;
 }
 it(f());
 ```

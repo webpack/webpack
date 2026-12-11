@@ -98,25 +98,25 @@ Program[0,216] sourceType="module"
 
 ```
 try {
-new true;
+  new true;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 try {
-new false;
+  new false;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
-console.log(false.a, true.a, false ** 2, [ false ][0]);
+console.log(false.a, true.a, false ** 2, [false][0]);
 try {
-false();
+  false();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 try {
-false`t`;
+  false`t`;
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 

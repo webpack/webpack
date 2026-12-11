@@ -22,7 +22,7 @@ Program[0,49] sourceType="module"
 
 ```
 async function f() {
-await using 𠮷 = foo();
+  await using 𠮷 = foo();
 }
 ```
 

@@ -248,50 +248,50 @@ Stylesheet[297,2161]
 
 ```
 /*! colormin: a substitution names no color to shorten */h1 {
-color: var(--white);
+  color: var(--white);
 }/*! colormin: a custom property's channels are not a color function */:root {
---some-color: 200 255 0;
+  --some-color: 200 255 0;
 }/*! colormin: a color function in a custom property (cssnano rewrites, we ask) */a {
---foo: rgb(0 0 0);
+  --foo: rgb(0 0 0);
 }/*! colormin: an alpha carried by a substitution keeps the function */div {
-background-color: rgba(51,153,255,var(--tw-bg-opacity));
+  background-color: rgba(51,153,255,var(--tw-bg-opacity));
 }/*! whitespace: a nested parenthesis inside calc() */.w1 {
-width: calc(10px - (100px / var(--test)));
+  width: calc(10px - (100px / var(--test)));
 }/*! whitespace: an upper-case CALC( is still calc() */.w2 {
-width: CALC(10px - (100px / var(--test)));
+  width: CALC(10px - (100px / var(--test)));
 }/*! whitespace: a foldable sum in a fallback */.w3 {
-width: var(--foo, calc(10px + 10px));
+  width: var(--foo, calc(10px + 10px));
 }/*! whitespace: a product of two lengths is no length, so it stays */.w4 {
-width: var(--foo, calc(10px * 10px));
+  width: var(--foo, calc(10px * 10px));
 }/*! whitespace: an empty value, spaced and bare */.w5 {
---prop: ;
+  --prop: ;
 }.w6 {
---prop: ;
+  --prop: ;
 }/*! whitespace: an empty fallback nested in another */.w7 {
-background: var(--my-var, var(--my-background, pink,));
+  background: var(--my-var, var(--my-background, pink,));
 }/*! whitespace: two empty fallbacks multiplied */.w8 {
-height: calc(var(--text-xxxl,) * var(--text-scale-ratio-up,));
+  height: calc(var(--text-xxxl,) * var(--text-scale-ratio-up,));
 }/*! whitespace: an empty fallback after a length */.w9 {
-border-radius: 10px var(--foobar,);
+  border-radius: 10px var(--foobar,);
 }/*! whitespace: a var() whose name is not a custom property */.w10 {
-border-radius: var(border-rad,);
+  border-radius: var(border-rad,);
 }/*! whitespace: a lone token keeps neither surrounding space */:root {
---foo: bar;
+  --foo: bar;
 }/*! whitespace: an escaped tab ends the value it is written in */.w11 {
---x: 1;
---y: red\	;
+  --x: 1;
+  --y: red\	;
 }/*! params: a custom property in a @supports condition */@supports (--foo: green) {
-.p1 {
-color: red;
-}
+  .p1 {
+    color: red;
+  }
 }/*! params: an empty value in one */@supports (--foo:  ) {
-.p2 {
-background: green;
-}
+  .p2 {
+    background: green;
+  }
 }/*! params: two of them across `or` */@supports ((--foo:  ) or (--bar: green )) {
-.p3 {
-background: green;
-}
+  .p3 {
+    background: green;
+  }
 }
 ```
 

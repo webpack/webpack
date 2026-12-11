@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 #ident {
-color: red;
+  color: red;
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,37]
 
 ```
 a {
-b: linear-gradient(#AABBCC,#FF0000);
+  b: linear-gradient(#AABBCC,#FF0000);
 }
 ```
 

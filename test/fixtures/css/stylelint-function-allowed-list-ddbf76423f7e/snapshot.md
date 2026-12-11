@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 a {
-transform: rOtAtE(7deg);
+  transform: rOtAtE(7deg);
 }
 ```
 

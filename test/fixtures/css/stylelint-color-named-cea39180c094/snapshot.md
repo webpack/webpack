@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-not-my-property: red;
+  not-my-property: red;
 }
 ```
 

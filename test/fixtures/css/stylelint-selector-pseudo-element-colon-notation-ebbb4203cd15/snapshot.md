@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 a::after {
-color: pink;
+  color: pink;
 }
 ```
 

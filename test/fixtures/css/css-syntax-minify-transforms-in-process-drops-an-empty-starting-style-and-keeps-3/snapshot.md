@@ -20,9 +20,9 @@ Stylesheet[0,30]
 
 ```
 @starting-style {
-.a {
-opacity: 0;
-}
+  .a {
+    opacity: 0;
+  }
 }
 ```
 

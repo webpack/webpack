@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-col\6f r: red;
+  col\6f r: red;
 }
 ```
 

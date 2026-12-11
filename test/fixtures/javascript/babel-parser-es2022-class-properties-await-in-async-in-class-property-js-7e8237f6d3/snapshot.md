@@ -23,7 +23,7 @@ Program[0,42] sourceType="module"
 
 ```
 class C {
-p=async () => await +42;
+  p=async () => await +42;
 }
 ```
 

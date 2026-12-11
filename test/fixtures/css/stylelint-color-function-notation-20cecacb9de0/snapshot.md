@@ -44,7 +44,7 @@ Stylesheet[0,98]
 
 ```
 a {
-background-image: linear-gradient(to right, rgb(30 75 115 / 1), hsl(255 255 255));
+  background-image: linear-gradient(to right, rgb(30 75 115 / 1), hsl(255 255 255));
 }
 ```
 

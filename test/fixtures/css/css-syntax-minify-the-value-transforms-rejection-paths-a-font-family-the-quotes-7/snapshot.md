@@ -22,7 +22,7 @@ Stylesheet[0,27]
 
 ```
 a {
-font: 12px "Foo Bar" bold;
+  font: 12px "Foo Bar" bold;
 }
 ```
 

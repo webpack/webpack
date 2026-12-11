@@ -18,7 +18,7 @@ Stylesheet[0,35]
 
 ```
 a {
-background: url(data:t,a\%20b%3c);
+  background: url(data:t,a\%20b%3c);
 }
 ```
 

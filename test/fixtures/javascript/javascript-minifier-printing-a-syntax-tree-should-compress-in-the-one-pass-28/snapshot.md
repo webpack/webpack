@@ -58,15 +58,15 @@ Program[0,182] sourceType="module"
 ```
 g(typeof a !== "undefined", "undefined" == typeof b, typeof d != "object");
 do {
-e();
+  e();
 } while (a);
 function f(e) {
-let o = new Set(e);
-return o;
+  let o = new Set(e);
+  return o;
 }
 function k() {
-let o = new X;
-return o();
+  let o = new X;
+  return o();
 }
 ```
 

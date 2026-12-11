@@ -22,7 +22,7 @@ Stylesheet[0,15]
 
 ```
 @test x y {
-p: v;
+  p: v;
 }
 ```
 

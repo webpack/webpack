@@ -24,7 +24,7 @@ Stylesheet[0,29]
 
 ```
 h1:not(h2:not(h3)) {
-color: red;
+  color: red;
 }
 ```
 

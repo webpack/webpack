@@ -24,10 +24,10 @@ Stylesheet[0,98]
 
 ```
 a {
-border-top-style: solid;
-border-right-style: none;
-border-bottom-style: solid;
-border-left-style: none;
+  border-top-style: solid;
+  border-right-style: none;
+  border-bottom-style: solid;
+  border-left-style: none;
 }
 ```
 

@@ -22,9 +22,9 @@ Stylesheet[0,27]
 
 ```
 @scope (div/**/span) {
-a {
-c: 1;
-}
+  a {
+    c: 1;
+  }
 }
 ```
 

@@ -21,6 +21,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (height: 50rem) {
-}
+@media (height: 50rem) {}
 ```

@@ -51,22 +51,22 @@ Stylesheet[0,144]
 
 ```
 a {
-color: red;
-& {
-color: blue;
-}
-b {
-color: gray;
-& {
-color: white;
-}
-&:hover {
-color: orange;
-}
-&, &:hover {
-color: purple;
-}
-}
+  color: red;
+  & {
+    color: blue;
+  }
+  b {
+    color: gray;
+    & {
+      color: white;
+    }
+    &:hover {
+      color: orange;
+    }
+    &, &:hover {
+      color: purple;
+    }
+  }
 }
 ```
 

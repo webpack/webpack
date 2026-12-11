@@ -24,9 +24,9 @@ Stylesheet[0,41]
 
 ```
 @supports (flex:1) {
-selector {
-color: green;
-}
+  selector {
+    color: green;
+  }
 }
 ```
 

@@ -37,9 +37,9 @@ Stylesheet[0,70]
 
 ```
 @scope (.card) {
-.a {
-transform: translate(calc(0% + 1px),calc(0% - 2vw));
-}
+  .a {
+    transform: translate(calc(0% + 1px),calc(0% - 2vw));
+  }
 }
 ```
 

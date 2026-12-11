@@ -30,13 +30,13 @@ Stylesheet[0,28]
 
 ```
 a {
-top: 0;
+  top: 0;
 }i {
-q: 1;
+  q: 1;
 }b {
-top: 0;
+  top: 0;
 }i {
-q: 1;
+  q: 1;
 }
 ```
 

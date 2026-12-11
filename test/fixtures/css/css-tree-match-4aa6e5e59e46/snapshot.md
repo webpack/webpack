@@ -22,7 +22,7 @@ Stylesheet[0,17]
 
 ```
 a {
-p: progid : foo;
+  p: progid : foo;
 }
 ```
 

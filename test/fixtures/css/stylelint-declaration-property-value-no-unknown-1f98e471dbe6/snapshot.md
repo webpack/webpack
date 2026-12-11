@@ -32,11 +32,11 @@ Stylesheet[0,103]
 
 ```
 @property --foo {
-syntax: "<length>";
+  syntax: "<length>";
 }@property --bar {
-syntax: "<color>";
+  syntax: "<color>";
 }a {
---bar: var(--foo);
+  --bar: var(--foo);
 }
 ```
 

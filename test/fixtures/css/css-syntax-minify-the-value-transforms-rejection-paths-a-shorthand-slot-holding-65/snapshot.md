@@ -18,7 +18,7 @@ Stylesheet[0,23]
 
 ```
 a {
-text-decoration: none;
+  text-decoration: none;
 }
 ```
 

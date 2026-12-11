@@ -28,7 +28,7 @@ Stylesheet[0,33]
 
 ```
 a {
-p: var(--name,{foo:bar;baz:{}});
+  p: var(--name,{foo:bar;baz:{}});
 }
 ```
 

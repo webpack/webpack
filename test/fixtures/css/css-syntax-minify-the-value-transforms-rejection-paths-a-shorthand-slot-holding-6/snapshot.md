@@ -24,7 +24,7 @@ Stylesheet[0,36]
 
 ```
 a {
-background: none red repeat scroll;
+  background: none red repeat scroll;
 }
 ```
 

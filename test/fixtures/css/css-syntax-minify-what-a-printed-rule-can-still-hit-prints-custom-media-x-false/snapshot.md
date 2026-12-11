@@ -26,9 +26,9 @@ Stylesheet[0,43]
 
 ```
 @custom-media --x false;@media (--x) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

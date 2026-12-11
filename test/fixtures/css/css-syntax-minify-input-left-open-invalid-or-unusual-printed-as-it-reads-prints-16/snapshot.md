@@ -31,16 +31,15 @@ Stylesheet[0,36]
 
 ```
 @layer x {
-.p {
-a {
-b: c;
-}
-@layer l {
-}
-a {
-b: c;
-}
-}
+  .p {
+    a {
+      b: c;
+    }
+    @layer l {}
+    a {
+      b: c;
+    }
+  }
 }
 ```
 

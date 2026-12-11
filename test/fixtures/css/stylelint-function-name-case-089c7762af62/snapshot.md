@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: get_default_color();
+  color: get_default_color();
 }
 ```
 

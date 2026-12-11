@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-appearance: base-select;
+  appearance: base-select;
 }
 ```
 

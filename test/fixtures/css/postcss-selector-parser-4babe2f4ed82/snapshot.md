@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 #\<p\> {
-color: red;
+  color: red;
 }
 ```
 

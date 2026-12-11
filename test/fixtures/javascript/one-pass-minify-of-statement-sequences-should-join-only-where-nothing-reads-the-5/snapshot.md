@@ -30,12 +30,12 @@ Program[0,62] sourceType="module"
 
 ```
 function f() {
-switch (1) {
-case 1:
-"use " + "strict";
-g();
-}
-return this;
+  switch (1) {
+    case 1:
+    "use " + "strict";
+    g();
+  }
+  return this;
 }
 ```
 

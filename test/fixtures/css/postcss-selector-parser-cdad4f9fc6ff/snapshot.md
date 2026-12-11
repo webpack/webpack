@@ -22,7 +22,7 @@ Stylesheet[0,33]
 
 ```
 button:not([disabled]) {
-color: red;
+  color: red;
 }
 ```
 

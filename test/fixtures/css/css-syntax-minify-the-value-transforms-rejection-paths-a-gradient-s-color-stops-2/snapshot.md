@@ -23,7 +23,7 @@ Stylesheet[0,44]
 
 ```
 a {
-background: conic-gradient(red,blue 1turn);
+  background: conic-gradient(red,blue 1turn);
 }
 ```
 

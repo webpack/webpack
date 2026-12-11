@@ -25,7 +25,7 @@ Stylesheet[0,33]
 
 ```
 a {
-padding: 1px 0vmax 2px 3px;
+  padding: 1px 0vmax 2px 3px;
 }
 ```
 

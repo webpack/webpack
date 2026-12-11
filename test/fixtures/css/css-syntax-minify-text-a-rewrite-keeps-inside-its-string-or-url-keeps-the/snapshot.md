@@ -25,10 +25,10 @@ Stylesheet[0,31]
 
 ```
 .a {
-color: red;
-.b\  {
-color: blue;
-}
+  color: red;
+  .b\  {
+    color: blue;
+  }
 }
 ```
 

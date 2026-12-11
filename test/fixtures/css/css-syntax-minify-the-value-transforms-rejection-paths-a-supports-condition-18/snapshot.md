@@ -25,9 +25,9 @@ Stylesheet[0,51]
 
 ```
 @supports selector(a:NTH-CHILD(even)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

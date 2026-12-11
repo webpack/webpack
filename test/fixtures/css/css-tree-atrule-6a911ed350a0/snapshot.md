@@ -27,8 +27,7 @@ Stylesheet[0,26]
 
 ```
 @scope (a) to (b) {
-c {
-}
+  c {}
 }
 ```
 

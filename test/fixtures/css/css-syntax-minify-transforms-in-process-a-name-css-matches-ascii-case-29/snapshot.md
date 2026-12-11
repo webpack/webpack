@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
-transform: SCALEZ(2);
+  transform: SCALEZ(2);
 }
 ```
 

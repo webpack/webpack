@@ -22,7 +22,7 @@ Stylesheet[0,43]
 
 ```
 a {
-text-decoration: underline solid overline;
+  text-decoration: underline solid overline;
 }
 ```
 

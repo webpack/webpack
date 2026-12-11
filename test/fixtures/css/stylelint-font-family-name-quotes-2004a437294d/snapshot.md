@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
-font-family: 'snake_case';
+  font-family: 'snake_case';
 }
 ```
 

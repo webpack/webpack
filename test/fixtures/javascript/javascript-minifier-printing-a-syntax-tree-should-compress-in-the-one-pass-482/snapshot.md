@@ -22,8 +22,8 @@ Program[0,31] sourceType="module"
 
 ```
 for (;;) {
-if (b) continue;
-y();
+  if (b) continue;
+  y();
 }
 ```
 

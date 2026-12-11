@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 .dot {
-fill: #ff0000;
+  fill: #ff0000;
 }
 ```
 

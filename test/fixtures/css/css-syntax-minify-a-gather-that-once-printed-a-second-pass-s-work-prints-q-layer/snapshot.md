@@ -38,21 +38,20 @@ Stylesheet[0,52]
 
 ```
 .q {
-@layer x {
-}
-@layer x {
-a {
-b: c;
-}
-}
-t {
-u: v;
-}
-@layer x {
-e {
-b: c;
-}
-}
+  @layer x {}
+  @layer x {
+    a {
+      b: c;
+    }
+  }
+  t {
+    u: v;
+  }
+  @layer x {
+    e {
+      b: c;
+    }
+  }
 }
 ```
 

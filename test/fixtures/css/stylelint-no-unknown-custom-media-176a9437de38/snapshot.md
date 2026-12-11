@@ -24,6 +24,5 @@ error[18,18]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (--bar) {
-}
+@media (--bar) {}
 ```

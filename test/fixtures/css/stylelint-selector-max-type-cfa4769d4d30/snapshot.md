@@ -30,6 +30,5 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo + .baz, .bar + baz {
-}
+.foo + .baz, .bar + baz {}
 ```

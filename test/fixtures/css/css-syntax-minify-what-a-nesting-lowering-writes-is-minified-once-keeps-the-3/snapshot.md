@@ -37,14 +37,14 @@ Stylesheet[0,47]
 
 ```
 a {
-d: e;
-.b {
-x: y;
-}
+  d: e;
+  .b {
+    x: y;
+  }
 }@namespace url(x);a {
-d: e;
+  d: e;
 }a .b {
-x: y;
+  x: y;
 }
 ```
 

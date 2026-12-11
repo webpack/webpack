@@ -69,42 +69,42 @@ Stylesheet[0,109]
 
 ```
 .p {
-a {
-b: c;
-}
-a {
-width: .5px;
-}
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
+  a {
+    width: .5px;
+  }
+  a {
+    b: c;
+  }
 }.q {
-x {
-y: z;
-}
-a {
-b: c;
-}
-a {
-width: .5px;
-}
-a {
-b: c;
-}
+  x {
+    y: z;
+  }
+  a {
+    b: c;
+  }
+  a {
+    width: .5px;
+  }
+  a {
+    b: c;
+  }
 }.r {
-@media x {
-a {
-b: c;
-}
-}
-a {
-d: e;
-}
-@media x {
-a {
-b: c;
-}
-}
+  @media x {
+    a {
+      b: c;
+    }
+  }
+  a {
+    d: e;
+  }
+  @media x {
+    a {
+      b: c;
+    }
+  }
 }
 ```
 

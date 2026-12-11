@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 a {
-transition: opacity 0s;
+  transition: opacity 0s;
 }
 ```
 

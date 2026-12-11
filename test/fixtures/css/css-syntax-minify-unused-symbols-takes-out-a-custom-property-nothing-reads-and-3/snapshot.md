@@ -21,8 +21,8 @@ Stylesheet[0,29]
 
 ```
 :root {
---a\:b: red;
---kept: blue;
+  --a\:b: red;
+  --kept: blue;
 }
 ```
 

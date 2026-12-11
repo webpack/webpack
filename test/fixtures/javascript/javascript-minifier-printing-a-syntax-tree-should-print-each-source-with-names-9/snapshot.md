@@ -44,16 +44,16 @@ Program[0,114] sourceType="module"
 
 ```
 class A extends B {
-#x=1;
-static m() {
-return #x in this;
-}
-static {
-a;
-}
-get [k]() {}
-q() {}
-static async* g() {}
+  #x=1;
+  static m() {
+    return #x in this;
+  }
+  static {
+    a;
+  }
+  get [k]() {}
+  q() {}
+  static async* g() {}
 }
 ```
 

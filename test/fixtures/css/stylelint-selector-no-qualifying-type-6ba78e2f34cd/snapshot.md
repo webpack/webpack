@@ -22,7 +22,6 @@ Stylesheet[0,21]
 
 ```
 a {
-&[attribute] {
-}
+  &[attribute] {}
 }
 ```

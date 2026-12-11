@@ -69,17 +69,17 @@ Program[0,315] sourceType="module"
 
 ```
 function* g() {
-a ? yield async(x) : y;
-a ? yield* async(x) : y;
-a ? b = yield async(x) : y;
+  a ? yield async(x) : y;
+  a ? yield* async(x) : y;
+  a ? b = yield async(x) : y;
 }
 async function f() {
-a ? await async(x) : y;
+  a ? await async(x) : y;
 }
 x ? () => async(x) : y;
 switch (y) {
-case async(x):
-break;
+  case async(x):
+  break;
 }
 ```
 

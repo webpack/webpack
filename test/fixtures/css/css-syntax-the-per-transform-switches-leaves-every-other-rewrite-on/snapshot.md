@@ -22,8 +22,8 @@ Stylesheet[0,31]
 
 ```
 a {
-color: #ffffff;
-margin: 1px 1px;
+  color: #ffffff;
+  margin: 1px 1px;
 }
 ```
 

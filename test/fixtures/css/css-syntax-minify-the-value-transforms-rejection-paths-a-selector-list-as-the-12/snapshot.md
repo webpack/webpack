@@ -24,7 +24,7 @@ Stylesheet[0,23]
 
 ```
 *,:after,:before {
-top: 0;
+  top: 0;
 }
 ```
 

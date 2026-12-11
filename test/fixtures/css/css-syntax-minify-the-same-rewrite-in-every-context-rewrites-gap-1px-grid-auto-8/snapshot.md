@@ -24,10 +24,10 @@ Stylesheet[0,43]
 
 ```
 @starting-style {
-.a {
-gap: 1px;
-grid: auto/auto;
-}
+  .a {
+    gap: 1px;
+    grid: auto/auto;
+  }
 }
 ```
 

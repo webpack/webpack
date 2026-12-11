@@ -28,7 +28,7 @@ Stylesheet[0,35]
 
 ```
 :-moz-any(.a , .b) {
-color: red;
+  color: red;
 }
 ```
 

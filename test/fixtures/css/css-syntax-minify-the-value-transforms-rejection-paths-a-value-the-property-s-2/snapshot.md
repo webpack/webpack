@@ -27,9 +27,9 @@ Stylesheet[0,51]
 
 ```
 @container style(--a: /*! keep */ b) {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,24]
 
 ```
 a {
-animation: foo 3s;
+  animation: foo 3s;
 }
 ```
 

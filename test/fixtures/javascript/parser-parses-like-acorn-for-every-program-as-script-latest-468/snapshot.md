@@ -28,8 +28,8 @@ Program[0,49] sourceType="module"
 
 ```
 function f() {
-using x = a;
-using y = b, z = c;
+  using x = a;
+  using y = b, z = c;
 }
 ```
 

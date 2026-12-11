@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 ::SloTted(.a) {
-color: red;
+  color: red;
 }
 ```
 

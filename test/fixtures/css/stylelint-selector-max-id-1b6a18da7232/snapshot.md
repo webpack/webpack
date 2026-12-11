@@ -23,7 +23,6 @@ Stylesheet[0,29]
 
 ```
 @media print {
-#foo #bar {
-}
+  #foo #bar {}
 }
 ```

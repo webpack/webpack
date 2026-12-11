@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-height: max-content;
+  height: max-content;
 }
 ```
 

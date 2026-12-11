@@ -27,11 +27,11 @@ Stylesheet[0,90]
 
 ```
 .a {
-padding-top: 0;
-padding-inline: 1px;
-padding-bottom: 2px;
-padding-left: 2px;
-padding-right: 2px;
+  padding-top: 0;
+  padding-inline: 1px;
+  padding-bottom: 2px;
+  padding-left: 2px;
+  padding-right: 2px;
 }
 ```
 

@@ -25,7 +25,7 @@ Stylesheet[0,34]
 
 ```
 :host-context(.a.b) {
-color: red;
+  color: red;
 }
 ```
 

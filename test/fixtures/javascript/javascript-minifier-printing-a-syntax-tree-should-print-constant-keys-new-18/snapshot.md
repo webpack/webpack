@@ -28,9 +28,11 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-for (var i; ;) g(i);
-})();
+(
+  function() {
+    for (var i; ;) g(i);
+  }
+)();
 h();
 ```
 

@@ -26,7 +26,7 @@ Stylesheet[0,48]
 
 ```
 a {
--webkit-background-size: 1px 2px, 2px 1px;
+  -webkit-background-size: 1px 2px, 2px 1px;
 }
 ```
 

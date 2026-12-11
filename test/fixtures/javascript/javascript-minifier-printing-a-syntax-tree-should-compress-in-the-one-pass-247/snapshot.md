@@ -28,7 +28,7 @@ Program[0,44] sourceType="module"
 
 ```
 function f(a, b) {
-return a instanceof b ? !0 : !1;
+  return a instanceof b ? !0 : !1;
 }
 ```
 

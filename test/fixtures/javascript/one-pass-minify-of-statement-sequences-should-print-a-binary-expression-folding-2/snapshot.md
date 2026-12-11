@@ -32,10 +32,12 @@ Program[0,51] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(NaN) {
-eval("");
-console.log(1 * "a", NaN);
-})(5);
+(
+  function(NaN) {
+    eval("");
+    console.log(1 * "a", NaN);
+  }
+)(5);
 ```
 
 ## prints {"mode":"minify"}: code

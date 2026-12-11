@@ -22,8 +22,8 @@ Stylesheet[0,41]
 
 ```
 @media all {
-color: red;
-color: blue;
+  color: red;
+  color: blue;
 }
 ```
 

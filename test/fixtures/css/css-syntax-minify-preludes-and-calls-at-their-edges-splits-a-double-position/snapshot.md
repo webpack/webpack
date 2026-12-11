@@ -31,7 +31,7 @@ Stylesheet[0,60]
 
 ```
 a {
-background: linear-gradient(180deg,red 0 10%,blue 10% 20%);
+  background: linear-gradient(180deg,red 0 10%,blue 10% 20%);
 }
 ```
 

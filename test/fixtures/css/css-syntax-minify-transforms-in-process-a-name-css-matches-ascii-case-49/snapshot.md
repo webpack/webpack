@@ -20,8 +20,8 @@ Stylesheet[0,31]
 
 ```
 a {
-position: ABSOLUTE;
-float: LEFT;
+  position: ABSOLUTE;
+  float: LEFT;
 }
 ```
 

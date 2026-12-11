@@ -27,11 +27,11 @@ Program[0,142] sourceType="module"
 
 ```
 function bar(foo) {
-switch (foo) {
-case 1:
-case 2:
-doIt();
-}
+  switch (foo) {
+    case 1:
+    case 2:
+    doIt();
+  }
 }
 ```
 

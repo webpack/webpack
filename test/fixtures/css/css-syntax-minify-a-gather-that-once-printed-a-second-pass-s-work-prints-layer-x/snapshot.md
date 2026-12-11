@@ -34,17 +34,16 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-@layer x {
-}@layer x {
-a {
-b: c;
-}
+@layer x {}@layer x {
+  a {
+    b: c;
+  }
 }t {
-u: v;
+  u: v;
 }@layer x {
-e {
-b: c;
-}
+  e {
+    b: c;
+  }
 }
 ```
 

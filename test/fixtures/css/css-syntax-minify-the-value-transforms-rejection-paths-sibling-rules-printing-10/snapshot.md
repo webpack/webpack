@@ -48,23 +48,23 @@ Stylesheet[0,61]
 
 ```
 .p {
-@layer l {
-.a {
-q: 1;
-}
-}
-top: 0;
+  @layer l {
+    .a {
+      q: 1;
+    }
+  }
+  top: 0;
 }.z {
-t: 0;
+  t: 0;
 }.p {
-@layer l {
-.a {
-q: 1;
-}
-.b {
-w: 1;
-}
-}
+  @layer l {
+    .a {
+      q: 1;
+    }
+    .b {
+      w: 1;
+    }
+  }
 }
 ```
 

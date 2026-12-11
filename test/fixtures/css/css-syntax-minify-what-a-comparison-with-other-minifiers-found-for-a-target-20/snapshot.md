@@ -31,9 +31,9 @@ Stylesheet[0,64]
 
 ```
 @supports (position:-webkit-sticky) or (position:sticky) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 

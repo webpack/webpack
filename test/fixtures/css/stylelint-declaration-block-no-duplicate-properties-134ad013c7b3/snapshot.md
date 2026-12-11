@@ -21,8 +21,8 @@ Stylesheet[0,34]
 
 ```
 p {
-width: 100vw;
-width: 100vw;
+  width: 100vw;
+  width: 100vw;
 }
 ```
 

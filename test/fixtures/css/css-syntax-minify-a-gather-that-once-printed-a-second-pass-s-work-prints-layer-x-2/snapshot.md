@@ -27,11 +27,11 @@ Stylesheet[0,24]
 
 ```
 @layer x {
-a,e {
-b: c;
-}
+  a,e {
+    b: c;
+  }
 }t {
-u: v;
+  u: v;
 }
 ```
 

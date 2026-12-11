@@ -26,9 +26,9 @@ Stylesheet[0,77]
 
 ```
 a {
-border-radius: 4px;
-border-bottom: 1px solid red;
-border-bottom-right-radius: 0;
+  border-radius: 4px;
+  border-bottom: 1px solid red;
+  border-bottom-right-radius: 0;
 }
 ```
 

@@ -38,13 +38,13 @@ Stylesheet[0,110]
 
 ```
 a {
-color: blue;
-@media (orientation: landscape) {
-color: red;
-@media (min-width: 1024px) {
-color: green;
-}
-}
+  color: blue;
+  @media (orientation: landscape) {
+    color: red;
+    @media (min-width: 1024px) {
+      color: green;
+    }
+  }
 }
 ```
 

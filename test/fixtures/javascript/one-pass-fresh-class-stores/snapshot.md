@@ -199,36 +199,43 @@ class Read {}
 Read.p = 1;
 console.log(Read.p);
 class Getter {
-static get danger() {
-return "getter";
-}
+  static get danger() {
+    return "getter";
+  }
 }
 try {
-Getter.danger = "";
+  Getter.danger = "";
 } catch (error) {
-log.push(error.name);
+  log.push(error.name);
 }
 class Setter {
-static set value(value) {
-log.push(value);
-}
+  static set value(value) {
+    log.push(value);
+  }
 }
 Setter.value = "stored";
 try {
-Early.p = 1;
-class Early {}
+  Early.p = 1;
+  class Early {}
 } catch (error) {
-log.push(error.name);
+  log.push(error.name);
 }
 function evaluated() {
-class Read {}
-Read.x = "evaluated";
-return eval("Read.x");
+  class Read {}
+  Read.x = "evaluated";
+  return eval("Read.x");
 }
 log.push(evaluated());
-Object.defineProperty(Function.prototype, "inherited", {set(value) {
-log.push(value);
-}, configurable: true});
+Object.defineProperty(
+  Function.prototype,
+  "inherited",
+  {
+    set(value) {
+      log.push(value);
+    },
+    configurable: true
+  }
+);
 class Inherits {}
 Inherits.inherited = "inherited";
 delete Function.prototype.inherited;

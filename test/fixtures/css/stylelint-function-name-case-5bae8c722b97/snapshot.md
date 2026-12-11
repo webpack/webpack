@@ -35,7 +35,7 @@ Stylesheet[0,83]
 
 ```
 a {
-background-image: LINEAR-GRADIENT(to right, white Calc(100% - 50em), silver);
+  background-image: LINEAR-GRADIENT(to right, white Calc(100% - 50em), silver);
 }
 ```
 

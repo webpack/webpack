@@ -101,30 +101,30 @@ Program[0,511] sourceType="module"
 
 ```
 function block() {
-let unset;
-return typeof unset;
+  let unset;
+  return typeof unset;
 }
 function loop(limit) {
-var seen = [];
-for (var i = 0; i < limit; i++) {
-var hoisted;
-let scoped;
-seen.push(typeof hoisted, typeof scoped);
-}
-return seen;
+  var seen = [];
+  for (var i = 0; i < limit; i++) {
+    var hoisted;
+    let scoped;
+    seen.push(typeof hoisted, typeof scoped);
+  }
+  return seen;
 }
 function commented() {
-var noted;
-return typeof noted;
+  var noted;
+  return typeof noted;
 }
 function early() {
-try {
-return typeof later;
-} catch (error) {
-return error.name;
-} finally {
-let later;
-}
+  try {
+    return typeof later;
+  } catch (error) {
+    return error.name;
+  } finally {
+    let later;
+  }
 }
 console.log(block(), loop(2), commented(), early());
 ```

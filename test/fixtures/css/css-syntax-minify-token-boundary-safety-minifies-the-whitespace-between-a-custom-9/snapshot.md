@@ -20,7 +20,7 @@ Stylesheet[0,15]
 
 ```
 a {
---x: url(a) b;
+  --x: url(a) b;
 }
 ```
 

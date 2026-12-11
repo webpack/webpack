@@ -28,7 +28,7 @@ Stylesheet[0,30]
 
 ```
 a {
-color: rgb(0 0 0 / 50%);
+  color: rgb(0 0 0 / 50%);
 }
 ```
 

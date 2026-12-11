@@ -27,7 +27,7 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a, b = 1, ...r} = o);
+({ a, b = 1, ...r } = o);
 ```
 
 ## prints {"mode":"minify"}: code

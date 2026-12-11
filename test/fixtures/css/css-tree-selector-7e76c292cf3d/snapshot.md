@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 :has(test) {
-color: red;
+  color: red;
 }
 ```
 

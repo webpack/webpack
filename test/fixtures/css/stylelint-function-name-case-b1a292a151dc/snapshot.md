@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
-padding: Some-function(5px);
+  padding: Some-function(5px);
 }
 ```
 

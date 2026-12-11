@@ -37,12 +37,12 @@ Program[0,96] sourceType="module"
 
 ```
 function f() {
-var m = function() {};
-h(m);
+  var m = function() {};
+  h(m);
 }
 function i() {
-var n = 1;
-g(n);
+  var n = 1;
+  g(n);
 }
 ```
 

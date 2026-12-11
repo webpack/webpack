@@ -61,8 +61,8 @@ Program[0,88] sourceType="module"
 a, b;
 x = (1, 2);
 f((a, b));
-[ (a, b) ];
-({a: (b, c)});
+[(a, b)];
+({ a: (b, c) });
 a[b, c];
 (a, b).c;
 void (a, b);

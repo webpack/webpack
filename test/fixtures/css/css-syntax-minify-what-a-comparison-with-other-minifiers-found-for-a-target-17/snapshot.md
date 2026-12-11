@@ -39,9 +39,9 @@ Stylesheet[0,56]
 
 ```
 @supports ((a:b) and (c:d)) or (mask-image:none) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 

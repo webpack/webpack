@@ -34,9 +34,9 @@ Stylesheet[0,69]
 
 ```
 @custom-media --m (width>400px);@media screen and (--m) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

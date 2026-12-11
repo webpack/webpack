@@ -24,7 +24,7 @@ Stylesheet[0,42]
 
 ```
 a {
-margin: some-function(13pix + 10px);
+  margin: some-function(13pix + 10px);
 }
 ```
 

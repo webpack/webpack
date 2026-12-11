@@ -22,7 +22,7 @@ Stylesheet[0,18]
 
 ```
 a {
-p: mod(1px, 2px);
+  p: mod(1px, 2px);
 }
 ```
 

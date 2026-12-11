@@ -43,6 +43,5 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
-@container not ( ( a : 500px) and ( not ( b : 500px) ) ) {
-}
+@container not ( ( a : 500px) and ( not ( b : 500px) ) ) {}
 ```

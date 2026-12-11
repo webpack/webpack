@@ -33,15 +33,15 @@ warning[67,68]:unexpected-right-curly-bracket warning[85,86]:unexpected-right-cu
 ## prints {"mode":"beautify"}: code
 
 ```
-length 59776, sha256 391646b38e500e4b
+length 59790, sha256 7df7cc81e00e7208
 @layer x {
-a {
-b: c;
-}
-op: auto;
-left: auto;
+  a {
+    b: c;
+  }
+  op: auto;
+  left: auto;
 }op:auto;right:0;bottom:0;left:auto}op:auto;left:auto}op:auto;right:0;bottom:0;left:auto}a {
-b(:1}a{b:c}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin
+  b(:1}a{b:c}.c0>d0{color:red;margin:1px}.c1>d1{co
 …
 1696>d1696{color:red;margin:1697px}.c1697>d1697{color:red;margin:1698px}.c1698>d1698{color:red;margin:1699px}.c1699>d1699{color:red;margin:1700px}a{color:light-dark(color(display-p3 1 0 0),blue)}});
 }

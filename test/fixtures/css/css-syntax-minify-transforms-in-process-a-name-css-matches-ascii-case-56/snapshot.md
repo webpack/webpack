@@ -21,7 +21,7 @@ Stylesheet[0,23]
 
 ```
 @CHARSET "utf-8";a {
-b: c;
+  b: c;
 }
 ```
 

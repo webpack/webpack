@@ -22,9 +22,9 @@ Stylesheet[0,23]
 
 ```
 a {
-div:hover {
-color: red;
-}
+  div:hover {
+    color: red;
+  }
 }
 ```
 

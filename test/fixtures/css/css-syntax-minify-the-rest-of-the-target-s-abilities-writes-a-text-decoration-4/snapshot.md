@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 a {
-text-decoration: dotted red;
+  text-decoration: dotted red;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-outline: medium none;
+  outline: medium none;
 }
 ```
 

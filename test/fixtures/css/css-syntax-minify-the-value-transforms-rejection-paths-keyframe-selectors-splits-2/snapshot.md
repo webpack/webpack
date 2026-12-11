@@ -26,9 +26,9 @@ Stylesheet[0,37]
 
 ```
 @keyframes k {
-[a=","],from {
-opacity: 0;
-}
+  [a=","],from {
+    opacity: 0;
+  }
 }
 ```
 

@@ -19,7 +19,7 @@ Program[0,12] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-+{valueOf: f};
++{ valueOf: f };
 ```
 
 ## prints {"mode":"minify"}: code

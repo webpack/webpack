@@ -23,9 +23,9 @@ Stylesheet[0,82]
 
 ```
 @font-face {
-font-display: auto;
-font-family: 'Arvo';
-src: url('abc');
+  font-display: auto;
+  font-family: 'Arvo';
+  src: url('abc');
 }
 ```
 

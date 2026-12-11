@@ -29,7 +29,7 @@ Stylesheet[0,55]
 
 ```
 a {
-background: linear-gradient(to top,#ff0,#000 40%,red);
+  background: linear-gradient(to top,#ff0,#000 40%,red);
 }
 ```
 

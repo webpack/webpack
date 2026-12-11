@@ -29,12 +29,12 @@ Stylesheet[0,39]
 
 ```
 a {
-&:fullscreen {
-top: 0;
-& .child {
-left: 0;
-}
-}
+  &:fullscreen {
+    top: 0;
+    & .child {
+      left: 0;
+    }
+  }
 }
 ```
 

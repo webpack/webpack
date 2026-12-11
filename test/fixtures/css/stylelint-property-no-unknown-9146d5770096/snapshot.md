@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 @layer {
-foo: 1;
+  foo: 1;
 }
 ```
 

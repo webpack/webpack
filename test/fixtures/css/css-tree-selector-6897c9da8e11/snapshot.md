@@ -22,7 +22,7 @@ Stylesheet[0,19]
 
 ```
 :is(.a,) {
-color: red;
+  color: red;
 }
 ```
 

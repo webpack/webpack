@@ -20,9 +20,9 @@ Stylesheet[0,33]
 
 ```
 @starting-style {
-.a {
-outline: none;
-}
+  .a {
+    outline: none;
+  }
 }
 ```
 

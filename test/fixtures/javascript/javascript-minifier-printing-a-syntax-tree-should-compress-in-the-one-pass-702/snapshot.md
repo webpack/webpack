@@ -59,7 +59,7 @@ Program[0,104] sourceType="module"
 Math.abs = f;
 Math.abs(1);
 function g(Date) {
-Date();
+  Date();
 }
 Array.isArray = h;
 Array.isArray(1);

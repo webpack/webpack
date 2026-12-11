@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 :lang(nl-be) {
-color: red;
+  color: red;
 }
 ```
 

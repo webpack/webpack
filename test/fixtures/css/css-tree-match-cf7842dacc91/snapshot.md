@@ -23,7 +23,7 @@ Stylesheet[0,18]
 
 ```
 a {
-p: calc(2 * 1st);
+  p: calc(2 * 1st);
 }
 ```
 

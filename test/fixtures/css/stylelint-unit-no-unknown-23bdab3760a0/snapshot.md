@@ -32,7 +32,7 @@ Stylesheet[0,84]
 
 ```
 a {
-background-image: image-set('img-1x.jpg' 1x, 'img-2x.jpg' 2x, 'img-3x.jpg' 3x);
+  background-image: image-set('img-1x.jpg' 1x, 'img-2x.jpg' 2x, 'img-3x.jpg' 3x);
 }
 ```
 

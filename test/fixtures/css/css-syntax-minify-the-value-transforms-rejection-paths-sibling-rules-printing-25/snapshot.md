@@ -28,9 +28,9 @@ Stylesheet[0,37]
 
 ```
 a:nth-child(2) {
-top: 0;
+  top: 0;
 }b::before {
-top: 0;
+  top: 0;
 }
 ```
 

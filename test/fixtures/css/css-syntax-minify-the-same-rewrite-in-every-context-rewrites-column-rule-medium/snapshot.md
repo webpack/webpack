@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 .a {
-column-rule: medium none;
+  column-rule: medium none;
 }
 ```
 

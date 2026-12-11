@@ -41,15 +41,15 @@ Program[0,120] sourceType="module"
 
 ```
 result = function() {
-var e = "outer";
-function q() {
-try {
-throw "in";
-} catch (e) {
-return e;
-}
-}
-return q() + e;
+  var e = "outer";
+  function q() {
+    try {
+      throw "in";
+    } catch (e) {
+      return e;
+    }
+  }
+  return q() + e;
 }();
 ```
 

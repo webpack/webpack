@@ -21,7 +21,7 @@ Stylesheet[0,38]
 
 ```
 input::-webkit-slider-thumb {
-width: 1px;
+  width: 1px;
 }
 ```
 

@@ -32,12 +32,12 @@ Stylesheet[0,88]
 
 ```
 @media (width>=600px) {
-.a {
-color: red;
-margin-left: 0;
-margin-inline-start: 8px;
-display: block;
-}
+  .a {
+    color: red;
+    margin-left: 0;
+    margin-inline-start: 8px;
+    display: block;
+  }
 }
 ```
 

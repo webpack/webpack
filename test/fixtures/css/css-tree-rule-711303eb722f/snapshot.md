@@ -38,11 +38,11 @@ Stylesheet[0,108]
 
 ```
 selector {
-@container card (inline-size > 30em) {
-@container style(--responsive: true) {
-color: green;
-}
-}
+  @container card (inline-size > 30em) {
+    @container style(--responsive: true) {
+      color: green;
+    }
+  }
 }
 ```
 

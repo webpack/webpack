@@ -35,15 +35,15 @@ Stylesheet[0,65]
 
 ```
 @\6c ayer L {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }.b {
-margin: 0;
+  margin: 0;
 }@\6c ayer L {
-.c {
-color: blue;
-}
+  .c {
+    color: blue;
+  }
 }
 ```
 

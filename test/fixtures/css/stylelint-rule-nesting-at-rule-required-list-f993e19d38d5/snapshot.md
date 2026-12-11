@@ -18,7 +18,7 @@ Stylesheet[0,34]
 
 ```
 @font-face {
-font-family: "foo";
+  font-family: "foo";
 }
 ```
 

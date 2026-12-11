@@ -20,8 +20,8 @@ Stylesheet[0,23]
 
 ```
 a {
-opacity: .5;
-opacity: 1;
+  opacity: .5;
+  opacity: 1;
 }
 ```
 

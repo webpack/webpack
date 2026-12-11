@@ -21,7 +21,7 @@ Stylesheet[0,28]
 
 ```
 a {
-filter: ALPHA(opacity=60);
+  filter: ALPHA(opacity=60);
 }
 ```
 

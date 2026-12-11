@@ -26,9 +26,9 @@ Stylesheet[0,83]
 
 ```
 a {
-grid-template-rows: 1px 2px;
-grid-template-columns: 3px;
-grid-template-areas: "a" "b";
+  grid-template-rows: 1px 2px;
+  grid-template-columns: 3px;
+  grid-template-areas: "a" "b";
 }
 ```
 

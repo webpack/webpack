@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
-text-align: center;
-text-align: -webkit-center;
+  text-align: center;
+  text-align: -webkit-center;
 }
 ```
 

@@ -24,7 +24,7 @@ Stylesheet[0,18]
 
 ```
 a[href="x" i] {
-b: c;
+  b: c;
 }
 ```
 

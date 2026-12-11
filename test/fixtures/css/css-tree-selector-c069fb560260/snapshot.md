@@ -22,7 +22,7 @@ Stylesheet[0,59]
 
 ```
 [a='b'i] {
-color: red;
+  color: red;
 }
 ```
 

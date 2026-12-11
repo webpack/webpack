@@ -31,7 +31,12 @@ Program[0,115] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ parseInt("z", 36), parseInt("123456789012345678901234"), parseFloat("1.23456789012345678901234"), parseInt("ff", 16) ];
+x = [
+  parseInt("z", 36),
+  parseInt("123456789012345678901234"),
+  parseFloat("1.23456789012345678901234"),
+  parseInt("ff", 16)
+];
 ```
 
 ## prints {"mode":"minify"}: code

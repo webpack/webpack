@@ -21,9 +21,9 @@ Stylesheet[0,25]
 
 ```
 @m\65 dia print {
-a {
-top: 0;
-}
+  a {
+    top: 0;
+  }
 }
 ```
 

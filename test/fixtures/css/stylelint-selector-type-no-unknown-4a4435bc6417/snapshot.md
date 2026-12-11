@@ -19,6 +19,5 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-animateColor, color-profile {
-}
+animateColor, color-profile {}
 ```

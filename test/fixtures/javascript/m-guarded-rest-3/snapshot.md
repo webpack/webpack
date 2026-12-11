@@ -62,21 +62,25 @@ Program[0,206] sourceType="module"
 
 ```
 function a(skip) {
-if (skip) return;
-if (log() || 1) {
-(() => {
-work();
-})();
-done();
-}
+  if (skip) return;
+  if (log() || 1) {
+    (
+      () => {
+        work();
+      }
+    )();
+    done();
+  }
 }
 function b(skip) {
-if (skip) g(); else if (log() || 1) {
-(() => {
-work();
-})();
-done();
-}
+  if (skip) g(); else if (log() || 1) {
+    (
+      () => {
+        work();
+      }
+    )();
+    done();
+  }
 }
 ```
 

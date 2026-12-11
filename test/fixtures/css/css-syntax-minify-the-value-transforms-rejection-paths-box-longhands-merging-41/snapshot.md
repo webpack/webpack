@@ -32,10 +32,10 @@ Stylesheet[0,134]
 
 ```
 a {
--webkit-animation: x .6s linear;
-animation: x .6s linear;
--webkit-animation-iteration-count: infinite;
-animation-iteration-count: infinite;
+  -webkit-animation: x .6s linear;
+  animation: x .6s linear;
+  -webkit-animation-iteration-count: infinite;
+  animation-iteration-count: infinite;
 }
 ```
 

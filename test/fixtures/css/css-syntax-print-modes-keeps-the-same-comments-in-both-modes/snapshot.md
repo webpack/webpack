@@ -19,7 +19,7 @@ Stylesheet[9,32]
 
 ```
 /*!keep*/.a {
-color: red;
+  color: red;
 }
 ```
 

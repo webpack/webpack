@@ -23,7 +23,7 @@ Program[0,28] sourceType="module"
 
 ```
 try {} catch (e) {
-say(e);
+  say(e);
 }
 ```
 

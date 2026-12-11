@@ -20,7 +20,7 @@ Program[0,22] sourceType="module"
 
 ```
 {
-using 𠮷 = foo();
+  using 𠮷 = foo();
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,19]
 
 ```
 a {
-grid-area: MyArea;
+  grid-area: MyArea;
 }
 ```
 

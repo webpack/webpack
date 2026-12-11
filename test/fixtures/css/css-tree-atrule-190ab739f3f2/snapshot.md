@@ -19,8 +19,8 @@ Stylesheet[0,47]
 
 ```
 @font-face {
-font-family: name;
-src: url(test.woff);
+  font-family: name;
+  src: url(test.woff);
 }
 ```
 

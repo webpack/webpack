@@ -25,9 +25,9 @@ Program[0,48] sourceType="module"
 
 ```
 export class A {
-m() {
-return import("./a");
-}
+  m() {
+    return import("./a");
+  }
 }
 ```
 

@@ -35,14 +35,14 @@ Stylesheet[0,233]
 
 ```
 a {
-background-image: url(x);
-background-position: 0 0;
-background-size: contain;
-background-repeat: repeat;
-background-origin: padding-box;
-background-clip: border-box;
-background-attachment: scroll;
-background-color: transparent;
+  background-image: url(x);
+  background-position: 0 0;
+  background-size: contain;
+  background-repeat: repeat;
+  background-origin: padding-box;
+  background-clip: border-box;
+  background-attachment: scroll;
+  background-color: transparent;
 }
 ```
 

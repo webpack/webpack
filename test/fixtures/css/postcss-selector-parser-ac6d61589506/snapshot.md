@@ -22,7 +22,7 @@ Stylesheet[0,18]
 
 ```
 [ns|*] {
-color: red;
+  color: red;
 }
 ```
 

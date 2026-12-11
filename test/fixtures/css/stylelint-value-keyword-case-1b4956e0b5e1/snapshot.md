@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
-counter-increment: INHERIT;
+  counter-increment: INHERIT;
 }
 ```
 

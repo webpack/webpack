@@ -20,8 +20,8 @@ Stylesheet[0,38]
 
 ```
 a {
-overflow-x: hidden;
-overflow-y: hidden;
+  overflow-x: hidden;
+  overflow-y: hidden;
 }
 ```
 

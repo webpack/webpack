@@ -30,8 +30,8 @@ Stylesheet[0,50]
 
 ```
 a {
-color: oklch(0.7 0.1 20);
-color: oklch(0.7 0.1 20);
+  color: oklch(0.7 0.1 20);
+  color: oklch(0.7 0.1 20);
 }
 ```
 

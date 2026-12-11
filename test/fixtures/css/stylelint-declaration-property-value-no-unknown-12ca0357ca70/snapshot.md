@@ -31,12 +31,12 @@ Stylesheet[0,107]
 
 ```
 @property --foo {
-syntax: "<color>";
-inherits: false;
-initial-value: red;
+  syntax: "<color>";
+  inherits: false;
+  initial-value: red;
 }a {
---foo: ;
-top: var(--foo);
+  --foo: ;
+  top: var(--foo);
 }
 ```
 

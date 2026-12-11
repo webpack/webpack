@@ -22,7 +22,7 @@ Stylesheet[0,37]
 ```
 [class="woop \
 woop woop"] {
-color: red;
+  color: red;
 }
 ```
 

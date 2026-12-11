@@ -27,9 +27,9 @@ Program[0,36] sourceType="module"
 
 ```
 function m() {
-const e = 2;
-e = 1;
-return 3;
+  const e = 2;
+  e = 1;
+  return 3;
 }
 ```
 

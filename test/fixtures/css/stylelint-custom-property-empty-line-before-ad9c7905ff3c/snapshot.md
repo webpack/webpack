@@ -21,8 +21,8 @@ Stylesheet[0,74]
 
 ```
 a {
---custom-prop: value;
---custom-prop2: value;
+  --custom-prop: value;
+  --custom-prop2: value;
 }
 ```
 

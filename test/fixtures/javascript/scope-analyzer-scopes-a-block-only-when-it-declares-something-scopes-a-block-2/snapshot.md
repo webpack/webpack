@@ -19,7 +19,7 @@ Program[0,13] sourceType="module"
 
 ```
 {
-label: x;
+  label: x;
 }
 ```
 

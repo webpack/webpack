@@ -25,9 +25,9 @@ e[800018,800020]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 400034, sha256 890089ccf4f9e123
+length 400036, sha256 12fd82c9d5b23b4b
 @font-face {
-unicode-range: U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,
+  unicode-range: U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+
 …
 0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+0,U+1;
 }

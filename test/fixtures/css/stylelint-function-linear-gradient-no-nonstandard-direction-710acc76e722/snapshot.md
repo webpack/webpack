@@ -27,7 +27,7 @@ Stylesheet[0,54]
 
 ```
 .foo {
-background: linear-gradient(top, #fff, #000);
+  background: linear-gradient(top, #fff, #000);
 }
 ```
 

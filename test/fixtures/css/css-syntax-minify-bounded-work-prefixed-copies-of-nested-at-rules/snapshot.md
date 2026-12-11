@@ -24,49 +24,28 @@ Stylesheet[0,584]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 661, sha256 c0935e54df0aa001
+length 1911, sha256 1d7a3dcfa0b36142
 @document url-prefix() {
-@document url-prefix() {
-@document url-prefix() {
-@document url-prefix() {
-@document url-prefix() {
-@document url-prefix() {
-@document url-prefix() {
-@document url-prefix() {
-
+  @document url-prefix() {
+    @document url-prefix() {
+      @document url-prefix() {
+        @document url-prefix() {
+          @document url-prefix() {
+            @documen
 …
-rl-prefix() {
-@document url-prefix() {
-@document url-prefix() {
-@document url-prefix() {
-@document url-prefix() {
-@document url-prefix() {
-a {
-top: 0;
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
+                 }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
 ```
 

@@ -42,15 +42,14 @@ Stylesheet[0,99]
 
 ```
 @media print {
-b c {
-}
-@media (--m) {
-:--h {
-b: c;
-}
-}
-@custom-media --m (min-width:1px);
-@custom-selector :--h1;
+  b c {}
+  @media (--m) {
+    :--h {
+      b: c;
+    }
+  }
+  @custom-media --m (min-width:1px);
+  @custom-selector :--h1;
 }
 ```
 

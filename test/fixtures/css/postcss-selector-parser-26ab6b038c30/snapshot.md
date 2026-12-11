@@ -25,7 +25,7 @@ Stylesheet[0,67]
 
 ```
 [data-weird-foo="foo=weird"][data-weird-bar="bar=weird"] {
-color: red;
+  color: red;
 }
 ```
 

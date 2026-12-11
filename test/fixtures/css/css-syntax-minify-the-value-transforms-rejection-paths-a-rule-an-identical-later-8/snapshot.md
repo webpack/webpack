@@ -32,17 +32,17 @@ Stylesheet[0,94]
 
 ```
 @layer {
-.a {
-color: red !important;
-}
+  .a {
+    color: red !important;
+  }
 }@layer {
-.a {
-color: blue !important;
-}
+  .a {
+    color: blue !important;
+  }
 }@layer {
-.a {
-color: red !important;
-}
+  .a {
+    color: red !important;
+  }
 }
 ```
 

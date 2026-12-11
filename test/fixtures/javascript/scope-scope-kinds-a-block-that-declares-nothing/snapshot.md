@@ -24,10 +24,10 @@ Program[0,29] sourceType="module"
 ```
 {}
 {
-debugger;
+  debugger;
 }
 {
-l: m;
+  l: m;
 }
 ```
 

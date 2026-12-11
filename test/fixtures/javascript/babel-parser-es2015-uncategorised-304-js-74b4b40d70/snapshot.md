@@ -22,7 +22,7 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var {propName: localVar = defaultValue} = obj;
+var { propName: localVar = defaultValue } = obj;
 ```
 
 ## prints {"mode":"minify"}: code

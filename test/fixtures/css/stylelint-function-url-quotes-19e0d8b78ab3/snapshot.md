@@ -20,7 +20,7 @@ Stylesheet[0,54]
 
 ```
 a {
-background: url(foo.svg crossorigin(anonymous));
+  background: url(foo.svg crossorigin(anonymous));
 }
 ```
 

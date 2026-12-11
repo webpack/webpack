@@ -19,7 +19,7 @@ Stylesheet[0,50]
 
 ```
 a {
---custom-prop2: value;
+  --custom-prop2: value;
 }
 ```
 

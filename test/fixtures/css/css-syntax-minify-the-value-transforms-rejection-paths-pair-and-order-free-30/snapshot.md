@@ -20,8 +20,8 @@ Stylesheet[0,42]
 
 ```
 a {
-align-items: center;
-justify-items: center;
+  align-items: center;
+  justify-items: center;
 }
 ```
 

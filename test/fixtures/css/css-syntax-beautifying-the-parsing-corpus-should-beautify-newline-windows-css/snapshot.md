@@ -39,21 +39,21 @@ Stylesheet[0,174]
 
 ```
 a::before {
-content: "A really long \
+  content: "A really long \
 awesome string";
-color: #00ff00;
-a24: \123456
+  color: #00ff00;
+  a24: \123456
  B;
-test: url("./img.png");
-test: url(
+  test: url("./img.png");
+  test: url(
 
 
 	 ./img.png
 
 
 	);
-test: url("");
-test: url('');
+  test: url("");
+  test: url('');
 }
 ```
 

@@ -23,8 +23,8 @@ Stylesheet[0,34]
 
 ```
 a {
---foo: 1;
-top: var(--foo)px;
+  --foo: 1;
+  top: var(--foo)px;
 }
 ```
 

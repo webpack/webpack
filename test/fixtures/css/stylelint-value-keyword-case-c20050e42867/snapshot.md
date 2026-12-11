@@ -19,7 +19,7 @@ Stylesheet[0,36]
 
 ```
 a {
-text-rendering: optimizespeed;
+  text-rendering: optimizespeed;
 }
 ```
 

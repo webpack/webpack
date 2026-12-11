@@ -34,13 +34,13 @@ Stylesheet[0,71]
 
 ```
 @media (width:1px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }@container style(--a:1px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 
@@ -54,13 +54,13 @@ color: red;
 
 ```
 @media (width:2px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }@container style(--a:2px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

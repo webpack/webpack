@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 a {
-rotate: acos(0);
+  rotate: acos(0);
 }
 ```
 

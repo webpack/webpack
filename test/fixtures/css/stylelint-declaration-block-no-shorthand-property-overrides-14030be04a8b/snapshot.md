@@ -23,8 +23,8 @@ Stylesheet[0,75]
 
 ```
 @media (color) {
-background-repeat: no-repeat;
-background: url(lion.png);
+  background-repeat: no-repeat;
+  background: url(lion.png);
 }
 ```
 

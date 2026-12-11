@@ -21,7 +21,7 @@ Program[0,20] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const a = f(b, [ c ]);
+const a = f(b, [c]);
 ```
 
 ## prints {"mode":"minify"}: code

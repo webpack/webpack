@@ -25,8 +25,8 @@ Stylesheet[0,40]
 
 ```
 a {
-color: #c65d06;
-color: lab(50% 100 -100);
+  color: #c65d06;
+  color: lab(50% 100 -100);
 }
 ```
 

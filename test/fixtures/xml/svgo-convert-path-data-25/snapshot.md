@@ -23,8 +23,7 @@ Document[0,262]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" fill="#E7DACB">
-  <path
-    d="
+  <path d="
       M 152 65
       V 158
       H 49
@@ -35,9 +34,7 @@ Document[0,262]
       H 67
       V 141
       z
-    "
-    transform="translate(-24, -41)"
-  />
+    " transform="translate(-24, -41)"/>
 </svg>
 ```
 

@@ -31,13 +31,13 @@ Stylesheet[0,108]
 
 ```
 a {
---custom-property: pink;
-@media {
---custom-property: orange;
-&::before {
---custom-property: black;
-}
-}
+  --custom-property: pink;
+  @media {
+    --custom-property: orange;
+    &::before {
+      --custom-property: black;
+    }
+  }
 }
 ```
 

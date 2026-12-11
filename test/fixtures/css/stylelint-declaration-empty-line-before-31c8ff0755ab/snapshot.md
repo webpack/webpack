@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 a {
-top: 15px;
+  top: 15px;
 }
 ```
 

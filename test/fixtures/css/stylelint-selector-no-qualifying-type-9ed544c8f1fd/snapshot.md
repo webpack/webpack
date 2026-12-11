@@ -23,7 +23,6 @@ Stylesheet[0,17]
 
 ```
 div a {
-&#id {
-}
+  &#id {}
 }
 ```

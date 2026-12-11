@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 @page {
-margin: var(--foo);
+  margin: var(--foo);
 }
 ```
 

@@ -1304,7 +1304,7 @@ test(a ? b ? "o1" : "o2" : "o3");
 test(a ? b ? "o1" : "o2" : c ? "o3" : "o4");
 test(a ? "o1" : b ? "o2" : c ? "o3" : "o4");
 test(a ? "o1" : b ? b : c ? "o3" : c);
-test([ "i1", "i2", 3, a, b ? 4 : 5 ]);
+test(["i1", "i2", 3, a, b ? 4 : 5]);
 test(typeof "str");
 test(typeof aString);
 test(typeof b.Number);

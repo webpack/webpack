@@ -33,11 +33,11 @@ Program[0,47] sourceType="module"
 
 ```
 function f() {
-var a = g();
-{
-var b = h(a);
-}
-return [ a, b ];
+  var a = g();
+  {
+    var b = h(a);
+  }
+  return [a, b];
 }
 ```
 

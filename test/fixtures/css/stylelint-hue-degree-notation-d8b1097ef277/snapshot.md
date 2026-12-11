@@ -22,7 +22,7 @@ Stylesheet[0,30]
 
 ```
 a {
-color: lch(56.29% 19.86);
+  color: lch(56.29% 19.86);
 }
 ```
 

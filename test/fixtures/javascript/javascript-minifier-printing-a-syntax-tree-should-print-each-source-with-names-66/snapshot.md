@@ -95,13 +95,13 @@ Program[0,221] sourceType="module"
 () => ({});
 () => {};
 () => {
-a;
+  a;
 };
 () => a;
 () => {};
 a => {
-b;
-return a;
+  b;
+  return a;
 };
 ```
 

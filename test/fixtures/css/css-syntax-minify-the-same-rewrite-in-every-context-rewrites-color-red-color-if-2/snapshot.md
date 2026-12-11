@@ -38,10 +38,10 @@ Stylesheet[0,73]
 
 ```
 @media (width>=600px) {
-.a {
-color: red;
-color: if(style(--x:1):red;else:blue);
-}
+  .a {
+    color: red;
+    color: if(style(--x:1):red;else:blue);
+  }
 }
 ```
 

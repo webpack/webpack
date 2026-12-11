@@ -34,14 +34,14 @@ Stylesheet[0,85]
 
 ```
 .foo {
-.baz {
-.my-selector {
-opacity: 0.4;
-}
-.bar {
-color: red;
-}
-}
+  .baz {
+    .my-selector {
+      opacity: 0.4;
+    }
+    .bar {
+      color: red;
+    }
+  }
 }
 ```
 

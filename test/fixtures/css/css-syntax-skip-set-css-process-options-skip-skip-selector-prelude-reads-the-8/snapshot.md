@@ -25,7 +25,7 @@ Stylesheet[0,21]
 
 ```
 .a .b .日本語 {
-color: red;
+  color: red;
 }
 ```
 

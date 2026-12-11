@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-text-align: right;
+  text-align: right;
 }
 ```
 

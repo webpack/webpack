@@ -29,8 +29,8 @@ Program[0,61] sourceType="module"
 
 ```
 export async function f() {
-const r = await g(1);
-return r.x;
+  const r = await g(1);
+  return r.x;
 }
 ```
 

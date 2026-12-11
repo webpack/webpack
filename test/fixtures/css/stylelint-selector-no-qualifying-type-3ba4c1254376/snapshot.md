@@ -20,6 +20,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-[href*=w3schools] {
-}
+[href*=w3schools] {}
 ```

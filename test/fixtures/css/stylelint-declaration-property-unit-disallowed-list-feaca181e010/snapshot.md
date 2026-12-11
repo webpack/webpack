@@ -22,7 +22,7 @@ Stylesheet[0,30]
 
 ```
 a::before {
-font-size: "10px";
+  font-size: "10px";
 }
 ```
 

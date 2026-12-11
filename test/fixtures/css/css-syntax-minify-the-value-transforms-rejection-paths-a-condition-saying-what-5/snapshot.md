@@ -31,9 +31,9 @@ Stylesheet[0,56]
 
 ```
 @container (width>400px) and (width>400px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

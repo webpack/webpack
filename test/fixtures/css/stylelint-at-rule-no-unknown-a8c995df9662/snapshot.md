@@ -24,9 +24,9 @@ Stylesheet[0,63]
 
 ```
 @font-feature-values Font One {
-@styleset {
-nice-style: 12;
-}
+  @styleset {
+    nice-style: 12;
+  }
 }
 ```
 

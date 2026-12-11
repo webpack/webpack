@@ -25,10 +25,10 @@ Stylesheet[0,33]
 
 ```
 .p {
-.a {
-color: #fff;
-color: var(--c);
-}
+  .a {
+    color: #fff;
+    color: var(--c);
+  }
 }
 ```
 

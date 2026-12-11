@@ -32,10 +32,10 @@ Program[0,105] sourceType="module"
 
 ```
 function f() {
-return a + b;
+  return a + b;
 }
 function g() {
-throw new Error;
+  throw new Error;
 }
 h(x, y);
 ```

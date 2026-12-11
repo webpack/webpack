@@ -22,7 +22,7 @@ Stylesheet[0,19]
 
 ```
 a/deep/b {
-color: red;
+  color: red;
 }
 ```
 

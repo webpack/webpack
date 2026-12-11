@@ -20,7 +20,7 @@ Stylesheet[0,28]
 
 ```
 a {
-outline: auto currentcolor;
+  outline: auto currentcolor;
 }
 ```
 

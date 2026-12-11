@@ -27,9 +27,11 @@ Program[0,46] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(a, b) {
-console.log(b);
-})(3, 9);
+(
+  function(a, b) {
+    console.log(b);
+  }
+)(3, 9);
 ```
 
 ## prints {"mode":"minify"}: code

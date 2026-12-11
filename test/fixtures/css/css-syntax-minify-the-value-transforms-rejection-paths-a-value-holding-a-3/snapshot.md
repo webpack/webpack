@@ -21,7 +21,7 @@ Stylesheet[0,33]
 
 ```
 a {
-font-family: var(--x),"Foo Bar";
+  font-family: var(--x),"Foo Bar";
 }
 ```
 

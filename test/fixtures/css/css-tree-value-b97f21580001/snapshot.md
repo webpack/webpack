@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
-p: -webkit-func(n);
+  p: -webkit-func(n);
 }
 ```
 

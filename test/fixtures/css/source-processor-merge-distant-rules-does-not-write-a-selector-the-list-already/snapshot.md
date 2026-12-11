@@ -34,13 +34,13 @@ Stylesheet[0,51]
 
 ```
 .a {
-color: red;
+  color: red;
 }.b {
-margin: 0;
+  margin: 0;
 }.c {
-color: red;
+  color: red;
 }.a {
-color: red;
+  color: red;
 }
 ```
 

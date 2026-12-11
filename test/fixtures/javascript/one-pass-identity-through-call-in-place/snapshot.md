@@ -147,20 +147,20 @@ Program[0,547] sourceType="module"
 
 ```
 const id = a => function() {
-return a;
+  return a;
 }();
 const undef = a => (a => a)();
 const five = a => (() => 5)();
 const nothing = a => function() {}();
 function named(a) {
-return function a() {
-return a;
-}();
+  return function a() {
+    return a;
+  }();
 }
 function own(a) {
-return function() {
-return this;
-}();
+  return function() {
+    return this;
+  }();
 }
 var g = 1;
 const global = a => (() => g)();

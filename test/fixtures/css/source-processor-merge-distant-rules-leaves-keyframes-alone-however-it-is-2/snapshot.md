@@ -33,15 +33,15 @@ Stylesheet[0,74]
 
 ```
 @\6b eyframes k {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }.b {
-margin: 0;
+  margin: 0;
 }@\6b eyframes k {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 

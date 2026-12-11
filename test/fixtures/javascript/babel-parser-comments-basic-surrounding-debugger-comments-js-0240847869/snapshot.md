@@ -18,7 +18,7 @@ Program[0,64] sourceType="module"
 
 ```
 function a() {
-debugger;
+  debugger;
 }
 ```
 

@@ -23,10 +23,10 @@ Stylesheet[0,42]
 
 ```
 @keyframes k {
-0% {
-opacity: 0;
-transform: none;
-}
+  0% {
+    opacity: 0;
+    transform: none;
+  }
 }
 ```
 

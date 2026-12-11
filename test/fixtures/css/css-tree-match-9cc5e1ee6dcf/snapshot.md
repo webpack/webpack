@@ -20,7 +20,7 @@ Stylesheet[0,14]
 
 ```
 a {
-p: left left;
+  p: left left;
 }
 ```
 

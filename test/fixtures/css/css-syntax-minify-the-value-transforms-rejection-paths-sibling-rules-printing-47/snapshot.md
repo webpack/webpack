@@ -40,19 +40,19 @@ Stylesheet[0,54]
 
 ```
 @media x {
-a {
-t: 0;
-& i {
-t: 1px;
-}
-}
+  a {
+    t: 0;
+    & i {
+      t: 1px;
+    }
+  }
 }@media x {
-b {
-t: 0;
-& i {
-t: 1px;
-}
-}
+  b {
+    t: 0;
+    & i {
+      t: 1px;
+    }
+  }
 }
 ```
 

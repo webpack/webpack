@@ -21,8 +21,8 @@ Stylesheet[0,58]
 
 ```
 a {
-border-inline-start-color: red;
-border-style: solid;
+  border-inline-start-color: red;
+  border-style: solid;
 }
 ```
 

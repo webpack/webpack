@@ -19,7 +19,7 @@ Program[0,21] sourceType="module"
 
 ```
 async function* f() {
-a;
+  a;
 }
 ```
 

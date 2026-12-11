@@ -24,7 +24,7 @@ Stylesheet[0,39]
 
 ```
 a::before {
-content: Attr(data-foo);
+  content: Attr(data-foo);
 }
 ```
 

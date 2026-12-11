@@ -28,9 +28,9 @@ Program[0,39] sourceType="module"
 
 ```
 if (a) {
-var b;
+  var b;
 } else {
-var c;
+  var c;
 }
 b;
 c;

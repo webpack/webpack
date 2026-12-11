@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
-clip-path: circle(farthest-side);
+  clip-path: circle(farthest-side);
 }
 ```
 

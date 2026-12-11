@@ -39,12 +39,12 @@ Program[0,114] sourceType="module"
 
 ```
 function tried(log) {
-L: {
-try {
-log("try");
-} finally {}
-}
-log("after");
+  L: {
+    try {
+      log("try");
+    } finally {}
+  }
+  log("after");
 }
 tried(console.log);
 ```

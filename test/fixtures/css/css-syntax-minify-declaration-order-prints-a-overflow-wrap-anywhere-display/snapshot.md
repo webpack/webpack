@@ -22,9 +22,9 @@ Stylesheet[0,57]
 
 ```
 a {
-overflow-wrap: anywhere;
-display: block;
-overflow-x: hidden;
+  overflow-wrap: anywhere;
+  display: block;
+  overflow-x: hidden;
 }
 ```
 

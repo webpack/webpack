@@ -27,7 +27,7 @@ Program[0,43] sourceType="module"
 
 ```
 "use strict";
-var x = {i: 42, get i() {}};
+var x = { i: 42, get i() {} };
 ```
 
 ## prints {"mode":"minify"}: code

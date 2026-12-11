@@ -22,7 +22,7 @@ Stylesheet[0,27]
 
 ```
 a:nth-last-child(-n+3) {
-b: c;
+  b: c;
 }
 ```
 

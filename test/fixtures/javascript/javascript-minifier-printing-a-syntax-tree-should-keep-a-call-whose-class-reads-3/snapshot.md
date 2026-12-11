@@ -35,15 +35,19 @@ Program[0,84] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-it(function() {
-g(function() {
-return class {
-m() {
-return this.x;
-}
-};
-}());
-});
+it(
+  function() {
+    g(
+      function() {
+        return class {
+          m() {
+            return this.x;
+          }
+        };
+      }()
+    );
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

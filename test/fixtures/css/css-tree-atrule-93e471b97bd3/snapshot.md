@@ -19,6 +19,5 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports selector(.example) {
-}
+@supports selector(.example) {}
 ```

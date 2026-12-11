@@ -24,7 +24,7 @@ Stylesheet[0,61]
 
 ```
 a {
-list-style: lower-roman url('../img/dino.png') OUTSIDE;
+  list-style: lower-roman url('../img/dino.png') OUTSIDE;
 }
 ```
 

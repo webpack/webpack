@@ -22,9 +22,7 @@ Stylesheet[0,20]
 
 ```
 @media {
-b {
-}
-a {
-}
+  b {}
+  a {}
 }
 ```

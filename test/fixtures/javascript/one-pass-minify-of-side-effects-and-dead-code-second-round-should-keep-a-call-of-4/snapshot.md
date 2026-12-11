@@ -45,10 +45,10 @@ Program[0,95] sourceType="module"
 
 ```
 globalThis.Object.keys = function() {
-console.log("r");
-return [ "z" ];
+  console.log("r");
+  return ["z"];
 };
-console.log(Object.keys({a: 1}));
+console.log(Object.keys({ a: 1 }));
 ```
 
 ## prints {"mode":"minify"}: code

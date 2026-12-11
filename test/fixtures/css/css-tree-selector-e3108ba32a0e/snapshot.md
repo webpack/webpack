@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 :where(,.b) {
-color: red;
+  color: red;
 }
 ```
 

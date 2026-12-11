@@ -26,6 +26,5 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-p, img:not(a , div) {
-}
+p, img:not(a , div) {}
 ```

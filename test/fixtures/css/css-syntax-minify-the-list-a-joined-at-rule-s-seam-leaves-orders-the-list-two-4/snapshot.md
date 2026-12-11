@@ -32,13 +32,13 @@ Stylesheet[0,50]
 
 ```
 @scope (.x) {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }@scope (.x) {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

@@ -23,8 +23,8 @@ Stylesheet[0,21]
 
 ```
 a {
-test: 123;
-@foo a b;
+  test: 123;
+  @foo a b;
 }
 ```
 

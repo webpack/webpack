@@ -31,11 +31,13 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var a = f();
-console.info(a);
-g();
-})();
+(
+  function() {
+    var a = f();
+    console.info(a);
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

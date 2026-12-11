@@ -20,7 +20,7 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var {yield: x} = foo;
+var { yield: x } = foo;
 ```
 
 ## prints {"mode":"minify"}: code

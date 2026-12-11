@@ -96,8 +96,8 @@ Program[0,183] sourceType="module"
 ```
 (a, b) ? c : d;
 f((a, b));
-[ (a, b) ];
-({a: (a, b)});
+[(a, b)];
+({ a: (a, b) });
 a[b, c];
 (a, b).c;
 void (a, b);

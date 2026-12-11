@@ -24,7 +24,7 @@ warning[6,7]:newline-in-string
 
 ```
 a {
-b: "x
+  b: "x
 ;
 }
 ```

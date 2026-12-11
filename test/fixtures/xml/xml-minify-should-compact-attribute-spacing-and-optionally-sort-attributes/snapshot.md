@@ -20,7 +20,7 @@ Document[0,117]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg  xmlns = "http://www.w3.org/2000/svg" viewBox = "0 0 1 1"><path z = "1" style = "fill: #ff0000" a = "2" /></svg>
+<svg xmlns = "http://www.w3.org/2000/svg" viewBox = "0 0 1 1"><path z = "1" style = "fill: #ff0000" a = "2"/></svg>
 ```
 
 ## prints {"mode":"minify"}: code

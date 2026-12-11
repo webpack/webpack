@@ -23,9 +23,9 @@ Stylesheet[0,29]
 
 ```
 . {
-color: red;
+  color: red;
 }.kept {
-color: blue;
+  color: blue;
 }
 ```
 

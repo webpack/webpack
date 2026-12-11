@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-BACKGROUND: deepPink;
+  BACKGROUND: deepPink;
 }
 ```
 

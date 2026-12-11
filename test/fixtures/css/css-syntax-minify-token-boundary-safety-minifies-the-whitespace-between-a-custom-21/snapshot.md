@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 a {
---x: foo(a  /*!k*/);
+  --x: foo(a  /*!k*/);
 }
 ```
 

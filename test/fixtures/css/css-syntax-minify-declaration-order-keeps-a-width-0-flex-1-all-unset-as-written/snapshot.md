@@ -22,9 +22,9 @@ Stylesheet[0,27]
 
 ```
 a {
-width: 0;
-flex: 1;
-all: unset;
+  width: 0;
+  flex: 1;
+  all: unset;
 }
 ```
 

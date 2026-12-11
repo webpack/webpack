@@ -24,7 +24,7 @@ Stylesheet[0,35]
 
 ```
 a {
-color: rgba(VaR(--bar), 0.5);
+  color: rgba(VaR(--bar), 0.5);
 }
 ```
 

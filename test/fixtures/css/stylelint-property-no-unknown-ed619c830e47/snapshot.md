@@ -20,7 +20,7 @@ Stylesheet[0,31]
 
 ```
 :not-export {
-my-property: 1;
+  my-property: 1;
 }
 ```
 

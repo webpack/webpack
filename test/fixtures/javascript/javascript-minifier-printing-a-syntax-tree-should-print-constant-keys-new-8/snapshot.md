@@ -42,9 +42,9 @@ Program[0,107] sourceType="module"
 
 ```
 export function r() {
-delete Object["entries"];
-Object.keys.call;
-return [ Object.keys([ 1 ]), Object.entries("a") ];
+  delete Object["entries"];
+  Object.keys.call;
+  return [Object.keys([1]), Object.entries("a")];
 }
 ```
 

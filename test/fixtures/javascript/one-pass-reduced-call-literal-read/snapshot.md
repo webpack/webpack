@@ -90,22 +90,31 @@ Program[0,383] sourceType="module"
 ```
 var seen = [];
 function f(v) {
-seen.push(v);
-return v;
+  seen.push(v);
+  return v;
 }
 function name() {
-return "abc";
+  return "abc";
 }
-console.log(function() {
-return "ab";
-}().length, (() => "xyz")()[1], name().length);
-console.log(function(a) {
-return "ab";
-}(f(1)).length);
-console.log(function() {
-f(2);
-return "ab";
-}().length, seen);
+console.log(
+  function() {
+    return "ab";
+  }().length,
+  (() => "xyz")()[1],
+  name().length
+);
+console.log(
+  function(a) {
+    return "ab";
+  }(f(1)).length
+);
+console.log(
+  function() {
+    f(2);
+    return "ab";
+  }().length,
+  seen
+);
 ```
 
 ## prints {"mode":"minify"}: code

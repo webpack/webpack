@@ -40,8 +40,8 @@ Program[0,115] sourceType="module"
 
 ```
 function countTo(limit) {
-var index = 0;
-outer: for (;index < limit; index++) console.log(index);
+  var index = 0;
+  outer: for (;index < limit; index++) console.log(index);
 }
 countTo(3);
 ```

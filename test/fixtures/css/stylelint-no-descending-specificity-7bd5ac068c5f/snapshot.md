@@ -21,7 +21,7 @@ Stylesheet[0,26]
 
 ```
 .selector, {
-color: red;
+  color: red;
 }
 ```
 

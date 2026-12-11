@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
---some-color: red;
+  --some-color: red;
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,32]
 
 ```
 @font-face {
-font-weight: 400;
+  font-weight: 400;
 }
 ```
 

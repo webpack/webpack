@@ -1,0 +1,138 @@
+"use strict";
+
+const webpack = require("webpack");
+const { fixture } = require("../helpers/fixture");
+const { decodeMappings } = require("../../lib/util/createMappings");
+
+/** @typedef {import("../../lib/util/SourceProcessor").KeptTree} KeptTree */
+/** @typedef {import("../../lib/util/SourceProcessor").PrintOptions & { source: string, xml?: boolean }} Options */
+/** @typedef {{ code: string, map: import("../../lib/util/SourceProcessor").SourceMap | undefined }} Printed */
+/** @typedef {{ print: (source: string | KeptTree, options: Options) => Printed, keep: (source: string, options: Options) => KeptTree }} Processor */
+
+/** @type {Record<"css" | "html" | "xml" | "javascript", () => Processor>} */
+const processors = {
+	css: () => {
+		const processor = new webpack.css.syntax.SourceProcessor();
+		return {
+			print: (source, options) => processor.process(source, options),
+			keep: (source, options) =>
+				processor.process(source, { ...options, tree: true }).tree
+		};
+	},
+	javascript: () => {
+		const processor = new webpack.javascript.syntax.SourceProcessor();
+		return {
+			print: (source, options) => processor.process(source, options),
+			keep: (source, options) =>
+				processor.process(source, { ...options, tree: true }).tree
+		};
+	},
+	html: () => {
+		const processor = new webpack.html.syntax.SourceProcessor();
+		return {
+			print: (source, options) => processor.process(source, options),
+			keep: (source, options) =>
+				processor.process(source, { ...options, tree: true }).tree
+		};
+	},
+	xml: () => processors.html()
+};
+
+describe("beautify document layout", () => {
+	for (const language of /** @type {const} */ ([
+		"css",
+		"html",
+		"xml",
+		"javascript"
+	])) {
+		it(`preserves ${language} meaning across widths and kept trees`, () => {
+			const processor = processors[language]();
+			const source = fixture(language, "beautify-document-layout");
+			const options = {
+				xml: language === "xml",
+				source: "input",
+				mode: /** @type {const} */ ("beautify"),
+				printWidth: 40,
+				tabWidth: 4
+			};
+			const printed = processor.print(source, options);
+			expect(printed.code).toMatchSnapshot();
+			expect(processor.print(printed.code, options).code).toBe(printed.code);
+			const tree = processor.keep(source, options);
+			try {
+				expect(processor.print(tree, options)).toEqual(printed);
+			} finally {
+				tree.release();
+			}
+			const minified = processor.print(source, {
+				...options,
+				mode: "minify"
+			}).code;
+			expect(
+				processor.print(printed.code, { ...options, mode: "minify" }).code
+			).toBe(minified);
+			expect(
+				processor.print(source, {
+					...options,
+					mode: "minify",
+					printWidth: 1,
+					tabWidth: 0
+				}).code
+			).toBe(minified);
+		});
+	}
+
+	it("maps JavaScript names after indentation and wrapping", () => {
+		const source = fixture("javascript", "beautify-document-layout");
+		const { code, map } =
+			new webpack.javascript.syntax.SourceProcessor().process(source, {
+				mode: "beautify",
+				source: "input.js",
+				printWidth: 40
+			});
+		const original = source.split("\n");
+		const generated = code.split("\n");
+		const lines = decodeMappings(map.mappings);
+		/** @type {Set<string>} */
+		const names = new Set();
+		for (let i = 0; i < lines.length; i++) {
+			for (const segment of lines[i]) {
+				if (segment.length !== 5) continue;
+				const name = map.names[segment[4]];
+				names.add(name);
+				expect(generated[i].slice(segment[0]).startsWith(name)).toBe(true);
+				expect(original[segment[2]].slice(segment[3]).startsWith(name)).toBe(
+					true
+				);
+			}
+		}
+		expect(names.has("thirdArgument")).toBe(true);
+		expect(names.has("draw")).toBe(true);
+	});
+
+	it("formats visitor edits through the same document layout", () => {
+		const { SourceProcessor, parser } = webpack.javascript.syntax;
+		const processor = new SourceProcessor().use(
+			[parser.NodeType.Identifier],
+			(path) => {
+				if (path.name() === "draw") path.replaceWith("paint");
+			}
+		);
+		expect(
+			processor.process(fixture("javascript", "beautify-document-layout"), {
+				mode: "beautify",
+				printWidth: 40
+			}).code
+		).toMatchSnapshot();
+	});
+
+	it("formats reconstructed HTML tags on the first print", () => {
+		const processor = new webpack.html.syntax.SourceProcessor();
+		const options = { mode: /** @type {const} */ ("beautify"), printWidth: 25 };
+		const printed = processor.process(
+			fixture("html", "beautify-reconstructed-tags"),
+			options
+		).code;
+		expect(processor.process(printed, options).code).toBe(printed);
+	});
+});

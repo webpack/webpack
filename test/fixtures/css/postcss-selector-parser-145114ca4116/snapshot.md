@@ -27,7 +27,7 @@ Stylesheet[0,38]
 
 ```
 h1:after , h2:after {
-color: red;
+  color: red;
 }
 ```
 

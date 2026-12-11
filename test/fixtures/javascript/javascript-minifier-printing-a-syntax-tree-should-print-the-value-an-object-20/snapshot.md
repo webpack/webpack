@@ -34,7 +34,7 @@ Program[0,42] sourceType="module"
 
 ```
 function f(x, g) {
-return [ {a: {b: 2}}.a.b * 3 ];
+  return [{ a: { b: 2 } }.a.b * 3];
 }
 ```
 

@@ -25,8 +25,8 @@ Stylesheet[0,55]
 
 ```
 a {
-border-color: red #000;
-border-color: blue green;
+  border-color: red #000;
+  border-color: blue green;
 }
 ```
 

@@ -22,7 +22,7 @@ Stylesheet[0,20]
 
 ```
 a {
---b: [blue] {blue};
+  --b: [blue] {blue};
 }
 ```
 

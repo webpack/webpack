@@ -25,9 +25,9 @@ Stylesheet[0,28]
 
 ```
 .p {
-&:hover {
-grid-column: 1/3;
-}
+  &:hover {
+    grid-column: 1/3;
+  }
 }
 ```
 

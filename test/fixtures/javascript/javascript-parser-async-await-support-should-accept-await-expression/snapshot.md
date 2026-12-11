@@ -21,7 +21,7 @@ Program[0,31] sourceType="module"
 
 ```
 async function x(y) {
-await y;
+  await y;
 }
 ```
 

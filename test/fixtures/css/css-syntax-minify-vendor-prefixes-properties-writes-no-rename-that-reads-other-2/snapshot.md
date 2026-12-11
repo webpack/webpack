@@ -18,7 +18,7 @@ Stylesheet[0,27]
 
 ```
 a {
-text-combine-upright: all;
+  text-combine-upright: all;
 }
 ```
 

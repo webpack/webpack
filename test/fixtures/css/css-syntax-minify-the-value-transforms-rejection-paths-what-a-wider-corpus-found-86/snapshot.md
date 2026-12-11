@@ -18,7 +18,7 @@ Stylesheet[0,32]
 
 ```
 a {
-animation-delay: 416.6666667ms;
+  animation-delay: 416.6666667ms;
 }
 ```
 

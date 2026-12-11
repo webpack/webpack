@@ -27,11 +27,11 @@ Stylesheet[0,58]
 
 ```
 @keyframes k {
-0% {
-grid-area: 1/1;
-color: red;
-grid-row-start: 2;
-}
+  0% {
+    grid-area: 1/1;
+    color: red;
+    grid-row-start: 2;
+  }
 }
 ```
 

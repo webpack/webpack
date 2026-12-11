@@ -23,7 +23,7 @@ Stylesheet[0,45]
 
 ```
 a {
-color: two(2.22) two-percentage(2.22%);
+  color: two(2.22) two-percentage(2.22%);
 }
 ```
 

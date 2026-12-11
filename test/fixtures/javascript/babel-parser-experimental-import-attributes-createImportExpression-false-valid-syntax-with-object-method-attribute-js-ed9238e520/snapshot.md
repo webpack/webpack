@@ -23,7 +23,7 @@ Program[0,74] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import foo from "foo.json"with{type: "json",hasOwnProperty: "true"};
+import foo from "foo.json"with{ type: "json", hasOwnProperty: "true" };
 ```
 
 ## prints {"mode":"minify"}: code

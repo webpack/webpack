@@ -388,29 +388,32 @@ if (a) b(c, e); else f();
 if (a) b(c, e); else f();
 if (x == null) y("a,b", "c" + "]");
 if (x == null) y(`t`);
-if (x == null) y([ c, d ]);
+if (x == null) y([c, d]);
 if (x == null) y(c ? d : e);
 if (x == null) y = 1;
 if (x == null) {
-y();
-z();
+  y();
+  z();
 }
 if (a) b("it's", e); else f();
-if (a) b(function() {
-if (c) /x/.exec(d);
-}, e); else f();
-if (a) ({p: b(), q: c()}); else f();
-if (a) [ b(), c() ]; else f();
+if (a) b(
+  function() {
+    if (c) /x/.exec(d);
+  },
+  e
+); else f();
+if (a) ({ p: b(), q: c() }); else f();
+if (a) [b(), c()]; else f();
 x = (a(), !b) ? c : d;
-x = (a("p,q"), [ e, f ], !b) ? c : d;
+x = (a("p,q"), [e, f], !b) ? c : d;
 x = (a(`p`), !b) ? c : d;
 x = (a(), !--b) ? c : d;
 (a(), !b) ? c() : d();
 function r() {
-return (a("p,q"), [ e, f ], !b) ? c : d;
+  return (a("p,q"), [e, f], !b) ? c : d;
 }
 function s() {
-return (a(), !--b) ? c : d;
+  return (a(), !--b) ? c : d;
 }
 if (x == null) y("${p}", '"');
 ```

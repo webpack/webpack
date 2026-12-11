@@ -20,8 +20,8 @@ Stylesheet[0,34]
 
 ```
 a {
-flex-flow: column;
-flex-wrap: wrap;
+  flex-flow: column;
+  flex-wrap: wrap;
 }
 ```
 

@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 a:not(:hover) {
-color: red;
+  color: red;
 }
 ```
 

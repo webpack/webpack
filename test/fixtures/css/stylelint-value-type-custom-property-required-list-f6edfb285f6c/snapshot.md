@@ -30,7 +30,7 @@ Stylesheet[0,60]
 
 ```
 a {
-background: linear-gradient(45deg, red 0%, blue 100%);
+  background: linear-gradient(45deg, red 0%, blue 100%);
 }
 ```
 

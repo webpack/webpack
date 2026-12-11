@@ -23,8 +23,7 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-@scope (&) to (&) {
-}
+@scope (&) to (&) {}
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,9 +26,9 @@ error[9,9]:eof-in-qualified-rule
 
 ```
 a {
-b: 1;
+  b: 1;
 }a {
-b;
+  b;
 }
 ```
 

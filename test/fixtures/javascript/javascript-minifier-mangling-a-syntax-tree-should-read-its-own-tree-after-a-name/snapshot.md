@@ -45,11 +45,11 @@ Program[0,109] sourceType="module"
 
 ```
 class K {
-#first=1;
-#second=2;
-get() {
-return this.#first + this.#second;
-}
+  #first=1;
+  #second=2;
+  get() {
+    return this.#first + this.#second;
+  }
 }
 console.log((new K).get());
 ```

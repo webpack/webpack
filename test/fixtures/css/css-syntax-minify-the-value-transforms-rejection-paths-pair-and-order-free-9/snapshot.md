@@ -22,9 +22,9 @@ Stylesheet[0,61]
 
 ```
 a {
-outline-width: 3px;
-outline-style: dashed;
-outline-color: #1234;
+  outline-width: 3px;
+  outline-style: dashed;
+  outline-color: #1234;
 }
 ```
 

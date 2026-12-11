@@ -28,11 +28,11 @@ Stylesheet[0,68]
 
 ```
 @scope (.card) {
-.a {
-margin: 0;
-margin-inline-start: 2px;
-margin-left: 3px;
-}
+  .a {
+    margin: 0;
+    margin-inline-start: 2px;
+    margin-left: 3px;
+  }
 }
 ```
 

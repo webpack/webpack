@@ -32,9 +32,9 @@ Stylesheet[0,58]
 
 ```
 @container card (width>=400px) {
-.a {
-width: calc(var(--w)*2);
-}
+  .a {
+    width: calc(var(--w)*2);
+  }
 }
 ```
 

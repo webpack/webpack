@@ -21,7 +21,7 @@ Program[0,10] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ a ];
+x = [a];
 g();
 ```
 

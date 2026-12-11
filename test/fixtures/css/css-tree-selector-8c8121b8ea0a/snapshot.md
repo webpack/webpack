@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 :-moz-any(.a,) {
-color: red;
+  color: red;
 }
 ```
 

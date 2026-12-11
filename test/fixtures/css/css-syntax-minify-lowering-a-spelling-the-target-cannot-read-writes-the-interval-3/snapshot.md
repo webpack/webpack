@@ -30,9 +30,9 @@ Stylesheet[0,42]
 
 ```
 @media not (1px<=width<=2px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

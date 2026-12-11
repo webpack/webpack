@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a:focus-visible {
-color: red;
+  color: red;
 }
 ```
 

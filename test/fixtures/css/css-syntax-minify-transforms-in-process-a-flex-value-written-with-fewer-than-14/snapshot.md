@@ -20,7 +20,7 @@ Stylesheet[0,17]
 
 ```
 a {
-flex: auto 10px;
+  flex: auto 10px;
 }
 ```
 

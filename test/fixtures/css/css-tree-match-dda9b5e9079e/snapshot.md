@@ -25,7 +25,7 @@ Stylesheet[0,19]
 
 ```
 a {
-p: clamp(6, 7, 8);
+  p: clamp(6, 7, 8);
 }
 ```
 

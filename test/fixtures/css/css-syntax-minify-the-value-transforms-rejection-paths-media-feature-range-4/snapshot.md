@@ -31,9 +31,9 @@ Stylesheet[0,62]
 
 ```
 @media (min-width:1200px) and (min-width:1300px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

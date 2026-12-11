@@ -28,7 +28,7 @@ Program[0,24] sourceType="module"
 
 ```
 function f(o) {
-o.p = o.p + 1;
+  o.p = o.p + 1;
 }
 ```
 

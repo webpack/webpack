@@ -18,7 +18,7 @@ Stylesheet[0,28]
 
 ```
 a {
-transition-duration: .005s;
+  transition-duration: .005s;
 }
 ```
 

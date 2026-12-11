@@ -18,7 +18,7 @@ Document[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-"<b c=\"1\" d='2' e = \"3\"\tf\n=\r'4'/>"
+"<b c=\"1\" d='2' e = \"3\" f\n=\r'4'/>"
 ```
 
 ## prints {"mode":"minify"}: code

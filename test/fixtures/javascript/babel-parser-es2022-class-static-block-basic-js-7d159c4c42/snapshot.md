@@ -30,10 +30,10 @@ Program[0,70] sourceType="module"
 
 ```
 class C {
-static foo() {}
-static {
-this.bar = this.foo;
-}
+  static foo() {}
+  static {
+    this.bar = this.foo;
+  }
 }
 ```
 

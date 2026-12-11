@@ -25,9 +25,8 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {
-}a {
-animation-name: none, bar;
+@keyframes foo {}a {
+  animation-name: none, bar;
 }
 ```
 

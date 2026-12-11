@@ -23,8 +23,8 @@ Program[0,30] sourceType="module"
 
 ```
 function f() {
-if (x) return;
-y();
+  if (x) return;
+  y();
 }
 ```
 

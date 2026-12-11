@@ -20,6 +20,5 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports flex: 1 {
-}
+@supports flex: 1 {}
 ```

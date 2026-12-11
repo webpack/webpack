@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
-display: block;
+  display: block;
 }
 ```
 

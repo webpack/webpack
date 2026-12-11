@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-inset: anchor(center);
+  inset: anchor(center);
 }
 ```
 

@@ -32,8 +32,8 @@ Stylesheet[0,52]
 
 ```
 a {
-transition: a 1s,b 2s,c 3s;
-transition: -webkit-a 1s;
+  transition: a 1s,b 2s,c 3s;
+  transition: -webkit-a 1s;
 }
 ```
 

@@ -19,7 +19,7 @@ Program[0,25] sourceType="module"
 
 ```
 do {
-keep();
+  keep();
 } while (true);
 ```
 

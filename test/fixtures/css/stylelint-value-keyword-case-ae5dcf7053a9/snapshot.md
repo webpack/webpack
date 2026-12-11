@@ -23,7 +23,7 @@ Stylesheet[0,29]
 
 ```
 a {
-grid-area: auto / auto;
+  grid-area: auto / auto;
 }
 ```
 

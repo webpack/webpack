@@ -34,9 +34,9 @@ Stylesheet[0,73]
 
 ```
 @container card (width>=400px) {
-.a {
-transform: translateX(calc(1rem - 0%));
-}
+  .a {
+    transform: translateX(calc(1rem - 0%));
+  }
 }
 ```
 

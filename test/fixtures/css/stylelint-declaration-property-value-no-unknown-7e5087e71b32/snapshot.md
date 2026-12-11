@@ -28,10 +28,10 @@ Stylesheet[0,84]
 
 ```
 @property --foo {
-syntax: "<color> | <length>";
+  syntax: "<color> | <length>";
 }a {
---foo: red;
-top: var(--foo);
+  --foo: red;
+  top: var(--foo);
 }
 ```
 

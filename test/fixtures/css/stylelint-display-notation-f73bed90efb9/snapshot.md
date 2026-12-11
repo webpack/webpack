@@ -20,7 +20,7 @@ Stylesheet[0,52]
 
 ```
 a {
-display: block flow;
+  display: block flow;
 }
 ```
 

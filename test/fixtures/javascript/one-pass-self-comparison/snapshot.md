@@ -107,14 +107,14 @@ var kept = {};
 console.log(kept === kept, kept);
 var later = {};
 function setLater() {
-later = NaN;
+  later = NaN;
 }
 setLater();
 console.log(later === later);
 try {
-console.log(early === early);
+  console.log(early === early);
 } catch (e) {
-console.log("dead zone");
+  console.log("dead zone");
 }
 let early = {};
 ```

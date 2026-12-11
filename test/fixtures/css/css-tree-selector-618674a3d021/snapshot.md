@@ -23,7 +23,7 @@ Stylesheet[0,29]
 
 ```
 ::slotted(foo,bar) {
-color: red;
+  color: red;
 }
 ```
 

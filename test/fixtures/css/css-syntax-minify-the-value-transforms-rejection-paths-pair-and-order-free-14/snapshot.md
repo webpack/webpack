@@ -20,8 +20,8 @@ Stylesheet[0,50]
 
 ```
 a {
-justify-content: baseline;
-align-content: baseline;
+  justify-content: baseline;
+  align-content: baseline;
 }
 ```
 

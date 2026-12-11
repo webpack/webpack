@@ -22,6 +22,5 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-input:first-child:not(:checked) {
-}
+input:first-child:not(:checked) {}
 ```

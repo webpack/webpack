@@ -20,7 +20,7 @@ Stylesheet[0,20]
 
 ```
 :dir(rtl) {
-color: red;
+  color: red;
 }
 ```
 

@@ -38,9 +38,9 @@ Stylesheet[0,73]
 
 ```
 @supports (-webkit-mask-image:none) or (mask-image:none) or (x:y) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 

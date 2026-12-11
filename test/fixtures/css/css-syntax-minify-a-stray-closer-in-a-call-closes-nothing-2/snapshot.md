@@ -39,13 +39,13 @@ Stylesheet[0,52]
 
 ```
 .a {
-margin: f(];color:red);
+  margin: f(];color:red);
 }.a {
-top: 0;
+  top: 0;
 }.b {
-top: 1;
+  top: 1;
 }.c {
-top: 2;
+  top: 2;
 }
 ```
 

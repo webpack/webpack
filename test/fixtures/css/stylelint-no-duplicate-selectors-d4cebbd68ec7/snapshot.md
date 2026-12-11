@@ -26,9 +26,5 @@ Stylesheet[0,67]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}a {
-}a {
-}a {
-}
+a {}a {}a {}a {}
 ```

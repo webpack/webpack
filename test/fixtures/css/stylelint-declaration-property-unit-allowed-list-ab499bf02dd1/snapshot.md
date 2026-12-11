@@ -23,7 +23,7 @@ Stylesheet[0,40]
 
 ```
 a {
-animation: animation-name 1s ease;
+  animation: animation-name 1s ease;
 }
 ```
 

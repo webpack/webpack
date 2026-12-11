@@ -26,7 +26,7 @@ Program[0,105] sourceType="module"
 
 ```
 class Shoe {
-constructor() {}
+  constructor() {}
 }
 let shoe = new Shoe;
 ```

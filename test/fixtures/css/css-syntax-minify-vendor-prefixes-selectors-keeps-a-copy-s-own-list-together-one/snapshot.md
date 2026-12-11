@@ -26,7 +26,7 @@ Stylesheet[0,51]
 
 ```
 input::placeholder,textarea::placeholder {
-color: red;
+  color: red;
 }
 ```
 

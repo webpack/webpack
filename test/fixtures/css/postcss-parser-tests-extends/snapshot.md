@@ -30,10 +30,10 @@ Stylesheet[0,59]
 
 ```
 one: 1; a {
-two: 2;
-b {
-three: 3;
-}
+  two: 2;
+  b {
+    three: 3;
+  }
 }
 ```
 
