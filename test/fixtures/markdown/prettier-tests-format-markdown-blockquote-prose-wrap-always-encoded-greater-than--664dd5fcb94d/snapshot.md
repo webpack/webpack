@@ -8,52 +8,62 @@ enter:block-quote[0,102] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0
 
 ```
 Root[0,102]
-  children: Blockquote[0,102]
-    children: Blockquote[2,102]
-      children[0]: Paragraph[4,15]
-        children[0]: Text[4,8] value="a\n"
-        children[1]: Text[8,12] value=">"
-        children[2]: Text[12,14] value=" b"
-      children[1]: Paragraph[20,32]
-        children[0]: Text[20,24] value="a\n"
-        children[1]: Text[24,29] value=">"
-        children[2]: Text[29,31] value=" b"
-      children[2]: Paragraph[37,50]
-        children[0]: Text[37,41] value="a\n"
-        children[1]: Text[41,47] value=">"
-        children[2]: Text[47,49] value=" b"
-      children[3]: Paragraph[55,66]
-        children[0]: Text[55,59] value="a\n"
-        children[1]: Text[59,63] value=">"
-        children[2]: Text[63,65] value=" b"
-      children[4]: Paragraph[71,84]
-        children[0]: Text[71,75] value="a\n"
-        children[1]: Text[75,81] value=">"
-        children[2]: Text[81,83] value=" b"
-      children[5]: Paragraph[89,102]
-        children[0]: Text[89,93] value="a\n"
-        children[1]: Text[93,99] value=">"
-        children[2]: Text[99,101] value=" b"
+  children[0]: Blockquote[0,15]
+    children: Blockquote[2,15]
+      children: Paragraph[4,15]
+        children[0]: Text[4,5] value="a"
+        children[1]: Text[5,8] value="\n"
+        children[2]: Text[8,12] value=">"
+        children[3]: Text[12,14] value=" b"
+  children[1]: Blockquote[16,32]
+    children: Blockquote[18,32]
+      children: Paragraph[20,32]
+        children[0]: Text[20,21] value="a"
+        children[1]: Text[21,24] value="\n"
+        children[2]: Text[24,29] value=">"
+        children[3]: Text[29,31] value=" b"
+  children[2]: Blockquote[33,50]
+    children: Blockquote[35,50]
+      children: Paragraph[37,50]
+        children[0]: Text[37,38] value="a"
+        children[1]: Text[38,41] value="\n"
+        children[2]: Text[41,47] value=">"
+        children[3]: Text[47,49] value=" b"
+  children[3]: Blockquote[51,66]
+    children: Blockquote[53,66]
+      children: Paragraph[55,66]
+        children[0]: Text[55,56] value="a"
+        children[1]: Text[56,59] value="\n"
+        children[2]: Text[59,63] value=">"
+        children[3]: Text[63,65] value=" b"
+  children[4]: Blockquote[67,84]
+    children: Blockquote[69,84]
+      children: Paragraph[71,84]
+        children[0]: Text[71,72] value="a"
+        children[1]: Text[72,75] value="\n"
+        children[2]: Text[75,81] value=">"
+        children[3]: Text[81,83] value=" b"
+  children[5]: Blockquote[85,102]
+    children: Blockquote[87,102]
+      children: Paragraph[89,102]
+        children[0]: Text[89,90] value="a"
+        children[1]: Text[90,93] value="\n"
+        children[2]: Text[93,99] value=">"
+        children[3]: Text[99,101] value=" b"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-> > a
-> > &gt; b
-> >
-> > a
-> > &#62; b
-> >
-> > a
-> > &#x3e; b
-> >
-> > a
-> > &GT; b
-> >
-> > a
-> > &#062; b
-> >
-> > a
-> > &#x3E; b
+> > a&#10;&gt; b
+
+> > a&#10;&#62; b
+
+> > a&#10;&#x3e; b
+
+> > a&#10;&GT; b
+
+> > a&#10;&#062; b
+
+> > a&#10;&#x3E; b
 ```

@@ -37,7 +37,7 @@ Root[0,142]
 
 {
 
----
+***
 
 # including empty lines
 
@@ -47,7 +47,7 @@ bar   baz
 
 qux }}
 
----
+***
 
 # line break after %
 

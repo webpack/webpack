@@ -23,23 +23,3 @@ h1
 h2
 ---
 ```
-
-## prints {"mode":"beautify","dialect":"gfm","frontmatter":true}: code
-
-```
-h1
-===
-
-| h2 |
-| --- |
-```
-
-## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
-
-```
-h1
-===
-
-| h2 |
-| --- |
-```

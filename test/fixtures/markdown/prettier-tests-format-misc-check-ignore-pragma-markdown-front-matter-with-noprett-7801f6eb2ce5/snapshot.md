@@ -19,7 +19,7 @@ Root[0,76]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 something
 ---

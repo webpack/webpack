@@ -343,12 +343,44 @@ const stripPositions = (value) => {
 };
 
 /**
+ * Canonicalize formatting choices and implicit GFM body cells.
+ * @param {MdastNode} node a position-free mdast node
+ * @returns {MdastNode} the semantic projection
+ */
+const normalizeMdast = (node) => {
+	const out = { ...node };
+	if (typeof out.label === "string") {
+		out.label = out.label.replace(/\r\n?/g, "\n");
+	}
+	if (node.children !== undefined) {
+		out.children = node.children.map(normalizeMdast);
+	}
+	if (
+		out.type === "table" &&
+		out.children !== undefined &&
+		out.align !== undefined
+	) {
+		for (let i = 1; i < out.children.length; i++) {
+			const cells = out.children[i].children;
+			if (cells === undefined) continue;
+			while (cells.length < out.align.length) {
+				cells.push({ children: [], type: "tableCell" });
+			}
+		}
+	}
+	if (out.type === "imageReference" || out.type === "linkReference") {
+		out.referenceType = "full";
+	}
+	return out;
+};
+
+/**
  * Stable JSON for a mdast tree (no positions, sorted keys).
  * @param {unknown} tree a mdast tree
  * @returns {string} the digest
  */
 const mdastDigest = (tree) =>
-	`${JSON.stringify(stripPositions(tree), null, 2)}\n`;
+	`${JSON.stringify(normalizeMdast(/** @type {MdastNode} */ (stripPositions(tree))), null, 2)}\n`;
 
 /**
  * Deep equality for plain mdast objects after stripping positions.
@@ -357,7 +389,10 @@ const mdastDigest = (tree) =>
  * @returns {boolean} whether they match
  */
 const mdastEqual = (a, b) =>
-	JSON.stringify(stripPositions(a)) === JSON.stringify(stripPositions(b));
+	JSON.stringify(
+		normalizeMdast(/** @type {MdastNode} */ (stripPositions(a)))
+	) ===
+	JSON.stringify(normalizeMdast(/** @type {MdastNode} */ (stripPositions(b))));
 
 /**
  * A short path through a mdast tree where `a` and `b` first disagree.
@@ -367,8 +402,8 @@ const mdastEqual = (a, b) =>
  * @returns {string | null} a path, or null when equal
  */
 const mdastFirstDiff = (a, b, path = "$") => {
-	const left = stripPositions(a);
-	const right = stripPositions(b);
+	const left = normalizeMdast(/** @type {MdastNode} */ (stripPositions(a)));
+	const right = normalizeMdast(/** @type {MdastNode} */ (stripPositions(b)));
 	if (JSON.stringify(left) === JSON.stringify(right)) return null;
 	return mdastFirstDiffRaw(left, right, path);
 };

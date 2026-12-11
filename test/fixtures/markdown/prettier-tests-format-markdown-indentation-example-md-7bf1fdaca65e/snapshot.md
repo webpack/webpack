@@ -11,7 +11,7 @@ Root[0,153]
   children: List[0,153]
     children[0]: ListItem[0,25]
       children: Paragraph[2,25]
-        children: Text[2,24] value="Top level list item 1 "
+        children: Text[2,23] value="Top level list item 1"
     children[1]: ListItem[25,153]
       children[0]: Paragraph[27,49]
         children: Text[27,48] value="Top level list item 2"
@@ -34,7 +34,7 @@ Root[0,153]
 ## prints {"mode":"beautify"}: code
 
 ```
-- Top level list item 1 
+- Top level list item 1
 - Top level list item 2
   - Nested List item 1
   - Nested List item 2

@@ -12,11 +12,22 @@ Root[0,118]
     children[0]: ListItem[0,24] spread
       children[0]: Paragraph[2,7]
         children: Text[2,6] value="Text"
-      children[1]: Code[9,24] value="[title](link)\n" indented
+      children[1]: Paragraph[9,24]
+        children: Link[10,23] url[18,22]
+          children: Text[11,16] value="title"
     children[1]: ListItem[25,57] spread
       children[0]: Paragraph[27,32]
         children: Text[27,31] value="Text"
-      children[1]: Code[34,57] value="- foo\n- foo\n- bar\n" indented
+      children[1]: List[34,57]
+        children[0]: ListItem[34,41]
+          children: Paragraph[37,41]
+            children: Text[37,40] value="foo"
+        children[1]: ListItem[42,49]
+          children: Paragraph[45,49]
+            children: Text[45,48] value="foo"
+        children[2]: ListItem[50,57]
+          children: Paragraph[53,57]
+            children: Text[53,56] value="bar"
     children[2]: ListItem[58,74] spread
       children[0]: Paragraph[60,65]
         children: Text[60,64] value="Text"
@@ -29,7 +40,8 @@ Root[0,118]
     children[4]: ListItem[102,118] spread
       children[0]: Paragraph[104,109]
         children: Text[104,108] value="Text"
-      children[1]: Code[111,118] value="`foo`\n" indented
+      children[1]: Paragraph[111,118]
+        children: InlineCode[112,117] value="foo"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -37,13 +49,13 @@ Root[0,118]
 ````
 * Text
   
-      [title](link)
+  [title](link)
 
 * Text
   
-      - foo
-      - foo
-      - bar
+  - foo
+  - foo
+  - bar
 
 * Text
   
@@ -57,5 +69,5 @@ Root[0,118]
 
 * Text
   
-      `foo`
+  `foo`
 ````

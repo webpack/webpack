@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Add experimental SoA markdown parsing, printing and visitor tree editing.
+Add experimental Markdown parsing, printing and editing with reference tests.

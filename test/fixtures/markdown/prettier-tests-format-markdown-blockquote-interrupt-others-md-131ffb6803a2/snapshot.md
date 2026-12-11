@@ -20,11 +20,14 @@ Root[0,282]
       children: Text[62,113] value="is interrupted by block quote.](http://example.com)"
   children[4]: Paragraph[115,132]
     children: Text[115,131] value="[[This wiki link"
-  children[5]: Blockquote[132,282]
-    children[0]: Paragraph[134,167]
+  children[5]: Blockquote[132,167]
+    children: Paragraph[134,167]
       children: Text[134,166] value="is interrupted by block quote.]]"
-    children[1]: Paragraph[170,282]
-      children: Text[170,281] value="This is a block quote and this paragraph\n    > is interrupted neither by block quote nor indented code block."
+  children[6]: Blockquote[168,282]
+    children: Paragraph[170,282]
+      children[0]: Text[170,210] value="This is a block quote and this paragraph"
+      children[1]: Text[210,213] value="\n"
+      children[2]: Text[217,281] value="> is interrupted neither by block quote nor indented code block."
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -41,7 +44,6 @@ This paragraph
 [[This wiki link
 
 > is interrupted by block quote.]]
->
-> This is a block quote and this paragraph
->     \> is interrupted neither by block quote nor indented code block\.
+
+> This is a block quote and this paragraph&#10;\> is interrupted neither by block quote nor indented code block\.
 ```

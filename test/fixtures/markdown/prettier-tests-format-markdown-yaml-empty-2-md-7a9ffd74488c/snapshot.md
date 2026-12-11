@@ -17,9 +17,9 @@ Root[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
----
+***
 
 Content
 ```

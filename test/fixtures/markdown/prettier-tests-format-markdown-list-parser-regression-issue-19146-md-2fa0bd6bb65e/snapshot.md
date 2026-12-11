@@ -14,8 +14,12 @@ Root[0,24]
         children: Text[3,6] value="foo"
       children[1]: List[10,24]
         children: ListItem[10,24]
-          children: Paragraph[12,24]
-            children: Text[12,23] value="bar\n\t - baz"
+          children[0]: Paragraph[12,16]
+            children: Text[12,15] value="bar"
+          children[1]: List[18,24]
+            children: ListItem[18,24]
+              children: Paragraph[20,24]
+                children: Text[20,23] value="baz"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -23,5 +27,5 @@ Root[0,24]
 ```
 - foo
   - bar
-    	 - baz
+    - baz
 ```

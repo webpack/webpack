@@ -9,7 +9,11 @@ enter:paragraph[0,69] enter:chunk-text[0,68] enter:data[0,68] exit:data[0,68] ex
 ```
 Root[0,69]
   children: Paragraph[0,69]
-    children: Text[0,68] value="| abc | def | ghi |\n| --- | --- | --- |\n| 👍👍👍 | 👍👍👍 | 👍👍👍 |"
+    children[0]: Text[0,19] value="| abc | def | ghi |"
+    children[1]: Text[19,20] value="\n"
+    children[2]: Text[20,39] value="| --- | --- | --- |"
+    children[3]: Text[39,40] value="\n"
+    children[4]: Text[40,68] value="| 👍👍👍 | 👍👍👍 | 👍👍👍 |"
 ```
 
 ## prints {"mode":"beautify"}: code

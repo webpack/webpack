@@ -8,14 +8,8 @@ enter:html-flow[0,5] exit:html-flow[0,5] enter:line-ending-blank[5,6] exit:line-
 
 ```
 Root[0,261]
-  children[0]: Html[0,5] value="<!--\n"
-  children[1]: Paragraph[6,140]
-    children: Text[6,139] value="The folllowing takes from https://github.com/formio/angular/blob/a72af4c9989666502e89d5daaf27e8d1ea6fa6e3/README.md?plain=1#L204-L205"
-  children[2]: Paragraph[141,178]
-    children: Text[141,177] value="The space should be able to collapse"
-  children[3]: Paragraph[179,183]
-    children: Text[179,182] value="-->"
-  children[4]: Paragraph[184,261]
+  children[0]: Html[0,183] value="<!--\n\nThe folllowing takes from https://github.com/formio/angular/blob/a72af4c9989666502e89d5daaf27e8d1ea6fa6e3/README.md?plain=1#L204-L205\n\nThe space should be able to collapse\n\n-->\n"
+  children[1]: Paragraph[184,261]
     children[0]: Html[184,226] value="<a href=\"https://form.io\" target=\"_blank\">"
     children[1]: Text[226,233] value="Form.io"
     children[2]: Html[233,237] value="</a>"

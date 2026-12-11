@@ -19,9 +19,9 @@ Root[0,97]
 ```
 <!-- placeholder for continuous thematic breaks not being treated as yaml -->
 
----
+***
 
----
+***
 
----
+***
 ```

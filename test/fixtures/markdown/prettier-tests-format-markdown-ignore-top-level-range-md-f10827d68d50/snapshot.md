@@ -8,21 +8,38 @@ enter:html-flow[0,81] exit:html-flow[0,81] enter:line-ending-blank[81,82] exit:l
 
 ```
 Root[0,386]
-  children[0]: Html[0,81] value="<!-- prettier-ignore-start -->\n<!-- some tool start (this should be ignored) -->\n"
-  children[1]: Paragraph[82,129]
-    children: Text[82,128] value="| some | table |\n| - | - |\n| 1 | a |\n| 2 | b |"
-  children[2]: Html[130,182] value="<!-- some tool end -->\n<!-- prettier-ignore-end -->\n"
-  children[3]: Blockquote[183,386]
-    children[0]: Html[185,271] value="<!-- prettier-ignore-start -->\n> <!-- some tool start (this shouldn't be ignored) -->\n"
-    children[1]: Paragraph[275,328]
-      children: Text[275,327] value="| some | table |\n| - | - |\n| 1 | a |\n| 2 | b |"
-    children[2]: Html[332,386] value="<!-- some tool end -->\n> <!-- prettier-ignore-end -->\n"
+  children[0]: Html[0,31] value="<!-- prettier-ignore-start -->\n"
+  children[1]: Html[31,81] value="<!-- some tool start (this should be ignored) -->\n"
+  children[2]: Paragraph[82,129]
+    children[0]: Text[82,98] value="| some | table |"
+    children[1]: Text[98,99] value="\n"
+    children[2]: Text[99,108] value="| - | - |"
+    children[3]: Text[108,109] value="\n"
+    children[4]: Text[109,118] value="| 1 | a |"
+    children[5]: Text[118,119] value="\n"
+    children[6]: Text[119,128] value="| 2 | b |"
+  children[3]: Html[130,153] value="<!-- some tool end -->\n"
+  children[4]: Html[153,182] value="<!-- prettier-ignore-end -->\n"
+  children[5]: Blockquote[183,386]
+    children[0]: Html[185,216] value="<!-- prettier-ignore-start -->\n"
+    children[1]: Html[218,271] value="<!-- some tool start (this shouldn't be ignored) -->\n"
+    children[2]: Paragraph[275,328]
+      children[0]: Text[275,291] value="| some | table |"
+      children[1]: Text[291,294] value="\n"
+      children[2]: Text[294,303] value="| - | - |"
+      children[3]: Text[303,306] value="\n"
+      children[4]: Text[306,315] value="| 1 | a |"
+      children[5]: Text[315,318] value="\n"
+      children[6]: Text[318,327] value="| 2 | b |"
+    children[3]: Html[332,355] value="<!-- some tool end -->\n"
+    children[4]: Html[357,386] value="<!-- prettier-ignore-end -->\n"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
 <!-- prettier-ignore-start -->
+
 <!-- some tool start (this should be ignored) -->
 
 | some | table |
@@ -31,24 +48,25 @@ Root[0,386]
 | 2 | b |
 
 <!-- some tool end -->
+
 <!-- prettier-ignore-end -->
 
 > <!-- prettier-ignore-start -->
-> > <!-- some tool start (this shouldn't be ignored) -->
 >
-> \| some \| table \|
-> \| \- \| \- \|
-> \| 1 \| a \|
-> \| 2 \| b \|
+> <!-- some tool start (this shouldn't be ignored) -->
+>
+> | some | table |&#10;| - | - |&#10;| 1 | a |&#10;| 2 | b |
 >
 > <!-- some tool end -->
-> > <!-- prettier-ignore-end -->
+>
+> <!-- prettier-ignore-end -->
 ```
 
 ## prints {"mode":"beautify","dialect":"gfm","frontmatter":true}: code
 
 ```
 <!-- prettier-ignore-start -->
+
 <!-- some tool start (this should be ignored) -->
 
 | some | table |
@@ -57,10 +75,12 @@ Root[0,386]
 | 2 | b |
 
 <!-- some tool end -->
+
 <!-- prettier-ignore-end -->
 
 > <!-- prettier-ignore-start -->
-> > <!-- some tool start (this shouldn't be ignored) -->
+>
+> <!-- some tool start (this shouldn't be ignored) -->
 >
 > | some | table |
 > | --- | --- |
@@ -68,13 +88,15 @@ Root[0,386]
 > | 2 | b |
 >
 > <!-- some tool end -->
-> > <!-- prettier-ignore-end -->
+>
+> <!-- prettier-ignore-end -->
 ```
 
 ## prints {"mode":"minify","dialect":"gfm","frontmatter":true}: code
 
 ```
 <!-- prettier-ignore-start -->
+
 <!-- some tool start (this should be ignored) -->
 
 | some | table |
@@ -83,10 +105,12 @@ Root[0,386]
 | 2 | b |
 
 <!-- some tool end -->
+
 <!-- prettier-ignore-end -->
 
 > <!-- prettier-ignore-start -->
-> > <!-- some tool start (this shouldn't be ignored) -->
+>
+> <!-- some tool start (this shouldn't be ignored) -->
 >
 > | some | table |
 > | --- | --- |
@@ -94,5 +118,6 @@ Root[0,386]
 > | 2 | b |
 >
 > <!-- some tool end -->
-> > <!-- prettier-ignore-end -->
+>
+> <!-- prettier-ignore-end -->
 ```

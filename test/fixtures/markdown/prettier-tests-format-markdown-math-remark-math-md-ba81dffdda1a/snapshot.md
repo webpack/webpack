@@ -10,7 +10,11 @@ enter:html-flow[0,98] exit:html-flow[0,98] enter:line-ending-blank[98,99] exit:l
 Root[0,461]
   children[0]: Html[0,98] value="<!-- tests from https://github.com/Rokt33r/remark-math/blob/9e13e49/specs/remark-math.spec.js -->\n"
   children[1]: Paragraph[99,118]
-    children: Text[99,117] value="$$\n\\beta+\\gamma\n$$"
+    children[0]: Text[99,101] value="$$"
+    children[1]: Text[101,102] value="\n"
+    children[2]: Text[102,114] value="\\beta+\\gamma"
+    children[3]: Text[114,115] value="\n"
+    children[4]: Text[115,117] value="$$"
   children[2]: ThematicBreak[119,123]
   children[3]: Paragraph[124,134]
     children[0]: Text[124,131] value="$\\alpha"
@@ -45,12 +49,21 @@ Root[0,461]
     children[2]: Text[238,239] value="$"
   children[16]: ThematicBreak[241,245]
   children[17]: Paragraph[246,261]
-    children[0]: Text[246,255] value="$$\n\\alpha"
-    children[1]: Text[255,257] value="$"
-    children[2]: Text[257,260] value="\n$$"
+    children[0]: Text[246,248] value="$$"
+    children[1]: Text[248,249] value="\n"
+    children[2]: Text[249,255] value="\\alpha"
+    children[3]: Text[255,257] value="$"
+    children[4]: Text[257,258] value="\n"
+    children[5]: Text[258,260] value="$$"
   children[18]: ThematicBreak[262,266]
   children[19]: Paragraph[267,286]
-    children: Text[267,285] value="tango\n$$\n\\alpha\n$$"
+    children[0]: Text[267,272] value="tango"
+    children[1]: Text[272,273] value="\n"
+    children[2]: Text[273,275] value="$$"
+    children[3]: Text[275,276] value="\n"
+    children[4]: Text[276,282] value="\\alpha"
+    children[5]: Text[282,283] value="\n"
+    children[6]: Text[283,285] value="$$"
   children[20]: ThematicBreak[287,291]
   children[21]: Paragraph[292,304]
     children[0]: Text[292,294] value="$$"
@@ -58,20 +71,42 @@ Root[0,461]
     children[2]: Text[296,303] value="alpha$$"
   children[22]: ThematicBreak[305,309]
   children[23]: Paragraph[310,339]
-    children: Text[310,338] value="$$\\alpha$$\n$$\n\\alpha\\beta\n$$"
+    children[0]: Text[310,320] value="$$\\alpha$$"
+    children[1]: Text[320,321] value="\n"
+    children[2]: Text[321,323] value="$$"
+    children[3]: Text[323,324] value="\n"
+    children[4]: Text[324,335] value="\\alpha\\beta"
+    children[5]: Text[335,336] value="\n"
+    children[6]: Text[336,338] value="$$"
   children[24]: ThematicBreak[340,344]
   children[25]: Blockquote[345,369]
     children: Paragraph[347,369]
-      children: Text[347,368] value="$$\n\\alpha\\beta\n$$"
+      children[0]: Text[347,349] value="$$"
+      children[1]: Text[349,352] value="\n"
+      children[2]: Text[352,363] value="\\alpha\\beta"
+      children[3]: Text[363,366] value="\n"
+      children[4]: Text[366,368] value="$$"
   children[26]: ThematicBreak[370,374]
   children[27]: Paragraph[375,398]
-    children: Text[377,397] value="$$$\n    \\alpha\n$$$"
+    children[0]: Text[377,380] value="$$$"
+    children[1]: Text[380,381] value="\n"
+    children[2]: Text[385,391] value="\\alpha"
+    children[3]: Text[391,392] value="\n"
+    children[4]: Text[394,397] value="$$$"
   children[28]: ThematicBreak[399,403]
   children[29]: Paragraph[404,423]
-    children: Text[404,422] value="$$  must\n\\alpha\n$$"
+    children[0]: Text[404,412] value="$$  must"
+    children[1]: Text[412,413] value="\n"
+    children[2]: Text[413,419] value="\\alpha"
+    children[3]: Text[419,420] value="\n"
+    children[4]: Text[420,422] value="$$"
   children[30]: ThematicBreak[424,428]
   children[31]: Paragraph[429,442]
-    children: Text[429,441] value="$$\n\\alpha\n$$"
+    children[0]: Text[429,431] value="$$"
+    children[1]: Text[431,432] value="\n"
+    children[2]: Text[432,438] value="\\alpha"
+    children[3]: Text[438,439] value="\n"
+    children[4]: Text[439,441] value="$$"
   children[32]: Code[442,461] value="code fence\n"
 ```
 
@@ -84,77 +119,75 @@ $$
 \beta+\gamma
 $$
 
----
+***
 
 $\alpha\$
 
----
+***
 
 \$\alpha\$
 
----
+***
 
 \\$\alpha$
 
----
+***
 
 `$`\alpha$
 
----
+***
 
 $\alpha`$` foo
 
----
+***
 
 $`\alpha`$
 
----
+***
 
 $\alpha\$$
 
----
+***
 
 $$
 \alpha\$
 $$
 
----
+***
 
 tango
 $$
 \alpha
 $$
 
----
+***
 
 $$\\alpha$$
 
----
+***
 
 $$\alpha$$
 $$
 \alpha\beta
 $$
 
----
+***
 
-> \$\$
-> \\alpha\\beta
-> \$\$
+> $$&#10;\alpha\beta&#10;$$
 
----
+***
 
-\$\$\$
-    \\alpha
-\$\$\$
+$$$
+\alpha
+$$$
 
----
+***
 
 $$  must
 \alpha
 $$
 
----
+***
 
 $$
 \alpha

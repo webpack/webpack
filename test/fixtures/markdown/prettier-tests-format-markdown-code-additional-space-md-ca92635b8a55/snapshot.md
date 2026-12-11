@@ -18,18 +18,24 @@ Root[0,628]
         children: Text[59,128] value="Open terminal (e.g. Terminal, iTerm, Git Bash or Git Shell) and type:"
       children[2]: Code[132,238] name="sh" value="git clone https://github.com/<your_username>/jest\ncd jest\ngit checkout -b my_branch\n" lang[135,137]
       children[3]: Paragraph[241,302]
-        children[0]: Text[241,258] value="Note:\nReplace "
-        children[1]: InlineCode[258,275] value="<your_username>"
-        children[2]: Text[275,301] value=" with your GitHub username"
+        children[0]: Text[241,246] value="Note:"
+        children[1]: Text[246,250] value="\n"
+        children[2]: Text[250,258] value="Replace "
+        children[3]: InlineCode[258,275] value="<your_username>"
+        children[4]: Text[275,301] value=" with your GitHub username"
     children[1]: ListItem[303,628] spread
       children[0]: Paragraph[306,482]
         children[0]: Text[306,310] value="Run "
         children[1]: InlineCode[310,324] value="yarn install"
-        children[2]: Text[324,355] value=".\nOn Windows:\nTo install "
-        children[3]: Link[355,410] url[362,409]
+        children[2]: Text[324,325] value="."
+        children[3]: Text[325,329] value="\n"
+        children[4]: Text[329,340] value="On Windows:"
+        children[5]: Text[340,344] value="\n"
+        children[6]: Text[344,355] value="To install "
+        children[7]: Link[355,410] url[362,409]
           children: Text[356,360] value="Yarn"
-        children[4]: Text[410,475] value=" on Windows you may need to download either node.js or Chocolatey"
-        children[5]: Html[475,481] value="<br />"
+        children[8]: Text[410,475] value=" on Windows you may need to download either node.js or Chocolatey"
+        children[9]: Html[475,481] value="<br />"
       children[1]: Code[486,518] name="sh" value="yarn install\n" lang[490,492]
       children[2]: Paragraph[521,592]
         children: Text[522,591] value="To check your version of Yarn and ensure it's installed you can type:"
@@ -49,12 +55,9 @@ Root[0,628]
    git checkout -b my_branch
    ```
    
-   Note\:
-   Replace `<your_username>` with your GitHub username
+   Note:&#10;Replace `<your_username>` with your GitHub username
 
-2. Run `yarn install`\.
-   On Windows\:
-   To install [Yarn](https://yarnpkg.com/en/docs/install#windows-tab) on Windows you may need to download either node.js or Chocolatey<br />
+2. Run `yarn install`.&#10;On Windows:&#10;To install [Yarn](https://yarnpkg.com/en/docs/install#windows-tab) on Windows you may need to download either node.js or Chocolatey<br />
    
    ```sh
    yarn install

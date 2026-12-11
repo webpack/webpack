@@ -10,12 +10,13 @@ enter:block-quote[0,196] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0
 Root[0,196]
   children: Blockquote[0,196]
     children: Paragraph[2,196]
-      children: Text[2,195] value="This is a long long long long long long long long long long long long long long long paragraph.\nThis is a long long long long long long long long long long long long long long long paragraph."
+      children[0]: Text[2,97] value="This is a long long long long long long long long long long long long long long long paragraph."
+      children[1]: Text[97,100] value="\n"
+      children[2]: Text[100,195] value="This is a long long long long long long long long long long long long long long long paragraph."
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-> This is a long long long long long long long long long long long long long long long paragraph\.
-> This is a long long long long long long long long long long long long long long long paragraph\.
+> This is a long long long long long long long long long long long long long long long paragraph.&#10;This is a long long long long long long long long long long long long long long long paragraph.
 ```

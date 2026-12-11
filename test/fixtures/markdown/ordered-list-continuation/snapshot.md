@@ -14,7 +14,9 @@ Root[0,17]
         children: Text[3,4] value="a"
     children[1]: ListItem[5,17]
       children: Paragraph[10,17]
-        children: Text[10,16] value="b\nc"
+        children[0]: Text[10,11] value="b"
+        children[1]: Text[11,12] value="\n"
+        children[2]: Text[15,16] value="c"
 ```
 
 ## prints {"mode":"beautify"}: code

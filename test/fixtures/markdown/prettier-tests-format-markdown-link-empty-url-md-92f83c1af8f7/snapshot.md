@@ -35,23 +35,23 @@ Root[0,128]
 ## prints {"mode":"beautify"}: code
 
 ```
-[link]( "title")
+[link](<> "title")
 
-[link]()
+[link](<>)
 
-[link]()
+[link](<>)
 
----
+***
 
-![link]( "title")
+![link](<> "title")
 
-![link]()
+![link](<>)
 
-![link]()
+![link](<>)
 
----
+***
 
-[link]:  "title"
+[link]: <> "title"
 
-[link]: 
+[link]: <>
 ```

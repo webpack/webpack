@@ -14,5 +14,5 @@ Root[0,4]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 ```

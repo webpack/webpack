@@ -8,30 +8,31 @@ enter:block-quote[0,41] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0,
 
 ```
 Root[0,41]
-  children: Blockquote[0,41]
-    children[0]: Paragraph[2,10]
+  children[0]: Blockquote[0,10]
+    children: Paragraph[2,10]
       children[0]: Text[2,4] value=">"
       children[1]: Text[4,7] value="\n"
       children[2]: Text[7,9] value=">"
-    children[1]: Paragraph[13,25]
+  children[1]: Blockquote[11,25]
+    children: Paragraph[13,25]
       children[0]: Emphasis[13,19]
         children: Text[14,18] value="text"
       children[1]: Text[19,22] value=" > "
       children[2]: Text[22,24] value=">"
-    children[2]: Paragraph[28,41]
-      children[0]: Text[28,34] value="abc\n"
-      children[1]: Text[34,36] value=">"
-      children[2]: Text[36,40] value=" abc"
+  children[2]: Blockquote[26,41]
+    children: Paragraph[28,41]
+      children[0]: Text[28,31] value="abc"
+      children[1]: Text[31,34] value="\n"
+      children[2]: Text[34,36] value=">"
+      children[3]: Text[36,40] value=" abc"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-> \>
-> \>
->
+> \>&#10;\>
+
 > *text* > \>
->
-> abc
-> \> abc
+
+> abc&#10;\> abc
 ```

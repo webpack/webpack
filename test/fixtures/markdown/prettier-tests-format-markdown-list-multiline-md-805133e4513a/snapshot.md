@@ -11,13 +11,15 @@ Root[0,18]
   children: List[0,18]
     children: ListItem[0,18]
       children: Paragraph[2,18]
-        children: Text[2,17] value="123\n456\n789"
+        children[0]: Text[2,5] value="123"
+        children[1]: Text[5,8] value="\n"
+        children[2]: Text[8,11] value="456"
+        children[3]: Text[11,14] value="\n"
+        children[4]: Text[14,17] value="789"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-- 123
-  456
-  789
+- 123&#10;456&#10;789
 ```

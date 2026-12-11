@@ -17,7 +17,9 @@ Root[0,110]
         children: Text[24,33] value="list item"
     children[2]: ListItem[35,110]
       children: Paragraph[38,110]
-        children: Text[38,109] value="list item\n1000000000. ordered list marker can't have more than 9 digits"
+        children[0]: Text[38,47] value="list item"
+        children[1]: Text[47,48] value="\n"
+        children[2]: Text[48,109] value="1000000000. ordered list marker can't have more than 9 digits"
 ```
 
 ## prints {"mode":"beautify"}: code

@@ -9,24 +9,40 @@ enter:paragraph[0,37] enter:chunk-text[0,36] enter:data[0,36] exit:data[0,36] ex
 ```
 Root[0,305]
   children[0]: Paragraph[0,37]
-    children: Text[0,36] value="{{% blocks/cover\ntitle=\"Welcome\"\n%}}"
+    children[0]: Text[0,16] value="{{% blocks/cover"
+    children[1]: Text[16,17] value="\n"
+    children[2]: Text[17,32] value="title=\"Welcome\""
+    children[3]: Text[32,33] value="\n"
+    children[4]: Text[33,36] value="%}}"
   children[1]: Paragraph[38,145]
     children: Text[38,144] value="This input uses Hugo shortcode. Prettier doesn't support this explicitly but it shouldn't break it either."
   children[2]: Paragraph[146,168]
     children: Text[146,167] value="{{% /blocks/cover %}}"
   children[3]: ThematicBreak[169,173]
   children[4]: Paragraph[174,195]
-    children: Text[174,194] value="{{% blocks/cover\n%}}"
+    children[0]: Text[174,190] value="{{% blocks/cover"
+    children[1]: Text[190,191] value="\n"
+    children[2]: Text[191,194] value="%}}"
   children[5]: Paragraph[196,218]
-    children: Text[196,217] value="{{% blocks/cover\n%%}}"
+    children[0]: Text[196,212] value="{{% blocks/cover"
+    children[1]: Text[212,213] value="\n"
+    children[2]: Text[213,217] value="%%}}"
   children[6]: Paragraph[219,240]
-    children: Text[219,239] value="{{% blocks/cover\n}}}"
+    children[0]: Text[219,235] value="{{% blocks/cover"
+    children[1]: Text[235,236] value="\n"
+    children[2]: Text[236,239] value="}}}"
   children[7]: Paragraph[241,263]
-    children: Text[241,262] value="{{{% blocks/cover\n%}}"
+    children[0]: Text[241,258] value="{{{% blocks/cover"
+    children[1]: Text[258,259] value="\n"
+    children[2]: Text[259,262] value="%}}"
   children[8]: Paragraph[264,284]
-    children: Text[264,283] value="{% blocks/cover\n%}}"
+    children[0]: Text[264,279] value="{% blocks/cover"
+    children[1]: Text[279,280] value="\n"
+    children[2]: Text[280,283] value="%}}"
   children[9]: Paragraph[285,305]
-    children: Text[285,304] value="{{ blocks/cover\n%}}"
+    children[0]: Text[285,300] value="{{ blocks/cover"
+    children[1]: Text[300,301] value="\n"
+    children[2]: Text[301,304] value="%}}"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -40,7 +56,7 @@ This input uses Hugo shortcode. Prettier doesn't support this explicitly but it 
 
 {{% /blocks/cover %}}
 
----
+***
 
 {{% blocks/cover
 %}}

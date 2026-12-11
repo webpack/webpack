@@ -18,7 +18,7 @@ Root[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 hello: world
 ---

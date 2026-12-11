@@ -15,9 +15,9 @@ Root[0,8]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
----
+***
 ```
 
 ## prints {"mode":"beautify","dialect":"gfm","frontmatter":true}: code

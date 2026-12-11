@@ -19,7 +19,9 @@ Root[0,43]
     children: Text[25,32] value="outside"
   children[4]: Blockquote[34,43]
     children: Paragraph[36,43]
-      children: Text[36,42] value="a\nlazy"
+      children[0]: Text[36,37] value="a"
+      children[1]: Text[37,38] value="\n"
+      children[2]: Text[38,42] value="lazy"
 ```
 
 ## prints {"mode":"beautify"}: code

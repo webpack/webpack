@@ -6,7 +6,7 @@ enter:atx-heading[0,11] enter:atx-heading-sequence[0,1] exit:atx-heading-sequenc
 
 ## parses: tree
 
-````
+```
 Root[0,35371]
   children[0]: Heading[0,11] value=1
     children: Text[2,10] value="Prettier"
@@ -66,10 +66,12 @@ Root[0,35371]
     children[0]: Text[853,884] value="It removes all original styling"
     children[1]: Link[884,907] url[889,906]
       children: Text[885,887] value="*"
-    children[2]: Text[907,986] value=" and ensures that all outputted code\nconforms to a consistent style. (See this "
-    children[3]: Link[986,1040] url[998,1039]
+    children[2]: Text[907,943] value=" and ensures that all outputted code"
+    children[3]: Text[943,944] value="\n"
+    children[4]: Text[944,986] value="conforms to a consistent style. (See this "
+    children[5]: Link[986,1040] url[998,1039]
       children: Text[987,996] value="blog post"
-    children[4]: Text[1040,1041] value=")"
+    children[6]: Text[1040,1041] value=")"
   children[5]: Html[1043,1107] value="<details>\n<summary><strong>Table of Contents</strong></summary>\n"
   children[6]: Html[1108,1161] value="<!-- Do not edit TOC, regenerate with `yarn toc` -->\n"
   children[7]: Html[1162,1175] value="<!-- toc -->\n"
@@ -267,35 +269,42 @@ Root[0,35371]
   children[15]: Code[3144,3183] name="js" value="foo(arg1, arg2, arg3, arg4);\n" lang[3147,3149]
   children[16]: Paragraph[3184,3282]
     children: Text[3184,3281] value="It fits in a single line so it's going to stay as is. However, we've all run into this situation:"
-  children[17]: Html[3283,3416] value="<!-- prettier-ignore -->\n```js\nfoo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());\n```\n"
-  children[18]: Paragraph[3417,3586]
+  children[17]: Html[3283,3308] value="<!-- prettier-ignore -->\n"
+  children[18]: Code[3308,3416] name="js" value="foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());\n" lang[3311,3313]
+  children[19]: Paragraph[3417,3586]
     children: Text[3417,3585] value="Suddenly our previous format for calling function breaks down because this is too long. Prettier is going to do the painstaking work of reprinting it like that for you:"
-  children[19]: Code[3587,3705] name="js" value="foo(\n  reallyLongArg(),\n  omgSoManyParameters(),\n  IShouldRefactorThis(),\n  isThereSeriouslyAnotherOne()\n);\n" lang[3590,3592]
-  children[20]: Paragraph[3706,4042]
+  children[20]: Code[3587,3705] name="js" value="foo(\n  reallyLongArg(),\n  omgSoManyParameters(),\n  IShouldRefactorThis(),\n  isThereSeriouslyAnotherOne()\n);\n" lang[3590,3592]
+  children[21]: Paragraph[3706,4042]
     children[0]: Text[3706,3742] value="Prettier enforces a consistent code "
     children[1]: Strong[3742,3751]
       children: Text[3744,3749] value="style"
     children[2]: Text[3751,3871] value=" (i.e. code formatting that won't affect the AST) across your entire codebase because it disregards the original styling"
     children[3]: Link[3871,3894] url[3876,3893]
       children: Text[3872,3874] value="*"
-    children[4]: Text[3894,4041] value=" by parsing it away and re-printing the parsed AST with its own rules that take the maximum line length\ninto account, wrapping code when necessary."
-  children[21]: Paragraph[4043,4212]
+    children[4]: Text[3894,3997] value=" by parsing it away and re-printing the parsed AST with its own rules that take the maximum line length"
+    children[5]: Text[3997,3998] value="\n"
+    children[6]: Text[3998,4041] value="into account, wrapping code when necessary."
+  children[22]: Paragraph[4043,4212]
     children[0]: Html[4043,4095] value="<a href=\"#styling-footnote\" name=\"styling-footnote\">"
     children[1]: Text[4095,4097] value="*"
     children[2]: Html[4097,4101] value="</a>"
     children[3]: Emphasis[4101,4211] underscore
-      children[0]: Text[4102,4171] value="Well actually, some\noriginal styling is preserved when practical—see "
-      children[1]: LinkReference[4171,4184] name="empty lines" value="empty lines"
+      children[0]: Text[4102,4121] value="Well actually, some"
+      children[1]: Text[4121,4122] value="\n"
+      children[2]: Text[4122,4171] value="original styling is preserved when practical—see "
+      children[3]: LinkReference[4171,4184] name="empty lines" value="empty lines"
         children: Text[4172,4183] value="empty lines"
-      children[2]: Text[4184,4189] value=" and "
-      children[3]: LinkReference[4189,4209] name="multi-line objects" value="multi-line\nobjects"
-        children: Text[4190,4208] value="multi-line\nobjects"
-      children[4]: Text[4209,4210] value="."
-  children[22]: Definition[4213,4252] name="empty lines" value="empty lines" url[4227,4251]
-  children[23]: Definition[4252,4305] name="multi-line objects" value="multi-line objects" url[4273,4304]
-  children[24]: Paragraph[4306,4385]
+      children[4]: Text[4184,4189] value=" and "
+      children[5]: LinkReference[4189,4209] name="multi-line objects" value="multi-line\nobjects"
+        children[0]: Text[4190,4200] value="multi-line"
+        children[1]: Text[4200,4201] value="\n"
+        children[2]: Text[4201,4208] value="objects"
+      children[6]: Text[4209,4210] value="."
+  children[23]: Definition[4213,4252] name="empty lines" value="empty lines" url[4227,4251]
+  children[24]: Definition[4252,4305] name="multi-line objects" value="multi-line objects" url[4273,4304]
+  children[25]: Paragraph[4306,4385]
     children: Text[4306,4384] value="If you want to learn more, these two conference talks are great introductions:"
-  children[25]: Paragraph[4386,4750]
+  children[26]: Paragraph[4386,4750]
     children[0]: Html[4386,4440] value="<a href=\"https://www.youtube.com/watch?v=hkfBvpEfWdA\">"
     children[1]: Html[4440,4563] value="<img width=\"298\" src=\"https://cloud.githubusercontent.com/assets/197597/24886367/dda8a6f0-1e08-11e7-865b-22492450f10f.png\">"
     children[2]: Html[4563,4567] value="</a>"
@@ -303,13 +312,13 @@ Root[0,35371]
     children[4]: Html[4568,4622] value="<a href=\"https://www.youtube.com/watch?v=0Q4kUNx85_4\">"
     children[5]: Html[4622,4745] value="<img width=\"298\" src=\"https://cloud.githubusercontent.com/assets/197597/24886368/ddacd6f8-1e08-11e7-806a-9febd23cbf47.png\">"
     children[6]: Html[4745,4749] value="</a>"
-  children[26]: Heading[4752,4769] value=2
+  children[27]: Heading[4752,4769] value=2
     children: Text[4755,4768] value="Why Prettier?"
-  children[27]: Heading[4770,4811] value=3
+  children[28]: Heading[4770,4811] value=3
     children: Text[4774,4810] value="Building and enforcing a style guide"
-  children[28]: Paragraph[4812,5187]
+  children[29]: Paragraph[4812,5187]
     children: Text[4812,5186] value="By far the biggest reason for adopting Prettier is to stop all the on-going debates over styles. It is generally accepted that having a common style guide is valuable for a project and team but getting there is a very painful and unrewarding process. People get very emotional around particular ways of writing code and nobody likes spending time writing and receiving nits."
-  children[29]: List[5187,6300]
+  children[30]: List[5187,6300]
     children[0]: ListItem[5187,5332]
       children: Paragraph[5189,5332]
         children: Text[5189,5331] value="“We want to free mental threads and end discussions around style. While sometimes fruitful, these discussions are for the most part wasteful.”"
@@ -331,11 +340,11 @@ Root[0,35371]
     children[6]: ListItem[6069,6300]
       children: Paragraph[6071,6300]
         children: Text[6071,6299] value="“It reminds me of how Steve Jobs used to wear the same clothes every day because he has a million decisions to make and he didn't want to be bothered to make trivial ones like picking out clothes. I think Prettier is like that.”"
-  children[30]: Heading[6301,6323] value=3
+  children[31]: Heading[6301,6323] value=3
     children: Text[6305,6322] value="Helping Newcomers"
-  children[31]: Paragraph[6324,6799]
+  children[32]: Paragraph[6324,6799]
     children: Text[6324,6798] value="Prettier is usually introduced by people with experience in the current codebase and JavaScript but the people that disproportionally benefit from it are newcomers to the codebase. One may think that it's only useful for people with very limited programming experience, but we've seen it quicken the ramp up time from experienced engineers joining the company, as they likely used a different coding style before, and developers coming from a different programming language."
-  children[32]: List[6799,7300]
+  children[33]: List[6799,7300]
     children[0]: ListItem[6799,6894]
       children: Paragraph[6801,6894]
         children: Text[6801,6893] value="“My motivations for using Prettier are: appearing that I know how to write JavaScript well.”"
@@ -348,11 +357,11 @@ Root[0,35371]
     children[3]: ListItem[7169,7300]
       children: Paragraph[7171,7300]
         children: Text[7171,7299] value="“As a teacher, I will also tell to my students to install Prettier to help them to learn the JS syntax and have readable files.”"
-  children[33]: Heading[7301,7318] value=3
+  children[34]: Heading[7301,7318] value=3
     children: Text[7305,7317] value="Writing code"
-  children[34]: Paragraph[7319,7633]
+  children[35]: Paragraph[7319,7633]
     children: Text[7319,7632] value="What usually happens once people are using Prettier is that they realize that they actually spend a lot of time and mental energy formatting their code. With Prettier editor integration, you can just press that magic key binding and poof, the code is formatted. This is an eye opening experience if anything else."
-  children[35]: List[7633,7913]
+  children[36]: List[7633,7913]
     children[0]: ListItem[7633,7691]
       children: Paragraph[7635,7691]
         children: Text[7635,7690] value="“I want to write code. Not spend cycles on formatting.”"
@@ -362,11 +371,11 @@ Root[0,35371]
     children[2]: ListItem[7755,7913]
       children: Paragraph[7757,7913]
         children: Text[7757,7912] value="“We're in 2017 and it's still painful to break a call into multiple lines when you happen to add an argument that makes it go over the 80 columns limit :(“"
-  children[36]: Heading[7914,7932] value=3
+  children[37]: Heading[7914,7932] value=3
     children: Text[7918,7931] value="Easy to adopt"
-  children[37]: Paragraph[7933,8334]
+  children[38]: Paragraph[7933,8334]
     children: Text[7933,8333] value="We've worked very hard to use the least controversial coding styles, went through many rounds of fixing all the edge cases and polished the getting started experience. When you're ready to push Prettier into your codebase, not only should it be painless for you to do it technically but the newly formatted codebase should not generate major controversy and be accepted painlessly by your co-workers."
-  children[38]: List[8334,8964]
+  children[39]: List[8334,8964]
     children[0]: ListItem[8334,8440]
       children: Paragraph[8336,8440]
         children: Text[8336,8439] value="“It's low overhead. We were able to throw Prettier at very different kinds of repos without much work.”"
@@ -382,22 +391,22 @@ Root[0,35371]
     children[4]: ListItem[8865,8964]
       children: Paragraph[8867,8964]
         children: Text[8867,8963] value="“The biggest benefit for Prettier for us was being able to format the entire code base at once.”"
-  children[39]: Heading[8965,8999] value=3
+  children[40]: Heading[8965,8999] value=3
     children: Text[8969,8998] value="Clean up an existing codebase"
-  children[40]: Paragraph[9000,9288]
+  children[41]: Paragraph[9000,9288]
     children: Text[9000,9287] value="Since coming up with a coding style and enforcing it is a big undertaking, it often slips through the cracks and you are left working on inconsistent codebases. Running Prettier in this case is a quick win, the codebase is now uniform and easier to read without spending hardly any time."
-  children[41]: List[9288,9512]
+  children[42]: List[9288,9512]
     children[0]: ListItem[9288,9350]
       children: Paragraph[9290,9350]
         children: Text[9290,9349] value="“Take a look at the code :) I just need to restore sanity.”"
     children[1]: ListItem[9350,9512]
       children: Paragraph[9352,9512]
         children: Text[9352,9511] value="“We inherited a ~2000 module ES6 code base, developed by 20 different developers over 18 months, in a global team. Felt like such a win without much research.”"
-  children[42]: Heading[9513,9537] value=3
+  children[43]: Heading[9513,9537] value=3
     children: Text[9517,9536] value="Ride the hype train"
-  children[43]: Paragraph[9538,9748]
+  children[44]: Paragraph[9538,9748]
     children: Text[9538,9747] value="Purely technical aspects of the projects aren't the only thing people look into when choosing to adopt Prettier. Who built and uses it and how quickly it spreads through the community has a non-trivial impact."
-  children[44]: List[9748,10063]
+  children[45]: List[9748,10063]
     children[0]: ListItem[9748,9907]
       children: Paragraph[9750,9907]
         children: Text[9750,9906] value="“The amazing thing, for me, is: 1) Announced 2 months ago. 2) Already adopted by, it seems, every major JS project. 3) 7000 stars, 100,000 npm downloads/mo”"
@@ -410,17 +419,17 @@ Root[0,35371]
     children[3]: ListItem[10010,10063]
       children: Paragraph[10012,10063]
         children: Text[10012,10062] value="“Because soon enough people are gonna ask for it.”"
-  children[45]: Paragraph[10064,10157]
+  children[46]: Paragraph[10064,10157]
     children[0]: Text[10064,10077] value="A few of the "
     children[1]: Link[10077,10140] url[10093,10139]
       children: Text[10078,10091] value="many projects"
     children[2]: Text[10140,10156] value=" using Prettier:"
-  children[46]: Html[10158,11216] value="<table>\n<tr>\n<td><p align=\"center\"><a href=\"https://facebook.github.io/react/\"><img src=\"website/static/images/react-200x100.png\" alt=\"React\" width=\"200\" height=\"100\"><br>React</a></p></td>\n<td><p align=\"center\"><a href=\"https://facebook.github.io/jest/\"><img src=\"website/static/images/jest-200x100.png\" alt=\"Jest\" width=\"200\" height=\"100\"><br>Jest</a></p></td>\n<td><p align=\"center\"><a href=\"https://yarnpkg.com\"><img src=\"website/static/images/yarn-200x100.png\" alt=\"Yarn\" width=\"200\" height=\"100\"><br>Yarn</a></p></td>\n</tr>\n<tr>\n<td><p align=\"center\"><a href=\"https://babeljs.io/\"><img src=\"website/static/images/babel-200x100.png\" alt=\"Babel\" width=\"200\" height=\"100\"><br>Babel</a></p></td>\n<td><p align=\"center\"><a href=\"https://zeit.co/\"><img src=\"website/static/images/zeit-200x100.png\" alt=\"Zeit\" width=\"200\" height=\"100\"><br>Zeit</a></p></td>\n<td><p align=\"center\"><a href=\"https://webpack.js.org/api/cli/\"><img src=\"website/static/images/webpack-200x100.png\" alt=\"Webpack-cli\" width=\"200\" height=\"100\"><br>Webpack-cli</a></p></td>\n</tr>\n</table>\n"
-  children[47]: Heading[11218,11278] value=2
+  children[47]: Html[10158,11216] value="<table>\n<tr>\n<td><p align=\"center\"><a href=\"https://facebook.github.io/react/\"><img src=\"website/static/images/react-200x100.png\" alt=\"React\" width=\"200\" height=\"100\"><br>React</a></p></td>\n<td><p align=\"center\"><a href=\"https://facebook.github.io/jest/\"><img src=\"website/static/images/jest-200x100.png\" alt=\"Jest\" width=\"200\" height=\"100\"><br>Jest</a></p></td>\n<td><p align=\"center\"><a href=\"https://yarnpkg.com\"><img src=\"website/static/images/yarn-200x100.png\" alt=\"Yarn\" width=\"200\" height=\"100\"><br>Yarn</a></p></td>\n</tr>\n<tr>\n<td><p align=\"center\"><a href=\"https://babeljs.io/\"><img src=\"website/static/images/babel-200x100.png\" alt=\"Babel\" width=\"200\" height=\"100\"><br>Babel</a></p></td>\n<td><p align=\"center\"><a href=\"https://zeit.co/\"><img src=\"website/static/images/zeit-200x100.png\" alt=\"Zeit\" width=\"200\" height=\"100\"><br>Zeit</a></p></td>\n<td><p align=\"center\"><a href=\"https://webpack.js.org/api/cli/\"><img src=\"website/static/images/webpack-200x100.png\" alt=\"Webpack-cli\" width=\"200\" height=\"100\"><br>Webpack-cli</a></p></td>\n</tr>\n</table>\n"
+  children[48]: Heading[11218,11278] value=2
     children: Text[11221,11277] value="How does it compare to ESLint (or TSLint, stylelint...)?"
-  children[48]: Paragraph[11279,11317]
+  children[49]: Paragraph[11279,11317]
     children: Text[11279,11316] value="Linters have two categories of rules:"
-  children[49]: Paragraph[11318,11600]
+  children[50]: Paragraph[11318,11600]
     children[0]: Strong[11318,11338]
       children: Text[11320,11336] value="Formatting rules"
     children[1]: Text[11338,11344] value=": eg: "
@@ -436,9 +445,9 @@ Root[0,35371]
     children[8]: Link[11541,11596] url[11555,11595]
       children: Text[11542,11553] value="comma-style"
     children[9]: Text[11596,11599] value="..."
-  children[50]: Paragraph[11601,11821]
+  children[51]: Paragraph[11601,11821]
     children: Text[11601,11820] value="Prettier alleviates the need for this whole category of rules! Prettier is going to reprint the entire program from scratch in a consistent way, so it's not possible for the programmer to make a mistake there anymore :)"
-  children[51]: Paragraph[11822,12139]
+  children[52]: Paragraph[11822,12139]
     children[0]: Strong[11822,11844]
       children: Text[11824,11842] value="Code-quality rules"
     children[1]: Text[11844,11849] value=": eg "
@@ -454,256 +463,286 @@ Root[0,35371]
     children[8]: Link[12046,12135] url[12077,12134]
       children: Text[12047,12075] value="prefer-promise-reject-errors"
     children[9]: Text[12135,12138] value="..."
-  children[52]: Paragraph[12140,12308]
+  children[53]: Paragraph[12140,12308]
     children: Text[12140,12307] value="Prettier does nothing to help with those kind of rules. They are also the most important ones provided by linters as they are likely to catch real bugs with your code!"
-  children[53]: Heading[12310,12319] value=2
+  children[54]: Heading[12310,12319] value=2
     children: Text[12313,12318] value="Usage"
-  children[54]: Paragraph[12320,12329]
+  children[55]: Paragraph[12320,12329]
     children: Text[12320,12328] value="Install:"
-  children[55]: Code[12330,12370] value="yarn add prettier --dev --exact\n"
-  children[56]: Paragraph[12371,12412]
+  children[56]: Code[12330,12370] value="yarn add prettier --dev --exact\n"
+  children[57]: Paragraph[12371,12412]
     children: Text[12371,12411] value="You can install it globally if you like:"
-  children[57]: Code[12413,12446] value="yarn global add prettier\n"
-  children[58]: Paragraph[12447,12503]
+  children[58]: Code[12413,12446] value="yarn global add prettier\n"
+  children[59]: Paragraph[12447,12503]
     children: Emphasis[12447,12502]
       children[0]: Text[12448,12460] value="We're using "
       children[1]: InlineCode[12460,12466] value="yarn"
       children[2]: Text[12466,12483] value=" but you can use "
       children[3]: InlineCode[12483,12488] value="npm"
       children[4]: Text[12488,12501] value=" if you like:"
-  children[59]: Code[12504,12601] value="npm install --save-dev --save-exact prettier\n# or globally\nnpm install --global prettier\n"
-  children[60]: Blockquote[12602,12732]
+  children[60]: Code[12504,12601] value="npm install --save-dev --save-exact prettier\n# or globally\nnpm install --global prettier\n"
+  children[61]: Blockquote[12602,12732]
     children: Paragraph[12604,12732]
       children[0]: Text[12604,12662] value="We recommend pinning an exact version of prettier in your "
       children[1]: InlineCode[12662,12676] value="package.json"
-      children[2]: Text[12676,12731] value="\nas we introduce stylistic changes in patch releases."
-  children[61]: Heading[12733,12741] value=3
+      children[2]: Text[12676,12679] value="\n"
+      children[3]: Text[12679,12731] value="as we introduce stylistic changes in patch releases."
+  children[62]: Heading[12733,12741] value=3
     children: Text[12737,12740] value="CLI"
-  children[62]: Paragraph[12742,12850]
-    children[0]: Text[12742,12829] value="Run Prettier through the CLI with this script. Run it without any\narguments to see the "
-    children[1]: Link[12829,12848] url[12839,12847]
+  children[63]: Paragraph[12742,12850]
+    children[0]: Text[12742,12807] value="Run Prettier through the CLI with this script. Run it without any"
+    children[1]: Text[12807,12808] value="\n"
+    children[2]: Text[12808,12829] value="arguments to see the "
+    children[3]: Link[12829,12848] url[12839,12847]
       children: Text[12830,12837] value="options"
-    children[2]: Text[12848,12849] value="."
-  children[63]: Paragraph[12851,12972]
+    children[4]: Text[12848,12849] value="."
+  children[64]: Paragraph[12851,12972]
     children[0]: Text[12851,12882] value="To format a file in-place, use "
     children[1]: InlineCode[12882,12891] value="--write"
-    children[2]: Text[12891,12971] value=". You may want to consider\ncommitting your code before doing that, just in case."
-  children[64]: Code[12973,13016] name="bash" value="prettier [opts] [filename ...]\n" lang[12976,12980]
-  children[65]: Paragraph[13017,13060]
+    children[2]: Text[12891,12917] value=". You may want to consider"
+    children[3]: Text[12917,12918] value="\n"
+    children[4]: Text[12918,12971] value="committing your code before doing that, just in case."
+  children[65]: Code[12973,13016] name="bash" value="prettier [opts] [filename ...]\n" lang[12976,12980]
+  children[66]: Paragraph[13017,13060]
     children: Text[13017,13059] value="In practice, this may look something like:"
-  children[66]: Code[13061,13160] name="bash" value="prettier --single-quote --trailing-comma es5 --write \"{app,__{tests,mocks}__}/**/*.js\"\n" lang[13064,13068]
-  children[67]: Paragraph[13161,13425]
-    children[0]: Text[13161,13310] value="Don't forget the quotes around the globs! The quotes make sure that Prettier\nexpands the globs rather than your shell, for cross-platform usage.\nThe "
-    children[1]: Link[13310,13415] url[13345,13414]
+  children[67]: Code[13061,13160] name="bash" value="prettier --single-quote --trailing-comma es5 --write \"{app,__{tests,mocks}__}/**/*.js\"\n" lang[13064,13068]
+  children[68]: Paragraph[13161,13425]
+    children[0]: Text[13161,13237] value="Don't forget the quotes around the globs! The quotes make sure that Prettier"
+    children[1]: Text[13237,13238] value="\n"
+    children[2]: Text[13238,13305] value="expands the globs rather than your shell, for cross-platform usage."
+    children[3]: Text[13305,13306] value="\n"
+    children[4]: Text[13306,13310] value="The "
+    children[5]: Link[13310,13415] url[13345,13414]
       children: Text[13311,13343] value="glob syntax from the glob module"
-    children[2]: Text[13415,13424] value="\nis used."
-  children[68]: Heading[13426,13447] value=4
+    children[6]: Text[13415,13416] value="\n"
+    children[7]: Text[13416,13424] value="is used."
+  children[69]: Heading[13426,13447] value=4
     children: InlineCode[13431,13446] value="--debug-check"
-  children[69]: Paragraph[13448,13722]
+  children[70]: Paragraph[13448,13722]
     children[0]: Text[13448,13526] value="If you're worried that Prettier will change the correctness of your code, add "
     children[1]: InlineCode[13526,13541] value="--debug-check"
-    children[2]: Text[13541,13675] value=" to the command.\nThis will cause Prettier to print an error message if it detects that code correctness might have changed.\nNote that "
-    children[3]: InlineCode[13675,13684] value="--write"
-    children[4]: Text[13684,13705] value=" cannot be used with "
-    children[5]: InlineCode[13705,13720] value="--debug-check"
-    children[6]: Text[13720,13721] value="."
-  children[70]: Heading[13723,13764] value=4
+    children[2]: Text[13541,13557] value=" to the command."
+    children[3]: Text[13557,13558] value="\n"
+    children[4]: Text[13558,13664] value="This will cause Prettier to print an error message if it detects that code correctness might have changed."
+    children[5]: Text[13664,13665] value="\n"
+    children[6]: Text[13665,13675] value="Note that "
+    children[7]: InlineCode[13675,13684] value="--write"
+    children[8]: Text[13684,13705] value=" cannot be used with "
+    children[9]: InlineCode[13705,13720] value="--debug-check"
+    children[10]: Text[13720,13721] value="."
+  children[71]: Heading[13723,13764] value=4
     children[0]: InlineCode[13728,13748] value="--find-config-path"
     children[1]: Text[13748,13753] value=" and "
     children[2]: InlineCode[13753,13763] value="--config"
-  children[71]: Paragraph[13765,14049]
+  children[72]: Paragraph[13765,14049]
     children[0]: Text[13765,13820] value="If you are repeatedly formatting individual files with "
     children[1]: InlineCode[13820,13830] value="prettier"
-    children[2]: Text[13830,13908] value=", you will incur a small performance cost\nwhen prettier attempts to look up a "
-    children[3]: Link[13908,13949] url[13929,13948]
+    children[2]: Text[13830,13871] value=", you will incur a small performance cost"
+    children[3]: Text[13871,13872] value="\n"
+    children[4]: Text[13872,13908] value="when prettier attempts to look up a "
+    children[5]: Link[13908,13949] url[13929,13948]
       children: Text[13909,13927] value="configuration file"
-    children[4]: Text[13949,14048] value=". In order to skip this, you may\nask prettier to find the config file once, and re-use it later on."
-  children[72]: Code[14050,14120] name="bash" value="prettier --find-config-path ./my/file.js\n./my/.prettierrc\n" lang[14053,14057]
-  children[73]: Paragraph[14121,14216]
+    children[6]: Text[13949,13981] value=". In order to skip this, you may"
+    children[7]: Text[13981,13982] value="\n"
+    children[8]: Text[13982,14048] value="ask prettier to find the config file once, and re-use it later on."
+  children[73]: Code[14050,14120] name="bash" value="prettier --find-config-path ./my/file.js\n./my/.prettierrc\n" lang[14053,14057]
+  children[74]: Paragraph[14121,14216]
     children[0]: Text[14121,14204] value="This will provide you with a path to the configuration file, which you can pass to "
     children[1]: InlineCode[14204,14214] value="--config"
     children[2]: Text[14214,14215] value=":"
-  children[74]: Code[14217,14285] name="bash" value="prettier --config ./my/.prettierrc --write ./my/file.js\n" lang[14220,14224]
-  children[75]: Paragraph[14286,14419]
+  children[75]: Code[14217,14285] name="bash" value="prettier --config ./my/.prettierrc --write ./my/file.js\n" lang[14220,14224]
+  children[76]: Paragraph[14286,14419]
     children[0]: Text[14286,14303] value="You can also use "
     children[1]: InlineCode[14303,14313] value="--config"
-    children[2]: Text[14313,14398] value=" if your configuration file lives somewhere where prettier cannot find it,\nsuch as a "
-    children[3]: InlineCode[14398,14407] value="config/"
-    children[4]: Text[14407,14418] value=" directory."
-  children[76]: Paragraph[14420,14535]
-    children[0]: Text[14420,14512] value="If you don't have a configuration file, or want to ignore it if it does exist,\nyou can pass "
-    children[1]: InlineCode[14512,14525] value="--no-config"
-    children[2]: Text[14525,14534] value=" instead."
-  children[77]: Heading[14536,14557] value=4
+    children[2]: Text[14313,14387] value=" if your configuration file lives somewhere where prettier cannot find it,"
+    children[3]: Text[14387,14388] value="\n"
+    children[4]: Text[14388,14398] value="such as a "
+    children[5]: InlineCode[14398,14407] value="config/"
+    children[6]: Text[14407,14418] value=" directory."
+  children[77]: Paragraph[14420,14535]
+    children[0]: Text[14420,14498] value="If you don't have a configuration file, or want to ignore it if it does exist,"
+    children[1]: Text[14498,14499] value="\n"
+    children[2]: Text[14499,14512] value="you can pass "
+    children[3]: InlineCode[14512,14525] value="--no-config"
+    children[4]: Text[14525,14534] value=" instead."
+  children[78]: Heading[14536,14557] value=4
     children: InlineCode[14541,14556] value="--ignore-path"
-  children[78]: Paragraph[14558,14677]
+  children[79]: Paragraph[14558,14677]
     children[0]: Text[14558,14656] value="Path to a file containing patterns that describe files to ignore.  By default, prettier looks for "
     children[1]: InlineCode[14656,14675] value="./.prettierignore"
     children[2]: Text[14675,14676] value="."
-  children[79]: Heading[14678,14702] value=4
+  children[80]: Heading[14678,14702] value=4
     children: InlineCode[14683,14701] value="--require-pragma"
-  children[80]: Paragraph[14703,14834]
+  children[81]: Paragraph[14703,14834]
     children: Text[14703,14833] value="Require a special comment, called a pragma, to be present in the file's first docblock comment in order for prettier to format it."
-  children[81]: Code[14834,14865] name="js" value="/**\n * @prettier\n */\n" lang[14837,14839]
-  children[82]: Paragraph[14866,14911]
+  children[82]: Code[14834,14865] name="js" value="/**\n * @prettier\n */\n" lang[14837,14839]
+  children[83]: Paragraph[14866,14911]
     children[0]: Text[14866,14884] value="Valid pragmas are "
     children[1]: InlineCode[14884,14895] value="@prettier"
     children[2]: Text[14895,14900] value=" and "
     children[3]: InlineCode[14900,14909] value="@format"
     children[4]: Text[14909,14910] value="."
-  children[83]: Heading[14912,14936] value=4
+  children[84]: Heading[14912,14936] value=4
     children: InlineCode[14917,14935] value="--list-different"
-  children[84]: Paragraph[14937,15152]
+  children[85]: Paragraph[14937,15152]
     children[0]: Text[14937,14960] value="Another useful flag is "
     children[1]: InlineCode[14960,14978] value="--list-different"
     children[2]: Text[14978,14983] value=" (or "
     children[3]: InlineCode[14983,14987] value="-l"
     children[4]: Text[14987,15151] value=") which prints the filenames of files that are different from Prettier formatting. If there are differences the script errors out, which is useful in a CI scenario."
-  children[85]: Code[15153,15220] name="bash" value="prettier --single-quote --list-different \"src/**/*.js\"\n" lang[15156,15160]
-  children[86]: Heading[15221,15240] value=4
+  children[86]: Code[15153,15220] name="bash" value="prettier --single-quote --list-different \"src/**/*.js\"\n" lang[15156,15160]
+  children[87]: Heading[15221,15240] value=4
     children: InlineCode[15226,15239] value="--no-config"
-  children[87]: Paragraph[15241,15315]
+  children[88]: Paragraph[15241,15315]
     children: Text[15241,15314] value="Do not look for a configuration file.  The default settings will be used."
-  children[88]: Heading[15316,15343] value=4
+  children[89]: Heading[15316,15343] value=4
     children: InlineCode[15321,15342] value="--config-precedence"
-  children[89]: Paragraph[15344,15419]
+  children[90]: Paragraph[15344,15419]
     children: Text[15344,15418] value="Defines how config file should be evaluated in combination of CLI options."
-  children[90]: Paragraph[15420,15447]
+  children[91]: Paragraph[15420,15447]
     children: Strong[15420,15446]
       children: Text[15422,15444] value="cli-override (default)"
-  children[91]: Paragraph[15448,15493]
+  children[92]: Paragraph[15448,15493]
     children: Text[15448,15492] value="CLI options take precedence over config file"
-  children[92]: Paragraph[15494,15512]
+  children[93]: Paragraph[15494,15512]
     children: Strong[15494,15511]
       children: Text[15496,15509] value="file-override"
-  children[93]: Paragraph[15513,15558]
+  children[94]: Paragraph[15513,15558]
     children: Text[15513,15557] value="Config file take precedence over CLI options"
-  children[94]: Paragraph[15559,15575]
+  children[95]: Paragraph[15559,15575]
     children: Strong[15559,15574]
       children: Text[15561,15572] value="prefer-file"
-  children[95]: Paragraph[15576,15713]
+  children[96]: Paragraph[15576,15713]
     children: Text[15576,15712] value="If a config file is found will evaluate it and ignore other CLI options. If no config file is found CLI options will evaluate as normal."
-  children[96]: Paragraph[15714,15861]
+  children[97]: Paragraph[15714,15861]
     children: Text[15714,15860] value="This option adds support to editor integrations where users define their default configuration but want to respect project specific configuration."
-  children[97]: Heading[15862,15889] value=4
+  children[98]: Heading[15862,15889] value=4
     children: InlineCode[15867,15888] value="--with-node-modules"
-  children[98]: Paragraph[15890,16020]
+  children[99]: Paragraph[15890,16020]
     children[0]: Text[15890,15932] value="Prettier CLI will ignore files located in "
     children[1]: InlineCode[15932,15946] value="node_modules"
     children[2]: Text[15946,15992] value=" directory. To opt-out from this behavior use "
     children[3]: InlineCode[15992,16013] value="--with-node-modules"
     children[4]: Text[16013,16019] value=" flag."
-  children[99]: Heading[16021,16036] value=4
+  children[100]: Heading[16021,16036] value=4
     children: InlineCode[16026,16035] value="--write"
-  children[100]: Paragraph[16037,16133]
+  children[101]: Paragraph[16037,16133]
     children[0]: Text[16037,16108] value="This rewrites all processed files in place.  This is comparable to the "
     children[1]: InlineCode[16108,16122] value="eslint --fix"
     children[2]: Text[16122,16132] value=" workflow."
-  children[101]: Heading[16134,16145] value=3
+  children[102]: Heading[16134,16145] value=3
     children: Text[16138,16144] value="ESLint"
-  children[102]: Paragraph[16146,16229]
+  children[103]: Paragraph[16146,16229]
     children: Text[16146,16228] value="If you are using ESLint, integrating Prettier to your workflow is straightforward:"
-  children[103]: Paragraph[16230,16350]
+  children[104]: Paragraph[16230,16350]
     children[0]: Text[16230,16272] value="Just add Prettier as an ESLint rule using "
     children[1]: Link[16272,16348] url[16297,16347]
       children: Text[16273,16295] value="eslint-plugin-prettier"
     children[2]: Text[16348,16349] value="."
-  children[104]: Code[16351,16516] name="js" value="yarn add --dev prettier eslint-plugin-prettier\n\n// .eslintrc.json\n{\n  \"plugins\": [\n    \"prettier\"\n  ],\n  \"rules\": {\n    \"prettier/prettier\": \"error\"\n  }\n}\n" lang[16354,16356]
-  children[105]: Paragraph[16517,16751]
+  children[105]: Code[16351,16516] name="js" value="yarn add --dev prettier eslint-plugin-prettier\n\n// .eslintrc.json\n{\n  \"plugins\": [\n    \"prettier\"\n  ],\n  \"rules\": {\n    \"prettier/prettier\": \"error\"\n  }\n}\n" lang[16354,16356]
+  children[106]: Paragraph[16517,16751]
     children[0]: Text[16517,16548] value="We also recommend that you use "
     children[1]: Link[16548,16624] url[16573,16623]
       children: Text[16549,16571] value="eslint-config-prettier"
     children[2]: Text[16624,16750] value=" to disable all the existing formatting rules. It's a one liner that can be added on-top of any existing ESLint configuration."
-  children[106]: Code[16752,16800] value="$ yarn add --dev eslint-config-prettier\n"
-  children[107]: Paragraph[16801,16817]
+  children[107]: Code[16752,16800] value="$ yarn add --dev eslint-config-prettier\n"
+  children[108]: Paragraph[16801,16817]
     children: Text[16801,16816] value=".eslintrc.json:"
-  children[108]: Code[16818,16868] name="json" value="{\n  \"extends\": [\n    \"prettier\"\n  ]\n}\n" lang[16821,16825]
-  children[109]: Heading[16870,16890] value=3
+  children[109]: Code[16818,16868] name="json" value="{\n  \"extends\": [\n    \"prettier\"\n  ]\n}\n" lang[16821,16825]
+  children[110]: Heading[16870,16890] value=3
     children: Text[16874,16889] value="Pre-commit Hook"
-  children[110]: Paragraph[16891,17027]
+  children[111]: Paragraph[16891,17027]
     children[0]: Text[16891,16998] value="You can use Prettier with a pre-commit tool. This can re-format your files that are marked as \"staged\" via "
     children[1]: InlineCode[16998,17007] value="git add"
     children[2]: Text[17007,17026] value=" before you commit."
-  children[111]: Heading[17028,17097] value=5
+  children[112]: Heading[17028,17097] value=5
     children[0]: Text[17034,17044] value="Option 1. "
     children[1]: Link[17044,17096] url[17058,17095]
       children: Text[17045,17056] value="lint-staged"
-  children[112]: Paragraph[17098,17164]
+  children[113]: Paragraph[17098,17164]
     children[0]: Text[17098,17120] value="Install it along with "
     children[1]: Link[17120,17162] url[17128,17161]
       children: Text[17121,17126] value="husky"
     children[2]: Text[17162,17163] value=":"
-  children[113]: Code[17165,17210] name="bash" value="yarn add lint-staged husky --dev\n" lang[17168,17172]
-  children[114]: Paragraph[17211,17255]
+  children[114]: Code[17165,17210] name="bash" value="yarn add lint-staged husky --dev\n" lang[17168,17172]
+  children[115]: Paragraph[17211,17255]
     children[0]: Text[17211,17239] value="and add this config to your "
     children[1]: InlineCode[17239,17253] value="package.json"
     children[2]: Text[17253,17254] value=":"
-  children[115]: Code[17256,17419] name="json" value="{\n  \"scripts\": {\n    \"precommit\": \"lint-staged\"\n  },\n  \"lint-staged\": {\n    \"*.{js,json,css}\": [\n      \"prettier --write\",\n      \"git add\"\n    ]\n  }\n}\n" lang[17259,17263]
-  children[116]: Paragraph[17419,17614]
+  children[116]: Code[17256,17419] name="json" value="{\n  \"scripts\": {\n    \"precommit\": \"lint-staged\"\n  },\n  \"lint-staged\": {\n    \"*.{js,json,css}\": [\n      \"prettier --write\",\n      \"git add\"\n    ]\n  }\n}\n" lang[17259,17263]
+  children[117]: Paragraph[17419,17614]
     children[0]: Text[17419,17542] value="There is a limitation where if you stage specific lines this approach will stage the whole file after regardless. See this "
     children[1]: Link[17542,17598] url[17550,17597]
       children: Text[17543,17548] value="issue"
     children[2]: Text[17598,17613] value=" for more info."
-  children[117]: Paragraph[17615,17729]
+  children[118]: Paragraph[17615,17729]
     children: Text[17615,17728] value="See https://github.com/okonet/lint-staged#configuration for more details about how you can configure lint-staged."
-  children[118]: Heading[17731,17802] value=5
+  children[119]: Heading[17731,17802] value=5
     children[0]: Text[17737,17747] value="Option 2. "
     children[1]: Link[17747,17801] url[17760,17800]
       children: Text[17748,17758] value="pre-commit"
-  children[119]: Paragraph[17803,17871]
+  children[120]: Paragraph[17803,17871]
     children[0]: Text[17803,17839] value="Copy the following config into your "
     children[1]: InlineCode[17839,17864] value=".pre-commit-config.yaml"
     children[2]: Text[17864,17870] value=" file:"
-  children[120]: Code[17872,18036] name="yaml" value="\n    -   repo: https://github.com/prettier/prettier\n        sha: ''  # Use the sha or tag you want to point at\n        hooks:\n        -   id: prettier\n\n" lang[17875,17879]
-  children[121]: Paragraph[18037,18089]
+  children[121]: Code[17872,18036] name="yaml" value="\n    -   repo: https://github.com/prettier/prettier\n        sha: ''  # Use the sha or tag you want to point at\n        hooks:\n        -   id: prettier\n\n" lang[17875,17879]
+  children[122]: Paragraph[18037,18089]
     children[0]: Text[18037,18057] value="Find more info from "
     children[1]: Link[18057,18087] url[18064,18086]
       children: Text[18058,18062] value="here"
     children[2]: Text[18087,18088] value="."
-  children[122]: Heading[18090,18118] value=5
+  children[123]: Heading[18090,18118] value=5
     children: Text[18096,18117] value="Option 3. bash script"
-  children[123]: Paragraph[18119,18215]
+  children[124]: Paragraph[18119,18215]
     children[0]: Text[18119,18159] value="Alternately you can save this script as "
     children[1]: InlineCode[18159,18182] value=".git/hooks/pre-commit"
     children[2]: Text[18182,18214] value=" and give it execute permission:"
-  children[124]: Code[18216,18544] name="bash" value="#!/bin/sh\njsfiles=$(git diff --cached --name-only --diff-filter=ACM | grep '\\.jsx\\?$' | tr '\\n' ' ')\n[ -z \"$jsfiles\" ] && exit 0\n\n# Prettify all staged .js files\necho \"$jsfiles\" | xargs ./node_modules/.bin/prettier --write\n\n# Add back the modified/prettified files to staging\necho \"$jsfiles\" | xargs git add\n\nexit 0\n" lang[18219,18223]
-  children[125]: Heading[18545,18553] value=3
+  children[125]: Code[18216,18544] name="bash" value="#!/bin/sh\njsfiles=$(git diff --cached --name-only --diff-filter=ACM | grep '\\.jsx\\?$' | tr '\\n' ' ')\n[ -z \"$jsfiles\" ] && exit 0\n\n# Prettify all staged .js files\necho \"$jsfiles\" | xargs ./node_modules/.bin/prettier --write\n\n# Add back the modified/prettified files to staging\necho \"$jsfiles\" | xargs git add\n\nexit 0\n" lang[18219,18223]
+  children[126]: Heading[18545,18553] value=3
     children: Text[18549,18552] value="API"
-  children[126]: Code[18554,18602] name="js" value="const prettier = require(\"prettier\");\n" lang[18557,18559]
-  children[127]: Heading[18603,18646] value=4
+  children[127]: Code[18554,18602] name="js" value="const prettier = require(\"prettier\");\n" lang[18557,18559]
+  children[128]: Heading[18603,18646] value=4
     children: InlineCode[18608,18645] value="prettier.format(source [, options])"
-  children[128]: Paragraph[18647,18757]
+  children[129]: Paragraph[18647,18757]
     children[0]: InlineCode[18647,18655] value="format"
     children[1]: Text[18655,18695] value=" is used to format text using Prettier. "
     children[2]: Link[18695,18714] url[18705,18713]
       children: Text[18696,18703] value="Options"
     children[3]: Text[18714,18756] value=" may be provided to override the defaults."
-  children[129]: Code[18758,18828] name="js" value="prettier.format(\"foo ( );\", { semi: false });\n// -> \"foo()\"\n" lang[18761,18763]
-  children[130]: Heading[18829,18871] value=4
+  children[130]: Code[18758,18828] name="js" value="prettier.format(\"foo ( );\", { semi: false });\n// -> \"foo()\"\n" lang[18761,18763]
+  children[131]: Heading[18829,18871] value=4
     children: InlineCode[18834,18870] value="prettier.check(source [, options])"
-  children[131]: Paragraph[18872,19099]
+  children[132]: Paragraph[18872,19099]
     children[0]: InlineCode[18872,18879] value="check"
     children[1]: Text[18879,18973] value=" checks to see if the file has been formatted with Prettier given those options and returns a "
     children[2]: InlineCode[18973,18982] value="Boolean"
-    children[3]: Text[18982,19007] value=".\nThis is similar to the "
-    children[4]: InlineCode[19007,19025] value="--list-different"
-    children[5]: Text[19025,19098] value=" parameter in the CLI and is useful for running Prettier in CI scenarios."
-  children[132]: Heading[19100,19153] value=4
+    children[3]: Text[18982,18983] value="."
+    children[4]: Text[18983,18984] value="\n"
+    children[5]: Text[18984,19007] value="This is similar to the "
+    children[6]: InlineCode[19007,19025] value="--list-different"
+    children[7]: Text[19025,19098] value=" parameter in the CLI and is useful for running Prettier in CI scenarios."
+  children[133]: Heading[19100,19153] value=4
     children: InlineCode[19105,19152] value="prettier.formatWithCursor(source [, options])"
-  children[133]: Paragraph[19154,19368]
+  children[134]: Paragraph[19154,19368]
     children[0]: InlineCode[19154,19172] value="formatWithCursor"
-    children[1]: Text[19172,19367] value=" both formats the code, and translates a cursor position from unformatted code to formatted code.\nThis is useful for editor integrations, to prevent the cursor from moving when code is formatted."
-  children[134]: Paragraph[19369,19447]
+    children[1]: Text[19172,19269] value=" both formats the code, and translates a cursor position from unformatted code to formatted code."
+    children[2]: Text[19269,19270] value="\n"
+    children[3]: Text[19270,19367] value="This is useful for editor integrations, to prevent the cursor from moving when code is formatted."
+  children[135]: Paragraph[19369,19447]
     children[0]: Text[19369,19373] value="The "
     children[1]: InlineCode[19373,19387] value="cursorOffset"
     children[2]: Text[19387,19446] value=" option should be provided, to specify where the cursor is."
-  children[135]: Code[19448,19557] name="js" value="prettier.formatWithCursor(\" 1\", { cursorOffset: 2 });\n// -> { formatted: '1;\\n', cursorOffset: 1 }\n" lang[19451,19453]
-  children[136]: Heading[19558,19612] value=4
+  children[136]: Code[19448,19557] name="js" value="prettier.formatWithCursor(\" 1\", { cursorOffset: 2 });\n// -> { formatted: '1;\\n', cursorOffset: 1 }\n" lang[19451,19453]
+  children[137]: Heading[19558,19612] value=4
     children: InlineCode[19563,19611] value="prettier.resolveConfig([filePath [, options]])"
-  children[137]: Paragraph[19613,19852]
+  children[138]: Paragraph[19613,19852]
     children[0]: InlineCode[19613,19628] value="resolveConfig"
-    children[1]: Text[19628,19851] value=" can be used to resolve configuration for a given source file.\nThe function optionally accepts an input file path as an argument, which defaults to the current working directory.\nA promise is returned which will resolve to:"
-  children[138]: List[19852,19963]
+    children[1]: Text[19628,19690] value=" can be used to resolve configuration for a given source file."
+    children[2]: Text[19690,19691] value="\n"
+    children[3]: Text[19691,19806] value="The function optionally accepts an input file path as an argument, which defaults to the current working directory."
+    children[4]: Text[19806,19807] value="\n"
+    children[5]: Text[19807,19851] value="A promise is returned which will resolve to:"
+  children[139]: List[19852,19963]
     children[0]: ListItem[19852,19931]
       children: Paragraph[19854,19931]
         children[0]: Text[19854,19885] value="An options object, providing a "
@@ -714,62 +753,66 @@ Root[0,35371]
       children: Paragraph[19933,19963]
         children[0]: InlineCode[19933,19939] value="null"
         children[1]: Text[19939,19962] value=", if no file was found."
-  children[139]: Paragraph[19964,20047]
+  children[140]: Paragraph[19964,20047]
     children: Text[19964,20046] value="The promise will be rejected if there was an error parsing the configuration file."
-  children[140]: Paragraph[20048,20112]
+  children[141]: Paragraph[20048,20112]
     children[0]: Text[20048,20051] value="If "
     children[1]: InlineCode[20051,20069] value="options.useCache"
     children[2]: Text[20069,20073] value=" is "
     children[3]: InlineCode[20073,20080] value="false"
     children[4]: Text[20080,20111] value=", all caching will be bypassed."
-  children[141]: Code[20113,20277] name="js" value="const text = fs.readFileSync(filePath, \"utf8\");\nprettier.resolveConfig(filePath).then(options => {\n  const formatted = prettier.format(text, options);\n})\n" lang[20116,20118]
-  children[142]: Paragraph[20278,20371]
+  children[142]: Code[20113,20277] name="js" value="const text = fs.readFileSync(filePath, \"utf8\");\nprettier.resolveConfig(filePath).then(options => {\n  const formatted = prettier.format(text, options);\n})\n" lang[20116,20118]
+  children[143]: Paragraph[20278,20371]
     children[0]: Text[20278,20282] value="Use "
     children[1]: InlineCode[20282,20335] value="prettier.resolveConfig.sync([filePath [, options]])"
     children[2]: Text[20335,20370] value=" if you'd like to use sync version."
-  children[143]: Heading[20372,20407] value=4
+  children[144]: Heading[20372,20407] value=4
     children: InlineCode[20377,20406] value="prettier.clearConfigCache()"
-  children[144]: Paragraph[20408,20673]
+  children[145]: Paragraph[20408,20673]
     children[0]: Text[20408,20431] value="As you repeatedly call "
     children[1]: InlineCode[20431,20446] value="resolveConfig"
-    children[2]: Text[20446,20672] value=", the file system structure will be cached for performance.\nThis function will clear the cache. Generally this is only needed for editor integrations that\nknow that the file system has changed since the last format took place."
-  children[145]: Heading[20674,20697] value=4
+    children[2]: Text[20446,20505] value=", the file system structure will be cached for performance."
+    children[3]: Text[20505,20506] value="\n"
+    children[4]: Text[20506,20600] value="This function will clear the cache. Generally this is only needed for editor integrations that"
+    children[5]: Text[20600,20601] value="\n"
+    children[6]: Text[20601,20672] value="know that the file system has changed since the last format took place."
+  children[146]: Heading[20674,20697] value=4
     children: Text[20679,20696] value="Custom Parser API"
-  children[146]: Paragraph[20698,20917]
+  children[147]: Paragraph[20698,20917]
     children[0]: Text[20698,20836] value="If you need to make modifications to the AST (such as codemods), or you want to provide an alternate parser, you can do so by setting the "
     children[1]: InlineCode[20836,20844] value="parser"
     children[2]: Text[20844,20916] value=" option to a function. The function signature of the parser function is:"
-  children[147]: Code[20917,20984] name="js" value="(text: string, parsers: object, options: object) => AST;\n" lang[20920,20922]
-  children[148]: Paragraph[20985,21066]
+  children[148]: Code[20917,20984] name="js" value="(text: string, parsers: object, options: object) => AST;\n" lang[20920,20922]
+  children[149]: Paragraph[20985,21066]
     children[0]: Text[20985,21046] value="Prettier's built-in parsers are exposed as properties on the "
     children[1]: InlineCode[21046,21055] value="parsers"
     children[2]: Text[21055,21065] value=" argument."
-  children[149]: Code[21067,21263] name="js" value="prettier.format(\"lodash ( )\", {\n  parser(text, { babylon }) {\n    const ast = babylon(text);\n    ast.program.body[0].expression.callee.name = \"_\";\n    return ast;\n  }\n});\n// -> \"_();\\n\"\n" lang[21070,21072]
-  children[150]: Paragraph[21264,21352]
+  children[150]: Code[21067,21263] name="js" value="prettier.format(\"lodash ( )\", {\n  parser(text, { babylon }) {\n    const ast = babylon(text);\n    ast.program.body[0].expression.callee.name = \"_\";\n    return ast;\n  }\n});\n// -> \"_();\\n\"\n" lang[21070,21072]
+  children[151]: Paragraph[21264,21352]
     children[0]: Text[21264,21268] value="The "
     children[1]: InlineCode[21268,21278] value="--parser"
     children[2]: Text[21278,21351] value=" CLI option may be a path to a node.js module exporting a parse function."
-  children[151]: Heading[21353,21388] value=3
+  children[152]: Heading[21353,21388] value=3
     children: Text[21357,21387] value="Excluding code from formatting"
-  children[152]: Paragraph[21389,21506]
+  children[153]: Paragraph[21389,21506]
     children[0]: Text[21389,21413] value="A JavaScript comment of "
     children[1]: InlineCode[21413,21433] value="// prettier-ignore"
     children[2]: Text[21433,21505] value=" will exclude the next node in the abstract syntax tree from formatting."
-  children[153]: Paragraph[21507,21520]
+  children[154]: Paragraph[21507,21520]
     children: Text[21507,21519] value="For example:"
-  children[154]: Code[21521,21635] name="js" value="matrix(\n  1, 0, 0,\n  0, 1, 0,\n  0, 0, 1\n)\n\n// prettier-ignore\nmatrix(\n  1, 0, 0,\n  0, 1, 0,\n  0, 0, 1\n)\n" lang[21524,21526]
-  children[155]: Paragraph[21636,21660]
+  children[155]: Code[21521,21635] name="js" value="matrix(\n  1, 0, 0,\n  0, 1, 0,\n  0, 0, 1\n)\n\n// prettier-ignore\nmatrix(\n  1, 0, 0,\n  0, 1, 0,\n  0, 0, 1\n)\n" lang[21524,21526]
+  children[156]: Paragraph[21636,21660]
     children: Text[21636,21659] value="will be transformed to:"
-  children[156]: Code[21661,21768] name="js" value="matrix(1, 0, 0, 0, 1, 0, 0, 0, 1);\n\n// prettier-ignore\nmatrix(\n  1, 0, 0,\n  0, 1, 0,\n  0, 0, 1\n)\n" lang[21664,21666]
-  children[157]: Heading[21769,21780] value=2
+  children[157]: Code[21661,21768] name="js" value="matrix(1, 0, 0, 0, 1, 0, 0, 0, 1);\n\n// prettier-ignore\nmatrix(\n  1, 0, 0,\n  0, 1, 0,\n  0, 0, 1\n)\n" lang[21664,21666]
+  children[158]: Heading[21769,21780] value=2
     children: Text[21772,21779] value="Options"
-  children[158]: Paragraph[21780,21874]
+  children[159]: Paragraph[21780,21874]
     children: Text[21780,21873] value="Prettier ships with a handful of customizable format options, usable in both the CLI and API."
-  children[159]: Heading[21875,21891] value=3
+  children[160]: Heading[21875,21891] value=3
     children: Text[21879,21890] value="Print Width"
-  children[160]: Paragraph[21891,21946]
+  children[161]: Paragraph[21891,21946]
     children: Text[21891,21945] value="Specify the line length that the printer will wrap on."
-  children[161]: Blockquote[21947,22532]
+  children[162]: Blockquote[21947,22532]
     children[0]: Paragraph[21949,22021]
       children: Strong[21949,22020]
         children: Text[21951,22018] value="For readability we recommend against using more than 80 characters:"
@@ -777,42 +820,51 @@ Root[0,35371]
       children: Text[22024,22351] value="In code styleguides, maximum line length rules are often set to 100 or 120. However, when humans write code, they don't strive to reach the maximum number of columns on every line. Developers often use whitespace to break up long lines for readability. In practice, the average line length often ends up well below the maximum."
     children[2]: Paragraph[22356,22532]
       children: Text[22356,22531] value="Prettier, on the other hand, strives to fit the most code into every line. With the print width set to 120, prettier may produce overly compact, or otherwise undesirable code."
-  children[162]: Paragraph[22533,22660]
-    children[0]: Text[22533,22609] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[22609,22613] value="80"
-    children[2]: Text[22613,22616] value=" | "
-    children[3]: InlineCode[22616,22637] value="--print-width <int>"
-    children[4]: Text[22637,22640] value=" | "
-    children[5]: InlineCode[22640,22659] value="printWidth: <int>"
-  children[163]: Heading[22661,22675] value=3
+  children[163]: Paragraph[22533,22660]
+    children[0]: Text[22533,22570] value="Default | CLI Override | API Override"
+    children[1]: Text[22570,22571] value="\n"
+    children[2]: Text[22571,22608] value="--------|--------------|-------------"
+    children[3]: Text[22608,22609] value="\n"
+    children[4]: InlineCode[22609,22613] value="80"
+    children[5]: Text[22613,22616] value=" | "
+    children[6]: InlineCode[22616,22637] value="--print-width <int>"
+    children[7]: Text[22637,22640] value=" | "
+    children[8]: InlineCode[22640,22659] value="printWidth: <int>"
+  children[164]: Heading[22661,22675] value=3
     children: Text[22665,22674] value="Tab Width"
-  children[164]: Paragraph[22675,22727]
+  children[165]: Paragraph[22675,22727]
     children: Text[22675,22726] value="Specify the number of spaces per indentation-level."
-  children[165]: Paragraph[22728,22851]
-    children[0]: Text[22728,22805] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[22805,22808] value="2"
-    children[2]: Text[22808,22811] value=" | "
-    children[3]: InlineCode[22811,22830] value="--tab-width <int>"
-    children[4]: Text[22830,22833] value=" | "
-    children[5]: InlineCode[22833,22850] value="tabWidth: <int>"
-  children[166]: Heading[22852,22861] value=3
+  children[166]: Paragraph[22728,22851]
+    children[0]: Text[22728,22765] value="Default | CLI Override | API Override"
+    children[1]: Text[22765,22766] value="\n"
+    children[2]: Text[22766,22803] value="--------|--------------|-------------"
+    children[3]: Text[22803,22804] value="\n"
+    children[4]: InlineCode[22805,22808] value="2"
+    children[5]: Text[22808,22811] value=" | "
+    children[6]: InlineCode[22811,22830] value="--tab-width <int>"
+    children[7]: Text[22830,22833] value=" | "
+    children[8]: InlineCode[22833,22850] value="tabWidth: <int>"
+  children[167]: Heading[22852,22861] value=3
     children: Text[22856,22860] value="Tabs"
-  children[167]: Paragraph[22861,22902]
+  children[168]: Paragraph[22861,22902]
     children: Text[22861,22901] value="Indent lines with tabs instead of spaces"
-  children[168]: Paragraph[22903,23022]
-    children[0]: Text[22903,22979] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[22979,22986] value="false"
-    children[2]: Text[22986,22989] value=" | "
-    children[3]: InlineCode[22989,23001] value="--use-tabs"
-    children[4]: Text[23001,23004] value=" | "
-    children[5]: InlineCode[23004,23021] value="useTabs: <bool>"
-  children[169]: Heading[23023,23038] value=3
+  children[169]: Paragraph[22903,23022]
+    children[0]: Text[22903,22940] value="Default | CLI Override | API Override"
+    children[1]: Text[22940,22941] value="\n"
+    children[2]: Text[22941,22978] value="--------|--------------|-------------"
+    children[3]: Text[22978,22979] value="\n"
+    children[4]: InlineCode[22979,22986] value="false"
+    children[5]: Text[22986,22989] value=" | "
+    children[6]: InlineCode[22989,23001] value="--use-tabs"
+    children[7]: Text[23001,23004] value=" | "
+    children[8]: InlineCode[23004,23021] value="useTabs: <bool>"
+  children[170]: Heading[23023,23038] value=3
     children: Text[23027,23037] value="Semicolons"
-  children[170]: Paragraph[23038,23082]
+  children[171]: Paragraph[23038,23082]
     children: Text[23038,23081] value="Print semicolons at the ends of statements."
-  children[171]: Paragraph[23083,23098]
+  children[172]: Paragraph[23083,23098]
     children: Text[23083,23097] value="Valid options:"
-  children[172]: List[23099,23250]
+  children[173]: List[23099,23250]
     children[0]: ListItem[23099,23158]
       children: Paragraph[23102,23158]
         children[0]: InlineCode[23102,23108] value="true"
@@ -821,20 +873,23 @@ Root[0,35371]
       children: Paragraph[23161,23250]
         children[0]: InlineCode[23161,23168] value="false"
         children[1]: Text[23168,23249] value=" - Only add semicolons at the beginning of lines that may introduce ASI failures."
-  children[173]: Paragraph[23251,23365]
-    children[0]: Text[23251,23327] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[23327,23333] value="true"
-    children[2]: Text[23333,23336] value=" | "
-    children[3]: InlineCode[23336,23347] value="--no-semi"
-    children[4]: Text[23347,23350] value=" | "
-    children[5]: InlineCode[23350,23364] value="semi: <bool>"
-  children[174]: Heading[23366,23377] value=3
+  children[174]: Paragraph[23251,23365]
+    children[0]: Text[23251,23288] value="Default | CLI Override | API Override"
+    children[1]: Text[23288,23289] value="\n"
+    children[2]: Text[23289,23326] value="--------|--------------|-------------"
+    children[3]: Text[23326,23327] value="\n"
+    children[4]: InlineCode[23327,23333] value="true"
+    children[5]: Text[23333,23336] value=" | "
+    children[6]: InlineCode[23336,23347] value="--no-semi"
+    children[7]: Text[23347,23350] value=" | "
+    children[8]: InlineCode[23350,23364] value="semi: <bool>"
+  children[175]: Heading[23366,23377] value=3
     children: Text[23370,23376] value="Quotes"
-  children[175]: Paragraph[23377,23421]
+  children[176]: Paragraph[23377,23421]
     children: Text[23377,23420] value="Use single quotes instead of double quotes."
-  children[176]: Paragraph[23422,23429]
+  children[177]: Paragraph[23422,23429]
     children: Text[23422,23428] value="Notes:"
-  children[177]: List[23429,23764]
+  children[178]: List[23429,23764]
     children[0]: ListItem[23429,23492]
       children: Paragraph[23431,23492]
         children: Text[23431,23491] value="Quotes in JSX will always be double and ignore this setting."
@@ -849,20 +904,25 @@ Root[0,35371]
         children[6]: Text[23715,23727] value=" results in "
         children[7]: InlineCode[23727,23762] value="'This \"example\" is single quoted'"
         children[8]: Text[23762,23763] value="."
-  children[178]: Paragraph[23765,23893]
-    children[0]: Text[23765,23841] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[23841,23848] value="false"
-    children[2]: Text[23848,23852] value=" |  "
-    children[3]: InlineCode[23852,23868] value="--single-quote"
-    children[4]: Text[23868,23871] value=" | "
-    children[5]: InlineCode[23871,23892] value="singleQuote: <bool>"
-  children[179]: Heading[23894,23914] value=3
+  children[179]: Paragraph[23765,23893]
+    children[0]: Text[23765,23802] value="Default | CLI Override | API Override"
+    children[1]: Text[23802,23803] value="\n"
+    children[2]: Text[23803,23840] value="--------|--------------|-------------"
+    children[3]: Text[23840,23841] value="\n"
+    children[4]: InlineCode[23841,23848] value="false"
+    children[5]: Text[23848,23852] value=" |  "
+    children[6]: InlineCode[23852,23868] value="--single-quote"
+    children[7]: Text[23868,23871] value=" | "
+    children[8]: InlineCode[23871,23892] value="singleQuote: <bool>"
+  children[180]: Heading[23894,23914] value=3
     children: Text[23898,23913] value="Trailing Commas"
-  children[180]: Paragraph[23914,24035]
-    children: Text[23914,24034] value="Print trailing commas wherever possible when multi-line. (A single-line array,\nfor example, never gets trailing commas.)"
-  children[181]: Paragraph[24036,24051]
+  children[181]: Paragraph[23914,24035]
+    children[0]: Text[23914,23992] value="Print trailing commas wherever possible when multi-line. (A single-line array,"
+    children[1]: Text[23992,23993] value="\n"
+    children[2]: Text[23993,24034] value="for example, never gets trailing commas.)"
+  children[182]: Paragraph[24036,24051]
     children: Text[24036,24050] value="Valid options:"
-  children[182]: List[24051,24341]
+  children[183]: List[24051,24341]
     children[0]: ListItem[24051,24085]
       children: Paragraph[24054,24085]
         children[0]: InlineCode[24054,24062] value="\"none\""
@@ -878,32 +938,35 @@ Root[0,35371]
         children[2]: Link[24262,24339] url[24274,24338]
           children: Text[24263,24272] value="transform"
         children[3]: Text[24339,24340] value="."
-  children[183]: Paragraph[24342,24541]
-    children[0]: Text[24342,24418] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[24418,24426] value="\"none\""
-    children[2]: Text[24426,24429] value=" | "
-    children[3]: Html[24429,24435] value="<code>"
-    children[4]: Text[24435,24457] value="--trailing-comma <none"
-    children[5]: Text[24457,24463] value="|"
-    children[6]: Text[24463,24466] value="es5"
-    children[7]: Text[24466,24472] value="|"
-    children[8]: Text[24472,24476] value="all>"
-    children[9]: Html[24476,24483] value="</code>"
-    children[10]: Text[24483,24486] value=" | "
-    children[11]: Html[24486,24492] value="<code>"
-    children[12]: Text[24492,24513] value="trailingComma: \"<none"
-    children[13]: Text[24513,24519] value="|"
-    children[14]: Text[24519,24522] value="es5"
-    children[15]: Text[24522,24528] value="|"
-    children[16]: Text[24528,24533] value="all>\""
-    children[17]: Html[24533,24540] value="</code>"
-  children[184]: Heading[24542,24562] value=3
+  children[184]: Paragraph[24342,24541]
+    children[0]: Text[24342,24379] value="Default | CLI Override | API Override"
+    children[1]: Text[24379,24380] value="\n"
+    children[2]: Text[24380,24417] value="--------|--------------|-------------"
+    children[3]: Text[24417,24418] value="\n"
+    children[4]: InlineCode[24418,24426] value="\"none\""
+    children[5]: Text[24426,24429] value=" | "
+    children[6]: Html[24429,24435] value="<code>"
+    children[7]: Text[24435,24457] value="--trailing-comma <none"
+    children[8]: Text[24457,24463] value="|"
+    children[9]: Text[24463,24466] value="es5"
+    children[10]: Text[24466,24472] value="|"
+    children[11]: Text[24472,24476] value="all>"
+    children[12]: Html[24476,24483] value="</code>"
+    children[13]: Text[24483,24486] value=" | "
+    children[14]: Html[24486,24492] value="<code>"
+    children[15]: Text[24492,24513] value="trailingComma: \"<none"
+    children[16]: Text[24513,24519] value="|"
+    children[17]: Text[24519,24522] value="es5"
+    children[18]: Text[24522,24528] value="|"
+    children[19]: Text[24528,24533] value="all>\""
+    children[20]: Html[24533,24540] value="</code>"
+  children[185]: Heading[24542,24562] value=3
     children: Text[24546,24561] value="Bracket Spacing"
-  children[185]: Paragraph[24562,24612]
+  children[186]: Paragraph[24562,24612]
     children: Text[24562,24611] value="Print spaces between brackets in object literals."
-  children[186]: Paragraph[24613,24628]
+  children[187]: Paragraph[24613,24628]
     children: Text[24613,24627] value="Valid options:"
-  children[187]: List[24628,24701]
+  children[188]: List[24628,24701]
     children[0]: ListItem[24628,24665]
       children: Paragraph[24631,24665]
         children[0]: InlineCode[24631,24637] value="true"
@@ -916,65 +979,74 @@ Root[0,35371]
         children[1]: Text[24675,24687] value=" - Example: "
         children[2]: InlineCode[24687,24699] value="{foo: bar}"
         children[3]: Text[24699,24700] value="."
-  children[188]: Paragraph[24702,24837]
-    children[0]: Text[24702,24778] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[24778,24784] value="true"
-    children[2]: Text[24784,24787] value=" | "
-    children[3]: InlineCode[24787,24809] value="--no-bracket-spacing"
-    children[4]: Text[24809,24812] value=" | "
-    children[5]: InlineCode[24812,24836] value="bracketSpacing: <bool>"
-  children[189]: Heading[24838,24855] value=3
+  children[189]: Paragraph[24702,24837]
+    children[0]: Text[24702,24739] value="Default | CLI Override | API Override"
+    children[1]: Text[24739,24740] value="\n"
+    children[2]: Text[24740,24777] value="--------|--------------|-------------"
+    children[3]: Text[24777,24778] value="\n"
+    children[4]: InlineCode[24778,24784] value="true"
+    children[5]: Text[24784,24787] value=" | "
+    children[6]: InlineCode[24787,24809] value="--no-bracket-spacing"
+    children[7]: Text[24809,24812] value=" | "
+    children[8]: InlineCode[24812,24836] value="bracketSpacing: <bool>"
+  children[190]: Heading[24838,24855] value=3
     children: Text[24842,24854] value="JSX Brackets"
-  children[190]: Paragraph[24855,25006]
+  children[191]: Paragraph[24855,25006]
     children[0]: Text[24855,24863] value="Put the "
     children[1]: InlineCode[24863,24866] value=">"
     children[2]: Text[24866,25005] value=" of a multi-line JSX element at the end of the last line instead of being alone on the next line (does not apply to self closing elements)."
-  children[191]: Paragraph[25007,25150]
-    children[0]: Text[25007,25083] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[25083,25090] value="false"
-    children[2]: Text[25090,25093] value=" | "
-    children[3]: InlineCode[25093,25118] value="--jsx-bracket-same-line"
-    children[4]: Text[25118,25121] value=" | "
-    children[5]: InlineCode[25121,25149] value="jsxBracketSameLine: <bool>"
-  children[192]: Heading[25151,25161] value=3
+  children[192]: Paragraph[25007,25150]
+    children[0]: Text[25007,25044] value="Default | CLI Override | API Override"
+    children[1]: Text[25044,25045] value="\n"
+    children[2]: Text[25045,25082] value="--------|--------------|-------------"
+    children[3]: Text[25082,25083] value="\n"
+    children[4]: InlineCode[25083,25090] value="false"
+    children[5]: Text[25090,25093] value=" | "
+    children[6]: InlineCode[25093,25118] value="--jsx-bracket-same-line"
+    children[7]: Text[25118,25121] value=" | "
+    children[8]: InlineCode[25121,25149] value="jsxBracketSameLine: <bool>"
+  children[193]: Heading[25151,25161] value=3
     children: Text[25155,25160] value="Range"
-  children[193]: Paragraph[25161,25194]
+  children[194]: Paragraph[25161,25194]
     children: Text[25161,25193] value="Format only a segment of a file."
-  children[194]: Paragraph[25195,25352]
+  children[195]: Paragraph[25195,25352]
     children: Text[25195,25351] value="These two options can be used to format code starting and ending at a given character offset (inclusive and exclusive, respectively). The range will extend:"
-  children[195]: List[25352,25479]
+  children[196]: List[25352,25479]
     children[0]: ListItem[25352,25430]
       children: Paragraph[25354,25430]
         children: Text[25354,25429] value="Backwards to the start of the first line containing the selected statement."
     children[1]: ListItem[25430,25479]
       children: Paragraph[25432,25479]
         children: Text[25432,25478] value="Forwards to the end of the selected statement."
-  children[196]: Paragraph[25480,25666]
-    children[0]: Text[25480,25556] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[25556,25559] value="0"
-    children[2]: Text[25559,25569] value="        | "
-    children[3]: InlineCode[25569,25590] value="--range-start <int>"
-    children[4]: Text[25590,25592] value="| "
-    children[5]: InlineCode[25592,25611] value="rangeStart: <int>"
-    children[6]: Text[25611,25612] value="\n"
-    children[7]: InlineCode[25612,25622] value="Infinity"
-    children[8]: Text[25622,25625] value=" | "
-    children[9]: InlineCode[25625,25644] value="--range-end <int>"
-    children[10]: Text[25644,25648] value="  | "
-    children[11]: InlineCode[25648,25665] value="rangeEnd: <int>"
-  children[197]: Heading[25667,25678] value=3
+  children[197]: Paragraph[25480,25666]
+    children[0]: Text[25480,25517] value="Default | CLI Override | API Override"
+    children[1]: Text[25517,25518] value="\n"
+    children[2]: Text[25518,25555] value="--------|--------------|-------------"
+    children[3]: Text[25555,25556] value="\n"
+    children[4]: InlineCode[25556,25559] value="0"
+    children[5]: Text[25559,25569] value="        | "
+    children[6]: InlineCode[25569,25590] value="--range-start <int>"
+    children[7]: Text[25590,25592] value="| "
+    children[8]: InlineCode[25592,25611] value="rangeStart: <int>"
+    children[9]: Text[25611,25612] value="\n"
+    children[10]: InlineCode[25612,25622] value="Infinity"
+    children[11]: Text[25622,25625] value=" | "
+    children[12]: InlineCode[25625,25644] value="--range-end <int>"
+    children[13]: Text[25644,25648] value="  | "
+    children[14]: InlineCode[25648,25665] value="rangeEnd: <int>"
+  children[198]: Heading[25667,25678] value=3
     children: Text[25671,25677] value="Parser"
-  children[198]: Paragraph[25678,25707]
+  children[199]: Paragraph[25678,25707]
     children: Text[25678,25706] value="Specify which parser to use."
-  children[199]: Paragraph[25708,25921]
+  children[200]: Paragraph[25708,25921]
     children[0]: Text[25708,25717] value="Both the "
     children[1]: InlineCode[25717,25726] value="babylon"
     children[2]: Text[25726,25731] value=" and "
     children[3]: InlineCode[25731,25737] value="flow"
     children[4]: Text[25737,25920] value=" parsers support the same set of JavaScript features (including Flow). Prettier automatically infers the parser from the input file path, so you shouldn't have to change this setting."
-  children[200]: Paragraph[25922,25940]
+  children[201]: Paragraph[25922,25940]
     children: Text[25922,25939] value="Built-in parsers:"
-  children[201]: List[25940,26446]
+  children[202]: List[25940,26446]
     children[0]: ListItem[25940,25990]
       children: Paragraph[25943,25990]
         children: Link[25943,25989] url[25955,25988]
@@ -1011,64 +1083,78 @@ Root[0,35371]
         children[1]: Text[26430,26431] value=" "
         children[2]: Emphasis[26431,26445] underscore
           children: Text[26432,26444] value="Since v1.5.0"
-  children[202]: Paragraph[26447,26520]
+  children[203]: Paragraph[26447,26520]
     children[0]: Link[26447,26483] url[26464,26482]
       children: Text[26448,26462] value="Custom parsers"
     children[1]: Text[26483,26505] value=" are also supported.  "
     children[2]: Emphasis[26505,26519] underscore
       children: Text[26506,26518] value="Since v1.5.0"
-  children[203]: Paragraph[26521,26718]
-    children[0]: Text[26521,26597] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[26597,26606] value="babylon"
-    children[2]: Text[26606,26609] value=" | "
-    children[3]: InlineCode[26609,26628] value="--parser <string>"
-    children[4]: Html[26628,26634] value="<br />"
-    children[5]: InlineCode[26634,26656] value="--parser ./my-parser"
-    children[6]: Text[26656,26659] value=" | "
-    children[7]: InlineCode[26659,26679] value="parser: \"<string>\""
-    children[8]: Html[26679,26685] value="<br />"
-    children[9]: InlineCode[26685,26717] value="parser: require(\"./my-parser\")"
-  children[204]: Heading[26719,26732] value=3
+  children[204]: Paragraph[26521,26718]
+    children[0]: Text[26521,26558] value="Default | CLI Override | API Override"
+    children[1]: Text[26558,26559] value="\n"
+    children[2]: Text[26559,26596] value="--------|--------------|-------------"
+    children[3]: Text[26596,26597] value="\n"
+    children[4]: InlineCode[26597,26606] value="babylon"
+    children[5]: Text[26606,26609] value=" | "
+    children[6]: InlineCode[26609,26628] value="--parser <string>"
+    children[7]: Html[26628,26634] value="<br />"
+    children[8]: InlineCode[26634,26656] value="--parser ./my-parser"
+    children[9]: Text[26656,26659] value=" | "
+    children[10]: InlineCode[26659,26679] value="parser: \"<string>\""
+    children[11]: Html[26679,26685] value="<br />"
+    children[12]: InlineCode[26685,26717] value="parser: require(\"./my-parser\")"
+  children[205]: Heading[26719,26732] value=3
     children: Text[26723,26731] value="Filepath"
-  children[205]: Paragraph[26732,26802]
+  children[206]: Paragraph[26732,26802]
     children: Text[26732,26801] value="Specify the input filepath. This will be used to do parser inference."
-  children[206]: Paragraph[26803,26857]
+  children[207]: Paragraph[26803,26857]
     children[0]: Text[26803,26839] value="For example, the following will use "
     children[1]: InlineCode[26839,26848] value="postcss"
     children[2]: Text[26848,26856] value=" parser:"
-  children[207]: Code[26858,26914] name="bash" value="cat foo | prettier --stdin-filepath foo.css\n" lang[26861,26865]
-  children[208]: Paragraph[26915,27051]
-    children[0]: Text[26915,26998] value="Default | CLI Override | API Override\n--------|--------------|-------------\nNone | "
-    children[1]: InlineCode[26998,27025] value="--stdin-filepath <string>"
-    children[2]: Text[27025,27028] value=" | "
-    children[3]: InlineCode[27028,27050] value="filepath: \"<string>\""
-  children[209]: Heading[27052,27071] value=3
+  children[208]: Code[26858,26914] name="bash" value="cat foo | prettier --stdin-filepath foo.css\n" lang[26861,26865]
+  children[209]: Paragraph[26915,27051]
+    children[0]: Text[26915,26952] value="Default | CLI Override | API Override"
+    children[1]: Text[26952,26953] value="\n"
+    children[2]: Text[26953,26990] value="--------|--------------|-------------"
+    children[3]: Text[26990,26991] value="\n"
+    children[4]: Text[26991,26998] value="None | "
+    children[5]: InlineCode[26998,27025] value="--stdin-filepath <string>"
+    children[6]: Text[27025,27028] value=" | "
+    children[7]: InlineCode[27028,27050] value="filepath: \"<string>\""
+  children[210]: Heading[27052,27071] value=3
     children: Text[27056,27070] value="Require pragma"
-  children[210]: Paragraph[27071,27285]
-    children: Text[27071,27284] value="Prettier can restrict itself to only format files that contain a special comment, called a pragma, at the top of the file. This is very useful\nwhen gradually transitioning large, unformatted codebases to prettier."
-  children[211]: Paragraph[27286,27401]
+  children[211]: Paragraph[27071,27285]
+    children[0]: Text[27071,27213] value="Prettier can restrict itself to only format files that contain a special comment, called a pragma, at the top of the file. This is very useful"
+    children[1]: Text[27213,27214] value="\n"
+    children[2]: Text[27214,27284] value="when gradually transitioning large, unformatted codebases to prettier."
+  children[212]: Paragraph[27286,27401]
     children[0]: Text[27286,27369] value="For example, a file with the following as its first comment will be formatted when "
     children[1]: InlineCode[27369,27387] value="--require-pragma"
     children[2]: Text[27387,27400] value=" is supplied:"
-  children[212]: Code[27402,27433] name="js" value="/**\n * @prettier\n */\n" lang[27405,27407]
-  children[213]: Paragraph[27434,27437]
+  children[213]: Code[27402,27433] name="js" value="/**\n * @prettier\n */\n" lang[27405,27407]
+  children[214]: Paragraph[27434,27437]
     children: Text[27434,27436] value="or"
-  children[214]: Code[27438,27467] name="js" value="/**\n * @format\n */\n" lang[27441,27443]
-  children[215]: Paragraph[27468,27599]
-    children[0]: Text[27468,27544] value="Default | CLI Override | API Override\n--------|--------------|-------------\n"
-    children[1]: InlineCode[27544,27551] value="false"
-    children[2]: Text[27551,27554] value=" | "
-    children[3]: InlineCode[27554,27572] value="--require-pragma"
-    children[4]: Text[27572,27575] value=" | "
-    children[5]: InlineCode[27575,27598] value="requirePragma: <bool>"
-  children[216]: Heading[27600,27622] value=2
+  children[215]: Code[27438,27467] name="js" value="/**\n * @format\n */\n" lang[27441,27443]
+  children[216]: Paragraph[27468,27599]
+    children[0]: Text[27468,27505] value="Default | CLI Override | API Override"
+    children[1]: Text[27505,27506] value="\n"
+    children[2]: Text[27506,27543] value="--------|--------------|-------------"
+    children[3]: Text[27543,27544] value="\n"
+    children[4]: InlineCode[27544,27551] value="false"
+    children[5]: Text[27551,27554] value=" | "
+    children[6]: InlineCode[27554,27572] value="--require-pragma"
+    children[7]: Text[27572,27575] value=" | "
+    children[8]: InlineCode[27575,27598] value="requirePragma: <bool>"
+  children[217]: Heading[27600,27622] value=2
     children: Text[27603,27621] value="Configuration File"
-  children[217]: Paragraph[27623,27772]
+  children[218]: Paragraph[27623,27772]
     children[0]: Text[27623,27637] value="Prettier uses "
     children[1]: Link[27637,27696] url[27651,27695]
       children: Text[27638,27649] value="cosmiconfig"
-    children[2]: Text[27696,27771] value=" for configuration file support.\nThis means you can configure prettier via:"
-  children[218]: List[27773,27976]
+    children[2]: Text[27696,27728] value=" for configuration file support."
+    children[3]: Text[27728,27729] value="\n"
+    children[4]: Text[27729,27771] value="This means you can configure prettier via:"
+  children[219]: List[27773,27976]
     children[0]: ListItem[27773,27872]
       children: Paragraph[27775,27872]
         children[0]: Text[27775,27777] value="A "
@@ -1088,74 +1174,81 @@ Root[0,35371]
         children[2]: Text[27942,27955] value=" key in your "
         children[3]: InlineCode[27955,27969] value="package.json"
         children[4]: Text[27969,27975] value=" file."
-  children[219]: Paragraph[27977,28145]
-    children: Text[27977,28144] value="The configuration file will be resolved starting from the location of the file being formatted,\nand searching up the file tree until a config file is (or isn't) found."
-  children[220]: Paragraph[28146,28226]
+  children[220]: Paragraph[27977,28145]
+    children[0]: Text[27977,28072] value="The configuration file will be resolved starting from the location of the file being formatted,"
+    children[1]: Text[28072,28073] value="\n"
+    children[2]: Text[28073,28144] value="and searching up the file tree until a config file is (or isn't) found."
+  children[221]: Paragraph[28146,28226]
     children[0]: Text[28146,28201] value="The options to the configuration file are the same the "
     children[1]: Link[28201,28224] url[28215,28223]
       children: Text[28202,28213] value="API options"
     children[2]: Text[28224,28225] value="."
-  children[221]: Heading[28227,28251] value=3
+  children[222]: Heading[28227,28251] value=3
     children: Text[28231,28250] value="Basic Configuration"
-  children[222]: Paragraph[28252,28258]
+  children[223]: Paragraph[28252,28258]
     children: Text[28252,28257] value="JSON:"
-  children[223]: Code[28259,28330] name="json" value="// .prettierrc\n{\n  \"printWidth\": 100,\n  \"parser\": \"flow\"\n}\n" lang[28262,28266]
-  children[224]: Paragraph[28331,28337]
+  children[224]: Code[28259,28330] name="json" value="// .prettierrc\n{\n  \"printWidth\": 100,\n  \"parser\": \"flow\"\n}\n" lang[28262,28266]
+  children[225]: Paragraph[28331,28337]
     children: Text[28331,28336] value="YAML:"
-  children[225]: Code[28338,28393] name="yaml" value="# .prettierrc\nprintWidth: 100\nparser: flow\n" lang[28341,28345]
-  children[226]: Heading[28394,28422] value=3
+  children[226]: Code[28338,28393] name="yaml" value="# .prettierrc\nprintWidth: 100\nparser: flow\n" lang[28341,28345]
+  children[227]: Heading[28394,28422] value=3
     children: Text[28398,28421] value="Configuration Overrides"
-  children[227]: Paragraph[28423,28595]
+  children[228]: Paragraph[28423,28595]
     children[0]: Text[28423,28449] value="Prettier borrows eslint's "
     children[1]: Link[28449,28535] url[28467,28534]
       children: Text[28450,28465] value="override format"
-    children[2]: Text[28535,28594] value=".\nThis allows you to apply configuration to specific files."
-  children[228]: Paragraph[28596,28602]
+    children[2]: Text[28535,28536] value="."
+    children[3]: Text[28536,28537] value="\n"
+    children[4]: Text[28537,28594] value="This allows you to apply configuration to specific files."
+  children[229]: Paragraph[28596,28602]
     children: Text[28596,28601] value="JSON:"
-  children[229]: Code[28603,28727] name="json" value="{\n  \"semi\": false,\n  \"overrides\": [{\n    \"files\": \"*.test.js\",\n    \"options\": {\n      \"semi\": true\n    }\n  }]\n}\n" lang[28606,28610]
-  children[230]: Paragraph[28728,28734]
+  children[230]: Code[28603,28727] name="json" value="{\n  \"semi\": false,\n  \"overrides\": [{\n    \"files\": \"*.test.js\",\n    \"options\": {\n      \"semi\": true\n    }\n  }]\n}\n" lang[28606,28610]
+  children[231]: Paragraph[28728,28734]
     children: Text[28728,28733] value="YAML:"
-  children[231]: Code[28735,28817] name="yaml" value="semi: false\noverrides:\n- files: \"*.test.js\"\n  options:\n    semi: true\n" lang[28738,28742]
-  children[232]: Paragraph[28818,29021]
+  children[232]: Code[28735,28817] name="yaml" value="semi: false\noverrides:\n- files: \"*.test.js\"\n  options:\n    semi: true\n" lang[28738,28742]
+  children[233]: Paragraph[28818,29021]
     children[0]: InlineCode[28818,28825] value="files"
-    children[1]: Text[28825,28898] value=" is required for each override, and may be a string or array of strings.\n"
-    children[2]: InlineCode[28898,28912] value="excludeFiles"
-    children[3]: Text[28912,29020] value=" may be optionally provided to exclude files for a given rule, and may also be a string or array of strings."
-  children[233]: Paragraph[29022,29088]
+    children[1]: Text[28825,28897] value=" is required for each override, and may be a string or array of strings."
+    children[2]: Text[28897,28898] value="\n"
+    children[3]: InlineCode[28898,28912] value="excludeFiles"
+    children[4]: Text[28912,29020] value=" may be optionally provided to exclude files for a given rule, and may also be a string or array of strings."
+  children[234]: Paragraph[29022,29088]
     children[0]: Text[29022,29056] value="To get prettier to format its own "
     children[1]: InlineCode[29056,29069] value=".prettierrc"
     children[2]: Text[29069,29087] value=" file, you can do:"
-  children[234]: Code[29089,29192] name="json" value="{\n  \"overrides\": [{\n    \"files\": \".prettierrc\",\n    \"options\": { \"parser\": \"json\" }\n  }]\n}\n" lang[29092,29096]
-  children[235]: Paragraph[29193,29283]
+  children[235]: Code[29089,29192] name="json" value="{\n  \"overrides\": [{\n    \"files\": \".prettierrc\",\n    \"options\": { \"parser\": \"json\" }\n  }]\n}\n" lang[29092,29096]
+  children[236]: Paragraph[29193,29283]
     children[0]: Text[29193,29262] value="For more information on how to use the CLI to locate a file, see the "
     children[1]: Link[29262,29273] url[29268,29272]
       children: Text[29263,29266] value="CLI"
     children[2]: Text[29273,29282] value=" section."
-  children[236]: Heading[29284,29309] value=3
+  children[237]: Heading[29284,29309] value=3
     children: Text[29288,29308] value="Configuration Schema"
-  children[237]: Paragraph[29310,29433]
+  children[238]: Paragraph[29310,29433]
     children: Text[29310,29432] value="If you'd like a JSON schema to validate your configuration, one is available here: https://www.schemastore.org/prettierrc."
-  children[238]: Heading[29434,29456] value=2
+  children[239]: Heading[29434,29456] value=2
     children: Text[29437,29455] value="Editor Integration"
-  children[239]: Heading[29457,29466] value=3
+  children[240]: Heading[29457,29466] value=3
     children: Text[29461,29465] value="Atom"
-  children[240]: Paragraph[29467,29638]
+  children[241]: Paragraph[29467,29638]
     children[0]: Text[29467,29501] value="Atom users can simply install the "
     children[1]: Link[29501,29559] url[29517,29558]
       children: Text[29502,29515] value="prettier-atom"
-    children[2]: Text[29559,29576] value=" package and use\n"
-    children[3]: InlineCode[29576,29588] value="Ctrl+Alt+F"
-    children[4]: Text[29588,29637] value=" to format a file (or format on save if enabled)."
-  children[241]: Heading[29639,29649] value=3
+    children[2]: Text[29559,29575] value=" package and use"
+    children[3]: Text[29575,29576] value="\n"
+    children[4]: InlineCode[29576,29588] value="Ctrl+Alt+F"
+    children[5]: Text[29588,29637] value=" to format a file (or format on save if enabled)."
+  children[242]: Heading[29639,29649] value=3
     children: Text[29643,29648] value="Emacs"
-  children[242]: Paragraph[29650,29761]
+  children[243]: Paragraph[29650,29761]
     children[0]: Text[29650,29673] value="Emacs users should see "
     children[1]: Link[29673,29734] url[29691,29733]
       children: Text[29674,29689] value="this repository"
-    children[2]: Text[29734,29760] value="\nfor on-demand formatting."
-  children[243]: Heading[29762,29770] value=3
+    children[2]: Text[29734,29735] value="\n"
+    children[3]: Text[29735,29760] value="for on-demand formatting."
+  children[244]: Heading[29762,29770] value=3
     children: Text[29766,29769] value="Vim"
-  children[244]: Paragraph[29771,30163]
+  children[245]: Paragraph[29771,30163]
     children[0]: Text[29771,29807] value="Vim users can simply install either "
     children[1]: Link[29807,29842] url[29816,29841]
       children: Text[29808,29814] value="sbdchd"
@@ -1178,65 +1271,77 @@ Root[0,35371]
     children[13]: Link[30083,30161] url[30100,30160]
       children: Text[30084,30098] value="this directory"
     children[14]: Text[30161,30162] value="."
-  children[245]: Heading[30164,30187] value=3
+  children[246]: Heading[30164,30187] value=3
     children: Text[30168,30186] value="Visual Studio Code"
-  children[246]: Paragraph[30188,30280]
+  children[247]: Paragraph[30188,30280]
     children[0]: Text[30188,30245] value="Can be installed using the extension sidebar. Search for "
     children[1]: InlineCode[30245,30278] value="Prettier - JavaScript formatter"
     children[2]: Text[30278,30279] value="."
-  children[247]: Paragraph[30281,30340]
+  children[248]: Paragraph[30281,30340]
     children[0]: Text[30281,30309] value="Can also be installed using "
     children[1]: InlineCode[30309,30338] value="ext install prettier-vscode"
     children[2]: Text[30338,30339] value="."
-  children[248]: Paragraph[30341,30441]
+  children[249]: Paragraph[30341,30441]
     children: Link[30341,30440] url[30396,30439]
       children: Text[30342,30394] value="Check its repository for configuration and shortcuts"
-  children[249]: Heading[30442,30460] value=3
+  children[250]: Heading[30442,30460] value=3
     children: Text[30446,30459] value="Visual Studio"
-  children[250]: Paragraph[30461,30560]
+  children[251]: Paragraph[30461,30560]
     children[0]: Text[30461,30473] value="Install the "
     children[1]: Link[30473,30558] url[30505,30557]
       children: Text[30474,30503] value="JavaScript Prettier extension"
     children[2]: Text[30558,30559] value="."
-  children[251]: Heading[30561,30578] value=3
+  children[252]: Heading[30561,30578] value=3
     children: Text[30565,30577] value="Sublime Text"
-  children[252]: Paragraph[30579,30714]
-    children[0]: Text[30579,30645] value="Sublime Text support is available through Package Control and\nthe "
-    children[1]: Link[30645,30704] url[30658,30703]
+  children[253]: Paragraph[30579,30714]
+    children[0]: Text[30579,30640] value="Sublime Text support is available through Package Control and"
+    children[1]: Text[30640,30641] value="\n"
+    children[2]: Text[30641,30645] value="the "
+    children[3]: Link[30645,30704] url[30658,30703]
       children: Text[30646,30656] value="JsPrettier"
-    children[2]: Text[30704,30713] value=" plug-in."
-  children[253]: Heading[30715,30760] value=3
+    children[4]: Text[30704,30713] value=" plug-in."
+  children[254]: Heading[30715,30760] value=3
     children: Text[30719,30759] value="JetBrains WebStorm, PHPStorm, PyCharm..."
-  children[254]: Paragraph[30761,30865]
+  children[255]: Paragraph[30761,30865]
     children[0]: Text[30761,30769] value="See the "
     children[1]: Link[30769,30863] url[30786,30862]
-      children: Text[30770,30784] value="WebStorm\nguide"
+      children[0]: Text[30770,30778] value="WebStorm"
+      children[1]: Text[30778,30779] value="\n"
+      children[2]: Text[30779,30784] value="guide"
     children[2]: Text[30863,30864] value="."
-  children[255]: Heading[30866,30886] value=2
+  children[256]: Heading[30866,30886] value=2
     children: Text[30869,30885] value="Language Support"
-  children[256]: Paragraph[30887,31226]
-    children[0]: Text[30887,31006] value="Prettier attempts to support all JavaScript language features,\nincluding non-standardized ones. By default it uses the\n"
-    children[1]: Link[31006,31049] url[31016,31048]
+  children[257]: Paragraph[30887,31226]
+    children[0]: Text[30887,30949] value="Prettier attempts to support all JavaScript language features,"
+    children[1]: Text[30949,30950] value="\n"
+    children[2]: Text[30950,31005] value="including non-standardized ones. By default it uses the"
+    children[3]: Text[31005,31006] value="\n"
+    children[4]: Link[31006,31049] url[31016,31048]
       children: Text[31007,31014] value="Babylon"
-    children[2]: Text[31049,31118] value=" parser with all language\nfeatures enabled, but you can also use the\n"
-    children[3]: Link[31118,31158] url[31125,31157]
+    children[5]: Text[31049,31074] value=" parser with all language"
+    children[6]: Text[31074,31075] value="\n"
+    children[7]: Text[31075,31117] value="features enabled, but you can also use the"
+    children[8]: Text[31117,31118] value="\n"
+    children[9]: Link[31118,31158] url[31125,31157]
       children: Text[31119,31123] value="Flow"
-    children[4]: Text[31158,31175] value=" parser with the\n"
-    children[5]: InlineCode[31175,31183] value="parser"
-    children[6]: Text[31183,31191] value=" API or "
-    children[7]: InlineCode[31191,31201] value="--parser"
-    children[8]: Text[31201,31206] value=" CLI "
-    children[9]: Link[31206,31224] url[31215,31223]
+    children[10]: Text[31158,31174] value=" parser with the"
+    children[11]: Text[31174,31175] value="\n"
+    children[12]: InlineCode[31175,31183] value="parser"
+    children[13]: Text[31183,31191] value=" API or "
+    children[14]: InlineCode[31191,31201] value="--parser"
+    children[15]: Text[31201,31206] value=" CLI "
+    children[16]: Link[31206,31224] url[31215,31223]
       children: Text[31207,31213] value="option"
-    children[10]: Text[31224,31225] value="."
-  children[257]: Paragraph[31227,31359]
-    children[0]: Text[31227,31295] value="All of JSX and Flow syntax is supported. In fact, the test suite in\n"
-    children[1]: InlineCode[31295,31307] value="tests/flow"
-    children[2]: Text[31307,31308] value=" "
-    children[3]: Emphasis[31308,31312]
+    children[17]: Text[31224,31225] value="."
+  children[258]: Paragraph[31227,31359]
+    children[0]: Text[31227,31294] value="All of JSX and Flow syntax is supported. In fact, the test suite in"
+    children[1]: Text[31294,31295] value="\n"
+    children[2]: InlineCode[31295,31307] value="tests/flow"
+    children[3]: Text[31307,31308] value=" "
+    children[4]: Emphasis[31308,31312]
       children: Text[31309,31311] value="is"
-    children[4]: Text[31312,31358] value=" the entire Flow test suite and they all pass."
-  children[258]: Paragraph[31360,31556]
+    children[5]: Text[31312,31358] value=" the entire Flow test suite and they all pass."
+  children[259]: Paragraph[31360,31556]
     children[0]: Text[31360,31383] value="Prettier also supports "
     children[1]: Link[31383,31428] url[31396,31427]
       children: Text[31384,31394] value="TypeScript"
@@ -1253,13 +1358,13 @@ Root[0,35371]
     children[9]: Link[31524,31554] url[31534,31553]
       children: Text[31525,31532] value="GraphQL"
     children[10]: Text[31554,31555] value="."
-  children[259]: Paragraph[31557,31704]
+  children[260]: Paragraph[31557,31704]
     children[0]: Text[31557,31655] value="The minimum version of TypeScript supported is 2.1.3 as it introduces the ability to have leading "
     children[1]: InlineCode[31655,31658] value="|"
     children[2]: Text[31658,31703] value=" for type definitions which prettier outputs."
-  children[260]: Heading[31705,31725] value=2
+  children[261]: Heading[31705,31725] value=2
     children: Text[31708,31724] value="Related Projects"
-  children[261]: List[31726,33962]
+  children[262]: List[31726,33962]
     children[0]: ListItem[31726,31848]
       children: Paragraph[31728,31848]
         children[0]: Link[31728,31806] url[31755,31805]
@@ -1274,35 +1379,39 @@ Root[0,35371]
       children: Paragraph[32011,32119]
         children[0]: Link[32011,32075] url[32031,32074]
           children: InlineCode[32012,32029] value="prettier-eslint"
-        children[1]: Text[32075,32083] value="\npasses "
-        children[2]: InlineCode[32083,32093] value="prettier"
-        children[3]: Text[32093,32104] value=" output to "
-        children[4]: InlineCode[32104,32118] value="eslint --fix"
+        children[1]: Text[32075,32076] value="\n"
+        children[2]: Text[32076,32083] value="passes "
+        children[3]: InlineCode[32083,32093] value="prettier"
+        children[4]: Text[32093,32104] value=" output to "
+        children[5]: InlineCode[32104,32118] value="eslint --fix"
     children[3]: ListItem[32119,32240]
       children: Paragraph[32121,32240]
         children[0]: Link[32121,32193] url[32144,32192]
           children: InlineCode[32122,32142] value="prettier-stylelint"
-        children[1]: Text[32193,32201] value="\npasses "
-        children[2]: InlineCode[32201,32211] value="prettier"
-        children[3]: Text[32211,32222] value=" output to "
-        children[4]: InlineCode[32222,32239] value="stylelint --fix"
+        children[1]: Text[32193,32194] value="\n"
+        children[2]: Text[32194,32201] value="passes "
+        children[3]: InlineCode[32201,32211] value="prettier"
+        children[4]: Text[32211,32222] value=" output to "
+        children[5]: InlineCode[32222,32239] value="stylelint --fix"
     children[4]: ListItem[32240,32383]
       children: Paragraph[32242,32383]
         children[0]: Link[32242,32309] url[32264,32308]
           children: InlineCode[32243,32262] value="prettier-standard"
-        children[1]: Text[32309,32315] value="\nuses "
-        children[2]: InlineCode[32315,32325] value="prettier"
-        children[3]: Text[32325,32330] value=" and "
-        children[4]: InlineCode[32330,32347] value="prettier-eslint"
-        children[5]: Text[32347,32382] value=" to format code with standard rules"
+        children[1]: Text[32309,32310] value="\n"
+        children[2]: Text[32310,32315] value="uses "
+        children[3]: InlineCode[32315,32325] value="prettier"
+        children[4]: Text[32325,32330] value=" and "
+        children[5]: InlineCode[32330,32347] value="prettier-eslint"
+        children[6]: Text[32347,32382] value=" to format code with standard rules"
     children[5]: ListItem[32383,32517]
       children: Paragraph[32385,32517]
         children[0]: Link[32385,32471] url[32417,32470]
           children: InlineCode[32386,32415] value="prettier-standard-formatter"
-        children[1]: Text[32471,32479] value="\npasses "
-        children[2]: InlineCode[32479,32489] value="prettier"
-        children[3]: Text[32489,32500] value=" output to "
-        children[4]: InlineCode[32500,32516] value="standard --fix"
+        children[1]: Text[32471,32472] value="\n"
+        children[2]: Text[32472,32479] value="passes "
+        children[3]: InlineCode[32479,32489] value="prettier"
+        children[4]: Text[32489,32500] value=" output to "
+        children[5]: InlineCode[32500,32516] value="standard --fix"
     children[6]: ListItem[32517,32637]
       children: Paragraph[32519,32637]
         children[0]: Link[32519,32594] url[32546,32593]
@@ -1361,32 +1470,59 @@ Root[0,35371]
         children[0]: Link[33835,33915] url[33862,33914]
           children: InlineCode[33836,33860] value="tslint-config-prettier"
         children[1]: Text[33915,33961] value=" use TSLint with Prettier without any conflict"
-  children[262]: Heading[33963,33984] value=2
+  children[263]: Heading[33963,33984] value=2
     children: Text[33966,33983] value="Technical Details"
-  children[263]: Paragraph[33985,34292]
-    children[0]: Text[33985,34011] value="This printer is a fork of\n"
-    children[1]: Link[34011,34054] url[34020,34053]
+  children[264]: Paragraph[33985,34292]
+    children[0]: Text[33985,34010] value="This printer is a fork of"
+    children[1]: Text[34010,34011] value="\n"
+    children[2]: Link[34011,34054] url[34020,34053]
       children: Text[34012,34018] value="recast"
-    children[2]: Text[34054,34128] value="'s printer with its\nalgorithm replaced by the one described by Wadler in \""
-    children[3]: Link[34128,34215] url[34149,34214]
-      children: Text[34129,34147] value="A prettier\nprinter"
-    children[4]: Text[34215,34291] value="\".\nThere still may be leftover code from recast that needs to be cleaned\nup."
-  children[264]: Paragraph[34293,34569]
-    children: Text[34293,34568] value="The basic idea is that the printer takes an AST and returns an\nintermediate representation of the output, and the printer uses that\nto generate a string. The advantage is that the printer can \"measure\"\nthe IR and see if the output is going to fit on a line, and break if\nnot."
-  children[265]: Paragraph[34570,34932]
-    children[0]: Text[34570,34725] value="This means that most of the logic of printing an AST involves\ngenerating an abstract representation of the output involving certain\ncommands. For example, "
-    children[1]: InlineCode[34725,34761] value="concat([\"(\", line, arg, line \")\"])"
-    children[2]: Text[34761,34911] value=" would\nrepresent a concatenation of opening parens, an argument, and closing\nparens. But if that doesn't fit on one line, the printer can break\nwhere "
-    children[3]: InlineCode[34911,34917] value="line"
-    children[4]: Text[34917,34931] value=" is specified."
-  children[266]: Paragraph[34933,34998]
+    children[3]: Text[34054,34073] value="'s printer with its"
+    children[4]: Text[34073,34074] value="\n"
+    children[5]: Text[34074,34128] value="algorithm replaced by the one described by Wadler in \""
+    children[6]: Link[34128,34215] url[34149,34214]
+      children[0]: Text[34129,34139] value="A prettier"
+      children[1]: Text[34139,34140] value="\n"
+      children[2]: Text[34140,34147] value="printer"
+    children[7]: Text[34215,34217] value="\"."
+    children[8]: Text[34217,34218] value="\n"
+    children[9]: Text[34218,34287] value="There still may be leftover code from recast that needs to be cleaned"
+    children[10]: Text[34287,34288] value="\n"
+    children[11]: Text[34288,34291] value="up."
+  children[265]: Paragraph[34293,34569]
+    children[0]: Text[34293,34355] value="The basic idea is that the printer takes an AST and returns an"
+    children[1]: Text[34355,34356] value="\n"
+    children[2]: Text[34356,34424] value="intermediate representation of the output, and the printer uses that"
+    children[3]: Text[34424,34425] value="\n"
+    children[4]: Text[34425,34494] value="to generate a string. The advantage is that the printer can \"measure\""
+    children[5]: Text[34494,34495] value="\n"
+    children[6]: Text[34495,34563] value="the IR and see if the output is going to fit on a line, and break if"
+    children[7]: Text[34563,34564] value="\n"
+    children[8]: Text[34564,34568] value="not."
+  children[266]: Paragraph[34570,34932]
+    children[0]: Text[34570,34631] value="This means that most of the logic of printing an AST involves"
+    children[1]: Text[34631,34632] value="\n"
+    children[2]: Text[34632,34701] value="generating an abstract representation of the output involving certain"
+    children[3]: Text[34701,34702] value="\n"
+    children[4]: Text[34702,34725] value="commands. For example, "
+    children[5]: InlineCode[34725,34761] value="concat([\"(\", line, arg, line \")\"])"
+    children[6]: Text[34761,34767] value=" would"
+    children[7]: Text[34767,34768] value="\n"
+    children[8]: Text[34768,34837] value="represent a concatenation of opening parens, an argument, and closing"
+    children[9]: Text[34837,34838] value="\n"
+    children[10]: Text[34838,34904] value="parens. But if that doesn't fit on one line, the printer can break"
+    children[11]: Text[34904,34905] value="\n"
+    children[12]: Text[34905,34911] value="where "
+    children[13]: InlineCode[34911,34917] value="line"
+    children[14]: Text[34917,34931] value=" is specified."
+  children[267]: Paragraph[34933,34998]
     children[0]: Text[34933,34970] value="More (rough) details can be found in "
     children[1]: Link[34970,34996] url[34984,34995]
       children: Text[34971,34982] value="commands.md"
     children[2]: Text[34996,34997] value="."
-  children[267]: Heading[34999,35008] value=2
+  children[268]: Heading[34999,35008] value=2
     children: Text[35002,35007] value="Badge"
-  children[268]: Paragraph[35009,35176]
+  children[269]: Paragraph[35009,35176]
     children[0]: Text[35009,35037] value="Show the world you're using "
     children[1]: Emphasis[35037,35047]
       children: Text[35038,35046] value="Prettier"
@@ -1394,15 +1530,15 @@ Root[0,35371]
     children[3]: Link[35050,35175] url[35138,35174]
       children: Image[35051,35136] url[35075,35135]
         children: Text[35053,35073] value="styled with prettier"
-  children[269]: Code[35177,35313] name="md" value="[![styled with prettier](https://img.shields.io/badge/styled_with-prettier-ff69b4.svg)](https://github.com/prettier/prettier)\n" lang[35180,35182]
-  children[270]: Heading[35314,35330] value=2
+  children[270]: Code[35177,35313] name="md" value="[![styled with prettier](https://img.shields.io/badge/styled_with-prettier-ff69b4.svg)](https://github.com/prettier/prettier)\n" lang[35180,35182]
+  children[271]: Heading[35314,35330] value=2
     children: Text[35317,35329] value="Contributing"
-  children[271]: Paragraph[35331,35371]
+  children[272]: Paragraph[35331,35371]
     children[0]: Text[35331,35335] value="See "
     children[1]: Link[35335,35369] url[35353,35368]
       children: Text[35336,35351] value="CONTRIBUTING.md"
     children[2]: Text[35369,35370] value="."
-````
+```
 
 ## prints {"mode":"beautify"}: code
 
@@ -1483,7 +1619,7 @@ conforms to a consistent style. (See this [blog post](http://jlongster.com/A-Pre
 
 </details>
 
----
+***
 
 ## What does Prettier do?
 
@@ -1498,6 +1634,7 @@ foo(arg1, arg2, arg3, arg4);
 It fits in a single line so it's going to stay as is. However, we've all run into this situation:
 
 <!-- prettier-ignore -->
+
 ```js
 foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
 ```
@@ -1634,8 +1771,7 @@ npm install --save-dev --save-exact prettier
 npm install --global prettier
 ```
 
-> We recommend pinning an exact version of prettier in your `package.json`
-> as we introduce stylistic changes in patch releases\.
+> We recommend pinning an exact version of prettier in your `package.json`&#10;as we introduce stylistic changes in patch releases.
 
 ### CLI
 
@@ -1983,8 +2119,8 @@ Default | CLI Override | API Override
 
 Specify the number of spaces per indentation-level.
 
-Default \| CLI Override \| API Override
-\-\-\-\-\-\-\-\-\|\-\-\-\-\-\-\-\-\-\-\-\-\-\-\|\-\-\-\-\-\-\-\-\-\-\-\-\-
+Default | CLI Override | API Override
+--------|--------------|-------------
 `2` | `--tab-width <int>` | `tabWidth: <int>`
 
 ### Tabs
@@ -2407,7 +2543,7 @@ conforms to a consistent style. (See this [blog post](http://jlongster.com/A-Pre
 
 </details>
 
----
+***
 
 ## What does Prettier do?
 
@@ -2422,6 +2558,7 @@ foo(arg1, arg2, arg3, arg4);
 It fits in a single line so it's going to stay as is. However, we've all run into this situation:
 
 <!-- prettier-ignore -->
+
 ```js
 foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
 ```
@@ -2558,8 +2695,7 @@ npm install --save-dev --save-exact prettier
 npm install --global prettier
 ```
 
-> We recommend pinning an exact version of prettier in your `package.json`
-> as we introduce stylistic changes in patch releases\.
+> We recommend pinning an exact version of prettier in your `package.json`&#10;as we introduce stylistic changes in patch releases.
 
 ### CLI
 
@@ -3331,7 +3467,7 @@ conforms to a consistent style. (See this [blog post](http://jlongster.com/A-Pre
 
 </details>
 
----
+***
 
 ## What does Prettier do?
 
@@ -3346,6 +3482,7 @@ foo(arg1, arg2, arg3, arg4);
 It fits in a single line so it's going to stay as is. However, we've all run into this situation:
 
 <!-- prettier-ignore -->
+
 ```js
 foo(reallyLongArg(), omgSoManyParameters(), IShouldRefactorThis(), isThereSeriouslyAnotherOne());
 ```
@@ -3482,8 +3619,7 @@ npm install --save-dev --save-exact prettier
 npm install --global prettier
 ```
 
-> We recommend pinning an exact version of prettier in your `package.json`
-> as we introduce stylistic changes in patch releases\.
+> We recommend pinning an exact version of prettier in your `package.json`&#10;as we introduce stylistic changes in patch releases.
 
 ### CLI
 
