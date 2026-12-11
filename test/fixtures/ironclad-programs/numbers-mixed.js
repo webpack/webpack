@@ -1,0 +1,44 @@
+"use strict";
+
+// Integers and doubles meeting as JavaScript's numbers do, and a double
+// stored where an integer goes, checked when it runs.
+
+/** @import { f32, f64, i32, u32 } from "../../../tooling/ironclad/numbers" */
+
+/**
+ * @param {i32} count an integer
+ * @param {number} scale a double
+ * @param {u32} wide an unsigned integer
+ * @param {f32} small a float
+ * @returns {f64} what they make together
+ */
+function mixed(count, scale, wide, small) {
+	let total = count * scale + wide;
+	if (count < scale) total += 0.5;
+	return total + small + count / 2;
+}
+
+/**
+ * @param {number} position a double that holds an integer
+ * @param {string} text a text
+ * @returns {i32} the code unit there, read through an integer
+ */
+function narrowed(position, text) {
+	/** @type {i32} */
+	const at = position;
+	/** @type {u32} */
+	const unsigned = position * 2;
+	return text.charCodeAt(at) + unsigned;
+}
+
+/**
+ * @param {f32} small a float that holds an integer
+ * @returns {i32} it as an integer
+ */
+function narrowedFloat(small) {
+	/** @type {i32} */
+	const whole = small;
+	return whole + 1;
+}
+
+module.exports = { mixed, narrowed, narrowedFloat };
