@@ -925,7 +925,6 @@ describe("ironclad/compile", () => {
 		).rejects.toThrow(
 			[
 				"refused.js:6:1: CallExpression is not supported yet",
-				"refused.js:22:9: `%` on `f64` is not supported yet",
 				"refused.js:30:9: `**` on `i32` is not supported yet",
 				"refused.js:37:2: LabeledStatement is not supported yet",
 				"refused.js:46:2: `count` is not a local of a number type",
@@ -2095,7 +2094,13 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("narrowedFloat", [[2]]),
 				...callsOf("listed", [[3], [-1]]),
 				...callsOf("pastRange", [[3], [255]]),
-				...callsOf("narrowedInteger", [[100], [300], [-1]])
+				...callsOf("narrowedInteger", [[100], [300], [-1]]),
+				...callsOf("remainderPower", [
+					[7.5, 2],
+					[-7.5, 2],
+					[1, 0],
+					[2, 0.5]
+				])
 			])
 		).toEqual([
 			"narrowed(1.5, 'abc'): JavaScript 101, compiled threw 'unreachable'",
@@ -2167,17 +2172,23 @@ describe("ironclad/compiled programs", () => {
 					" * @returns {number} its remainder",
 					" */",
 					"function remainder(value) {",
-					"\treturn value % 1.5;",
+					"\treturn (value | 0) ** 2;",
 					"}",
 					"module.exports = { remainder };"
 				].join("\n"),
 				"reached.js",
 				path.join(__dirname, "../../fixtures/ironclad-programs/reached.js")
 			)
-		).rejects.toThrow("reached.js:7:9: `%` on `f64` is not supported yet");
+		).rejects.toThrow("reached.js:7:9: `**` on `i32` is not supported yet");
 		await expect(
 			compile('"use strict";\nvar top = 1;\n', "outside.js")
 		).rejects.toThrow("outside.js:2:1:");
+		await expect(
+			compile(
+				'"use strict";\nconst HOLES = new Uint8Array([1, , 2]);\n/** @returns {number} one */\nfunction one() {\n\treturn HOLES[0];\n}\nmodule.exports = { one };\n',
+				"holes.js"
+			)
+		).rejects.toThrow("holes.js:2:30: ArrayExpression is not supported yet");
 		await expect(
 			compile(
 				[
