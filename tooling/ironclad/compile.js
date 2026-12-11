@@ -19,7 +19,7 @@ const LocConverter = require("../../lib/util/LocConverter");
 const { HEAP_START } = require("./heap");
 const { BITS, LOW, STRING, VALUE } = require("./maps");
 const { MAXIMUM_PAGES } = require("./memory");
-const { regexpProgram } = require("./regexp-program");
+const { constantRegExps, regexpProgram } = require("./regexp-program");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ARRAY_ELEMENTS,
@@ -792,15 +792,61 @@ const checkFile = (code, filename, runtime) => {
 /**
  * @param {string} source a file's source
  * @param {string} at its absolute path
+ * @returns {Set<string>} each module-level constant, function and import only a `new RegExp` folded when compiling reads
+ */
+const compileTimeOnlyOf = (source, at) =>
+	source.includes("new RegExp")
+		? constantRegExps(source, at).compileTimeOnly
+		: new Set();
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} statement a top-level statement
+ * @param {Set<string>} compileTimeOnly what only folding reads
+ * @returns {boolean} whether the statement declares only such names, so the program need not hold it
+ */
+const isCompileTimeOnly = (site, statement, compileTimeOnly) => {
+	if (compileTimeOnly.size === 0) return false;
+	if (site.type(statement) === NodeType.FunctionDeclaration) {
+		return compileTimeOnly.has(site.name(site.field(0, Field.id, statement)));
+	}
+	if (site.type(statement) !== NodeType.VariableDeclaration) return false;
+	const count = site.fieldCount(Field.declarations, statement);
+	for (let i = 0; i < count; i++) {
+		const declarator = site.field(i, Field.declarations, statement);
+		const id = site.field(0, Field.id, declarator);
+		/** @type {string[]} */
+		const names = [];
+		if (site.type(id) === NodeType.Identifier) {
+			names.push(site.name(id));
+		} else {
+			for (let j = 0; j < site.fieldCount(Field.properties, id); j++) {
+				names.push(
+					site.name(
+						site.field(0, Field.value, site.field(j, Field.properties, id))
+					)
+				);
+			}
+		}
+		if (names.some((name) => !compileTimeOnly.has(name))) return false;
+	}
+	return true;
+};
+
+/**
+ * @param {string} source a file's source
+ * @param {string} at its absolute path
  * @returns {string[]} each program file it requires, in order: runtime files and `memory.js` left out
  */
 const requiredFiles = (source, at) => {
 	/** @type {string[]} */
 	const required = [];
+	const compileTimeOnly = compileTimeOnlyOf(source, at);
 	// In order, those in functions too: linked, a late `require` runs with the rest.
 	new JavascriptSourceProcessor()
 		.use({
 			[NodeType.VariableDeclaration]: (site) => {
+				if (isCompileTimeOnly(site, site.node, compileTimeOnly)) return;
 				const count = site.fieldCount(Field.declarations, site.node);
 				for (let i = 0; i < count; i++) {
 					const imported = importOf(
@@ -977,10 +1023,17 @@ const compile = async (
 		 * @param {string} at its absolute path
 		 */
 		const placeFileLiterals = (source, at) => {
+			const compileTimeOnly = compileTimeOnlyOf(source, at);
+			if (source.includes("new RegExp")) {
+				for (const made of constantRegExps(source, at).regexps.values()) {
+					if (made instanceof RegExp) placeRegExp(made);
+				}
+			}
 			new JavascriptSourceProcessor()
 				.use({
 					[NodeType.Program]: (site) => {
 						for (const statement of statementsOf(site)) {
+							if (isCompileTimeOnly(site, statement, compileTimeOnly)) continue;
 							if (
 								site.type(statement) !== NodeType.VariableDeclaration ||
 								importOf(
@@ -1767,6 +1820,27 @@ const compile = async (
 					}
 					if (site.type(init) === NodeType.ObjectExpression) {
 						addEnum(site, site.name(id), init);
+						continue;
+					}
+					const callee =
+						site.type(init) === NodeType.NewExpression
+							? site.field(0, Field.callee, init)
+							: 0;
+					if (
+						callee !== 0 &&
+						site.type(callee) === NodeType.Identifier &&
+						site.name(callee) === "RegExp"
+					) {
+						const made = /** @type {RegExp | string} */ (
+							constantRegExps(code, filename).regexps.get(site.name(id))
+						);
+						if (typeof made === "string") {
+							throw new Refusal(
+								`\`new RegExp\` needs a pattern known when the program compiles: ${made}`,
+								site.start(init)
+							);
+						}
+						addRegExp(site.name(id), made, site.start(init));
 						continue;
 					}
 					const type =
@@ -6230,7 +6304,10 @@ const compile = async (
 							}
 						}
 						if (readsMemory || literals.size > 0) ensureMemory();
+						const compileTimeOnly = compileTimeOnlyOf(code, filename);
 						for (const statement of statementsOf(site)) {
+							// What only a folded `new RegExp` read is not part of the program.
+							if (isCompileTimeOnly(site, statement, compileTimeOnly)) continue;
 							try {
 								if (site.type(statement) === NodeType.ClassDeclaration) {
 									addClass(site, statement, functions, thisTypes);
