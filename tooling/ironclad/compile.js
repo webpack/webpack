@@ -6106,16 +6106,24 @@ const compile = async (
 					const callee = site.field(0, Field.callee, node);
 					if (
 						site.type(callee) !== NodeType.MemberExpression ||
-						site.flag(Flag.computed, callee) ||
-						site.name(site.field(0, Field.property, callee)) !== "get"
+						site.flag(Flag.computed, callee)
 					) {
 						return node;
 					}
 					const object = site.field(0, Field.object, callee);
-					const type = facts.types.get(rangeKey(site, object));
-					return mapTypes(type === undefined ? null : type) === null
-						? node
-						: object;
+					const property = site.name(site.field(0, Field.property, callee));
+					const written = facts.types.get(rangeKey(site, object));
+					const type = written === undefined ? null : written;
+					// A method returning only `this` lends its receiver back.
+					const method =
+						type === null
+							? null
+							: methodOf(/** @type {string} */ (unwrapped(type)), property);
+					if (method !== null) {
+						const called = facts.signatures.get(method);
+						return called !== undefined && called.lendsThis ? object : node;
+					}
+					return property === "get" && mapTypes(type) !== null ? object : node;
 				};
 
 				/**
@@ -8400,6 +8408,11 @@ const compile = async (
 				 * @param {number} argument what is returned, `0` for nothing
 				 */
 				const lowerReturn = (argument) => {
+					// A method returning only `this` lends it back, as Rust's `&Self`.
+					const lendsBack =
+						argument !== 0 &&
+						site.type(argument) === NodeType.ThisExpression &&
+						signature.lendsThis === true;
 					const moved =
 						argument !== 0 &&
 						isOwned(returns) &&
@@ -8426,13 +8439,15 @@ const compile = async (
 					let value =
 						argument === 0
 							? null
-							: moved !== null
-								? module.local.get(moved.index, binaryen.i32)
-								: isOwned(returns)
-									? ownedValue(argument, returns)
-									: isText(returns)
-										? ownedString(argument, returns)
-										: valueAs(argument, returns);
+							: lendsBack
+								? module.local.get(0, binaryen.i32)
+								: moved !== null
+									? module.local.get(moved.index, binaryen.i32)
+									: isOwned(returns)
+										? ownedValue(argument, returns)
+										: isText(returns)
+											? ownedString(argument, returns)
+											: valueAs(argument, returns);
 					if (
 						value !== null &&
 						(ownsAny(0) || pendingTemps.length > 0 || finalizers.length > 0)
@@ -8503,20 +8518,49 @@ const compile = async (
 								}
 								const owned = isOwned(type);
 								const map = tableReceiver(init);
+								const field =
+									site.type(init) === NodeType.MemberExpression &&
+									!site.flag(Flag.computed, init);
+								// A field read into a binding is lent, as Rust's `&self.field`.
+								if (owned && field) {
+									const local = addLocal(binaryen.i32);
+									current.code.push(
+										module.local.set(local, lendValue(init, type, "borrow", []))
+									);
+									const declared = site.end(declarator);
+									loans.push({
+										place: /** @type {string} */ (placeName(init)),
+										lentAt: (at) => usedAfter(site.name(id), declared, at)
+									});
+									declare(scopes[scopes.length - 1], site.name(id), {
+										index: local,
+										type,
+										global: null,
+										owned: false,
+										mode: "borrow",
+										mutable: false,
+										name: site.name(id),
+										start: site.start(id)
+									});
+									continue;
+								}
 								if (owned && map !== init) {
 									// `map.get(key)` lends the map's value, as Rust's gives `Option<&V>`.
 									const local = addLocal(binaryen.i32);
+									// Or a method lends its receiver back.
 									current.code.push(
 										module.local.set(
 											local,
-											lowerTableCall(
-												init,
-												map,
-												typeAt(map),
-												"get",
-												[site.field(0, Field.arguments, init)],
-												true
-											).expression
+											keyOf(typeAt(map)) === null
+												? lowerCall(init).expression
+												: lowerTableCall(
+														init,
+														map,
+														typeAt(map),
+														"get",
+														[site.field(0, Field.arguments, init)],
+														true
+													).expression
 										)
 									);
 									const declared = site.end(declarator);
