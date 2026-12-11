@@ -2356,6 +2356,34 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on class instances a module owns, and refuses writing one not `@mut`", async () => {
+		expect(
+			await differences("instances", callsOf("add", [[1], [2], [5], [1]]))
+		).toEqual([]);
+		const { compile } = require("../../../tooling/ironclad/compile");
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"class Box {",
+					"\tconstructor() {",
+					"\t\t/** @type {number} */",
+					"\t\tthis.value = 0;",
+					"\t}",
+					"}",
+					"/** @returns {number} one more */",
+					"function bump() {",
+					"\tBOX.value += 1;",
+					"\treturn BOX.value;",
+					"}",
+					"const BOX = new Box();",
+					"module.exports = { bump };"
+				].join("\n"),
+				"fixed-instance.js"
+			)
+		).rejects.toThrow("fixed-instance.js:10:2: error[E0594]");
+	});
+
 	it("matches Node.js on records: object literals written in place or named by a `@typedef`", async () => {
 		expect(
 			await differences("records", [
