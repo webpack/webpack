@@ -1872,6 +1872,174 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	/**
+	 * @param {number} seed where the sequence starts
+	 * @returns {() => number} each next 32-bit number of a fixed sequence
+	 */
+	const sequence = (seed) => {
+		let state = seed;
+		return () => (state = (Math.imul(state, 1103515245) + 12345) >>> 0);
+	};
+
+	/**
+	 * @param {number} count how many
+	 * @param {number} seed where the sequence starts
+	 * @returns {number[]} edge cases, then doubles of every magnitude and short decimals
+	 */
+	const doublesOf = (count, seed) => {
+		const next = sequence(seed);
+		const bits = new Float64Array(1);
+		const words = new Uint32Array(bits.buffer);
+		const values = [
+			0,
+			-0,
+			1,
+			-1,
+			0.1,
+			1 / 3,
+			1e21,
+			1e-7,
+			5e-324,
+			Number.MAX_VALUE,
+			2 ** 60,
+			1.005,
+			Number.NaN,
+			Infinity,
+			-Infinity,
+			1e20 + 1,
+			0.000001,
+			4.35,
+			0.045,
+			-1.45,
+			0.5,
+			9.995
+		];
+		while (values.length < count) {
+			words[0] = next();
+			words[1] = next();
+			if (Number.isFinite(bits[0])) values.push(bits[0]);
+			values.push(
+				(next() % 2000000) / 1000 - 1000,
+				(next() % 1000) * 10 ** ((next() % 40) - 20)
+			);
+		}
+		return values;
+	};
+
+	/**
+	 * @param {number[]} values doubles
+	 * @returns {string[]} edge cases, then the doubles written as numbers are
+	 */
+	const textsOf = (values) => [
+		"",
+		" ",
+		"-0",
+		"1.",
+		".5",
+		".",
+		"1e",
+		"1e3",
+		"1E-3",
+		"0x1F",
+		"0o17",
+		"0b101",
+		"0b2",
+		"Infinity",
+		"-Infinity",
+		"+Infinity",
+		"12abc",
+		"\u00a012\u2028",
+		"1.8e308",
+		"2.4703282292062327e-324",
+		"2.4703282292062328e-324",
+		"9007199254740993",
+		"123456789012345678901234567890",
+		"1e-400",
+		"1e99999999",
+		"1".repeat(800),
+		`1${"0".repeat(800)}`,
+		`0.${"0".repeat(300)}1`,
+		...values
+			.filter((value) => Number.isFinite(value))
+			.flatMap((value) => [String(value), value.toPrecision(19)])
+	];
+
+	it("matches Node.js on numbers written as text and read back, compiled", async () => {
+		/** @type {Call[]} */
+		const calls = [];
+		for (const value of doublesOf(400, 7)) {
+			calls.push(["shortest", [value]]);
+			if (Math.abs(value) < 1e25) {
+				for (const digits of [0, 2, 7]) calls.push(["fixed", [value, digits]]);
+			}
+			for (const digits of [1, 3, 17]) calls.push(["precise", [value, digits]]);
+		}
+		for (const text of textsOf(doublesOf(200, 11))) {
+			calls.push(["number", [text]], ["float", [text]], ["integer", [text]]);
+		}
+		expect(await differences("numbers-format", calls)).toEqual([]);
+	});
+
+	it("matches Node.js on integers as text, parseInt, Math, Number's tests and rest parameters", async () => {
+		expect(
+			await differences("numbers-text", [
+				...callsOf("written", [
+					[-42, 4000000000, BigInt("-9007199254740993")],
+					[0, 0, BigInt("9223372036854775807")]
+				]),
+				...callsOf("parsed", [
+					["  -0x1F", 0],
+					["0x1F", 16],
+					["0x1F", 10],
+					["z", 36],
+					["", 0],
+					["12abc", 0],
+					["5", 1],
+					["5", 37],
+					["9007199254740993", 0],
+					["12345678901234567890123", 10],
+					[`${"1".repeat(800)}0`, 0]
+				]),
+				...callsOf("maths", [[2.5], [-7.3]]),
+				...callsOf("rounded", [
+					[-0.5],
+					[0.49999999999999994],
+					[4503599627370497],
+					[-2.5],
+					[2.5],
+					[Number.NaN]
+				]),
+				...callsOf("tested", [
+					[1.5],
+					[0],
+					[Number.NaN],
+					[Infinity],
+					[9007199254740992],
+					[9007199254740991]
+				]),
+				...callsOf("rests", [[3]])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses a u64 as text, and rest and destructured parameters with no type", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-numbers.js"
+		);
+		await expect(
+			compile(fs.readFileSync(filename, "utf8"), "refused-numbers.js", filename)
+		).rejects.toThrow(
+			[
+				"refused-numbers.js:12:9: `String` of a `u64` is not supported yet",
+				"refused-numbers.js:19:25: a parameter needs a name and a number type",
+				"refused-numbers.js:26:16: a parameter needs a name and a number type"
+			].join("\n")
+		);
+	});
+
 	it("refuses closures it does not compile yet, each with why", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
@@ -3652,6 +3820,180 @@ describe("ironclad/matches", () => {
 			expect(() => isolated.matchNew(0, 64)).toThrow("unreachable");
 		});
 		jest.unmock("../../../tooling/ironclad/heap");
+	});
+});
+
+describe("ironclad/numerals", () => {
+	const numerals = require("../../../tooling/ironclad/numerals");
+	const strings = require("../../../tooling/ironclad/strings");
+	const memory = require("../../../tooling/ironclad/memory");
+
+	/**
+	 * @param {string} text a JavaScript string
+	 * @returns {number} it in linear memory, two bytes a unit
+	 */
+	const made = (text) => {
+		const address = strings.stringNew(text.length, 2);
+		for (let i = 0; i < text.length; i++) {
+			memory.store16(address + strings.CHARACTERS + i * 2, text.charCodeAt(i));
+		}
+		return address;
+	};
+
+	/**
+	 * @param {number} address a string the runtime made
+	 * @returns {string} it, released
+	 */
+	const taken = (address) => {
+		let text = "";
+		for (let i = 0; i < strings.stringLength(address); i++) {
+			text += String.fromCharCode(strings.stringCharCodeAt(address, i));
+		}
+		strings.stringRelease(address);
+		return text;
+	};
+
+	/**
+	 * @param {number} seed where the sequence starts
+	 * @returns {() => number} each next 32-bit number of a fixed sequence
+	 */
+	const sequence = (seed) => {
+		let state = seed;
+		return () => (state = (Math.imul(state, 1103515245) + 12345) >>> 0);
+	};
+
+	it("runs on Node.js: writes doubles as String, toFixed and toPrecision do, and integers", () => {
+		const next = sequence(3);
+		const bits = new Float64Array(1);
+		const words = new Uint32Array(bits.buffer);
+		const values = [0, -0, 0.5, 9.995, 1e21, 5e-324, Number.MAX_VALUE, 2 ** 53];
+		values.push(
+			Number.NaN,
+			Infinity,
+			-Infinity,
+			1e-7,
+			0.000001,
+			123e-20,
+			1e20 + 1
+		);
+		for (let i = 0; i < 3000; i++) {
+			words[0] = next();
+			words[1] = next();
+			if (Number.isFinite(bits[0])) values.push(bits[0]);
+			values.push((next() % 1000) * 10 ** ((next() % 40) - 20));
+		}
+		/** @type {string[]} */
+		const wrong = [];
+		for (const value of values) {
+			const shortest = taken(numerals.stringFromNumber(value));
+			if (shortest !== String(value))
+				wrong.push(`String(${value}): ${shortest}`);
+			for (const digits of [0, 1, 3, 20, 100]) {
+				if (Math.abs(value) < 1e25 || Number.isNaN(value)) {
+					const fixed = taken(numerals.stringFixed(value, digits));
+					if (fixed !== value.toFixed(digits)) {
+						wrong.push(`${value}.toFixed(${digits}): ${fixed}`);
+					}
+				}
+				const precise = taken(numerals.stringPrecision(value, digits || 1));
+				if (precise !== value.toPrecision(digits || 1)) {
+					wrong.push(`${value}.toPrecision(${digits || 1}): ${precise}`);
+				}
+			}
+		}
+		for (const value of [
+			0,
+			-1,
+			42,
+			BigInt("-9223372036854775808"),
+			BigInt("9223372036854775807")
+		]) {
+			const written = taken(numerals.stringFromInteger(BigInt(value)));
+			if (written !== String(value)) wrong.push(`${value}: ${written}`);
+		}
+		expect(wrong).toEqual([]);
+	});
+
+	it("runs on Node.js: reads text as Number, parseFloat and parseInt do", () => {
+		const next = sequence(5);
+		const bits = new Float64Array(1);
+		const words = new Uint32Array(bits.buffer);
+		const texts = ["", " ", "-0", ".", ".5", "1.", "1e", "1e+", "1e-", "1E3"];
+		texts.push(
+			"0x1F",
+			"0X1f",
+			"0o17",
+			"0b101",
+			"0b2",
+			"0x",
+			"-0x1",
+			"Infinity"
+		);
+		texts.push(
+			"-Infinity",
+			"+Infinity",
+			"Infinite",
+			"12abc",
+			" 12 ",
+			"\u3000-7\ufeff"
+		);
+		texts.push(
+			"1.8e308",
+			"1.7976931348623158e308",
+			"4.9e-324",
+			"2.4703282292062327e-324"
+		);
+		texts.push(
+			"2.4703282292062328e-324",
+			"9007199254740993",
+			"1e-400",
+			"1e99999999"
+		);
+		texts.push(
+			"1".repeat(800),
+			`1${"0".repeat(800)}`,
+			`${"9".repeat(790)}e-500`
+		);
+		texts.push(
+			`0.${"0".repeat(300)}1`,
+			"2.2250738585072011e-308",
+			"0.1",
+			"100"
+		);
+		texts.push(
+			"0x3fffffffffffff",
+			"0x00ff",
+			"0x00",
+			"0x1g",
+			"0b0111",
+			"0o0777"
+		);
+		texts.push(`1.${"1".repeat(800)}`, `0.${"3".repeat(900)}e5`);
+		for (let i = 0; i < 3000; i++) {
+			words[0] = next();
+			words[1] = next();
+			if (Number.isFinite(bits[0])) {
+				texts.push(String(bits[0]), bits[0].toExponential(next() % 25));
+			}
+			texts.push(`${next()}${next()}.${next()}e${(next() % 700) - 350}`);
+		}
+		/** @type {string[]} */
+		const wrong = [];
+		for (const text of texts) {
+			const number = numerals.stringToNumber(made(text));
+			if (!Object.is(number, Number(text))) wrong.push(`Number(${text})`);
+			const float = numerals.parseDecimal(made(text));
+			if (!Object.is(float, Number.parseFloat(text))) {
+				wrong.push(`parseFloat(${text})`);
+			}
+			for (const radix of [0, 10, 16, 36, 1, 37]) {
+				const integer = numerals.parseInteger(made(text), radix);
+				if (!Object.is(integer, Number.parseInt(text, radix || undefined))) {
+					wrong.push(`parseInt(${text}, ${radix})`);
+				}
+			}
+		}
+		expect(wrong).toEqual([]);
 	});
 });
 
