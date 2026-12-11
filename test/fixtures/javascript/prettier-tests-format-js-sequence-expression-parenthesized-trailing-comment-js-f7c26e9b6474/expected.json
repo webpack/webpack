@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "a,b,c,a,b,c,a,b,c,a,b,c,a=c,a=c,a=c,a=c,({a}=c),({a}=c),({a}=c),foo(),",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an unread leading item retained when a statement becomes a sequence is removed only on the next pass"
+  }
+]

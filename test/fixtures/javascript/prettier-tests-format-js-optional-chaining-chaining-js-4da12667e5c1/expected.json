@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "-1).toFixed(),(void fn)?.(),(a&&b)?.(),(a?b:c)?.(),(()=>e)(),(a?.(x)).",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a call simplified to its arrow body remains callable in the first output and is folded to the body value only on the next pass"
+  }
+]

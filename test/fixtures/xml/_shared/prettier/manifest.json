@@ -1,0 +1,225 @@
+{
+  "repository": "https://github.com/prettier/prettier",
+  "version": "3.10.2",
+  "commit": "8a71c996df67a1d16d0471c5c0c94f70fb55fdc6",
+  "fixtures": [
+    {
+      "path": "tests/format/html/svg/embeded/svg.svg",
+      "fixture": "prettier-tests-format-html-svg-embeded-svg-svg-b9c4c7457963",
+      "bytes": 398,
+      "sha256": "6f354effde43df77e4bf5d2f92b9af3c007a368226b9a8be9c6119d2aefb8030",
+      "inputSha256": "6f354effde43df77e4bf5d2f92b9af3c007a368226b9a8be9c6119d2aefb8030",
+      "markers": []
+    }
+  ],
+  "excluded": [
+    {
+      "path": "tests/format/misc/babel-redirect-to-babel-flow/filename.js.flow",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/graphql/with-noformat-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/graphql/with-noprettier-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/json5/with-noformat-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/json5/with-noprettier-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/mdx/with-noformat-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/mdx/with-noprettier-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/vue/with-noformat-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/vue/with-noprettier-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/yaml/with-noformat-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/disabled/yaml/with-noprettier-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/with-noformat-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/with-noprettier-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json/format-anyway.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/with-noformat-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/with-noprettier-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/with-noformat-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/with-noprettier-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/mdx/without-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/with-noformat-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/with-noprettier-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/with-noformat-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/with-noprettier-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/check-ignore-pragma/yaml/without-pragma.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/in-vue/in.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/mdx/import-export.mdx",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/embedded-language-formatting/mdx/jsx.mdx",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/graphql/with-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json/does-nothing.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json5/with-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/vue/with-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/insert-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/json-unknown-extension/trailingComma.notjson",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.importmap",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.ts",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/parser-inference/test.yml",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/plugins/async-printer/async-printer.txt",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/graphql/with-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/graphql/without-pragma.graphql",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json/format-anyway.json",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json5/with-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/json5/without-pragma.json5",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/mdx/with-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/mdx/without-pragma.md",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/vue/with-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    },
+    {
+      "path": "tests/format/misc/require-pragma/vue/without-pragma.vue",
+      "reason": "dialect outside the native language corpus"
+    }
+  ]
+}

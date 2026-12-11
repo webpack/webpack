@@ -1,0 +1,75 @@
+# Prettier fixtures
+
+`yarn import:prettier-fixtures <prettier checkout> <plugin-xml checkout>` copies native JavaScript, CSS, HTML, SVG/XML and Markdown inputs into `test/fixtures/<language>/prettier-*`.
+
+The initial import pins:
+
+| Repository                                                    | Release | Commit                                     |
+| ------------------------------------------------------------- | ------- | ------------------------------------------ |
+| [prettier/prettier](https://github.com/prettier/prettier)     | 3.10.2  | `8a71c996df67a1d16d0471c5c0c94f70fb55fdc6` |
+| [prettier/plugin-xml](https://github.com/prettier/plugin-xml) | 3.4.1   | `a09a1f430c2b12efe06343d66b4ace0a37ac0a47` |
+
+Clone those tags with `git clone --depth 1 --branch 3.10.2 https://github.com/prettier/prettier.git` and `git clone --depth 1 --branch v3.4.1 https://github.com/prettier/plugin-xml.git`.
+Pass `--check` before the checkout paths to verify the imported files without writing.
+The command reads local checkouts; it never executes upstream test configuration or fixture code.
+
+## Selection
+
+Prettier core inputs come from `tests/format/{js,css,html,markdown,misc}`.
+As in its `tests/config/format-test/get-fixtures.js`, inputs are direct regular files beside `format.test.js`.
+Dotfiles, `format.test.js`, `debug.log` and `.snap` outputs are excluded.
+The native extensions are `.js`, `.cjs`, `.mjs`, `.wxs`, `.css`, `.wxss`, `.html`, `.xhtml`, `.svg` and `.md`.
+An XHTML file tested as HTML remains HTML; standalone SVG goes into `xml/index.xml`.
+The XML plugin supplies `test/fixture.xml`, which its format test reads directly.
+
+Separate JSX, Flow, TypeScript, Less, SCSS, Angular, Vue, LWC, MJML and MDX suites need dialect support outside this import.
+The `misc` MDX directories are excluded even when their inputs use `.md`.
+Each manifest records excluded physical inputs from the scanned categories and their reason.
+Inline or generated snippets and external package corpora are not physical inputs and are not imported.
+Selection never depends on whether webpack accepts the source.
+
+## Bytes and provenance
+
+Each language's `_shared/prettier` directory contains the upstream MIT license, revision and a manifest.
+XML plugin provenance lives separately in `_shared/prettier-xml-plugin`.
+The manifest maps every upstream path to its fixture and records original byte counts and SHA-256 digests.
+Equal inputs retain separate fixtures because their paths and extensions can carry different test intent.
+Fixture names include a path digest, preventing collisions after shortening or changing case.
+
+Prettier removes the first occurrence of each cursor or range placeholder before parsing.
+The importer does the same for `<|>`, `<<<PRETTIER_RANGE_START>>>` and `<<<PRETTIER_RANGE_END>>>`.
+For these inputs, `original.<extension>` retains the exact upstream bytes and the manifest also hashes the processed input.
+All other inputs remain byte for byte unchanged, including byte order marks, whitespace and embedded notices.
+CommonJS and module extensions add explicit parse runs.
+Markdown adds GFM and frontmatter print runs and uses those options for semantic comparisons, alongside the default CommonMark snapshots.
+
+Imports update source files and generated metadata without deleting snapshots or handwritten regression expectations.
+When updating an upstream revision, review removed paths in the manifest and remove their old fixture directories explicitly.
+Run the language invariant tests with `-t 'prettier-'` to generate and verify only this corpus's snapshots.
+
+## Initial verification
+
+| Language   | Inputs | Document trees | Refusals |
+| ---------- | -----: | -------------: | -------: |
+| JavaScript |  1,215 |            925 |      290 |
+| CSS        |    177 |            177 |        0 |
+| HTML       |    170 |            170 |        0 |
+| SVG/XML    |      2 |              2 |        0 |
+| Markdown   |    306 |            306 |        0 |
+
+Trees can include recovery diagnostics. JavaScript refusals are `parseProgram` results of `undefined`, retained in snapshots rather than filtered out.
+The corpus includes intentional invalid inputs and unsupported proposals, so an imported fixture does not imply successful parsing.
+
+The first invariant run exposed 123 failing fixtures; the same cases failed on the unchanged parent branch.
+Their `expected.json` files record 147 scoped expectations by relation, reproduction substring and preset.
+The shared matcher rejects stale expectations, including Markdown semantic differences.
+These expectations document existing behavior; they do not establish correctness.
+
+Most JavaScript findings concern source-frequency name ranking and incomplete second-pass compression.
+One valid input exposes numeric import-attribute keys losing required quotes.
+CSS includes preprocessor recovery differences and two optimizer ordering gaps; HTML includes template protections and one empty-element ordering gap.
+Markdown exposes duplicated container prefixes in raw HTML and link/list serialization defects.
+Runtime fixes remain separate from this import and should remove the corresponding expectations.
+
+The import also exposed a Node module-evaluation timeout race in the behavior harness.
+It now tracks promises created during evaluation by identity, including Node's outer resolver, and still rejects unrelated host failures.

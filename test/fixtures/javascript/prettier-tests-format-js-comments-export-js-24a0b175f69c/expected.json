@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": ";let fooo=\"\",barr=\"\";export{foooo,barrr as baz}from\"foo\";let o=\"\",bazz",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an initializer made adjacent to a preceding expression retains its declaration separator until another pass merges the sequence"
+  }
+]

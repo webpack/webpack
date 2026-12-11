@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "0&&a;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a logical expression folded to 0&&a is left until another pass removes its unreachable right side and unread value"
+  }
+]

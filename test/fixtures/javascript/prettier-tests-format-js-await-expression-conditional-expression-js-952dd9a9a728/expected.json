@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "(Promise.resolve(\"A\")))}();",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: folding the constant conditional under await keeps grouping around the selected call that the reprinted tree no longer needs"
+  },
+  {
+    "relation": "second pass",
+    "contains": "(Promise.resolve(\"A\")))}();",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: folding the constant conditional under await leaves parentheses around the selected Promise call until another print"
+  }
+]

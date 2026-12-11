@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "agreement",
+    "contains": "css-tree font: 20px/24px fantasy { weight: bold; }, tool rule font:",
+    "why": "PostCSS nested-property syntax puts a brace block beside other value tokens; webpack reads a nested rule while css-tree retains a declaration.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

@@ -60,9 +60,15 @@ test/fixtures/css/*/index.css -text
 test/fixtures/html/*/index.html -text
 test/fixtures/javascript/*/index.js -text
 test/fixtures/json/*/index.json -text
+test/fixtures/markdown/*/index.md -text
 test/fixtures/typescript/*/index.ts -text
 test/fixtures/xml/*/index.xml -text
 test/fixtures/xml/scour-encoding-iso-8859-15/source.bin -text
 test/configCases/css/parse-errors/line-terminators.css -text
 test/configCases/html/parse-errors/line-terminators.html -text
 test/fixtures/*/*/snapshot.md eol=lf
+test/fixtures/*/prettier-*/original.* -text
+test/fixtures/*/prettier-*/*.json eol=lf
+test/fixtures/*/_shared/prettier*/manifest.json eol=lf
+test/fixtures/*/_shared/prettier*/README.md eol=lf
+test/fixtures/*/_shared/prettier*/LICENSE -text

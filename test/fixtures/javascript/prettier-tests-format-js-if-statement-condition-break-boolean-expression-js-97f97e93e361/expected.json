@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "===\"TSExternalModuleReference\";Boolean(node.type===\"ImportExpression\"&",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an unread Boolean condition retains a comparison result until another pass keeps only its required evaluations"
+  }
+]

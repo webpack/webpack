@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "if(something)Object.values(edge.to.edges).length;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an if whose empty branch becomes a property-read expression is lowered to a logical expression only on the next pass"
+  }
+]

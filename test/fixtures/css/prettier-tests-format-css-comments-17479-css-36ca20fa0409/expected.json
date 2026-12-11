@@ -1,0 +1,13 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "-> red,blue)",
+    "why": "Known optimizer gap: removing the final gradient stop position makes direction reversal eligible only on the second pass.",
+    "presets": [
+      "default",
+      "target",
+      "target+vars",
+      "legacy"
+    ]
+  }
+]

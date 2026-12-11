@@ -1,0 +1,23 @@
+## tokenizes: tokens
+
+```
+export[0,6] {[7,8] name[9,10] }[11,12] name[13,15] name[16,18] name[19,23] string[24,27|25,26]="x" ;[27,28] end=29
+```
+
+## parses: tree
+
+```
+undefined
+```
+
+## parses: errors
+
+```
+error[16,18]:unexpected-token
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+throws: Unexpected token (2:3)
+```

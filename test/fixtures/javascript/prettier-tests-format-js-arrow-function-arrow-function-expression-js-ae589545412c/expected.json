@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "())+1;a=a=>c,a=a=>c;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: folding an arrow call to an object expression keeps grouping from the original call rather than the final expression context"
+  },
+  {
+    "relation": "second pass",
+    "contains": ";({}())+1;a=a=>c,a=a=>c;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: folding an arrow call to an object expression retains the original grouping and statement boundary until another pass"
+  }
+]

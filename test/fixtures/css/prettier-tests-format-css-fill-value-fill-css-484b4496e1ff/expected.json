@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "respelling escape",
+    "contains": "-> \\66 ontFamily",
+    "why": "The SCSS `$fontFamily` statement is not a CSS declaration and retains its opaque authored spelling.",
+    "presets": [
+      "default"
+    ]
+  }
+]

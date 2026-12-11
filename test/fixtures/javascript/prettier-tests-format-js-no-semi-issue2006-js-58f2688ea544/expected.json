@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "{c=a.e;i.a+=Ga(c.e),F(i,c.i,0)}var c=a.e;i.a+=Ga(c.e),F(i,c.i,0);",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a reduced block retains statement boundaries that another pass joins into the surrounding sequence"
+  }
+]

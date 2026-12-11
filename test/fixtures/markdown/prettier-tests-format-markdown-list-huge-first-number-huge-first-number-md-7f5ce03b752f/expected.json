@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "contains": "$.children[0].children[1].children[0].children[0].value:",
+    "why": "Known printer gap: incrementing a nine-digit ordered-list start emits ten-digit markers, which Markdown reparses as paragraph text.",
+    "presets": [
+      "beautify"
+    ]
+  }
+]

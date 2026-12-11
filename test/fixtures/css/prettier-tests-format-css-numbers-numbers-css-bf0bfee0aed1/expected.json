@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "respelling leading-zero",
+    "contains": "-> 0.5s",
+    "why": "An unknown SCSS `@include` prelude is preserved as authored; the CSS minifier does not canonicalize its argument numbers.",
+    "presets": [
+      "default"
+    ]
+  }
+]

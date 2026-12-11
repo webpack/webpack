@@ -1,0 +1,18 @@
+[
+  {
+    "relation": "idempotence",
+    "contains": "(aggregatedResults.numRuntimeErrorTestSuites);",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: folding a comparison beneath an unread negation keeps grouping around the remaining property read until it is reprinted"
+  },
+  {
+    "relation": "second pass",
+    "contains": "!(aggregatedResults.numRuntimeErrorTestSuites);",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: an unread negation produced after folding its comparison remains until another pass keeps only the property read"
+  }
+]

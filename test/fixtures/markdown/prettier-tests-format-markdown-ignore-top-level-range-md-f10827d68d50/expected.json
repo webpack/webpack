@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "meaning",
+    "contains": "$.children[3].children[0].value:",
+    "why": "Known printer gap: a blockquote-contained raw HTML block includes its continuation quote prefix, which printing adds again.",
+    "presets": [
+      "beautify"
+    ]
+  }
+]

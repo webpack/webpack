@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "agreement",
+    "contains": "css-tree unparsed background-color: $$(style)Color",
+    "why": "These PostCSS variable declarations occur at stylesheet scope without a rule block; webpack drops them while css-tree retains raw text.",
+    "presets": [
+      "parse"
+    ]
+  }
+]

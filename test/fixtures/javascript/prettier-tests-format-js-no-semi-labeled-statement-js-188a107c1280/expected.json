@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "second pass",
+    "contains": "o;for(;;)foo();for(;;)foo;",
+    "presets": [
+      "default"
+    ],
+    "why": "known bug: a while lowered to a for loop retains the following expression separately until another pass moves it into a loop header"
+  }
+]
