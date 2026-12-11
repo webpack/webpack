@@ -25,9 +25,9 @@ it("should keep same-named bindings of two modules apart", async () => {
 
 it("should name an anonymous function after the binding it is assigned to", async () => {
 	const library = await loading;
-	expect(library.callable.name).toBe("callable");
+	if (KEEPS_NAMES) expect(library.callable.name).toBe("callable");
 	library.replace();
-	expect(library.callable.name).toBe("callable");
+	if (KEEPS_NAMES) expect(library.callable.name).toBe("callable");
 });
 
 it("should keep a `var` live wherever the module declares it again", async () => {

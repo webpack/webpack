@@ -6,5 +6,5 @@ it("es5-class: should not throw TDZ/ReferenceError for anonymous default export 
 	// must run after the class declaration or hit a TDZ ReferenceError.
 	const instance = new Thing();
 	expect(instance.hello()).toBe("world");
-	expect(Thing.name).toBe("default");
+	if (KEEPS_NAMES) expect(Thing.name).toBe("default");
 });
