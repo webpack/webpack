@@ -2316,7 +2316,10 @@ describe("ironclad/compiled programs", () => {
 
 	it("matches Node.js on records: object literals written in place or named by a `@typedef`", async () => {
 		expect(
-			await differences("records", callsOf("records", [[3], [-4], [0]]))
+			await differences("records", [
+				...callsOf("records", [[3], [-4], [0]]),
+				...callsOf("frozen", [[2], [-3]])
+			])
 		).toEqual([]);
 		const { compile } = require("../../../tooling/ironclad/compile");
 		await expect(
@@ -2341,6 +2344,32 @@ describe("ironclad/compiled programs", () => {
 				"mistyped-records.js:5:26: `{ x: f64; y: f64 }` has no field `z` (mismatched-types)",
 				"mistyped-records.js:9:9: the field `y` of `{ x: f64; y: f64 }` is missing (mismatched-types)"
 			].join("\n")
+		);
+	});
+
+	it("matches Node.js on spread arrays and sets, and refuses a set of doubles spread", async () => {
+		expect(
+			await differences("spreads", callsOf("spread", [[5], [-1]]))
+		).toEqual([]);
+		const { compile } = require("../../../tooling/ironclad/compile");
+		await expect(
+			compile(
+				[
+					'"use strict";',
+					"/** @returns {number} a set of doubles spread */",
+					"function spreadMap() {",
+					"\t/** @type {Set<number>} */",
+					"\tconst table = new Set([1.5]);",
+					"\t/** @type {number[]} */",
+					"\tconst items = [...table];",
+					"\treturn items.length;",
+					"}",
+					"module.exports = { spreadMap };"
+				].join("\n"),
+				"spread-map.js"
+			)
+		).rejects.toThrow(
+			"spread-map.js:7:20: a spread gives the numbers or strings of an array, or of a set of them, yet"
 		);
 	});
 
