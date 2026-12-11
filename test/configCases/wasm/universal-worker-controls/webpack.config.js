@@ -33,5 +33,15 @@ module.exports = [
 		entry: "./spread.js",
 		target: "web",
 		output: { ...common.output, workerChunkFilename: "spread-workers/[id].mjs" }
+	},
+	{
+		...common,
+		entry: "./classic-output-module-workers.js",
+		target: "web",
+		output: {
+			...common.output,
+			module: false,
+			workerChunkFilename: "classic-output-workers/[id].mjs"
+		}
 	}
 ];

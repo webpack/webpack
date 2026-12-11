@@ -27,5 +27,10 @@ module.exports = [
 		...common,
 		entry: "./shared.js",
 		output: { ...common.output, module: false }
+	},
+	{
+		...common,
+		entry: "./classic.js",
+		output: { ...common.output, module: false }
 	}
 ];
