@@ -1930,6 +1930,9 @@ const compile = async (
 			// Each module-level table's declarator, by name, in order: built when the program starts.
 			/** @type {Map<string, number>} */
 			const statics = new Map();
+			// Each static declared `@mut`, Rust's `static mut`: lent mutably.
+			/** @type {Set<string>} */
+			const mutableStatics = new Set();
 			// The top-level statements the start function runs, tables' declarations among them.
 			/** @type {Set<number>} */
 			const topLevel = new Set();
@@ -2158,6 +2161,9 @@ const compile = async (
 					) {
 						globals.set(site.name(id), type);
 						statics.set(site.name(id), declarator);
+						if (facts.mutable.has(rangeKey(site, id))) {
+							mutableStatics.add(site.name(id));
+						}
 						topLevel.add(statement);
 						module.addGlobal(
 							prefix + site.name(id),
@@ -2872,13 +2878,14 @@ const compile = async (
 					const type = globals.get(name);
 					if (type !== undefined) {
 						// A table is a static: lent, never moved or written, as Rust's `static`.
+						const mutable = mutableStatics.has(name);
 						return {
 							index: -1,
 							type,
 							global: globalName(name),
 							owned: false,
-							mode: isOwned(type) ? "borrow" : "value",
-							mutable: false,
+							mode: !isOwned(type) ? "value" : mutable ? "borrowMut" : "borrow",
+							mutable,
 							name,
 							start: -1
 						};
@@ -5472,7 +5479,7 @@ const compile = async (
 						if (!passes(count - 1, called)) {
 							throw arityError(owner, called, node);
 						}
-						/** @type {{ index: number, kind: string }[]} */
+						/** @type {{ index: number, name: string, kind: string }[]} */
 						const lent = [];
 						const self = lendValue(
 							args[0],
@@ -5791,7 +5798,7 @@ const compile = async (
 						const call = module.call(
 							target,
 							(() => {
-								/** @type {{ index: number, kind: string }[]} */
+								/** @type {{ index: number, name: string, kind: string }[]} */
 								const lent = [];
 								const self = lendValue(
 									object,
@@ -6590,7 +6597,7 @@ const compile = async (
 				 * Moves an owned value out of where it is: a binding, set to `0` as
 				 * Rust's drop flag, so its scope's end releases nothing; or a new value.
 				 * @param {number} node what moves
-				 * @param {{ index: number, kind: string }[]} lent what the same call borrows before it
+				 * @param {{ index: number, name: string, kind: string }[]} lent what the same call borrows before it
 				 * @returns {ExpressionRef} the value
 				 */
 				const moveValue = (node, lent) => {
@@ -6645,7 +6652,7 @@ const compile = async (
 				 * @param {number} node what is lent
 				 * @param {string} type its type
 				 * @param {"borrow" | "borrowMut"} kind a shared or a mutable borrow
-				 * @param {{ index: number, kind: string }[]} lent what the call borrows so far
+				 * @param {{ index: number, name: string, kind: string }[]} lent what the call borrows so far
 				 * @param {number=} activates where a mutable borrow starts, past the call's arguments as Rust's two-phase borrows
 				 * @returns {ExpressionRef} the value lent
 				 */
@@ -6680,7 +6687,10 @@ const compile = async (
 						notDeclaredMutable(binding, node);
 					}
 					for (const other of lent) {
-						if (other.index !== binding.index) continue;
+						// Every static has index -1, so its name tells two apart.
+						if (other.index !== binding.index || other.name !== binding.name) {
+							continue;
+						}
 						if (kind === "borrowMut" && other.kind === "borrowMut") {
 							borrowError(
 								"E0499",
@@ -6712,7 +6722,7 @@ const compile = async (
 							node
 						);
 					}
-					lent.push({ index: binding.index, kind });
+					lent.push({ index: binding.index, name: binding.name, kind });
 					if (binding === thisBinding && holder === node) {
 						return module.local.get(0, binaryen.i32);
 					}
@@ -6722,7 +6732,7 @@ const compile = async (
 				/**
 				 * @param {number[]} args a call's arguments
 				 * @param {Signature} called what it calls
-				 * @param {{ index: number, kind: string }[]} lent what the call borrows already, its receiver's borrow
+				 * @param {{ index: number, name: string, kind: string }[]} lent what the call borrows already, its receiver's borrow
 				 * @returns {ExpressionRef[]} each argument, moved, lent or copied as its parameter takes it
 				 */
 				const argumentsOf = (args, called, lent) =>

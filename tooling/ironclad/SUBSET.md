@@ -137,6 +137,11 @@ literal of such constants is an enum: `Quote.Double` reads as a constant, in
 expressions and `case` tests alike. A `const` holding an arrow function or a
 function expression is a function.
 
+A top-level `const` holding `new Class(…)` is an instance the module owns,
+built when the program starts, as Rust's `static`: functions borrow it and
+cannot write it. Declared `/** @mut */`, it is Rust's `static mut`: functions
+write its fields and lend it mutably.
+
 ## Closures
 
 Inside a function, a `const` holding an arrow function or a function
