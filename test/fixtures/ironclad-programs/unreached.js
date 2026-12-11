@@ -3,19 +3,19 @@
 // Functions the program never reaches compile to stubs, so what they refuse
 // stops nothing: a method, one breaking a rule of the subset, one refused.
 
-/** @import { f64, i32 } from "../../../tooling/ironclad/numbers" */
+/** @import { i32 } from "../../../tooling/ironclad/numbers" */
 
 class Box {
 	constructor() {
-		/** @type {f64} */
-		this.value = 2.5;
+		/** @type {i32} */
+		this.value = 2;
 	}
 
 	/**
-	 * @returns {f64} its value's remainder, refused
+	 * @returns {i32} its value squared, refused
 	 */
-	odd() {
-		return this.value % 1.5;
+	squared() {
+		return this.value ** 2;
 	}
 }
 
@@ -29,11 +29,11 @@ function scoped(count) {
 }
 
 /**
- * @param {f64} value a number
- * @returns {f64} its remainder, refused
+ * @param {i32} value a number
+ * @returns {i32} it squared, refused
  */
-function remainder(value) {
-	return value % 1.5;
+function squared(value) {
+	return value ** 2;
 }
 
 /**
@@ -42,7 +42,7 @@ function remainder(value) {
  */
 function doubled(count) {
 	const box = new Box();
-	return count * 2 + (box.value > 2 ? 1 : 0);
+	return count * 2 + (box.value > 1 ? 1 : 0);
 }
 
 module.exports = { doubled };
