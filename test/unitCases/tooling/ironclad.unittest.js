@@ -1716,6 +1716,30 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on replace with a function, method closures passed as values and Array.from", async () => {
+		expect(
+			await differences("replacers", [
+				...callsOf("doubled", [["ab1c"], [""]]),
+				...callsOf("swapped", [["a=1 b=2"], ["none"]]),
+				...callsOf("marked", [["axxb"], [""]]),
+				...callsOf("scaledSum", [
+					[3, 4],
+					[0, 2]
+				]),
+				...callsOf("scaledDigits", [
+					[2, "a1b23"],
+					[0, "7"]
+				]),
+				...callsOf("fromItems", [[5], [0]]),
+				...callsOf("nestedSum", [
+					[3, 4],
+					[0, 0]
+				]),
+				...callsOf("sticky", [["aab"], ["baa"]])
+			])
+		).toEqual([]);
+	});
+
 	it("refuses function values it does not compile yet, and mistyped ones", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
@@ -1732,15 +1756,17 @@ describe("ironclad/compiled programs", () => {
 		};
 		await expect(compiled("refused-function-values")).rejects.toThrow(
 			[
-				"refused-function-values.js:19:16: a closure in a method is not passed as a value yet",
-				"refused-function-values.js:36:16: a function value is only called, or passed to a call, yet",
-				"refused-function-values.js:61:17: a function value lends what it takes: mark an array or instance parameter `@borrow`",
-				"refused-function-values.js:69:15: a function value is a closure, a callback written in place or a function's name yet",
-				"refused-function-values.js:92:9: `make` takes 0 arguments",
-				"refused-function-values.js:99:22: a parameter needs a name and a number type",
-				"refused-function-values.js:103:28: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
-				"refused-function-values.js:103:38: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
-				"refused-function-values.js:103:60: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet"
+				"refused-function-values.js:30:16: a function value is only called, or passed to a call, yet",
+				"refused-function-values.js:55:17: a function value lends what it takes: mark an array or instance parameter `@borrow`",
+				"refused-function-values.js:63:15: a function value is a closure, a callback written in place or a function's name yet",
+				"refused-function-values.js:79:9: `make` takes 0 arguments",
+				"refused-function-values.js:86:22: a parameter needs a name and a number type",
+				"refused-function-values.js:95:28: a function replacing reads the match and its groups only, not the offset or text yet",
+				"refused-function-values.js:112:2: `Array.from` maps an array with a callback written in place only yet",
+				"refused-function-values.js:120:2: `Array.from` maps an array with a callback written in place only yet",
+				"refused-function-values.js:128:2: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
+				"refused-function-values.js:129:2: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet",
+				"refused-function-values.js:132:2: an exported function takes and returns no function: JavaScript's are not called from WebAssembly yet"
 			].join("\n")
 		);
 		await expect(compiled("mistyped-function-values")).rejects.toThrow(
@@ -3238,7 +3264,7 @@ describe("ironclad/regexps", () => {
 		expect(refused).toBe(0);
 	});
 
-	// cspell:ignore aaab aaac alet
+	// cspell:ignore aaab aaac abcb alet axxb
 	it("runs each instruction's ways as RegExp does", () => {
 		/** @type {[RegExp, string[]][]} */
 		const cases = [
@@ -3394,6 +3420,25 @@ describe("ironclad/regexps", () => {
 		expect(regexps_.regexpReplace(points, text, "-", true, false)).toBe(
 			text.replace(/x*/gu, "-")
 		);
+		/**
+		 * @param {string} whole the text
+		 * @param {Int32Array} slots a match's slots
+		 * @returns {string} the match in brackets
+		 */
+		const bracket = (whole, slots) => `[${whole.slice(slots[0], slots[1])}]`;
+		expect(regexps_.regexpReplaceWith(points, text, bracket, true, false)).toBe(
+			text.replace(/x*/gu, (match) => `[${match}]`)
+		);
+		expect(
+			regexps_.regexpReplaceWith(points, text, bracket, false, false)
+		).toBe(text.replace(/x*/u, (match) => `[${match}]`));
+		const letters = place(regexpProgram("b", "g"));
+		for (const subject of ["abcb", "none"]) {
+			expect(
+				regexps_.regexpReplaceWith(letters, subject, bracket, true, false)
+			).toBe(subject.replace(/b/g, (match) => `[${match}]`));
+		}
+		heap.release(letters);
 		expect(regexps_.regexpAll(points, text, false)).toEqual(text.match(/x*/gu));
 		expect(regexps_.regexpSplit(points, text, -1)).toEqual(text.split(/x*/u));
 		heap.release(points);

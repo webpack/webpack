@@ -12,12 +12,6 @@ class Chunk {
 		this.size = size;
 	}
 
-	/**
-	 * @returns {i32} its size, through a closure passed as a value
-	 */
-	measured() {
-		return apply(() => this.size);
-	}
 }
 
 /**
@@ -78,13 +72,6 @@ function exported(make) {
 }
 
 /**
- * @returns {i32} the size of a chunk measured by a method
- */
-function measure() {
-	return new Chunk(4).measured();
-}
-
-/**
  * @param {() => i32} make what gives a number
  * @returns {i32} it called with an argument too many
  */
@@ -100,4 +87,48 @@ function unknownType(read) {
 	return 0;
 }
 
-module.exports = { chosen, exported, kept, measure, moves, overCalled, unknownType };
+/**
+ * @param {string} text a text
+ * @returns {string} a function replacing that reads past the groups
+ */
+function offsets(text) {
+	return text.replace(/a/g, (match, offset) => match + offset);
+}
+
+/**
+ * @param {i32} value a number
+ * @returns {i32} it
+ */
+function same(value) {
+	return value;
+}
+
+/**
+ * @returns {i32} `Array.from` given a function's name, not a callback written in place
+ */
+function fromNamed() {
+	/** @type {i32[]} */
+	const items = [1];
+	Array.from(items, same);
+	return items.length;
+}
+
+/**
+ * @returns {i32} `Array.from` over a string
+ */
+function fromText() {
+	Array.from("ab", (code) => code);
+	return 0;
+}
+
+module.exports = {
+	chosen,
+	fromNamed,
+	fromText,
+	exported,
+	kept,
+	moves,
+	offsets,
+	overCalled,
+	unknownType
+};

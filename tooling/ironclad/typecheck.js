@@ -1975,7 +1975,19 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				if (property === "search" && args.length === 1) return of("i32");
 				if (property === "replace" && args.length === 2) {
-					store("string", args[1], argument(1));
+					// A function replacing gets the match, then each group's text.
+					if (isFunctionNodeAt(site, argument(1))) {
+						checkCallback(
+							argument(1),
+							Array.from(
+								{ length: site.fieldCount(Field.params, argument(1)) },
+								() => "string"
+							),
+							"string"
+						);
+					} else {
+						store("string", args[1], argument(1));
+					}
 					return of("string");
 				}
 				if (property === "split" && args.length <= 2) {
@@ -2330,14 +2342,23 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const typeOfCallback = (node, callee, count) => {
 			if (
-				count !== 1 ||
 				site.type(callee) !== NodeType.MemberExpression ||
 				site.flag(Flag.computed, callee)
 			) {
 				return null;
 			}
-			const property = site.name(site.field(0, Field.property, callee));
-			const fn = site.field(0, Field.arguments, node);
+			const object = site.field(0, Field.object, callee);
+			// `Array.from(items, fn)` maps the items, as `items.map(fn)` does.
+			const from =
+				count === 2 &&
+				site.type(object) === NodeType.Identifier &&
+				site.name(object) === "Array" &&
+				site.name(site.field(0, Field.property, callee)) === "from";
+			if (count !== 1 && !from) return null;
+			const property = from
+				? "map"
+				: site.name(site.field(0, Field.property, callee));
+			const fn = site.field(from ? 1 : 0, Field.arguments, node);
 			if (
 				!CALLBACK_METHODS.has(property) ||
 				(site.type(fn) !== NodeType.ArrowFunctionExpression &&
@@ -2346,7 +2367,7 @@ const checkNumbers = (code, filename, facts) => {
 				return null;
 			}
 			const receiver = unwrapped(
-				typeOf(site.field(0, Field.object, callee)).type
+				typeOf(from ? site.field(0, Field.arguments, node) : object).type
 			);
 			const listed = listElement(receiver);
 			if (listed === null) return null;

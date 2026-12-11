@@ -154,9 +154,10 @@ Rust's `&dyn Fn` lends one for the call. Compiled, a function value is an `i64`:
 its index in the module's function table above its frame's pointer, called
 with `call_indirect`; a call that may run a closure stores the caller's slotted
 variables first and reloads them after. A function value is only called or
-passed to a call: kept in a variable, returned or exported, it is refused, as
-is a closure of a method, whose `this` has no slot yet. Its array or instance
-parameters are lent, so a function passed as a value marks them `@borrow`.
+passed to a call: kept in a variable, returned or exported, it is refused. A
+closure of a method passed as a value reads `this` from a slot of the method's
+frame. Its array or instance parameters are lent, so a function passed as a
+value marks them `@borrow`. `Array.from(items, fn)` maps as `items.map(fn)`.
 
 ## Objects a host passes in
 
@@ -198,8 +199,9 @@ whether group `i` took part. A global `match` gives a `string[] | null`.
 
 **A group that did not take part differs:** reading it gives `undefined` on
 Node.js; compiled, it stops the program, as does `split` putting one in its
-array. Test it with `=== undefined` first. `replace` with a function waits for
-closures; `$<name>`, and a sticky regular expression that is not global, are
+array. Test it with `=== undefined` first. `replace` with a callback written in
+place gives it the match and each group's text; one reading the offset or the
+whole text, `$<name>`, and a sticky regular expression that is not global, are
 refused.
 
 ```js
