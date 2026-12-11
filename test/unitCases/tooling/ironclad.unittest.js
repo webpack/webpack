@@ -1645,6 +1645,46 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on closures: captures read and written, nested, recursive, in a method", async () => {
+		expect(
+			await differences("closures", [
+				...callsOf("counted", [[4], [0]]),
+				...callsOf("vowels", [["education"], [""]]),
+				...callsOf("factorial", [[5], [1]]),
+				...callsOf("scaled", [[2], [0.25]]),
+				...callsOf("measured", [
+					["abc", 3],
+					["", 2]
+				]),
+				...callsOf("doubled", [["ab"], [""]]),
+				...callsOf("tallied", [[3], [0]])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses closures it does not compile yet, each with why", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-closures.js"
+		);
+		await expect(
+			compile(
+				fs.readFileSync(filename, "utf8"),
+				"refused-closures.js",
+				filename
+			)
+		).rejects.toThrow(
+			[
+				"refused-closures.js:33:26: error[E0505]: cannot move out of `chunk` because it is borrowed",
+				"refused-closures.js:44:16: a closure is only called by its name yet",
+				"refused-closures.js:61:17: a closure captures `k` of another closure, which is not supported yet",
+				"refused-closures.js:77:9: `sum` takes 2 arguments"
+			].join("\n")
+		);
+	});
+
 	it("reads strings out after the memory grows, past the view it kept", async () => {
 		const long = "w".repeat(200000);
 		expect(
