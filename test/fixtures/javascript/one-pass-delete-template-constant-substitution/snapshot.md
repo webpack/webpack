@@ -27,3 +27,9 @@ delete `x${1}`;
 ```
 delete`x${1}`;
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+delete `x${1}`;
+```

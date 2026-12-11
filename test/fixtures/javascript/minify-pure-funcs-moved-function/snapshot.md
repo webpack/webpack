@@ -72,3 +72,17 @@ var log=[];function debug(message){log.push(message)}debug(function(){log.push("
 ```
 var log=[];log.push("argument ran"),console.log(log.join());
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+var log = [];
+function debug(message) {
+log.push(message);
+}
+debug(function() {
+log.push("argument ran");
+return "dropped";
+}());
+console.log(log.join());
+```
