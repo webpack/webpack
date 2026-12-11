@@ -32,7 +32,23 @@ Program[0,447] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log([ 'A descriptor\\\'s .kind must be "method" or "field".', '0 backslash [  \' ] ""', '0 backslash [  \' ] ""', '1 backslash [ \\\' ] ""', '1 backslash [ \\\' ] ""', '\\\'"" [     ]', '\\\'"" [ \\   ]', '\\\'"" [ \\  ]', '\\\'"" [ \\\\ ]', '\\\'"" [ \n    ]', '\\\'"" [ \\n   ]', '\\\'"" [ \\\n  ]', '\\\'"" [ \\\\n ]' ]);
+console.log(
+  [
+    'A descriptor\\\'s .kind must be "method" or "field".',
+    '0 backslash [  \' ] ""',
+    '0 backslash [  \' ] ""',
+    '1 backslash [ \\\' ] ""',
+    '1 backslash [ \\\' ] ""',
+    '\\\'"" [     ]',
+    '\\\'"" [ \\   ]',
+    '\\\'"" [ \\  ]',
+    '\\\'"" [ \\\\ ]',
+    '\\\'"" [ \n    ]',
+    '\\\'"" [ \\n   ]',
+    '\\\'"" [ \\\n  ]',
+    '\\\'"" [ \\\\n ]'
+  ]
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -62,9 +62,15 @@ Program[0,331] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-callExprssion(instance.capabilities.get(TerminalCapability?.PromptTypeDetection)?.promptType);
-optionalCallExprssion?.(instance.capabilities.get(TerminalCapability?.PromptTypeDetection)?.promptType);
-new NewExpression(instance.capabilities.get(TerminalCapability?.PromptTypeDetection)?.promptType);
+callExprssion(
+  instance.capabilities.get(TerminalCapability?.PromptTypeDetection)?.promptType
+);
+optionalCallExprssion?.(
+  instance.capabilities.get(TerminalCapability?.PromptTypeDetection)?.promptType
+);
+new NewExpression(
+  instance.capabilities.get(TerminalCapability?.PromptTypeDetection)?.promptType
+);
 ```
 
 ## prints {"mode":"minify"}: code

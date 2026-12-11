@@ -38,8 +38,7 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[14,105]:unexpected-start
 
 ````
 <head><link
-  rel="stylesheet"
-  href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css"
+  rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css"
 /><style>marked-md:not(:defined) { display: none }</style><script type="module" src="../auto.js"></script></head>
 
 

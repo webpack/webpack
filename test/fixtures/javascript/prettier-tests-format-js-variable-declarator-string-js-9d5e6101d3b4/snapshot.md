@@ -21,7 +21,8 @@ Program[0,94] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-elements[0].innerHTML = "<div></div><div></div><div></div><div></div><div></div><div></div>";
+elements[0].innerHTML =
+  "<div></div><div></div><div></div><div></div><div></div><div></div>";
 ```
 
 ## prints {"mode":"minify"}: code

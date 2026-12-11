@@ -24,8 +24,8 @@ Stylesheet[0,72]
 
 ```
 div {
-margin-left: -@leftMargin;
-transform: translateY(-@offset);
+  margin-left: -@leftMargin;
+  transform: translateY(-@offset);
 }
 ```
 

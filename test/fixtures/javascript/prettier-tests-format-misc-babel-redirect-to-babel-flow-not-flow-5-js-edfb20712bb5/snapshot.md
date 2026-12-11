@@ -21,7 +21,7 @@ Program[0,60] sourceType="module"
 
 ```
 #!/usr/bin/env @flow
-foo = {1: bar};
+foo = { 1: bar };
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,7 +21,7 @@ Program[0,30] sourceType="module"
 
 ```
 class Foo {
-accessor() {}
+  accessor() {}
 }
 ```
 

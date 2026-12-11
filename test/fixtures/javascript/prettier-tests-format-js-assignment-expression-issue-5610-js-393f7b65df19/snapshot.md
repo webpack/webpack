@@ -30,7 +30,8 @@ Program[0,334] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {qfwvfkwjdqgz, bctsyljqucgz, xuodxhmgwwpw} = qbhtcuzxwedz(yrwimwkjeeiu, njwvozigdkfi, alvvjgkmnmhd);
+const { qfwvfkwjdqgz, bctsyljqucgz, xuodxhmgwwpw } =
+  qbhtcuzxwedz(yrwimwkjeeiu, njwvozigdkfi, alvvjgkmnmhd);
 ```
 
 ## prints {"mode":"minify"}: code

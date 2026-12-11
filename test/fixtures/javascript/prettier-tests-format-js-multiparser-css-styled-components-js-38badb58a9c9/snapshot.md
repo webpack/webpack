@@ -821,12 +821,12 @@ const StyledComponent2 = styled.div`
   }
 `;
 const Direction = styled.span`
-  ${({up}) => up && `color: ${color.positive};`}
-  ${({down}) => down && `color: ${color.negative};`}
+  ${({ up }) => up && `color: ${color.positive};`}
+  ${({ down }) => down && `color: ${color.negative};`}
 `;
 const Direction2 = styled.span`
-  ${({up}) => up && `color: ${color.positive}`};
-  ${({down}) => down && `color: ${color.negative}`};
+  ${({ up }) => up && `color: ${color.positive}`};
+  ${({ down }) => down && `color: ${color.negative}`};
 `;
 const mixin = css`
   color: ${props => props.color};

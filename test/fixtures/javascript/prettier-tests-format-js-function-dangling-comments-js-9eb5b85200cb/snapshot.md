@@ -235,44 +235,63 @@ arrow = () => {};
 arrow = () => {};
 fn = function a() {};
 fn = function a() {};
-c = class {
-constructor() {}
-method() {}
-method2() {}
-get getter() {}
-get getter2() {}
-property=function a() {};
-property2=function a() {};
-};
-c = class {
-constructor() {}
-};
-object = {method() {}, method2() {}, property: function a() {}, property2: function a() {}};
+c =
+  class {
+    constructor() {}
+    method() {}
+    method2() {}
+    get getter() {}
+    get getter2() {}
+    property=function a() {};
+    property2=function a() {};
+  };
+c =
+  class {
+    constructor() {}
+  };
+object =
+  {
+    method() {},
+    method2() {},
+    property: function a() {},
+    property2: function a() {}
+  };
 arrow = () => {};
 arrow = () => {};
 arrow = () => {};
 fn = function a() {};
 fn = function a() {};
 fn = function a() {};
-c = class {
-constructor() {}
-method() {}
-method2() {}
-method3() {}
-get getter() {}
-get getter2() {}
-get getter3() {}
-property=function a() {};
-property2=function a() {};
-property3=function a() {};
-};
-c = class {
-constructor() {}
-};
-c = class {
-constructor() {}
-};
-object = {method() {}, method2() {}, method3() {}, property: function a() {}, property2: function a() {}, property2: function a() {}};
+c =
+  class {
+    constructor() {}
+    method() {}
+    method2() {}
+    method3() {}
+    get getter() {}
+    get getter2() {}
+    get getter3() {}
+    property=function a() {};
+    property2=function a() {};
+    property3=function a() {};
+  };
+c =
+  class {
+    constructor() {}
+  };
+c =
+  class {
+    constructor() {}
+  };
+object =
+  {
+    method() {},
+    method2() {},
+    method3() {},
+    property: function a() {},
+    property2: function a() {},
+    property2: function a() {}
+  };
 ```
 
 ## prints {"mode":"minify"}: code

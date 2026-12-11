@@ -59,14 +59,18 @@ Program[0,228] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-z(x => {
-foo(bar(2 + 3));
-return 1;
-});
-z(x => {
-foo(bar(2 + 3));
-return 1;
-});
+z(
+  x => {
+    foo(bar(2 + 3));
+    return 1;
+  }
+);
+z(
+  x => {
+    foo(bar(2 + 3));
+    return 1;
+  }
+);
 let q = z(x => 1);
 const w1 = value;
 ```

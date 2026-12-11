@@ -31,7 +31,7 @@ Document[0,181]
 ```
 <!DOCTYPE html><html><head>
     <title>An HTML standard template</title>
-    <meta charset="utf-8" />
+    <meta charset="utf-8"/>
   </head>
   <body>
     <p>… Your HTML content here …</p>

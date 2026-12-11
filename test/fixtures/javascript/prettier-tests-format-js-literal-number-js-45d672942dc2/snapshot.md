@@ -170,7 +170,7 @@ Program[0,645] sourceType="module"
 
 ```
 function test5() {
-return 100..toString();
+  return 100..toString();
 }
 0;
 1;

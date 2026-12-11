@@ -58,9 +58,18 @@ Program[0,246] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-assert.deepStrictEqual(linesCollection.getViewLinesIndentGuides____(-1, -1), []);
-assert.deepStrictEqual(linesCollection.getViewLinesIndentGuides___(-1, -1), [ 1 ]);
-assert.deepStrictEqual(linesCollection.getViewLinesIndentGuides(-1, -1), [ 1, 2 ]);
+assert.deepStrictEqual(
+  linesCollection.getViewLinesIndentGuides____(-1, -1),
+  []
+);
+assert.deepStrictEqual(
+  linesCollection.getViewLinesIndentGuides___(-1, -1),
+  [1]
+);
+assert.deepStrictEqual(
+  linesCollection.getViewLinesIndentGuides(-1, -1),
+  [1, 2]
+);
 ```
 
 ## prints {"mode":"minify"}: code

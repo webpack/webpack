@@ -25,7 +25,7 @@ Stylesheet[0,59]
 
 ```
 --- --- .class {
-display: none;
+  display: none;
 }
 ```
 

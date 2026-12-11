@@ -57,28 +57,28 @@ Program[0,522] sourceType="module"
 
 ```
 for (;;) {
-if (condition) continue;
-(possibleArray || []).sort();
+  if (condition) continue;
+  (possibleArray || []).sort();
 }
 lbl: for (;;) {
-if (condition) continue lbl;
-(possibleArray || []).sort();
+  if (condition) continue lbl;
+  (possibleArray || []).sort();
 }
 for (;;) {
-break;
-continue;
+  break;
+  continue;
 }
 for (;;) {
-break;
-continue;
+  break;
+  continue;
 }
 for (;;) {
-break;
-continue;
+  break;
+  continue;
 }
 for (;;) {
-break;
-continue;
+  break;
+  continue;
 }
 ```
 

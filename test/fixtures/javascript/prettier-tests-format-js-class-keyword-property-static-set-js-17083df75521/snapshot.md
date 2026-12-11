@@ -35,12 +35,12 @@ Program[0,81] sourceType="module"
 
 ```
 class A {
-static set;
-foo(v) {}
+  static set;
+  foo(v) {}
 }
 class B {
-static set=1;
-foo(v) {}
+  static set=1;
+  foo(v) {}
 }
 ```
 

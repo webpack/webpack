@@ -68,9 +68,16 @@ Program[0,219] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(x => {
-y;
-}, err.message.includes("asd") && err.message.includes("id") && err.message.includes('"1"') && err.message.includes("Model") && err.message.includes("/id") && err.message.includes("identifier(number)"));
+f(
+  x => {
+    y;
+  },
+  err.message.includes("asd") && err.message.includes("id") &&
+    err.message.includes('"1"') &&
+    err.message.includes("Model") &&
+    err.message.includes("/id") &&
+    err.message.includes("identifier(number)")
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,14 +30,14 @@ Program[0,200] sourceType="module"
 
 ```
 for (;;) {
-break;
-continue;
+  break;
+  continue;
 }
 loop: for (;;) {
-break loop;
-break loop;
-continue loop;
-continue loop;
+  break loop;
+  break loop;
+  continue loop;
+  continue loop;
 }
 ```
 

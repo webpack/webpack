@@ -238,8 +238,10 @@ sign = 1 - 2 * (b[3] >> 7);
 exponent = (b[3] << 1 & 255 | b[2] >> 7) - 127;
 mantissa = (b[2] & 127) << 16 | b[1] << 8 | b[0];
 2 / 3 * 10 / 2 + 2;
-const rotateX = (RANGE / rect.height * refY - RANGE / 2) * getXMultiplication(rect.width);
-const rotateY = (RANGE / rect.width * refX - RANGE / 2) * getYMultiplication(rect.width);
+const rotateX =
+  (RANGE / rect.height * refY - RANGE / 2) * getXMultiplication(rect.width);
+const rotateY =
+  (RANGE / rect.width * refX - RANGE / 2) * getYMultiplication(rect.width);
 a % 10 - 5;
 a * b % 10;
 a % 10 > 5;

@@ -42,7 +42,12 @@ Program[0,469] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-`\n(?:${escapeChar}[\\S\\s]|(?:(?!${XRegExp.union([ left, right ], "", {conjunction: "or"}).source})[^${escapeChar}])+)+\n`;
+`\n(?:${escapeChar}[\\S\\s]|(?:(?!${XRegExp.union(
+  [left, right],
+  "",
+  { conjunction: "or" }
+)
+  .source})[^${escapeChar}])+)+\n`;
 `a${c}e${g}`;
 ```
 

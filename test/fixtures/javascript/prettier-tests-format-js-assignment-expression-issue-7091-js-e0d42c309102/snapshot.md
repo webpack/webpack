@@ -30,7 +30,8 @@ Program[0,85] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {imStore, showChat, customerServiceAccount} = store[config.reduxStoreName];
+const { imStore, showChat, customerServiceAccount } =
+  store[config.reduxStoreName];
 ```
 
 ## prints {"mode":"minify"}: code

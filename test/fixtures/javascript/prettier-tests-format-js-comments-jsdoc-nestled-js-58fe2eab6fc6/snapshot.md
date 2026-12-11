@@ -42,13 +42,13 @@ Program[0,552] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const issues = {see: "#7724 and #12653"};
+const issues = { see: "#7724 and #12653" };
 function value(type, value) {
-if (arguments.length === 2) {
-return new ConcreteValue(type, value);
-} else {
-return new Value(type);
-}
+  if (arguments.length === 2) {
+    return new ConcreteValue(type, value);
+  } else {
+    return new Value(type);
+  }
 }
 ```
 

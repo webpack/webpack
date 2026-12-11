@@ -23,7 +23,7 @@ Program[0,46] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import.defer("x", {with: {attr: "val"}});
+import.defer("x", { with: { attr: "val" } });
 ```
 
 ## prints {"mode":"minify"}: code

@@ -36,9 +36,13 @@ warning[0,91]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<script long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<script
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 alert(1)</script>
-<style long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<style
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 .a{color: #f00}</style>
 <script>
 alert(1)</script>

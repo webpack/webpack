@@ -21,8 +21,8 @@ Stylesheet[0,68]
 
 ```
 foo {
-thing: foo;
--ms-thing: foo;
+  thing: foo;
+  -ms-thing: foo;
 }
 ```
 

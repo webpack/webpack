@@ -43,9 +43,13 @@ warning[0,180]:expected-doctype-but-got-start-tag
   justify-content-start justify-content-lg-between
   align-items-start align-items-lg-center">Foo</div>
 
-<div  class="a-bem-block a-bem-block--with-modifer ">
-<div  class="a-bem-block__element a-bem-block__element--with-modifer also-another-block" >
-<div  class="a-bem-block__element a-bem-block__element--with-modifer also-another-block__element">
+<div class="a-bem-block a-bem-block--with-modifer ">
+<div
+  class="a-bem-block__element a-bem-block__element--with-modifer also-another-block"
+>
+<div
+  class="a-bem-block__element a-bem-block__element--with-modifer also-another-block__element"
+>
 </div></div> </div>
 
 ```

@@ -26,7 +26,7 @@ Program[0,226] sourceType="module"
 
 ```
 export default function include_photoswipe(gallery_selector = ".my-gallery") {
-return `\n\t\t<script>\n\t\t\twindow.addEventListener("load", () =>\n\t\t\t\tinitPhotoSwipeFromDOM("${gallery_selector}")\n\t\t\t);\n\t\t<\/script>`;
+  return `\n\t\t<script>\n\t\t\twindow.addEventListener("load", () =>\n\t\t\t\tinitPhotoSwipeFromDOM("${gallery_selector}")\n\t\t\t);\n\t\t<\/script>`;
 }
 ```
 

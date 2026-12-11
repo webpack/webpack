@@ -231,16 +231,70 @@ Program[0,2049] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = {a: "a"};
-a = {b: "b"};
-a = {b: "b", 1: "1"};
-a = {c1: "c1", c2: "c2"};
-a = {d1: "d1", "d-2": "d2"};
-a = {NaN: null, 1: null, 1.5: null, .1: null, 1: null, 1: null, 1e21: null, 1: null, 100: null, 1e3: null, 1e100: null, 2: null, 8: null, 15: null, 2: null};
-a = {NaN: null, 1: null, 1.5: null, ".1": null, "1.": null, "1.0": null, "999999999999999999999": null, "0.99999999999999999": null, "1E2": null, "1e+3": null, 1e100: null, "0b10": null, "0o10": null, "0xf": null, "2n": null};
-Object.entries({"a-": "a-", NaN: "NaN", 1: "1", 1.5: "1.5", .1: ".1", 1: "1.", 1: "1.0", 1e21: "999999999999999999999", 1: "0.99999999999999999", 100: "1E2", 1e3: "1e+3", 1e100: "1e+100", 2: "0b10", 8: "0o10", 15: "0xf", 2: "2n", 10: "0xan"});
-!{"-1": null, "-1.5": null};
-a = {a: 1, b: 2};
+a = { a: "a" };
+a = { b: "b" };
+a = { b: "b", 1: "1" };
+a = { c1: "c1", c2: "c2" };
+a = { d1: "d1", "d-2": "d2" };
+a =
+  {
+    NaN: null,
+    1: null,
+    1.5: null,
+    .1: null,
+    1: null,
+    1: null,
+    1e21: null,
+    1: null,
+    100: null,
+    1e3: null,
+    1e100: null,
+    2: null,
+    8: null,
+    15: null,
+    2: null
+  };
+a =
+  {
+    NaN: null,
+    1: null,
+    1.5: null,
+    ".1": null,
+    "1.": null,
+    "1.0": null,
+    "999999999999999999999": null,
+    "0.99999999999999999": null,
+    "1E2": null,
+    "1e+3": null,
+    1e100: null,
+    "0b10": null,
+    "0o10": null,
+    "0xf": null,
+    "2n": null
+  };
+Object.entries(
+  {
+    "a-": "a-",
+    NaN: "NaN",
+    1: "1",
+    1.5: "1.5",
+    .1: ".1",
+    1: "1.",
+    1: "1.0",
+    1e21: "999999999999999999999",
+    1: "0.99999999999999999",
+    100: "1E2",
+    1e3: "1e+3",
+    1e100: "1e+100",
+    2: "0b10",
+    8: "0o10",
+    15: "0xf",
+    2: "2n",
+    10: "0xan"
+  }
+);
+!{ "-1": null, "-1.5": null };
+a = { a: 1, b: 2 };
 ```
 
 ## prints {"mode":"minify"}: code

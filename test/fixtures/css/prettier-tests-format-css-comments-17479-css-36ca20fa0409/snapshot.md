@@ -113,8 +113,8 @@ Stylesheet[0,675]
 
 ```
 .foo {
-background-image: linear-gradient(to top, blue, red 100%), repeating-linear-gradient(90deg, pink, yellow 20px, green 20px, pink 40px), repeating-linear-gradient(90deg, pink, yellow 20px, green 20px, pink 40px);
-box-shadow: 2px 2px 4px gray, 1000px 1000px 2px color(srgb 0.555555555 0.555555555 0.555555555), 100px -1px 2px lightgray;
+  background-image: linear-gradient(to top, blue, red 100%), repeating-linear-gradient(90deg, pink, yellow 20px, green 20px, pink 40px), repeating-linear-gradient(90deg, pink, yellow 20px, green 20px, pink 40px);
+  box-shadow: 2px 2px 4px gray, 1000px 1000px 2px color(srgb 0.555555555 0.555555555 0.555555555), 100px -1px 2px lightgray;
 }
 ```
 

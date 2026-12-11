@@ -535,35 +535,35 @@ Program[0,2514] sourceType="module"
 !(x || y);
 !(x || y);
 !(x || y);
-![ 1, 2, 3 ];
-![ 1, 2, 3 ];
-![ 1, 2, 3 ];
-![ 1, 2, 3 ];
-![ 1, 2, 3 ];
-![ 1, 2, 3 ];
-!{a: 1, b: 2};
-!{a: 1, b: 2};
-!{a: 1, b: 2};
-!{a: 1, b: 2};
-!{a: 1, b: 2};
-!{a: 1, b: 2};
+![1, 2, 3];
+![1, 2, 3];
+![1, 2, 3];
+![1, 2, 3];
+![1, 2, 3];
+![1, 2, 3];
+!{ a: 1, b: 2 };
+!{ a: 1, b: 2 };
+!{ a: 1, b: 2 };
+!{ a: 1, b: 2 };
+!{ a: 1, b: 2 };
+!{ a: 1, b: 2 };
 !function() {
-return x;
+  return x;
 };
 !function() {
-return x;
+  return x;
 };
 !function() {
-return x;
+  return x;
 };
 !function() {
-return x;
+  return x;
 };
 !function() {
-return x;
+  return x;
 };
 !function() {
-return x;
+  return x;
 };
 !+3;
 !+3;
@@ -620,20 +620,20 @@ return x;
 !(() => 3);
 !(() => 3);
 function* bar() {
-!(yield x);
-!(yield x);
-!(yield x);
-!(yield x);
-!(yield x);
-!(yield x);
+  !(yield x);
+  !(yield x);
+  !(yield x);
+  !(yield x);
+  !(yield x);
+  !(yield x);
 }
 async function bar2() {
-!await x;
-!await x;
-!await x;
-!await x;
-!await x;
-!await x;
+  !await x;
+  !await x;
+  !await x;
+  !await x;
+  !await x;
+  !await x;
 }
 ```
 

@@ -30,9 +30,17 @@ Program[0,171] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-setTimeout(() => {
-console.log("test");
-}, someFunctionCall(veryLongParameterName1, veryLongParameterName2, veryLongParameterName3, veryLongParameterName4));
+setTimeout(
+  () => {
+    console.log("test");
+  },
+  someFunctionCall(
+    veryLongParameterName1,
+    veryLongParameterName2,
+    veryLongParameterName3,
+    veryLongParameterName4
+  )
+);
 ```
 
 ## prints {"mode":"minify"}: code

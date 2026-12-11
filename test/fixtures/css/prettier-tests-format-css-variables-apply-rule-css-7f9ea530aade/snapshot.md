@@ -112,22 +112,22 @@ Stylesheet[63,523]
 
 ```
 :root {
---toolbar-theme: {
+  --toolbar-theme: {
     background-color: hsl(120, 70%, 95%);
     border-radius: 4px;
     border: 1px solid var(--theme-color late);
   };
---toolbar-title-theme: {
+  --toolbar-title-theme: {
     color: green;
   };
 }:root {
---without-semi: {color:red;};
+  --without-semi: {color:red;};
 }:root {
---like-a-apply-rule: {
+  --like-a-apply-rule: {
   color:red;} /* no semi here*/
   --another-prop: blue;
 }:root {
---like-a-apply-rule: {
+  --like-a-apply-rule: {
   color:red;} /* no semi here*/
   --another-one-like-a-apply-rule: {
     color:red;

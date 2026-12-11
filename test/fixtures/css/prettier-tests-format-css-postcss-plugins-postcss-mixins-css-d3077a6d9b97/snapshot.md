@@ -106,27 +106,27 @@ Stylesheet[0,473]
 
 ```
 a {
-@mixin $(theme)-colors;
+  @mixin $(theme)-colors;
 }@define-mixin icon $network, $color: blue {
-.icon.is-$(network) {
-color: $color;
-@mixin-content;
-}
-.icon.is-$(network):hover {
-color: white;
-background: $color;
-}
+  .icon.is-$(network) {
+    color: $color;
+    @mixin-content;
+  }
+  .icon.is-$(network):hover {
+    color: white;
+    background: $color;
+  }
 }@mixin icon twitter {
-background: url(twt.png);
+  background: url(twt.png);
 }@mixin icon youtube, red {
-background: url(youtube.png);
+  background: url(youtube.png);
 }.search {
-@mixin icon search;
+  @mixin icon search;
 }a {
-color: black;
-@mixin parent {
-@mixin child;
-}
+  color: black;
+  @mixin parent {
+    @mixin child;
+  }
 }
 ```
 

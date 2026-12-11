@@ -26,7 +26,12 @@ Program[0,96] sourceType="module"
 
 ```
 !(a, b);
-!(aLongIdentifierName, aLongIdentifierName, aLongIdentifierName, aLongIdentifierName);
+!(
+  aLongIdentifierName,
+  aLongIdentifierName,
+  aLongIdentifierName,
+  aLongIdentifierName
+);
 ```
 
 ## prints {"mode":"minify"}: code

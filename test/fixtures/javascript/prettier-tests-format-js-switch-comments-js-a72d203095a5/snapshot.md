@@ -67,56 +67,56 @@ Program[0,568] sourceType="module"
 
 ```
 switch (true) {
-case true:
-case false:
+  case true:
+  case false:
 }
 switch (true) {
-case true:
-case false:
+  case true:
+  case false:
 }
 switch (x) {
-case x:
-{}
-case y:
-{}
+  case x:
+  {}
+  case y:
+  {}
 }
 switch (x) {
-default:
-break;
+  default:
+  break;
 }
 switch (x) {
-default:
-{
-break;
-}
-}
-switch (x) {
-default:
-{
-break;
-}
+  default:
+  {
+    break;
+  }
 }
 switch (x) {
-default:
-break;
+  default:
+  {
+    break;
+  }
 }
 switch (x) {
-default:
-{
-break;
-}
+  default:
+  break;
 }
 switch (x) {
-default:
-{
-break;
-}
+  default:
+  {
+    break;
+  }
 }
 switch (x) {
-default:
-{
-break;
+  default:
+  {
+    break;
+  }
 }
+switch (x) {
+  default:
+  {
+    break;
+  }
 }
 ```
 

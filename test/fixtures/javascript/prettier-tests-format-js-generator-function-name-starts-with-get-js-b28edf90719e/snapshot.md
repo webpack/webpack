@@ -25,7 +25,7 @@ Program[0,117] sourceType="module"
 ```
 function get() {}
 function* getData() {
-return yield get();
+  return yield get();
 }
 ```
 

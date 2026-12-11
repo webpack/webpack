@@ -37,10 +37,14 @@ warning[0,88]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<div
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 text
 </div>
-<div long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"></div>
+<div
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+></div>
 <div class="a">
 text
 </div>

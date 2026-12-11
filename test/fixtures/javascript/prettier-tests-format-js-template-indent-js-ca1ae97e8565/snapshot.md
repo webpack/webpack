@@ -34,15 +34,18 @@ Program[0,175] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const foo = () => {
-{
-{
-{
-return `\nline 1\nline 2\n...\nline n\n${foo({many: keys, many: keys})}\nline n + 1\nline n + 2\nline n + n\n`;
-}
-}
-}
-};
+const foo =
+  () => {
+    {
+      {
+        {
+          return `\nline 1\nline 2\n...\nline n\n${foo(
+            { many: keys, many: keys }
+          )}\nline n + 1\nline n + 2\nline n + n\n`;
+        }
+      }
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code

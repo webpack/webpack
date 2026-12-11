@@ -575,9 +575,9 @@ a?.b[3].c?.(x).d.e?.f[3].g?.(y).h;
 (list || list2)?.length;
 (list || list2)?.[list || list2];
 async function HelloWorld() {
-var x = (await foo.bar.blah)?.hi;
-a?.[await b];
-(await x)?.();
+  var x = (await foo.bar.blah)?.hi;
+  a?.[await b];
+  (await x)?.();
 }
 a[b?.c].d();
 a?.[b?.c].d();
@@ -603,7 +603,10 @@ a?.[b ? c : d];
 (() => f)?.();
 (() => f)?.x;
 (a?.(x)).x;
-(aaaaaaaaaaaaaaaaaaaaaaaa && aaaaaaaaaaaaaaaaaaaaaaaa && aaaaaaaaaaaaaaaaaaaaaaaa)?.();
+(
+    aaaaaaaaaaaaaaaaaaaaaaaa &&
+    aaaaaaaaaaaaaaaaaaaaaaaa && aaaaaaaaaaaaaaaaaaaaaaaa
+  )?.();
 let f = () => ({}?.());
 let g = () => ({}?.b);
 a = () => ({}?.() && a);
@@ -618,7 +621,7 @@ x => ({}?.().b);
 x => ({}?.b());
 x => ({}?.b.b);
 ({})?.a().b();
-({a: 1})?.entries();
+({ a: 1 })?.entries();
 new (foo?.bar);
 new (foo?.bar());
 new (foo?.());

@@ -29,8 +29,8 @@ Program[0,85] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let a = {a: () => 1};
-let b = {a: () => 1};
+let a = { a: () => 1 };
+let b = { a: () => 1 };
 ```
 
 ## prints {"mode":"minify"}: code

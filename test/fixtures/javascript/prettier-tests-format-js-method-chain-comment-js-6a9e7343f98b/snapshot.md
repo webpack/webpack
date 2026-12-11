@@ -159,22 +159,39 @@ Program[0,1358] sourceType="module"
 
 ```
 function f() {
-return observableFromSubscribeFunction().debounceTime(debounceInterval);
+  return observableFromSubscribeFunction().debounceTime(debounceInterval);
 }
 _.a(a).a();
 _.a(a).a();
 _.a(a).a();
 Something.getInstance(this.props.dao).getters();
-measure().then(() => {
-SomethingLong();
-});
-measure().then(() => {
-SomethingLong();
-});
-const configModel = this.baseConfigurationService.getCache().consolidated.merge(this.cachedWorkspaceConfig);
-this.doWriteConfiguration(target, value, options).then(() => null, error => options.donotNotifyError ? TPromise.wrapError(error) : this.onError(error, target, value));
+measure().then(
+  () => {
+    SomethingLong();
+  }
+);
+measure().then(
+  () => {
+    SomethingLong();
+  }
+);
+const configModel =
+  this.baseConfigurationService.getCache().consolidated.merge(
+    this.cachedWorkspaceConfig
+  );
+this.doWriteConfiguration(target, value, options).then(
+  () => null,
+  error => options.donotNotifyError ? TPromise.wrapError(error) : this.onError(
+    error,
+    target,
+    value
+  )
+);
 ret = __DEV__ ? vm.runInContext(source, ctx) : a;
-angular.module("AngularAppModule").constant("API_URL", "http://localhost:8080/api");
+angular.module("AngularAppModule").constant(
+  "API_URL",
+  "http://localhost:8080/api"
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -76,19 +76,19 @@ Program[0,285] sourceType="module"
 ```
 "use strict";
 function f1() {
-"use strict";
+  "use strict";
 }
 function f2() {
-"ngInject";
-Object.assign(this, {$log: $log, $uibModal: $uibModal});
+  "ngInject";
+  Object.assign(this, { $log: $log, $uibModal: $uibModal });
 }
 function f3() {
-"ngInject";
-Object.assign(this, {$log: $log, $uibModal: $uibModal});
+  "ngInject";
+  Object.assign(this, { $log: $log, $uibModal: $uibModal });
 }
 function f4() {
-"ngInject";
-Object.assign(this, {$log: $log, $uibModal: $uibModal});
+  "ngInject";
+  Object.assign(this, { $log: $log, $uibModal: $uibModal });
 }
 ```
 

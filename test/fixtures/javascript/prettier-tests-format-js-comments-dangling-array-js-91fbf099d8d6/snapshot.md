@@ -28,7 +28,7 @@ Program[0,117] sourceType="module"
 
 ```
 expect(() => {}).toTriggerReadyStateChanges([]);
-[ 1, 2, 3 ];
+[1, 2, 3];
 ```
 
 ## prints {"mode":"minify"}: code

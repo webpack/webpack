@@ -53,9 +53,12 @@ Program[0,323] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const aVeryLongNameThatGoesOnAndOn = this.someOtherObject.someOtherNestedObject.someLongFunctionName();
-this.someObject.someOtherNestedObject = this.someOtherObject.whyNotNestAnotherOne.someLongFunctionName();
-this.isaverylongmethodexpression.withmultiplelevels = this.isanotherverylongexpression.thatisalsoassigned = 0;
+const aVeryLongNameThatGoesOnAndOn =
+  this.someOtherObject.someOtherNestedObject.someLongFunctionName();
+this.someObject.someOtherNestedObject =
+  this.someOtherObject.whyNotNestAnotherOne.someLongFunctionName();
+this.isaverylongmethodexpression.withmultiplelevels =
+  this.isanotherverylongexpression.thatisalsoassigned = 0;
 ```
 
 ## prints {"mode":"minify"}: code

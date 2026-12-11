@@ -207,41 +207,39 @@ Stylesheet[0,2219]
 
 ```
 @charset "UTF-8";@charset 'UTF-8';@supports (content: one "two" three 'four') {
-a[href="foo" y], abbr[title^='It\'s a trap!'], img[src=""] {
-content: "abc";
-content: 'abc';
-content: '\A';
-content: '🐶';
-content: "";
-content: '';
-content: "\"";
-content: '"';
-content: "'";
-content: '\'';
-content: "\"'";
-content: '"\'';
-content: "\"\'";
-content: '\"\'';
-content: "\"'\"";
-content: '"\'"';
-content: "\"''";
-content: '"\'\'';
-content: "\"\"''";
-content: '""\'\'';
-content: '\\';
-content: "\\";
-content: "\"\\\"\\\\\" '\'\\'\\\'\\\\'";
-content: '\'\\\'\\\\\' "\"\\"\\\"\\\\"';
-content: "He's sayin': \"How's it goin'?\" Don't ask me why.";
-content: 'He\'s sayin\': "How\'s it goin\'?" Don\'t ask me why.';
-content: "var backslash = \"\\\", doubleQuote = '\"';";
-content: 'var backslash = "\\", doubleQuote = \'"\';';
-content: "\Abc4 foo \n" "\end";
-content: '\Abc4 foo \n' '\end';
-}
-}@import "file.css";@import 'file.css';@import url("foo.css");@import url('foo.css');@import "foo.css" screen and (orientation: landscape);@import 'foo.css' screen and (orientation: landscape);@foo "one";@foo 'one';@foo "one" two 'three';@foo ("one");@foo ('one');@foo ("one" two 'three');one "two" three {
-}one 'two' three {
-}
+  a[href="foo" y], abbr[title^='It\'s a trap!'], img[src=""] {
+    content: "abc";
+    content: 'abc';
+    content: '\A';
+    content: '🐶';
+    content: "";
+    content: '';
+    content: "\"";
+    content: '"';
+    content: "'";
+    content: '\'';
+    content: "\"'";
+    content: '"\'';
+    content: "\"\'";
+    content: '\"\'';
+    content: "\"'\"";
+    content: '"\'"';
+    content: "\"''";
+    content: '"\'\'';
+    content: "\"\"''";
+    content: '""\'\'';
+    content: '\\';
+    content: "\\";
+    content: "\"\\\"\\\\\" '\'\\'\\\'\\\\'";
+    content: '\'\\\'\\\\\' "\"\\"\\\"\\\\"';
+    content: "He's sayin': \"How's it goin'?\" Don't ask me why.";
+    content: 'He\'s sayin\': "How\'s it goin\'?" Don\'t ask me why.';
+    content: "var backslash = \"\\\", doubleQuote = '\"';";
+    content: 'var backslash = "\\", doubleQuote = \'"\';';
+    content: "\Abc4 foo \n" "\end";
+    content: '\Abc4 foo \n' '\end';
+  }
+}@import "file.css";@import 'file.css';@import url("foo.css");@import url('foo.css');@import "foo.css" screen and (orientation: landscape);@import 'foo.css' screen and (orientation: landscape);@foo "one";@foo 'one';@foo "one" two 'three';@foo ("one");@foo ('one');@foo ("one" two 'three');one "two" three {}one 'two' three {}
 ```
 
 ## prints {"mode":"minify"}: code

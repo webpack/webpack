@@ -27,7 +27,10 @@ warning[0,104]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div aria-hidden="true" class="border rounded-1 flex-shrink-0 bg-gray px-1 loooooooooooooooooooooooong">
+<div
+  aria-hidden="true"
+  class="border rounded-1 flex-shrink-0 bg-gray px-1 loooooooooooooooooooooooong"
+>
 </div>
 
 ```

@@ -79,7 +79,26 @@ Program[0,690] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ function() {}(), function() {}?.(), function() {}(), function() {}(), function() {}(), function() {}(), function() {}(), (function() {})``, (function() {})``, (() => {})(), (() => {})?.(), (() => {})(), (() => {})(), (() => {})``, (() => {})``, (() => {})(), (() => {})(), function() {}() ];
+[
+  function() {}(),
+  function() {}?.(),
+  function() {}(),
+  function() {}(),
+  function() {}(),
+  function() {}(),
+  function() {}(),
+  (function() {})``,
+  (function() {})``,
+  (() => {})(),
+  (() => {})?.(),
+  (() => {})(),
+  (() => {})(),
+  (() => {})``,
+  (() => {})``,
+  (() => {})(),
+  (() => {})(),
+  function() {}()
+];
 ```
 
 ## prints {"mode":"minify"}: code

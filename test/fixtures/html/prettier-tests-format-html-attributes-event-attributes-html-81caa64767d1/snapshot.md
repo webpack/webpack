@@ -81,17 +81,22 @@ warning[0,33]:expected-doctype-but-got-start-tag
 ```
 <button onclick="alert(    '1')">click me!</button>
 
-<div onclick="handleClick(  event  )" onmouseover="showTooltip( this )" onmouseout="hideTooltip(  )">Hover me</div>
+<div
+  onclick="handleClick(  event  )" onmouseover="showTooltip( this )"
+  onmouseout="hideTooltip(  )"
+>Hover me</div>
 
-<img onerror='handleError(  this  )' onload="imageLoaded(  event  )" />
+<img onerror='handleError(  this  )' onload="imageLoaded(  event  )"/>
 
-<button onclick="(event) =>   {  console.log('clicked');  handleClick(  event  );  }">Modern JS</button>
+<button
+  onclick="(event) =>   {  console.log('clicked');  handleClick(  event  );  }"
+>Modern JS</button>
 
 <div onclick="processData(  { id: 123, name: 'test'  },  [ 1,  2, 3 ]  )">Data</div>
 
 <button onclick="api.user.get(  123  ).then(  data =>   updateUI( data )  )">API Call</button>
 
-<input onfocus="highlightField(  this  )" onblur="validateField( this.value )" />
+<input onfocus="highlightField(  this  )" onblur="validateField( this.value )"/>
 <select onchange="filterResults(  this.value,  this.selectedIndex  )">
   <option>Option 1</option>
 </select>

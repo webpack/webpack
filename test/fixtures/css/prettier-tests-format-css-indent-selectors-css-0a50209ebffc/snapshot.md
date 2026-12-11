@@ -48,9 +48,9 @@ Stylesheet[0,189]
 
 ```
 a {
-~ .Pagination-itemWrapper:not(.is-separator):not([data-priority^='#{$priority}']) ~ .Pagination-itemWrapper.is-separator[data-priority^='#{$priority}'] {
-display: flex;
-}
+  ~ .Pagination-itemWrapper:not(.is-separator):not([data-priority^='#{$priority}']) ~ .Pagination-itemWrapper.is-separator[data-priority^='#{$priority}'] {
+    display: flex;
+  }
 }
 ```
 

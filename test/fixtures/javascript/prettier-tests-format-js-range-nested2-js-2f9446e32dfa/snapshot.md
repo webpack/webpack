@@ -24,9 +24,9 @@ Program[0,55] sourceType="module"
 
 ```
 try {
-if (condition) {
-body;
-}
+  if (condition) {
+    body;
+  }
 } catch (err) {}
 ```
 

@@ -39,8 +39,8 @@ Program[0,61] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const obj1 = {a: 1, b: 2, c: 3};
-const obj2 = {a: 1, b: 2, c: 3};
+const obj1 = { a: 1, b: 2, c: 3 };
+const obj2 = { a: 1, b: 2, c: 3 };
 ```
 
 ## prints {"mode":"minify"}: code

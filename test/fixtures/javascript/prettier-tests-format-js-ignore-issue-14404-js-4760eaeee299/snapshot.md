@@ -23,7 +23,7 @@ Program[0,79] sourceType="module"
 
 ```
 async function foo() {
-(await thing()).blah;
+  (await thing()).blah;
 }
 ```
 

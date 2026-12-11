@@ -29,10 +29,10 @@ Program[0,61] sourceType="module"
 
 ```
 function a() {
-a();
-b();
-c();
-d();
+  a();
+  b();
+  c();
+  d();
 }
 ```
 

@@ -25,7 +25,7 @@ Stylesheet[0,35]
 
 ```
 --- aaa b--- a {
-color: red;
+  color: red;
 }
 ```
 

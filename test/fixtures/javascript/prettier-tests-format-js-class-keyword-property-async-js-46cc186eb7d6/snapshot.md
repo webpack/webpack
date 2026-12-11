@@ -33,12 +33,12 @@ Program[0,70] sourceType="module"
 
 ```
 class A {
-async;
-foo() {}
+  async;
+  foo() {}
 }
 class B {
-async=1;
-foo() {}
+  async=1;
+  foo() {}
 }
 ```
 

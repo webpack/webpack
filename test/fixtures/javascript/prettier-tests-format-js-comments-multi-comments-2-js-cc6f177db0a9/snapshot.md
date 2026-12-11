@@ -24,7 +24,7 @@ Program[0,108] sourceType="module"
 ```
 const x = 0;
 if (true) {
-x;
+  x;
 }
 ```
 

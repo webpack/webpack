@@ -113,13 +113,16 @@ Program[0,312] sourceType="module"
 
 ```
 promise.then(result => result, err => err);
-promise.then(result => {
-f();
-return result;
-}, err => {
-f();
-return err;
-});
+promise.then(
+  result => {
+    f();
+    return result;
+  },
+  err => {
+    f();
+    return err;
+  }
+);
 foo(a => b);
 foo(a => b);
 foo(c, a => b);

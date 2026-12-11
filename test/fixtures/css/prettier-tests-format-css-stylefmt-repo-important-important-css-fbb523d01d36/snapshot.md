@@ -20,7 +20,7 @@ Stylesheet[0,41]
 
 ```
 .class {
-color: red !important;
+  color: red !important;
 }
 ```
 

@@ -72,26 +72,26 @@ Program[0,555] sourceType="module"
 
 ```
 for (;;) {
-if (condition) {
-continue;
-(possibleArray || []).sort();
-}
-}
-lbl: for (;;) {
-if (condition) {
-continue lbl;
-(possibleArray || []).sort();
-}
+  if (condition) {
+    continue;
+    (possibleArray || []).sort();
+  }
 }
 lbl: for (;;) {
-if (condition) {
-continue lbl;
-(possibleArray || []).sort();
+  if (condition) {
+    continue lbl;
+    (possibleArray || []).sort();
+  }
 }
-if (condition) {
-break lbl;
-(possibleArray || []).sort();
-}
+lbl: for (;;) {
+  if (condition) {
+    continue lbl;
+    (possibleArray || []).sort();
+  }
+  if (condition) {
+    break lbl;
+    (possibleArray || []).sort();
+  }
 }
 ```
 

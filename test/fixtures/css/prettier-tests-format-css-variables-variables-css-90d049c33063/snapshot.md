@@ -54,14 +54,14 @@ Stylesheet[0,214]
 
 ```
 .foo {
---prop: 10px;
-prop1: var(--prop);
-prop2: var(--my-var, --my-background, pink);
-prop3: calc(var(--prop) * 1px);
+  --prop: 10px;
+  prop1: var(--prop);
+  prop2: var(--my-var, --my-background, pink);
+  prop3: calc(var(--prop) * 1px);
 }@supports (--foo: green) {
-body {
-color: var(--varName);
-}
+  body {
+    color: var(--varName);
+  }
 }
 ```
 

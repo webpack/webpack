@@ -35,9 +35,9 @@ Stylesheet[0,81]
 
 ```
 [data-sizes~="m:0"] {
-color: pink;
+  color: pink;
 }[class*="test"] {
-color: silver;
+  color: silver;
 }
 ```
 

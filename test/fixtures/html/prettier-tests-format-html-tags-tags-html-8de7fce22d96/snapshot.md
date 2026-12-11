@@ -350,23 +350,42 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[3928,3963]:non-void-html
 <br  />
 <br
 />
-<br attribute-a />
-<br very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-attribute />
-<br attribute-a="value" />
+<br attribute-a/>
 <br
-  attribute-a="value"
+  very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-attribute
 />
-<br very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-attribute="value" />
-<br very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-attribute="very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-value" />
-<br attribute-a="value" attribute-b="value" attribute-c="value" attribute-d="value" attribute-e="value" attribute-f="value" />
+<br attribute-a="value"/>
+<br attribute-a="value"/>
+<br
+  very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-attribute="value"
+/>
+<br
+  very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-attribute="very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-value"
+/>
+<br
+  attribute-a="value" attribute-b="value" attribute-c="value"
+  attribute-d="value" attribute-e="value" attribute-f="value"
+/>
 <div>string</div>
 <div>very very very very very very very very very very very very very very very very long string</div>
-<div very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-attribute>string</div>
-<div very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-attribute="value">string</div>
-<div attribute="very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-value">string</div>
+<div
+  very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-attribute
+>string</div>
+<div
+  very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-attribute="value"
+>string</div>
+<div
+  attribute="very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-value"
+>string</div>
 <div attribute="value">very very very very very very very very very very very very very very very very long string</div>
-<div attribute="value" attributea="value" attributeb="value" attributec="value" attributed="value" attributef="value">string</div>
-<div attribute="value" attributea="value" attributeb="value" attributec="value" attributed="value" attributef="value">very very very very very very very very very very very very very very very very long string</div>
+<div
+  attribute="value" attributea="value" attributeb="value" attributec="value"
+  attributed="value" attributef="value"
+>string</div>
+<div
+  attribute="value" attributea="value" attributeb="value" attributec="value"
+  attributed="value" attributef="value"
+>very very very very very very very very very very very very very very very very long string</div>
 <video width="320" height="240" controls>
   <source src="movie.mp4" type="video/mp4">
   <source src="movie.ogg" type="video/ogg">
@@ -395,34 +414,29 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[3928,3963]:non-void-html
 
 </div>
 <ul
-  >123<li
-    class="foo"
-    id="bar"
-  >First</li>456<li
-    class="baz"
-  >Second</li>789</ul>
+  >123<li class="foo" id="bar">First</li>456<li class="baz">Second</li>789</ul>
 <span>*<b>200</b></span>
-<img src="longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong" />123
+<img
+  src="longlonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglonglong"
+/>123
 <div>123<meta attr/>456</div>
 <p>x<span a="b"></span></p>
 <p>x<meta a></p>
 <p>x<meta></p>
 <span></span>
 
-<label aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa></label> |
+<label
+  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+></label> |
 <span></span>
 <br />
-<button xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-  >12345678901234567890</button> <br /><br />
+<button xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx>12345678901234567890</button> <br /><br />
 
-<button bind-disabled="isUnchanged" on-click="onSave($event)"
-  >Disabled Cancel</button>
+<button bind-disabled="isUnchanged" on-click="onSave($event)">Disabled Cancel</button>
 <br /><br />
-<button xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-  >12345678901234567890</button> <br /><br />
+<button xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx>12345678901234567890</button> <br /><br />
 
-<button bind-disabled="isUnchanged" on-click="onSave($event)"
-  >Disabled Cancel</button>
+<button bind-disabled="isUnchanged" on-click="onSave($event)">Disabled Cancel</button>
 <br /><br />
 <p>"<span [innerHTML]="title"></span>" is the <i>property bound</i> title.</p>
 <li>12345678901234567890123456789012345678901234567890123456789012345678901234567890</li>
@@ -449,9 +463,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[3928,3963]:non-void-html
   <strong>seddoeiusmod</strong>.
 </div>
 <span>
-  <i class="fa fa-refresh fa-spin" />
-  <i class="fa fa-refresh fa-spin" />
-  <i class="fa fa-refresh fa-spin" />
+  <i class="fa fa-refresh fa-spin"/>
+  <i class="fa fa-refresh fa-spin"/>
+  <i class="fa fa-refresh fa-spin"/>
 </i></i></i></span><i class="fa fa-refresh fa-spin"><i class="fa fa-refresh fa-spin"><i class="fa fa-refresh fa-spin">
 
 <!-- #5810 -->

@@ -25,9 +25,11 @@ Program[0,112] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-all_verylongcall_verylongcall_verylongcall_verylongcall_verylongcall((a, b) => {
-console.log();
-});
+all_verylongcall_verylongcall_verylongcall_verylongcall_verylongcall(
+  (a, b) => {
+    console.log();
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

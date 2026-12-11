@@ -24,7 +24,9 @@ Program[0,214] sourceType="module"
 
 ```
 class X {
-TEMPLATE='<div class="ag-large-text" tabindex="0">' + '<div class="ag-large-textarea"></div>' + "</div>";
+  TEMPLATE='<div class="ag-large-text" tabindex="0">' +
+    '<div class="ag-large-textarea"></div>' +
+    "</div>";
 }
 ```
 

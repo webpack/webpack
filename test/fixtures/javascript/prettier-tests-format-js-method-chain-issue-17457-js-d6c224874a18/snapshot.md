@@ -31,7 +31,9 @@ Program[0,85] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-s.get(u)?.trigger({triggerKind: y.SignatureHelpTriggerKind.InvokeFooBarBaz123});
+s.get(u)?.trigger(
+  { triggerKind: y.SignatureHelpTriggerKind.InvokeFooBarBaz123 }
+);
 ```
 
 ## prints {"mode":"minify"}: code

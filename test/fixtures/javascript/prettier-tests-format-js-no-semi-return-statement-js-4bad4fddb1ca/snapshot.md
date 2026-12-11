@@ -27,13 +27,13 @@ Program[0,131] sourceType="module"
 
 ```
 function a() {
-return;
-[];
-return;
-foo;
-return;
-[];
-return;
+  return;
+  [];
+  return;
+  foo;
+  return;
+  [];
+  return;
 }
 ```
 

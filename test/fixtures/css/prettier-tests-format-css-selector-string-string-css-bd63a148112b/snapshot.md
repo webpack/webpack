@@ -18,6 +18,5 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not(".public/basics/positioning") {
-}
+:not(".public/basics/positioning") {}
 ```

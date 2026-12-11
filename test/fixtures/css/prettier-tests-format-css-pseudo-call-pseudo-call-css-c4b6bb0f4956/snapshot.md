@@ -20,6 +20,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-div:not(:last-child) {
-}
+div:not(:last-child) {}
 ```

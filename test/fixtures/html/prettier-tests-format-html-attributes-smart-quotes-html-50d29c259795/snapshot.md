@@ -25,10 +25,9 @@ warning[0,105]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<div 
-    smart-quotes='123 " 456'
-    smart-quotes="123 ' 456"
-    smart-quotes='123 &apos;&quot; 456'
+<div
+  smart-quotes='123 " 456' smart-quotes="123 ' 456"
+  smart-quotes='123 &apos;&quot; 456'
 ></div>
 
 ```

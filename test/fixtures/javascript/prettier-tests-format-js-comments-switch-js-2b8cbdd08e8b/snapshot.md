@@ -73,33 +73,33 @@ Program[0,476] sourceType="module"
 
 ```
 switch (node && node.type) {
-case "Property":
-case "MethodDefinition":
-prop = node.key;
-break;
-case "MemberExpression":
-prop = node.property;
-break;
+  case "Property":
+  case "MethodDefinition":
+  prop = node.key;
+  break;
+  case "MemberExpression":
+  prop = node.property;
+  break;
 }
 switch (foo) {
-case "bar":
-doThing();
+  case "bar":
+  doThing();
 }
 switch (foo) {
-case "bar":
-doThing();
-case "baz":
-doOtherThing();
+  case "bar":
+  doThing();
+  case "baz":
+  doOtherThing();
 }
 switch (foo) {
-case "bar":
-{
-doThing();
-}
-case "baz":
-{
-doThing();
-}
+  case "bar":
+  {
+    doThing();
+  }
+  case "baz":
+  {
+    doThing();
+  }
 }
 ```
 

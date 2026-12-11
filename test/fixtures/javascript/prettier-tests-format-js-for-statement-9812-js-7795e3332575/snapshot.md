@@ -103,7 +103,10 @@ Program[0,578] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (const p of [ "fullName", "organ", "position", "rank" ]) form.setValue(`${prefix}.data.${p}`, response[p]);
+for (const p of ["fullName", "organ", "position", "rank"]) form.setValue(
+  `${prefix}.data.${p}`,
+  response[p]
+);
 for (x of y) bar();
 for (x in y) bar();
 for (;;) bar();
@@ -114,7 +117,7 @@ for (x of y) bar();
 for (x in y) bar();
 for (;;) bar();
 for (a = 1; a === b || a === c; a++) {
-console.log();
+  console.log();
 }
 ```
 

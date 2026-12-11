@@ -116,33 +116,27 @@ Stylesheet[0,2079]
 
 ```
 a {
-padding: 10px 10px;
-transform: translate(10px);
-color: red !important;
+  padding: 10px 10px;
+  transform: translate(10px);
+  color: red !important;
 }@font-face {
-font-family: "Prettier";
-src: local("Prettier"), url("http://prettier.com/font.woff");
+  font-family: "Prettier";
+  src: local("Prettier"), url("http://prettier.com/font.woff");
 }.foo {
-color: blue;
-transform: translate(10px);
+  color: blue;
+  transform: translate(10px);
 }.foo {
-color: blue;
-transform: translate(10px);
+  color: blue;
+  transform: translate(10px);
 }.foo {
-color: blue;
-transform: translate(10px);
-}body {
-}body {
-}body {
-}body {
-}body {
-}.tab-bar {
-.tab {
-}
+  color: blue;
+  transform: translate(10px);
+}body {}body {}body {}body {}body {}.tab-bar {
+  .tab {}
 }.selector {
-position: absolute;
-display: inline-block;
-background: #000;
+  position: absolute;
+  display: inline-block;
+  background: #000;
 }
 ```
 

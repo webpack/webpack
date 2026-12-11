@@ -67,15 +67,15 @@ Program[0,278] sourceType="module"
 
 ```
 for (const foo of bar) {
-console.log(foo);
+  console.log(foo);
 }
 for (const foo in bar) {
-console.log(foo);
+  console.log(foo);
 }
 for (const foo of bar) {}
 for (const foo of bar) console.log(foo);
 for (const foo of []) {
-console.log(foo);
+  console.log(foo);
 }
 ```
 

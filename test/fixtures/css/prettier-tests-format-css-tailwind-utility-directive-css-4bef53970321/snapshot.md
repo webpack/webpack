@@ -188,31 +188,31 @@ Stylesheet[0,935]
 
 ```
 @utility tab-* {
-tab-size: --value(--tab-size-*);
+  tab-size: --value(--tab-size-*);
 }@utility tab-* {
-tab-size: --value(integer);
+  tab-size: --value(integer);
 }@utility tab-* {
-tab-size: --value([integer]);
-tab-size: --value(integer);
-tab-size: --value(--tab-size-*);
+  tab-size: --value([integer]);
+  tab-size: --value(integer);
+  tab-size: --value(--tab-size-*);
 }@utility opacity-* {
-opacity: --value([percentage]);
-opacity: calc(--value(integer) * 1%);
-opacity: --value(--opacity-*);
+  opacity: --value([percentage]);
+  opacity: calc(--value(integer) * 1%);
+  opacity: --value(--opacity-*);
 }@utility tab-* {
-tab-size: --value(--tab-size-*, integer, [integer]);
+  tab-size: --value(--tab-size-*, integer, [integer]);
 }@utility opacity-* {
-opacity: calc(--value(integer) * 1%);
-opacity: --value(--opacity-*, [percentage]);
+  opacity: calc(--value(integer) * 1%);
+  opacity: --value(--opacity-*, [percentage]);
 }@utility inset-* {
-inset: calc(--var(--spacing) * --value([percentage], [length]));
+  inset: calc(--var(--spacing) * --value([percentage], [length]));
 }@utility -inset-* {
-inset: calc(--var(--spacing) * --value([percentage], [length]) * -1);
+  inset: calc(--var(--spacing) * --value([percentage], [length]) * -1);
 }@utility text-* {
-font-size: --value(--font-size-*, [length]);
-line-height: --modifier(--line-height-*, [length], [*]);
+  font-size: --value(--font-size-*, [length]);
+  line-height: --modifier(--line-height-*, [length], [*]);
 }@utility aspect-* {
-aspect-ratio: --value(--aspect-ratio-*, ratio, [ratio]);
+  aspect-ratio: --value(--aspect-ratio-*, ratio, [ratio]);
 }
 ```
 

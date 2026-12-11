@@ -71,13 +71,13 @@ Stylesheet[110,341]
 
 ```
 :root {
---empty: ;
---JSON: [1, "2", {"three": {"a":1}}, [4]];
---javascript: function(rule) { console.log(rule) };
+  --empty: ;
+  --JSON: [1, "2", {"three": {"a":1}}, [4]];
+  --javascript: function(rule) { console.log(rule) };
 }@supports (--element(".minwidth", { "minWidth": 300 })) {
-[--self] {
-background: greenyellow;
-}
+  [--self] {
+    background: greenyellow;
+  }
 }
 ```
 

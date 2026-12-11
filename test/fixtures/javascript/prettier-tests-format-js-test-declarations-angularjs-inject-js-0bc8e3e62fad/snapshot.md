@@ -74,14 +74,24 @@ Program[0,744] sourceType="module"
 
 ```
 beforeEach(inject(($fooService, $barService) => {}));
-afterAll(inject(($fooService, $barService) => {
-console.log("Hello");
-}));
+afterAll(
+  inject(
+    ($fooService, $barService) => {
+      console.log("Hello");
+    }
+  )
+);
 it("should create the app", inject(($fooService, $barService) => {}));
-it("does something really long and complicated so I have to write a very long name for the test", inject(() => {}));
-it("does something really long and complicated so I have to write a very long name for the test", inject(($fooServiceLongName, $barServiceLongName) => {}));
+it(
+  "does something really long and complicated so I have to write a very long name for the test",
+  inject(() => {})
+);
+it(
+  "does something really long and complicated so I have to write a very long name for the test",
+  inject(($fooServiceLongName, $barServiceLongName) => {})
+);
 function x() {
-inject(() => {});
+  inject(() => {});
 }
 ```
 

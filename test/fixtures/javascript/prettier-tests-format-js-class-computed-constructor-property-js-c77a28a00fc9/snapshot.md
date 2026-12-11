@@ -24,10 +24,10 @@ Program[0,59] sourceType="module"
 
 ```
 class A {
-[constructor];
+  [constructor];
 }
 class B {
-["constructor"];
+  ["constructor"];
 }
 ```
 

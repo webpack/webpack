@@ -34,7 +34,7 @@ Stylesheet[0,87]
 
 ```
 .foo {
-margin: var(--n-gutterSize) 0 var(--gutterSize) var(--n-gutterSize);
+  margin: var(--n-gutterSize) 0 var(--gutterSize) var(--n-gutterSize);
 }
 ```
 

@@ -32,14 +32,14 @@ Program[0,235] sourceType="module"
 
 ```
 class WithoutSemicolon {
-a;
-#b;
-c;
+  a;
+  #b;
+  c;
 }
 class WithSemicolon {
-a;
-#b;
-c;
+  a;
+  #b;
+  c;
 }
 ```
 

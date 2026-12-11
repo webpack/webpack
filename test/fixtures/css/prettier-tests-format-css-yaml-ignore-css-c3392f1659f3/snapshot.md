@@ -27,6 +27,5 @@ Stylesheet[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
---- hello: world --- .foo {
-}
+--- hello: world --- .foo {}
 ```

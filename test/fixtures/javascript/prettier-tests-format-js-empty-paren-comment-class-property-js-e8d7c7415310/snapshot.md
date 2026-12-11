@@ -46,13 +46,13 @@ Program[0,210] sourceType="module"
 
 ```
 class Foo {
-f() {}
-f() {}
-f=() => {};
-static f() {}
-static f=() => {};
-static f=function() {};
-static f=function f() {};
+  f() {}
+  f() {}
+  f=() => {};
+  static f() {}
+  static f=() => {};
+  static f=function() {};
+  static f=function f() {};
 }
 ```
 

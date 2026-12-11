@@ -67,14 +67,26 @@ Program[0,739] sourceType="module"
 
 ```
 beforeEach(waitForAsync(() => {}));
-afterAll(waitForAsync(() => {
-console.log("Hello");
-}));
+afterAll(
+  waitForAsync(
+    () => {
+      console.log("Hello");
+    }
+  )
+);
 it("should create the app", waitForAsync(() => {}));
-it("does something really long and complicated so I have to write a very long name for the test", waitForAsync(() => {}));
-it("does something really long and complicated so I have to write a very long name for the test", waitForAsync(() => new SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS));
+it(
+  "does something really long and complicated so I have to write a very long name for the test",
+  waitForAsync(() => {})
+);
+it(
+  "does something really long and complicated so I have to write a very long name for the test",
+  waitForAsync(
+    () => new SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS
+  )
+);
 function x() {
-waitForAsync(() => {});
+  waitForAsync(() => {});
 }
 ```
 

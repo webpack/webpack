@@ -31,9 +31,10 @@ Program[0,192] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const fastifyLoggerOptions = async (fastify, {skip2xxHttpLogging = false}) => {
-const middleware = getMiddleware(skip2xxHttpLogging);
-};
+const fastifyLoggerOptions =
+  async (fastify, { skip2xxHttpLogging = false }) => {
+    const middleware = getMiddleware(skip2xxHttpLogging);
+  };
 ```
 
 ## prints {"mode":"minify"}: code

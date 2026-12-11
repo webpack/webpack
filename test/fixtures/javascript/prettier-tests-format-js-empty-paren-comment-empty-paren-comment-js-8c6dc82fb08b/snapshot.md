@@ -80,7 +80,7 @@ Program[0,356] sourceType="module"
 let f1 = () => {};
 (function() {})();
 function f2() {}
-const obj = {f() {}, f: () => {}, f: function() {}, f: function f() {}};
+const obj = { f() {}, f: () => {}, f: function() {}, f: function f() {} };
 f();
 f(a);
 f(a, b);

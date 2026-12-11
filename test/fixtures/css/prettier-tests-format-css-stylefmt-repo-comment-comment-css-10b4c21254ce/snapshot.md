@@ -43,16 +43,16 @@ Stylesheet[18,255]
 
 ```
 .class {
-padding: 10px;
+  padding: 10px;
 }.foo {
-color: red;
+  color: red;
 }@media only screen {
-.foo {
-display: none;
-}
-.bar {
-color: yellow;
-}
+  .foo {
+    display: none;
+  }
+  .bar {
+    color: yellow;
+  }
 }
 ```
 

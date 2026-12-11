@@ -53,8 +53,10 @@ Program[0,311] sourceType="module"
 fn = () => a = b;
 fn = () => a = b;
 fn = () => a = b;
-multilineCase = someParameter => someVeryLongIdentifierName = someVeryLongValueExpressionName;
-multilineCase = someParameter => someVeryLongIdentifierName = someVeryLongValueExpressionName;
+multilineCase =
+  someParameter => someVeryLongIdentifierName = someVeryLongValueExpressionName;
+multilineCase =
+  someParameter => someVeryLongIdentifierName = someVeryLongValueExpressionName;
 ```
 
 ## prints {"mode":"minify"}: code

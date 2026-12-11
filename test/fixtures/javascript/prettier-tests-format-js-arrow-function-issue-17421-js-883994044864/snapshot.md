@@ -122,12 +122,14 @@ a = id => id => id;
 a = id => id => id;
 a = id => {};
 a = id => {};
-a = id => {
-call();
-};
-a = id => {
-call();
-};
+a =
+  id => {
+    call();
+  };
+a =
+  id => {
+    call();
+  };
 a = () => id => id;
 a = () => id => id;
 a = id => id => id;

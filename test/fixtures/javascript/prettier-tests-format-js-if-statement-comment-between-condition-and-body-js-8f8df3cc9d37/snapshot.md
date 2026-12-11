@@ -74,28 +74,28 @@ Program[0,291] sourceType="module"
 
 ```
 if (1) {
-doThing(foo);
+  doThing(foo);
 }
 if (1) {} else {
-doThing(foo);
+  doThing(foo);
 }
 if (2) {
-doThing(foo);
+  doThing(foo);
 }
 if (2) {} else {
-doThing(foo);
+  doThing(foo);
 }
 if (3) {
-doThing(foo);
+  doThing(foo);
 }
 if (3) {} else {
-doThing(foo);
+  doThing(foo);
 }
 if (4) {
-doThing(foo);
+  doThing(foo);
 }
 if (4) {} else {
-doThing(foo);
+  doThing(foo);
 }
 ```
 

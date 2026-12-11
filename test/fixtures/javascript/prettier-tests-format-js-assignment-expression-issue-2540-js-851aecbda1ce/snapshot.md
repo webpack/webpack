@@ -30,7 +30,8 @@ Program[0,105] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-manifestCache[templateId] = readFileSync(`${MANIFESTS_PATH}/${templateId}.json`, {encoding: "utf-8"});
+manifestCache[templateId] =
+  readFileSync(`${MANIFESTS_PATH}/${templateId}.json`, { encoding: "utf-8" });
 ```
 
 ## prints {"mode":"minify"}: code

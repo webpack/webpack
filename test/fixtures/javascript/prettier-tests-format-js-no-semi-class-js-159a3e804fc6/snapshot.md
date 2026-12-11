@@ -242,80 +242,80 @@ Program[0,1377] sourceType="module"
 
 ```
 class C1 {
-get;
-x() {}
+  get;
+  x() {}
 }
 class C2 {
-get=() => {};
-x() {}
+  get=() => {};
+  x() {}
 }
 class C3 {
-set;
-x() {}
+  set;
+  x() {}
 }
 class C4 {
-set=() => {};
-x() {}
+  set=() => {};
+  x() {}
 }
 class A1 {
-a=0;
-[b]() {}
-c=0;
-* d() {}
-e=0;
-[f]=0;
-q() {}
-[h]() {}
-p() {}
-* i() {}
-a=1;
-get ["y"]() {}
-a=1;
-static ["y"]() {}
-a=1;
-set ["z"](z) {}
-a=1;
-async ["a"]() {}
-a=1;
-async* g() {}
-a=0;
-b=1;
+  a=0;
+  [b]() {}
+  c=0;
+  * d() {}
+  e=0;
+  [f]=0;
+  q() {}
+  [h]() {}
+  p() {}
+  * i() {}
+  a=1;
+  get ["y"]() {}
+  a=1;
+  static ["y"]() {}
+  a=1;
+  set ["z"](z) {}
+  a=1;
+  async ["a"]() {}
+  a=1;
+  async* g() {}
+  a=0;
+  b=1;
 }
 class A2 {
-a=0;
-[b]() {}
-c=0;
-* d() {}
-e=0;
-[f]=0;
-q() {}
-[h]() {}
-p() {}
-* i() {}
-a=1;
-get ["y"]() {}
-a=1;
-static ["y"]() {}
-a=1;
-set ["z"](z) {}
-a=1;
-async ["a"]() {}
-a=1;
-async* g() {}
-a=0;
-b=1;
+  a=0;
+  [b]() {}
+  c=0;
+  * d() {}
+  e=0;
+  [f]=0;
+  q() {}
+  [h]() {}
+  p() {}
+  * i() {}
+  a=1;
+  get ["y"]() {}
+  a=1;
+  static ["y"]() {}
+  a=1;
+  set ["z"](z) {}
+  a=1;
+  async ["a"]() {}
+  a=1;
+  async* g() {}
+  a=0;
+  b=1;
 }
 class G1 {
-x=1;
+  x=1;
 }
 class G2 {
-x() {}
+  x() {}
 }
 class G3 {
-* x() {}
+  * x() {}
 }
 class G4 {
-[x]=1;
+  [x]=1;
 }
 ```
 

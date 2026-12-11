@@ -41,8 +41,8 @@ Program[0,55] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = [ [ 1, 2 ], [ 1, 2 ] ];
-a = [ {a: a, b: b}, {a: a, b: b} ];
+a = [[1, 2], [1, 2]];
+a = [{ a: a, b: b }, { a: a, b: b }];
 ```
 
 ## prints {"mode":"minify"}: code

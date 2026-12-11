@@ -50,7 +50,7 @@ Program[0,130] sourceType="module"
 ```
 if (foo) for (i = 2; i > 0; i--) console.log(i); else bar();
 if (foo) do {
-console.log(i);
+  console.log(i);
 } while (i--); else bar();
 ```
 

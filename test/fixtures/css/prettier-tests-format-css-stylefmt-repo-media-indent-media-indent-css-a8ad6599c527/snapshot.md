@@ -26,9 +26,9 @@ Stylesheet[0,87]
 
 ```
 .foo {
-@media (max-width:1000px) {
-display: none;
-}
+  @media (max-width:1000px) {
+    display: none;
+  }
 }
 ```
 

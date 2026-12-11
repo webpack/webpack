@@ -236,20 +236,34 @@ Program[0,2327] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var inspect = 4 === util.inspect.length ? function(v, colors) {
-return util.inspect(v, void 0, void 0, colors);
-} : function(v, colors) {
-return util.inspect(v, {colors: colors});
-};
-var inspect = 4 === util.inspect.length ? function(v, colors) {
-return util.inspect(v, void 0, void 0, colors);
-} : function(v, colors) {
-return util.inspect(v, {colors: colors});
-};
-const extractTextPluginOptions = shouldUseRelativeAssetPaths ? {publicPath: Array(cssFilename.split("/").length).join("../")} : {};
-const extractTextPluginOptions2 = shouldUseRelativeAssetPaths ? {publicPath: Array(cssFilename.split("/").length).join("../")} : {};
-const extractTextPluginOptions3 = shouldUseRelativeAssetPaths ? {publicPath: Array(cssFilename.split("/").length).join("../")} : {};
-const {configureStore} = process.env.NODE_ENV === "production" ? require("./configureProdStore") : require("./configureDevStore");
+var inspect =
+  4 === util.inspect.length ? function(v, colors) {
+    return util.inspect(v, void 0, void 0, colors);
+  } : function(v, colors) {
+    return util.inspect(v, { colors: colors });
+  };
+var inspect =
+  4 === util.inspect.length ? function(v, colors) {
+    return util.inspect(v, void 0, void 0, colors);
+  } : function(v, colors) {
+    return util.inspect(v, { colors: colors });
+  };
+const extractTextPluginOptions =
+  shouldUseRelativeAssetPaths ? {
+    publicPath: Array(cssFilename.split("/").length).join("../")
+  } : {};
+const extractTextPluginOptions2 =
+  shouldUseRelativeAssetPaths ? {
+    publicPath: Array(cssFilename.split("/").length).join("../")
+  } : {};
+const extractTextPluginOptions3 =
+  shouldUseRelativeAssetPaths ? {
+    publicPath: Array(cssFilename.split("/").length).join("../")
+  } : {};
+const { configureStore } =
+  process.env.NODE_ENV === "production" ? require(
+    "./configureProdStore"
+  ) : require("./configureDevStore");
 test ? foo : bar;
 test ? foo : bar;
 test ? foo : test ? foo : bar;

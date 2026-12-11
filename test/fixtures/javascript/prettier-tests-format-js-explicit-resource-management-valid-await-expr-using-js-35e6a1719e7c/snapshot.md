@@ -43,8 +43,8 @@ Program[0,109] sourceType="module"
 
 ```
 async function f() {
-await using[x];
-await using.x + await using(x) ? await (using?.x) : await (using`x`);
+  await using[x];
+  await using.x + await using(x) ? await (using?.x) : await (using`x`);
 }
 ```
 

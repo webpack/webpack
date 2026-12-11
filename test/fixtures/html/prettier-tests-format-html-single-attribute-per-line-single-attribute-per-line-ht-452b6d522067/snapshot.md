@@ -63,19 +63,27 @@ warning[0,16]:expected-doctype-but-got-start-tag
   Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 </div>
 
-<div data-a="Lorem ipsum dolor sit amet" data-b="Lorem ipsum dolor sit amet" data-c="Lorem ipsum dolor sit amet">
+<div
+  data-a="Lorem ipsum dolor sit amet" data-b="Lorem ipsum dolor sit amet"
+  data-c="Lorem ipsum dolor sit amet"
+>
   Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 </div>
 
-<div data-long-attribute-a="1" data-long-attribute-b="2" data-long-attribute-c="3">
+<div
+  data-long-attribute-a="1" data-long-attribute-b="2" data-long-attribute-c="3"
+>
   Lorem ipsum dolor sit amet, consectetur adipiscing elit.
 </div>
 
-<img src="/images/foo.png" />
+<img src="/images/foo.png"/>
 
-<img src="/images/foo.png" alt="bar" />
+<img src="/images/foo.png" alt="bar"/>
 
-<img src="/images/foo.png" alt="Lorem ipsum dolor sit amet, consectetur adipiscing elit." />
+<img
+  src="/images/foo.png"
+  alt="Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+/>
 
 ```
 

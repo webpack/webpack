@@ -28,10 +28,10 @@ Program[0,92] sourceType="module"
 
 ```
 class A {
-constructor() {}
+  constructor() {}
 }
 class B {
-constructor() {}
+  constructor() {}
 }
 ```
 

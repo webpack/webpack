@@ -21,7 +21,7 @@ Program[0,109] sourceType="module"
 
 ```
 #!/usr/bin/env node
-foo = {1: bar};
+foo = { 1: bar };
 ```
 
 ## prints {"mode":"minify"}: code

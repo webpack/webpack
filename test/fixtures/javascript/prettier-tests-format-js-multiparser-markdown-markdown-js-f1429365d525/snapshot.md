@@ -23,7 +23,7 @@ Program[0,1703] sourceType="module"
 
 ```
 export default function ReadMe() {
-return md`
+  return md`
         ## Why Prettier?
         
         ### Building and enforcing a style guide

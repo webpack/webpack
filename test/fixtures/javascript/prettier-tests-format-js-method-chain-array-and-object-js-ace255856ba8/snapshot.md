@@ -45,8 +45,8 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-foo.a().b().c([ n, o ]);
-foo.a().b().c({n: n, o: o});
+foo.a().b().c([n, o]);
+foo.a().b().c({ n: n, o: o });
 ```
 
 ## prints {"mode":"minify"}: code

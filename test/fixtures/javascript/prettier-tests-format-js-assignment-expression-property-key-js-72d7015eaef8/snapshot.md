@@ -42,10 +42,10 @@ Program[0,127] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = {[this.resource = resource]: 1};
+a = { [this.resource = resource]: 1 };
 class A {
-[this.resource = resource]=1;
-[this.resource = resource]() {}
+  [this.resource = resource]=1;
+  [this.resource = resource]() {}
 }
 ```
 

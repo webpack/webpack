@@ -143,23 +143,22 @@ error[2087,2087]:eof-in-qualified-rule
 
 ```
 @import url("fineprint.css") print;@import url("bluish.css") projection, tv;@import 'custom.css';@import url("chrome://communicator/skin/");@import "common.css" screen, projection;@import "common.css" screen projection;@import url('landscape.css') screen and (orientation:landscape);@import (multiple) "foo.less";@import "one" two "three";#main {
-@import "example";
+  @import "example";
 }#main {
-@import "example";
+  @import "example";
 }#main {
-@import "example";
+  @import "example";
 }#main {
-@import "example";
+  @import "example";
 }#main {
-@import "example";
+  @import "example";
 }#main {
-@import "example";
+  @import "example";
 }#main {
-@import "example";
-}@import "test.less" {
-}@import "test.less" {
-a: b;
-c: d;
+  @import "example";
+}@import "test.less" {}@import "test.less" {
+  a: b;
+  c: d;
 }@import url('foo');
 ```
 

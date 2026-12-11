@@ -33,8 +33,8 @@ Program[0,149] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-foo = {width: width, height: height, ...margins};
-foo = [ width, height, ...margins ];
+foo = { width: width, height: height, ...margins };
+foo = [width, height, ...margins];
 ```
 
 ## prints {"mode":"minify"}: code

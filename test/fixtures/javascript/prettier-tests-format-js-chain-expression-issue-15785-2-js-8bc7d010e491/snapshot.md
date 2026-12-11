@@ -52,8 +52,14 @@ Program[0,256] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const theValue = Object.entries(someLongObjectName).filter(([listingId]) => someListToCompareToHere?.includes(listingId));
-const theValue2 = Object.entries(someLongObjectName).filter(([listingId]) => someListToCompareToHere.includes(listingId));
+const theValue =
+  Object.entries(someLongObjectName).filter(
+    ([listingId]) => someListToCompareToHere?.includes(listingId)
+  );
+const theValue2 =
+  Object.entries(someLongObjectName).filter(
+    ([listingId]) => someListToCompareToHere.includes(listingId)
+  );
 ```
 
 ## prints {"mode":"minify"}: code

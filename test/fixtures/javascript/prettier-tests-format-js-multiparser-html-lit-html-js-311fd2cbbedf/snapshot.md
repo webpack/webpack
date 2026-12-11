@@ -210,15 +210,15 @@ Program[0,1849] sourceType="module"
 ```
 import { LitElement, html } from "@polymer/lit-element";
 class MyElement extends LitElement {
-static get properties() {
-return {mood: {type: String}};
-}
-constructor() {
-super();
-this.mood = "happy";
-}
-render() {
-return html`
+  static get properties() {
+    return { mood: { type: String } };
+  }
+  constructor() {
+    super();
+    this.mood = "happy";
+  }
+  render() {
+    return html`
       <style
       
       
@@ -237,7 +237,7 @@ return html`
       
            >!
     `;
-}
+  }
 }
 customElements.define("my-element", MyElement);
 const someHtml1 = html`<div       > hello ${world} </div     >`;
@@ -251,7 +251,7 @@ html`
 `;
 html`<span>one</span><span>two</span><span>three</span>`;
 function HelloWorld() {
-return html`
+  return html`
     <h3>Bar List</h3>
     ${bars.map(bar => html`
        <p>${bar}</p>
@@ -259,8 +259,14 @@ return html`
   `;
 }
 const trickyParens = html`<script> f((${expr}) / 2); </script>`;
-const nestedFun = `${outerExpr(1)} <script>const tpl = html\`<div>\${innerExpr( 1 )} ${outerExpr(2)}</div>\`<\/script>`;
-const closingScriptTagShouldBeEscapedProperly = `\n  <script>\n    const html = /* HTML */ \`<script><\\/script>\`;\n  <\/script>\n`;
+const nestedFun =
+  `${outerExpr(
+    1
+  )} <script>const tpl = html\`<div>\${innerExpr( 1 )} ${outerExpr(
+    2
+  )}</div>\`<\/script>`;
+const closingScriptTagShouldBeEscapedProperly =
+  `\n  <script>\n    const html = /* HTML */ \`<script><\\/script>\`;\n  <\/script>\n`;
 const closingScriptTag2 = `<script>const  scriptTag='<\\/script>'; <\/script>`;
 html`
  <div style="

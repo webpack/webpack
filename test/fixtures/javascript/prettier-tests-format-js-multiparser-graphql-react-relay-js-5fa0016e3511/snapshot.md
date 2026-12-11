@@ -34,7 +34,7 @@ Program[0,403] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {graphql} = require("react-relay");
+const { graphql } = require("react-relay");
 graphql`
  mutation     MarkReadNotificationMutation(
     $input

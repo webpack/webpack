@@ -31,11 +31,14 @@ Program[0,225] sourceType="module"
 
 ```
 switch (error.code) {
-case ConfigurationEditingErrorCode.ERROR_INVALID_CONFIGURATION:
-{
-nls.localize("errorInvalidConfiguration", "Unable to write into settings. Correct errors/warnings in the file and try again.");
-}
-;
+  case ConfigurationEditingErrorCode.ERROR_INVALID_CONFIGURATION:
+  {
+    nls.localize(
+      "errorInvalidConfiguration",
+      "Unable to write into settings. Correct errors/warnings in the file and try again."
+    );
+  }
+  ;
 }
 ```
 

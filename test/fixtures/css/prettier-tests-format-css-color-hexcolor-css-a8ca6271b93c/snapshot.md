@@ -32,13 +32,13 @@ Stylesheet[0,163]
 
 ```
 .foo {
-color: #AAA;
--o-color: #fabcd3;
--webkit-color: #873;
--moz-color: #6bcdef;
--ms-color: #AAbbCC;
-color: #F09F;
-color: #FF0099FF;
+  color: #AAA;
+  -o-color: #fabcd3;
+  -webkit-color: #873;
+  -moz-color: #6bcdef;
+  -ms-color: #AAbbCC;
+  color: #F09F;
+  color: #FF0099FF;
 }
 ```
 

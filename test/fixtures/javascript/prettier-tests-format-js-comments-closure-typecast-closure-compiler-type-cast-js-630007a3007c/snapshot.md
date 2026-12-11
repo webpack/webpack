@@ -198,12 +198,12 @@ Program[0,1744] sourceType="module"
 
 ```
 let inlineComment = someReallyLongFunctionCall(withLots, ofArguments);
-let object = {key: someReallyLongFunctionCall(withLots, ofArguments)};
+let object = { key: someReallyLongFunctionCall(withLots, ofArguments) };
 let assignment = getValue();
 let value = this.members[0].functionCall();
 functionCall(1 + value, {});
 function returnValue() {
-return [ "hello", "you" ];
+  return ["hello", "you"];
 }
 var newArray = numberOrString.map(x => x);
 var newArray = numberOrString.map(x => x);
@@ -217,8 +217,8 @@ test(num + 1);
 test(arrOrString.length + 1);
 test(arrOrString.length + 1);
 const data = functionCall(arg1, arg2, arg3);
-const style = {width: width, height: height, ...margins};
-const style2 = {width: width};
+const style = { width: width, height: height, ...margins };
+const style2 = { width: width };
 ```
 
 ## prints {"mode":"minify"}: code

@@ -71,12 +71,12 @@ x;
 x;
 [].response = response;
 {
-let foo;
-[foo] = [ 1 ];
+  let foo;
+  [foo] = [1];
 }
 {
-let foo = 42;
-[foo] = [ 1 ];
+  let foo = 42;
+  [foo] = [1];
 }
 ```
 

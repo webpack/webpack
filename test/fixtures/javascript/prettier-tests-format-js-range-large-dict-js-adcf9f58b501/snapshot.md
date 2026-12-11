@@ -33,7 +33,13 @@ Program[0,163] sourceType="module"
 
 ```
 function ugly() {
-const dictWithSeveralEntries = {key: "value", anotherKey: "another value", firstNumber: 1, secondNumber: 2};
+  const dictWithSeveralEntries =
+    {
+      key: "value",
+      anotherKey: "another value",
+      firstNumber: 1,
+      secondNumber: 2
+    };
 }
 ```
 

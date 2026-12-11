@@ -179,9 +179,9 @@ a = c;
 a = c;
 a = c;
 a = c;
-({a} = c);
-({a} = c);
-({a} = c);
+({ a } = c);
+({ a } = c);
+({ a } = c);
 foo();
 foo();
 foo();
@@ -193,9 +193,9 @@ x = y = a = c;
 obj.p = a = c;
 assigned = a = c;
 function f() {
-return a, b, c;
-return a, b, c;
-return a = c;
+  return a, b, c;
+  return a, b, c;
+  return a = c;
 }
 ```
 

@@ -24,7 +24,7 @@ Stylesheet[0,41]
 
 ```
 .class {
-border: 1px solid $color;
+  border: 1px solid $color;
 }
 ```
 

@@ -25,6 +25,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-.e:extend(.f, .g) {
-}
+.e:extend(.f, .g) {}
 ```

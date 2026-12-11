@@ -22,7 +22,7 @@ Stylesheet[94,122]
 /*!
  * Second glued comment start with ! and followed with CSS Rule
  */.foo {
-display: block;
+  display: block;
 }
 ```
 

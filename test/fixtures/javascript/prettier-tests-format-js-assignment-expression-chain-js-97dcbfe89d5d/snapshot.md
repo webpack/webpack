@@ -85,9 +85,27 @@ Program[0,834] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let bifornCringerMoshedPerplexSawder = askTrovenaBeenaDependsRowans = glimseGlyphsHazardNoopsTieTie = averredBathersBoxroomBuggyNurl = anodyneCondosMalateOverateRetinol = annularCooeedSplicesWalksWayWay = kochabCooieGameOnOboleUnweave;
-bifornCringerMoshedPerplexSawder = askTrovenaBeenaDependsRowans = glimseGlyphsHazardNoopsTieTie = x = averredBathersBoxroomBuggyNurl = anodyneCondosMal(sdsadsa, dasdas, asd(() => sdf)).ateOverateRetinol = annularCooeedSplicesWalksWayWay = kochabCooieGameOnOboleUnweave;
-bifornCringerMoshedPerplexSawder = askTrovenaBeenaDependsRowans = glimseGlyphsHazardNoopsTieTie = x = averredBathersBoxroomBuggyNurl = anodyneCondosMal(sdsadsa, dasdas, asd(() => sdf)).ateOverateRetinol = annularCooeedSplicesWalksWayWay = kochabCooieGameOnOboleUnweave + kochabCooieGameOnOboleUnweave;
+let bifornCringerMoshedPerplexSawder =
+  askTrovenaBeenaDependsRowans =
+    glimseGlyphsHazardNoopsTieTie =
+      averredBathersBoxroomBuggyNurl =
+        anodyneCondosMalateOverateRetinol =
+          annularCooeedSplicesWalksWayWay = kochabCooieGameOnOboleUnweave;
+bifornCringerMoshedPerplexSawder =
+  askTrovenaBeenaDependsRowans =
+    glimseGlyphsHazardNoopsTieTie =
+      x =
+        averredBathersBoxroomBuggyNurl =
+          anodyneCondosMal(sdsadsa, dasdas, asd(() => sdf)).ateOverateRetinol =
+            annularCooeedSplicesWalksWayWay = kochabCooieGameOnOboleUnweave;
+bifornCringerMoshedPerplexSawder =
+  askTrovenaBeenaDependsRowans =
+    glimseGlyphsHazardNoopsTieTie =
+      x =
+        averredBathersBoxroomBuggyNurl =
+          anodyneCondosMal(sdsadsa, dasdas, asd(() => sdf)).ateOverateRetinol =
+            annularCooeedSplicesWalksWayWay =
+              kochabCooieGameOnOboleUnweave + kochabCooieGameOnOboleUnweave;
 a = b = c;
 ```
 

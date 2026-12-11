@@ -32,12 +32,12 @@ Program[0,99] sourceType="module"
 
 ```
 async function* a() {
-yield* b();
+  yield* b();
 }
 class X {
-async* b() {
-yield* a();
-}
+  async* b() {
+    yield* a();
+  }
 }
 ```
 
