@@ -118,11 +118,11 @@ var log=[];var n=3;function tick(){log.push(n)}for(;!((tick(),n)&&n-- >1);)log.p
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[],n=3;function tick(){log.push(n)}for(;tick(),!(n&&n-- >1);)log.push("never");for(n=3;tick(),n&&n-- >1;)log.push("body");for(var a="FAIL",b;a="PASS",--b&&"PASS"==b;);console.log(log.join(),a,b);
+var log=[],n=3;function tick(){log.push(n)}for(;tick(),!(n&&n-- >1);)log.push("never");for(n=3;tick(),n&&n-- >1;)log.push("body");for(var a="FAIL",b;a="PASS",--b&&b=="PASS";);console.log(log.join(),a,b);
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[],n=3;function tick(){log.push(n)}for(;tick(),!(n&&n-- >1);)log.push(`never`);for(n=3;tick(),n&&n-- >1;)log.push(`body`);for(var a=`FAIL`,b;(a=`PASS`,--b)&&`PASS`==b;);console.log(log.join(),a,b);
+var log=[],n=3;function tick(){log.push(n)}for(;tick(),!(n&&n-- >1);)log.push(`never`);for(n=3;tick(),n&&n-- >1;)log.push(`body`);for(var a=`FAIL`,b;(a=`PASS`,--b)&&b==`PASS`;);console.log(log.join(),a,b);
 ```

@@ -160,11 +160,11 @@ var seen=[];function empty(){}function note(value){seen.push(value);return value
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var seen=[];function empty(){}console.log("declared",void 0),console.log("matched",void 0),3===empty((seen.push("runs"),"runs"))?console.log("not reached"):console.log("third"),console.log(seen.join());
+var seen=[];function empty(){}console.log("declared",void 0),console.log("matched",void 0),empty((seen.push("runs"),"runs"))===3?console.log("not reached"):console.log("third"),console.log(seen.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var seen=[],x,y;function empty(){}function note(value){return seen.push(value),value}switch(1){case empty():case empty():}console.log("declared",x);console.log("matched",y),3===empty(note("runs"))?console.log("not reached"):console.log("third"),console.log(seen.join());
+var seen=[],x,y;function empty(){}function note(value){return seen.push(value),value}switch(1){case empty():case empty():}console.log("declared",x);console.log("matched",y),empty(note("runs"))===3?console.log("not reached"):console.log("third"),console.log(seen.join());
 ```

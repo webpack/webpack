@@ -112,11 +112,11 @@ var x=1n;console.log(1n==1,1n===1,1n<2,"1"==1n,2n>1n,1n==void 0);console.log(1n!
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var x=1n;console.log(!0,!1,!0,!0,!0,!1),console.log(!0,!0,!1,!1,!0,!1),console.log(x===1n,1n!=x,(x=2n)===2n,x),console.log("PASS");
+var x=1n;console.log(!0,!1,!0,!0,!0,!1),console.log(!0,!0,!1,!1,!0,!1),console.log(x===1n,x!=1n,(x=2n)===2n,x),console.log("PASS");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var x=1n;console.log(!0,!1,!0,!0,!0,!1),console.log(!0,!0,!1,!1,!0,!1),console.log(x===1n,1n!=x,(x=2n)===2n,x),console.log("PASS");
+var x=1n;console.log(!0,!1,!0,!0,!0,!1),console.log(!0,!0,!1,!1,!0,!1),console.log(x===1n,x!=1n,(x=2n)===2n,x),console.log("PASS");
 ```

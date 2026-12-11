@@ -9,7 +9,7 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": "function n(n){return\"bar\"===n?\"PASS\":\"FAIL\"}console.log(n(\"b",
+		"contains": "function n(n){return n===\"bar\"?\"PASS\":\"FAIL\"}console.log(n(\"b",
 		"presets": [
 			"default"
 		],
