@@ -27,6 +27,7 @@ const {
 	CLOSURE,
 	ERRORS_FILE,
 	MATCH,
+	MATH_CONSTANTS,
 	MODULE_EXPORT,
 	checkSubset,
 	emptyFacts,
@@ -236,6 +237,32 @@ const MAPS_PREFIX = "ironclad.maps.";
 const REGEXPS_FILE = path.join(__dirname, "regexps.js");
 const REGEXPS_PREFIX = "ironclad.regexps.";
 
+// Numbers as text, compiled into each program that writes or reads one.
+const NUMERALS_FILE = path.join(__dirname, "numerals.js");
+const NUMERALS_PREFIX = "ironclad.numerals.";
+
+// The number types `toString()` writes: every one.
+const TEXT_NUMBERS = new Set([
+	"i8",
+	"i16",
+	"i32",
+	"i64",
+	"u8",
+	"u16",
+	"u32",
+	"u64",
+	"f32",
+	"f64"
+]);
+
+// `Number`'s tests of a number, each giving a `bool`.
+const NUMBER_TESTS = new Set([
+	"isFinite",
+	"isInteger",
+	"isNaN",
+	"isSafeInteger"
+]);
+
 // What `exec` and `match` give, compiled into each program that reads a match.
 const MATCHES_FILE = path.join(__dirname, "matches.js");
 const MATCHES_PREFIX = "ironclad.matches.";
@@ -248,7 +275,8 @@ const RUNTIME_FILES = new Map([
 	[ARRAYS_FILE, ARRAYS_PREFIX],
 	[MAPS_FILE, MAPS_PREFIX],
 	[REGEXPS_FILE, REGEXPS_PREFIX],
-	[MATCHES_FILE, MATCHES_PREFIX]
+	[MATCHES_FILE, MATCHES_PREFIX],
+	[NUMERALS_FILE, NUMERALS_PREFIX]
 ]);
 
 // The helpers a typed array compiles to: allocating one, and an element's address.
@@ -540,6 +568,32 @@ const wasmType = (type, binaryen) => {
 
 // The table of functions passed as values.
 const TABLE = "ironclad.table";
+
+// What `Math` computes that WebAssembly has no instruction for, imported from the host's.
+const HOST_MATH = new Set([
+	"acos",
+	"acosh",
+	"asin",
+	"asinh",
+	"atan",
+	"atan2",
+	"atanh",
+	"cbrt",
+	"cos",
+	"cosh",
+	"exp",
+	"expm1",
+	"hypot",
+	"log",
+	"log10",
+	"log1p",
+	"log2",
+	"pow",
+	"sin",
+	"sinh",
+	"tan",
+	"tanh"
+]);
 
 // What `throw` throws: a pointer to an instance of `Error` or a class extending it.
 const ERROR_TAG = "ironclad.error";
@@ -1009,6 +1063,11 @@ const compile = async (
 		const trampolines = new Set();
 		// Whether any function calls through the table, which then exists even when empty.
 		let callsTable = false;
+		// Each import of the host's `Math`, by its name and arity.
+		/** @type {Set<string>} */
+		const hostMath = new Set();
+		// Whether a program writes or reads numbers as text, so `numerals.js` is compiled in.
+		let usesNumerals = false;
 		// Whether an error may leave a function, so the tag and the error's readers exist.
 		let usesErrors = false;
 		// Whether any file of the program throws: else no function unwinds.
@@ -1196,6 +1255,15 @@ const compile = async (
 				site.name(site.field(0, Field.callee, node)) === "require"
 			) {
 				return;
+			}
+			// `String(flag)` gives one of these.
+			if (
+				site.type(node) === NodeType.CallExpression &&
+				site.type(site.field(0, Field.callee, node)) === NodeType.Identifier &&
+				site.name(site.field(0, Field.callee, node)) === "String"
+			) {
+				literalAddress("true");
+				literalAddress("false");
 			}
 			const count = site.childCount(node);
 			for (let i = 0; i < count; i++) {
@@ -2340,11 +2408,13 @@ const compile = async (
 				const parameterCount = startup ? 0 : site.fieldCount(Field.params, fn);
 				for (let i = 0; i < parameterCount; i++) {
 					const written = site.field(i, Field.params, fn);
-					// A default is the host's to give, at the boundary.
+					// A default is the host's to give, at the boundary; a rest parameter owns its array.
 					const parameter =
 						site.type(written) === NodeType.AssignmentPattern
 							? site.field(0, Field.left, written)
-							: written;
+							: site.type(written) === NodeType.RestElement
+								? site.field(0, Field.argument, written)
+								: written;
 					const type = signature.parameters[i];
 					if (site.type(parameter) !== NodeType.Identifier || type === null) {
 						throw new Refusal(
@@ -2701,6 +2771,19 @@ const compile = async (
 							return { expression: constant(type, value), type };
 						}
 						case NodeType.Identifier: {
+							// The global `NaN` and `Infinity`, which no local hides.
+							const named = site.name(node);
+							if (
+								(named === "NaN" || named === "Infinity") &&
+								!lookupLocal(named)
+							) {
+								return {
+									expression: module.f64.const(
+										named === "NaN" ? Number.NaN : Infinity
+									),
+									type: "f64"
+								};
+							}
 							const binding = lookup(site.name(node), node);
 							if (
 								binding.closure !== undefined ||
@@ -3436,6 +3519,20 @@ const compile = async (
 				 * @returns {Lowered} its code and type
 				 */
 				const lowerMember = (node) => {
+					const owner = site.field(0, Field.object, node);
+					if (
+						site.type(owner) === NodeType.Identifier &&
+						site.name(owner) === "Math" &&
+						!lookupLocal("Math") &&
+						!site.flag(Flag.computed, node)
+					) {
+						const value = MATH_CONSTANTS.get(
+							site.name(site.field(0, Field.property, node))
+						);
+						if (value !== undefined) {
+							return { expression: module.f64.const(value), type: "f64" };
+						}
+					}
 					const getter = accessorOf(node, "get");
 					if (getter !== null) return callAccessor(node, getter, []);
 					const object = site.field(0, Field.object, node);
@@ -3927,6 +4024,16 @@ const compile = async (
 							return {
 								expression: module.i32.store(0, 4, arg(0), arg(1)),
 								type: "void"
+							};
+						case "f64FromBits":
+							return {
+								expression: module.f64.reinterpret(valueAs(args[0], "i64")),
+								type: "f64"
+							};
+						case "f64Bits":
+							return {
+								expression: module.i64.reinterpret(valueAs(args[0], "f64")),
+								type: "i64"
 							};
 						case "find8":
 						case "find16":
@@ -4438,6 +4545,43 @@ const compile = async (
 								return { expression: operand.emit(operand.type), type: "i64" };
 							}
 						}
+						if (name === "String" && count === 1) {
+							return stringOf(args[0], node);
+						}
+						if (name === "parseInt" && (count === 1 || count === 2)) {
+							usesNumerals = true;
+							return {
+								expression: module.call(
+									`${NUMERALS_PREFIX}parseInteger`,
+									[
+										valueAs(args[0], "string"),
+										count === 2 ? valueAs(args[1], "i32") : module.i32.const(0)
+									],
+									binaryen.f64
+								),
+								type: "f64"
+							};
+						}
+						if ((name === "isNaN" || name === "isFinite") && count === 1) {
+							return numberTest(name, args[0]);
+						}
+						// Text read as a number, exactly as JavaScript reads it.
+						if (
+							(name === "parseFloat" && count === 1) ||
+							(name === "Number" && count === 1 && typeAt(args[0]) === "string")
+						) {
+							usesNumerals = true;
+							return {
+								expression: module.call(
+									`${NUMERALS_PREFIX}${
+										name === "Number" ? "stringToNumber" : "parseDecimal"
+									}`,
+									[valueAs(args[0], "string")],
+									binaryen.f64
+								),
+								type: "f64"
+							};
+						}
 						if (name === "Number" && count === 1) {
 							const type = typeAt(args[0]);
 							if (type === "i64" || type === "u64") {
@@ -4807,6 +4951,40 @@ const compile = async (
 									fresh: returnType === "string"
 								};
 					}
+					if (owner === "Number" && count === 1 && NUMBER_TESTS.has(property)) {
+						return numberTest(property, args[0]);
+					}
+					if (
+						(property === "toFixed" || property === "toPrecision") &&
+						count === 1 &&
+						receiver !== undefined &&
+						receiver !== null &&
+						(SMALL_INTEGER_BITS.has(receiver) ||
+							receiver === "f32" ||
+							receiver === "f64")
+					) {
+						usesNumerals = true;
+						return {
+							expression: module.call(
+								`${NUMERALS_PREFIX}${
+									property === "toFixed" ? "stringFixed" : "stringPrecision"
+								}`,
+								[valueAs(object, "f64"), valueAs(args[0], "i32")],
+								binaryen.i32
+							),
+							type: "string",
+							fresh: true
+						};
+					}
+					if (
+						property === "toString" &&
+						count === 0 &&
+						receiver !== undefined &&
+						receiver !== null &&
+						TEXT_NUMBERS.has(receiver)
+					) {
+						return stringOf(object, node);
+					}
 					if (owner === "Math") {
 						if (property === "imul" && count === 2) {
 							return {
@@ -4838,6 +5016,85 @@ const compile = async (
 								trunc: module.f64.trunc
 							};
 							return { expression: unary[property](value), type: "f64" };
+						}
+						if (property === "clz32" && count === 1) {
+							return {
+								expression: module.i32.clz(toInt32(operandOf(args[0]), node)),
+								type: "i32"
+							};
+						}
+						if ((property === "round" || property === "sign") && count === 1) {
+							const value = addLocal(binaryen.f64);
+							const get = () => module.local.get(value, binaryen.f64);
+							const half = module.f64.const(0.5);
+							// `round`: the ceiling, less one where it is more than half above, as V8 rounds.
+							const rounded = addLocal(binaryen.f64);
+							return {
+								expression: module.block(
+									null,
+									property === "round"
+										? [
+												module.local.set(value, valueAs(args[0], "f64")),
+												module.local.set(rounded, module.f64.ceil(get())),
+												module.if(
+													module.f64.gt(
+														module.f64.sub(
+															module.local.get(rounded, binaryen.f64),
+															half
+														),
+														get()
+													),
+													module.local.set(
+														rounded,
+														module.f64.sub(
+															module.local.get(rounded, binaryen.f64),
+															module.f64.const(1)
+														)
+													)
+												),
+												module.local.get(rounded, binaryen.f64)
+											]
+										: [
+												// `sign`: `1` or `-1`, or the value itself for a zero or `NaN`.
+												module.local.set(value, valueAs(args[0], "f64")),
+												module.select(
+													module.f64.gt(get(), module.f64.const(0)),
+													module.f64.const(1),
+													module.select(
+														module.f64.lt(get(), module.f64.const(0)),
+														module.f64.const(-1),
+														get()
+													)
+												)
+											],
+									binaryen.f64
+								),
+								type: "f64"
+							};
+						}
+						// What WebAssembly has no instruction for, the host's `Math` computes.
+						if (HOST_MATH.has(property) && count > 0) {
+							const name = `ironclad.math.${property}/${count}`;
+							if (!hostMath.has(name)) {
+								hostMath.add(name);
+								module.addFunctionImport(
+									name,
+									"ironclad.math",
+									property,
+									binaryen.createType(
+										Array.from({ length: count }, () => binaryen.f64)
+									),
+									binaryen.f64
+								);
+							}
+							return {
+								expression: module.call(
+									name,
+									args.map((arg) => valueAs(arg, "f64")),
+									binaryen.f64
+								),
+								type: "f64"
+							};
 						}
 						if ((property === "min" || property === "max") && count > 1) {
 							const type = typeAt(node);
@@ -5502,6 +5759,10 @@ const compile = async (
 				const argumentsOf = (args, called, lent) =>
 					called.parameters.map((written, i) => {
 						const type = /** @type {string} */ (written);
+						// A rest parameter gets a new array of what is passed from there on.
+						if (called.rest === true && i === called.parameters.length - 1) {
+							return restArray(args.slice(i), type);
+						}
 						// An optional parameter left out is `undefined`, which a pointer holds as `0`.
 						if (i >= args.length) return module.i32.const(0);
 						const arg = args[i];
@@ -5515,12 +5776,42 @@ const compile = async (
 					});
 
 				/**
+				 * @param {number[]} items what a call passes to a rest parameter
+				 * @param {string} type the parameter's array type
+				 * @returns {ExpressionRef} a new array of them, which moves in
+				 */
+				const restArray = (items, type) => {
+					usesLists = true;
+					const element = /** @type {string} */ (listElement(type));
+					const array = addLocal(binaryen.i32);
+					return module.block(
+						null,
+						[
+							module.local.set(
+								array,
+								module.call(
+									`${ARRAYS_PREFIX}arrayNew`,
+									[module.i32.const(slotOf(element))],
+									binaryen.i32
+								)
+							),
+							...items.map((item) =>
+								pushItem(module.local.get(array, binaryen.i32), item, element)
+							),
+							module.local.get(array, binaryen.i32)
+						],
+						binaryen.i32
+					);
+				};
+
+				/**
 				 * @param {number} count how many arguments a call passes
 				 * @param {Signature} called what it calls
 				 * @returns {boolean} whether that is all it takes, or all but optional parameters a pointer can leave `undefined`
 				 */
 				const passes = (count, called) => {
 					const { parameters } = called;
+					if (called.rest === true) return count >= called.required;
 					return (
 						count <= parameters.length &&
 						count >= called.required &&
@@ -7380,6 +7671,105 @@ const compile = async (
 				};
 
 				/**
+				 * `String(value)` or `value.toString()`: a string as it is, a boolean's
+				 * name, a number's decimal text.
+				 * @param {number} value what is written
+				 * @param {number} node the call
+				 * @returns {Lowered} the string
+				 */
+				const stringOf = (value, node) => {
+					const type = typeAt(value);
+					if (type === "string") {
+						return { expression: valueAs(value, "string"), type };
+					}
+					if (type === "bool") {
+						return {
+							expression: module.select(
+								valueAs(value, "bool"),
+								module.i32.const(literalAddress("true")),
+								module.i32.const(literalAddress("false"))
+							),
+							type: "string"
+						};
+					}
+					usesNumerals = true;
+					if (type === "f64" || type === "f32") {
+						return {
+							expression: module.call(
+								`${NUMERALS_PREFIX}stringFromNumber`,
+								[valueAs(value, "f64")],
+								binaryen.i32
+							),
+							type: "string",
+							fresh: true
+						};
+					}
+					if (type === "u64") {
+						throw new Refusal(
+							"`String` of a `u64` is not supported yet",
+							site.start(node)
+						);
+					}
+					const integer = valueAs(value, type);
+					return {
+						expression: module.call(
+							`${NUMERALS_PREFIX}stringFromInteger`,
+							[
+								type === "i64"
+									? integer
+									: UNSIGNED.has(type)
+										? module.i64.extend_u(integer)
+										: module.i64.extend_s(integer)
+							],
+							binaryen.i32
+						),
+						type: "string",
+						fresh: true
+					};
+				};
+
+				/**
+				 * `isNaN`, `isFinite` and `Number`'s tests of a number.
+				 * @param {string} test which
+				 * @param {number} argument the number
+				 * @returns {Lowered} the answer
+				 */
+				const numberTest = (test, argument) => {
+					const value = addLocal(binaryen.f64);
+					const get = () => module.local.get(value, binaryen.f64);
+					// `x - x` is `0` for a finite `x`, `NaN` for an infinite one or `NaN`.
+					const finite = () =>
+						module.f64.eq(module.f64.sub(get(), get()), module.f64.const(0));
+					const integral = () =>
+						module.i32.and(
+							finite(),
+							module.f64.eq(module.f64.trunc(get()), get())
+						);
+					const answer =
+						test === "isNaN"
+							? module.f64.ne(get(), get())
+							: test === "isFinite"
+								? finite()
+								: test === "isInteger"
+									? integral()
+									: module.i32.and(
+											integral(),
+											module.f64.le(
+												module.f64.abs(get()),
+												module.f64.const(9007199254740991)
+											)
+										);
+					return {
+						expression: module.block(
+							null,
+							[module.local.set(value, valueAs(argument, "f64")), answer],
+							binaryen.i32
+						),
+						type: "bool"
+					};
+				};
+
+				/**
 				 * Returns a value, or nothing: a returned owned local moves out, and is not released.
 				 * @param {number} argument what is returned, `0` for nothing
 				 */
@@ -8262,6 +8652,16 @@ const compile = async (
 				share(/** @type {string} */ (type));
 			}
 		}
+		if (usesNumerals) {
+			lowerFile(
+				fs.readFileSync(NUMERALS_FILE, "utf8"),
+				"numerals.js",
+				NUMERALS_FILE,
+				NUMERALS_PREFIX,
+				true
+			);
+			usesStrings = true;
+		}
 		if (usesMatches) {
 			lowerFile(
 				fs.readFileSync(MATCHES_FILE, "utf8"),
@@ -8776,7 +9176,7 @@ const instantiate = (compiled) => {
 	};
 	const instance = new WebAssembly.Instance(
 		new WebAssembly.Module(compiled.binary),
-		{ "ironclad.host": host }
+		{ "ironclad.host": host, "ironclad.math": hostMathImports() }
 	);
 	raw = instance.exports;
 	const tag = /** @type {WebAssembly.Tag | undefined} */ (
@@ -8883,6 +9283,20 @@ const instantiate = (compiled) => {
 		functions["ironclad.liveBlocks"] = /** @type {() => number} */ (live);
 	}
 	return functions;
+};
+
+/**
+ * @returns {WebAssembly.ModuleImports} what a module imports from the host's `Math`
+ */
+const hostMathImports = () => {
+	/** @type {WebAssembly.ModuleImports} */
+	const imports = {};
+	for (const name of HOST_MATH) {
+		imports[name] = /** @type {(...values: number[]) => number} */ (
+			Math[/** @type {keyof Math} */ (name)]
+		);
+	}
+	return imports;
 };
 
 /**
