@@ -351,10 +351,27 @@ const numberType = (type, filename, depth = 0) => {
 	return target === null ? null : numberType(imported.name, target, depth + 1);
 };
 
+/**
+ * @param {string} name a type name
+ * @param {string} filename the file it is written in
+ * @returns {string | null} the object type it names, `{ a: T, b?: U }`: a `@typedef` of one, or of `{object}` with `@property` tags
+ */
+const recordType = (name, filename) => {
+	const declared = lookup(name, filename);
+	if (declared === null) return null;
+	if (/^\{[^]*\}$/.test(declared.type)) return declared.type;
+	const found = lookupProperties(name, filename);
+	if (found === null || declared.type !== "object") return null;
+	return `{ ${[...found.properties]
+		.map(([key, { type, optional }]) => `${key}${optional ? "?" : ""}: ${type}`)
+		.join(", ")} }`;
+};
+
 module.exports = {
 	allowsUndefined,
 	literalUnion,
 	members,
 	numberType,
+	recordType,
 	tagType
 };
