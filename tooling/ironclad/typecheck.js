@@ -447,12 +447,13 @@ const typeArguments = (inner) => {
 	let from = 0;
 	for (let i = 0; i < inner.length; i++) {
 		const character = inner[i];
-		if (character === "<" || character === "[" || character === "(") {
+		if ("<[({".includes(character)) {
 			depth++;
 		} else if (
 			(character === ">" && inner[i - 1] !== "=") ||
 			character === "]" ||
-			character === ")"
+			character === ")" ||
+			character === "}"
 		) {
 			depth--;
 		} else if (character === "," && depth === 0) {
@@ -1640,10 +1641,101 @@ const checkNumbers = (code, filename, facts) => {
 						docBefore(code, comments, site.start()),
 						null
 					);
+				},
+				// `modes.initial = (t) => {…}`: a function of a namespace, `modes.initial`.
+				[NodeType.ExpressionStatement]: (site) => {
+					const found = namespacedFunction(site, site.node);
+					if (found === null) return;
+					const written = docBefore(code, comments, site.start());
+					visit(
+						site,
+						found.fn,
+						found.name,
+						written === "" ? `/** @type {${found.type}} */` : written,
+						null
+					);
 				}
 			})
 			.process(code, { sourceType: "script" });
 	};
+
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} statement a statement
+	 * @returns {{ name: string, fn: number, type: string } | null} the function it adds to a module-level namespace, a `Record<string, F>`, with its name and `F`
+	 */
+	const namespacedFunction = (site, statement) => {
+		if (
+			site.type(statement) !== NodeType.ExpressionStatement ||
+			site.type(/** @type {number} */ (site.parent)) !== NodeType.Program
+		) {
+			return null;
+		}
+		const assignment = site.field(0, Field.expression, statement);
+		if (site.type(assignment) !== NodeType.AssignmentExpression) return null;
+		const left = site.field(0, Field.left, assignment);
+		const fn = site.field(0, Field.right, assignment);
+		if (
+			site.type(left) !== NodeType.MemberExpression ||
+			site.flag(Flag.computed, left) ||
+			site.type(site.field(0, Field.object, left)) !== NodeType.Identifier ||
+			!isFunctionNodeAt(site, fn)
+		) {
+			return null;
+		}
+		const owner = site.name(site.field(0, Field.object, left));
+		const type = namespaceTypes.get(owner);
+		return type === undefined
+			? null
+			: {
+					name: `${owner}.${site.name(site.field(0, Field.property, left))}`,
+					fn,
+					type
+				};
+	};
+
+	/**
+	 * @returns {Map<string, string>} each module-level `Record<string, F>` written `{}`, by name: its `F`
+	 */
+	const readNamespaces = () => {
+		/** @type {Map<string, string>} */
+		const found = new Map();
+		new JavascriptSourceProcessor()
+			.use({
+				[NodeType.Program]: (site) => {
+					const count = site.fieldCount(Field.body, site.node);
+					for (let i = 0; i < count; i++) {
+						const statement = site.field(i, Field.body, site.node);
+						if (site.type(statement) !== NodeType.VariableDeclaration) continue;
+						const declarator = site.field(0, Field.declarations, statement);
+						const id = site.field(0, Field.id, declarator);
+						const init = site.field(0, Field.init, declarator);
+						const written = types.tagType(
+							docBefore(code, comments, site.start(statement)),
+							"type"
+						);
+						const value =
+							written === null
+								? null
+								: /^Record<string,\s*([^]+)>$/.exec(written.trim());
+						if (
+							value !== null &&
+							site.type(id) === NodeType.Identifier &&
+							init !== 0 &&
+							site.type(init) === NodeType.ObjectExpression &&
+							site.fieldCount(Field.properties, init) === 0 &&
+							functionType(value[1]) !== null
+						) {
+							found.set(site.name(id), value[1]);
+						}
+					}
+				}
+			})
+			.process(code, { sourceType: "script" });
+		return found;
+	};
+	// Read before any walk: a walk's visitors start none of their own.
+	const namespaceTypes = readNamespaces();
 
 	/**
 	 * Reads a class's fields from its constructor's `this.field = value`, in
@@ -2490,6 +2582,12 @@ const checkNumbers = (code, filename, facts) => {
 			const property = site.name(site.field(0, Field.property, callee));
 			const owner =
 				site.type(object) === NodeType.Identifier ? site.name(object) : "";
+			// A namespace's function, `modes.initial(t)`.
+			const namespaced = signatures.get(`${owner}.${property}`);
+			if (namespaced !== undefined && namespaceTypes.has(owner)) {
+				storeArguments(node, args, namespaced);
+				return of(namespaced.returns);
+			}
 			// `Object.keys(table)`: a dictionary's keys, in the order they were set.
 			if (owner === "Object" && property === "keys" && args.length === 1) {
 				const keys = mapTypes(args[0].type);
