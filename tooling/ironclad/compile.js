@@ -25,6 +25,7 @@ const {
 	ARRAY_ELEMENTS,
 	CALLBACK_METHODS,
 	CLOSURE,
+	ERRORS_FILE,
 	MATCH,
 	MODULE_EXPORT,
 	checkSubset,
@@ -35,6 +36,7 @@ const {
 	listElement,
 	mapTypes,
 	optionalBase,
+	preludeOf,
 	setElement,
 	unwrapped
 } = require("./typecheck");
@@ -143,6 +145,16 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {Map<Binding, Binding>} origins each copy's declared binding
  * @property {() => number} reserveThis where `this` is kept in the top-level function's frame, for closures passed as values
  * @property {number} thisOffset that slot, `-1` until one is
+ */
+
+/**
+ * A `try` block being lowered: an error thrown in it resumes at its handler.
+ * @typedef {object} TryRegion
+ * @property {number} id its number, what the handler local holds while it runs
+ * @property {Block} handler where an error resumes
+ * @property {number} outer the region around it, `0` for none
+ * @property {number} loops how many loops are around it
+ * @property {Binding[]} owned the owning locals declared in it, released when an error leaves it
  */
 
 /**
@@ -528,6 +540,17 @@ const wasmType = (type, binaryen) => {
 
 // The table of functions passed as values.
 const TABLE = "ironclad.table";
+
+// What `throw` throws: a pointer to an instance of `Error` or a class extending it.
+const ERROR_TAG = "ironclad.error";
+
+// The JavaScript class an error leaving the module becomes, by its name.
+/** @type {Map<string, ErrorConstructor>} */
+const ERROR_CLASSES = new Map([
+	["RangeError", RangeError],
+	["SyntaxError", SyntaxError],
+	["TypeError", TypeError]
+]);
 
 /**
  * @param {string} source a regular expression's pattern
@@ -915,6 +938,8 @@ const requiredFiles = (source, at) => {
 			}
 		})
 		.process(source, { sourceType: "script" });
+	// The error classes it names come from the prelude, linked before it.
+	if (preludeOf(source) !== null) required.unshift(ERRORS_FILE);
 	return required;
 };
 
@@ -965,7 +990,8 @@ const compile = async (
 			binaryen.Features.NontrappingFPToInt |
 			binaryen.Features.BulkMemory |
 			binaryen.Features.BulkMemoryOpt |
-			binaryen.Features.SIMD128
+			binaryen.Features.SIMD128 |
+			binaryen.Features.ExceptionHandling
 	);
 	try {
 		let usesToInt32 = false;
@@ -983,6 +1009,10 @@ const compile = async (
 		const trampolines = new Set();
 		// Whether any function calls through the table, which then exists even when empty.
 		let callsTable = false;
+		// Whether an error may leave a function, so the tag and the error's readers exist.
+		let usesErrors = false;
+		// Whether any file of the program throws: else no function unwinds.
+		let programThrows = false;
 		/**
 		 * @param {string} name a function of the module
 		 * @returns {number} its index in the table
@@ -2286,6 +2316,23 @@ const compile = async (
 				const localTypes = [];
 				/** @type {Map<string, Binding>[]} */
 				const scopes = [new Map()];
+				// Every owning local, released when an error leaves the function.
+				/** @type {Binding[]} */
+				const ownedLocals = [];
+				// The `try` blocks lowered around the code being lowered, the innermost last.
+				/** @type {TryRegion[]} */
+				const tries = [];
+				/**
+				 * @param {Map<string, Binding>} scope a scope
+				 * @param {string} bindingName a name
+				 * @param {Binding} binding what it binds
+				 */
+				const declare = (scope, bindingName, binding) => {
+					scope.set(bindingName, binding);
+					if (!binding.owned) return;
+					ownedLocals.push(binding);
+					for (const region of tries) region.owned.push(binding);
+				};
 				const parameterCount = startup ? 0 : site.fieldCount(Field.params, fn);
 				for (let i = 0; i < parameterCount; i++) {
 					const written = site.field(i, Field.params, fn);
@@ -2303,7 +2350,7 @@ const compile = async (
 					}
 					const mode = signature.modes[i];
 					const owning = isOwned(type);
-					scopes[0].set(site.name(parameter), {
+					declare(scopes[0], site.name(parameter), {
 						index: i + shift,
 						type,
 						global: null,
@@ -2595,7 +2642,10 @@ const compile = async (
 				 * @returns {ExpressionRef} the code converted
 				 */
 				const convert = (expression, from, to, node) => {
-					if (extendsClass(from, to)) return expression;
+					// Down a family only where `instanceof` narrowed it, as the checker reads it.
+					if (extendsClass(from, to) || extendsClass(to, from)) {
+						return expression;
+					}
 					if (SMALL_INTEGER_BITS.has(from) && SMALL_INTEGER_BITS.has(to)) {
 						return expression;
 					}
@@ -2683,6 +2733,9 @@ const compile = async (
 							const operator = site.textOf(Part.operator, node);
 							const left = site.field(0, Field.left, node);
 							const right = site.field(0, Field.right, node);
+							if (operator === "instanceof") {
+								return lowerInstanceOf(left, right);
+							}
 							// `x === undefined` of a `T | undefined`: whether its pointer is null.
 							if (
 								(operator === "===" || operator === "!==") &&
@@ -4918,7 +4971,7 @@ const compile = async (
 					loops.push({ breakTo: exit, continueTo: null, depth: scopes.length });
 					scopes.push(new Map());
 					if (held !== -1) {
-						scopes[scopes.length - 1].set("", {
+						declare(scopes[scopes.length - 1], "", {
 							index: held,
 							type,
 							global: null,
@@ -5962,7 +6015,7 @@ const compile = async (
 						current.code.push(
 							module.local.set(collection, ownedString(source))
 						);
-						scopes[scopes.length - 1].set("#iterated", {
+						declare(scopes[scopes.length - 1], "#iterated", {
 							index: collection,
 							type,
 							global: null,
@@ -6064,7 +6117,7 @@ const compile = async (
 						}
 						const local = addLocal(wasmType(itemType, binaryen));
 						current.code.push(module.local.set(local, value));
-						scopes[scopes.length - 1].set(site.name(name), {
+						declare(scopes[scopes.length - 1], site.name(name), {
 							index: local,
 							type: itemType,
 							global: null,
@@ -6910,6 +6963,245 @@ const compile = async (
 					};
 				};
 
+				// The locals errors use, made on first use: the error caught, the
+				// region running, and the handler a caught error resumes at.
+				let errorLocal = -1;
+				let handlerLocal = -1;
+				const resumeLocal = { index: -1 };
+				/** @type {Block[]} */
+				const handlers = [];
+				/**
+				 * @returns {number} the local holding the error caught
+				 */
+				const errorIndex = () => {
+					if (errorLocal === -1) errorLocal = addLocal(binaryen.i32);
+					return errorLocal;
+				};
+				/**
+				 * @returns {number} the local holding the `try` region running, `0` for none
+				 */
+				const handlerIndex = () => {
+					if (handlerLocal === -1) handlerLocal = addLocal(binaryen.i32);
+					return handlerLocal;
+				};
+
+				/**
+				 * @param {Binding[]} owners owning locals
+				 * @returns {ExpressionRef[]} each released, then set to `0`, which a release skips
+				 */
+				const releaseAll = (owners) =>
+					owners.flatMap((binding) => [
+						releaseValue(
+							binding.type,
+							module.local.get(binding.index, binaryen.i32)
+						),
+						module.local.set(binding.index, module.i32.const(0))
+					]);
+
+				/**
+				 * Starts a `try` region: its code runs with the handler local naming it.
+				 * @returns {TryRegion} the region
+				 */
+				const enterTry = () => {
+					const handler = newBlock();
+					handlers.push(handler);
+					/** @type {TryRegion} */
+					const region = {
+						id: handlers.length,
+						handler,
+						outer: tries.length === 0 ? 0 : tries[tries.length - 1].id,
+						loops: loops.length,
+						owned: []
+					};
+					current.code.push(
+						module.local.set(handlerIndex(), module.i32.const(region.id))
+					);
+					tries.push(region);
+					return region;
+				};
+
+				/**
+				 * Ends a `try` region on its way out without an error.
+				 * @param {TryRegion} region the region
+				 */
+				const leaveTry = (region) => {
+					tries.pop();
+					current.code.push(
+						module.local.set(handlerIndex(), module.i32.const(region.outer))
+					);
+				};
+
+				/**
+				 * Starts lowering where an error caught in a region resumes: what the
+				 * region owned is released, and what closures wrote is read back.
+				 * @param {TryRegion} region the region
+				 */
+				const resumeAt = (region) => {
+					current = region.handler;
+					current.code.push(
+						...releaseAll(region.owned),
+						module.local.set(handlerIndex(), module.i32.const(region.outer))
+					);
+					for (const scope of scopes) {
+						for (const binding of scope.values()) {
+							const home = tree.homes.get(binding);
+							if (home === undefined) continue;
+							current.code.push(
+								module.local.set(
+									binding.index,
+									frameLoad(wasmType(binding.type, binaryen), home)
+								)
+							);
+						}
+					}
+				};
+
+				/**
+				 * `try`, `catch` and `finally`: an error thrown in the block resumes at
+				 * the `catch`, which owns it; `finally` runs on every way out, an error's too.
+				 * @param {number} node the statement
+				 */
+				const lowerTry = (node) => {
+					const block = site.field(0, Field.block, node);
+					const clause = site.field(0, Field.handler, node);
+					const finalizer = site.field(0, Field.finalizer, node);
+					/** @type {TryRegion | null} */
+					let protectedRegion = null;
+					// Where nothing throws, `finally` runs on the ways out a program takes.
+					if (finalizer !== 0 && programThrows) protectedRegion = enterTry();
+					if (finalizer !== 0) {
+						finalizers.push({ node: finalizer, loops: loops.length });
+					}
+					if (clause === 0) {
+						lowerStatement(block);
+					} else {
+						const region = enterTry();
+						lowerStatement(block);
+						leaveTry(region);
+						const join = newBlock();
+						jump(join);
+						resumeAt(region);
+						scopes.push(new Map());
+						const param = site.field(0, Field.param, clause);
+						const caught = addLocal(binaryen.i32);
+						current.code.push(
+							module.local.set(
+								caught,
+								module.local.get(errorIndex(), binaryen.i32)
+							)
+						);
+						declare(
+							scopes[scopes.length - 1],
+							param === 0 ? "" : site.name(param),
+							{
+								index: caught,
+								type: "Error",
+								global: null,
+								owned: true,
+								mode: "own",
+								mutable: false,
+								name: param === 0 ? "" : site.name(param),
+								start: site.start(clause)
+							}
+						);
+						current.events.push({
+							kind: "init",
+							index: caught,
+							name: param === 0 ? "" : site.name(param),
+							start: site.start(clause)
+						});
+						lowerStatement(site.field(0, Field.body, clause));
+						releaseDownTo(scopes.length - 1);
+						scopes.pop();
+						jump(join);
+						current = join;
+					}
+					if (finalizer !== 0 && protectedRegion === null) {
+						finalizers.pop();
+						lowerStatement(finalizer);
+					}
+					if (protectedRegion === null) return;
+					finalizers.pop();
+					leaveTry(protectedRegion);
+					lowerStatement(finalizer);
+					// An error passing through runs `finally`, then goes on.
+					const after = current;
+					resumeAt(protectedRegion);
+					const passing = addLocal(binaryen.i32);
+					current.code.push(
+						module.local.set(
+							passing,
+							module.local.get(errorIndex(), binaryen.i32)
+						)
+					);
+					lowerStatement(finalizer);
+					flushTemps();
+					current.code.push(
+						module.throw(ERROR_TAG, [module.local.get(passing, binaryen.i32)])
+					);
+					current.terminator = { kind: "unreachable" };
+					current = after;
+				};
+
+				/**
+				 * `value instanceof Class`: its class id among the ids of the class's family;
+				 * a class no other extends has no id, so its type tells.
+				 * @param {number} left the instance
+				 * @param {number} right the class
+				 * @returns {Lowered} whether it is one
+				 */
+				const lowerInstanceOf = (left, right) => {
+					const type = typeAt(left);
+					const tested =
+						site.type(right) === NodeType.Identifier ? site.name(right) : "";
+					if (!programClasses.has(type) || !programClasses.has(tested)) {
+						throw new Refusal(
+							"`instanceof` tests an instance against a class of the program",
+							site.start(right)
+						);
+					}
+					const instance = addLocal(binaryen.i32);
+					const read = valueAs(left, type);
+					if (!classIds.has(tested)) {
+						return {
+							expression: module.block(
+								null,
+								[
+									module.local.set(instance, read),
+									module.i32.const(extendsClass(type, tested) ? 1 : 0)
+								],
+								binaryen.i32
+							),
+							type: "bool"
+						};
+					}
+					const id = module.i32.load(
+						0,
+						4,
+						module.local.get(instance, binaryen.i32)
+					);
+					return {
+						expression: module.block(
+							null,
+							[
+								module.local.set(instance, read),
+								familyOf(tested)
+									.map((member) =>
+										module.i32.eq(
+											id,
+											module.i32.const(
+												/** @type {number} */ (classIds.get(member))
+											)
+										)
+									)
+									.reduce((either, next) => module.i32.or(either, next))
+							],
+							binaryen.i32
+						),
+						type: "bool"
+					};
+				};
+
 				/**
 				 * Returns a value, or nothing: a returned owned local moves out, and is not released.
 				 * @param {number} argument what is returned, `0` for nothing
@@ -7030,7 +7322,7 @@ const compile = async (
 												: valueAs(init, type)
 									)
 								);
-								scopes[scopes.length - 1].set(site.name(id), {
+								declare(scopes[scopes.length - 1], site.name(id), {
 									index,
 									type,
 									global: null,
@@ -7184,18 +7476,19 @@ const compile = async (
 						case NodeType.SwitchStatement:
 							lowerSwitch(node);
 							break;
-						case NodeType.TryStatement: {
-							// A trap cannot be caught, so `finally` runs on the ways out a program takes.
-							if (site.field(0, Field.handler, node) !== 0) {
-								throw notSupported(node);
-							}
-							const finalizer = site.field(0, Field.finalizer, node);
-							finalizers.push({ node: finalizer, loops: loops.length });
-							lowerStatement(site.field(0, Field.block, node));
-							finalizers.pop();
-							lowerStatement(finalizer);
+						case NodeType.ThrowStatement: {
+							const argument = site.field(0, Field.argument, node);
+							const value = ownedValue(argument, typeAt(argument));
+							flushTemps();
+							usesErrors = true;
+							current.code.push(module.throw(ERROR_TAG, [value]));
+							current.terminator = { kind: "unreachable" };
+							current = newBlock();
 							break;
 						}
+						case NodeType.TryStatement:
+							lowerTry(node);
+							break;
 						case NodeType.BreakStatement:
 						case NodeType.ContinueStatement: {
 							// Labels are refused before, so the target is the innermost one.
@@ -7207,6 +7500,18 @@ const compile = async (
 								throw new Refusal(
 									"leaving a `try` by `break` or `continue` is not supported yet",
 									site.start(node)
+								);
+							}
+							// Leaving a `try` this way, the handler is the one around the loop's.
+							const kept = tries.filter((region) => region.loops <= target);
+							if (kept.length < tries.length) {
+								current.code.push(
+									module.local.set(
+										handlerIndex(),
+										module.i32.const(
+											kept.length === 0 ? 0 : kept[kept.length - 1].id
+										)
+									)
 								);
 							}
 							if (site.type(node) === NodeType.BreakStatement) {
@@ -7374,11 +7679,84 @@ const compile = async (
 						);
 					}
 				}
+				// A caught error re-enters the body here, at the handler of the region it left.
+				let entry = relooperBlocks[0];
+				if (handlers.length > 0) {
+					resumeLocal.index = addLocal(binaryen.i32);
+					entry = relooper.addBlockWithSwitch(
+						module.nop(),
+						module.local.get(resumeLocal.index, binaryen.i32)
+					);
+					for (const [i, handler] of handlers.entries()) {
+						relooper.addBranchForSwitch(
+							entry,
+							relooperBlocks[blocks.indexOf(handler)],
+							[i + 1],
+							0
+						);
+					}
+					relooper.addBranchForSwitch(entry, relooperBlocks[0], [], 0);
+				}
 				const labelHelper = addLocal(binaryen.i32);
-				const rendered = relooper.renderAndDispose(
-					relooperBlocks[0],
-					labelHelper
-				);
+				let rendered = relooper.renderAndDispose(entry, labelHelper);
+				// An error leaving the function releases what it owns, writes back
+				// what a closure captured and frees the frame, then goes on.
+				const unwinds =
+					programThrows &&
+					(handlers.length > 0 ||
+						ownedLocals.length > 0 ||
+						held.length > 0 ||
+						framed);
+				if (unwinds) {
+					usesErrors = true;
+					const error = errorIndex();
+					const body = "#body";
+					const again = "#again";
+					rendered = module.loop(
+						again,
+						module.block(null, [
+							module.try(
+								body,
+								rendered,
+								[ERROR_TAG],
+								[
+									module.block(null, [
+										module.local.set(error, module.i32.pop()),
+										...(handlers.length === 0
+											? []
+											: [
+													module.if(
+														module.local.get(handlerIndex(), binaryen.i32),
+														module.block(null, [
+															module.local.set(
+																resumeLocal.index,
+																module.local.get(handlerIndex(), binaryen.i32)
+															),
+															module.br(again)
+														])
+													)
+												]),
+										...releaseAll(ownedLocals),
+										...held.map(frameStore),
+										...(framed
+											? [
+													module.call(
+														`${HEAP_PREFIX}release`,
+														[module.local.get(frameIndex, binaryen.i32)],
+														binaryen.none
+													)
+												]
+											: []),
+										module.throw(ERROR_TAG, [
+											module.local.get(error, binaryen.i32)
+										])
+									])
+								]
+							),
+							module.unreachable()
+						])
+					);
+				}
 				module.addFunction(
 					prefix + name,
 					binaryen.createType(parameterTypes),
@@ -7643,6 +8021,7 @@ const compile = async (
 		};
 
 		const files = programFiles(code, filename);
+		programThrows = files.some((file) => /\bthrow\b/.test(file.code));
 		for (const program of files) {
 			const name =
 				program.filename === filename
@@ -7778,6 +8157,45 @@ const compile = async (
 				)
 			);
 			module.setStart(module.getFunction("ironclad.startAll"));
+		}
+		if (usesErrors) {
+			module.addTag(ERROR_TAG, binaryen.i32, binaryen.none);
+			module.addTagExport(ERROR_TAG, ERROR_TAG);
+			// What `instantiate` reads of an error leaving an export, then releases.
+			const { fields } =
+				/** @type {{ fields: Map<string, { offset: number }> }} */ (
+					layouts.get("Error")
+				);
+			for (const part of ["name", "message"]) {
+				const reader = `ironclad.error.${part}`;
+				module.addFunction(
+					reader,
+					binaryen.i32,
+					binaryen.i32,
+					[],
+					module.i32.load(
+						/** @type {{ offset: number }} */ (fields.get(part)).offset,
+						4,
+						module.local.get(0, binaryen.i32)
+					)
+				);
+				module.addFunctionExport(reader, reader);
+			}
+			module.addFunction(
+				"ironclad.error.release",
+				binaryen.i32,
+				binaryen.none,
+				[],
+				module.call(
+					`${classPrefix("Error")}ironclad.drop.Error`,
+					[module.local.get(0, binaryen.i32)],
+					binaryen.none
+				)
+			);
+			module.addFunctionExport(
+				"ironclad.error.release",
+				"ironclad.error.release"
+			);
 		}
 		if (valueFunctions.length > 0 || callsTable) {
 			module.addTable(TABLE, valueFunctions.length, valueFunctions.length);
@@ -8164,6 +8582,45 @@ const instantiate = (compiled) => {
 		{ "ironclad.host": host }
 	);
 	raw = instance.exports;
+	const tag = /** @type {WebAssembly.Tag | undefined} */ (
+		raw["ironclad.error"]
+	);
+	/**
+	 * Calls an export: an error it throws becomes JavaScript's, of the class
+	 * its name gives, and its instance is released.
+	 * @param {(...args: unknown[]) => unknown} fn an export
+	 * @param {unknown[]} values its arguments
+	 * @returns {unknown} what it returns
+	 */
+	const callRaising = (fn, values) => {
+		try {
+			return fn(...values);
+		} catch (err) {
+			if (
+				tag === undefined ||
+				!(err instanceof WebAssembly.Exception) ||
+				!err.is(tag)
+			) {
+				throw err;
+			}
+			const thrown = /** @type {number} */ (err.getArg(tag, 0));
+			const part = (/** @type {string} */ name) =>
+				read(
+					/** @type {(error: number) => number} */ (
+						raw[`ironclad.error.${name}`]
+					)(thrown)
+				);
+			const name = part("name");
+			const message = part("message");
+			/** @type {(error: number) => void} */ (raw["ironclad.error.release"])(
+				thrown
+			);
+			const Made = ERROR_CLASSES.get(name) || Error;
+			const error = new Made(message);
+			error.name = name;
+			throw error;
+		}
+	};
 	/** @type {Record<string, (...args: unknown[]) => unknown>} */
 	const functions = {};
 	for (const name of Object.keys(compiled.exports)) {
@@ -8203,7 +8660,7 @@ const instantiate = (compiled) => {
 				return copy;
 			});
 			try {
-				const result = fn(...values);
+				const result = callRaising(fn, values);
 				// A returned instance moves to JavaScript: its facade owns it until released.
 				if (returns !== null && returns in compiled.classes) {
 					return facade(returns, /** @type {number} */ (result), null);

@@ -955,15 +955,14 @@ describe("ironclad/compile", () => {
 				"refused.js:190:7: a module-level constant needs a number type and a value computed from literals and constants",
 				"refused.js:191:20: an object at module level needs constant members, as an enum",
 				"refused.js:201:2: a call's new array or object needs a `const` to own it",
-				"refused.js:210:2: TryStatement is not supported yet",
-				"refused.js:225:15: leaving a `try` by `break` or `continue` is not supported yet",
-				"refused.js:247:9: an expression needs a number type",
-				"refused.js:255:9: MemberExpression is not supported yet",
-				"refused.js:263:9: CallExpression is not supported yet",
-				"refused.js:271:9: CallExpression is not supported yet",
-				"refused.js:274:1: an export needs to name a function",
-				"refused.js:286:2: `missing` is not a function in this file",
-				"refused.js:299:2: an export needs to name a function"
+				"refused.js:213:15: leaving a `try` by `break` or `continue` is not supported yet",
+				"refused.js:235:9: an expression needs a number type",
+				"refused.js:243:9: MemberExpression is not supported yet",
+				"refused.js:251:9: CallExpression is not supported yet",
+				"refused.js:259:9: CallExpression is not supported yet",
+				"refused.js:262:1: an export needs to name a function",
+				"refused.js:274:2: `missing` is not a function in this file",
+				"refused.js:287:2: an export needs to name a function"
 			].join("\n")
 		);
 	});
@@ -1775,6 +1774,66 @@ describe("ironclad/compiled programs", () => {
 				"mistyped-function-values.js:33:28: a callback is passed where no function goes (mismatched-types)",
 				"mistyped-function-values.js:33:54: a callback is passed where no function goes (mismatched-types)"
 			].join("\n")
+		);
+	});
+
+	it("matches Node.js on errors thrown and caught, `finally` and what an error releases", async () => {
+		expect(
+			await differences("exceptions", [
+				...callsOf("caught", [[3], [-3]]),
+				...callsOf("described", [[1], [-1]]),
+				...callsOf("located", [["ab!c"], ["abc"]]),
+				...callsOf("steps", [[1], [-1]]),
+				...callsOf("rethrown", [[2], [-2]]),
+				...callsOf("passed", [[3], [-3]]),
+				...callsOf("released", [[3], [-3]]),
+				...callsOf("turns", [
+					[5, 2],
+					[5, 9]
+				]),
+				...callsOf("bumped", [[3], [20]]),
+				...callsOf("kinds", [[-1], [1]]),
+				...callsOf("nestedTurns", [[2], [6]]),
+				...callsOf("plain", [[1], [-1]])
+			])
+		).toEqual([]);
+	});
+
+	it("runs the prelude's errors on Node.js, each with its name and message", () => {
+		const errors = require("../../../tooling/ironclad/errors");
+		for (const Made of [
+			errors.Error,
+			errors.RangeError,
+			errors.SyntaxError,
+			errors.TypeError
+		]) {
+			const error = new Made("message");
+			expect([error.name, error.message]).toEqual([Made.name, "message"]);
+		}
+	});
+
+	it("refuses an error tested against no class, and anything thrown but an error", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		/**
+		 * @param {string} name a fixture
+		 * @returns {Promise<unknown>} its compile
+		 */
+		const compiled = (name) => {
+			const filename = path.join(
+				__dirname,
+				`../../fixtures/ironclad-programs/${name}.js`
+			);
+			return compile(fs.readFileSync(filename, "utf8"), `${name}.js`, filename);
+		};
+		await expect(compiled("refused-exceptions")).rejects.toThrow(
+			[
+				"refused-exceptions.js:16:22: `instanceof` tests an instance against a class of the program",
+				"refused-exceptions.js:30:22: `instanceof` tests an instance against a class of the program"
+			].join("\n")
+		);
+		await expect(compiled("mistyped-exceptions")).rejects.toThrow(
+			"mistyped-exceptions.js:12:23: expected `Error`, found `i32` (mismatched-types)"
 		);
 	});
 

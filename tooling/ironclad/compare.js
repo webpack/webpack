@@ -23,6 +23,7 @@ const vm = require("vm");
 /**
  * @typedef {object} Outcome
  * @property {boolean} threw whether the call threw
+ * @property {boolean=} trapped whether it stopped at a WebAssembly trap, which releases nothing
  * @property {unknown} value what it returned or threw
  */
 
@@ -48,6 +49,7 @@ const run = (exports, [name, args]) => {
 	} catch (err) {
 		return {
 			threw: true,
+			trapped: err instanceof WebAssembly.RuntimeError,
 			value: util.types.isNativeError(err) ? err.message : err
 		};
 	}
@@ -133,7 +135,8 @@ const compare = async (file, calls, options = {}) => {
 	for (const call of calls) {
 		const expected = run(javascript, call);
 		const actual = run(compiled, call);
-		trapped = trapped || actual.threw;
+		// An error thrown releases what was live, as a trap does not.
+		trapped = trapped || actual.trapped === true;
 		if (
 			expected.threw !== actual.threw ||
 			!util.isDeepStrictEqual(expected.value, actual.value)
