@@ -378,6 +378,18 @@ const MATCH = "RegExpExecArray";
 // A closure's type, its function's range after it: the key of its signature too.
 const CLOSURE = "closure:";
 
+// An array's methods taking a callback, with what it returns: `null` is inferred.
+/** @type {Map<string, string | null>} */
+const CALLBACK_METHODS = new Map([
+	["every", "bool"],
+	["filter", "bool"],
+	["findIndex", "bool"],
+	["forEach", null],
+	["map", null],
+	["some", "bool"],
+	["sort", null]
+]);
+
 /**
  * @param {string | null} type a type
  * @returns {string | null} it, or what it holds when it is `T | undefined`
@@ -1551,6 +1563,8 @@ const checkNumbers = (code, filename, facts) => {
 		let signature = program
 			? TOP_LEVEL
 			: /** @type {Signature} */ (signatures.get(name));
+		// Whether the callback checked takes its return type from its first `return`.
+		let inferring = false;
 		/** @type {Map<string, string | null>[]} */
 		const scopes = [
 			constants,
@@ -1771,6 +1785,8 @@ const checkNumbers = (code, filename, facts) => {
 		const typeOfCall = (node) => {
 			const callee = site.field(0, Field.callee, node);
 			const count = site.fieldCount(Field.arguments, node);
+			const called = typeOfCallback(node, callee, count);
+			if (called !== null) return called;
 			/** @type {Typed[]} */
 			const args = [];
 			for (let i = 0; i < count; i++) {
@@ -2216,6 +2232,114 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * An array's method taking a callback written in place, as `items.map((item) => …)`:
+		 * the callback typed by the array's items, its return inferred for `map`.
+		 * @param {number} node the call
+		 * @param {number} callee its callee
+		 * @param {number} count how many arguments it has
+		 * @returns {Typed | null} what the call gives, `null` when it is not one
+		 */
+		const typeOfCallback = (node, callee, count) => {
+			if (
+				count !== 1 ||
+				site.type(callee) !== NodeType.MemberExpression ||
+				site.flag(Flag.computed, callee)
+			) {
+				return null;
+			}
+			const property = site.name(site.field(0, Field.property, callee));
+			const fn = site.field(0, Field.arguments, node);
+			if (
+				!CALLBACK_METHODS.has(property) ||
+				(site.type(fn) !== NodeType.ArrowFunctionExpression &&
+					site.type(fn) !== NodeType.FunctionExpression)
+			) {
+				return null;
+			}
+			const receiver = unwrapped(
+				typeOf(site.field(0, Field.object, callee)).type
+			);
+			const listed = listElement(receiver);
+			if (listed === null) return null;
+			const sorting = property === "sort";
+			const returns = checkCallback(
+				fn,
+				[listed, sorting ? listed : "i32"],
+				/** @type {string | null} */ (CALLBACK_METHODS.get(property))
+			);
+			if (property === "map") {
+				return of(returns === null ? null : `Array<${returns}>`);
+			}
+			if (property === "filter") return of(receiver);
+			if (property === "findIndex") return of("i32");
+			if (property === "some" || property === "every") return of("bool");
+			return of("void");
+		};
+
+		/**
+		 * @param {number} fn a callback written in place
+		 * @param {string[]} parameters the types it is called with
+		 * @param {string | null} returns what it returns, `null` to infer from its first `return`
+		 * @returns {string | null} what it returns
+		 */
+		const checkCallback = (fn, parameters, returns) => {
+			/** @type {string[]} */
+			const names = [];
+			const count = site.fieldCount(Field.params, fn);
+			for (let i = 0; i < count; i++) {
+				const parameter = site.field(i, Field.params, fn);
+				names.push(
+					site.type(parameter) === NodeType.Identifier
+						? site.name(parameter)
+						: ""
+				);
+			}
+			/** @type {Signature} */
+			const callback = {
+				parameters: names.map((_, i) =>
+					i < parameters.length ? parameters[i] : null
+				),
+				returns,
+				modes: names.map(() => /** @type {ParameterMode} */ ("borrow")),
+				mutatesThis: false,
+				drops: false,
+				required: names.length
+			};
+			signatures.set(`${CLOSURE}${rangeKey(site, fn)}`, callback);
+			const outer = signature;
+			const outerInferring = inferring;
+			signature = callback;
+			inferring = returns === null;
+			scopes.push(
+				new Map(names.map((name, i) => [name, callback.parameters[i]]))
+			);
+			const body = site.field(0, Field.body, fn);
+			if (site.type(body) === NodeType.BlockStatement) {
+				checkList(body, Field.body);
+				// A body returning no value returns nothing.
+				if (callback.returns === null) callback.returns = "void";
+			} else {
+				returnOf(body);
+			}
+			scopes.pop();
+			signature = outer;
+			inferring = outerInferring;
+			return callback.returns;
+		};
+
+		/**
+		 * Checks what is returned, or takes its type as the callback's return when inferred.
+		 * @param {number} argument what is returned
+		 */
+		const returnOf = (argument) => {
+			if (inferring && signature.returns === null) {
+				signature.returns = typeOf(argument).type;
+			} else {
+				store(signature.returns, typeOf(argument), argument);
+			}
+		};
+
+		/**
 		 * A closure the function defines: its binding typed as its signature's
 		 * key, before its body, which may call it; its body checked where it
 		 * is, so what it captures is in scope.
@@ -2343,9 +2467,7 @@ const checkNumbers = (code, filename, facts) => {
 					break;
 				case NodeType.ReturnStatement: {
 					const argument = site.field(0, Field.argument, node);
-					if (argument !== 0) {
-						store(signature.returns, typeOf(argument), argument);
-					}
+					if (argument !== 0) returnOf(argument);
 					break;
 				}
 				case NodeType.IfStatement:
@@ -2555,6 +2677,7 @@ const checkSubset = (code, filename, facts) => {
 
 module.exports = {
 	ARRAY_ELEMENTS,
+	CALLBACK_METHODS,
 	CLOSURE,
 	MATCH,
 	MODULE_EXPORT,
