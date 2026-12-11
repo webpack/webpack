@@ -132,28 +132,12 @@ function expression is a function.
 Inside a function, a `const` holding an arrow function or a function
 expression, or a nested `function`, is a closure: called by its name, it reads
 and writes the variables around it, as Rust's closures borrow them. Compiled,
-it is a function of its own that gets its definer's frame, where each variable
-a closure names has a slot; a call stores them there first and reloads them
-after. A captured array or instance is borrowed, so moving it away is refused
-(E0505); a closure read as a value, or capturing what another closure declares,
-is refused yet.
-
-A top-level `const` holding an array of literals, a typed array, a `Set` of
-literals or of such an array, or a `Map` of literal pairs is a table, as
-Rust's `static`. The top-level code between declarations runs once, in the
-start function: there the tables are owned and writable, so a loop can fill
-one, as `LazyLock::new` does. Afterwards functions only lend them: writing one
-is E0596, moving one E0507. Mutable module state (`let`) waits for interior
-mutability.
-
-Exports are `module.exports = { … }` or one `module.exports.name = name` each.
-An exported table, enum or class stays inside the module, listed in the
-compile result's `unexported`: a facade over the module gives them to
-JavaScript. An exported function's parameter may default to a number or `{}`,
-which the host gives when a call leaves it out. A call inside the program may leave out
-trailing parameters written `{T=}` when each is a string, an owned value or an
-object a host passes in: it is `undefined`, held as a null pointer. A number
-left out is refused, as no number type holds `undefined`.
+it is a function of its own. Each function defining closures has a frame, with
+a slot for each of its variables they name and, for a closure, its definer's
+frame first; a call stores the caller's slotted variables first and reloads
+them after. A captured array or instance is borrowed until the last call of a
+closure that reads it: moving it after that call is accepted, calling such a
+closure after the move is E0382. A closure read as a value is refused yet.
 
 ## Objects a host passes in
 

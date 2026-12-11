@@ -22,7 +22,7 @@ function consume(chunk) {
 }
 
 /**
- * @returns {i32} a captured chunk moved away while a closure borrows it
+ * @returns {i32} a closure called after the chunk it reads moved away
  */
 function movesCaptured() {
 	const chunk = new Chunk(3);
@@ -30,7 +30,25 @@ function movesCaptured() {
 	 * @returns {i32} the chunk's size
 	 */
 	const size = () => chunk.size;
-	return size() + consume(chunk);
+	const taken = consume(chunk);
+	return taken + size();
+}
+
+/**
+ * @returns {i32} a closure called after the chunk moved, reading it through another
+ */
+function movesThrough() {
+	const chunk = new Chunk(3);
+	/**
+	 * @returns {i32} the chunk's size
+	 */
+	const size = () => chunk.size;
+	/**
+	 * @returns {i32} twice that
+	 */
+	const twice = () => size() * 2;
+	const taken = consume(chunk);
+	return taken + twice();
 }
 
 /**
@@ -46,25 +64,6 @@ function readsClosure() {
 }
 
 /**
- * @param {i32} n a number
- * @returns {i32} a closure capturing another's parameter
- */
-function capturesInner(n) {
-	/**
-	 * @param {i32} k a number
-	 * @returns {i32} k and n
-	 */
-	const outer = (k) => {
-		/**
-		 * @returns {i32} k and n
-		 */
-		const inner = () => k + n;
-		return inner();
-	};
-	return outer(n);
-}
-
-/**
  * @returns {i32} a closure called with too many arguments
  */
 function overCalls() {
@@ -77,4 +76,4 @@ function overCalls() {
 	return sum(1, 2, 3);
 }
 
-module.exports = { capturesInner, movesCaptured, overCalls, readsClosure };
+module.exports = { movesCaptured, movesThrough, overCalls, readsClosure };

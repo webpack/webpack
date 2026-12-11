@@ -1657,7 +1657,9 @@ describe("ironclad/compiled programs", () => {
 					["", 2]
 				]),
 				...callsOf("doubled", [["ab"], [""]]),
-				...callsOf("tallied", [[3], [0]])
+				...callsOf("tallied", [[3], [0]]),
+				...callsOf("movedAfter", [[7]]),
+				...callsOf("nested", [[0], [1], [4]])
 			])
 		).toEqual([]);
 	});
@@ -1677,10 +1679,10 @@ describe("ironclad/compiled programs", () => {
 			)
 		).rejects.toThrow(
 			[
-				"refused-closures.js:33:26: error[E0505]: cannot move out of `chunk` because it is borrowed",
-				"refused-closures.js:44:16: a closure is only called by its name yet",
-				"refused-closures.js:61:17: a closure captures `k` of another closure, which is not supported yet",
-				"refused-closures.js:77:9: `sum` takes 2 arguments"
+				"refused-closures.js:34:17: error[E0382]: use of moved value: `chunk`",
+				"refused-closures.js:51:17: error[E0382]: use of moved value: `chunk`",
+				"refused-closures.js:62:16: a closure is only called by its name yet",
+				"refused-closures.js:76:9: `sum` takes 2 arguments"
 			].join("\n")
 		);
 	});
