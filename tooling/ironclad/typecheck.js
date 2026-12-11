@@ -121,9 +121,10 @@ const declarationTypes = (code, filename) => {
 	 * @param {number} fn a function node
 	 * @param {string} name what to call it
 	 * @param {number} start where its name is
-	 * @param {string} doc the JSDoc documenting it
+	 * @param {string} written the JSDoc documenting it
 	 */
-	const addFunction = (site, fn, name, start, doc) => {
+	const addFunction = (site, fn, name, start, written) => {
+		const doc = withFunctionTags(written, parameterNames(site, fn));
 		const count = site.fieldCount(Field.params, fn);
 		for (let i = 0; i < count; i++) {
 			let parameter = site.field(i, Field.params, fn);
@@ -853,6 +854,47 @@ const functionType = (written) => {
 };
 
 /**
+ * A function typed as a whole, `@type {(a: A, b: B) => R}`, documented as its
+ * own tags would: `@param {A} first`, `@param {B} second`, `@returns {R}`.
+ * @param {string} doc the JSDoc before a function
+ * @param {string[]} names its parameters' names, in order
+ * @returns {string} the JSDoc, with the tags its function type writes
+ */
+const withFunctionTags = (doc, names) => {
+	if (/@(?:param|returns?)\b/.test(doc)) return doc;
+	const written = types.tagType(doc, "type");
+	const typed = written === null ? null : functionType(written);
+	if (typed === null) return doc;
+	const tags = names
+		.slice(0, typed.parameters.length)
+		.map((name, i) => `@param {${typed.parameters[i]}} ${name}`);
+	return `${doc}\n${tags.join("\n")}\n@returns {${typed.returns}}\n`;
+};
+
+/**
+ * @param {JavascriptPath} site the path
+ * @param {number} fn a function
+ * @returns {string[]} its parameters' names, `""` for one taken apart
+ */
+const parameterNames = (site, fn) => {
+	/** @type {string[]} */
+	const names = [];
+	const count = site.fieldCount(Field.params, fn);
+	for (let i = 0; i < count; i++) {
+		let parameter = site.field(i, Field.params, fn);
+		if (site.type(parameter) === NodeType.AssignmentPattern) {
+			parameter = site.field(0, Field.left, parameter);
+		} else if (site.type(parameter) === NodeType.RestElement) {
+			parameter = site.field(0, Field.argument, parameter);
+		}
+		names.push(
+			site.type(parameter) === NodeType.Identifier ? site.name(parameter) : ""
+		);
+	}
+	return names;
+};
+
+/**
  * @param {string | null} type a type
  * @returns {{ parameters: string[], returns: string } | null} its parameters and return when it is a function type
  */
@@ -1215,10 +1257,11 @@ const checkNumbers = (code, filename, facts) => {
 	/**
 	 * @param {JavascriptPath} site the path
 	 * @param {number} fn a function node
-	 * @param {string} doc its JSDoc
+	 * @param {string} written its JSDoc
 	 * @returns {{ names: string[], signature: Signature }} its parameters' names and its signature
 	 */
-	const signatureOf = (site, fn, doc) => {
+	const signatureOf = (site, fn, written) => {
+		const doc = withFunctionTags(written, parameterNames(site, fn));
 		/** @type {string[]} */
 		const names = [];
 		/** @type {(string | null)[]} */
