@@ -143,7 +143,8 @@ jobs:
           yarn test:size \
             --output code-size-report.json \
             --baseline baseline/code-size-report.json \
-            --summary code-size-report.md
+            --summary code-size-report.md \
+            --machine-values machine-values.txt
           cat code-size-report.md >> "$GITHUB_STEP_SUMMARY"
         env:
           CODE_SIZE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -168,3 +169,14 @@ jobs:
           name: code-size-report
           path: code-size-report.json
           retention-days: 90
+
+      # Last, so a failure still uploads the report: a bundle holding the
+      # Node.js or V8 version changes whenever CI's Node.js does, and the report
+      # then charges that change to an unrelated pull request.
+      - name: Check bundles for the Node.js version that built them
+        run: |
+          if [ -s machine-values.txt ]; then
+            echo "These assets hold the Node.js or V8 version that built them:"
+            cat machine-values.txt
+            exit 1
+          fi
