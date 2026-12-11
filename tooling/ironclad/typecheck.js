@@ -597,6 +597,20 @@ const recordShape = (type) =>
 	);
 
 /**
+ * @param {string} type a type
+ * @returns {boolean} whether one pair of parentheses holds all of it
+ */
+const wrapped = (type) => {
+	let depth = 0;
+	for (let i = 0; i < type.length - 1; i++) {
+		if (type[i] === "(") depth++;
+		else if (type[i] === ")") depth--;
+		if (depth === 0) return false;
+	}
+	return depth === 1 && type.endsWith(")");
+};
+
+/**
  * @param {string} inner what is between an object type's braces
  * @returns {string[]} its members, split at the commas and semicolons outside brackets
  */
@@ -1320,6 +1334,8 @@ const checkNumbers = (code, filename, facts) => {
 			);
 		}
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
+		// `(T)`: the type in parentheses, as `(string | undefined)[]` writes one.
+		if (wrapped(trimmed)) return typeIn(trimmed.slice(1, -1));
 		// `{ a: T, b?: U }`: a record, compiled as a class of those fields.
 		if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
 			/** @type {[string, string][]} */
@@ -1378,8 +1394,10 @@ const checkNumbers = (code, filename, facts) => {
 			}
 			return parts.length === 2 ? `Map<${parts[0]}, ${parts[1]}>` : null;
 		}
-		// `T[]` and `Array<T>` are one type, written the second way.
-		const list = /^Array<(.+)>$/.exec(trimmed) || /^(.+)\[\]$/.exec(trimmed);
+		// `T[]` and `Array<T>` are one type, written the second way; an
+		// `Iterable<T>` is read as the array a caller passes.
+		const list =
+			/^(?:Array|Iterable)<(.+)>$/.exec(trimmed) || /^(.+)\[\]$/.exec(trimmed);
 		if (list !== null) {
 			const element = typeIn(list[1]);
 			return element === null ? null : `Array<${element}>`;
@@ -1766,6 +1784,21 @@ const checkNumbers = (code, filename, facts) => {
 	/**
 	 * @param {JavascriptPath} site the path
 	 * @param {number} node a module-level constant's value
+	 * @returns {string | null} what it returns when it calls a function of the file
+	 */
+	const returnedBy = (site, node) => {
+		if (site.type(node) !== NodeType.CallExpression) return null;
+		const callee = site.field(0, Field.callee, node);
+		const called =
+			site.type(callee) === NodeType.Identifier
+				? signatures.get(site.name(callee))
+				: undefined;
+		return called === undefined ? null : called.returns;
+	};
+
+	/**
+	 * @param {JavascriptPath} site the path
+	 * @param {number} node a module-level constant's value
 	 * @returns {string | null} its number type when it is a literal, a constant, or an operator over them
 	 */
 	const constantType = (site, node) => {
@@ -1892,7 +1925,7 @@ const checkNumbers = (code, filename, facts) => {
 								: declared !== null
 									? declared
 									: value === null
-										? constantType(site, init)
+										? constantType(site, init) || returnedBy(site, init)
 										: value.type;
 						if (value !== null && type !== null && !fits(type, value)) {
 							const range = value.literal !== null && sameKind(type, value);
@@ -1995,6 +2028,9 @@ const checkNumbers = (code, filename, facts) => {
 		// Each array literal's items, typed, so one takes the items' type it is stored as.
 		/** @type {Map<number, [number, Typed][]>} */
 		const arrayItems = new Map();
+		// Each `Object.freeze(value)`, by the call: its value.
+		/** @type {Map<number, number>} */
+		const frozen = new Map();
 		// Each object literal's fields, typed, so one takes the record it is stored as.
 		/** @type {Map<number, [string, number, Typed][]>} */
 		const objectItems = new Map();
@@ -2006,6 +2042,12 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const store = (target, value, node) => {
 			if (target === null || target === "void" || value.type === null) return;
+			const thawed = frozen.get(node);
+			if (thawed !== undefined) {
+				store(target, value, thawed);
+				if (facts) facts.types.set(rangeKey(site, node), target);
+				return;
+			}
 			const fields = objectItems.get(node);
 			const record = RECORD_SHAPES.has(target)
 				? classes.get(target)
@@ -2212,7 +2254,13 @@ const checkNumbers = (code, filename, facts) => {
 			const count = site.fieldCount(Field.elements, node);
 			for (let i = 0; i < count; i++) {
 				const item = site.field(i, Field.elements, node);
-				if (item !== 0) store(element, typeOf(item), item);
+				if (item === 0) continue;
+				if (site.type(item) === NodeType.SpreadElement) {
+					const spread = typeOf(site.field(0, Field.argument, item)).type;
+					store(element, of(listElement(spread) || setElement(spread)), item);
+				} else {
+					store(element, typeOf(item), item);
+				}
 			}
 			if (facts) facts.types.set(rangeKey(site, node), type);
 			return of(type);
@@ -2373,6 +2421,11 @@ const checkNumbers = (code, filename, facts) => {
 			const property = site.name(site.field(0, Field.property, callee));
 			const owner =
 				site.type(object) === NodeType.Identifier ? site.name(object) : "";
+			// `Object.freeze(value)` is the value: a record's fields are fixed already.
+			if (owner === "Object" && property === "freeze" && args.length === 1) {
+				frozen.set(node, site.field(0, Field.arguments, node));
+				return args[0];
+			}
 			const receiver = unwrapped(typeOf(object).type);
 			const listed = listElement(receiver);
 			if (listed !== null) {
@@ -2786,7 +2839,17 @@ const checkNumbers = (code, filename, facts) => {
 					let element = null;
 					for (let i = 0; i < count; i++) {
 						const item = site.field(i, Field.elements, node);
-						const typed = item === 0 ? UNKNOWN : typeOf(item);
+						// A spread array or set gives its items, `[...list]`.
+						const spread =
+							item !== 0 && site.type(item) === NodeType.SpreadElement
+								? typeOf(site.field(0, Field.argument, item)).type
+								: null;
+						const typed =
+							item === 0
+								? UNKNOWN
+								: site.type(item) === NodeType.SpreadElement
+									? of(listElement(spread) || setElement(spread))
+									: typeOf(item);
 						items.push([item, typed]);
 						element =
 							element === null ||
