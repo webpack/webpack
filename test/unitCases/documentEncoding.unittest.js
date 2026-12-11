@@ -6,12 +6,14 @@ const {
 	encodeDocument,
 	escapeCssCodePoint,
 	escapeHtmlCodePoint,
-	escapeJsCodePoint,
 	fromDocument,
 	fromDocumentWithMap,
-	scriptToDocument,
 	toDocument
 } = require("../../lib/html/documentEncoding");
+const {
+	escapeJsCodePoint,
+	scriptToDocument
+} = require("../../lib/javascript/inlineScript");
 const vm = require("vm");
 
 /**
