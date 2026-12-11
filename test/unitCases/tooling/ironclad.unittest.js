@@ -1597,6 +1597,27 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on `new RegExp` folded when compiling, lookbehind, `\\p{…}` and a backreference under `i`", async () => {
+		expect(
+			await differences("made-regexps", [
+				...callsOf("kinds", [
+					["12px"],
+					["12pt"],
+					[":BEFORE"],
+					["::after"],
+					["Const x"],
+					["a/bc"],
+					["\u00e9t\u00e9"],
+					["\u{1d400}x"],
+					["'#ab'"],
+					["\"#ab'"]
+				]),
+				...callsOf("afterSlash", [["x/yz"], ["yz"]]),
+				...callsOf("bangs", [["a!b\\!c!"]])
+			])
+		).toEqual([]);
+	});
+
 	it("refuses each regular expression `regexps.js` does not run yet, where it is written", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
@@ -1608,16 +1629,18 @@ describe("ironclad/compiled programs", () => {
 			compile(fs.readFileSync(filename, "utf8"), "refused-regexps.js", filename)
 		).rejects.toThrow(
 			[
-				"refused-regexps.js:7:16: a lookbehind in a regular expression is not supported yet",
-				"refused-regexps.js:8:17: a regular expression's `u` flag is not supported yet",
-				"refused-regexps.js:9:21: a backreference under the `i` flag is not supported yet",
+				"refused-regexps.js:7:16: a lookbehind under the `u` flag is not supported yet",
+				"refused-regexps.js:8:17: a regular expression's `i` and `u` flags together are not supported yet",
+				"refused-regexps.js:9:21: a backreference under the `i` flag in a lookbehind is not supported yet",
 				"refused-regexps.js:17:6: CallExpression is not supported yet",
 				"refused-regexps.js:28:9: a regular expression's `m` flag is not supported yet",
-				"refused-regexps.js:38:9: `replace` with a sticky regular expression that is not global is not supported yet",
-				"refused-regexps.js:46:39: `replace` naming a group, `$<name>`, is not supported yet",
-				"refused-regexps.js:55:24: a parameter needs a name and a number type",
-				"refused-regexps.js:72:2: MemberExpression is not supported yet",
-				"refused-regexps.js:81:9: CallExpression is not supported yet"
+				"refused-regexps.js:32:17: `new RegExp` needs a pattern known when the program compiles: process is not defined",
+				"refused-regexps.js:39:9: `replace` with a sticky regular expression that is not global is not supported yet",
+				"refused-regexps.js:47:39: `replace` naming a group, `$<name>`, is not supported yet",
+				"refused-regexps.js:56:24: a parameter needs a name and a number type",
+				"refused-regexps.js:73:2: MemberExpression is not supported yet",
+				"refused-regexps.js:82:9: CallExpression is not supported yet",
+				"refused-regexps.js:89:9: CallExpression is not supported yet"
 			].join("\n")
 		);
 	});
@@ -3043,7 +3066,7 @@ describe("ironclad/regexps", () => {
 			const program = place(words);
 			const alphabet = [
 				...regexp.source.replace(/\\./g, ""),
-				..."aZ09 _-.\n\t\u00e9\u0130\u212a"
+				..."aZ09 _-.\n\t\u00e9\u0130\u212a\u{1d400}"
 			];
 			/** @type {string[]} */
 			const texts = [];
@@ -3082,11 +3105,10 @@ describe("ironclad/regexps", () => {
 		}
 		expect(differing).toEqual([]);
 		expect(regexps.length).toBeGreaterThan(600);
-		// Lookbehind, `u` and a backreference under `i`, refused for now.
-		expect(refused).toBe(6);
+		expect(refused).toBe(0);
 	});
 
-	// cspell:ignore aaab aaac
+	// cspell:ignore aaab aaac alet
 	it("runs each instruction's ways as RegExp does", () => {
 		/** @type {[RegExp, string[]][]} */
 		const cases = [
@@ -3097,7 +3119,19 @@ describe("ironclad/regexps", () => {
 			[/(?!a*b)\w+/, ["aab", "aac", "c"]],
 			[/(?!(a)b)\w/, ["ab", "ac"]],
 			[/a{1,3}?b|x{2,4}/, ["aaab", "ab", "xxxxx"]],
-			[/[\D\S][^\W]/i, ["9a", " K", "\u017f1"]]
+			[/[\D\S][^\W]/i, ["9a", " K", "\u017f1"]],
+			[/(?<=(a)b)c|(?<!\d)x/, ["abc", "1x", "ax", "bc"]],
+			[
+				/(?<=(\w)\1)z|(?<=a.)q|(?<=[ab]|^)w/,
+				["aaz", "abz", "a\nq", "axq", "bw", "w"]
+			],
+			[
+				/^.$|\p{L}{2}|\P{L}\u{1F600}/u,
+				["\u{1d400}", "\u00e9t", "1\u{1F600}", "a", "\n"]
+			],
+			[/(?<=\1(\w))z/, ["aaz", "abz"]],
+			[/[^\d\p{Lu}]\D/u, ["\u{1d400}x", "Ax", "11"]],
+			[/(a)\1|(\u00e9)\2|(1)\3/i, ["aA", "\u00e9\u00c9", "11", "1x"]]
 		];
 		/** @type {string[]} */
 		const differing = [];
@@ -3224,10 +3258,60 @@ describe("ironclad/regexps", () => {
 			"a,b,c".split(/(,)/, 2)
 		);
 		heap.release(program);
+		// Under `u`, an empty match moves on by a code point: a pair is never split.
+		const points = place(regexpProgram("x*", "u"));
+		const text = "a\u{1F600}b";
+		expect(regexps_.regexpReplace(points, text, "-", true, false)).toBe(
+			text.replace(/x*/gu, "-")
+		);
+		expect(regexps_.regexpAll(points, text, false)).toEqual(text.match(/x*/gu));
+		expect(regexps_.regexpSplit(points, text, -1)).toEqual(text.split(/x*/u));
+		heap.release(points);
+	});
+
+	it("folds `new RegExp` when compiling, as Node.js loads the file, and finds what only it reads", () => {
+		const {
+			constantRegExps
+		} = require("../../../tooling/ironclad/regexp-program");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/made-regexps.js"
+		);
+		const { regexps, compileTimeOnly } = constantRegExps(
+			fs.readFileSync(filename, "utf8"),
+			filename
+		);
+		expect(String(regexps.get("KEYWORD"))).toBe("/^(?:let|const|var)\\b/i");
+		expect([...compileTimeOnly].sort()).toEqual([
+			"KEYWORDS",
+			"NAMES",
+			"UNITS",
+			"anyCase"
+		]);
+		// A constant two folds read, a whole module imported, one kept for what runs and
+		// what it reads, a destructured one, and code that runs.
+		const shared = constantRegExps(
+			[
+				'const words = require("./made-regexps-words");',
+				'const A = "a";',
+				"const B = A + words.KEYWORDS[0];",
+				"const ONE = new RegExp(B);",
+				'const TWO = new RegExp(B + "!");',
+				"const { length } = B;",
+				"function runs() { return B + length; }"
+			].join("\n"),
+			filename
+		);
+		expect([...shared.regexps.values()].map(String)).toEqual([
+			"/alet/",
+			"/alet!/"
+		]);
+		// What runs reads `B`, so `A` and the import it reads are kept too.
+		expect([...shared.compileTimeOnly]).toEqual([]);
 	});
 
 	it("stops at an instruction it does not know", () => {
-		const program = place([2, 0, 0, 99]);
+		const program = place([2, 0, 0, 0, 99]);
 		expect(() => regexpMatch(program, "a", 0, false)).toThrow("unreachable");
 		heap.release(program);
 	});

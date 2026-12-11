@@ -20,7 +20,9 @@ const { load32, trap } = require("./memory");
 const SLOT_COUNT = 0;
 const REGISTER_COUNT = 1;
 const ANCHORED = 2;
-const HEADER = 3;
+// Whether it reads code points, as the `u` flag does: `1` or `0`.
+const UNICODE = 3;
+const HEADER = 4;
 
 // The instructions, each an opcode and its operands, in words.
 const OP_MATCH = 0;
@@ -48,6 +50,16 @@ const OP_MARK = 13;
 const OP_CHECK = 14;
 // Unset the capture slots `from` up to `to`: `OP_CLEAR from to`.
 const OP_CLEAR = 15;
+// A lookbehind's body reads leftward: the unit, class, any and backreference before the position.
+const OP_CHAR_BACK = 16;
+const OP_CLASS_BACK = 17;
+const OP_ANY_BACK = 18;
+const OP_BACKREF_BACK = 19;
+// Under the `u` flag, a class and any read a code point: a surrogate pair is one.
+const OP_CLASS_POINT = 20;
+const OP_ANY_POINT = 21;
+// A backreference under `i`: `OP_BACKREF_FOLD group table`, the table each folding unit's canonical one.
+const OP_BACKREF_FOLD = 22;
 
 // The backtrack stack's entries, three words each: a choice, or a value to restore.
 const CHOICE = 0;
@@ -88,6 +100,93 @@ function inClass(program, table, unit) {
 		}
 	}
 	return false;
+}
+
+/**
+ * @param {i32} unit a code unit
+ * @returns {boolean} whether it ends a line, which `.` does not match
+ */
+function isLineTerminator(unit) {
+	return unit === 10 || unit === 13 || unit === 0x2028 || unit === 0x2029;
+}
+
+/**
+ * @param {string} text the text
+ * @param {i32} pos a position in it
+ * @returns {i32} the length of the code point there: 2 for a surrogate pair, else 1
+ */
+function pointLength(text, pos) {
+	if (pos + 1 >= text.length) return 1;
+	const high = text.charCodeAt(pos);
+	const low = text.charCodeAt(pos + 1);
+	return high >= 0xd800 && high <= 0xdbff && low >= 0xdc00 && low <= 0xdfff
+		? 2
+		: 1;
+}
+
+/**
+ * @param {string} text the text
+ * @param {i32} pos a position in it
+ * @returns {i32} the code point there, a lone surrogate as itself
+ */
+function pointAt(text, pos) {
+	const unit = text.charCodeAt(pos);
+	if (pointLength(text, pos) === 1) return unit;
+	return (unit - 0xd800) * 0x400 + text.charCodeAt(pos + 1) - 0xdc00 + 0x10000;
+}
+
+/**
+ * @param {i32} program a program
+ * @param {i32} table its fold table: a count, then pairs of a unit and its canonical unit, by unit
+ * @param {i32} unit a code unit
+ * @returns {i32} the unit `i` compares it as, JavaScript's `Canonicalize`
+ */
+function canonical(program, table, unit) {
+	if (unit < 128) return unit >= 97 && unit <= 122 ? unit - 32 : unit;
+	let low = 0;
+	let high = word(program, table) - 1;
+	while (low <= high) {
+		const middle = (low + high) >> 1;
+		const pair = table + 1 + middle * 2;
+		const at = word(program, pair);
+		if (unit < at) high = middle - 1;
+		else if (unit > at) low = middle + 1;
+		else return word(program, pair + 1);
+	}
+	return unit;
+}
+
+/**
+ * How a backreference matches: the text its group captured, again.
+ * @borrow slots
+ * @param {i32} program the program
+ * @param {string} text the text
+ * @param {Int32Array} slots the capture slots
+ * @param {i32} group the group
+ * @param {i32} position where the copy starts, or ends when reading leftward
+ * @param {boolean} backward whether it reads leftward
+ * @param {i32} table the fold table under `i`, `-1` without it
+ * @returns {i32} how many units it matched, `-1` when it did not; a group that did not take part matches none
+ */
+function backreference(program, text, slots, group, position, backward, table) {
+	const start = slots[group * 2];
+	const end = slots[group * 2 + 1];
+	if (start < 0 || end < 0) return 0;
+	const length = end - start;
+	const from = backward ? position - length : position;
+	if (from < 0 || from + length > text.length) return -1;
+	for (let i = 0; i < length; i++) {
+		const captured = text.charCodeAt(start + i);
+		const here = text.charCodeAt(from + i);
+		if (captured === here) continue;
+		if (
+			table === -1 ||
+			canonical(program, table, captured) !== canonical(program, table, here)
+		) {
+			return -1;
+		}
+	}
+	return length;
 }
 
 /**
@@ -174,8 +273,7 @@ function run(program, text, pc, pos, slots, registers, stack) {
 					failed = true;
 					break;
 				}
-				const unit = text.charCodeAt(position);
-				if (unit === 10 || unit === 13 || unit === 0x2028 || unit === 0x2029) {
+				if (isLineTerminator(text.charCodeAt(position))) {
 					failed = true;
 				} else {
 					position++;
@@ -241,33 +339,24 @@ function run(program, text, pc, pos, slots, registers, stack) {
 				}
 				break;
 			}
-			case 12: {
-				// OP_BACKREF
-				const group = word(program, at + 1);
-				const start = slots[group * 2];
-				const end = slots[group * 2 + 1];
-				// A group that did not take part matches the empty string.
-				if (start < 0 || end < 0) {
-					at += 2;
-					break;
-				}
-				const length = end - start;
-				if (position + length > text.length) {
+			case 12: // OP_BACKREF
+			case 19: // OP_BACKREF_BACK
+			case 22: {
+				// OP_BACKREF_FOLD
+				const length = backreference(
+					program,
+					text,
+					slots,
+					word(program, at + 1),
+					position,
+					op === 19,
+					op === 22 ? word(program, at + 2) : -1
+				);
+				if (length === -1) {
 					failed = true;
-					break;
-				}
-				let same = true;
-				for (let i = 0; i < length; i++) {
-					if (text.charCodeAt(start + i) !== text.charCodeAt(position + i)) {
-						same = false;
-						break;
-					}
-				}
-				if (same) {
-					position += length;
-					at += 2;
 				} else {
-					failed = true;
+					position += op === 19 ? -length : length;
+					at += op === 22 ? 3 : 2;
 				}
 				break;
 			}
@@ -294,6 +383,64 @@ function run(program, text, pc, pos, slots, registers, stack) {
 				at += 3;
 				break;
 			}
+			case 16: // OP_CHAR_BACK
+				if (
+					position > 0 &&
+					text.charCodeAt(position - 1) === word(program, at + 1)
+				) {
+					position--;
+					at += 2;
+				} else {
+					failed = true;
+				}
+				break;
+			case 17: // OP_CLASS_BACK
+				if (
+					position > 0 &&
+					inClass(
+						program,
+						word(program, at + 1),
+						text.charCodeAt(position - 1)
+					) !==
+						(word(program, at + 2) === 1)
+				) {
+					position--;
+					at += 3;
+				} else {
+					failed = true;
+				}
+				break;
+			case 18: // OP_ANY_BACK
+				if (position > 0 && !isLineTerminator(text.charCodeAt(position - 1))) {
+					position--;
+					at++;
+				} else {
+					failed = true;
+				}
+				break;
+			case 20: // OP_CLASS_POINT
+				if (
+					position < text.length &&
+					inClass(program, word(program, at + 1), pointAt(text, position)) !==
+						(word(program, at + 2) === 1)
+				) {
+					position += pointLength(text, position);
+					at += 3;
+				} else {
+					failed = true;
+				}
+				break;
+			case 21: // OP_ANY_POINT
+				if (
+					position < text.length &&
+					!isLineTerminator(text.charCodeAt(position))
+				) {
+					position += pointLength(text, position);
+					at++;
+				} else {
+					failed = true;
+				}
+				break;
 			default:
 				trap();
 		}
@@ -359,6 +506,25 @@ function undoTo(stack, mark, slots, registers) {
 }
 
 /**
+ * Where the next match is tried from after one at `pos`, or after an empty one.
+ * @param {string} text the text
+ * @param {i32} pos a position
+ * @param {boolean} unicode whether the program reads code points, so a pair is stepped over whole
+ * @returns {i32} how far to step
+ */
+function step(text, pos, unicode) {
+	return unicode ? pointLength(text, pos) : 1;
+}
+
+/**
+ * @param {i32} program a program
+ * @returns {boolean} whether it reads code points, under the `u` flag
+ */
+function isUnicode(program) {
+	return word(program, UNICODE) === 1;
+}
+
+/**
  * Finds the first match at or after `start`, or only at `start` when sticky.
  * @param {i32} program a program
  * @param {string} text the text
@@ -378,7 +544,8 @@ function regexpMatch(program, text, start, sticky) {
 		sticky || word(program, ANCHORED) === 1
 			? Math.min(start, text.length)
 			: text.length;
-	for (let from = start; from <= last; from++) {
+	const unicode = word(program, UNICODE) === 1;
+	for (let from = start; from <= last; from += step(text, from, unicode)) {
 		for (let slot = 0; slot < slots.length; slot++) slots[slot] = -1;
 		const end = run(program, text, HEADER, from, slots, registers, stack);
 		if (end !== -1) {
@@ -481,8 +648,11 @@ function regexpReplace(program, text, replacement, global, sticky) {
 		out += expand(replacement, text, slots);
 		kept = slots[1];
 		if (!global) break;
-		// An empty match moves on by one, as JavaScript's does without the `u` flag.
-		at = slots[1] === slots[0] ? slots[1] + 1 : slots[1];
+		// An empty match moves on by one unit, or one code point under `u`.
+		at =
+			slots[1] === slots[0]
+				? slots[1] + step(text, slots[1], isUnicode(program))
+				: slots[1];
 	}
 	return out + text.slice(kept);
 }
@@ -502,7 +672,10 @@ function regexpAll(program, text, sticky) {
 		const slots = regexpMatch(program, text, at, sticky);
 		if (slots[0] === -1) break;
 		found.push(text.slice(slots[0], slots[1]));
-		at = slots[1] === slots[0] ? slots[1] + 1 : slots[1];
+		at =
+			slots[1] === slots[0]
+				? slots[1] + step(text, slots[1], isUnicode(program))
+				: slots[1];
 	}
 	return found;
 }
@@ -530,7 +703,7 @@ function regexpSplit(program, text, limit) {
 	while (at < text.length) {
 		const slots = regexpMatch(program, text, at, true);
 		if (slots[0] === -1 || slots[1] === kept || slots[1] > text.length) {
-			at++;
+			at += step(text, at, isUnicode(program));
 			continue;
 		}
 		pieces.push(text.slice(kept, at));
@@ -551,10 +724,17 @@ module.exports = {
 	ANCHORED,
 	HEADER,
 	OP_ANY,
+	OP_ANY_BACK,
+	OP_ANY_POINT,
 	OP_BACKREF,
+	OP_BACKREF_BACK,
+	OP_BACKREF_FOLD,
 	OP_CHAR,
+	OP_CHAR_BACK,
 	OP_CHECK,
 	OP_CLASS,
+	OP_CLASS_BACK,
+	OP_CLASS_POINT,
 	OP_CLEAR,
 	OP_END,
 	OP_JUMP,
@@ -568,6 +748,7 @@ module.exports = {
 	OP_WORD_BOUNDARY,
 	REGISTER_COUNT,
 	SLOT_COUNT,
+	UNICODE,
 	regexpAll,
 	regexpMatch,
 	regexpReplace,
