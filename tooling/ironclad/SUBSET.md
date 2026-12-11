@@ -433,6 +433,14 @@ base's constructor and `super.method()` the base's own method. A subclass
 instance goes where its base is expected, and an owner typed as the base frees
 the subclass's own fields too, as `Box<dyn Trait>` does.
 
+A class's `get` and `set` accessors are its methods, named `get:name` and
+`set:name`: reading a property no field has calls its getter, and writing it,
+`=`, `op=`, `++` or `--`, its setter, which borrows `this` mutably. They are
+overridden and dispatched as methods are. `static` accessors, and accessors in
+an object literal, stay refused (`no-accessor`). A top-level function declared
+`@this {C}` takes a `C` as `this`, lent first: `fn.call(instance, …)` calls
+it, as Rust calls a method by its path, `C::fn(&instance, …)`.
+
 A field typed `T | undefined`, for an owned `T`, is Rust's `Option<Box<T>>`: a
 pointer that is null for `undefined`. `=== undefined` and `!== undefined` test
 it; writing `undefined` releases what it held. Using it as its `T`, as
@@ -479,12 +487,12 @@ throws on. An error leaving an export becomes JavaScript's error of that name
 and message. A trap, such as an index out of range, is not an error and is
 never caught.
 
-| Id             | Rule                             | Instead                                | Rust                         |
-| -------------- | -------------------------------- | -------------------------------------- | ---------------------------- |
-| `no-var`       | No `var`                         | `let` or `const`                       | `let` is block-scoped        |
-| `no-arguments` | No `arguments`                   | a rest parameter `...args`             | no variadic functions        |
-| `no-this`      | No `this` outside a class method | pass the value as a parameter          | `self` exists only in `impl` |
-| `no-for-in`    | No `for…in`                      | `for…of` over `Object.keys` or a `Map` | no prototype chain           |
+| Id             | Rule                                                   | Instead                                | Rust                         |
+| -------------- | ------------------------------------------------------ | -------------------------------------- | ---------------------------- |
+| `no-var`       | No `var`                                               | `let` or `const`                       | `let` is block-scoped        |
+| `no-arguments` | No `arguments`                                         | a rest parameter `...args`             | no variadic functions        |
+| `no-this`      | No `this` outside a class method or a `@this` function | pass the value as a parameter          | `self` exists only in `impl` |
+| `no-for-in`    | No `for…in`                                            | `for…of` over `Object.keys` or a `Map` | no prototype chain           |
 
 ```js
 // rejected: no-var, no-arguments
@@ -511,14 +519,14 @@ function sum(...values) {
 Features with no fixed meaning before the program runs, so nothing can compile
 them ahead of time:
 
-| Id                | Rule                        | Why                                                 |
-| ----------------- | --------------------------- | --------------------------------------------------- |
-| `strict-equality` | No `==` or `!=`             | they convert their operands; Rust compares one type |
-| `no-with`         | No `with`                   | names resolve at run time                           |
-| `no-delete`       | No `delete`                 | it changes an object's layout; set `undefined`      |
-| `no-eval`         | No `eval` or `new Function` | code built at run time                              |
-| `no-accessor`     | No getters or setters       | code runs where a field looks read or written       |
-| `no-proxy`        | No `Proxy`                  | code runs on every access                           |
+| Id                | Rule                                    | Why                                                 |
+| ----------------- | --------------------------------------- | --------------------------------------------------- |
+| `strict-equality` | No `==` or `!=`                         | they convert their operands; Rust compares one type |
+| `no-with`         | No `with`                               | names resolve at run time                           |
+| `no-delete`       | No `delete`                             | it changes an object's layout; set `undefined`      |
+| `no-eval`         | No `eval` or `new Function`             | code built at run time                              |
+| `no-accessor`     | No static or literal getters or setters | code runs where a field looks read or written       |
+| `no-proxy`        | No `Proxy`                              | code runs on every access                           |
 
 ```js
 // rejected: strict-equality, no-delete
