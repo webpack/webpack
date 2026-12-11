@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";if(a){d(),e()}else f();if(a===1)b();!function(){for(k in o)",
+		"contains": ";if(a){d(),e()}else f();if(a===1)b();for(k in o)break;",
 		"presets": [
 			"default"
 		],

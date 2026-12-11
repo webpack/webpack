@@ -196,7 +196,7 @@ var a=2;a=3/a;console.log(a);var c=1;c++;c+=2;console.log(c);function divide(){v
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(1.5),console.log(4);function divide(){return 3/2}var it=function*(){return yield 1,2}();console.log(divide(),divide(),function(){var b=2;try{return b=3}finally{console.log(b)}}(),it.next().value,it.next().value);try{!function(){throw 6}()}catch(e){console.log(e)}
+console.log(1.5),console.log(4);function divide(){return 3/2}var it=function*(){return yield 1,2}();console.log(divide(),divide(),function(){var b=2;try{return b=3}finally{console.log(b)}}(),it.next().value,it.next().value);try{throw 6}catch(e){console.log(e)}
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code

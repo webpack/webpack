@@ -226,7 +226,7 @@ const f=()=>x;const g=()=>y;function h(){return z}const x=2,y=3,z=4;console.log(
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-console.log(2,3,4,2,3,4);try{!function(){console.log(value);let value=1}()}catch(e){console.log(e.name)}try{console.log(function(){let value=value;return value}())}catch(e){console.log(e.name)}console.log(function(run){run();let value=5;return value}(function(){})),console.log("Hello");
+console.log(2,3,4,2,3,4);try{console.log(value);let value=1}catch(e){console.log(e.name)}try{console.log(function(){let value=value;return value}())}catch(e){console.log(e.name)}console.log(function(run){run();let value=5;return value}(function(){})),console.log("Hello");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -238,5 +238,5 @@ const f=()=>x,g=()=>y;function h(){return z}const x=2,y=3,z=4;console.log(2,3,4,
 ## prints {"mode":"minify","compress":{"module":true},"mangle":{"toplevel":true},"module":true}: code
 
 ```
-console.log(2,3,4,2,3,4);try{!function(){console.log(n);let n=1}()}catch(n){console.log(n.name)}try{console.log(function(){let n=n;return n}())}catch(n){console.log(n.name)}console.log(function(n){n();let e=5;return e}(function(){})),console.log("Hello");
+console.log(2,3,4,2,3,4);try{console.log(n);let n=1}catch(n){console.log(n.name)}try{console.log(function(){let n=n;return n}())}catch(n){console.log(n.name)}console.log(function(n){n();let e=5;return e}(function(){})),console.log("Hello");
 ```
