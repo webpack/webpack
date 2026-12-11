@@ -65,16 +65,61 @@ function records(n) {
 	);
 }
 
+/** @type {Point} */
+const ORIGIN = Object.freeze({ x: 0, y: 0 });
+
+/**
+ * @param {i32} n a number
+ * @returns {Point} a point on the diagonal
+ */
+function diagonal(n) {
+	return Object.freeze({ x: n, y: n });
+}
+
+const CORNER = diagonal(7);
+
+// Module-level calls of no function of the file: left unread.
+const ROOT = Math.sqrt(4);
+const ELSEWHERE = String(1);
+
+/**
+ * @param {Iterable<i32>} values numbers, a list as they are passed
+ * @param {(i32 | undefined)[]} gaps numbers some of which are missing
+ * @returns {i32} their sum, the missing ones left out
+ */
+function summed(values, gaps) {
+	let total = 0;
+	for (const value of values) total += value;
+	for (const gap of gaps) if (gap !== undefined) total += gap;
+	return total;
+}
+
+/**
+ * @param {i32} n a number
+ * @returns {i32} what frozen points, a point a call made and lists give
+ */
+function frozen(n) {
+	const point = diagonal(n);
+	/** @type {i32[]} */
+	const values = [ORIGIN.x, CORNER.y, point.x];
+	/** @type {(i32 | undefined)[]} */
+	const gaps = [1, undefined, 2];
+	return summed(values, gaps);
+}
+
 /** @typedef {Point[]} Points */
 
 /**
  * @param {Points} points points, a list no record is
  * @param {{ [key: string]: i32 }} index an index signature, no record
  * @param {{ apply: (value: i32) => i32, table: Map<string, i32> }} hooks a function among its fields
+ * @param {(string) | (i32)} either one of two types, no one in parentheses
  * @returns {i32} nothing reaches it
  */
-function unread(points, index, hooks) {
-	return points.length;
+function unread(points, index, hooks, either) {
+	/** @type {i32[]} */
+	const holes = [1, , 2];
+	return points.length + holes.length;
 }
 
-module.exports = { records };
+module.exports = { frozen, records };
