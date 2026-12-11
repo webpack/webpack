@@ -2100,6 +2100,26 @@ describe("ironclad/compiled programs", () => {
 		]);
 	});
 
+	it("matches Node.js on conditions read as JavaScript reads them", async () => {
+		expect(
+			await differences("truthiness", [
+				...callsOf("plain", [
+					[0, 0, ""],
+					[256, Number.NaN, "a"],
+					[3, -0.5, "ab"],
+					[-1, 1e-50, ""]
+				]),
+				...callsOf("optional", [
+					[0, "a", 1.5],
+					[15, "a", 1.5],
+					[0, "", 0],
+					[6, "", Number.NaN],
+					[9, "b", -2]
+				])
+			])
+		).toEqual([]);
+	});
+
 	it("matches Node.js on functions typed by one `@type` function type", async () => {
 		expect(
 			await differences(
@@ -2828,6 +2848,14 @@ describe("ironclad/subset", () => {
 		).toEqual(["5:10 typed-return", "6:9 no-this"]);
 	});
 
+	it("reports a condition that gives no value", () => {
+		expect(
+			check(
+				"/** @returns {void} */\nfunction none() {}\n/** @returns {void} */\nfunction f() {\n\tif (none() || !none()) f();\n}\n"
+			)
+		).toEqual(["5:6 condition-not-bool"]);
+	});
+
 	it("reports with, which strict mode cannot parse", () => {
 		expect(check("with (Math) max(1, 2);")).toEqual(["1:1 no-with"]);
 	});
@@ -2882,7 +2910,6 @@ describe("ironclad/numbers", () => {
 			"45:19 mismatched-types: expected `u8`, found `1.5`",
 			"47:17 mismatched-types: expected `i64`, found `1`",
 			"51:14 mismatched-types: expected `f32`, found `f64`",
-			"54:6 condition-not-bool: expected `bool`, found `u8`; compare explicitly",
 			"56:12 mismatched-types: expected `i32`, found `i64`"
 		]);
 	});
@@ -3028,7 +3055,7 @@ describe("ironclad/numbers", () => {
 					'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
 					"/**",
 					" * @param {string} text a string",
-					" * @returns {i32} rejected three times",
+					" * @returns {i32} rejected twice",
 					" */",
 					"function strings(text) {",
 					"	const word = text.slice(0, text.indexOf(' ', 1)) + '!';",
@@ -3038,7 +3065,6 @@ describe("ironclad/numbers", () => {
 				].join("\n")
 			)
 		).toEqual([
-			"8:6 condition-not-bool: expected `bool`, found `string`; compare explicitly",
 			"8:35 mismatched-types: expected `i32`, found `1.5`",
 			"9:41 mixed-types: `string` and `1` in one expression; convert one first"
 		]);
@@ -3128,10 +3154,7 @@ describe("ironclad/numbers", () => {
 				({ line, column, rule, message }) =>
 					`${line}:${column} ${rule}: ${message}`
 			)
-		).toEqual([
-			"26:13 mismatched-types: expected `i32`, found `2.5`",
-			"35:6 condition-not-bool: expected `bool`, found `string`; compare explicitly"
-		]);
+		).toEqual(["26:13 mismatched-types: expected `i32`, found `2.5`"]);
 	});
 });
 

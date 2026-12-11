@@ -223,7 +223,7 @@ const RULES = {
 	"mismatched-types":
 		"a value assigned, passed or returned needs its target's type",
 	"literal-out-of-range": "a literal needs to fit in its type",
-	"condition-not-bool": "a condition needs to be a `bool`; compare explicitly"
+	"condition-not-bool": "a condition needs a value; `void` has no truth"
 };
 
 /** @typedef {keyof typeof RULES} Rule */
@@ -2642,20 +2642,25 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * A condition reads any value as JavaScript does: `undefined`, `null`,
+		 * `0`, `NaN` and `""` are false. One giving nothing has no truth.
 		 * @param {number} node an expression used as a condition
 		 */
 		const condition = (node) => {
-			const value = typeOf(node);
-			// A `bool | undefined` tests as JavaScript's: `undefined` is false.
 			if (
-				value.type !== null &&
-				value.type !== "bool" &&
-				value.type !== "bool | undefined"
+				site.type(node) === NodeType.LogicalExpression &&
+				site.textOf(Part.operator, node) !== "??"
 			) {
+				condition(site.field(0, Field.left, node));
+				condition(site.field(0, Field.right, node));
+				return;
+			}
+			const value = typeOf(node);
+			if (value.type === "void") {
 				report(
 					"condition-not-bool",
 					site.start(node),
-					`expected \`bool\`, found ${describe(value)}; compare explicitly`
+					`expected a value, found ${describe(value)}`
 				);
 			}
 		};
