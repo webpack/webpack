@@ -1,6 +1,6 @@
-// The Rust twin of index.js: rustc rejects the same lines. Two differ: `300`
-// for a `u8` is a lint rustc runs only once types check, and Rust infers `1`
-// as an `i64`, where JavaScript's `1` is not a bigint.
+// The Rust twin of index.js: rustc rejects the same lines, but `300` for a `u8`
+// (a lint run once types check), `1` (an `i64` to Rust, not a bigint) and
+// `if byte`, which ironclad reads as JavaScript does, `byte != 0`.
 
 fn mixed(count: i32, ratio: f64) -> i32 {
     let _scaled = count * ratio;
