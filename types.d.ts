@@ -29876,6 +29876,12 @@ declare interface OutputHtmlOptions {
 	meta?: { [index: string]: string };
 
 	/**
+	 * Also build a classic script for each `<script type="module">` a page loads, added as `<script nomodule>` for browsers without ES modules. `true` always builds it, `false` never does. Left unset, it is built with a warning when `output.module` is on and the browserslist targets include browsers without ES modules.
+	 * @since 5.114.0
+	 */
+	nomodule?: boolean;
+
+	/**
 	 * How injected `<script>` tags load. `auto` (default) emits a module script for ES module output and `defer` otherwise; `defer` forces a deferred script; `blocking` emits a plain blocking script.
 	 */
 	scriptLoading?: "auto" | "defer" | "blocking";
