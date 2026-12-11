@@ -31,7 +31,7 @@ module.exports = (env, { testPath }) => {
 						PLUGIN_NAME,
 						{ path: path.join(testPath, "child"), filename: "child.js" },
 						[
-							new EntryPlugin(compiler.context, "./index.js", {
+							new EntryPlugin(compiler.context, "./child.js", {
 								name: "child"
 							})
 						]
