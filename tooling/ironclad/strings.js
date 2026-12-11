@@ -290,6 +290,139 @@ function stringToLowerCase(text) {
 }
 
 /**
+ * Uppercases ASCII letters; a unit past ASCII stops the program, where
+ * `String.prototype.toUpperCase` would map it by Unicode's tables.
+ * @param {i32} text a string
+ * @returns {i32} a new string, ASCII uppercased
+ */
+function stringToUpperCase(text) {
+	const length = load32(text + LENGTH);
+	const raised = stringNew(length, 1);
+	for (let i = 0; i < length; i++) {
+		const unit = unitAt(text, i);
+		if (unit > 127) trap();
+		store8(
+			raised + CHARACTERS + i,
+			unit >= 0x61 && unit <= 0x7a ? unit - 0x20 : unit
+		);
+	}
+	return raised;
+}
+
+/**
+ * @param {i32} text a string
+ * @param {i32} index a position
+ * @returns {i32} a new string of the unit there, empty out of range, as `String.prototype.charAt` gives
+ */
+function stringCharAt(text, index) {
+	if (index >>> 0 >= load32(text + LENGTH) >>> 0) return stringNew(0, 1);
+	const unit = unitAt(text, index);
+	const single = stringNew(1, unit > 0xff ? 2 : 1);
+	if (unit > 0xff) {
+		store16(single + CHARACTERS, unit);
+	} else {
+		store8(single + CHARACTERS, unit);
+	}
+	return single;
+}
+
+/**
+ * @param {i32} text a string
+ * @param {i32} search what it may end with
+ * @param {i32} position where the string ends for the test, clamped to it
+ * @returns {boolean} whether `search` ends there, as `String.prototype.endsWith` gives
+ */
+function stringEndsWith(text, search, position) {
+	const length = load32(text + LENGTH);
+	const searchLength = load32(search + LENGTH);
+	const end = position < 0 ? 0 : position > length ? length : position;
+	const start = end - searchLength;
+	if (start < 0) return false;
+	for (let i = 0; i < searchLength; i++) {
+		if (unitAt(text, start + i) !== unitAt(search, i)) return false;
+	}
+	return true;
+}
+
+/**
+ * @param {i32} text a string
+ * @param {i32} search what to find
+ * @param {i32} from the last start to try, clamped to the string
+ * @returns {i32} where `search` last starts, at `from` or before, `-1` when nowhere
+ */
+function stringLastIndexOf(text, search, from) {
+	const length = load32(text + LENGTH);
+	const searchLength = load32(search + LENGTH);
+	const last = length - searchLength;
+	let i = from < 0 ? 0 : from > last ? last : from;
+	for (; i >= 0; i--) {
+		let matched = true;
+		for (let j = 0; j < searchLength; j++) {
+			if (unitAt(text, i + j) !== unitAt(search, j)) {
+				matched = false;
+				break;
+			}
+		}
+		if (matched) return i;
+	}
+	return -1;
+}
+
+/**
+ * @param {i32} unit a UTF-16 unit
+ * @returns {boolean} whether `trim` drops it: ECMAScript's white space and line terminators
+ */
+function isTrimmed(unit) {
+	if (unit <= 0x20) return unit === 0x20 || (unit >= 0x09 && unit <= 0x0d);
+	if (unit < 0xa0) return false;
+	return (
+		unit === 0xa0 ||
+		unit === 0x1680 ||
+		(unit >= 0x2000 && unit <= 0x200a) ||
+		unit === 0x2028 ||
+		unit === 0x2029 ||
+		unit === 0x202f ||
+		unit === 0x205f ||
+		unit === 0x3000 ||
+		unit === 0xfeff
+	);
+}
+
+/**
+ * @param {i32} text a string
+ * @param {boolean} start whether to drop white space at its start
+ * @param {boolean} end whether to drop white space at its end
+ * @returns {i32} a new string, as `trim`, `trimStart` or `trimEnd` gives
+ */
+function stringTrim(text, start, end) {
+	let to = load32(text + LENGTH);
+	let from = 0;
+	if (start) {
+		while (from < to && isTrimmed(unitAt(text, from))) from++;
+	}
+	if (end) {
+		while (to > from && isTrimmed(unitAt(text, to - 1))) to--;
+	}
+	return stringSlice(text, from, to);
+}
+
+/**
+ * @param {i32} text a string
+ * @param {i32} count how many times, a negative one stopping the program as JavaScript throws
+ * @returns {i32} a new string, the string that many times
+ */
+function stringRepeat(text, count) {
+	if (count < 0) trap();
+	const length = load32(text + LENGTH);
+	const width = load32(text + WIDTH);
+	const repeated = stringNew(length * count, width);
+	for (let i = 0; i < count; i++) {
+		copyUnits(text, 0, length, repeated, i * length);
+	}
+	return repeated;
+}
+
+/**
  * Scans for the first unit whose membership in a class is `stop`: a class of
  * ASCII units as four 32-bit words of bits, and whether units past ASCII are in it.
  * @param {i32} text a string
@@ -321,19 +454,25 @@ module.exports = {
 	CHARACTERS,
 	LITERAL,
 	TO_END,
+	stringCharAt,
 	stringCharCodeAt,
 	stringConcat,
+	stringEndsWith,
 	stringEquals,
 	stringHash,
 	stringIndexOf,
+	stringLastIndexOf,
 	stringLength,
 	stringNew,
 	stringPointLength,
 	stringRelease,
+	stringRepeat,
 	stringRetain,
 	stringScanClass,
 	stringSetUnit,
 	stringSlice,
 	stringStartsWith,
-	stringToLowerCase
+	stringToLowerCase,
+	stringToUpperCase,
+	stringTrim
 };
