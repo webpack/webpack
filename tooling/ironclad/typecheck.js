@@ -415,6 +415,7 @@ const CLOSURE = "closure:";
 const CALLBACK_METHODS = new Map([
 	["every", "bool"],
 	["filter", "bool"],
+	["find", "bool"],
 	["findIndex", "bool"],
 	["forEach", null],
 	["map", null],
@@ -1128,13 +1129,17 @@ const checkNumbers = (code, filename, facts) => {
 		const optional = /^(.+?)\s*\|\s*(undefined|null)$/.exec(trimmed);
 		if (optional !== null) {
 			const base = typeIn(optional[1]);
+			// Or of a string, boolean or number but a 64-bit integer, which has no spare value.
 			return base !== null &&
 				(classes.has(base) ||
 					base === MATCH ||
 					ARRAY_ELEMENTS.has(base) ||
 					listElement(base) !== null ||
 					mapTypes(base) !== null ||
-					setElement(base) !== null)
+					setElement(base) !== null ||
+					base === "string" ||
+					base === "bool" ||
+					(NUMBER_TYPES.has(base) && !BIG_INTEGERS.has(base)))
 				? `${base} | ${optional[2]}`
 				: null;
 		}
@@ -1744,6 +1749,18 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const store = (target, value, node) => {
 			if (target === null || target === "void" || value.type === null) return;
+			// A value goes where it may be `undefined`, as `Some(value)` does; one
+			// that may be `undefined` goes where it may not as what it holds, as `unwrap`.
+			const base = optionalBase(target);
+			const held = optionalBase(value.type);
+			if (base !== null && held === null) {
+				store(base, value, node);
+				return;
+			}
+			if (base === null && held !== null) {
+				store(target, { ...value, type: held }, node);
+				return;
+			}
 			// A closure is passed as its signature's function type.
 			if (functionOf(target) !== null && value.type.startsWith(CLOSURE)) {
 				const closure = /** @type {Signature} */ (signatures.get(value.type));
@@ -1768,13 +1785,22 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
-		 * @param {Typed} left one operand
-		 * @param {Typed} right the other
+		 * @param {Typed} written one operand
+		 * @param {Typed} other the other
 		 * @param {number} node the expression
 		 * @returns {Typed} the type they share
 		 */
-		const unify = (left, right, node) => {
-			if (left.type === null || right.type === null) return UNKNOWN;
+		const unify = (written, other, node) => {
+			if (written.type === null || other.type === null) return UNKNOWN;
+			// A value that may be `undefined` is used as what it holds, as `unwrap` reads it.
+			const left = {
+				...written,
+				type: /** @type {string} */ (unwrapped(written.type))
+			};
+			const right = {
+				...other,
+				type: /** @type {string} */ (unwrapped(other.type))
+			};
 			if (left.literal !== null && right.literal !== null) {
 				return {
 					type: left.float || right.float ? "f64" : left.type,
@@ -1795,9 +1821,9 @@ const checkNumbers = (code, filename, facts) => {
 				[right, left]
 			]) {
 				if (
-					SMALL_INTEGERS.has(/** @type {string} */ (narrow.type)) &&
-					SMALL_INTEGERS.has(/** @type {string} */ (wide.type)) &&
-					fits(/** @type {string} */ (wide.type), narrow)
+					SMALL_INTEGERS.has(narrow.type) &&
+					SMALL_INTEGERS.has(wide.type) &&
+					fits(wide.type, narrow)
 				) {
 					return of(wide.type);
 				}
@@ -2516,7 +2542,12 @@ const checkNumbers = (code, filename, facts) => {
 		 */
 		const condition = (node) => {
 			const value = typeOf(node);
-			if (value.type !== null && value.type !== "bool") {
+			// A `bool | undefined` tests as JavaScript's: `undefined` is false.
+			if (
+				value.type !== null &&
+				value.type !== "bool" &&
+				value.type !== "bool | undefined"
+			) {
 				report(
 					"condition-not-bool",
 					site.start(node),
@@ -2574,6 +2605,7 @@ const checkNumbers = (code, filename, facts) => {
 				return of(returns === null ? null : `Array<${returns}>`);
 			}
 			if (property === "filter") return of(receiver);
+			if (property === "find") return of(`${listed} | undefined`);
 			if (property === "findIndex") return of("i32");
 			if (property === "some" || property === "every") return of("bool");
 			return of("void");

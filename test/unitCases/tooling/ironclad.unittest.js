@@ -2040,6 +2040,40 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on strings, booleans and numbers that may be undefined or null, and find", async () => {
+		expect(
+			await differences("optionals", [
+				...callsOf("described", [["a bb ccc d"], ["a b"]]),
+				...callsOf("entries", [["k", "v"]]),
+				...callsOf("kinds", [[0], [1], [2]]),
+				...callsOf("firstSquare", [[10], [100]]),
+				...callsOf("firstLong", [["a bbb"], ["a b"]]),
+				...callsOf("longOrNull", [[undefined], ["x yyyy"], ["x y"]])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses find over instances, and an exported number that may be undefined", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-optionals.js"
+		);
+		await expect(
+			compile(
+				fs.readFileSync(filename, "utf8"),
+				"refused-optionals.js",
+				filename
+			)
+		).rejects.toThrow(
+			[
+				"refused-optionals.js:26:2: `find` over arrays or instances would lend one past the call: not supported yet",
+				"refused-optionals.js:38:27: an exported function takes and returns no number or boolean that may be `undefined` yet"
+			].join("\n")
+		);
+	});
+
 	it("refuses closures it does not compile yet, each with why", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
@@ -3018,7 +3052,7 @@ describe("ironclad/numbers", () => {
 					"	return KINDS.get(key) + size + inferred.size;",
 					"}",
 					"/**",
-					" * @returns {i32} a number that may be `undefined` is not a type yet",
+					" * @returns {i32} a number that may be `undefined`, read as the number it holds",
 					" */",
 					"function maybe() {",
 					"	/** @type {i32 | undefined} */",
