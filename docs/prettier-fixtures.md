@@ -66,6 +66,10 @@ Their `expected.json` files record 147 scoped expectations by relation, reproduc
 The shared matcher rejects stale expectations, including Markdown semantic differences.
 These expectations document existing behavior; they do not establish correctness.
 
+Bun 1.4.3 also refuses the valid output `for(let.a in foo)` from a parenthesized input.
+One additional expectation applies only to Bun; Node still checks the fixture without that exception.
+The for-in grammar excludes only a leading `let [` token sequence, so this records an engine defect.
+
 Most JavaScript findings concern source-frequency name ranking and incomplete second-pass compression.
 One valid input exposes numeric import-attribute keys losing required quotes.
 CSS includes preprocessor recovery differences and two optimizer ordering gaps; HTML includes template protections and one empty-element ordering gap.
