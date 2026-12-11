@@ -25,3 +25,11 @@ Stylesheet[0,47]
 ```
 a:after{content:"café"}
 ```
+
+## prints {"mode":"beautify"}: code
+
+```
+@charset "UTF-8";a:after {
+content: "café";
+}
+```

@@ -28,9 +28,3 @@ delete `x${f()}`;
 ```
 delete`x${f()}`;
 ```
-
-## prints {"mode":"beautify"}: code
-
-```
-delete `x${f()}`;
-```
