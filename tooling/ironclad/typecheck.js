@@ -351,7 +351,15 @@ const STRING_METHODS = new Map(
 		["startsWith", ["string", "i32"], "bool"],
 		["includes", ["string", "i32"], "bool"],
 		["toLowerCase", [], "string"],
-		["split", ["string"], "Array<string>"]
+		["split", ["string"], "Array<string>"],
+		["charAt", ["i32"], "string"],
+		["endsWith", ["string", "i32"], "bool"],
+		["lastIndexOf", ["string", "i32"], "i32"],
+		["repeat", ["i32"], "string"],
+		["toUpperCase", [], "string"],
+		["trim", [], "string"],
+		["trimStart", [], "string"],
+		["trimEnd", [], "string"]
 	]).map(([name, parameters, returns]) => [
 		name,
 		{
