@@ -3,7 +3,10 @@
 const { spawnSync } = require("child_process");
 const { javascript } = require("webpack");
 const { fixture } = require("../../helpers/fixture");
-const { behaviorOf } = require("../../helpers/syntaxInvariants/javascript");
+const {
+	behaviorOf,
+	runsModules
+} = require("../../helpers/syntaxInvariants/javascript");
 const vm = require("vm");
 
 // These regressions exercise Node's native module evaluation and worker error propagation.
@@ -55,6 +58,16 @@ setTimeout(() => {}, 50);`;
 };
 
 describe("JavaScript fixture behavior", () => {
+	(runsModules() ? it : it.skip)(
+		"observes a module fixture's transcript",
+		() => {
+			const source = fixture("javascript", "minify-logical-guard-rest");
+			expect(behaviorOf(source, true).transcript).toBe(
+				"first,skip,1,before,before,after,end"
+			);
+		}
+	);
+
 	testModules(
 		"keeps a module's outer-realm rejection inside its sandbox worker",
 		() => {
