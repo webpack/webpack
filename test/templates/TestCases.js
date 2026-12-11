@@ -37,6 +37,7 @@ const fs = require("graceful-fs");
 const rimraf = require("rimraf");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const captureStdio = require("../helpers/captureStdio");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
@@ -187,16 +188,18 @@ const describeCases = (config) => {
 
 						const MinimizerPlugin = require("minimizer-webpack-plugin");
 
-						const minimizerForTesting = new MinimizerPlugin({
-							minify: require("../../lib/javascript/jsMinify"),
-							// cases read `Function#name`, which only a production build may change
-							// cspell:ignore fnames, classnames
-							...(process.env.WEBPACK_TEST_MINIMIZE && {
-								minimizerOptions: {
+						// cases read `Function#name`, which only a production build may change
+						// cspell:ignore fnames, classnames
+						/** @type {{ compress: { keep_fnames: boolean, keep_classnames: boolean }, mangle: { keep_fnames: boolean, keep_classnames: boolean }, ecma?: number } | undefined} */
+						const minimizerOptions = process.env.WEBPACK_TEST_MINIMIZE
+							? {
 									compress: { keep_fnames: true, keep_classnames: true },
 									mangle: { keep_fnames: true, keep_classnames: true }
 								}
-							}),
+							: undefined;
+						const minimizerForTesting = new MinimizerPlugin({
+							minify: require("../../lib/javascript/jsMinify"),
+							...(minimizerOptions && { minimizerOptions }),
 							parallel: false
 						});
 						/** @type {Configuration} */
@@ -340,6 +343,7 @@ const describeCases = (config) => {
 								)
 							}
 						});
+						if (minimizerOptions) capMinimizeEcma(options, minimizerOptions);
 
 						beforeAll((done) => {
 							rimraf(cacheDirectory, done);

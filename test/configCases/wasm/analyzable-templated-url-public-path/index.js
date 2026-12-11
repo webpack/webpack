@@ -9,7 +9,7 @@ const stats = __STATS__.children[__INDEX__];
 // Found rather than named: the chunk's filename may carry a content hash.
 const chunk = () => {
 	const dir = path.join(stats.outputPath, __CHUNK_DIR__);
-	const file = fs.readdirSync(dir).find((name) => name.startsWith("lazy"));
+	const file = fs.readdirSync(dir).find((name) => !name.endsWith(".LICENSE.txt") && name.startsWith("lazy"));
 
 	return fs.readFileSync(path.join(dir, file), "utf8");
 };

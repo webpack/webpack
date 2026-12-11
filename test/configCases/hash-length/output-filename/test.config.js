@@ -2,7 +2,8 @@
 
 const fs = require("fs");
 
-const findFile = (files, regex) => files.find((file) => regex.test(file));
+const findFile = (files, regex) =>
+	files.find((file) => !file.endsWith(".LICENSE.txt") && regex.test(file));
 
 const verifyFilenameLength = (filename, expectedNameLength) => {
 	expect(filename).toMatch(new RegExp(`^.{${expectedNameLength}}$`));

@@ -10,7 +10,7 @@ export const spawn = () =>
 it("should keep the runtime ensureChunk form inside such a worker", () => {
 	const workerChunk = fs
 		.readdirSync(__STATS__.outputPath)
-		.find((f) => f.startsWith("worker_js"));
+		.find((f) => !f.endsWith(".LICENSE.txt") && f.startsWith("worker_js"));
 	const source = fs.readFileSync(
 		path.join(__STATS__.outputPath, workerChunk),
 		"utf8"

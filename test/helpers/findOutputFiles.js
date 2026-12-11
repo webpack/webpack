@@ -14,5 +14,8 @@ module.exports = function findOutputFiles(options, regexp, subpath) {
 		subpath ? path.join(options.output.path, subpath) : options.output.path
 	);
 
-	return files.filter((file) => regexp.test(file));
+	// A minimized build writes `<asset>.LICENSE.txt` beside an asset: never a match.
+	return files.filter(
+		(file) => !file.endsWith(".LICENSE.txt") && regexp.test(file)
+	);
 };

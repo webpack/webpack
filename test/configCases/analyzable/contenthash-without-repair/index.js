@@ -6,10 +6,10 @@ it("should bake the name with no repair pass behind it", async () => {
 	expect(mod.default).toBe("lazy");
 	const dir = __STATS__.outputPath;
 	const entry = __STATS__.assets.find((asset) =>
-		asset.name.startsWith("bundle0.")
+		!asset.name.endsWith(".LICENSE.txt") && asset.name.startsWith("bundle0.")
 	).name;
 	const lazy = __STATS__.assets.find((asset) =>
-		asset.name.startsWith("lazy_js.")
+		!asset.name.endsWith(".LICENSE.txt") && asset.name.startsWith("lazy_js.")
 	).name;
 	const source = fs.readFileSync(path.join(dir, entry), "utf8");
 

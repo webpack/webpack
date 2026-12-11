@@ -31,6 +31,7 @@ const rimraf = require("rimraf");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
 const assertModuleGraph = require("../helpers/assertModuleGraph");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const compareWatchCompilation = require("../helpers/compareWatchCompilation");
 const copyDiff = require("../helpers/copyDiff");
@@ -233,6 +234,7 @@ const describeCases = (config) => {
 									if (!options.optimization.minimize) {
 										options.optimization.minimize = true;
 									}
+									capMinimizeEcma(options);
 								}
 								if (!options.context) options.context = tempDirectory;
 								if (!options.entry) options.entry = "./index.js";

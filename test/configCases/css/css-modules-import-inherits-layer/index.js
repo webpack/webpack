@@ -14,7 +14,9 @@ const path = __non_webpack_require__("path");
 const outsideBaseLayer = (css) => {
 	let result = "";
 	let index = 0;
-	for (const match of css.matchAll(/@layer base\s*\{/g)) {
+	const opening = /@layer base\s*\{/g;
+	let match;
+	while ((match = opening.exec(css)) !== null) {
 		if (match.index < index) continue;
 		result += css.slice(index, match.index);
 		let depth = 1;

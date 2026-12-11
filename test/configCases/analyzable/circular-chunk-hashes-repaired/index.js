@@ -18,7 +18,7 @@ it("should name a mutually importing pair from one place", () => {
 	const dir = __STATS__.outputPath;
 	const names = fs.readdirSync(dir).filter((n) => n.endsWith(".mjs"));
 	const emitted = (prefix) =>
-		/** @type {string} */ (names.find((n) => n.startsWith(prefix)));
+		/** @type {string} */ (names.find((n) => !n.endsWith(".LICENSE.txt") && n.startsWith(prefix)));
 	const read = (prefix) =>
 		fs.readFileSync(path.join(dir, emitted(prefix)), "utf8");
 
@@ -50,7 +50,7 @@ it("should need no repair at all", () => {
 		).toString()
 	);
 	const after = fs.readdirSync(dir);
-	const find = (list, prefix) => list.find((n) => n.startsWith(prefix));
+	const find = (list, prefix) => list.find((n) => !n.endsWith(".LICENSE.txt") && n.startsWith(prefix));
 
 	// The fill only ever lands in the chunk holding the loader, whose own name reads
 	// no hash — so no name goes stale and nothing has to be renamed after it.

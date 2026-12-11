@@ -42,6 +42,7 @@ const { registerPerCaseSnapshotHooks } = require("../harness/snapshot");
 const {
 	reportAnalyzableConformance
 } = require("../helpers/analyzableConformance");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const captureStdio = require("../helpers/captureStdio");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
@@ -195,6 +196,7 @@ const describeCases = (config) => {
 									if (!options.optimization.minimize) {
 										options.optimization.minimize = true;
 									}
+									capMinimizeEcma(options);
 								} else {
 									if (options.optimization.minimize === undefined) {
 										options.optimization.minimize = false;

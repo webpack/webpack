@@ -2,10 +2,10 @@ import fs from "fs";
 import path from "path";
 
 // Never called: building the chunk is the point, running the worker is not.
-// Kept on `globalThis`, so a minimized build does not drop it as dead code.
+// Kept on `STATE`, so a minimized build does not drop it as dead code.
 const spawn = () =>
 	new Worker(new URL("./work.js", import.meta.url), { type: "module" });
-globalThis.spawnWorkJs = spawn;
+STATE.spawnWorkJs = spawn;
 
 const nameStartingWith = (prefix) =>
 	STATS_JSON.assets.find(
