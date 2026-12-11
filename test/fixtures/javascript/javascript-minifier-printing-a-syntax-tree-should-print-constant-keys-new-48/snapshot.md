@@ -118,10 +118,11 @@ Program[0,244] sourceType="module"
 ```
 export function a(v) {
   let s,
-  k = function(x) {
-    s = x;
-    g(x);
-  };
+  k =
+    function(x) {
+      s = x;
+      g(x);
+    };
   v.forEach(
     x => {
       s = x;
@@ -130,9 +131,10 @@ export function a(v) {
   v.forEach(k);
 }
 export function b(r) {
-  const w = () => {
-    p = r;
-  };
+  const w =
+    () => {
+      p = r;
+    };
   w();
   let p;
   w();

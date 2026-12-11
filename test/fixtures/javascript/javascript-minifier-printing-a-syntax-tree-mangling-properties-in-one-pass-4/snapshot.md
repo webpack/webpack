@@ -99,13 +99,14 @@ Program[0,272] sourceType="module"
     function h({ zAlpha = 3, zBeta: g }) {
       return zAlpha + g;
     }
-    var o = {
-      zAlpha: zAlpha,
-      zBeta: zBeta,
-      zSum() {
-        return this.zAlpha;
-      }
-    };
+    var o =
+      {
+        zAlpha: zAlpha,
+        zBeta: zBeta,
+        zSum() {
+          return this.zAlpha;
+        }
+      };
     console.log(
       o.zAlpha,
       o.zBeta.zAlpha,

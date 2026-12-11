@@ -138,11 +138,12 @@ Program[0,645] sourceType="module"
 
 ```
 const id = x => x;
-var o = {
-  m: function() {
-    return this === o;
-  }
-};
+var o =
+  {
+    m: function() {
+      return this === o;
+    }
+  };
 var count = 0;
 function side() {
   count++;

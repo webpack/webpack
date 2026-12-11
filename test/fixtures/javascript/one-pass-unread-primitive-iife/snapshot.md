@@ -207,12 +207,13 @@ Program[0,795] sourceType="module"
 
 ```
 var log = [];
-var b = {
-  valueOf: function() {
-    log.push("valueOf");
-    return 1;
-  }
-};
+var b =
+  {
+    valueOf: function() {
+      log.push("valueOf");
+      return 1;
+    }
+  };
 +function() {
   return 1;
 }(log.push(1));

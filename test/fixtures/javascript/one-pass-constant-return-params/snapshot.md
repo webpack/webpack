@@ -249,12 +249,13 @@ function two(a, b) {
   return "k";
 }
 console.log(two(f(), f()));
-var o = {
-  get x() {
-    console.log("get");
-    return 1;
-  }
-};
+var o =
+  {
+    get x() {
+      console.log("get");
+      return 1;
+    }
+  };
 function read(a) {
   var a = 2;
   return 5;

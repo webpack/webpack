@@ -66,11 +66,8 @@ Document[0,596]
 
 ```
 <svg
-  width="480"
-  height="360"
-  viewBox="0 0 480 360"
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="480" height="360" viewBox="0 0 480 360"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
   <defs>
     <svg id="svg-sub-root" viewBox="0 0 450 450" width="450" height="450">

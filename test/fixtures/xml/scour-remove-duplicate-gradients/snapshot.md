@@ -125,8 +125,7 @@ Document[0,1387]
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
 	<linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
 		<stop offset="0" stop-color="red"/>
@@ -137,26 +136,14 @@ Document[0,1387]
 		<stop offset='1' stop-color='blue'/>
 	</linearGradient>
 	<radialGradient
-  xlink:href="#g1"
-  id="g3"
-  gradientUnits="userSpaceOnUse"
+  xlink:href="#g1" id="g3" gradientUnits="userSpaceOnUse"
   gradientTransform="matrix(1, 0, 0, 0.481529, -718.417, 98.7046)"
-  cx="323.75433"
-  cy="209.73672"
-  fx="323.75433"
-  fy="209.73672"
-  r="6.2794499"
+  cx="323.75433" cy="209.73672" fx="323.75433" fy="209.73672" r="6.2794499"
 />
 	<radialGradient
-  xlink:href="#g2"
-  id="g4"
-  gradientUnits="userSpaceOnUse"
+  xlink:href="#g2" id="g4" gradientUnits="userSpaceOnUse"
   gradientTransform="matrix(1, 0, 0, 0.481529, -718.417, 98.7046)"
-  cx="323.75433"
-  cy="209.73672"
-  fx="323.75433"
-  fy="209.73672"
-  r="6.2794499"
+  cx="323.75433" cy="209.73672" fx="323.75433" fy="209.73672" r="6.2794499"
 />
 	<linearGradient id='g5' x1='0' y1='0' x2='1' y2='1'>
 		<stop offset='0' stop-color='red'/>

@@ -32,14 +32,15 @@ Program[0,77] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {
-  get width() {
-    return m_width;
-  },
-  set width(width) {
-    m_width = width;
-  }
-};
+x =
+  {
+    get width() {
+      return m_width;
+    },
+    set width(width) {
+      m_width = width;
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code

@@ -267,9 +267,10 @@ console.log(blocked(), blocked());
 function written() {
   return 4;
 }
-written = function() {
-  return 5;
-};
+written =
+  function() {
+    return 5;
+  };
 async function later() {
   return 6;
 }

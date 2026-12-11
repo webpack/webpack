@@ -68,15 +68,17 @@ Program[0,154] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = () => {
-  function nested() {}
-  nested();
-};
-y = () => {
-  var n = function() {};
-  n();
-  g();
-};
+x =
+  () => {
+    function nested() {}
+    nested();
+  };
+y =
+  () => {
+    var n = function() {};
+    n();
+    g();
+  };
 function f() {
   function n() {}
   if (a) {

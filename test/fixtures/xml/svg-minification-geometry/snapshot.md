@@ -184,24 +184,16 @@ Document[0,1809]
   <path d="M0 0" transform="matrix(2,0,0,2,10,10)"/><path d="M0 0" transform="translate(1,2)translate(3,4)"/>
   <g transform="translate(5 5)"><path d="M0 0h1"/></g>
   <path
-  d="M0 0"
-  fill="#FF0000"
-  stroke="rgb(255, 0, 0)"
-  stop-color="red"
+  d="M0 0" fill="#FF0000" stroke="rgb(255, 0, 0)" stop-color="red"
   color="#ff000080"
 />
   <path
-  d="M0 0"
-  fill="hsl(0, 100%, 50%)"
-  stroke="currentColor"
+  d="M0 0" fill="hsl(0, 100%, 50%)" stroke="currentColor"
   flood-color="transparent"
 />
   <path
-  d="M0 0"
-  stroke-width="001.500"
-  stroke-dasharray="1, 2 ,3"
-  stroke-dashoffset="+0.5"
-  opacity="1.0"
+  d="M0 0" stroke-width="001.500" stroke-dasharray="1, 2 ,3"
+  stroke-dashoffset="+0.5" opacity="1.0"
 />
   <path d="M0 0" style="fill: #ff0000; stroke-width: 2.0px"/>
   <text x="001.0" y="002.0" dx="1, 2" rotate="0 90">t</text>

@@ -173,15 +173,17 @@ Program[0,806] sourceType="module"
       return { overrides: list };
     }
     function pick(target, fallback) {
-      var picked = function() {
-        if (target.key) return target.value;
-        return fallback;
-      }();
+      var picked =
+        function() {
+          if (target.key) return target.value;
+          return fallback;
+        }();
       var doubled;
-      doubled = function() {
-        if (target.key) return target.value;
-        return fallback;
-      }();
+      doubled =
+        function() {
+          if (target.key) return target.value;
+          return fallback;
+        }();
       console.log(doubled * 2);
       return picked + 1;
     }

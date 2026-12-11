@@ -175,7 +175,8 @@ new Made;
 console.log(
   function() {
     return new Made(0);
-  }().x
+  }()
+    .x
 );
 var flag = 0;
 var calls = [];

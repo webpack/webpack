@@ -383,9 +383,10 @@ function wrap(o) {
   verb("next");
   return i;
   function verb(n) {
-    i[n] = function(v) {
-      v = o[n](v), settle(v.done, v.value);
-    };
+    i[n] =
+      function(v) {
+        v = o[n](v), settle(v.done, v.value);
+      };
   }
   function settle(d, v) {
     console.log(d, v);
@@ -397,7 +398,8 @@ wrap(
       return { done: false, value: v };
     }
   }
-).next(1);
+)
+  .next(1);
 ```
 
 ## prints {"mode":"minify"}: code

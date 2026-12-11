@@ -33,9 +33,10 @@ Program[0,93] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var g = function*() {
-  yield* a;
-};
+var g =
+  function*() {
+    yield* a;
+  };
 async function h() {
   await a;
   for await (const z of b) ;

@@ -177,12 +177,13 @@ function* steps() {
   console.log(c);
 }
 for (var v of steps()) console.log(v);
-var o = {
-  valueOf: function() {
-    console.log("valueOf");
-    return 3;
-  }
-};
+var o =
+  {
+    valueOf: function() {
+      console.log("valueOf");
+      return 3;
+    }
+  };
 var p = o;
 p++, p++;
 console.log(p);

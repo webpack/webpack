@@ -113,9 +113,10 @@ g();
     return a;
   }
 )(1);
-x = function() {
-  return 1;
-}();
+x =
+  function() {
+    return 1;
+  }();
 ```
 
 ## prints {"mode":"minify"}: code

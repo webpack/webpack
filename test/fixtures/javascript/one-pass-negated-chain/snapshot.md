@@ -235,7 +235,8 @@ var n = 0;
       }
     };
   }
-)().x;
+)()
+  .x;
 (
   function() {
     for (var key in { a: 1 }) n++;
@@ -256,7 +257,8 @@ var n = 0;
       v: 7
     };
   }
-)().m();
+)()
+  .m();
 if (n) (
   function() {
     return function() {

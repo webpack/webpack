@@ -84,12 +84,9 @@ Document[0,1222]
   xmlns:dc = "http://purl.org/dc/elements/1.1/"
 >
         <rdf:Description
-  about="http://example.org/myfoo"
-  dc:title="MyFoo"
+  about="http://example.org/myfoo" dc:title="MyFoo"
   dc:description="Unit test for Scour's --remove-metadata option"
-  dc:publisher="No One"
-  dc:date="2010-06-09"
-  dc:format="image/svg+xml"
+  dc:publisher="No One" dc:date="2010-06-09" dc:format="image/svg+xml"
   dc:language="en"
 >
           <dc:creator>

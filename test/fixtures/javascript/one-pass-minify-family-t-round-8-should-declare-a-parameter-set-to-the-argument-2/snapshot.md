@@ -36,9 +36,10 @@ Program[0,48] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var a = function(o) {
-  return o.x + o.y;
-}(r(1));
+var a =
+  function(o) {
+    return o.x + o.y;
+  }(r(1));
 use(a, a);
 ```
 

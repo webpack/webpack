@@ -252,13 +252,15 @@ function run() {
   }
   var first = new Point(1);
   console.log(first.value, new first.constructor(2).value);
-  var Box = function(value) {
-    this.value = value;
-  };
+  var Box =
+    function(value) {
+      this.value = value;
+    };
   console.log(new (new Box(3).constructor)(4).value);
-  var Unread = function(unused) {
-    this.value = 6;
-  };
+  var Unread =
+    function(unused) {
+      this.value = 6;
+    };
   console.log((new (new Unread(7).constructor)).value);
   var kept = [];
   new function(value) {
@@ -278,10 +280,11 @@ function run() {
   }(5);
   var toString = Function.prototype.toString;
   var Constructor;
-  Function.prototype.toString = function() {
-    Constructor = this;
-    return "";
-  };
+  Function.prototype.toString =
+    function() {
+      Constructor = this;
+      return "";
+    };
   new function(value) {
     this.constructor += value;
     console.log(value);

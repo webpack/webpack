@@ -261,9 +261,10 @@ function caughtItems() {
 console.log(caughtItems(), caughtItems());
 function closed() {
   var a = 0;
-  var read = function() {
-    return a;
-  };
+  var read =
+    function() {
+      return a;
+    };
   try {
     (
       function() {

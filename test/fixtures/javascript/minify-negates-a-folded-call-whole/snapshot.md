@@ -498,17 +498,18 @@ function halved(value) {
     for (;log.length < 9;) log.push("loop");
   }
 )();
-var holder = {
-  test: function(pattern) {
-    return pattern.test("b");
-  },
-  check: function(text) {
-    return text === "b";
-  },
-  Box: function(pattern) {
-    this.ok = pattern.test("c");
-  }
-};
+var holder =
+  {
+    test: function(pattern) {
+      return pattern.test("b");
+    },
+    check: function(text) {
+      return text === "b";
+    },
+    Box: function(pattern) {
+      this.ok = pattern.test("c");
+    }
+  };
 (
   function() {
     if ((0, holder.test)(/a/)) return;

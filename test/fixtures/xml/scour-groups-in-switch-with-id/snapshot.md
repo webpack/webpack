@@ -63,11 +63,8 @@ Document[0,609]
 >
 <switch>
  <foreignObject
-  requiredExtensions="http://www.example.com/olfactory-feedback/0.1"
-  x="0"
-  y="0"
-  width="1"
-  height="1"
+  requiredExtensions="http://www.example.com/olfactory-feedback/0.1" x="0" y="0"
+  width="1" height="1"
 >
   <example:odor xlink:href="#odor1423">
   </example:odor>

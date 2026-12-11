@@ -59,8 +59,7 @@ Document[0,610]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:uwu="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"
   viewBox="0 0 100 100"
 >
   <a href="data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==">

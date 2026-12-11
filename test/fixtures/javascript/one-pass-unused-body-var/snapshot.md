@@ -217,9 +217,10 @@ function f() {
 }({ a: 1, b: 2 });
 !function(x) {
   while (x--) var n = f(),
-  r = function() {
-    return c;
-  }();
+  r =
+    function() {
+      return c;
+    }();
   console.log("while", x, c);
 }(2);
 !function() {

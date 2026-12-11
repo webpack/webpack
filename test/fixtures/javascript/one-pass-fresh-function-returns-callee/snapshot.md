@@ -284,11 +284,12 @@ Program[0,1120] sourceType="module"
     };
   }
 );
-var object = {
-  method: function() {
-    console.log(this === object);
-  }
-};
+var object =
+  {
+    method: function() {
+      console.log(this === object);
+    }
+  };
 (
   function(fn) {
     fn()();

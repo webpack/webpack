@@ -42,16 +42,18 @@ Program[0,62] sourceType="module"
 ```
 (
   function() {
-    var o = {
-      m() {
-        return p;
-      }
-    },
-    p = {
-      m() {
-        return o;
-      }
-    };
+    var o =
+      {
+        m() {
+          return p;
+        }
+      },
+    p =
+      {
+        m() {
+          return o;
+        }
+      };
     g(p);
   }
 )();

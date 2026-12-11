@@ -25,8 +25,7 @@ Document[0,142]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
 	<path id="p" d="M0 0h1"/>
 	<use xlink:href="#p"/>

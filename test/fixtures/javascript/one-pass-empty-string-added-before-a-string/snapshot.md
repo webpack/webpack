@@ -128,16 +128,17 @@ Program[0,502] sourceType="module"
 
 ```
 var log = [];
-var object = {
-  valueOf() {
-    log.push("valueOf");
-    return 2;
-  },
-  toString() {
-    log.push("toString");
-    return "text";
-  }
-};
+var object =
+  {
+    valueOf() {
+      log.push("valueOf");
+      return 2;
+    },
+    toString() {
+      log.push("toString");
+      return "text";
+    }
+  };
 function size(value) {
   return "" + value + "px";
 }

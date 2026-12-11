@@ -41,16 +41,12 @@ Document[0,400]
     </style>
     <g>
         <path
-  transform="matrix(-1 0 0 1 72 51)"
-  class="ColorScheme-Highlight"
-  fill="currentColor"
-  d="M5-28h26v2H5z"
+  transform="matrix(-1 0 0 1 72 51)" class="ColorScheme-Highlight"
+  fill="currentColor" d="M5-28h26v2H5z"
 />
         <path
-  transform="matrix(-1 0 0 1 72 51)"
-  class="ColorScheme-Highlight"
-  fill="currentColor"
-  d="M5-29h26v1H5z"
+  transform="matrix(-1 0 0 1 72 51)" class="ColorScheme-Highlight"
+  fill="currentColor" d="M5-29h26v1H5z"
 />
     </g>
 </svg>

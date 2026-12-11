@@ -204,9 +204,10 @@ function mapped(a) {
   return [a, arguments[0]];
 }
 function later(a) {
-  var set = function() {
-    a = 5;
-  };
+  var set =
+    function() {
+      a = 5;
+    };
   var a = [6];
   set();
   return a;
@@ -228,12 +229,13 @@ var updated = [];
 (
   function() {
     var counted = 1;
-    var counted = {
-      valueOf: function() {
-        updated.push("valueOf");
-        return 1;
-      }
-    };
+    var counted =
+      {
+        valueOf: function() {
+          updated.push("valueOf");
+          return 1;
+        }
+      };
     counted++;
   }
 )();

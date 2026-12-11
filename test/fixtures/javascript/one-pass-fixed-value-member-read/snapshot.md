@@ -233,11 +233,12 @@ function closure() {
 closure();
 closure();
 function getter() {
-  var o = {
-    get b() {
-      console.log("getter");
-    }
-  };
+  var o =
+    {
+      get b() {
+        console.log("getter");
+      }
+    };
   o.b;
   return o;
 }

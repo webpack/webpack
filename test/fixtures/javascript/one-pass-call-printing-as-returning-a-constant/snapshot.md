@@ -177,22 +177,25 @@ console.log(
     return x * y;
   }(2, 3, a(), b())
 );
-var list = [
-  function() {
-    if (1) return "listed";
-    return "not";
-  }()
-];
-var object = {
-  key: function(flag) {
-    return flag ? null : 1;
-  }(true)
-};
+var list =
+  [
+    function() {
+      if (1) return "listed";
+      return "not";
+    }()
+  ];
+var object =
+  {
+    key: function(flag) {
+      return flag ? null : 1;
+    }(true)
+  };
 console.log(list, object, seen.join());
 console.log(
   function() {
     return 1;
-  }().toFixed(1)
+  }()
+    .toFixed(1)
 );
 ```
 

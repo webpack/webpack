@@ -26,10 +26,8 @@ Document[0,245]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:filmmaker="http://teaparty.diy"
-  viewBox="0 0 100 100"
-  version="1.1"
+  xmlns="http://www.w3.org/2000/svg" xmlns:filmmaker="http://teaparty.diy"
+  viewBox="0 0 100 100" version="1.1"
 >
   <script>
     alert('uwu');

@@ -215,11 +215,12 @@ one(2);
     }
   }
 )(1);
-var o = {
-  set v(value) {
-    console.log("set", value);
-  }
-};
+var o =
+  {
+    set v(value) {
+      console.log("set", value);
+    }
+  };
 function member(x) {
   switch (x) {
     case o.v = 2:

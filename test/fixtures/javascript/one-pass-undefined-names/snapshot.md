@@ -479,13 +479,15 @@ console.log(
     return [Object.keys({ [unsetKey]: 1 }), { [unsetKey]: 2 }.undefined];
   }()
 );
-var recurse = function self(value) {
-  return value === void 0 ? self(1) : value;
-};
+var recurse =
+  function self(value) {
+    return value === void 0 ? self(1) : value;
+  };
 console.log(recurse());
-var again = function self(value) {
-  return value === 1 ? self(2) : value;
-};
+var again =
+  function self(value) {
+    return value === 1 ? self(2) : value;
+  };
 console.log(again(1));
 var saved;
 new function(value) {
@@ -508,9 +510,10 @@ new function(value) {
     )[0]
   );
 }(1);
-var instance = new function(value) {
-  this.empty = value === void 0;
-};
+var instance =
+  new function(value) {
+    this.empty = value === void 0;
+  };
 console.log(instance.empty, new instance.constructor(1).empty);
 ```
 

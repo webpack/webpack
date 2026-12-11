@@ -169,9 +169,10 @@ function writes(bytes) {
   }(bytes);
 }
 function closure(bytes) {
-  var later = function(value) {
-    return () => value;
-  }(bytes);
+  var later =
+    function(value) {
+      return () => value;
+    }(bytes);
   bytes = 4;
   return later();
 }
@@ -180,10 +181,11 @@ function aliased(bytes) {
   function change() {
     args[0] = 2;
   }
-  var result = function(value) {
-    change();
-    return value;
-  }(bytes);
+  var result =
+    function(value) {
+      change();
+      return value;
+    }(bytes);
   bytes = 3;
   return result;
 }

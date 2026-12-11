@@ -47,9 +47,8 @@ Program[0,121] sourceType="module"
 
 ```
 async function h(a) {
-  var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[
-    1
-  ] : await a;
+  var b =
+    arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : await a;
   return b;
 }
 function f(a) {

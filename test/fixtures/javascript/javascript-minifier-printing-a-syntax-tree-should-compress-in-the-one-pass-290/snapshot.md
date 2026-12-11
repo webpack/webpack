@@ -40,11 +40,12 @@ Program[0,74] sourceType="module"
 
 ```
 function f() {
-  var r = function() {
-    var p = 1;
-    const v = { p: p };
-    return v;
-  }();
+  var r =
+    function() {
+      var p = 1;
+      const v = { p: p };
+      return v;
+    }();
   return [r, r];
 }
 ```

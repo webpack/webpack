@@ -236,15 +236,19 @@ Program[0,1046] sourceType="module"
 var target = {};
 function typeOf(value) {
   if (typeof Symbol === "function" && typeof Symbol.iterator === "symbol") {
-    target.helper = typeOf = function(value) {
-      return typeof value;
-    };
+    target.helper =
+      typeOf =
+        function(value) {
+          return typeof value;
+        };
     target.helper.default = target.helper;
     target.helper.__esModule = true;
   } else {
-    target.helper = typeOf = function(value) {
-      return value === null ? "null" : typeof value;
-    };
+    target.helper =
+      typeOf =
+        function(value) {
+          return value === null ? "null" : typeof value;
+        };
     target.helper.default = target.helper;
     target.helper.__esModule = true;
   }

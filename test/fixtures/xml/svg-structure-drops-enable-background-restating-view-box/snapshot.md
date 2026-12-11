@@ -25,8 +25,7 @@ Document[0,180]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 100.5 0.5"
+  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100.5 0.5"
   enable-background="new 0 0 100.5 .5"
 >
 <filter><feOffset/></filter>

@@ -210,7 +210,8 @@ console.log(
           return this.k;
         },
         { k: "K" }
-      ).join();
+      )
+        .join();
     }
   }.p()
 );
@@ -240,23 +241,25 @@ console.log(
     a: "own",
     p: function() {
       return (
-        new class {
-          constructor() {
-            this.a = "made";
+          new class {
+            constructor() {
+              this.a = "made";
+            }
           }
-        }
-      ).a + this.a;
+        ).a +
+        this.a;
     }
   }.p()
 );
-var o = {
-  p: function() {
-    return function() {
-      "use strict";
-      return this;
-    }();
-  }
-};
+var o =
+  {
+    p: function() {
+      return function() {
+        "use strict";
+        return this;
+      }();
+    }
+  };
 console.log(o.p());
 ```
 

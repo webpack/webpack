@@ -28,10 +28,11 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const f = l => {
-  var m = 42 + l;
-  return m;
-};
+export const f =
+  l => {
+    var m = 42 + l;
+    return m;
+  };
 ```
 
 ## prints {"mode":"minify"}: code

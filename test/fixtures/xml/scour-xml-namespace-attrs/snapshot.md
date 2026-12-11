@@ -88,47 +88,33 @@ Document[0,1299]
 
 ```
 <?xml version="1.0" encoding="utf-8"?><svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
-  width="256pt"
-  height="3170.0000pt"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="256pt" height="3170.0000pt"
 >
 
   <defs>
     <linearGradient id="linearGradient841">
       <stop
-  id="stop842"
-  offset="0.00000000"
-  style="stop-color:#0082ab;stop-opacity:1;"
+  id="stop842" offset="0.00000000" style="stop-color:#0082ab;stop-opacity:1;"
 />
       <stop id="stop843" offset="1" style="stop-color:white;stop-opacity:0;"/>
     </linearGradient>
     <linearGradient
-  y2="0.91666669"
-  x2="0.51618570"
-  y1="0.16666391"
-  x1="0.51618570"
-  id="linearGradient1657"
-  xlink:href="#linearGradient841"
+  y2="0.91666669" x2="0.51618570" y1="0.16666391" x1="0.51618570"
+  id="linearGradient1657" xlink:href="#linearGradient841"
 />
   </defs>
   
   <defs>
     <linearGradient id="linearGradient841">
       <stop
-  style="stop-color:#0082ab;stop-opacity:1;"
-  offset="0.00000000"
-  id="stop842"
+  style="stop-color:#0082ab;stop-opacity:1;" offset="0.00000000" id="stop842"
 />
       <stop style="stop-color:white;stop-opacity:0;" offset="1" id="stop843"/>
     </linearGradient>
     <linearGradient
-  xlink:href="#linearGradient841"
-  id="linearGradient2465"
-  x1="76.846634"
-  y1="-7656.4473"
-  x2="76.846633"
-  y2="-7528.6605"
+  xlink:href="#linearGradient841" id="linearGradient2465" x1="76.846634"
+  y1="-7656.4473" x2="76.846633" y2="-7528.6605"
   gradientTransform="matrix(2.149642,0.000000,0.000000,0.465194,-0.130153,3495.428)"
   gradientUnits="userSpaceOnUse"
 />

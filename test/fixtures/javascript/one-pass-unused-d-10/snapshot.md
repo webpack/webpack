@@ -36,9 +36,10 @@ Program[0,80] sourceType="module"
 
 ```
 (() => eval)()(x);
-y = function() {
-  return eval;
-}();
+y =
+  function() {
+    return eval;
+  }();
 z = (() => eval(x))();
 ```
 

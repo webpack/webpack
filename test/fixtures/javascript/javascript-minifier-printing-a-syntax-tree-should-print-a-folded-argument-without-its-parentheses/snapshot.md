@@ -34,9 +34,10 @@ Program[0,98] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const value = function(r) {
-  return r === URL;
-}(true ? URL : await Promise.resolve(0));
+export const value =
+  function(r) {
+    return r === URL;
+  }(true ? URL : await Promise.resolve(0));
 ```
 
 ## prints {"mode":"minify"}: code

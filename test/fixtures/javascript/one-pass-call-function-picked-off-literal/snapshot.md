@@ -160,12 +160,13 @@ Program[0,611] sourceType="module"
     }
   }
 ).run();
-var started = {
-  run: function*() {
-    console.log("value");
-    yield 1;
-  }
-}.run();
+var started =
+  {
+    run: function*() {
+      console.log("value");
+      yield 1;
+    }
+  }.run();
 console.log(started.next().value);
 (
   {
@@ -199,7 +200,8 @@ console.log(started.next().value);
       console.log("chained");
     }
   }
-).run().then(
+).run()
+  .then(
   function() {
     console.log("then");
   }

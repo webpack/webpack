@@ -41,8 +41,7 @@ Document[0,372]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
     <g>
         <image xlink:href="raster.jpg" width="100" height="100"/>

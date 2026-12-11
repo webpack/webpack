@@ -102,13 +102,14 @@ Program[0,262] sourceType="module"
     }
   }
 )();
-x = function() {
-  try {
-    g();
-  } finally {
-    return 2;
-  }
-}();
+x =
+  function() {
+    try {
+      g();
+    } finally {
+      return 2;
+    }
+  }();
 (
   function() {
     if (g()) return 1;
@@ -139,7 +140,8 @@ b();
   function*() {
     return 1;
   }
-)().next();
+)()
+  .next();
 ```
 
 ## prints {"mode":"minify"}: code

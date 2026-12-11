@@ -117,14 +117,16 @@ console.log(
     return function() {
       return !x;
     }();
-  }().toString()
+  }()
+    .toString()
 );
 console.log(
   function() {
-    return function() {
-      return x + 1;
-    }();
-  }() * 2
+      return function() {
+        return x + 1;
+      }();
+    }() *
+    2
 );
 console.log(
   function(a) {
@@ -140,14 +142,16 @@ console.log(
         return typeof console;
       }();
     }();
-  }().length
+  }()
+    .length
 );
 console.log(
   function() {
     return function() {
       return 1.5;
     }();
-  }().toFixed(2)
+  }()
+    .toFixed(2)
 );
 ```
 

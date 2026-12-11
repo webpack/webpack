@@ -158,18 +158,20 @@ function own() {
   return read(1) === 7;
 }
 console.log(own.call(7));
-var base = {
-  name: function() {
-    return "base";
-  }
-};
-var derived = {
-  __proto__: base,
-  name() {
-    var read = unused => super.name();
-    return read(2) + "!";
-  }
-};
+var base =
+  {
+    name: function() {
+      return "base";
+    }
+  };
+var derived =
+  {
+    __proto__: base,
+    name() {
+      var read = unused => super.name();
+      return read(2) + "!";
+    }
+  };
 console.log(derived.name());
 function Made() {
   var read = unused => new.target;

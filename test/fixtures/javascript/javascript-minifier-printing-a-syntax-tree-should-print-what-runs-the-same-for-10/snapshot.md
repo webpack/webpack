@@ -61,9 +61,10 @@ Program[0,134] sourceType="module"
 
 ```
 !function() {
-  var p = function(o) {
-    return isS(o) ? 1 : 2;
-  };
+  var p =
+    function(o) {
+      return isS(o) ? 1 : 2;
+    };
   function isO(v) {
     return v > 1;
   }

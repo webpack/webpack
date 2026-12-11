@@ -110,12 +110,13 @@ function step() {
 (text += "!") * 2;
 (step() | 0) + (step() & 1);
 !step() + 1;
-var object = {
-  valueOf: function() {
-    count += 10;
-    return 1;
-  }
-};
+var object =
+  {
+    valueOf: function() {
+      count += 10;
+      return 1;
+    }
+  };
 object ^ 1;
 console.log(text, count, object + 0);
 ```

@@ -21,9 +21,7 @@ Document[0,150]
 
 ```
 <?xml version="1.0" encoding="UTF-8"?><svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="123.456"
-  height="654.321"
+  xmlns="http://www.w3.org/2000/svg" width="123.456" height="654.321"
   viewBox="0 0 123.456 654.321"
 >
 </svg>

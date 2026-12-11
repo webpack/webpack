@@ -30,9 +30,7 @@ Document[0,222]
 
 ```
 <svg
-  width="480"
-  height="360"
-  xmlns="http://www.w3.org/2000/svg"
+  width="480" height="360" xmlns="http://www.w3.org/2000/svg"
   xmlns:xlink="http://www.w3.org/1999/xlink"
 >
   <text x="50" y="50">

@@ -73,8 +73,7 @@ Document[0,740]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
 	<image href="photo.PNG" width="1" height="1"/>
 	<image xlink:href="photo.jpeg" width="1" height="1"/>
@@ -83,8 +82,7 @@ Document[0,740]
 	<image width="1" height="1"/>
 	<image
   href="data:image/svg+xml,%3Csvg%3E%3Cdesc%3Elogo.png%3C/desc%3E%3C/svg%3E"
-  width="1"
-  height="1"
+  width="1" height="1"
 />
 	<image href="icon.svg?v=a.png" width="1" height="1"/>
 	<image href="photo.PNG?v=1" width="1" height="1"/>

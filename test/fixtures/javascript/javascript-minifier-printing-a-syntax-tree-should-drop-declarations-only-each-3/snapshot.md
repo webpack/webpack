@@ -37,12 +37,14 @@ Program[0,74] sourceType="module"
 ```
 (
   function() {
-    var a = function() {
-      return b();
-    },
-    b = function() {
-      return a();
-    };
+    var a =
+      function() {
+        return b();
+      },
+    b =
+      function() {
+        return a();
+      };
     g();
   }
 )();

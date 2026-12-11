@@ -228,11 +228,12 @@ Program[0,624] sourceType="module"
 (
   function() {
     var f = 5;
-    var it = function*() {
-      var b = f;
-      yield b;
-      yield b;
-    }();
+    var it =
+      function*() {
+        var b = f;
+        yield b;
+        yield b;
+      }();
     console.log(it.next().value, it.next().value);
   }
 )();

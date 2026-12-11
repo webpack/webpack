@@ -67,17 +67,19 @@ Program[0,483] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var Instance = function(...rest) {
-  return class {
-    value=rest;
-  };
-}();
+var Instance =
+  function(...rest) {
+    return class {
+      value=rest;
+    };
+  }();
 console.log((new Instance).value === (new Instance).value);
-var Static = function(...rest) {
-  return class {
-    static value=rest;
-  };
-}();
+var Static =
+  function(...rest) {
+    return class {
+      static value=rest;
+    };
+  }();
 console.log(Static.value === Static.value);
 ```
 

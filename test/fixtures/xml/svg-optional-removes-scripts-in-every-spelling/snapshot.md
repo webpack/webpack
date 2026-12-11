@@ -87,10 +87,8 @@ Document[0,1003]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:svg="http://www.w3.org/2000/svg"
-  xmlns:uwu="http://www.w3.org/1999/xlink"
-  xmlns:custom="urn:custom"
+  xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns:uwu="http://www.w3.org/1999/xlink" xmlns:custom="urn:custom"
   xmlns:h="http://www.w3.org/1999/xhtml"
 >
 	<svg:a uwu:href="JavaScript:alert(1)"><text y="10">prefixed</text></svg:a>

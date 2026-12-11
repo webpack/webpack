@@ -40,9 +40,7 @@ Document[0,333]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="100"
-  height="50"
+  xmlns="http://www.w3.org/2000/svg" width="100" height="50"
   enable-background="new 0 0 100 50"
 >
 	<g enable-background="accumulate"><rect width="10" height="10"/></g>

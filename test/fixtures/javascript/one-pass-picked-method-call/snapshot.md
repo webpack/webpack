@@ -217,12 +217,13 @@ console.log(
     b: 1
   }.a(3)
 );
-var x = {
-  a() {
-    console.log("side");
-    return "effect";
-  }
-}.a();
+var x =
+  {
+    a() {
+      console.log("side");
+      return "effect";
+    }
+  }.a();
 console.log(x);
 (
   {
@@ -231,11 +232,12 @@ console.log(x);
     }
   }
 ).run();
-var moved = {
-  twice(n) {
-    return n + n;
-  }
-};
+var moved =
+  {
+    twice(n) {
+      return n + n;
+    }
+  };
 console.log(moved.twice(4));
 console.log(
   {
@@ -252,18 +254,20 @@ console.log(
   }.a(1, 2)
 );
 var base = { x: "base" };
-var child = {
-  __proto__: base,
-  a() {
-    return super.x;
-  }
-};
+var child =
+  {
+    __proto__: base,
+    a() {
+      return super.x;
+    }
+  };
 console.log(child.a());
-var kept = {
-  a() {
-    return 1;
-  }
-};
+var kept =
+  {
+    a() {
+      return 1;
+    }
+  };
 console.log(kept.a(), kept.a());
 ```
 

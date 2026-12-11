@@ -45,9 +45,10 @@ Program[0,122] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Array.prototype.join = function() {
-  return "patched";
-};
+Array.prototype.join =
+  function() {
+    return "patched";
+  };
 function f(x) {
   return [+x, "a"].join("");
 }

@@ -30,9 +30,10 @@ Program[0,50] sourceType="module"
 
 ```
 function f(a) {
-  var b = function() {
-    return a;
-  };
+  var b =
+    function() {
+      return a;
+    };
   b.call();
 }
 ```

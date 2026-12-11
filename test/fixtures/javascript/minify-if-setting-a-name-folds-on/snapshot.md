@@ -132,11 +132,8 @@ function readAfter(flag, value) {
 }
 function parse(text, context) {
   var match;
-  if (text.charAt(0) === "<") match = [
-    null,
-    text,
-    null
-  ]; else match = /^#(\w+)$/.exec(text);
+  if (text.charAt(0) === "<") match = [null, text, null]; else match =
+    /^#(\w+)$/.exec(text);
   if (match && (match[1] || !context)) log.push(match[1]);
   return match;
 }

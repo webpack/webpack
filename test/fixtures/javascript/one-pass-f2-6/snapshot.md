@@ -115,11 +115,12 @@ Program[0,348] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const { a } = {
-  get a() {
-    return log("getter");
-  }
-};
+const { a } =
+  {
+    get a() {
+      return log("getter");
+    }
+  };
 const { b } = { __proto__: proto };
 const { c = log("default") } = {};
 const { arguments: d } = () => {};

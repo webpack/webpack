@@ -189,9 +189,10 @@ function show() {
 }
 var first = step();
 for (var a = step(), b = 5; (step(), 3) - 3 && b > 0;) {
-  var c = function() {
-    step();
-  }(a++);
+  var c =
+    function() {
+      step();
+    }(a++);
 }
 show(first, a, c, count);
 var d = 1;

@@ -154,14 +154,15 @@ function long() {
   return value + value;
 }
 function nested() {
-  var value = (
-    emit(
-      function() {
-        return value;
-      }
-    ),
-    42
-  );
+  var value =
+    (
+      emit(
+        function() {
+          return value;
+        }
+      ),
+      42
+    );
   return value + seen[seen.length - 1]();
 }
 function lexical() {

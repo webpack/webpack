@@ -72,10 +72,7 @@ Document[0,943]
 
 ```
 <svg
-  width="18"
-  height="18"
-  viewBox="0 0 18 18"
-  fill="none"
+  width="18" height="18" viewBox="0 0 18 18" fill="none"
   xmlns="http://www.w3.org/2000/svg"
 >
     <g filter="url(#filter0_dust)">
@@ -84,18 +81,12 @@ Document[0,943]
     <path d="M4 8a5 5 0 1 1 10 0A5 5 0 0 1 4 8z" fill="currentColor"/>
     <defs>
         <filter
-  id="filter0_dust"
-  x="0"
-  y="0"
-  width="18"
-  height="18"
-  filterUnits="userSpaceOnUse"
-  color-interpolation-filters="sRGB"
+  id="filter0_dust" x="0" y="0" width="18" height="18"
+  filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB"
 >
             <feFlood flood-opacity="0" result="BackgroundImageFix"/>
             <feColorMatrix
-  in="SourceAlpha"
-  values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
+  in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"
 />
             <feOffset dy="1"/>
             <feGaussianBlur stdDeviation="1"/>

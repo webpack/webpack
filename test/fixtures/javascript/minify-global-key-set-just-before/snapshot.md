@@ -136,21 +136,24 @@ function id(key) {
 }
 let prop = "_foo", object = { [prop]: "bar" };
 let name = "_foo",
-made = new class {
-  get [name]() {
-    return "got";
-  }
-};
+made =
+  new class {
+    get [name]() {
+      return "got";
+    }
+  };
 let field = "_foo",
-held = class {
-  static [field]="static";
-};
+held =
+  class {
+    static [field]="static";
+  };
 let late = "_foo", later = { first: id("x"), [late]: "kept" };
 var hoisted = "_foo", accessed = { [hoisted]: "var" };
 let base = "_foo",
-heritage = class extends Object {
-  [base]() {}
-};
+heritage =
+  class extends Object {
+    [base]() {}
+  };
 console.log(
   object[id("_foo")],
   made._foo,

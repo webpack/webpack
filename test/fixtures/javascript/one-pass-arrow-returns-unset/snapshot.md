@@ -96,9 +96,10 @@ Program[0,333] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var undef = function(a) {
-  return (b => b)();
-};
+var undef =
+  function(a) {
+    return (b => b)();
+  };
 console.log(undef(), undef(), (c => c)());
 function unset(z) {
   var u;

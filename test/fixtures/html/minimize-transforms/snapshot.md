@@ -609,8 +609,7 @@ warning[2080,2084]:unexpected-cell-in-table-body
 	<div checked="checked">not boolean here</div>
 	<img srcset="a.png 1x,   b.png 2x" src="a.png" alt="unquoted where legal">
 	<img
-  srcset="  bare.png   ,  next.png 2x  "
-  alt="descriptor-less keeps its space"
+  srcset="  bare.png   ,  next.png 2x  " alt="descriptor-less keeps its space"
 >
 	<img srcset="a.png 100w 2x" alt="invalid srcset kept">
 	<img srcset="data:image/gif;base64,R0lGOD 1x, b.png 2x" alt="comma in url">
@@ -621,9 +620,7 @@ warning[2080,2084]:unexpected-cell-in-table-body
 	<link rel="  stylesheet  " sizes="  16x16   32x32  " href="s.css">
 	<link rel="preload" as="script" blocking="  render   render  " href="p.js">
 	<div
-  part="  a   b  "
-  itemscope="itemscope"
-  itemtype="  https://schema.org/Thing  "
+  part="  a   b  " itemscope="itemscope" itemtype="  https://schema.org/Thing  "
 >globals</div>
 	<div headingreset="headingreset" headingoffset="  02  " tabindex=" -01 ">heading globals</div>
 	<table><tr><th id="h">h</th><td headers="  h   h2  " rowspan="  02 ">headers is a token list</td></tr></table>
@@ -633,11 +630,7 @@ warning[2080,2084]:unexpected-cell-in-table-body
 	<ol type="A"><li>A and a are two keywords, so type stays</li></ol>
 	<a target="MyFrame" href="x">a named target is not a keyword</a>
 	<img
-  src="a.png"
-  hspace=" 04 "
-  vspace="  0 "
-  longdesc="  d.html "
-  lowsrc=" l.png "
+  src="a.png" hspace=" 04 " vspace="  0 " longdesc="  d.html " lowsrc=" l.png "
   alt="legacy img attributes"
 >
 	<object codebase="  c/ " data=" o.bin " width=" 08 " hspace=" 02 "></object>
@@ -648,8 +641,7 @@ warning[2080,2084]:unexpected-cell-in-table-body
 	<input type="file" accept="  .png ,  .jpg  ">
 	<map><area coords=" 1 , 2 , 3 " shape="rect"></map>
 	<img
-  sizes="(max-width: 100px)   100px ,   200px"
-  srcset="s.png 1x"
+  sizes="(max-width: 100px)   100px ,   200px" srcset="s.png 1x"
   alt="sizes keeps its media condition"
 >
 	<a href="x?a=1" title="quoted: has =">kept quoted</a>

@@ -54,12 +54,13 @@ Program[0,172] sourceType="module"
 
 ```
 var converted = 0;
-var object = {
-  valueOf: function() {
-    converted++;
-    return 1;
-  }
-};
+var object =
+  {
+    valueOf: function() {
+      converted++;
+      return 1;
+    }
+  };
 function run(a) {
   void ((a | object) * 0, 0);
 }

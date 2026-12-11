@@ -153,12 +153,13 @@ function missing(options) {
     return error.name;
   }
 }
-var counter = {
-  count: 0,
-  get next() {
-    return ++this.count;
-  }
-};
+var counter =
+  {
+    count: 0,
+    get next() {
+      return ++this.count;
+    }
+  };
 function getter() {
   return counter.next ? counter.next : 0;
 }

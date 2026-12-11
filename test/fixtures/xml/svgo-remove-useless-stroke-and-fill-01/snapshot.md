@@ -112,61 +112,30 @@ Document[0,1018]
         </g>
     </defs>
     <circle
-  fill="red"
-  stroke-width="6"
-  stroke-dashoffset="5"
-  cx="60"
-  cy="60"
-  r="50"
+  fill="red" stroke-width="6" stroke-dashoffset="5" cx="60" cy="60" r="50"
 />
     <circle
-  fill="red"
-  stroke="#000"
-  stroke-width="6"
-  stroke-dashoffset="5"
-  stroke-opacity="0"
-  cx="60"
-  cy="60"
-  r="50"
+  fill="red" stroke="#000" stroke-width="6" stroke-dashoffset="5"
+  stroke-opacity="0" cx="60" cy="60" r="50"
 />
     <circle
-  fill="red"
-  stroke="#000"
-  stroke-width="0"
-  stroke-dashoffset="5"
-  cx="60"
-  cy="60"
-  r="50"
+  fill="red" stroke="#000" stroke-width="0" stroke-dashoffset="5" cx="60"
+  cy="60" r="50"
 />
     <circle
-  fill="red"
-  stroke="#000"
-  stroke-width="6"
-  stroke-dashoffset="5"
-  cx="60"
-  cy="60"
-  r="50"
+  fill="red" stroke="#000" stroke-width="6" stroke-dashoffset="5" cx="60"
+  cy="60" r="50"
 />
     <g stroke="#000" stroke-width="6">
         <circle
-  fill="red"
-  stroke="red"
-  stroke-width="0"
-  stroke-dashoffset="5"
-  cx="60"
-  cy="60"
+  fill="red" stroke="red" stroke-width="0" stroke-dashoffset="5" cx="60" cy="60"
   r="50"
 />
         <circle fill="red" stroke-dashoffset="5" cx="60" cy="60" r="50"/>
     </g>
     <g stroke="#000">
         <circle
-  fill="red"
-  stroke-width="0"
-  stroke-dashoffset="5"
-  cx="60"
-  cy="60"
-  r="50"
+  fill="red" stroke-width="0" stroke-dashoffset="5" cx="60" cy="60" r="50"
 />
         <circle fill="red" stroke="none" stroke-dashoffset="5" cx="60" cy="60" r="50"/>
     </g>

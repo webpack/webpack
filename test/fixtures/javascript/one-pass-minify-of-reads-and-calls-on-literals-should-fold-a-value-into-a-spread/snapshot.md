@@ -201,12 +201,13 @@ Program[0,664] sourceType="module"
 ```
 var log = [];
 function f() {
-  var a = {
-    get b() {
-      log.push("getter");
-      return 1;
-    }
-  };
+  var a =
+    {
+      get b() {
+        log.push("getter");
+        return 1;
+      }
+    };
   return { ...a }.b;
 }
 function g() {

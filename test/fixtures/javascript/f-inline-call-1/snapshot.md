@@ -190,10 +190,11 @@ function b() {
   x();
 }
 function c() {
-  var t = function() {
-    if (p) q();
-    r();
-  };
+  var t =
+    function() {
+      if (p) q();
+      r();
+    };
   t();
 }
 function d() {

@@ -116,12 +116,14 @@ Program[0,557] sourceType="module"
 
 ```
 function load(exports, require) {
-  exports.run = function(render, props) {
-    return wrap(render, props);
-  };
-  exports.again = function(render, props) {
-    return wrap(render, props);
-  };
+  exports.run =
+    function(render, props) {
+      return wrap(render, props);
+    };
+  exports.again =
+    function(render, props) {
+      return wrap(render, props);
+    };
   var lib = require("lib");
   var enabled = false;
   function wrap(render, props) {

@@ -123,12 +123,13 @@ Program[0,382] sourceType="module"
     )();
     (
       function() {
-        var a = [
-          "PASS",
-          function() {
-            console.log(this[0]);
-          }
-        ];
+        var a =
+          [
+            "PASS",
+            function() {
+              console.log(this[0]);
+            }
+          ];
         a[1]();
       }
     )();

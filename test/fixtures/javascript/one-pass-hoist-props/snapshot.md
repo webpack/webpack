@@ -497,9 +497,10 @@ Program[0,2403] sourceType="module"
 ```
 !function() {
   var options = { key: "some string" };
-  var read = function() {
-    return options.key;
-  };
+  var read =
+    function() {
+      return options.key;
+    };
   console.log(read(), read());
 }();
 !function() {

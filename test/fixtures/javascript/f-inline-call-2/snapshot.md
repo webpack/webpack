@@ -262,21 +262,23 @@ function h() {
   const s = (() => (k(), a.b))();
   return s();
 }
-const i = () => {
-  (
-    function() {
-      if (p) q();
-      r();
-    }
-  )();
-};
-const j = () => {
-  x();
-  return function() {
-    let v = p();
-    r(v);
-  }();
-};
+const i =
+  () => {
+    (
+      function() {
+        if (p) q();
+        r();
+      }
+    )();
+  };
+const j =
+  () => {
+    x();
+    return function() {
+      let v = p();
+      r(v);
+    }();
+  };
 ```
 
 ## prints {"mode":"minify"}: code

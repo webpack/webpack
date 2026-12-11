@@ -81,8 +81,7 @@ Document[0,1304]
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
   <path
   style="fill-rule:evenodd;stroke-linecap:butt;stroke-width:1.00;stroke:#000"
@@ -91,16 +90,14 @@ Document[0,1304]
   <path style="fill-rule:nonzero;stroke-linecap:butt;stroke:#000" d="m1,1z"/>
   <g style="stroke:#f00;marker:none">
     <path
-  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"
-  d="m1,1z"
+  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"
 />
     <path style="fill-rule:nonzero" d="m1,1z"/>
     <g
   style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)"
 >
       <path
-  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"
-  d="m1,1z"
+  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"
 />
       <path style="color:#000;fill-rule:nonzero;" d="m1,1z"/>
       <path d="m1,1z"/>
@@ -109,15 +106,13 @@ Document[0,1304]
   style="fill:#f0f;text-anchor:stop;fill-rule:evenodd;stroke-linecap:round;marker:url(#nirvana)"
 >
       <path
-  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"
-  d="m1,1z"
+  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"
 />
       <path style="color:#000;fill-rule:nonzero;" d="m1,1z"/>
     </g>
     <g style="text-anchor:stop;fill-rule:nonzero;marker:none;stroke-linecap:butt">
       <path
-  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt"
-  d="m1,1z"
+  style="marker-start:none;fill-rule:evenodd;stroke-linecap:butt" d="m1,1z"
 />
       <path style="fill-rule:nonzero;" d="m1,1z"/>
       <path d="m1,1z"/>

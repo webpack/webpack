@@ -132,12 +132,13 @@ function swapped(options) {
 function nested(options) {
   return options.a.b != null ? options.a.b : "none";
 }
-var counter = {
-  count: 0,
-  get next() {
-    return ++this.count;
-  }
-};
+var counter =
+  {
+    count: 0,
+    get next() {
+      return ++this.count;
+    }
+  };
 function getter() {
   return counter.next != null ? counter.next : 0;
 }

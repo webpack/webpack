@@ -230,9 +230,10 @@ function* g() {
   yield (yield).zA;
 }
 var it = g();
-var t = function() {
-  return o;
-};
+var t =
+  function() {
+    return o;
+  };
 class P {
   #zP=1;
   static zHas(x) {

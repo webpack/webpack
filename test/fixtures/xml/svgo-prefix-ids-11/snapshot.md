@@ -40,10 +40,7 @@ Document[0,267]
         <linearGradient id="stroke"/>
     </defs>
     <rect
-  style="fill:url(#fill); stroke: url(#stroke)"
-  x="10"
-  y="10"
-  width="100"
+  style="fill:url(#fill); stroke: url(#stroke)" x="10" y="10" width="100"
   height="100"
 />
 </svg>

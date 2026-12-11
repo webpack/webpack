@@ -95,8 +95,7 @@ Document[0,1076]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
 	<defs>
 		<linearGradient id="base" gradientTransform="rotate(30)"><stop offset="0"/></linearGradient>

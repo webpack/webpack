@@ -34,11 +34,7 @@ Document[0,509]
   xmlns="http://www.w3.org/2000/svg"
   xmlns:e="http://www.inkscape.org/namespaces/inkscape"
 ><g e:label="kept" e:unused="drop" style="fill: #ff0000"><path d="M000.00 000.00L001.00 002.00"/></g><rect
-  fill="#ff0000"
-  x="001.00"
-  y="002.00"
-  width="003.00"
-  height="004.00"
+  fill="#ff0000" x="001.00" y="002.00" width="003.00" height="004.00"
   style="stroke: #ff0000"
 /></svg>
 ```

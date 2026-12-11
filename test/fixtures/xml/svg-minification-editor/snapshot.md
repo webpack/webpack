@@ -66,9 +66,7 @@ Document[0,684]
 <svg
   xmlns="http://www.w3.org/2000/svg"
   xmlns:e="http://www.inkscape.org/namespaces/inkscape"
-  xmlns:data="urn:application"
-  e:version="1"
-  viewBox="0 0 10 10"
+  xmlns:data="urn:application" e:version="1" viewBox="0 0 10 10"
 >
 	<title>Accessible title</title>
 	<desc>Accessible description</desc><metadata><data:license>Optional metadata</data:license></metadata><e:view><g>Editor state</g></e:view>

@@ -54,9 +54,10 @@ Program[0,134] sourceType="module"
 ```
 function f(a) {
   var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
-  var k = function() {
-    return arguments.length;
-  };
+  var k =
+    function() {
+      return arguments.length;
+    };
   return [b, k(1)];
 }
 ```

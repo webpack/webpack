@@ -117,9 +117,10 @@ function f(o) {
   function a(e) {
     return e + o;
   }
-  const b = function() {
-    return this;
-  },
+  const b =
+    function() {
+      return this;
+    },
   c = () => this;
   return [
     function(x) {

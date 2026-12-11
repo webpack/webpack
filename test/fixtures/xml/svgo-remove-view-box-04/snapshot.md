@@ -20,9 +20,7 @@ Document[0,104]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="50"
-  height="50"
+  xmlns="http://www.w3.org/2000/svg" width="50" height="50"
   viewBox="-25 -25 50 50"
 >
     test

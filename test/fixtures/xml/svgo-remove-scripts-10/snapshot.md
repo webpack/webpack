@@ -61,8 +61,7 @@ Document[0,916]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg"
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
   xmlns:custom="https://example.com/custom"
 >
@@ -73,8 +72,7 @@ Document[0,916]
 />
     <xhtml:form action="javascript:alert(document.domain)" class="form"/>
     <xhtml:object
-  data="data:text/html,&lt;script&gt;alert(1)&lt;/script&gt;"
-  title="Object"
+  data="data:text/html,&lt;script&gt;alert(1)&lt;/script&gt;" title="Object"
 />
     <xhtml:div onbeforetoggle="alert(1)" style="color: red">Visual HTML</xhtml:div>
     <xhtml:script>alert(1)</xhtml:script>

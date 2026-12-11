@@ -26,11 +26,12 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {
-  set if(w) {
-    m_if = w;
-  }
-};
+x =
+  {
+    set if(w) {
+      m_if = w;
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code

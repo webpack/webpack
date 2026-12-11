@@ -101,10 +101,8 @@ Program[0,224] sourceType="module"
 
 ```
 function f(x) {
-  return [, `${x}`, "a"].join("-") + [`${x}`, 1].join() + [
-    `${x}`,
-    x + "b"
-  ].join();
+  return [, `${x}`, "a"].join("-") + [`${x}`, 1].join() +
+    [`${x}`, x + "b"].join();
 }
 function g(x) {
   return [`${x}`, String(x)].join("") + [`a`].join() + [`${x}`, -`${x}`].join();

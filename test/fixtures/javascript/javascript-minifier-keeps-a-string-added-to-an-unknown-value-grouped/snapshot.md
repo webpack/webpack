@@ -139,18 +139,20 @@ Program[0,513] sourceType="module"
 
 ```
 var log = [];
-var o = {
-  valueOf() {
-    log.push("o");
-    return "o";
-  }
-};
-var b = {
-  toString() {
-    log.push("b");
-    return "b";
-  }
-};
+var o =
+  {
+    valueOf() {
+      log.push("o");
+      return "o";
+    }
+  };
+var b =
+  {
+    toString() {
+      log.push("b");
+      return "b";
+    }
+  };
 function unknown(a, b) {
   return a + ("in " + b);
 }

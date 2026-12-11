@@ -443,11 +443,12 @@ function inHeads() {
   return t.q = /foo/, t.r = "bar", t.p + t.r + t.q.source;
 }
 function kept() {
-  var o = {
-    get a() {
-      return "getter";
-    }
-  };
+  var o =
+    {
+      get a() {
+        return "getter";
+      }
+    };
   o.a = 2;
   o.b = 3;
   var f = {};

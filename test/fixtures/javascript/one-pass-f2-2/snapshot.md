@@ -196,11 +196,12 @@ out.r = new R(1, 2);
 out.d = new D(void 0, 2);
 out.p = new P(1, 2);
 out.s = new S(1, 2);
-out.l = new class {
-  constructor() {
-    this.f = () => arguments;
-  }
-}(1, 2);
+out.l =
+  new class {
+    constructor() {
+      this.f = () => arguments;
+    }
+  }(1, 2);
 out.u = new A(...v, 1);
 out.A = A;
 out.R = R;

@@ -169,13 +169,14 @@ Program[0,563] sourceType="module"
 )();
 (
   function() {
-    const object = {
-      value: 5,
-      valueOf() {
-        this.value = 6;
-        return 1;
-      }
-    };
+    const object =
+      {
+        value: 5,
+        valueOf() {
+          this.value = 6;
+          return 1;
+        }
+      };
     console.log(object == 1, object.value);
   }
 )();

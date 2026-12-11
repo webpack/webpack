@@ -146,9 +146,10 @@ Program[0,547] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const id = a => function() {
-  return a;
-}();
+const id =
+  a => function() {
+    return a;
+  }();
 const undef = a => (a => a)();
 const five = a => (() => 5)();
 const nothing = a => function() {}();

@@ -122,12 +122,13 @@ Program[0,311] sourceType="module"
 ```
 var x = 5.7,
 y = -3.2,
-o = {
-  valueOf() {
-    console.log("v");
-    return 9.9;
-  }
-},
+o =
+  {
+    valueOf() {
+      console.log("v");
+      return 9.9;
+    }
+  },
 b = 2;
 console.log(
   x << 0,

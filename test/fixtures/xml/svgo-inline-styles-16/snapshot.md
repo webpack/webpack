@@ -62,9 +62,7 @@ Document[0,960]
 
 ```
 <svg
-  id="Ebene_1"
-  data-name="Ebene 1"
-  xmlns="http://www.w3.org/2000/svg"
+  id="Ebene_1" data-name="Ebene 1" xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 222 57.28"
 >
     <defs>
@@ -91,17 +89,11 @@ Document[0,960]
 />
     <circle class="cls-2" cx="33.5" cy="27.25" r="2.94"/>
     <circle
-  class="cls-2"
-  cx="162.5"
-  cy="158.61"
-  r="2.94"
+  class="cls-2" cx="162.5" cy="158.61" r="2.94"
   transform="translate(-181.03 61.15) rotate(-52.89)"
 />
     <circle
-  class="cls-2"
-  cx="172.5"
-  cy="158.61"
-  r="2.94"
+  class="cls-2" cx="172.5" cy="158.61" r="2.94"
   transform="translate(-157.03 -75.67) rotate(-16.55)"
 />
 </svg>

@@ -74,14 +74,8 @@ Document[0,671]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml">
 	<rect
-  width="1"
-  height="1"
-  fill="#000"
-  fill-opacity="1"
-  stroke="none"
-  stroke-width="1.0"
-  stroke-linecap="butt"
-  visibility="visible"
+  width="1" height="1" fill="#000" fill-opacity="1" stroke="none"
+  stroke-width="1.0" stroke-linecap="butt" visibility="visible"
   font-weight="400"
 />
 	<g fill="red"><g><rect width="1" height="1" fill="black"/></g><rect width="1" height="1"/></g>

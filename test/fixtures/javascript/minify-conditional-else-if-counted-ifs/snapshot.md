@@ -331,9 +331,8 @@ Program[0,1799] sourceType="module"
     function localeWeekdays() {
       if (!this._weekdaysParse) {
         for (i = 0; i < 7;) {
-          this._minWeekdaysParse[i] = this._weekdaysParse[
-            i
-          ] = this.weekdays().toLocaleLowerCase();
+          this._minWeekdaysParse[i] =
+            this._weekdaysParse[i] = this.weekdays().toLocaleLowerCase();
         }
       }
     };

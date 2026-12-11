@@ -113,7 +113,8 @@ function guarded(value) {
   return -1;
 }
 function undeclared() {
-  return typeof notDeclaredAnywhere === "undefined" || notDeclaredAnywhere === null;
+  return typeof notDeclaredAnywhere === "undefined" ||
+    notDeclaredAnywhere === null;
 }
 var values = [undefined, null, 0, "", "set"];
 console.log(

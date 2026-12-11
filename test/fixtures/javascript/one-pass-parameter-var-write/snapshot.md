@@ -198,9 +198,10 @@ function mapped(a) {
 }
 function defaulted(
   a = 2,
-  f = function() {
-    return a;
-  }
+  f =
+    function() {
+      return a;
+    }
 ) {
   var a = 1;
   return [a, f()];

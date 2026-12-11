@@ -207,9 +207,10 @@ function h() {
   }
 )(h()),
 console.log("after");
-var z = function(o) {
-  g(o);
-}(h());
+var z =
+  function(o) {
+    g(o);
+  }(h());
 console.log(z);
 (
   function*(o) {
@@ -222,13 +223,14 @@ console.log(z);
     g(this === undefined, o);
   }
 )(h());
-var obj = {
-  m: function() {
-    !function(o) {
-      g(this, o);
-    }(h());
-  }
-};
+var obj =
+  {
+    m: function() {
+      !function(o) {
+        g(this, o);
+      }(h());
+    }
+  };
 obj.m();
 var y = 5;
 !function(o) {

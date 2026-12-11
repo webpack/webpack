@@ -218,9 +218,10 @@ function kept(x) {
 function values(B) {
   var a = f(14);
   var b = class extends B {},
-  c = function() {
-    f(15);
-  }();
+  c =
+    function() {
+      f(15);
+    }();
   return 16;
 }
 console.log(declared(o), declared(0), heads(), heads(), classes(), classes());

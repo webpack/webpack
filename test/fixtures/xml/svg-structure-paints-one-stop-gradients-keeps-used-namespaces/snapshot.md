@@ -51,11 +51,8 @@ Document[0,438]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
-  xmlns:x="urn:x"
-  xmlns:y="urn:y"
-  xmlns:z="urn:z"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:x="urn:x" xmlns:y="urn:y" xmlns:z="urn:z"
 >
 	<linearGradient id="a"><stop stop-color="#a8c4cc"/></linearGradient>
 	<linearGradient id="b" xlink:href="#a" x:note="1" y:note="2" z:note="3"/>

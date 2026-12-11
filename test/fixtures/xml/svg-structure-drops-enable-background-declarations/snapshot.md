@@ -30,8 +30,7 @@ Document[0,273]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  style="enable-background:new 0 0 100 100;"
+  xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100;"
 >
 	<g style="fill : red ; Enable-Background: new; opacity:.5"><rect width="1" height="1"/></g>
 	<g style="enable-background:new !important;opacity:.5"><rect width="1" height="1"/></g>

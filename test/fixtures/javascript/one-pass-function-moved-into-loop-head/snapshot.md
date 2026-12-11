@@ -157,9 +157,10 @@ var seen = [];
 )();
 (
   function() {
-    var twice = function(list) {
-      return list.concat(list);
-    };
+    var twice =
+      function(list) {
+        return list.concat(list);
+      };
     for (var i = 0, list = twice([1]); i < list.length; i++) seen.push(list[i]);
   }
 )();

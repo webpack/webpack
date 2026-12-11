@@ -233,12 +233,13 @@ Program[0,1281] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var printTest = function(ret) {
-  function ret() {
-    console.log("Value after override");
-  }
-  return ret;
-}("Value before override");
+var printTest =
+  function(ret) {
+    function ret() {
+      console.log("Value after override");
+    }
+    return ret;
+  }("Value before override");
 printTest();
 console.log(
   function(a, b) {

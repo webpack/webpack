@@ -119,13 +119,8 @@ Document[0,1235]
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
 	<path
-  d="M0 0h10"
-  stroke-dasharray="2"
-  stroke-dashoffset="1"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  stroke-miterlimit="8"
-  stroke-opacity=".5"
+  d="M0 0h10" stroke-dasharray="2" stroke-dashoffset="1" stroke-linecap="round"
+  stroke-linejoin="round" stroke-miterlimit="8" stroke-opacity=".5"
   stroke-width="3"
 />
 	<path d="M0 0h10" stroke="none" stroke-dasharray="2"/>

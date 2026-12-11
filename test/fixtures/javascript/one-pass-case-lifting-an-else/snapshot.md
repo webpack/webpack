@@ -69,9 +69,10 @@ Program[0,186] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var f = function(v) {
-  console.log("f", v);
-};
+var f =
+  function(v) {
+    console.log("f", v);
+  };
 function run(x, a) {
   switch (x) {
     case 1:

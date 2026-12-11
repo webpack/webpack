@@ -46,11 +46,12 @@ Program[0,87] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {
-  get() {
-    return this === o;
-  }
-};
+var o =
+  {
+    get() {
+      return this === o;
+    }
+  };
 function h(t) {
   const y = t.get;
   return y();

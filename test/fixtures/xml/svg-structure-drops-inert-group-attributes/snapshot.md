@@ -64,13 +64,8 @@ Document[0,602]
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
 	<g
-  vector-effect="non-scaling-stroke"
-  stop-color="red"
-  stop-opacity=".5"
-  flood-color="red"
-  flood-opacity=".5"
-  lighting-color="red"
-  stroke="blue"
+  vector-effect="non-scaling-stroke" stop-color="red" stop-opacity=".5"
+  flood-color="red" flood-opacity=".5" lighting-color="red" stroke="blue"
 >
 		<path d="M0 0h10"/>
 	</g>

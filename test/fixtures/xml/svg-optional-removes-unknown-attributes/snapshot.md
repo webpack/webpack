@@ -50,20 +50,11 @@ Document[0,482]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:test="http://example.com/test"
-  attr="val"
-  test:attr="val"
-  data-kept="1"
-  role="img"
-  aria-label="Kept"
+  xmlns="http://www.w3.org/2000/svg" xmlns:test="http://example.com/test"
+  attr="val" test:attr="val" data-kept="1" role="img" aria-label="Kept"
 >
 	<rect
-  width="1"
-  height="1"
-  fill="red"
-  bogus="1"
-  stroke-width="2"
+  width="1" height="1" fill="red" bogus="1" stroke-width="2"
   vector-effect="non-scaling-stroke"
 />
 	<unknown made-up="1"/>

@@ -48,9 +48,8 @@ Program[0,97] sourceType="module"
 
 ```
 function f(a) {
-  var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {
-    x: a
-  },
+  var b =
+    arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : { x: a },
   c = a;
   return [b, c];
 }

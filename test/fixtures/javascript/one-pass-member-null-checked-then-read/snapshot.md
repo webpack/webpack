@@ -163,12 +163,13 @@ function called(options) {
 function method(options) {
   return options.target != null ? options.target.name() : void 0;
 }
-var counter = {
-  count: 0,
-  get next() {
-    return { value: ++this.count };
-  }
-};
+var counter =
+  {
+    count: 0,
+    get next() {
+      return { value: ++this.count };
+    }
+  };
 function getter() {
   return counter.next != null ? counter.next.value : void 0;
 }

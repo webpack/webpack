@@ -175,9 +175,10 @@ Program[0,569] sourceType="module"
 )();
 (
   function() {
-    var g = function() {
-      return 1;
-    };
+    var g =
+      function() {
+        return 1;
+      };
     (
       function() {
         console.log([g][0]());

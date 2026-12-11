@@ -31,8 +31,9 @@ Program[0,63] sourceType="module"
 ```
 if (
   function() {
-    return 1;
-  } && 1
+      return 1;
+    } &&
+    1
 ) ;
 if ({ a: 1 } && 1) ;
 ```

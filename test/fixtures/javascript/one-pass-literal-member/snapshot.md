@@ -125,10 +125,11 @@ Program[0,430] sourceType="module"
 console.log([[1, 2], [3, 4]][1][1] + 1);
 console.log([1, , 3, 4][6 - 5] + 1);
 console.log("ab"[5] * 2);
-var x = function() {
-  console.log("x");
-  return 0;
-};
+var x =
+  function() {
+    console.log("x");
+    return 0;
+  };
 console.log([[1, x()], [3, 4]][1][1] + 1);
 console.log([1, , x()][1] + 1);
 console.log([[1, 2], , [3, 4]][1][1] + 1);

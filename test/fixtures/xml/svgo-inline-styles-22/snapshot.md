@@ -31,9 +31,7 @@ Document[0,336]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="1570.062"
-  height="2730"
+  xmlns="http://www.w3.org/2000/svg" width="1570.062" height="2730"
   viewBox="0 0 415.412 722.312"
 >
   <style>

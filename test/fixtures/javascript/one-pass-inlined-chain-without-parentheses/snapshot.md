@@ -129,14 +129,15 @@ Program[0,495] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var box = {
-  inner: {
-    size: 2,
-    read: function() {
-      return this === box.inner;
+var box =
+  {
+    inner: {
+      size: 2,
+      read: function() {
+        return this === box.inner;
+      }
     }
-  }
-};
+  };
 var empty = null;
 function get(holder) {
   return holder?.inner;

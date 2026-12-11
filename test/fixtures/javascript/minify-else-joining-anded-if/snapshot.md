@@ -148,9 +148,8 @@ function speciesConstructor(original, species) {
   if (Array.isArray(original)) {
     Constructor = original.constructor;
     if (
-      typeof Constructor == "function" && (
-        Constructor === Array || Array.isArray(Constructor.prototype)
-      )
+      typeof Constructor == "function" &&
+        (Constructor === Array || Array.isArray(Constructor.prototype))
     ) Constructor = undefined; else if (
       typeof Constructor == "object" && Constructor
     ) {

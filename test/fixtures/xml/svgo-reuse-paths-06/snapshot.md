@@ -75,8 +75,7 @@ Document[0,790]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   viewBox="-29.947 60.987 69.975 102.505"
 >
   <g transform="translate(-59 64)">

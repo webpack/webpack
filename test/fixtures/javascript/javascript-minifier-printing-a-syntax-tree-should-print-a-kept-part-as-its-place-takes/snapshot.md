@@ -389,15 +389,16 @@ void { a: g() }.b;
 delete { a: g() }.b.c();
 if ({ m() {} }?.m()) a(); else b();
 !!(
-  function() {
-    g();
-  }() == x
-);
-x = !!(
-  function() {
-    g();
-  }() == x
-);
+    function() {
+      g();
+    }() == x
+  );
+x =
+  !!(
+      function() {
+        g();
+      }() == x
+    );
 a = c;
 a ? 1 : 1;
 function k(i) {
@@ -405,15 +406,17 @@ function k(i) {
   return x ** 2;
 }
 function n() {
-  var t = function() {
-    return 1;
-  };
+  var t =
+    function() {
+      return 1;
+    };
   return t().a;
 }
 x = new (Array(1, 2));
-x = new function(z) {
-  this.b = 1;
-}(1);
+x =
+  new function(z) {
+    this.b = 1;
+  }(1);
 k(1), n();
 x = { k: 0 || (a = 1), [0 || (b = 1)]: 1 };
 x = a ? c : (f(1)(2), c);

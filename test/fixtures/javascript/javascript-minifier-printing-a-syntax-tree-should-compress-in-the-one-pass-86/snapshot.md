@@ -42,9 +42,10 @@ Program[0,95] sourceType="module"
 
 ```
 function f() {
-  var g = function() {
-    return 1;
-  };
+  var g =
+    function() {
+      return 1;
+    };
   h(g) + 1;
 }
 function i() {

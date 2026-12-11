@@ -145,10 +145,11 @@ function l() {
   return g(), void 0;
 }
 f = () => void g();
-f = () => {
-  h();
-  return void g();
-};
+f =
+  () => {
+    h();
+    return void g();
+  };
 class C {
   m() {
     return void g();

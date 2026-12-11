@@ -132,9 +132,10 @@ function f(a, b) {
   w = 1;
   var v = function n() {},
   c = class C {},
-  d = function e() {
-    return e;
-  };
+  d =
+    function e() {
+      return e;
+    };
   g(
     a === null || a === void 0,
     b !== void 0 && b !== null,

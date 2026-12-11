@@ -261,9 +261,7 @@ Document[0,2863]
 <path d="m1 1a10000 10000 0 008 0l1 1" stroke="black"/>
 <path d="m1 1a10000 10000 0 008 0" stroke="url(#g)"/>
 <path
-  d="m1 1a10000 10000 0 008 0"
-  stroke="black"
-  vector-effect="non-scaling-stroke"
+  d="m1 1a10000 10000 0 008 0" stroke="black" vector-effect="non-scaling-stroke"
 />
 <g filter="url(#f)"><path d="m1 1a10000 10000 0 008 0" stroke="black"/></g>
 <path d="m1 1a10.567 10.567 0 001 0" stroke="black"/>

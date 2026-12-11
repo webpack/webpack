@@ -28,10 +28,10 @@ Program[0,26] sourceType="module"
 ```
 x,
 !!(
-  1 == function() {
-    g();
-  }()
-);
+    1 == function() {
+      g();
+    }()
+  );
 ```
 
 ## prints {"mode":"minify"}: code

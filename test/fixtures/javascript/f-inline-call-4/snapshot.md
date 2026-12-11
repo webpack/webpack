@@ -112,9 +112,10 @@ function b() {
   );
 }
 function c() {
-  var v = function() {
-    var unused;
-  }();
+  var v =
+    function() {
+      var unused;
+    }();
   g();
 }
 function d() {

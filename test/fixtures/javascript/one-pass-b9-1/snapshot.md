@@ -72,7 +72,8 @@ Program[0,414] sourceType="module"
 ```
 function warn(name, ref) {
   console.log(
-    'Component "%s" contains the string ref "%s". ' + "Support for string refs will be removed in a future major release.",
+    'Component "%s" contains the string ref "%s". ' +
+      "Support for string refs will be removed in a future major release.",
     name,
     ref
   );

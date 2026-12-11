@@ -134,7 +134,8 @@ console.log(
     get text() {
       return "y";
     }
-  }.text.toUpperCase()
+  }.text
+    .toUpperCase()
 );
 console.log({ text: "ab" }.text.repeat(50).length, log);
 ```

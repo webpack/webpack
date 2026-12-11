@@ -193,12 +193,13 @@ function f(v) {
 var x = (f(1), 1) ? (f(2), 1) ? f("a") : "b" : "c";
 var y = (f(3), 1) ? (f(4), f("seq")) : "d";
 console.log(x + y, x, y, `${(f(5), 1) ? (f(6), 1) ? "t" : "u" : "v"}`);
-var o = {
-  toString: function() {
-    log.push("toString");
-    return "";
-  }
-};
+var o =
+  {
+    toString: function() {
+      log.push("toString");
+      return "";
+    }
+  };
 function pick(p) {
   return "0" + p ? "1" + p ? "y" : "z" : "n";
 }

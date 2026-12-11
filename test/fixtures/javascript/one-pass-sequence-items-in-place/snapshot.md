@@ -265,11 +265,12 @@ function cased(n) {
 }
 cased(1);
 cased(2);
-var box = {
-  get: function() {
-    return this === box ? "this" : "value";
-  }
-};
+var box =
+  {
+    get: function() {
+      return this === box ? "this" : "value";
+    }
+  };
 function called(o) {
   var a;
   return a = o.get, a();

@@ -45,9 +45,7 @@ Document[0,942]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="1221.3"
-  height="1297.3"
+  xmlns="http://www.w3.org/2000/svg" width="1221.3" height="1297.3"
   viewBox="0 0 1145 1216.2"
 >
     <g stroke="gray" stroke-width="1.46">

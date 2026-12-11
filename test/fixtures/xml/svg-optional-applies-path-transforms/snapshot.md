@@ -299,19 +299,13 @@ Document[0,3780]
 <path d="M10 10a30 20 30 0 1 40 20" transform="scale(-1 1)"/>
 <path d="M0 0h10" stroke="red" transform="scale(2)"/>
 <path
-  d="M0 0h10"
-  stroke="red"
-  stroke-width="3"
-  stroke-dasharray="1 2"
-  stroke-dashoffset=".5"
-  transform="rotate(30) scale(2)"
+  d="M0 0h10" stroke="red" stroke-width="3" stroke-dasharray="1 2"
+  stroke-dashoffset=".5" transform="rotate(30) scale(2)"
 />
 <g stroke="red" stroke-width="2"><path d="M0 0h10" transform="scale(.5)"/></g>
 <path d="M0 0h10" stroke="red" transform="scale(2 1)"/>
 <path
-  d="M0 0h10"
-  stroke="red"
-  vector-effect="non-scaling-stroke"
+  d="M0 0h10" stroke="red" vector-effect="non-scaling-stroke"
   transform="scale(2 1)"
 />
 <path d="M0 0h10" stroke="red" stroke-width="2px" transform="scale(2)"/>
@@ -340,28 +334,21 @@ Document[0,3780]
 <path d="M0 0h10" fill="var(--paint)" transform="scale(2)"/>
 <path d="M0 0h10" fill="\75rl(#g)" transform="scale(2)"/>
 <path
-  d="M0 0v10"
-  stroke="red"
-  vector-effect="non-scaling-stroke"
+  d="M0 0v10" stroke="red" vector-effect="non-scaling-stroke"
   transform="scale(0 1)"
 />
 <path d="M10 10A10 10 0 1 1 10.0004 10" transform="translate(1)"/>
 <path d="M0 0H.0004V.02H0Z" transform="scale(10000)"/>
 <path
-  d="M0 0A.0001 .0001 0 0 1 10 0"
-  fill="none"
-  stroke="black"
-  vector-effect="non-scaling-stroke"
-  transform="scale(2)"
+  d="M0 0A.0001 .0001 0 0 1 10 0" fill="none" stroke="black"
+  vector-effect="non-scaling-stroke" transform="scale(2)"
 />
 <path d="M0 0h10" id="named" transform="scale(2)"/>
 <path d="M0 0h10" style="fill:red" transform="scale(2)"/>
 <path d="M0 0h10" fill="url(#paint)" transform="scale(2)"/>
 <path d="M0 0h10" clip-path="url(#clip)" transform="scale(2)"/>
 <path
-  d="M0 0h10"
-  xlink:title="x"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  d="M0 0h10" xlink:title="x" xmlns:xlink="http://www.w3.org/1999/xlink"
   transform="scale(2)"
 />
 <path d="M0 0h10" transform-origin="center" transform="scale(2)"/>

@@ -188,11 +188,13 @@ function note(s) {
       function() {
         order.push("t1");
       }
-    ).then(
+    )
+      .then(
       function() {
         order.push("t2");
       }
-    ).then(
+    )
+      .then(
       function() {
         console.log(order.join());
       }

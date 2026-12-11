@@ -127,12 +127,13 @@ function run() {
   ({ k: (e.push("g"), 1) });
 }
 run();
-var o = {
-  get x() {
-    e.push("get");
-    return 1;
-  }
-};
+var o =
+  {
+    get x() {
+      e.push("get");
+      return 1;
+    }
+  };
 t((e.push("h"), o.x));
 console.log(e.join());
 ```

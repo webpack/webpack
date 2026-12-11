@@ -38,9 +38,10 @@ Program[0,94] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = function f() {
-  f = 1;
-};
+x =
+  function f() {
+    f = 1;
+  };
 x = function() {};
 x = async function() {};
 x = function*() {};

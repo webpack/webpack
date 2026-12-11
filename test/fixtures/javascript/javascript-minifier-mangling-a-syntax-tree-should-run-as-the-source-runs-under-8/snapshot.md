@@ -61,14 +61,15 @@ Program[0,146] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-result = function() {
-  var fns = [];
-  for (let i = 0; i < 3; i++) {
-    const j = i * 2;
-    fns.push(() => i + j);
-  }
-  return fns.map(f => f()).join();
-}();
+result =
+  function() {
+    var fns = [];
+    for (let i = 0; i < 3; i++) {
+      const j = i * 2;
+      fns.push(() => i + j);
+    }
+    return fns.map(f => f()).join();
+  }();
 ```
 
 ## prints {"mode":"minify"}: code

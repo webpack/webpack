@@ -68,8 +68,7 @@ Document[0,729]
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
   <defs>
     <linearGradient id="linearGradient">
@@ -82,8 +81,7 @@ Document[0,729]
     </radialGradient>
     <pattern id="pattern">
       <polygon
-  fill="none"
-  points="71.125,-1.896 2.125,-1.896 2.125,-70.896 71.125,-70.896"
+  fill="none" points="71.125,-1.896 2.125,-1.896 2.125,-70.896 71.125,-70.896"
 />
     </pattern>
     <rect id="rect" width="50" height="50"/>

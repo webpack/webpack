@@ -156,9 +156,10 @@ console.log(zero());
 var read;
 function kept() {
   var a = 1;
-  read = function() {
-    return a;
-  };
+  read =
+    function() {
+      return a;
+    };
   return a = 2, a;
 }
 console.log(kept(), read());

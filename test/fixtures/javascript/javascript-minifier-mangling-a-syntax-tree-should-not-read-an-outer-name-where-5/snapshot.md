@@ -43,9 +43,10 @@ Program[0,113] sourceType="module"
 
 ```
 function k(e) {
-  const f = function() {
-    return e;
-  };
+  const f =
+    function() {
+      return e;
+    };
   try {
     throw 2;
   } catch (e) {

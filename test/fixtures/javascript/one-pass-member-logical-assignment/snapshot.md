@@ -156,14 +156,15 @@ function defaults(options) {
 function cached(cache, key) {
   return cache.store || (cache.store = { key: key });
 }
-var counter = {
-  reads: 0,
-  get value() {
-    this.reads++;
-    return 0;
-  },
-  set value(v) {}
-};
+var counter =
+  {
+    reads: 0,
+    get value() {
+      this.reads++;
+      return 0;
+    },
+    set value(v) {}
+  };
 function accessor() {
   if (!counter.value) counter.value = 1;
   return counter.reads;

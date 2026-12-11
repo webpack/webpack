@@ -119,11 +119,8 @@ Document[0,1269]
   <g color="black" fill="none">
     <path d="m88.5 564h9m777.5 0h-9" stroke="#000"/>
     <g
-  transform="translate(80.2,567.9)"
-  fill="#000"
-  font-family="Arial"
-  font-size="12"
-  text-anchor="end"
+  transform="translate(80.2,567.9)" fill="#000" font-family="Arial"
+  font-size="12" text-anchor="end"
 >
       <text><tspan font-family="Arial">0</tspan></text>
     </g>
@@ -131,11 +128,8 @@ Document[0,1269]
   <g color="black" fill="none">
     <path d="m88.5 473h9m777.5 0h-9" stroke="#000"/>
     <g
-  transform="translate(80.2,476.9)"
-  fill="#000"
-  font-family="Arial"
-  font-size="12"
-  text-anchor="end"
+  transform="translate(80.2,476.9)" fill="#000" font-family="Arial"
+  font-size="12" text-anchor="end"
 >
       <text><tspan font-family="Arial">5000</tspan></text>
     </g>
@@ -143,11 +137,8 @@ Document[0,1269]
   <g color="black" fill="none">
     <path d="m88.5 382h9m777.5 0h-9" stroke="#000"/>
     <g
-  transform="translate(80.2,385.9)"
-  fill="#000"
-  font-family="Arial"
-  font-size="12"
-  text-anchor="end"
+  transform="translate(80.2,385.9)" fill="#000" font-family="Arial"
+  font-size="12" text-anchor="end"
 >
       <text><tspan font-family="Arial">10000</tspan></text>
     </g>
@@ -155,11 +146,8 @@ Document[0,1269]
   <g color="black" fill="none">
     <path d="m88.5 291h9m777.5 0h-9" stroke="#000"/>
     <g
-  transform="translate(80.2,294.9)"
-  fill="#000"
-  font-family="Arial"
-  font-size="12"
-  text-anchor="end"
+  transform="translate(80.2,294.9)" fill="#000" font-family="Arial"
+  font-size="12" text-anchor="end"
 >
       <text><tspan font-family="Arial">15000</tspan></text>
     </g>

@@ -26,9 +26,7 @@ Document[0,163]
 
 ```
 <!doctype html><head><meta
-  http-equiv="content-type"
-  http-equiv="x"
-  content="text/html; charset=utf-8"
+  http-equiv="content-type" http-equiv="x" content="text/html; charset=utf-8"
 ><title>t</title><script charset="utf-8" src="a.js"></script></head>
 ```
 

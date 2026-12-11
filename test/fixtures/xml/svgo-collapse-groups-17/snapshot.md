@@ -38,8 +38,7 @@ Document[0,333]
     <feGaussianBlur stdDeviation="1"/>
   </filter>
   <g
-  transform="matrix(0.6875,0,0,0.6875,20.34375,66.34375)"
-  style="filter:url(#a)"
+  transform="matrix(0.6875,0,0,0.6875,20.34375,66.34375)" style="filter:url(#a)"
 >
     <path
   d="M 33.346591,-83.471591 L -10.744318,-36.471591 L -10.49989,-32.5"

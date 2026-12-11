@@ -108,13 +108,14 @@ Program[0,430] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var made = new (
-  function(a) {
-    return function Made() {
-      this.a = a;
-    };
-  }(7)
-);
+var made =
+  new (
+    function(a) {
+      return function Made() {
+        this.a = a;
+      };
+    }(7)
+  );
 console.log(made.a);
 console.log(
   (

@@ -379,9 +379,10 @@ Program[0,1813] sourceType="module"
 
 ```
 var seen = [];
-var log = function(value) {
-  seen.push(value);
-};
+var log =
+  function(value) {
+    seen.push(value);
+  };
 (
   function(value) {
     return log(value), 5;
@@ -411,19 +412,21 @@ var log = function(value) {
   )
 )();
 var count = 0;
-var Counter = function(value) {
-  count += value;
-};
+var Counter =
+  function(value) {
+    count += value;
+  };
 ((first = log(17)) => (new Counter(1), 0))();
 ((first = log(18)) => (count = count + 1, 0))();
 ((first = log(19)) => (count++, 0))();
 log((value => (log(value), 6))(7));
-var object = {
-  toString: function() {
-    log("toString");
-    return "o";
-  }
-};
+var object =
+  {
+    toString: function() {
+      log("toString");
+      return "o";
+    }
+  };
 (value => (log(value), `${value}`))(object);
 console.log(seen.join(), count);
 ```

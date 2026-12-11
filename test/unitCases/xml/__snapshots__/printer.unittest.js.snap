@@ -40,8 +40,7 @@ exports[`SourceProcessor — SVG minification should remove only unused prefixed
 
 exports[`SourceProcessor — SVG minification should remove only unused prefixed namespace declarations within SVG 2`] = `
 "<root xmlns:outer=\\"urn:outer\\"><svg
-  xmlns=\\"http://www.w3.org/2000/svg\\"
-  xmlns:x=\\"urn:used\\"
+  xmlns=\\"http://www.w3.org/2000/svg\\" xmlns:x=\\"urn:used\\"
   xmlns:unused=\\"urn:unused\\"
 ><x:item/><g xmlns:x=\\"urn:shadow\\"/><g xmlns=\\"\\" xmlns:local=\\"urn:unused\\"/><use x:href=\\"#shape\\"/></svg></root>"
 `;
@@ -56,13 +55,7 @@ exports[`SourceProcessor — SVG minification should reuse empty-attribute remov
 
 exports[`SourceProcessor — SVG minification should reuse empty-attribute removal without HTML entity decoding or SVG defaults 2`] = `
 "<svg xmlns=\\"http://www.w3.org/2000/svg\\" class=\\" &#9;\\" id=\\"\\" style=\\"\\"><g
-  fill=\\"\\"
-  stroke=\\"\\"
-  transform=\\"\\"
-  viewBox=\\"\\"
-  href=\\"\\"
-  dir=\\"\\"
-  data-x=\\"\\"
+  fill=\\"\\" stroke=\\"\\" transform=\\"\\" viewBox=\\"\\" href=\\"\\" dir=\\"\\" data-x=\\"\\"
   xml:space=\\"preserve\\"
 /><g class=\\"&amp;Tab;\\" id=\\" \\" style=\\"&#160;\\"/><g CLASS=\\"\\"/><foreignObject><div xmlns=\\"http://www.w3.org/1999/xhtml\\" class=\\"\\" style=\\"\\"/></foreignObject></svg>"
 `;

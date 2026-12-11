@@ -196,9 +196,10 @@ function properties() {
   return { other: made }.other.name;
 }
 function called() {
-  var made = function() {
-    return "called";
-  };
+  var made =
+    function() {
+      return "called";
+    };
   return made();
 }
 function tagged() {
@@ -206,17 +207,19 @@ function tagged() {
   return made`tagged`;
 }
 function callee() {
-  var made = function() {
-    return arguments.callee.name;
-  };
+  var made =
+    function() {
+      return arguments.callee.name;
+    };
   return made();
 }
 function staticName() {
-  var made = class {
-    static {
-      console.log("static", this.name);
-    }
-  };
+  var made =
+    class {
+      static {
+        console.log("static", this.name);
+      }
+    };
   try {
     made();
   } catch (error) {

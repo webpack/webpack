@@ -67,9 +67,10 @@ Program[0,226] sourceType="module"
       } catch (error) {}
       return value.size;
     }
-    var wrapper = function(value) {
-      return read(value);
-    };
+    var wrapper =
+      function(value) {
+        return read(value);
+      };
     console.log(wrapper.name, wrapper({ size: 3 }));
   }
 )();

@@ -52,27 +52,17 @@ Document[0,507]
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
 <defs>
   <linearGradient
-  id="g1"
-  x1="0"
-  y1="0"
-  x2="1"
-  y2="0"
-  gradientUnits="userSpaceOnUse"
+  id="g1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
 >
     <stop offset="0" stop-color="blue"/>
     <stop offset="1" stop-color="yellow"/>
   </linearGradient>
   <radialGradient
-  id="g2"
-  xlink:href="#g1"
-  cx="50%"
-  cy="50%"
-  r="30%"
+  id="g2" xlink:href="#g1" cx="50%" cy="50%" r="30%"
   gradientUnits="objectBoundingBox"
 />
 </defs>

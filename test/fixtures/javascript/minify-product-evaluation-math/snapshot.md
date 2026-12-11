@@ -157,14 +157,15 @@ function throughClosure(value) {
   }
   return value * (mutate() * 2);
 }
-module.exports = {
-  multiply: multiply,
-  divide: divide,
-  remainder: remainder,
-  throughAlias: throughAlias,
-  throughCall: throughCall,
-  throughClosure: throughClosure
-};
+module.exports =
+  {
+    multiply: multiply,
+    divide: divide,
+    remainder: remainder,
+    throughAlias: throughAlias,
+    throughCall: throughCall,
+    throughClosure: throughClosure
+  };
 ```
 
 ## prints {"mode":"minify"}: code

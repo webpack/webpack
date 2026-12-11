@@ -178,20 +178,22 @@ function again() {
 }
 function declared(obj) {
   for (
-    var x = function() {
-      if ("p" in obj) return 1;
-      return 2;
-    }(); again();
+    var x =
+      function() {
+        if ("p" in obj) return 1;
+        return 2;
+      }(); again();
   ) x++;
   return x;
 }
 function assigned(obj) {
   var x;
   for (
-    x = function() {
-      if ("p" in obj) return 1;
-      return 2;
-    }(); again();
+    x =
+      function() {
+        if ("p" in obj) return 1;
+        return 2;
+      }(); again();
   ) x++;
   return x;
 }
@@ -207,10 +209,11 @@ function use() {
   used++;
 }
 function tested(target, fallback) {
-  var picked = function() {
-    if (target.key) return target.value;
-    return fallback;
-  }();
+  var picked =
+    function() {
+      if (target.key) return target.value;
+      return fallback;
+    }();
   if (picked) use();
   return used;
 }

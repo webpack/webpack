@@ -100,9 +100,11 @@ Program[0,622] sourceType="module"
 function PlaylistLoader(src, vhs, options) {
   var _options = options,
   withCredentialsOption = _options.withCredentials,
-  withCredentials = withCredentialsOption === void 0 ? false : withCredentialsOption,
+  withCredentials =
+    withCredentialsOption === void 0 ? false : withCredentialsOption,
   redirectsOption = _options.handleManifestRedirects,
-  handleManifestRedirects = redirectsOption === void 0 ? false : redirectsOption;
+  handleManifestRedirects =
+    redirectsOption === void 0 ? false : redirectsOption;
   this.src = src;
   this.vhs_ = vhs;
   this.withCredentials = withCredentials;

@@ -104,17 +104,18 @@ Program[0,342] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {
-  toString() {
-    return "custom";
-  },
-  valueOf() {
-    return 42;
-  },
-  length: 3,
-  zLen: 4,
-  innerHTML: 5
-};
+var o =
+  {
+    toString() {
+      return "custom";
+    },
+    valueOf() {
+      return 42;
+    },
+    length: 3,
+    zLen: 4,
+    innerHTML: 5
+  };
 var base = { zInherited: 1 };
 var p = { __proto__: base, zOwn: 2 };
 console.log(
@@ -127,7 +128,8 @@ console.log(
     function(v) {
       return v * 2;
     }
-  ).join(),
+  )
+    .join(),
   p.zInherited,
   p.zOwn,
   Object.getPrototypeOf(p) === base

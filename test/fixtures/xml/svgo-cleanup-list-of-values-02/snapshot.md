@@ -43,8 +43,7 @@ Document[0,529]
     <g fill="none" stroke-dasharray="8, 8" stroke-width="3">
         <path d="M83 250c69-18 140-40 197-84 33-23 48-62 62-99 2-6 3-12 7-16"/>
         <path
-  stroke-dasharray="none"
-  stroke-linejoin="round"
+  stroke-dasharray="none" stroke-linejoin="round"
   d="M83 250c29-34 57-72 97-94 33-13 69-10 104-11 22 1 45 2 65 13"
 />
     </g>

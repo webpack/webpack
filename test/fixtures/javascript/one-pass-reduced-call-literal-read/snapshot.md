@@ -99,20 +99,23 @@ function name() {
 console.log(
   function() {
     return "ab";
-  }().length,
+  }()
+    .length,
   (() => "xyz")()[1],
   name().length
 );
 console.log(
   function(a) {
     return "ab";
-  }(f(1)).length
+  }(f(1))
+    .length
 );
 console.log(
   function() {
     f(2);
     return "ab";
-  }().length,
+  }()
+    .length,
   seen
 );
 ```

@@ -185,12 +185,13 @@ try {
 } catch (e) {
   log.push(e.name);
 }
-var literal = {
-  get unused() {
-    log.push("getter");
-    return 1;
-  }
-};
+var literal =
+  {
+    get unused() {
+      log.push("getter");
+      return 1;
+    }
+  };
 (
   {
     get unused() {
@@ -202,7 +203,8 @@ var literal = {
   function() {
     return make(literal);
   }
-)()?.notAGetter;
+)()
+  ?.notAGetter;
 ({ a: make(1) })?.b;
 var read = make({ a: 1 })?.a;
 console.log(log.join(), read);

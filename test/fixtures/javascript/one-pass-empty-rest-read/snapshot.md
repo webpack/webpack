@@ -166,12 +166,14 @@ Program[0,574] sourceType="module"
 !function(...rest) {
   console.log(JSON.stringify(rest));
 }();
-var same = function(...rest) {
-  var read = function() {
-    return rest;
-  };
-  return read() === read();
-}();
+var same =
+  function(...rest) {
+    var read =
+      function() {
+        return rest;
+      };
+    return read() === read();
+  }();
 console.log(same);
 !function(...rest) {
   var seen = [];

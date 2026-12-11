@@ -125,12 +125,14 @@ var out = {};
       } catch (error) {}
       return value;
     }
-    exports.settle = function(value) {
-      return settle(value);
-    };
-    exports.counts = function(value) {
-      return counts(value);
-    };
+    exports.settle =
+      function(value) {
+        return settle(value);
+      };
+    exports.counts =
+      function(value) {
+        return counts(value);
+      };
   }
 )(out);
 console.log(out.settle([0]), out.counts([0]));

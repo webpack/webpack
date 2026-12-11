@@ -30,12 +30,8 @@ Document[0,415]
 
 ```
 <?xml version="1.0" encoding="utf-8"?><svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
-  width="48"
-  height="48"
-  viewBox="0.1 -0.333 125 125"
-  xml:space="preserve"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="48" height="48" viewBox="0.1 -0.333 125 125" xml:space="preserve"
 >
 	<g id="Layer_1_2_">
 		<path

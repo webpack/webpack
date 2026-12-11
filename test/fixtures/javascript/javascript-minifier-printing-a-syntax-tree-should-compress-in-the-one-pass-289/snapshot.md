@@ -35,10 +35,11 @@ Program[0,63] sourceType="module"
 
 ```
 function f(a) {
-  var r = function(x) {
-    var v;
-    return v;
-  }(a);
+  var r =
+    function(x) {
+      var v;
+      return v;
+    }(a);
   return [r, r];
 }
 ```

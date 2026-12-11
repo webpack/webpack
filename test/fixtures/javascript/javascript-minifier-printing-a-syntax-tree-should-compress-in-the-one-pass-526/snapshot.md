@@ -47,7 +47,8 @@ Program[0,69] sourceType="module"
 void { a: g() }.b;
 typeof function() {
   return g();
-}().x;
+}()
+  .x;
 delete { a: g() }.b.c();
 ```
 

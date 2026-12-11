@@ -19,8 +19,7 @@ Document[0,147]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  viewBox="0 0 500.2132 500.213823642"
+  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500.2132 500.213823642"
   enable-background="new 0 0 500.224551535 500.213262"
 >
     test

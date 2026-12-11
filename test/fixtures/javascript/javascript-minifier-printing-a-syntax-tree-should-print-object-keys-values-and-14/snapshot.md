@@ -66,11 +66,12 @@ Program[0,145] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[Object.values] = [
-  function() {
-    return ["w"];
-  }
-];
+[Object.values] =
+  [
+    function() {
+      return ["w"];
+    }
+  ];
 console.log(
   Object.keys({ a: 1, b: 2 }).join(),
   Object.values({ a: 3 }).join(),

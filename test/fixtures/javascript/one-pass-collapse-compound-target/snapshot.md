@@ -290,12 +290,13 @@ Program[0,1040] sourceType="module"
 
 ```
 var count = 0;
-var counted = {
-  valueOf: function() {
-    count++;
-    return 4;
-  }
-};
+var counted =
+  {
+    valueOf: function() {
+      count++;
+      return 4;
+    }
+  };
 function bits(c) {
   var b = 3 / c - 7;
   return log(c |= b);
@@ -311,9 +312,10 @@ function after(c) {
   return log(b += a);
 }
 function closed(c) {
-  var set = function() {
-    c = 100;
-  };
+  var set =
+    function() {
+      c = 100;
+    };
   var b = (set(), 3);
   c += b;
   return c;

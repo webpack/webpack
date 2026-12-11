@@ -43,13 +43,8 @@ Document[0,314]
     </g>
     <circle cx="16" cy="3" r="0">
         <animate
-  attributeName="r"
-  values="0;3;0;0"
-  dur="1s"
-  repeatCount="indefinite"
-  begin="0"
-  keySplines="0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8"
-  calcMode="spline"
+  attributeName="r" values="0;3;0;0" dur="1s" repeatCount="indefinite" begin="0"
+  keySplines="0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8;0.2 0.2 0.4 0.8" calcMode="spline"
 />
     </circle>
 </svg>

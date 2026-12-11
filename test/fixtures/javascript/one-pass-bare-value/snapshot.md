@@ -209,12 +209,13 @@ function member(o) {
   return a + 1;
 }
 console.log([{ v: 1 }, { v: 2 }].map(member));
-var box = {
-  v: 3,
-  get: function() {
-    return this === box ? "this" : "value";
-  }
-};
+var box =
+  {
+    v: 3,
+    get: function() {
+      return this === box ? "this" : "value";
+    }
+  };
 function called(o) {
   var a;
   a = o.get;

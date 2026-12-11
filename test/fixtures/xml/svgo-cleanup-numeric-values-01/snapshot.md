@@ -27,11 +27,8 @@ Document[0,189]
 ```
 <svg
   xmlns="http://www.w3.org/2000/svg"
-  viewBox="20.000001 -19.99999 17.123456 70.708090"
-  width="50.12356%"
-  height="20px"
-  x=".2655"
-  y="-.2346"
+  viewBox="20.000001 -19.99999 17.123456 70.708090" width="50.12356%"
+  height="20px" x=".2655" y="-.2346"
 >
     <rect width="1in" height="12pt"/>
 </svg>

@@ -192,12 +192,13 @@ var log = [];
       return cast.a;
     }
     var named = debugCast(function() {});
-    var fromThis = {
-      value: 7,
-      get: function() {
-        return debugCast(this).value;
-      }
-    };
+    var fromThis =
+      {
+        value: 7,
+        get: function() {
+          return debugCast(this).value;
+        }
+      };
     log.push(
       read({ a: 1, b: 2 }),
       member({ c: 3, inner: { d: 4 } }),

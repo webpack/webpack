@@ -27,11 +27,7 @@ Document[0,171]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 100 150">
     <rect
-  x="0"
-  y="10"
-  width="5"
-  height="8"
-  fill="red"
+  x="0" y="10" width="5" height="8" fill="red"
   transform="translate(5,70) scale(.4 0)"
 />
 </svg>

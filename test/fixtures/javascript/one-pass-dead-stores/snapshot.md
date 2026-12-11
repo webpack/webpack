@@ -568,9 +568,10 @@ console.log(generate().next().value);
 console.log(
   function() {
     var log = [];
-    var handler = function() {
-      return log;
-    };
+    var handler =
+      function() {
+        return log;
+      };
     handler.displayName = log.push("value");
     ({ x: 0 }).x = log.push("own");
     ({})[1] = 2;
@@ -587,7 +588,8 @@ console.log(
           log.push(value);
         }
       }
-    ).x = "setter";
+    ).x =
+      "setter";
     (
       {
         __proto__: {
@@ -596,7 +598,8 @@ console.log(
           }
         }
       }
-    ).y = "proto";
+    ).y =
+      "proto";
     var kept = {};
     kept.z = "read";
     log.push(kept.z);

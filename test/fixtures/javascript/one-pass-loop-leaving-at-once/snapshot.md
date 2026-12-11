@@ -217,7 +217,9 @@ console.log(
 console.log(
   function*() {
     for (;;) break;
-  }().next().done,
+  }()
+    .next()
+    .done,
   count
 );
 ```

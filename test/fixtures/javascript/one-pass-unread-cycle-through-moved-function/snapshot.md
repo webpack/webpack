@@ -121,19 +121,20 @@ f(
     }
   }
 );
-var modules = {
-  0() {
-    async function save() {
-      if (valid) await confirm();
+var modules =
+  {
+    0() {
+      async function save() {
+        if (valid) await confirm();
+      }
+      async function confirm() {
+        if (ok) await save();
+      }
+      async function unused() {
+        await save();
+      }
     }
-    async function confirm() {
-      if (ok) await save();
-    }
-    async function unused() {
-      await save();
-    }
-  }
-};
+  };
 function load(id) {
   modules[id]();
 }

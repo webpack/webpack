@@ -40,8 +40,7 @@ Document[0,390]
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg"
   xmlns:vector="http://www.w3.org/2000/svg"
 >
 	<rect height="300" width="300"/>

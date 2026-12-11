@@ -49,15 +49,16 @@ Program[0,98] sourceType="module"
 
 ```
 var a, b;
-x = [
-  typeof [],
-  typeof {},
-  typeof (a === b),
-  typeof !a,
-  typeof class {},
-  typeof { a: f() },
-  typeof (a = b === 1)
-];
+x =
+  [
+    typeof [],
+    typeof {},
+    typeof (a === b),
+    typeof !a,
+    typeof class {},
+    typeof { a: f() },
+    typeof (a = b === 1)
+  ];
 ```
 
 ## prints {"mode":"minify"}: code

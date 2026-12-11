@@ -40,9 +40,10 @@ Program[0,109] sourceType="module"
 
 ```
 function f(o) {
-  var h = function() {
-    return o.m;
-  };
+  var h =
+    function() {
+      return o.m;
+    };
   const k = () => undeclaredY;
   return [h()(), typeof k()];
 }

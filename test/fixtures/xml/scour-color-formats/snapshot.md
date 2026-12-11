@@ -69,20 +69,11 @@ Document[0,589]
   <solidColor id="c1" solid-color="lightgoldenrodyellow"/>
 </defs>
   <rect
-  id="rect"
-  width="100"
-  height="100"
-  fill="rgb(15,16,17)"
-  stroke="darkgrey"
+  id="rect" width="100" height="100" fill="rgb(15,16,17)" stroke="darkgrey"
 />
   <circle id="circle" cx="100" cy="100" r="30" fill="url(#g1)" stroke="url(#c1)"/>
   <ellipse
-  id="ellipse"
-  cx="100"
-  cy="100"
-  rx="30"
-  ry="30"
-  style="fill:#ffffff"
+  id="ellipse" cx="100" cy="100" rx="30" ry="30" style="fill:#ffffff"
   fill="black"
 />
 </svg>

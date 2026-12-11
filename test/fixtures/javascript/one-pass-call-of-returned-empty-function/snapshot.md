@@ -110,8 +110,9 @@ console.log(
     return () => {};
   }()(),
   function() {
-    return async () => {};
-  }()() instanceof Promise
+      return async () => {};
+    }()() instanceof
+    Promise
 );
 var later;
 console.log((later = function() {})(), typeof later);

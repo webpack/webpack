@@ -254,22 +254,25 @@ Program[0,1222] sourceType="module"
 
 ```
 var log = [];
-var each = function(callback) {
-  callback();
-  callback();
-};
+var each =
+  function(callback) {
+    callback();
+    callback();
+  };
 var counter = { count: 0 };
-var bump = () => {
-  counter.count++;
-};
+var bump =
+  () => {
+    counter.count++;
+  };
 each(
   () => {
     bump();
   }
 );
-const say = () => {
-  log.push("say");
-};
+const say =
+  () => {
+    log.push("say");
+  };
 each(
   function() {
     say();
@@ -278,17 +281,19 @@ each(
 log.push(counter.count);
 function Holder() {
   this.value = 1;
-  const read = () => {
-    log.push(this.value);
-  };
+  const read =
+    () => {
+      log.push(this.value);
+    };
   each(
     () => {
       read();
     }
   );
-  const kept = () => {
-    log.push(this === undefined || this.value);
-  };
+  const kept =
+    () => {
+      log.push(this === undefined || this.value);
+    };
   each(
     function() {
       kept();
@@ -297,9 +302,10 @@ function Holder() {
 }
 new Holder;
 function args() {
-  const first = () => {
-    log.push(arguments[0]);
-  };
+  const first =
+    () => {
+      log.push(arguments[0]);
+    };
   each(
     function() {
       first();
@@ -314,9 +320,10 @@ class Base {
 }
 class Derived extends Base {
   m() {
-    const up = () => {
-      log.push(super.m());
-    };
+    const up =
+      () => {
+        log.push(super.m());
+      };
     each(
       function() {
         up();
@@ -326,9 +333,10 @@ class Derived extends Base {
 }
 (new Derived).m();
 function target() {
-  const made = () => {
-    log.push(new.target === undefined);
-  };
+  const made =
+    () => {
+      log.push(new.target === undefined);
+    };
   each(
     function() {
       made();

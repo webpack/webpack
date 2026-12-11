@@ -55,21 +55,11 @@ Document[0,402]
     </marker>
   </defs>
   <line
-  x1="150"
-  y1="150"
-  x2="165"
-  y2="150"
-  stroke="red"
-  stroke-width="25"
+  x1="150" y1="150" x2="165" y2="150" stroke="red" stroke-width="25"
   marker-end="url(#testMarker)"
 />
   <line
-  x1="250"
-  y1="250"
-  x2="265"
-  y2="250"
-  stroke="red"
-  stroke-width="0"
+  x1="250" y1="250" x2="265" y2="250" stroke="red" stroke-width="0"
   marker-end="url(#testMarker)"
 />
 </svg>

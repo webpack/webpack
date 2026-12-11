@@ -63,9 +63,10 @@ Program[0,296] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.prototype.valueOf = function() {
-  return 7;
-};
+Object.prototype.valueOf =
+  function() {
+    return 7;
+  };
 function convert(flag) {
   return [+[flag === 1, null], -[flag === 1, null], +[0, ...[flag === 1], 1]];
 }

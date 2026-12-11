@@ -66,8 +66,7 @@ Document[0,646]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:h="http://www.w3.org/1999/xhtml"
+  xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml"
   aria-labelledby="label missing"
 >
 	<defs>
@@ -78,11 +77,8 @@ Document[0,646]
 	</defs>
 	<text id="label">Label</text>
 	<rect
-  width="1"
-  height="1"
-  fill="url( 'gradient' )"
-  style="fill:url(&quot;#gradient&quot;)"
-  clip-path="url(#clip)"
+  width="1" height="1" fill="url( 'gradient' )"
+  style="fill:url(&quot;#gradient&quot;)" clip-path="url(#clip)"
 />
 	<use href=" #b "/>
 	<use href="other.svg#unused"/>

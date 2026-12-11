@@ -1327,6 +1327,9 @@ declare interface Bootstrap {
 	allowInlineStartup: boolean;
 	exportsAwaited: boolean;
 }
+declare interface BoundaryDoc {
+	type: "line-suffix-boundary";
+}
 
 /**
  * Which disjunction branch a named group sits in, so that the same name in two
@@ -5737,6 +5740,11 @@ declare interface ContainerDoc {
 	 * the nested document
 	 */
 	contents: Doc;
+
+	/**
+	 * the named group's identity
+	 */
+	id?: symbol;
 }
 type ContainerOptionsFormat<T> = Item<T> | (string | Item<T>)[];
 declare class ContainerPlugin {
@@ -9393,7 +9401,16 @@ declare interface DllReferencePluginOptionsManifest {
 		| "jsonp"
 		| "system";
 }
-type Doc = string | DocArray | ContainerDoc | LineDoc | LabelDoc;
+type Doc =
+	| string
+	| DocArray
+	| ContainerDoc
+	| LineDoc
+	| LabelDoc
+	| IfBreakDoc
+	| FillDoc
+	| LineSuffixDoc
+	| BoundaryDoc;
 declare interface DocArray {
 	[index: number]: Doc;
 	length: number;
@@ -12891,6 +12908,10 @@ declare interface FileSystemInfoEntry {
 }
 type FileTimestamp =
 	null | "ignore" | FileSystemInfoEntry | ExistenceOnlyTimeEntryFileSystemInfo;
+declare interface FillDoc {
+	type: "fill";
+	parts: DocArray;
+}
 type FilterItemTypes = string | RegExp | ((value: string) => boolean);
 declare interface Flags {
 	[index: string]: Argument;
@@ -16006,6 +16027,12 @@ declare interface IdentifierSource {
 	 * orders the names by what was counted
 	 */
 	sort?: () => void;
+}
+declare interface IfBreakDoc {
+	type: "if-break";
+	breakContents: Doc;
+	flatContents: Doc;
+	groupId?: symbol;
 }
 declare class IgnorePlugin {
 	/**
@@ -22447,6 +22474,10 @@ declare interface LineDoc {
 	 * its flat and broken behavior
 	 */
 	kind: "normal" | "soft" | "hard";
+}
+declare interface LineSuffixDoc {
+	type: "line-suffix";
+	contents: Doc;
 }
 
 /**

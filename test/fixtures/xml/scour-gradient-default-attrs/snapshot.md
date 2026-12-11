@@ -94,16 +94,10 @@ Document[0,1031]
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
   <linearGradient
-  id="grad1"
-  x1="0"
-  y1='0'
-  x2='100%'
-  y2='0.0'
-  gradientUnits="objectBoundingBox"
+  id="grad1" x1="0" y1='0' x2='100%' y2='0.0' gradientUnits="objectBoundingBox"
   spreadMethod="pad"
 >
     <stop offset="0" stop-color="black"/>
@@ -118,13 +112,7 @@ Document[0,1031]
     <stop offset="1" stop-color="white"/>
   </linearGradient>
   <radialGradient
-  id="grad2"
-  xlink:href="#grad1"
-  cx="50%"
-  cy="0.5"
-  r="50%"
-  fx="50%"
-  fy="0.5"
+  id="grad2" xlink:href="#grad1" cx="50%" cy="0.5" r="50%" fx="50%" fy="0.5"
 />
   
   <rect width="100" height="100" fill="url(#grad1)"/>

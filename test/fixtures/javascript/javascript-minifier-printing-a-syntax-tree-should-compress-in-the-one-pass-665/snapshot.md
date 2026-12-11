@@ -43,13 +43,14 @@ Program[0,143] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [
-  "abcNaNdef".indexOf(NaN),
-  (-Infinity).toString(),
-  String.fromCharCode(Infinity),
-  isFinite(-Infinity),
-  "a function".indexOf(typeof function() {})
-];
+x =
+  [
+    "abcNaNdef".indexOf(NaN),
+    (-Infinity).toString(),
+    String.fromCharCode(Infinity),
+    isFinite(-Infinity),
+    "a function".indexOf(typeof function() {})
+  ];
 ```
 
 ## prints {"mode":"minify"}: code

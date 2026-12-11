@@ -167,10 +167,11 @@ Program[0,784] sourceType="module"
 
 ```
 var log = [];
-var side = function(name) {
-  log.push(name);
-  return name;
-};
+var side =
+  function(name) {
+    log.push(name);
+    return name;
+  };
 (
   class {
     static foo=side("value");

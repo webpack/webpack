@@ -49,9 +49,7 @@ Document[0,440]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="65mm"
-  height="45mm"
+  xmlns="http://www.w3.org/2000/svg" width="65mm" height="45mm"
   viewBox="0 0 65 45"
 >
   <rect x="26.614" y="29.232" width="34.268" height="8.1757"/>

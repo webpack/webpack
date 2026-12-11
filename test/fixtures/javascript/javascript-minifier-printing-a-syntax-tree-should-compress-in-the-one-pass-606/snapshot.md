@@ -33,9 +33,10 @@ Program[0,50] sourceType="module"
 ```
 (
   function() {
-    var f = function() {
-      g();
-    };
+    var f =
+      function() {
+        g();
+      };
     Object(f)(1);
   }
 )();

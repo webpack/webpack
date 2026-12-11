@@ -73,28 +73,17 @@ Document[0,788]
 
 ```
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
 <defs>
   <linearGradient
-  id="duplicate-one"
-  x1="0"
-  y1="0"
-  x2="1"
-  y2="0"
-  gradientUnits="userSpaceOnUse"
+  id="duplicate-one" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
 >
     <stop offset="0" stop-color="blue"/>
     <stop offset="1" stop-color="yellow"/>
   </linearGradient>
   <linearGradient
-  id="duplicate-two"
-  x1="0"
-  y1="0"
-  x2="1"
-  y2="0"
-  gradientUnits="userSpaceOnUse"
+  id="duplicate-two" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse"
 >
     <stop offset="0" stop-color="blue"/>
     <stop offset="1" stop-color="yellow"/>

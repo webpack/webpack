@@ -391,14 +391,15 @@ it(
     expect(1 in holes).toBe(true);
     expect(2 in holes).toBe(true);
     let reads = 0;
-    const read = {
-      ...{
-        get value() {
-          reads++;
-          return reads;
+    const read =
+      {
+        ...{
+          get value() {
+            reads++;
+            return reads;
+          }
         }
-      }
-    };
+      };
     expect(Object.getOwnPropertyDescriptor(read, "value").value).toBe(1);
     expect(Object.getPrototypeOf({ ...{ __proto__: null } })).toBe(
       Object.prototype

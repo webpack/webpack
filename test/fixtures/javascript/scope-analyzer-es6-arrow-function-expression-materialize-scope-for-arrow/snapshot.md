@@ -32,11 +32,12 @@ Program[0,88] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var arrow = () => {
-  let i = 0;
-  var j = 20;
-  console.log(i);
-};
+var arrow =
+  () => {
+    let i = 0;
+    var j = 20;
+    console.log(i);
+  };
 ```
 
 ## prints {"mode":"minify"}: code

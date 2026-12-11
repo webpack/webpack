@@ -60,12 +60,13 @@ Program[0,157] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {
-  toString() {
-    console.log("converted");
-    return "o";
-  }
-};
+var o =
+  {
+    toString() {
+      console.log("converted");
+      return "o";
+    }
+  };
 function f(b) {
   "a" + b;
   "a" + "b" + b + o;

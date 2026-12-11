@@ -98,14 +98,15 @@ Program[0,255] sourceType="module"
 
 ```
 var x = 1,
-o = {
-  toString() {
-    return "t";
-  },
-  valueOf() {
-    return "v";
-  }
-};
+o =
+  {
+    toString() {
+      return "t";
+    },
+    valueOf() {
+      return "v";
+    }
+  };
 var a = String(x + "str"),
 b = [String("str" + o), String(`a${x}`), String("q")];
 console.log(

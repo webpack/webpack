@@ -324,12 +324,13 @@ function* g(t) {
   yield 2;
 }
 console.log([...g(1)], [...g(0)]);
-var o = {
-  get v() {
-    console.log("get");
-    return 1;
-  }
-};
+var o =
+  {
+    get v() {
+      console.log("get");
+      return 1;
+    }
+  };
 function h() {
   if (o.v) console.log("y"); else throw 1;
 }

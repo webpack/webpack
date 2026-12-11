@@ -128,12 +128,13 @@ function enabled(options, value) {
 function nested(options) {
   return options.a.b ? options.a.b + 1 : options.a.b;
 }
-var counter = {
-  count: 0,
-  get next() {
-    return ++this.count;
-  }
-};
+var counter =
+  {
+    count: 0,
+    get next() {
+      return ++this.count;
+    }
+  };
 function getter(value) {
   return counter.next ? value : counter.next;
 }

@@ -86,10 +86,11 @@ Program[0,358] sourceType="module"
 function Made() {
   console.log("Made constructed");
 }
-var pick = () => {
-  console.log("pick ran");
-  return Made;
-};
+var pick =
+  () => {
+    console.log("pick ran");
+    return Made;
+  };
 function build() {
   new function(value) {
     return value;
@@ -97,9 +98,10 @@ function build() {
   console.log("built");
 }
 function keep() {
-  var made = new function(value) {
-    return value;
-  }(pick());
+  var made =
+    new function(value) {
+      return value;
+    }(pick());
   console.log(typeof made, made === Made);
 }
 build();

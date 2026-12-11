@@ -77,12 +77,7 @@ Document[0,653]
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
 	<filter
-  id="f"
-  filterUnits="userSpaceOnUse"
-  x="0"
-  y="0"
-  width="100"
-  height="100"
+  id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"
 ><feFlood flood-color="red"/></filter>
 	<text x="10" y="50"><a opacity="0">XX</a><tspan><a visibility="hidden">XX</a></tspan>Y</text>
 	<path d="M10 10" filter="url(#f)"/>

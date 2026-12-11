@@ -31,8 +31,7 @@ Document[0,254]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
     <g transform="translate(0 -140)">
         <path id="c" transform="scale(.5)" d="M0,0 L10,20"/>

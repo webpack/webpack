@@ -73,13 +73,10 @@ Document[0,782]
     <path stroke="url(#gradient)" stroke-width="10" d="M 0 0 H 100 V 80 H 0 z"/>
     <path stroke="url(#gradient)" stroke-width="10" d="M 200 0 H 300 V 80 H 200 z"/>
     <path
-  style="stroke:url(#gradient)"
-  stroke-width="10"
-  d="M 0 100 h 100 v 80 H 0 z"
+  style="stroke:url(#gradient)" stroke-width="10" d="M 0 100 h 100 v 80 H 0 z"
 />
     <path
-  style="stroke:url(#gradient)"
-  stroke-width="10"
+  style="stroke:url(#gradient)" stroke-width="10"
   d="M 200 100 H 300 v 80 H 200 z"
 />
     <path class="lg" stroke-width="10" d="M 0 200 h 100 v 80 H 0 z"/>

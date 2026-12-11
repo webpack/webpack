@@ -85,14 +85,15 @@ function* o(g, a) {
   var r = 1;
 }
 let i,
-t = o(
-  function(f) {
-    i = f;
-  },
-  function() {
-    t.next();
-  }
-);
+t =
+  o(
+    function(f) {
+      i = f;
+    },
+    function() {
+      t.next();
+    }
+  );
 t.next();
 console.log(i());
 ```

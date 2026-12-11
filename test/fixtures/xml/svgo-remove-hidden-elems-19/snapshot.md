@@ -39,8 +39,7 @@ Document[0,373]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
 >
     <defs>
         <path id="path2" d="M200 200 l50 -300" style="opacity:0"/>

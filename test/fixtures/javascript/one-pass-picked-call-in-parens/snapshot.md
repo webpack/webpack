@@ -736,7 +736,9 @@ console.log(
     p: function*() {
       yield 11;
     }
-  }.p().next().value
+  }.p()
+    .next()
+    .value
 );
 console.log({ a: note("w"), p: () => 12 }.p.call(null));
 console.log({ a: (note("x"), note("y")), p: () => 13 }.p());
@@ -753,15 +755,17 @@ function once() {
   return note("once");
 }
 console.log({ a: once(), p: () => 15 }.p());
-var made = function() {
-  return note("made");
-};
+var made =
+  function() {
+    return note("made");
+  };
 console.log({ a: made(), p: () => 16 }.p());
-var holder = {
-  f: function() {
-    return note("held");
-  }
-};
+var holder =
+  {
+    f: function() {
+      return note("held");
+    }
+  };
 console.log({ a: holder.f(), p: () => 17 }.p());
 note({ a: console.log("logged"), p: () => 18 }.p());
 ({ a: note("statement"), p: () => 19 }).p();

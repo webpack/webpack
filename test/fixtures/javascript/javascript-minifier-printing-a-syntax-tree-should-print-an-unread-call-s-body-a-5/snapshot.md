@@ -49,7 +49,8 @@ console.log(
     function() {
       return 2;
     }()
-  ][0].toFixed()
+  ][0]
+    .toFixed()
 );
 ```
 

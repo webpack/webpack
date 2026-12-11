@@ -183,14 +183,15 @@ function constant() {
   }
   return kept;
 }
-var holder = {
-  set slot(value) {
-    log.push("set");
-  },
-  get slot() {
-    return 1;
-  }
-};
+var holder =
+  {
+    set slot(value) {
+      log.push("set");
+    },
+    get slot() {
+      return 1;
+    }
+  };
 holder.slot = holder.slot || 2;
 console.log(
   either(0),

@@ -284,13 +284,14 @@ console.log("m");
   }
 )(1),
 console.log("n");
-var x = [
-  function() {
-    var o = 1;
-    console.log(o);
-  }(),
-  2
-];
+var x =
+  [
+    function() {
+      var o = 1;
+      console.log(o);
+    }(),
+    2
+  ];
 console.log(x);
 ```
 

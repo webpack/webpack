@@ -60,9 +60,10 @@ Program[0,185] sourceType="module"
 var target = {};
 (
   function(exports) {
-    exports.add = function(value) {
-      return value + 1;
-    };
+    exports.add =
+      function(value) {
+        return value + 1;
+      };
   }
 )(target.math = {});
 (

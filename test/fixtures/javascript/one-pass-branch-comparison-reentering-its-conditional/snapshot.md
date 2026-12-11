@@ -143,19 +143,21 @@ Program[0,614] sourceType="module"
 ```
 function summed(test, flag, value, size) {
   return (
-    test ? function(p) {
-      if (flag) return;
-      return p;
-    }(value) : new Array
-  ) * size;
+      test ? function(p) {
+        if (flag) return;
+        return p;
+      }(value) : new Array
+    ) *
+    size;
 }
 function compared(test, flag, value, limit) {
   return (
-    test ? function(p) {
-      if (flag) return;
-      return p;
-    }(value) : new Array
-  ) < limit;
+      test ? function(p) {
+        if (flag) return;
+        return p;
+      }(value) : new Array
+    ) <
+    limit;
 }
 function flagged(test, flag, value, other) {
   return !!(

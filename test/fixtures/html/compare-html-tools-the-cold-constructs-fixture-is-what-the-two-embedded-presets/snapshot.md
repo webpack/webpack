@@ -198,13 +198,8 @@ Document[0,1916]
 <body>
 <search><form><fieldset><legend>Legend</legend>
 	<label>Number <input
-  name=n
-  inputmode=numeric
-  enterkeyhint=done
-  autocapitalize=none
-  spellcheck=false
-  writingsuggestions=false
-  list=opts
+  name=n inputmode=numeric enterkeyhint=done autocapitalize=none
+  spellcheck=false writingsuggestions=false list=opts
 ></label>
 	<datalist id=opts><option value=a></option><option value=b></option></datalist>
 	<select><optgroup label=g><option>x</option></optgroup></select>
@@ -217,11 +212,7 @@ Document[0,1916]
 <dialog open><p>dialog</p></dialog>
 <details open><summary>Summary</summary><p>body</p></details>
 <picture><source srcset="a.avif" type="image/avif"><img
-  src=a.png
-  alt=""
-  loading=lazy
-  decoding=async
-  fetchpriority=low
+  src=a.png alt="" loading=lazy decoding=async fetchpriority=low
   referrerpolicy=no-referrer
 ></picture>
 <p><bdi>עברית</bdi> <bdo dir=rtl>rtl</bdo> long<wbr>word <ruby>漢<rt>kan</rt></ruby></p>

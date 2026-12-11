@@ -52,12 +52,13 @@ Program[0,79] sourceType="module"
     static d=1;
   }
 ),
-x = (
-  class {
-    [e];
-  },
-  1
-);
+x =
+  (
+    class {
+      [e];
+    },
+    1
+  );
 ```
 
 ## prints {"mode":"minify"}: code

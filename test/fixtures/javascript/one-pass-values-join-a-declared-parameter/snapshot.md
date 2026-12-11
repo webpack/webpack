@@ -109,9 +109,10 @@ function get() {
 function run() {
   var a = first(),
   unused = effect(),
-  live = function(p) {
-    return p.x + p.y;
-  }(get());
+  live =
+    function(p) {
+      return p.x + p.y;
+    }(get());
   return [a, a, live, live];
 }
 try {

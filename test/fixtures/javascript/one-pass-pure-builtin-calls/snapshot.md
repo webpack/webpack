@@ -141,21 +141,23 @@ String(
 );
 try {
   Number(
-    {
-      valueOf() {
-        return 1n;
+      {
+        valueOf() {
+          return 1n;
+        }
       }
-    }
-  ) + 1;
+    ) +
+    1;
 } catch (error) {
   console.log(error.constructor.name);
 }
 console.log(
-  "" + {
-    toString() {
-      return "text";
+  "" +
+    {
+      toString() {
+        return "text";
+      }
     }
-  }
 );
 console.log(Symbol.for("shared") === Symbol.for("shared"));
 ```

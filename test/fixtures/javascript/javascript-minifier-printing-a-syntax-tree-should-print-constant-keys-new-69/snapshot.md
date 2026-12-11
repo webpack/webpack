@@ -67,14 +67,15 @@ Program[0,127] sourceType="module"
 ```
 export function f(r) {
   var t;
-  t = {
-    d: x => x * 2,
-    e: [
-      function() {
-        return 1;
-      }
-    ]
-  };
+  t =
+    {
+      d: x => x * 2,
+      e: [
+        function() {
+          return 1;
+        }
+      ]
+    };
   r.add(t);
 }
 export function g(r) {

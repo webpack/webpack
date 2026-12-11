@@ -101,17 +101,19 @@ Program[0,367] sourceType="module"
       b |= a[1];
       return b;
     }
-    var inPlace = function() {
-      var c = 2;
-      c *= 3;
-      return c;
-    }();
-    var returnsFunction = function() {
-      function inner() {
-        return 1;
-      }
-      return inner;
-    }();
+    var inPlace =
+      function() {
+        var c = 2;
+        c *= 3;
+        return c;
+      }();
+    var returnsFunction =
+      function() {
+        function inner() {
+          return 1;
+        }
+        return inner;
+      }();
     console.log(packed().toString(16), inPlace, returnsFunction());
   }
 )();

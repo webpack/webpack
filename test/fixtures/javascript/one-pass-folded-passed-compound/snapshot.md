@@ -209,9 +209,10 @@ console.log(
     return arguments[0];
   }(1),
   function(a) {
-    const read = function() {
-      return a;
-    };
+    const read =
+      function() {
+        return a;
+      };
     a += 1;
     return read() + a;
   }(1),

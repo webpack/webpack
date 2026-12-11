@@ -870,56 +870,63 @@ Program[0,5646] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var show = function(value) {
-  if (typeof value === "function") return "[function]";
-  try {
-    return String(
-      JSON.stringify(
-        value,
-        function(key, one) {
-          return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (
-            one !== one || one === Infinity || one === -Infinity || one === 0 && 1 / one === -Infinity
-          ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
-        }
-      )
-    );
-  } catch (error) {
-    return String(value);
-  }
-};
-var it = function(title, body) {
-  console.log("it", title);
-  try {
-    body(function() {});
-  } catch (error) {
-    console.log("throws", error && error.name);
-  }
-};
-var expect = function(value) {
-  var matchers = new Proxy(
-    {},
-    {
-      get: function(target, name) {
-        if (
-          name === "not" || name === "resolves" || name === "rejects"
-        ) return matchers;
-        return function() {
-          if (/Snapshot$/.test(name)) return;
-          if (/^toThrow/.test(name) && typeof value === "function") {
-            try {
-              console.log(name, "returns", show(value()));
-            } catch (error) {
-              console.log(name, "throws", error && error.name);
-            }
-            return;
+var show =
+  function(value) {
+    if (typeof value === "function") return "[function]";
+    try {
+      return String(
+        JSON.stringify(
+          value,
+          function(key, one) {
+            return typeof one === "bigint" ? one + "n" : typeof one ===
+              "function" ? "[function]" : typeof one === "number" &&
+              (
+                  one !== one || one === Infinity ||
+                  one === -Infinity || one === 0 && 1 / one === -Infinity
+                ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
           }
-          console.log(name, show(value));
-        };
-      }
+        )
+      );
+    } catch (error) {
+      return String(value);
     }
-  );
-  return matchers;
-};
+  };
+var it =
+  function(title, body) {
+    console.log("it", title);
+    try {
+      body(function() {});
+    } catch (error) {
+      console.log("throws", error && error.name);
+    }
+  };
+var expect =
+  function(value) {
+    var matchers =
+      new Proxy(
+        {},
+        {
+          get: function(target, name) {
+            if (
+              name === "not" || name === "resolves" || name === "rejects"
+            ) return matchers;
+            return function() {
+              if (/Snapshot$/.test(name)) return;
+              if (/^toThrow/.test(name) && typeof value === "function") {
+                try {
+                  console.log(name, "returns", show(value()));
+                } catch (error) {
+                  console.log(name, "throws", error && error.name);
+                }
+                return;
+              }
+              console.log(name, show(value));
+            };
+          }
+        }
+      );
+    return matchers;
+  };
 it(
   "should preserve captured values beside nested functions with their own variables",
   () => {
@@ -931,10 +938,11 @@ it(
         }
         return copy;
       }
-      const arrow = () => {
-        var source = make();
-        return source.value;
-      };
+      const arrow =
+        () => {
+          var source = make();
+          return source.value;
+        };
       var source = make();
       function read() {
         var copy = source;
@@ -1020,9 +1028,8 @@ it(
   "should keep repeated member reads before a later write",
   () => {
     function read(object) {
-      var result = object.value + object.value + (
-        object.value = 5
-      ) + object.value;
+      var result =
+        object.value + object.value + (object.value = 5) + object.value;
       object.value = 9;
       return result;
     }
@@ -1036,19 +1043,23 @@ it(
   "should preserve getters and shadowed parameters during assignment folding",
   () => {
     function read(object, other) {
-      var result = object.value + function(object) {
-        var value = object.value + object.value;
-        object.value = 7;
-        return value + object.value;
-      }(other) + object.value;
+      var result =
+        object.value +
+        function(object) {
+          var value = object.value + object.value;
+          object.value = 7;
+          return value + object.value;
+        }(other) +
+        object.value;
       return result;
     }
     let reads = 0;
-    const outer = {
-      get value() {
-        return ++reads;
-      }
-    };
+    const outer =
+      {
+        get value() {
+          return ++reads;
+        }
+      };
     const inner = { value: 3 };
     expect(read(outer, inner)).toBe(16);
     expect(reads).toBe(2);

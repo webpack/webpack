@@ -416,10 +416,11 @@ function make(tag, value) {
 function pure(a, b) {
   return [a, b];
 }
-var Widget = ({ size = 1, label }) => pure(
-  make("w", size),
-  { label: label, half: size / 2 }
-);
+var Widget =
+  ({ size = 1, label }) => pure(
+    make("w", size),
+    { label: label, half: size / 2 }
+  );
 Widget({});
 (
   function() {
@@ -458,7 +459,8 @@ pure(pure(make("e2"), make("e3")), ...log);
   function*() {
     return pure(make("generator"));
   }
-)().next();
+)()
+  .next();
 (
   function() {
     return pure(arguments[0]("arguments"));

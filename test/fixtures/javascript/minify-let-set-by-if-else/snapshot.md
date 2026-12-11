@@ -121,9 +121,8 @@ function pick(value) {
 }
 function chain(value) {
   let result;
-  if (value > 2) result = "big"; else if (
-    value
-  ) result = "some"; else result = "none";
+  if (value > 2) result = "big"; else if (value) result = "some"; else result =
+    "none";
   log.push(result);
   return result;
 }

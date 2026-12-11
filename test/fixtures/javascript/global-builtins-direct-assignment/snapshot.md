@@ -33,9 +33,10 @@ Program[0,66] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Math.abs = function() {
-  return 99;
-};
+Math.abs =
+  function() {
+    return 99;
+  };
 console.log(Math.abs(-1));
 ```
 

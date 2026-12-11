@@ -79,12 +79,13 @@ Program[0,234] sourceType="module"
   );
 }();
 !function() {
-  var key = {
-    toString() {
-      console.log("converted");
-      return "k";
-    }
-  };
+  var key =
+    {
+      toString() {
+        console.log("converted");
+        return "k";
+      }
+    };
   (
     class {
       [key]() {}

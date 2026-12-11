@@ -48,10 +48,11 @@ Program[0,118] sourceType="module"
     "use strict";
   }
 )();
-y = function() {
-  "use strict";
-  return 1;
-}();
+y =
+  function() {
+    "use strict";
+    return 1;
+  }();
 x();
 ```
 

@@ -164,19 +164,21 @@ values.forEach(
     console.log(1 / (0 + +a), 1 / (0 + -a), 2 - (1 + +a), -0 + +a);
   }
 );
-var counted = {
-  valueOf: function() {
-    console.log("converted");
-    return 4;
-  }
-};
+var counted =
+  {
+    valueOf: function() {
+      console.log("converted");
+      return 4;
+    }
+  };
 console.log(1 + +counted, 1 + -counted);
-var held = {
-  get p() {
-    console.log("read");
-    return "3";
-  }
-};
+var held =
+  {
+    get p() {
+      console.log("read");
+      return "3";
+    }
+  };
 console.log(1 + +held.p, 1 + -held.p);
 ```
 

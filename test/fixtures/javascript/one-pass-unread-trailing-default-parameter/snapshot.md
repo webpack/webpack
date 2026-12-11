@@ -152,12 +152,13 @@ function k(a, b = 1) {
   var b;
   console.log(a, b);
 }
-var o = {
-  set x(v = 1) {},
-  m(a, b = 2) {
-    return a;
-  }
-};
+var o =
+  {
+    set x(v = 1) {},
+    m(a, b = 2) {
+      return a;
+    }
+  };
 f(1);
 g();
 h(1, 2);

@@ -39,6 +39,42 @@ const processors = {
 };
 
 describe("beautify document layout", () => {
+	for (const [language, name] of /** @type {const} */ ([
+		["javascript", "beautify-expression-layout"],
+		["javascript", "beautify-trailing-comments"],
+		["html", "beautify-packed-attributes"],
+		["xml", "beautify-packed-attributes"]
+	])) {
+		it(`keeps ${language}/${name} stable across widths and kept trees`, () => {
+			const processor = processors[language]();
+			const source = fixture(language, name);
+			for (const printWidth of [30, 40, 80, 120]) {
+				const options = {
+					xml: language === "xml",
+					source: "input",
+					mode: /** @type {const} */ ("beautify"),
+					format: { comments: /** @type {const} */ ("all") },
+					printWidth
+				};
+				const printed = processor.print(source, options);
+				expect(processor.print(printed.code, options).code).toBe(printed.code);
+				const tree = processor.keep(source, options);
+				try {
+					expect(processor.print(tree, options)).toEqual(printed);
+				} finally {
+					tree.release();
+				}
+				const minify = {
+					...options,
+					mode: /** @type {const} */ ("minify"),
+					format: { comments: /** @type {const} */ (false) }
+				};
+				expect(processor.print(printed.code, minify).code).toBe(
+					processor.print(source, minify).code
+				);
+			}
+		});
+	}
 	for (const language of /** @type {const} */ ([
 		"css",
 		"html",
@@ -82,33 +118,39 @@ describe("beautify document layout", () => {
 		});
 	}
 
-	it("maps JavaScript names after indentation and wrapping", () => {
-		const source = fixture("javascript", "beautify-document-layout");
-		const { code, map } =
-			new webpack.javascript.syntax.SourceProcessor().process(source, {
-				mode: "beautify",
-				source: "input.js",
-				printWidth: 40
-			});
-		const original = source.split("\n");
-		const generated = code.split("\n");
-		const lines = decodeMappings(map.mappings);
-		/** @type {Set<string>} */
-		const names = new Set();
-		for (let i = 0; i < lines.length; i++) {
-			for (const segment of lines[i]) {
-				if (segment.length !== 5) continue;
-				const name = map.names[segment[4]];
-				names.add(name);
-				expect(generated[i].slice(segment[0]).startsWith(name)).toBe(true);
-				expect(original[segment[2]].slice(segment[3]).startsWith(name)).toBe(
-					true
-				);
+	it.each(["beautify-document-layout", "beautify-expression-layout"])(
+		"maps JavaScript names after indentation and wrapping in %s",
+		(name) => {
+			const source = fixture("javascript", name);
+			const { code, map } =
+				new webpack.javascript.syntax.SourceProcessor().process(source, {
+					mode: "beautify",
+					source: "input.js",
+					printWidth: 40
+				});
+			const original = source.split("\n");
+			const generated = code.split("\n");
+			const lines = decodeMappings(map.mappings);
+			/** @type {Set<string>} */
+			const names = new Set();
+			for (let i = 0; i < lines.length; i++) {
+				for (const segment of lines[i]) {
+					if (segment.length !== 5) continue;
+					const name = map.names[segment[4]];
+					names.add(name);
+					expect(generated[i].slice(segment[0]).startsWith(name)).toBe(true);
+					expect(original[segment[2]].slice(segment[3]).startsWith(name)).toBe(
+						true
+					);
+				}
+			}
+			expect(names.size).toBeGreaterThan(0);
+			if (name === "beautify-document-layout") {
+				expect(names.has("thirdArgument")).toBe(true);
+				expect(names.has("draw")).toBe(true);
 			}
 		}
-		expect(names.has("thirdArgument")).toBe(true);
-		expect(names.has("draw")).toBe(true);
-	});
+	);
 
 	it("formats visitor edits through the same document layout", () => {
 		const { SourceProcessor, parser } = webpack.javascript.syntax;

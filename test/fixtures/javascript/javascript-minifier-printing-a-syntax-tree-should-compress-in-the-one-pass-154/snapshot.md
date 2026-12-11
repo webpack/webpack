@@ -125,9 +125,10 @@ Program[0,350] sourceType="module"
       return k();
     }
     function f(a) {
-      var g = function() {
-        return x;
-      };
+      var g =
+        function() {
+          return x;
+        };
       return h(g) + a;
     }
     g(f(3));

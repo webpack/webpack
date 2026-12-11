@@ -223,10 +223,11 @@ Program[0,814] sourceType="module"
 
 ```
 function last(node) {
-  var next = function(item) {
-    var data = item.data;
-    return data && data.a != data.b;
-  };
+  var next =
+    function(item) {
+      var data = item.data;
+      return data && data.a != data.b;
+    };
   while (next(node)) node = node.data;
   return node;
 }
@@ -235,9 +236,10 @@ console.log(
   last({ a: "world" }).a
 );
 function count(list) {
-  var size = function() {
-    return list.length;
-  };
+  var size =
+    function() {
+      return list.length;
+    };
   var i = 0;
   while (i < size()) i++;
   return i;
@@ -256,9 +258,10 @@ function constant(n) {
 }
 console.log(constant(1));
 function apart(list) {
-  var show = function(item) {
-    console.log("item", item);
-  };
+  var show =
+    function(item) {
+      console.log("item", item);
+    };
   for (var i = 0; i < list.length; i++) show(list[i]);
 }
 apart([1, 2]);

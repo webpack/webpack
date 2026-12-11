@@ -51,8 +51,7 @@ Document[0,356]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg"
   xmlns:k="http://www.w3.org/2000/svg"
 >
 	<a> <rect width="1" height="1"/> </a>

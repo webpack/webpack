@@ -181,13 +181,14 @@ function warn(textNode, text) {
       precache(fiber, textNode);
       return differs(textNode, text);
     }
-    out.exports = function(fiber) {
-      var textNode = fiber.stateNode;
-      var text = fiber.memoizedProps;
-      if (hydrate(textNode, text, fiber)) {
-        warn(textNode, text);
-      }
-    };
+    out.exports =
+      function(fiber) {
+        var textNode = fiber.stateNode;
+        var text = fiber.memoizedProps;
+        if (hydrate(textNode, text, fiber)) {
+          warn(textNode, text);
+        }
+      };
   }
 )();
 out.exports({ stateNode: { nodeValue: "a" }, memoizedProps: "b", cached: "b" });

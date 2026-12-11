@@ -144,9 +144,10 @@ pick(
 );
 try {
   console.log(
-    "0" + function() {
-      throw "nope";
-    }() ? "yes" : "no"
+    "0" +
+      function() {
+        throw "nope";
+      }() ? "yes" : "no"
   );
 } catch (e) {
   console.log(e);

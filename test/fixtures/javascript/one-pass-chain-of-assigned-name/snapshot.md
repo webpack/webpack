@@ -268,17 +268,18 @@ function method(source) {
   var _a;
   return (_a = source.method) == null ? void 0 : _a();
 }
-var full = {
-  inner: { value: 1 },
-  make() {
-    return function() {
-      return this === full;
-    };
-  },
-  method() {
-    return this;
-  }
-};
+var full =
+  {
+    inner: { value: 1 },
+    make() {
+      return function() {
+        return this === full;
+      };
+    },
+    method() {
+      return this;
+    }
+  };
 var empty = { inner: null, make: () => undefined, method: undefined };
 for (const source of [full, empty]) {
   argument(source);

@@ -269,15 +269,16 @@ function counts() {
   };
 }
 console.log(counts(1, 2)(1, 2, 3, 4, 5));
-var holder = {
-  method() {
-    const read = () => super.toString === Object.prototype.toString;
-    const forward = () => read();
-    return function() {
-      return forward();
-    };
-  }
-};
+var holder =
+  {
+    method() {
+      const read = () => super.toString === Object.prototype.toString;
+      const forward = () => read();
+      return function() {
+        return forward();
+      };
+    }
+  };
 console.log(holder.method()());
 function arrows() {
   const read = () => this.tag;

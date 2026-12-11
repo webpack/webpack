@@ -51,9 +51,7 @@ Document[0,431]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  version="1.1"
-  width="744.09448"
+  xmlns="http://www.w3.org/2000/svg" version="1.1" width="744.09448"
   height="1052.3622"
 >
   <defs>

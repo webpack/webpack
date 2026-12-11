@@ -140,7 +140,9 @@ Program[0,649] sourceType="module"
   class {
     destroy() {}
   }
-).prototype.destroy = 1;
+).prototype
+  .destroy =
+  1;
 console.log("read", class {}.prototype.other = 2);
 (
   class {
@@ -148,7 +150,9 @@ console.log("read", class {}.prototype.other = 2);
       console.log("set", value);
     }
   }
-).prototype.destroy = 3;
+).prototype
+  .destroy =
+  3;
 class Base {
   set destroy(value) {
     console.log("base", value);
@@ -159,14 +163,18 @@ class Base {
   class {
     ["destroy"]() {}
   }
-).prototype.destroy = 5;
+).prototype
+  .destroy =
+  5;
 (
   class {
     destroy() {
       console.log("method");
     }
   }
-).prototype.destroy = console.log("kept value");
+).prototype
+  .destroy =
+  console.log("kept value");
 ```
 
 ## prints {"mode":"minify"}: code

@@ -85,13 +85,15 @@ Program[0,247] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var g = function() {
-  console.log("g");
-  return 0;
-};
-var f = function(v) {
-  console.log("f", v);
-};
+var g =
+  function() {
+    console.log("g");
+    return 0;
+  };
+var f =
+  function(v) {
+    console.log("f", v);
+  };
 (
   function(b) {
     var m = 0, n;

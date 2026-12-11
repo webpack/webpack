@@ -218,9 +218,10 @@ try {
 class Late {}
 console.log(typeof early());
 class Reset {}
-Reset = function() {
-  console.log("reset");
-};
+Reset =
+  function() {
+    console.log("reset");
+  };
 new Reset;
 class UsesThis extends Base {
   static value=(() => console.log(typeof this))();

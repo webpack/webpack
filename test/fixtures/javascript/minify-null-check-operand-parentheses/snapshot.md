@@ -174,9 +174,8 @@ function setOrPresent(value, other) {
   return other || value !== null && value !== void 0;
 }
 function bothMissing(value, other) {
-  return (value === null || typeof value === "undefined") && (
-    other === null || other === undefined
-  );
+  return (value === null || typeof value === "undefined") &&
+    (other === null || other === undefined);
 }
 var inputs = [null, undefined, 0, "", {}];
 for (var i = 0; i < inputs.length; i++) {

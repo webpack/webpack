@@ -774,11 +774,12 @@ function g(h, b, d) {
     2 * (b = h(), b.length + 1)
   );
   console.log(c ? (b = h(), b) : 2, x ? 1 : (b = h(), b), b);
-  var o = {
-    m: function() {
-      return this === o;
-    }
-  };
+  var o =
+    {
+      m: function() {
+        return this === o;
+      }
+    };
   console.log((b = o, b.m)(), (b = o, b).m(), (b = h(), b)[0]);
   console.log((d = h(), [d.length]), (d = h(), { n: d }).n);
   switch (d = h(), d) {

@@ -23,7 +23,7 @@ Program[0,4174] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 184969, sha256 08c7880556529417
+length 186167, sha256 7c62e48936377fae
 import a from "b"with{ type: "json" };
 export function f(p) {
   p++;
@@ -47,7 +47,7 @@ export function f(p) {
   p++;
   p++
 …
-                ]
+                  ]
                         ]
                       ]
                     ]
@@ -59,8 +59,7 @@ export function f(p) {
         ]
       ]
     ]
-  ]
-];
+  ];
 ```
 
 ## prints {"mode":"minify"}: code

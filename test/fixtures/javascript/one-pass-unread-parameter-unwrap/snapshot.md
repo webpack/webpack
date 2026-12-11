@@ -205,9 +205,10 @@ var getter;
 function nested(v) {
   (
     function(p) {
-      getter = function() {
-        return p = (p || 0) + 1;
-      };
+      getter =
+        function() {
+          return p = (p || 0) + 1;
+        };
     }
   )();
   log(getter(), v);

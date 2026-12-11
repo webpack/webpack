@@ -257,9 +257,10 @@ function evaluated() {
 }
 console.log(evaluated(1, 2));
 function arrow() {
-  var read = function() {
-    return arguments.length;
-  };
+  var read =
+    function() {
+      return arguments.length;
+    };
   var outer = (() => arguments.length)();
   return outer + read(1);
 }

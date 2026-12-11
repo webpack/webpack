@@ -116,9 +116,10 @@ function declared(x) {
   return [g, g];
 }
 function before(x) {
-  var f = function() {
-    return outer;
-  };
+  var f =
+    function() {
+      return outer;
+    };
   var outer = x;
   return [f, f];
 }

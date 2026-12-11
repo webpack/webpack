@@ -296,12 +296,13 @@ var g;
 function F(v) {
   this.v = v;
 }
-var a = {
-  b: 1,
-  m: function() {
-    return this === a;
-  }
-};
+var a =
+  {
+    b: 1,
+    m: function() {
+      return this === a;
+    }
+  };
 function f1(a) {
   var t;
   return t = a.b;

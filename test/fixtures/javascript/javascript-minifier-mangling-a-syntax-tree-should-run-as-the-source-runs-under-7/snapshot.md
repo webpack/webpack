@@ -44,18 +44,19 @@ Program[0,128] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-result = function() {
-  function k() {
-    let e = 1;
-    const g = () => e;
-    try {
-      throw 2;
-    } catch (e) {
-      return g();
+result =
+  function() {
+    function k() {
+      let e = 1;
+      const g = () => e;
+      try {
+        throw 2;
+      } catch (e) {
+        return g();
+      }
     }
-  }
-  return k();
-}();
+    return k();
+  }();
 ```
 
 ## prints {"mode":"minify"}: code

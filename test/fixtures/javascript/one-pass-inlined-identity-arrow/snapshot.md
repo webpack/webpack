@@ -152,9 +152,10 @@ Program[0,693] sourceType="module"
 
 ```
 const id = x => x;
-const same = function(x) {
-  return x;
-};
+const same =
+  function(x) {
+    return x;
+  };
 const five = () => 5;
 console.log(id(1), id(2, 3), same("a"), five(), five("unused"));
 try {

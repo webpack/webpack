@@ -115,9 +115,10 @@ do {
 g();
 do {
   try {
-    n = function() {
-      return 3;
-    };
+    n =
+      function() {
+        return 3;
+      };
   } catch (e) {}
 } while (false);
 g();

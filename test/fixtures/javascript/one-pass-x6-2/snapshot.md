@@ -192,13 +192,13 @@ var copied = {};
 function Shape() {
   this.points = null;
 }
-Shape.prototype.copy = function(source) {
-  console.log("copy");
-  if (
-    source.points !== undefined
-  ) this.points = source.n; else this.points = source.s;
-  return this;
-};
+Shape.prototype.copy =
+  function(source) {
+    console.log("copy");
+    if (source.points !== undefined) this.points = source.n; else this.points =
+      source.s;
+    return this;
+  };
 function store(key, value) {
   if (value) copied.value = value; else copied.value = key;
 }

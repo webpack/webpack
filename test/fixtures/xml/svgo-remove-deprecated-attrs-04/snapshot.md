@@ -31,9 +31,7 @@ Document[0,237]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="100.5"
-  height=".5"
+  xmlns="http://www.w3.org/2000/svg" width="100.5" height=".5"
   enable-background="new 0 0 100.5 .5"
 >
     <defs>

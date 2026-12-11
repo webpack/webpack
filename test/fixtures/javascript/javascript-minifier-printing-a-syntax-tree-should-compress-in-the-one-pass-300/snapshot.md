@@ -31,13 +31,14 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f = b => {
-  void function() {
-    0;
-  }();
-  g();
-  return b;
-};
+f =
+  b => {
+    void function() {
+      0;
+    }();
+    g();
+    return b;
+  };
 ```
 
 ## prints {"mode":"minify"}: code

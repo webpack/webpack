@@ -173,9 +173,10 @@ Program[0,808] sourceType="module"
 ```
 const obj = {};
 if (typeof obj !== "undefined") console.log(typeof obj);
-var fn = function() {
-  console.log(count);
-};
+var fn =
+  function() {
+    console.log(count);
+  };
 var count = 0;
 count++ < 2 && "function" == typeof fn && fn();
 count++ < 2 && "function" == typeof fn && fn();

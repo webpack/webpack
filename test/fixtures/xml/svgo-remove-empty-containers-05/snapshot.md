@@ -40,12 +40,7 @@ Document[0,248]
   <mask id="testMask"/>
   <rect x="100" y="100" width="250" height="150" fill="green"/>
   <rect
-  x="100"
-  y="100"
-  width="250"
-  height="150"
-  fill="red"
-  mask="url(#testMask)"
+  x="100" y="100" width="250" height="150" fill="red" mask="url(#testMask)"
 />
 </svg>
 ```

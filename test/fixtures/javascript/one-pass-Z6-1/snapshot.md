@@ -259,12 +259,13 @@ function pick(a, b, c) {
   if (a = b) return String(c);
   return String(a);
 }
-const nodes = [
-  { type: "a", value: { name: "x" } },
-  { type: "b", flag: true, value: { name: "y" } },
-  { type: "b", value: { name: "z" } },
-  { value: { name: "w" } }
-];
+const nodes =
+  [
+    { type: "a", value: { name: "x" } },
+    { type: "b", flag: true, value: { name: "y" } },
+    { type: "b", value: { name: "z" } },
+    { value: { name: "w" } }
+  ];
 for (const node of nodes) console.log(label(node));
 for (const node of [{ bad: true, type: "q" }, {}, { type: "r" }]) {
   try {

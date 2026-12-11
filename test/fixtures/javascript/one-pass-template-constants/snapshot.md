@@ -195,12 +195,13 @@ function read(object, key) {
   return `${head}${tail}`;
 }
 var seen = [];
-var counted = {
-  toString() {
-    seen.push("toString");
-    return "counted";
-  }
-};
+var counted =
+  {
+    toString() {
+      seen.push("toString");
+      return "counted";
+    }
+  };
 function converts(text) {
   const tail = seen.length;
   return `${text}${tail}`;

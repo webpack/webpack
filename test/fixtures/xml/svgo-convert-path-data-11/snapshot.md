@@ -157,92 +157,69 @@ Document[0,3521]
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
     <path
-  transform="translate(100,0)"
-  d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"
+  transform="translate(100,0)" d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"
 />
     <path transform="" d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"/>
     <path
-  fill="red"
+  fill="red" transform="rotate(15) scale(.5) skewX(5) translate(200,100)"
+  d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
+/>
+    <path
+  fill="red" stroke="red"
   transform="rotate(15) scale(.5) skewX(5) translate(200,100)"
   d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
 />
     <path
-  fill="red"
-  stroke="red"
-  transform="rotate(15) scale(.5) skewX(5) translate(200,100)"
-  d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
-/>
-    <path
-  fill="red"
-  stroke="red"
+  fill="red" stroke="red"
   transform="rotate(15) scale(.5) skewX(5) translate(200,100)"
   d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 a150,150 0 1,0 150,-150 z"
 />
     <path
-  fill="red"
-  stroke="red"
-  transform="rotate(15) scale(.5) translate(200,100)"
+  fill="red" stroke="red" transform="rotate(15) scale(.5) translate(200,100)"
   d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
 />
     <path
-  fill="red"
-  stroke="red"
-  transform="rotate(15) scale(1.5) translate(200,100)"
+  fill="red" stroke="red" transform="rotate(15) scale(1.5) translate(200,100)"
   d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
 />
     <path
-  fill="red"
-  stroke="red"
-  transform="rotate(15) scale(0.33) translate(200,100)"
+  fill="red" stroke="red" transform="rotate(15) scale(0.33) translate(200,100)"
   d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
 />
     <g stroke="red">
         <path
-  fill="red"
-  transform="rotate(15) scale(.5) translate(200,100)"
+  fill="red" transform="rotate(15) scale(.5) translate(200,100)"
   d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
 />
     </g>
     <g stroke="red" stroke-width="2">
         <path
-  fill="red"
-  transform="rotate(15) scale(.5) translate(200,100)"
+  fill="red" transform="rotate(15) scale(.5) translate(200,100)"
   d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
 />
     </g>
     <path
-  transform="scale(10)"
-  id="a"
-  d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"
+  transform="scale(10)" id="a" d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"
 />
     <path
-  transform="scale(10)"
-  id="a"
-  d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"
+  transform="scale(10)" id="a" d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"
   stroke="#000"
 />
     <path
-  transform="scale(10)"
-  id="a"
-  d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"
-  stroke="#000"
-  stroke-width=".5"
+  transform="scale(10)" id="a" d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"
+  stroke="#000" stroke-width=".5"
 />
     <g stroke="#000" stroke-width="5">
         <path
-  transform="scale(10)"
-  id="a"
-  d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"
+  transform="scale(10)" id="a" d="M0,0 V100 L 70,50 z M70,50 L140,0 V100 z"
 />
     </g>
     <path
-  fill="url(#gradient)"
-  transform="rotate(15) scale(0.33) translate(200,100)"
+  fill="url(#gradient)" transform="rotate(15) scale(0.33) translate(200,100)"
   d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
 />
     <path
-  clip-path="url(#a)"
-  transform="rotate(15) scale(0.33) translate(200,100)"
+  clip-path="url(#a)" transform="rotate(15) scale(0.33) translate(200,100)"
   d="M100,200 300,400 H100 V300 C100,100 250,100 250,200 S400,300 400,200 Q400,50 600,300 T1000,300 z"
 />
     <path d="M5 0a10 10 0 1 0 20 0" transform="matrix(1 0 0 1 5 0)"/>

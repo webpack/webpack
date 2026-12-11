@@ -102,12 +102,7 @@ Document[0,748]
 <rect x="20" y="10" width="50" height="40"/>
 <rect x="10" y="10" width="10" height="10" fill="#666"/>
 <rect
-  x="20"
-  y="10"
-  width="150"
-  height="100"
-  fill="none"
-  stroke="red"
+  x="20" y="10" width="150" height="100" fill="none" stroke="red"
   stroke-dasharray="37 11"
 />
 <rect x="-.5" y="1.25" width="150.125" height="100"/>

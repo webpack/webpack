@@ -52,10 +52,8 @@ Document[0,573]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:svg="http://www.w3.org/2000/svg"
-  onload="  long ( )  "
-  onclick="x"
+  xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg"
+  onload="  long ( )  " onclick="x"
 >
 	<script type="text/plain"> data ( ) </script>
 	<script type="module"> import ( "a" ) </script>

@@ -39,8 +39,7 @@ Document[0,398]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   viewBox="0 0 120 120"
 >
     <style>
@@ -49,12 +48,7 @@ Document[0,398]
     </style>
     <circle id="pre1_circle" class="hidden" fill="red" cx="60" cy="60" r="50"/>
     <rect
-  id="pre2_rect"
-  class="hidden"
-  fill="blue"
-  x="10"
-  y="10"
-  width="100"
+  id="pre2_rect" class="hidden" fill="blue" x="10" y="10" width="100"
   height="100"
 />
 </svg>

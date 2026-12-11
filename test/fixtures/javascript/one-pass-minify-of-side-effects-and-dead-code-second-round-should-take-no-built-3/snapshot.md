@@ -30,9 +30,10 @@ Program[0,60] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-this.isFinite = function() {
-  return "f";
-};
+this.isFinite =
+  function() {
+    return "f";
+  };
 console.log(isFinite(1));
 ```
 

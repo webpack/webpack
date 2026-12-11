@@ -96,15 +96,17 @@ class Dropped {
   static prop="X";
   static Y=class extends Dropped {};
 }
-var Expression = class Named {
-  static prop="X";
-  static Y=class Y extends Named {};
-};
+var Expression =
+  class Named {
+    static prop="X";
+    static Y=class Y extends Named {};
+  };
 var thrown;
 try {
-  var Unnamed = class {
-    static Y=class extends Unnamed {};
-  };
+  var Unnamed =
+    class {
+      static Y=class extends Unnamed {};
+    };
 } catch (e) {
   thrown = e.constructor.name;
 }

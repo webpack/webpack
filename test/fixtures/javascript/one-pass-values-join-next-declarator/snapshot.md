@@ -333,10 +333,11 @@ Program[0,1250] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var log = function(x) {
-  console.log(x);
-  return x;
-};
+var log =
+  function(x) {
+    console.log(x);
+    return x;
+  };
 function plain() {
   var a = log(1),
   unused = log(2),
@@ -376,13 +377,14 @@ function commented() {
 console.log(commented());
 function deadZone() {
   let a = log(0),
-  unused = function() {
-    try {
-      log(c);
-    } catch (e) {
-      log("tdz");
-    }
-  }(),
+  unused =
+    function() {
+      try {
+        log(c);
+      } catch (e) {
+        log("tdz");
+      }
+    }(),
   c = log(a);
   console.log(a, c);
 }

@@ -65,7 +65,8 @@ console.log(
         return 1;
       }
     }
-  ).join(),
+  )
+    .join(),
   Object.keys({ a() {} }).join()
 );
 ```

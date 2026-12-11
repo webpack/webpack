@@ -126,23 +126,21 @@ Program[0,631] sourceType="module"
 ```
 var log = [];
 function make() {
-  const logger = {
-    info: () => {},
-    quiet: function() {},
-    log: value => console.log(value)
-  };
+  const logger =
+    { info: () => {}, quiet: function() {}, log: value => console.log(value) };
   logger.info("ignored");
   logger["quiet"](log.push("argument"));
   logger.log("logged");
 }
 make();
 function kept() {
-  const handlers = {
-    run: () => {
-      log.push("run");
-    },
-    bind: ({ name }) => {}
-  };
+  const handlers =
+    {
+      run: () => {
+        log.push("run");
+      },
+      bind: ({ name }) => {}
+    };
   handlers.run();
   try {
     handlers.bind(null);

@@ -395,10 +395,11 @@ function q(t) {
 }
 q(1);
 q(0);
-var r = function(t) {
-  if (t) console.log("r"); else return void 0;
-  console.log("s");
-};
+var r =
+  function(t) {
+    if (t) console.log("r"); else return void 0;
+    console.log("s");
+  };
 r(0);
 r(1);
 p: {

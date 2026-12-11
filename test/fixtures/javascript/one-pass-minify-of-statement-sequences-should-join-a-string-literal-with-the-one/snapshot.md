@@ -70,11 +70,12 @@ Program[0,130] sourceType="module"
 
 ```
 var x = 1,
-o = {
-  valueOf() {
-    return 2;
-  }
-};
+o =
+  {
+    valueOf() {
+      return 2;
+    }
+  };
 console.log(
   "a" + ("b" + x),
   "a" + ("b" + x + "c"),

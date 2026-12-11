@@ -222,18 +222,20 @@ Program[0,914] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var mk = function(tag) {
-  return function(s) {
-    return tag + ":" + s;
+var mk =
+  function(tag) {
+    return function(s) {
+      return tag + ":" + s;
+    };
   };
-};
 function inCallback(items) {
   if (items.length) {
     const esc = mk("escaped");
     esc("warm");
-    var fmt = function(s) {
-      return esc(s) + esc("");
-    };
+    var fmt =
+      function(s) {
+        return esc(s) + esc("");
+      };
     items.forEach(
       function(item) {
         const raw = mk("raw");
@@ -247,9 +249,10 @@ function inCatch(items) {
   if (items.length) {
     const esc = mk("escaped");
     esc("warm");
-    var fmt = function(s) {
-      return esc(s) + esc("");
-    };
+    var fmt =
+      function(s) {
+        return esc(s) + esc("");
+      };
     try {
       throw mk("raw");
     } catch (raw) {
@@ -261,9 +264,10 @@ function inBlock(items) {
   if (items.length) {
     const esc = mk("escaped");
     esc("warm");
-    var fmt = function(s) {
-      return esc(s) + esc("");
-    };
+    var fmt =
+      function(s) {
+        return esc(s) + esc("");
+      };
     {
       const raw = mk("raw");
       raw("x");

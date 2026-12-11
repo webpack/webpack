@@ -340,9 +340,10 @@ function d() {
 }
 log.push(d());
 function e() {
-  var x = function() {
-    return typeof f;
-  }();
+  var x =
+    function() {
+      return typeof f;
+    }();
   {
     function f() {}
   }

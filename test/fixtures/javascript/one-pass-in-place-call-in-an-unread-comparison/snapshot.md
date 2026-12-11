@@ -59,8 +59,9 @@ function a() {
 }
 1,
 function() {
-  log.push("iife");
-}() == a();
+    log.push("iife");
+  }() ==
+  a();
 console.log(log.join());
 ```
 

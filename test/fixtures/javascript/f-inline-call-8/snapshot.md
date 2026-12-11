@@ -131,10 +131,11 @@ export function c() {
   }();
 }
 export function d() {
-  var k = function() {
-    if (p) q();
-    return r();
-  }();
+  var k =
+    function() {
+      if (p) q();
+      return r();
+    }();
   x();
 }
 (

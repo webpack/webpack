@@ -115,8 +115,7 @@ Document[0,1698]
 ></iframe>
 <iframe id="entities" srcdoc="&lt;p&gt;a &amp;amp; b &amp;lt; c&lt;/p&gt;"></iframe>
 <iframe
-  id="quote-in-body"
-  srcdoc="&lt;p title=&quot;q&quot;   &gt;quoted&lt;/p&gt;"
+  id="quote-in-body" srcdoc="&lt;p title=&quot;q&quot;   &gt;quoted&lt;/p&gt;"
 ></iframe>
 <iframe id="upper" SRCDOC="&lt;!-- dropped --&gt;&lt;em   &gt;up&lt;/em&gt;"></iframe>
 <iframe
@@ -124,9 +123,7 @@ Document[0,1698]
   srcdoc="&lt;!--[if IE]&gt;&lt;p    class=&quot;ie&quot;&gt;downlevel&lt;/p&gt;&lt;![endif]--&gt;"
 ></iframe>
 <iframe
-  id="bare"
-  srcdoc=&lt;!--dropped--&gt;&lt;p&gt;bare&lt;/p&gt;
-  title="after"
+  id="bare" srcdoc=&lt;!--dropped--&gt;&lt;p&gt;bare&lt;/p&gt; title="after"
 ></iframe>
 <!--[if  IE ]> IE <![endif]-->
 <script type="application/json">{"cc":"<!--[if IE]><p   >script</p><![endif]-->"}</script>

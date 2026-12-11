@@ -276,10 +276,11 @@ Program[0,1465] sourceType="module"
 
 ```
 var log = [];
-var keep = function(callback) {
-  log.push(callback());
-  return { value: 1 };
-};
+var keep =
+  function(callback) {
+    log.push(callback());
+    return { value: 1 };
+  };
 function run() {
   log.push("run");
   return 2;
@@ -325,15 +326,16 @@ function run() {
   }
 )(),
 log.push("after");
-var read = function() {
-  var count = 1;
-  keep(
-    function() {
-      return count++;
-    }
-  );
-  return run();
-}();
+var read =
+  function() {
+    var count = 1;
+    keep(
+      function() {
+        return count++;
+      }
+    );
+    return run();
+  }();
 log.push(read);
 !function self() {
   var count = 1;

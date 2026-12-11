@@ -1132,11 +1132,12 @@ function shortSharedTail(value, other, f) {
   } else f();
   return seen;
 }
-var arrowSequenceEnd = (value, other) => {
-  if (other) value = side("a"); else value = check("b");
-  value = value + "!";
-  return value;
-};
+var arrowSequenceEnd =
+  (value, other) => {
+    if (other) value = side("a"); else value = check("b");
+    value = value + "!";
+    return value;
+  };
 function varAfterLabelBreak(value) {
   label: {
     if (check(value)) break label;

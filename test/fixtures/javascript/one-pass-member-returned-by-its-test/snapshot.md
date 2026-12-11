@@ -109,12 +109,13 @@ function enabled(options, value) {
   if (options.enabled) return value;
   return options.enabled;
 }
-var counter = {
-  count: 0,
-  get next() {
-    return ++this.count;
-  }
-};
+var counter =
+  {
+    count: 0,
+    get next() {
+      return ++this.count;
+    }
+  };
 function getter() {
   if (counter.next) return counter.next;
   return 0;

@@ -237,12 +237,13 @@ Program[0,711] sourceType="module"
 
 ```
 var log = [];
-var v = {
-  valueOf: function() {
-    log.push("v");
-    return 6;
-  }
-};
+var v =
+  {
+    valueOf: function() {
+      log.push("v");
+      return 6;
+    }
+  };
 var x = 4294967283;
 var big = BigInt(5);
 function t(f) {

@@ -32,9 +32,7 @@ Document[0,421]
         .st0{ fill:red; padding-top: 1em; padding-right: 1em; padding-bottom: 1em; padding-left: 1em; } @media screen and (max-width: 200px) { .st0 { display: none; } }
     </style>
     <rect
-  width="100"
-  height="100"
-  class="st0"
+  width="100" height="100" class="st0"
   style="stroke-width:3; margin-top: 1em; margin-right: 1em; margin-bottom: 1em; margin-left: 1em;"
 />
 </svg>

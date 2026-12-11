@@ -145,8 +145,7 @@ Document[0,1562]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   viewBox="0 0 100 100"
 >
   <defs>
@@ -165,10 +164,7 @@ Document[0,1562]
     <style>.c { fill: url(#p) }</style>
   </defs>
   <rect
-  width="10"
-  height="10"
-  fill="url(#usedGradient)"
-  clip-path="url(#usedClip)"
+  width="10" height="10" fill="url(#usedGradient)" clip-path="url(#usedClip)"
 />
   <rect width="10" height="10" style="fill:url(#inherited);mask:url(#m)"/>
   <rect class="c" width="5" height="5" filter="url(#f)"/>

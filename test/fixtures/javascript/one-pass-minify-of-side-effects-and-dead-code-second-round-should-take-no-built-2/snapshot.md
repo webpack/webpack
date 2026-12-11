@@ -46,11 +46,12 @@ Program[0,89] sourceType="module"
 
 ```
 var k = "Error";
-globalThis[k] = class {
-  constructor(p) {
-    this.p = p;
-  }
-};
+globalThis[k] =
+  class {
+    constructor(p) {
+      this.p = p;
+    }
+  };
 console.log(new Error("e").p);
 ```
 

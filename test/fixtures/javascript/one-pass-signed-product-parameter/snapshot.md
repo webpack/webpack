@@ -275,9 +275,10 @@ v.forEach(
   }
 );
 function written(x, y) {
-  var set = function() {
-    y = 5;
-  };
+  var set =
+    function() {
+      y = 5;
+    };
   x.set = set;
   console.log(-(x * y), -(x % y));
 }

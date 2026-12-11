@@ -210,11 +210,13 @@ function lastFirst(list) {
 function countPositive(list) {
   var n = 0;
   while (
-    n < list.filter(
-      function(x) {
-        return x-- > 0;
-      }
-    ).length
+    n <
+      list.filter(
+        function(x) {
+          return x-- > 0;
+        }
+      )
+        .length
   ) n++;
   return n;
 }

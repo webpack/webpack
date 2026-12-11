@@ -66,9 +66,10 @@ function f(a, b) {
   if (a) for (;;) g(); else y();
   if (h(), b) x(); else y();
   if (0) {
-    let w = () => {
-      var z;
-    };
+    let w =
+      () => {
+        var z;
+      };
   }
   g([T ? a : 2]);
 }

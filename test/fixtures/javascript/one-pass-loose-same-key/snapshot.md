@@ -176,13 +176,14 @@ Program[0,581] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var object = {
-  p: 1,
-  nan: NaN,
-  f: function(value) {
-    return value * 10;
-  }
-};
+var object =
+  {
+    p: 1,
+    nan: NaN,
+    f: function(value) {
+      return value * 10;
+    }
+  };
 console.log(
   object.p === object.p,
   object.nan !== object.nan,
@@ -190,11 +191,12 @@ console.log(
   object.f(2)
 );
 var calls = 0;
-var tricky = {
-  get p() {
-    return calls++ % 2 ? 1 : "1";
-  }
-};
+var tricky =
+  {
+    get p() {
+      return calls++ % 2 ? 1 : "1";
+    }
+  };
 console.log(tricky.p === tricky.p, tricky.p !== tricky.p);
 var unset = undefined;
 try {

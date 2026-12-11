@@ -280,11 +280,12 @@ const aliased = {};
 var alias = aliased;
 define(alias);
 aliased.x;
-const method = {
-  m: function() {
-    define(this);
-  }
-};
+const method =
+  {
+    m: function() {
+      define(this);
+    }
+  };
 method.m();
 method.x;
 function fn() {}

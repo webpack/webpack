@@ -46,9 +46,10 @@ class A {
     y = 1.50;
   }
 }
-g = function() {
-  return 1.50;
-};
+g =
+  function() {
+    return 1.50;
+  };
 ```
 
 ## prints {"mode":"minify"}: code

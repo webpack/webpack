@@ -121,12 +121,13 @@ Program[0,458] sourceType="module"
 
 ```
 var count = 0;
-var holder = {
-  get x() {
-    count++;
-    return 1;
-  }
-};
+var holder =
+  {
+    get x() {
+      count++;
+      return 1;
+    }
+  };
 function run() {
   return ++count;
 }

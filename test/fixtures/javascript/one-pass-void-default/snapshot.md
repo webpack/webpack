@@ -145,9 +145,10 @@ console.log(((o = void 0) => {})());
     console.log("body");
   }
 )();
-var five = function(a, o = void 0) {
-  return a;
-}(5);
+var five =
+  function(a, o = void 0) {
+    return a;
+  }(5);
 console.log(five);
 function g(a, b = void 0) {
   return a;

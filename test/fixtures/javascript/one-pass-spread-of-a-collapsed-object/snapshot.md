@@ -163,12 +163,13 @@ function empty() {
 }
 console.log(JSON.stringify(empty.call({ e: 5 })));
 function accessor() {
-  const got = {
-    get f() {
-      console.log("getter");
-      return 6;
-    }
-  };
+  const got =
+    {
+      get f() {
+        console.log("getter");
+        return 6;
+      }
+    };
   return { ...got };
 }
 console.log(JSON.stringify(accessor()));

@@ -31,8 +31,7 @@ Document[0,220]
   d="m200 200 h-100 a100 100 0 1 0 100 -100 z"
 />
   <path
-  transform="translate(100) scale(2)"
-  d="M400 200 H300 A100 100 0 1 0 400 100 z"
+  transform="translate(100) scale(2)" d="M400 200 H300 A100 100 0 1 0 400 100 z"
 />
 </svg>
 ```

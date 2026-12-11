@@ -52,13 +52,8 @@ Document[0,389]
 <svg>
   <defs>
     <filter
-  id="feTileFilter"
-  filterUnits="userSpaceOnUse"
-  primitiveUnits="userSpaceOnUse"
-  x="115"
-  y="40"
-  width="250"
-  height="250"
+  id="feTileFilter" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse"
+  x="115" y="40" width="250" height="250"
 >
       <feFlood x="115" y="40" width="54" height="19" flood-color="lime"/>
       <feOffset x="115" y="40" width="50" height="25" dx="6" dy="6" result="offset"/>

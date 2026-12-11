@@ -170,9 +170,10 @@ function pick(c, b) {
 function call(s) {
   return s += String(s);
 }
-var square = function(n) {
-  return n *= n;
-};
+var square =
+  function(n) {
+    return n *= n;
+  };
 function kept(n) {
   try {
     return n += 1;
@@ -181,9 +182,10 @@ function kept(n) {
   }
 }
 function read(n) {
-  var get = function() {
-    return n;
-  };
+  var get =
+    function() {
+      return n;
+    };
   return n += 1, get();
 }
 function mapped(n) {

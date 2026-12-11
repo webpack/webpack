@@ -34,8 +34,7 @@ Document[0,288]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   xmlns:x="urn:x"
 >
 	<linearGradient id="a"><stop style="stop-color:#a8c4cc"/></linearGradient>

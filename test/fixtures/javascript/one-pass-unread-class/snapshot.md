@@ -527,12 +527,13 @@ console.log(
 (
   function() {
     "use strict";
-    var key = {
-      toString() {
-        log.push("toString");
-        return "k";
-      }
-    };
+    var key =
+      {
+        toString() {
+          log.push("toString");
+          return "k";
+        }
+      };
     class Converts {
       [key]() {}
     }

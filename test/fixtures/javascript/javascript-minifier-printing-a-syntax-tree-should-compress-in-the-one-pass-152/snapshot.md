@@ -43,9 +43,10 @@ Program[0,140] sourceType="module"
 
 ```
 function f(y) {
-  var h = function(x) {
-    return x.a;
-  };
+  var h =
+    function(x) {
+      return x.a;
+    };
   return [
     (x => x)(y),
     function() {

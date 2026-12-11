@@ -182,17 +182,18 @@ try {
 } catch (error) {
   log.push(error.name);
 }
-var held = {
-  get a() {
-    log.push("get");
-    return {
-      valueOf: function() {
-        log.push("valueOf");
-        return 1;
-      }
-    };
-  }
-};
+var held =
+  {
+    get a() {
+      log.push("get");
+      return {
+        valueOf: function() {
+          log.push("valueOf");
+          return 1;
+        }
+      };
+    }
+  };
 +held?.a - 1;
 console.log(log.join());
 ```

@@ -93,13 +93,11 @@ Document[0,993]
     <path class="lg" fill="red" d="M 0 200 h 100 v 80 H 0 z"/>
     <path class="lg" fill="red" d="M 200 200 H 300 v 80 H 200 z"/>
     <path
-  style="mask-image: linear-gradient(to left top,black, transparent)"
-  fill="red"
+  style="mask-image: linear-gradient(to left top,black, transparent)" fill="red"
   d="M 0 300 h 100 v 80 H 0 z"
 />
     <path
-  style="mask-image: linear-gradient(to left top,black, transparent)"
-  fill="red"
+  style="mask-image: linear-gradient(to left top,black, transparent)" fill="red"
   d="M 200 300 H 300 v 80 H 200 z"
 />
 </svg>

@@ -42,8 +42,7 @@ Document[0,357]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
   viewBox="0 0 230 120"
 >
     <circle id="garbage1" fill="red" cx="60" cy="60" r="50"/>

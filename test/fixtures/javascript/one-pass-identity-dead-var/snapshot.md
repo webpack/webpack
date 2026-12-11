@@ -70,10 +70,11 @@ Program[0,210] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var id = function(x) {
-  return x;
-  var x;
-};
+var id =
+  function(x) {
+    return x;
+    var x;
+  };
 function same(y) {
   return y;
   var y, z;

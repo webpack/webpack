@@ -128,9 +128,10 @@ function arrow() {
   return h() + h();
 }
 function expression() {
-  var h = function() {
-    return "x";
-  };
+  var h =
+    function() {
+      return "x";
+    };
   return h() + h();
 }
 function branch(c) {

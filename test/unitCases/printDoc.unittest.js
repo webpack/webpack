@@ -1,9 +1,14 @@
 "use strict";
 
 const {
+	fill,
 	group,
+	ifBreak,
 	indent,
+	join,
 	line,
+	lineSuffix,
+	lineSuffixBoundary,
 	softline,
 	hardline,
 	label,
@@ -110,5 +115,162 @@ describe("document layout", () => {
 
 	it("renders empty documents without adding indentation", () => {
 		expect(printDoc(["", [], indent("")])).toBe("");
+	});
+
+	it("selects contents from a named containing or already printed group", () => {
+		const id = Symbol("list");
+		const document = [
+			group(["[", indent([softline, "item", ifBreak(",")]), softline, "]"], {
+				id
+			}),
+			ifBreak(" broken", " flat", { groupId: id })
+		];
+		expect(printDoc(document)).toBe("[item] flat");
+		expect(printDoc(document, { printWidth: 5 })).toBe("[\n  item,\n] broken");
+		expect(() =>
+			printDoc(ifBreak("broken", "flat", { groupId: Symbol() }))
+		).toThrow("Unknown document group");
+	});
+
+	it("keeps nested named group decisions independent", () => {
+		const outer = Symbol("outer");
+		const inner = Symbol("inner");
+		const document = group(
+			[
+				group(["a", line, "b"], { id: inner }),
+				line,
+				"longer",
+				ifBreak("!", "?", { groupId: inner }),
+				ifBreak("!", "?", { groupId: outer })
+			],
+			{ id: outer }
+		);
+		expect(printDoc(document, { printWidth: 9 })).toBe("a b\nlonger?!");
+		expect(printDoc(group(["a", ifBreak(hardline, " "), "b"]))).toBe("a b");
+	});
+
+	it("measures an unprinted named continuation in its proposed flat mode", () => {
+		const id = Symbol("continuation");
+		expect(
+			printDoc(
+				[
+					group(["a", line, "b"]),
+					group([ifBreak("LONG", "", { groupId: id }), "x"], { id })
+				],
+				{ printWidth: 4 }
+			)
+		).toBe("a bx");
+	});
+
+	it("joins and fills only the separators that need to break", () => {
+		const document = fill(join(line, ["alpha", "beta", "gamma"]));
+		expect(printDoc(document, { printWidth: 10 })).toBe("alpha beta\ngamma");
+		expect(printDoc(document, { printWidth: 9 })).toBe("alpha\nbeta\ngamma");
+		expect(printDoc(indent([hardline, document]), { printWidth: 12 })).toBe(
+			"\n  alpha beta\n  gamma"
+		);
+		expect(printDoc(fill([]))).toBe("");
+		expect(join(line, [])).toEqual([]);
+		expect(
+			printDoc([fill([["aaa", line, "bbb"], line, "x"]), "1234"], {
+				printWidth: 7
+			})
+		).toBe("aaa bbb\nx1234");
+		expect(() => fill(["a", " ", "b"])).toThrow("fill separator");
+		expect(() => fill(["a", line])).toThrow("fill must end");
+	});
+
+	it("keeps fill layout stable after an already broken separator", () => {
+		const child = group(["[", indent([softline, "x"]), softline, "]"]);
+		/**
+		 * @param {import("../../lib/util/printDoc").Doc} separator the first break
+		 * @returns {import("../../lib/util/printDoc").Doc} the filled document
+		 */
+		const document = (separator) =>
+			fill(["aa", separator, "bb", line, child, line, "y"]);
+		expect(printDoc(document(softline), { printWidth: 3 })).toBe(
+			printDoc(document(hardline), { printWidth: 3 })
+		);
+		expect(
+			printDoc(fill(["unbreakable", line, child]), { printWidth: 3 })
+		).toBe("unbreakable\n[x]");
+	});
+
+	it("flushes suffixes after punctuation, at boundaries and at end of output", () => {
+		expect(printDoc(["value", lineSuffix(" // note"), ";", hardline])).toBe(
+			"value; // note\n"
+		);
+		expect(
+			printDoc(["{", lineSuffix(" // note"), lineSuffixBoundary, "}"])
+		).toBe("{ // note\n}");
+		expect(printDoc(["value;", lineSuffix(" // end")])).toBe("value; // end");
+		expect(
+			printDoc([
+				"a",
+				lineSuffix(" // first"),
+				hardline,
+				lineSuffix("// second"),
+				hardline
+			])
+		).toBe("a // first\n// second\n");
+	});
+
+	it("does not break groups for empty suffixes", () => {
+		for (const contents of ["", [], group(indent(["", []]))]) {
+			expect(
+				printDoc(
+					group(["a", lineSuffix(contents), lineSuffixBoundary, line, "b"])
+				)
+			).toBe("a b");
+		}
+		const id = Symbol("suffix");
+		expect(
+			printDoc([
+				"a",
+				lineSuffix(group("", { id })),
+				lineSuffixBoundary,
+				ifBreak("!", "?", { groupId: id })
+			])
+		).toBe("a\n?");
+	});
+
+	it("agrees with Prettier on fills, conditional groups and suffix boundaries", () => {
+		const { builders, printer } = require("prettier/doc");
+		const ours = Symbol("ours");
+		const theirs = Symbol("theirs");
+		const document = [
+			group(
+				["<tag", indent([line, fill(join(line, ["one", "two", "three"]))])],
+				{ id: ours }
+			),
+			ifBreak(softline, "", { groupId: ours }),
+			">",
+			lineSuffix(" // comment"),
+			lineSuffixBoundary,
+			"tail"
+		];
+		const reference = [
+			builders.group(
+				[
+					"<tag",
+					builders.indent([
+						builders.line,
+						builders.fill(builders.join(builders.line, ["one", "two", "three"]))
+					])
+				],
+				{ id: theirs }
+			),
+			builders.ifBreak(builders.softline, "", { groupId: theirs }),
+			">",
+			builders.lineSuffix(" // comment"),
+			builders.lineSuffixBoundary,
+			"tail"
+		];
+		for (const printWidth of [5, 9, 10, 11, 19, 20, 80]) {
+			expect(printDoc(document, { printWidth })).toBe(
+				printer.printDocToString(reference, { printWidth, tabWidth: 2 })
+					.formatted
+			);
+		}
 	});
 });

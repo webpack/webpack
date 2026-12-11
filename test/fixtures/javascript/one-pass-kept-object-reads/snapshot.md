@@ -341,33 +341,36 @@ Program[0,1110] sourceType="module"
 
 ```
 function called() {
-  var o = {
-    p: 1,
-    f: function(v) {
-      return 10 * v;
-    }
-  };
+  var o =
+    {
+      p: 1,
+      f: function(v) {
+        return 10 * v;
+      }
+    };
   return [o.p === o.p, o.f(o.p), o.f.length, typeof o.f];
 }
 console.log(called().join());
 function self() {
-  var o = {
-    p: 1,
-    f: function() {
-      this.p = 2;
-    }
-  };
+  var o =
+    {
+      p: 1,
+      f: function() {
+        this.p = 2;
+      }
+    };
   o.f();
   return o.p + o.p;
 }
 console.log(self());
 function named() {
-  var o = {
-    p: 1,
-    f: function() {
-      o.p = 3;
-    }
-  };
+  var o =
+    {
+      p: 1,
+      f: function() {
+        o.p = 3;
+      }
+    };
   o.f();
   return o.p + o.p;
 }

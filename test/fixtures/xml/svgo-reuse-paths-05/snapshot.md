@@ -62,10 +62,8 @@ Document[0,1332]
 
 ```
 <svg
-  xmlns="http://www.w3.org/2000/svg"
-  xmlns:xlink="http://www.w3.org/1999/xlink"
-  version="1.0"
-  viewBox="0 0 400 360"
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  version="1.0" viewBox="0 0 400 360"
 >
   <defs>
     <path
@@ -82,19 +80,11 @@ Document[0,1332]
   </defs>
   <g transform="matrix(.491 0 0 .491 10.63 63.15)">
     <use
-  xlink:href="#b"
-  width="100%"
-  height="100%"
-  fill="#fff"
-  fill-rule="evenodd"
-  clip-rule="evenodd"
-  overflow="visible"
+  xlink:href="#b" width="100%" height="100%" fill="#fff" fill-rule="evenodd"
+  clip-rule="evenodd" overflow="visible"
 />
     <path
-  fill="none"
-  stroke="#c8cacc"
-  stroke-miterlimit="3.86"
-  stroke-width="66.34"
+  fill="none" stroke="#c8cacc" stroke-miterlimit="3.86" stroke-width="66.34"
   d="M48.33 412.36c14.5-32.39 36.89-59.5 64.39-81.96 13.75-11.23 65.03-24.09 73.85-16.58 9.45 8.06 13.45 26.18 5.53 38.45-1.22 1.9-37.38 26.83-39.09 28.32-2.2 1.9-38.65 17.58-43.77 19.51-14.01 5.28-29.47 10.44-44.3 12.71-3.2.5-14.99 3.85-16.61-.45z"
   clip-path="url(#c)"
 />

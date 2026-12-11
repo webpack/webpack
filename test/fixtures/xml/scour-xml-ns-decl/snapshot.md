@@ -122,8 +122,7 @@ Document[0,1683]
      </cc:Agent>
     </dc:creator>
     <cc:license
-  id="license6249"
-  rdf:resource="http://web.resource.org/cc/PublicDomain"
+  id="license6249" rdf:resource="http://web.resource.org/cc/PublicDomain"
 />
     <dc:contributor id="contributor6254">
      <cc:Agent id="Agent6255">
@@ -134,20 +133,16 @@ Document[0,1683]
     <dc:subject id="subject6260">logo, open clip art library logo, logotype</dc:subject>
    </cc:Work>
    <cc:License
-  id="License6250"
-  rdf:about="http://web.resource.org/cc/PublicDomain"
+  id="License6250" rdf:about="http://web.resource.org/cc/PublicDomain"
 >
     <cc:permits
-  id="permits6251"
-  rdf:resource="http://web.resource.org/cc/Reproduction"
+  id="permits6251" rdf:resource="http://web.resource.org/cc/Reproduction"
 />
     <cc:permits
-  id="permits6252"
-  rdf:resource="http://web.resource.org/cc/Distribution"
+  id="permits6252" rdf:resource="http://web.resource.org/cc/Distribution"
 />
     <cc:permits
-  id="permits6253"
-  rdf:resource="http://web.resource.org/cc/DerivativeWorks"
+  id="permits6253" rdf:resource="http://web.resource.org/cc/DerivativeWorks"
 />
    </cc:License>
   </rdf:RDF>

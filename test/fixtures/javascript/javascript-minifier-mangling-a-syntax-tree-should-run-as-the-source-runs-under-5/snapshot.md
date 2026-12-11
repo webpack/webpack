@@ -44,18 +44,19 @@ Program[0,151] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-result = function() {
-  function k() {
-    var longName = 1;
-    try {
-      throw 2;
-    } catch (other) {
-      var inner = other + longName;
+result =
+  function() {
+    function k() {
+      var longName = 1;
+      try {
+        throw 2;
+      } catch (other) {
+        var inner = other + longName;
+      }
+      return inner;
     }
-    return inner;
-  }
-  return k();
-}();
+    return k();
+  }();
 ```
 
 ## prints {"mode":"minify"}: code

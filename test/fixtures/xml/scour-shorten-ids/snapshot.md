@@ -49,11 +49,8 @@ Document[0,448]
 		</linearGradient>
 	</defs>
 	<rect
-  fill="url(#this-abomination-should-be-shortened-to-a-single-letter)"
-  x="20"
-  y="20"
-  width="160"
-  height="160"
+  fill="url(#this-abomination-should-be-shortened-to-a-single-letter)" x="20"
+  y="20" width="160" height="160"
 />
 </svg>
 ```

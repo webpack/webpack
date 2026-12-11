@@ -210,12 +210,13 @@ console.log(local());
 var seen = 0;
 var kept = console.log((seen++, "value"));
 var object = 0;
-object = {
-  valueOf: function() {
-    console.log("valueOf");
-    return 1;
-  }
-};
+object =
+  {
+    valueOf: function() {
+      console.log("valueOf");
+      return 1;
+    }
+  };
 object++;
 var read = 0;
 read++;

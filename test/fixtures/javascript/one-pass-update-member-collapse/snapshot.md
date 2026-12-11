@@ -245,13 +245,14 @@ var obj = { o: { a: 1 } };
 )(obj.o);
 console.log(obj.o.a);
 var log = [];
-var held = {
-  get o() {
-    log.push("get");
-    return this.inner;
-  },
-  inner: { a: 1 }
-};
+var held =
+  {
+    get o() {
+      log.push("get");
+      return this.inner;
+    },
+    inner: { a: 1 }
+  };
 (
   function(o) {
     --o.a;

@@ -225,11 +225,12 @@ Program[0,717] sourceType="module"
 
 ```
 var e = [];
-var a = {
-  b: function() {
-    return this === a ? "a" : "other";
-  }
-};
+var a =
+  {
+    b: function() {
+      return this === a ? "a" : "other";
+    }
+  };
 function h() {
   e.push("h");
 }
@@ -260,9 +261,10 @@ function f6(o, flag) {
 }
 function f7() {
   var t;
-  t = function() {
-    e.push("fn");
-  }();
+  t =
+    function() {
+      e.push("fn");
+    }();
 }
 f1();
 console.log(f2(2), f3(0), f3(1), f4(1), f6(1, 0), f6(1, 1));

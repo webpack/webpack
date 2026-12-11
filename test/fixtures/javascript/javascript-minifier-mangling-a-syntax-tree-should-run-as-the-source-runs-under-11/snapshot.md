@@ -85,29 +85,31 @@ Program[0,254] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-result = function() {
-  function w(p) {
-    var acc = [];
-    for (let i = 0; i < p.length; i++) {
-      let v = p[i];
-      acc.push(
-        function() {
-          return v + i;
-        }
-      );
+result =
+  function() {
+    function w(p) {
+      var acc = [];
+      for (let i = 0; i < p.length; i++) {
+        let v = p[i];
+        acc.push(
+          function() {
+            return v + i;
+          }
+        );
+      }
+      try {
+        throw acc;
+      } catch (z) {
+        return z.map(
+          function(f) {
+            return f();
+          }
+        )
+          .join();
+      }
     }
-    try {
-      throw acc;
-    } catch (z) {
-      return z.map(
-        function(f) {
-          return f();
-        }
-      ).join();
-    }
-  }
-  return w([3, 4, 5]);
-}();
+    return w([3, 4, 5]);
+  }();
 ```
 
 ## prints {"mode":"minify"}: code

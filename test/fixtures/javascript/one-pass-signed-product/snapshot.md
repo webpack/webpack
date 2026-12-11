@@ -243,20 +243,8 @@ Program[0,961] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var values = [
-  0,
-  1,
-  -0,
-  NaN,
-  Infinity,
-  null,
-  undefined,
-  true,
-  "",
-  "3",
-  "foo",
-  [2]
-];
+var values =
+  [0, 1, -0, NaN, Infinity, null, undefined, true, "", "3", "foo", [2]];
 values.forEach(
   function(a) {
     values.forEach(
@@ -268,12 +256,13 @@ values.forEach(
   }
 );
 var log = [];
-var counted = {
-  valueOf: function() {
-    log.push("left");
-    return 3;
-  }
-};
+var counted =
+  {
+    valueOf: function() {
+      log.push("left");
+      return 3;
+    }
+  };
 function read() {
   log.push("right");
   return 2;

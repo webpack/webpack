@@ -156,9 +156,10 @@ function value(name) {
     log.push("none");
   }
 )(value("d"));
-var read = function(part) {
-  return `read ${part}`;
-}(value("e"));
+var read =
+  function(part) {
+    return `read ${part}`;
+  }(value("e"));
 console.log(log.join(), read);
 ```
 

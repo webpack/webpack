@@ -165,12 +165,13 @@ var A = 1;
     }
   }
 )();
-var held = {
-  get x() {
-    console.log("get");
-    return 1;
-  }
-};
+var held =
+  {
+    get x() {
+      console.log("get");
+      return 1;
+    }
+  };
 (
   function() {
     var b = held.x;

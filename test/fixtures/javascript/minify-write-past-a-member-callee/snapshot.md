@@ -120,14 +120,15 @@ Program[0,595] sourceType="module"
 
 ```
 var log = [];
-var sink = {
-  get push() {
-    log.push("getter");
-    return function(value) {
-      log.push(value);
-    };
-  }
-};
+var sink =
+  {
+    get push() {
+      log.push("getter");
+      return function(value) {
+        log.push(value);
+      };
+    }
+  };
 function caught(run) {
   var e;
   try {

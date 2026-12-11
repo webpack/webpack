@@ -114,9 +114,10 @@ function chained() {
 }
 function calledAssigned() {
   var made;
-  made = function() {
-    return "called";
-  };
+  made =
+    function() {
+      return "called";
+    };
   return made();
 }
 var outer;

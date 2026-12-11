@@ -105,13 +105,8 @@ Program[0,355] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const o = {
-  ["a"]: 1,
-  [1]: 2,
-  ["b c"]: 3,
-  ["__proto__"]: 4,
-  ["__proto__"]() {}
-};
+export const o =
+  { ["a"]: 1, [1]: 2, ["b c"]: 3, ["__proto__"]: 4, ["__proto__"]() {} };
 export class C {
   ["m"]() {}
   static ["x"]=1;

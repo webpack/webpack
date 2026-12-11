@@ -44,12 +44,13 @@ Program[0,82] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [
-  new ("abc".concat(1, "def")),
-  new (Math.min(-1, 2)),
-  new (Math.min(1, 2))(3),
-  new (g(1))
-];
+x =
+  [
+    new ("abc".concat(1, "def")),
+    new (Math.min(-1, 2)),
+    new (Math.min(1, 2))(3),
+    new (g(1))
+  ];
 ```
 
 ## prints {"mode":"minify"}: code

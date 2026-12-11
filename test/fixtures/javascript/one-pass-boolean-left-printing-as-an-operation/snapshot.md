@@ -212,10 +212,11 @@ function both(a, b) {
 }
 function bits(a, b) {
   return (
-    function() {
-      return a | b;
-    }() || false
-  ) && g();
+        function() {
+          return a | b;
+        }() || false
+      ) &&
+    g();
 }
 function held(a, b) {
   var t = a + b;

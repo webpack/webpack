@@ -31,17 +31,17 @@ var react__WEBPACK_IMPORTED_MODULE_0__=__webpack_require__("react");
 ## prints {"mode":"beautify","format":{"comments":"some"},"printWidth":40}: code
 
 ```
-var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(
-  /*! react */"react"
-);
+var react__WEBPACK_IMPORTED_MODULE_0__ =
+  __webpack_require__(
+    /*! react */"react"
+  );
 ```
 
 ## prints {"mode":"beautify","format":{"comments":"some"},"printWidth":80}: code
 
 ```
-var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(
-  /*! react */"react"
-);
+var react__WEBPACK_IMPORTED_MODULE_0__ =
+  __webpack_require__(/*! react */"react");
 ```
 
 ## prints {"mode":"beautify","format":{"comments":"some"},"printWidth":120}: code

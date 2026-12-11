@@ -277,13 +277,15 @@ for (var i = 0; i < 2; i++) {
     }
   )();
 }
-var a = function() {
-  console.log("a");
-};
-var b = function() {
-  a();
-  console.log("b");
-};
+var a =
+  function() {
+    console.log("a");
+  };
+var b =
+  function() {
+    a();
+    console.log("b");
+  };
 if (Math) b();
 ```
 

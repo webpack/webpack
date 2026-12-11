@@ -103,10 +103,11 @@ Program[0,219] sourceType="module"
 )();
 x = (() => 2)();
 (() => g())();
-x = function() {
-  f();
-  return 1;
-}();
+x =
+  function() {
+    f();
+    return 1;
+  }();
 (
   function() {
     "use strict";

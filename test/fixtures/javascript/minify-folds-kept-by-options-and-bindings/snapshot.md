@@ -203,10 +203,11 @@ function chosen(w) {
 }
 var written;
 try {
-  written = function() {
-    const x = load();
-    return () => x++;
-  }()();
+  written =
+    function() {
+      const x = load();
+      return () => x++;
+    }()();
 } catch (error) {
   written = error.name;
 }
@@ -216,10 +217,11 @@ function unlikeUndefined() {
   const value = load();
   return value === (flag ? void 0 : void other) || value === null;
 }
-var paired = function() {
-  var x = load();
-  return pair(x, x);
-}();
+var paired =
+  function() {
+    var x = load();
+    return pair(x, x);
+  }();
 console.log(
   unlikeUndefined(),
   nested(),

@@ -25,11 +25,12 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {
-  m() {
-    super.x;
-  }
-};
+x =
+  {
+    m() {
+      super.x;
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code

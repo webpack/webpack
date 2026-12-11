@@ -341,9 +341,10 @@ function f8(a) {
   return a + v;
 }
 function f9(a) {
-  var v = function() {
-    arguments[0] = 1;
-  }();
+  var v =
+    function() {
+      arguments[0] = 1;
+    }();
   return a + v;
 }
 function f10(a) {

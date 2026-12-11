@@ -262,9 +262,7 @@ b">newline in a value</p>
 	<p data-sq='a"b'>the other quote wins</p>
 	<p data-amp="a?b&c" data-ref="a&amp;b">raw value bytes</p>
 	<p
-  data-keep="&amp;copy x"
-  data-num="&amp;#38;"
-  data-bare="&amp;zz"
+  data-keep="&amp;copy x" data-num="&amp;#38;" data-bare="&amp;zz"
   data-query="x?a=1&amp;b=2"
 >ampersands</p>
 	<input type="text" value="" disabled="disabled" checked>

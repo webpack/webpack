@@ -655,9 +655,10 @@ console.log("object", object.key);
 var opened = [];
 (
   function() {
-    var push = () => {
-      this.push("this");
-    };
+    var push =
+      () => {
+        this.push("this");
+      };
     for (var i = 0; i < 2; i++) push();
   }
 ).call(opened);
@@ -688,9 +689,10 @@ console.log(opened.join());
 var selves = [];
 (
   function() {
-    const keep = function self() {
-      selves.push(self);
-    };
+    const keep =
+      function self() {
+        selves.push(self);
+      };
     for (let i = 0; i < 2; i++) keep();
   }
 )();

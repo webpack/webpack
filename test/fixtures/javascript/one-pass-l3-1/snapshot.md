@@ -560,9 +560,10 @@ function builtIn() {
 }
 console.log(builtIn()[1]());
 function handed(run) {
-  var held = function() {
-    return read();
-  };
+  var held =
+    function() {
+      return read();
+    };
   run(held);
   var value = 3;
   function read() {
@@ -673,25 +674,27 @@ function kept(target) {
   }
   target.bind("resize", fire);
   target.bind("scroll", fire);
-  target.on[key] = function(handler) {
-    return handler ? target.bind(key, handler) : target.trigger(key);
-  };
+  target.on[key] =
+    function(handler) {
+      return handler ? target.bind(key, handler) : target.trigger(key);
+    };
   if (target.flags) target.flags[key] = size;
 }
-var target = {
-  size: function(n) {
-    return n;
-  },
-  trigger: function(name) {
-    console.log("trigger", name);
-  },
-  bind: function(name, f) {
-    console.log("bind", name);
-    if (typeof f === "function") f();
-  },
-  on: {},
-  flags: {}
-};
+var target =
+  {
+    size: function(n) {
+      return n;
+    },
+    trigger: function(name) {
+      console.log("trigger", name);
+    },
+    bind: function(name, f) {
+      console.log("bind", name);
+      if (typeof f === "function") f();
+    },
+    on: {},
+    flags: {}
+  };
 kept(target);
 console.log(Object.keys(target.on).join(), target.flags.orientationchange);
 ```

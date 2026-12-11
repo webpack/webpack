@@ -244,11 +244,12 @@ try {
 } catch (e) {
   f(e.name);
 }
-var o = {
-  set s(v) {
-    f("set" + v);
-  }
-};
+var o =
+  {
+    set s(v) {
+      f("set" + v);
+    }
+  };
 switch (2) {
   case o.s = 1:
   f(10);

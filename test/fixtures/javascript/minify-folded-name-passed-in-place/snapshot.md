@@ -134,14 +134,15 @@ Program[0,642] sourceType="module"
 
 ```
 var log = [];
-var input = {
-  get key() {
-    log.push("key");
-    return function() {
-      return this === undefined || this === globalThis ? "unbound" : "bound";
-    };
-  }
-};
+var input =
+  {
+    get key() {
+      log.push("key");
+      return function() {
+        return this === undefined || this === globalThis ? "unbound" : "bound";
+      };
+    }
+  };
 function defaulted(source) {
   var value = source.key;
   return {

@@ -874,56 +874,63 @@ Program[0,4347] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var show = function(value) {
-  if (typeof value === "function") return "[function]";
-  try {
-    return String(
-      JSON.stringify(
-        value,
-        function(key, one) {
-          return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (
-            one !== one || one === Infinity || one === -Infinity || one === 0 && 1 / one === -Infinity
-          ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
-        }
-      )
-    );
-  } catch (error) {
-    return String(value);
-  }
-};
-var it = function(title, body) {
-  console.log("it", title);
-  try {
-    body(function() {});
-  } catch (error) {
-    console.log("throws", error && error.name);
-  }
-};
-var expect = function(value) {
-  var matchers = new Proxy(
-    {},
-    {
-      get: function(target, name) {
-        if (
-          name === "not" || name === "resolves" || name === "rejects"
-        ) return matchers;
-        return function() {
-          if (/Snapshot$/.test(name)) return;
-          if (/^toThrow/.test(name) && typeof value === "function") {
-            try {
-              console.log(name, "returns", show(value()));
-            } catch (error) {
-              console.log(name, "throws", error && error.name);
-            }
-            return;
+var show =
+  function(value) {
+    if (typeof value === "function") return "[function]";
+    try {
+      return String(
+        JSON.stringify(
+          value,
+          function(key, one) {
+            return typeof one === "bigint" ? one + "n" : typeof one ===
+              "function" ? "[function]" : typeof one === "number" &&
+              (
+                  one !== one || one === Infinity ||
+                  one === -Infinity || one === 0 && 1 / one === -Infinity
+                ) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
           }
-          console.log(name, show(value));
-        };
-      }
+        )
+      );
+    } catch (error) {
+      return String(value);
     }
-  );
-  return matchers;
-};
+  };
+var it =
+  function(title, body) {
+    console.log("it", title);
+    try {
+      body(function() {});
+    } catch (error) {
+      console.log("throws", error && error.name);
+    }
+  };
+var expect =
+  function(value) {
+    var matchers =
+      new Proxy(
+        {},
+        {
+          get: function(target, name) {
+            if (
+              name === "not" || name === "resolves" || name === "rejects"
+            ) return matchers;
+            return function() {
+              if (/Snapshot$/.test(name)) return;
+              if (/^toThrow/.test(name) && typeof value === "function") {
+                try {
+                  console.log(name, "returns", show(value()));
+                } catch (error) {
+                  console.log(name, "throws", error && error.name);
+                }
+                return;
+              }
+              console.log(name, show(value));
+            };
+          }
+        }
+      );
+    return matchers;
+  };
 const log = [];
 function record(value) {
   log.push(value);
@@ -990,30 +997,34 @@ function unreadReturns(y) {
   }(y);
 }
 function readReturns(y) {
-  const assigned = function(x) {
-    if (x) return 7;
-    record(x);
-  }(y);
-  const named = function count(n) {
-    if (!n) return 2;
-    return count(n - 1) * 3;
-  }(1);
-  const passed = [1].map(
+  const assigned =
     function(x) {
-      if (x) return 8;
+      if (x) return 7;
       record(x);
-    }
-  );
+    }(y);
+  const named =
+    function count(n) {
+      if (!n) return 2;
+      return count(n - 1) * 3;
+    }(1);
+  const passed =
+    [1].map(
+      function(x) {
+        if (x) return 8;
+        record(x);
+      }
+    );
   (
     function(x) {
       if (x) return arguments.length;
       record(x);
     }
   )(y);
-  const constructed = new function(x) {
-    if (x) return { built: 9 };
-    this.built = 0;
-  }(y);
+  const constructed =
+    new function(x) {
+      if (x) return { built: 9 };
+      this.built = 0;
+    }(y);
   let written;
   (
     function(x) {
@@ -1064,9 +1075,8 @@ it(
   () => {
     const o = { read: () => "r" };
     expect([quoted(0, o), quoted(1, o)]).toEqual(["r", "r"]);
-    expect(
-      [quotedKeys(1, 0, 1), quotedKeys(0, 1, 2), quotedKeys(0, 0, 3)]
-    ).toEqual([{ kept: 1 }, { kept: 2 }, undefined]);
+    expect([quotedKeys(1, 0, 1), quotedKeys(0, 1, 2), quotedKeys(0, 0, 3)])
+      .toEqual([{ kept: 1 }, { kept: 2 }, undefined]);
   }
 );
 it(

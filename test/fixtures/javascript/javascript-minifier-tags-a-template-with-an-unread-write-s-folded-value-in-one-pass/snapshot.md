@@ -484,9 +484,10 @@ function k(f, g) {
 function m() {
   var t, r;
   (
-    t = function() {
-      r = "called";
-    }
+    t =
+      function() {
+        r = "called";
+      }
   )`x`;
   return r;
 }

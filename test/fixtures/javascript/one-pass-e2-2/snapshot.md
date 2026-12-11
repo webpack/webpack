@@ -92,12 +92,14 @@ Program[0,424] sourceType="module"
 
 ```
 function load(exports, require) {
-  exports.run = function(value) {
-    return check(value);
-  };
-  exports.again = function(value) {
-    return check(value);
-  };
+  exports.run =
+    function(value) {
+      return check(value);
+    };
+  exports.again =
+    function(value) {
+      return check(value);
+    };
   require("lib");
   var enabled = true;
   var disabled = 0;

@@ -70,11 +70,12 @@ Program[0,147] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {
-  m() {
-    return this === o;
-  }
-};
+var o =
+  {
+    m() {
+      return this === o;
+    }
+  };
 function l() {
   let a = o.m;
   return a != null ? a() : void 0;

@@ -93,7 +93,10 @@ Program[0,324] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-typeof a === "string" && typeof b !== typeof c && a === "s" && "s" === typeof a && "a" !== "b" && typeof a === "s";
+typeof a === "string" && typeof b !== typeof c && a === "s" &&
+  "s" === typeof a &&
+  "a" !== "b" &&
+  typeof a === "s";
 o["key"];
 o?.["if"];
 o["a-b"];

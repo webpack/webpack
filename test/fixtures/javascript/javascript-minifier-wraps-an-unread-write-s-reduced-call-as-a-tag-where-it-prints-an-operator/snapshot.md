@@ -1119,12 +1119,13 @@ function f2() {
 function f3(f, g) {
   var t;
   return (
-    t = (
-      () => {
-        g();
-        return -f;
-      }
-    )()
+    t =
+      (
+        () => {
+          g();
+          return -f;
+        }
+      )()
   )`x`;
 }
 function f4(o) {
@@ -1166,12 +1167,13 @@ function n4() {
 function c1(o) {
   var t;
   return (
-    t = (
-      () => {
-        var f = o.m;
-        return f;
-      }
-    )()
+    t =
+      (
+        () => {
+          var f = o.m;
+          return f;
+        }
+      )()
   )`x`;
 }
 function c2(o) {
@@ -1213,12 +1215,13 @@ function C() {
   return tag;
 }
 var seen = [];
-var recorder = {
-  toString: function() {
-    seen.push("toString");
-    return "2";
-  }
-};
+var recorder =
+  {
+    toString: function() {
+      seen.push("toString");
+      return "2";
+    }
+  };
 function reads(run) {
   return function() {
     seen = [];

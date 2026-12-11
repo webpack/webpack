@@ -93,9 +93,10 @@ export function u(y, t) {
     if (e) return;
     t(7);
   }(y);
-  x = void function(e) {
-    t(e);
-  }(y);
+  x =
+    void function(e) {
+      t(e);
+    }(y);
 }
 ```
 
