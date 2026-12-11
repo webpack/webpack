@@ -51,6 +51,14 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {string[]} hostTypes each object type a host passes in, by name
  * @property {Record<string, ParameterDefault[]>} defaults each exported function's parameter defaults, by its exported name
  * @property {{ name: string, reason: string }[]} unexported each export left out of the module, a table, an enum or a class, and why
+ * @property {Record<string, SharedClass>} classes each class an export takes or returns, or a field of one reaches, by name
+ */
+
+/**
+ * A class JavaScript reads through a facade, its fields where the instance keeps them.
+ * @typedef {object} SharedClass
+ * @property {string} drop the export freeing an instance and what its fields own
+ * @property {{ name: string, offset: number, type: string }[]} fields each field, its offset and type
  */
 
 /**
@@ -1113,6 +1121,54 @@ const compile = async (
 				if (programMethods.has(`${at}.${method}`)) return `${at}.${method}`;
 			}
 			return null;
+		};
+
+		/**
+		 * @param {string} type a type
+		 * @returns {boolean} whether it is a class of the program, or `undefined` or one
+		 */
+		const isSharedClass = (type) => {
+			const base = optionalBase(type);
+			return programClasses.has(base === null ? type : base);
+		};
+
+		// Each class JavaScript reads through a facade: its fields where they are, and its drop glue.
+		/** @type {Record<string, SharedClass>} */
+		const sharedClasses = {};
+		/**
+		 * Shares a type an export takes or returns, and every class its fields reach.
+		 * @param {string} type a type
+		 */
+		const share = (type) => {
+			const base = optionalBase(type);
+			const named = base === null ? type : base;
+			const element = listElement(named);
+			if (element !== null) {
+				share(element);
+				return;
+			}
+			if (!programClasses.has(named) || named in sharedClasses) return;
+			const layout =
+				/** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
+					layouts.get(named)
+				);
+			const drop = `ironclad.drop:${named}`;
+			sharedClasses[named] = {
+				drop,
+				fields: Array.from(layout.fields, ([name, field]) => ({
+					name,
+					offset: field.offset,
+					type: /** @type {string} */ (field.type)
+				}))
+			};
+			module.addFunctionExport(
+				`${classPrefix(named)}ironclad.drop.${named}`,
+				drop
+			);
+			// A class's fields are typed: `addClass` refuses one that is not.
+			for (const field of layout.fields.values()) {
+				share(/** @type {string} */ (field.type));
+			}
 		};
 
 		// The dispatch functions added, by name.
@@ -5793,13 +5849,25 @@ const compile = async (
 								);
 								continue;
 							}
+							// An instance crosses as a facade over its memory: returned, it moves out; taken, it is lent.
 							if (
-								isOwned(signature.returns) ||
-								signature.parameters.some((type) => isOwned(type))
+								(isOwned(signature.returns) &&
+									!programClasses.has(
+										/** @type {string} */ (signature.returns)
+									)) ||
+								signature.parameters.some(
+									(type, i) =>
+										isOwned(type) &&
+										!(
+											isSharedClass(/** @type {string} */ (type)) &&
+											(signature.modes[i] === "borrow" ||
+												signature.modes[i] === "borrowMut")
+										)
+								)
 							) {
 								refused.push(
 									new Refusal(
-										"an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
+										"an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
 										start
 									)
 								);
@@ -5869,6 +5937,13 @@ const compile = async (
 				false
 			);
 			if (program.prefix === "") exports = lowered;
+		}
+		// An export's types are known: the checker refuses one that is not.
+		for (const signature of Object.values(exports)) {
+			share(/** @type {string} */ (signature.returns));
+			for (const type of signature.parameters) {
+				share(/** @type {string} */ (type));
+			}
 		}
 		if (usesLists) {
 			lowerFile(
@@ -5982,7 +6057,8 @@ const compile = async (
 			defaults,
 			unexported,
 			imports: hostImports,
-			hostTypes: [...hostTypes]
+			hostTypes: [...hostTypes],
+			classes: sharedClasses
 		};
 	} finally {
 		module.dispose();
@@ -6146,6 +6222,170 @@ const instantiate = (compiled) => {
 							);
 						};
 	}
+	// A typed array field, a view over linear memory: each type's constructor.
+	/** @type {Record<string, new (buffer: ArrayBuffer, offset: number, length: number) => ArrayBufferView>} */
+	const VIEWS = {
+		Int8Array,
+		Uint8Array,
+		Int16Array,
+		Uint16Array,
+		Int32Array,
+		Uint32Array
+	};
+	// Each facade's instance, the root it was reached from, and whether it owns that root.
+	/** @type {WeakMap<Record<string, unknown>, { address: number, root: { live: boolean }, owned: boolean }>} */
+	const facades = new WeakMap();
+	/** @type {Map<string, Record<string, unknown>>} */
+	const prototypes = new Map();
+	/**
+	 * @param {string} type a value's type
+	 * @param {number} at where the value is
+	 * @param {{ live: boolean }} root the facade owning it
+	 * @returns {unknown} what JavaScript reads there: a typed array as a view, an instance as a facade
+	 */
+	const readAt = (type, at, root) => {
+		const memory = memoryBytes();
+		const base = optionalBase(type);
+		const named = base === null ? type : base;
+		switch (named) {
+			case "bool":
+				return memory.readInt32LE(at) !== 0;
+			case "u8":
+				return memory.readUInt8(at);
+			case "i8":
+				return memory.readInt8(at);
+			case "u16":
+				return memory.readUInt16LE(at);
+			case "i16":
+				return memory.readInt16LE(at);
+			case "u32":
+			case "usize":
+				return memory.readUInt32LE(at);
+			case "f32":
+				return memory.readFloatLE(at);
+			case "f64":
+				return memory.readDoubleLE(at);
+			case "i64":
+				return memory.readBigInt64LE(at);
+			case "u64":
+				return memory.readBigUInt64LE(at);
+			case "i32":
+			case "isize":
+				return memory.readInt32LE(at);
+			default:
+				break;
+		}
+		const pointer = memory.readInt32LE(at);
+		if (pointer === 0) return undefined;
+		if (named === "string") return read(pointer);
+		const View = VIEWS[named];
+		if (View !== undefined) {
+			// The module's memory is never shared, so its buffer is an `ArrayBuffer`.
+			return new View(
+				/** @type {ArrayBuffer} */ (memory.buffer),
+				pointer + 4,
+				memory.readInt32LE(pointer)
+			);
+		}
+		const element = listElement(named);
+		if (element !== null) return listFacade(element, pointer, root);
+		if (named in compiled.classes) return facade(named, pointer, root);
+		throw new Error(`a \`${named}\` is not shared with JavaScript yet`);
+	};
+	/**
+	 * An `Array<T>` read on access, as an array is: `length`, indexes and iteration.
+	 * @param {string} element its items' type
+	 * @param {number} list the list
+	 * @param {{ live: boolean }} root the facade owning it
+	 * @returns {unknown[]} a read-only array over it
+	 */
+	const listFacade = (element, list, root) => {
+		/**
+		 * @param {number} index a position
+		 * @returns {unknown} the item there
+		 */
+		const item = (index) => {
+			const memory = memoryBytes();
+			// The header: length, capacity, slot size, then the items' block.
+			const slot = memory.readInt32LE(list + 8);
+			return readAt(
+				element,
+				memory.readInt32LE(list + 12) + index * slot,
+				root
+			);
+		};
+		const length = () => memoryBytes().readInt32LE(list);
+		return new Proxy(/** @type {unknown[]} */ ([]), {
+			get(target, key) {
+				if (!root.live) throw new Error("the tree was released");
+				if (key === "length") return length();
+				if (key === Symbol.iterator) {
+					return function* items() {
+						for (let i = 0; i < length(); i++) yield item(i);
+					};
+				}
+				if (typeof key === "string" && /^\d+$/.test(key)) {
+					const index = Number(key);
+					return index < length() ? item(index) : undefined;
+				}
+				// Read-only: no array method, which would see the empty target.
+				return undefined;
+			}
+		});
+	};
+	/**
+	 * @param {string} className a shared class
+	 * @param {number} address an instance of it
+	 * @param {{ live: boolean } | null} root the root of the facade it was reached from, `null` for an instance a call returned
+	 * @returns {Record<string, unknown>} an object whose properties read the instance's fields where they are
+	 */
+	const facade = (className, address, root) => {
+		let prototype = prototypes.get(className);
+		if (prototype === undefined) {
+			prototype = {};
+			for (const { name, offset, type } of compiled.classes[className].fields) {
+				Object.defineProperty(prototype, name, {
+					get() {
+						const state =
+							/** @type {{ address: number, root: { live: boolean } }} */ (
+								facades.get(this)
+							);
+						if (!state.root.live) throw new Error("the tree was released");
+						return readAt(type, state.address + offset, state.root);
+					}
+				});
+			}
+			const { drop } = compiled.classes[className];
+			Object.defineProperty(prototype, "release", {
+				/**
+				 * Frees the instance and what its fields own; only the facade a call returned owns them.
+				 * @this {Record<string, unknown>}
+				 * @returns {void}
+				 */
+				value() {
+					const state =
+						/** @type {{ address: number, root: { live: boolean }, owned: boolean }} */ (
+							facades.get(this)
+						);
+					if (!state.owned || !state.root.live) {
+						throw new Error("only a live instance a call returned is released");
+					}
+					/** @type {(address: number) => void} */ (raw[drop])(state.address);
+					state.root.live = false;
+				}
+			});
+			prototypes.set(className, prototype);
+		}
+		const made = /** @type {Record<string, unknown>} */ (
+			Object.create(prototype)
+		);
+		facades.set(made, {
+			address,
+			root: root === null ? { live: true } : root,
+			owned: root === null
+		});
+		return made;
+	};
 	const instance = new WebAssembly.Instance(
 		new WebAssembly.Module(compiled.binary),
 		{ "ironclad.host": host }
@@ -6173,6 +6413,15 @@ const instantiate = (compiled) => {
 					handles.push(handle);
 					return handle;
 				}
+				// A facade is lent back as the instance it reads.
+				const lent =
+					typeof arg === "object" && arg !== null
+						? facades.get(/** @type {Record<string, unknown>} */ (arg))
+						: undefined;
+				if (lent !== undefined) {
+					if (!lent.root.live) throw new Error("the tree was released");
+					return lent.address;
+				}
 				if (type !== "string") return arg;
 				const text = String(arg);
 				const copy = copyIn(text);
@@ -6182,6 +6431,10 @@ const instantiate = (compiled) => {
 			});
 			try {
 				const result = fn(...values);
+				// A returned instance moves to JavaScript: its facade owns it until released.
+				if (returns !== null && returns in compiled.classes) {
+					return facade(returns, /** @type {number} */ (result), null);
+				}
 				if (returns !== "string") {
 					return fromWasm(/** @type {string} */ (returns), result);
 				}

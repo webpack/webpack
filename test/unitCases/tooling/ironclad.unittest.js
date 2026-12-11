@@ -1239,9 +1239,9 @@ describe("ironclad/compiled programs", () => {
 				"refused-arrays.js:112:1: the field `closer` holds a value with `@drop`, which only its holder's `@drop` could run: not supported yet",
 				"refused-arrays.js:147:9: `Square.area` overrides `Shape.area` with another signature: an override takes and returns what it overrides, and borrows `this` alike",
 				"refused-arrays.js:155:9: CallExpression is not supported yet",
-				"refused-arrays.js:160:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
-				"refused-arrays.js:161:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet",
-				"refused-arrays.js:162:2: an exported function takes and returns numbers and strings only: an array or object is not shared with JavaScript yet"
+				"refused-arrays.js:160:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
+				"refused-arrays.js:161:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet",
+				"refused-arrays.js:162:2: an exported function takes and returns numbers, strings and instances only, an instance taken by `@borrow`: an array or table is not shared with JavaScript yet"
 			].join("\n")
 		);
 	});
@@ -1433,6 +1433,117 @@ describe("ironclad/compiled programs", () => {
 				reason: "a whole-module export is not shared with JavaScript yet"
 			}
 		]);
+	});
+
+	it("returns a tree as a facade over its memory: one walk reads it and Node.js's alike, with no copy", async () => {
+		const {
+			compile,
+			instantiate
+		} = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/tree.js"
+		);
+		const compiled = await compile(
+			fs.readFileSync(filename, "utf8"),
+			"tree.js",
+			filename
+		);
+		expect(Object.keys(compiled.classes).sort()).toEqual([
+			"Kinds",
+			"Span",
+			"WordTree"
+		]);
+		const wasm = instantiate(compiled);
+		const javascript = require(filename);
+		/**
+		 * What a walk reads of a tree, as Node.js makes it or as a facade reads it.
+		 * @typedef {object} TreeShape
+		 * @property {number} _count how many nodes
+		 * @property {Uint8Array} _types each node's type
+		 * @property {Int32Array} _starts each node's start
+		 * @property {Int32Array} _ends each node's end
+		 * @property {string[]} _strings each node's text
+		 * @property {boolean} hasNumbers whether a node is a number
+		 * @property {number} ratio nodes per unit
+		 * @property {{ start: number, end: number, release: () => void }} whole the span read
+		 * @property {{ start: number } | undefined} first a span not set
+		 * @property {Record<string, number | bigint>} kinds one field of each number type
+		 * @property {unknown} seen a table, not shared
+		 * @property {() => void} release frees the tree
+		 */
+		/**
+		 * @param {TreeShape} tree a tree
+		 * @returns {unknown[]} everything a walk reads
+		 */
+		const walk = (tree) => {
+			const { _types: types, _starts: starts, _ends: ends } = tree;
+			/** @type {unknown[]} */
+			const nodes = [];
+			for (let i = 0; i < tree._count; i++) {
+				nodes.push([types[i], starts[i], ends[i], tree._strings[i]]);
+			}
+			const { kinds } = tree;
+			return [
+				nodes,
+				[...tree._strings],
+				tree._strings.length,
+				tree._strings[tree._count],
+				tree.hasNumbers,
+				tree.ratio,
+				tree.whole.start,
+				tree.whole.end,
+				[kinds.byte, kinds.signedByte, kinds.half, kinds.signedHalf],
+				[kinds.word, kinds.single, kinds.long, kinds.unsignedLong]
+			];
+		};
+		const live = /** @type {() => number} */ (wasm["ironclad.liveBlocks"])();
+		const input = "let x 12 be 3 four 55 six seven";
+		const tree = /** @type {TreeShape} */ (wasm.split(input));
+		expect(walk(tree)).toEqual(walk(javascript.split(input)));
+		// Every column is a view over the module's one memory, not a copy.
+		expect(tree._starts).toBeInstanceOf(Int32Array);
+		expect(tree._starts.buffer).toBe(tree._types.buffer);
+		expect(tree._starts.buffer.byteLength % 65536).toBe(0);
+		expect(wasm.numbers(tree)).toBe(3);
+		expect(wasm.append(tree, "more")).toBe(10);
+		expect(tree._strings[9]).toBe("more");
+		expect(tree.first).toBeUndefined();
+		const span =
+			/** @type {{ start: number, end: number, release: () => void }} */ (
+				wasm.spanFrom(4)
+			);
+		expect([span.start, span.end]).toEqual([4, 14]);
+		expect([wasm.spanLength(span), wasm.spanLength(undefined)]).toEqual([
+			10, -1
+		]);
+		span.release();
+		expect(() => tree.seen).toThrow(
+			"a `Map<string, i32>` is not shared with JavaScript yet"
+		);
+		expect(() => tree.whole.release()).toThrow(
+			"only a live instance a call returned is released"
+		);
+		// A tree made while another lives grows the memory: views are made over the new one.
+		const long = Array.from({ length: 20000 }, (_, i) => `w${i}`).join(" ");
+		const large = /** @type {TreeShape} */ (wasm.split(long));
+		expect(walk(large)).toEqual(walk(javascript.split(long)));
+		expect(tree._starts[2]).toBe(6);
+		large.release();
+		const strings = tree._strings;
+		// Read-only: what an array would give beyond its items is not there.
+		expect(/** @type {unknown} */ (strings.push)).toBeUndefined();
+		tree.release();
+		expect(/** @type {() => number} */ (wasm["ironclad.liveBlocks"])()).toBe(
+			live
+		);
+		expect(() => tree._count).toThrow("the tree was released");
+		expect(() => strings.length).toThrow("the tree was released");
+		expect(() => wasm.numbers(tree)).toThrow("the tree was released");
+		expect(() => tree.release()).toThrow(
+			"only a live instance a call returned is released"
+		);
 	});
 
 	it("reads strings out after the memory grows, past the view it kept", async () => {
@@ -1965,6 +2076,7 @@ describe("ironclad/compare", () => {
 				defaults: { gcd: [null, null] },
 				imports: {},
 				hostTypes: [],
+				classes: {},
 				unexported: []
 			};
 		} finally {
@@ -2034,6 +2146,7 @@ describe("ironclad/compare", () => {
 					defaults: { gcd: [null, null] },
 					imports: {},
 					hostTypes: [],
+					classes: {},
 					unexported: []
 				};
 			} finally {

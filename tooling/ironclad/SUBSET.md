@@ -405,6 +405,19 @@ The parser's `ParserPosition` and `DestructuringErrors` compile unchanged.
 Node.js; compiled, it stops the program, as Rust panics. A stopped program
 releases nothing, as Rust's `panic=abort`.
 
+## Instances shared with JavaScript
+
+An exported function may return an instance of a class, which moves it to
+JavaScript, and take one by `@borrow` or `@borrowMut`. `instantiate` hands
+JavaScript a facade: an object with one getter per field, reading the
+instance where it is, so code written for the JavaScript object reads it
+unchanged. A typed array field is a view over the module's memory, not a
+copy; a string field is read into a JavaScript string; an `Array<T>` field
+is a read-only array read on access; a field holding an instance is a facade
+too. `release()` on the facade a call returned frees the instance and what
+its fields own; any facade reached from it throws once it is released. A
+`Map` or `Set` field, and a method call through a facade, are not shared yet.
+
 ## Functions and control flow
 
 Allowed: `function` declarations, `const` and `let`, `if`, `while`, `do…while`,
