@@ -1097,6 +1097,8 @@ const compile = async (
 		const trampolines = new Set();
 		// Whether any function calls through the table, which then exists even when empty.
 		let callsTable = false;
+		// How many spreads were lowered, each loop named for its own.
+		let spreads = 0;
 		// Each import of the host's `Math`, by its name and arity.
 		/** @type {Set<string>} */
 		const hostMath = new Set();
@@ -3529,6 +3531,19 @@ const compile = async (
 						default:
 							throw notSupported(node);
 					}
+				};
+
+				/**
+				 * @param {number} node an expression
+				 * @returns {number} what it freezes when it is `Object.freeze(value)`, else `0`
+				 */
+				const frozenValue = (node) => {
+					if (site.type(node) !== NodeType.CallExpression) return 0;
+					const callee = site.field(0, Field.callee, node);
+					return code.slice(site.start(callee), site.end(callee)) ===
+						"Object.freeze"
+						? site.field(0, Field.arguments, node)
+						: 0;
 				};
 
 				/**
@@ -6972,6 +6987,122 @@ const compile = async (
 				};
 
 				/**
+				 * `[...items]`: each item of an array or set appended, a string with a
+				 * new reference; a set or array made for it released after.
+				 * @param {ExpressionRef} array the array appended to
+				 * @param {number} source the spread array or set
+				 * @param {string} element the array's item type
+				 * @returns {ExpressionRef} the appending
+				 */
+				const spreadItems = (array, source, element) => {
+					const type = typeAt(source);
+					const keyed = keyOf(type);
+					if (
+						isOwned(element) ||
+						(keyed !== null &&
+							(tableValueOf(type) !== null ||
+								wasmType(keyed, binaryen) !== binaryen.i32))
+					) {
+						throw new Refusal(
+							"a spread gives the numbers or strings of an array, or of a set of them, yet",
+							site.start(source)
+						);
+					}
+					const made =
+						site.type(source) !== NodeType.Identifier &&
+						site.type(source) !== NodeType.MemberExpression;
+					const items = addLocal(binaryen.i32);
+					const index = addLocal(binaryen.i32);
+					const entry = addLocal(binaryen.i32);
+					const get = () => module.local.get(items, binaryen.i32);
+					const at = () => module.local.get(index, binaryen.i32);
+					const label = `spread${spreads++}`;
+					const value = () => {
+						const read =
+							keyed === null
+								? loadAt(
+										element,
+										module.call(
+											`${ARRAYS_PREFIX}arraySlot`,
+											[get(), at()],
+											binaryen.i32
+										)
+									)
+								: module.i32.load(
+										LOW,
+										4,
+										module.local.get(entry, binaryen.i32)
+									);
+						return read;
+					};
+					const push = () => {
+						const wasm = wasmType(element, binaryen);
+						const held = addLocal(wasm);
+						return module.block(null, [
+							module.local.set(held, value()),
+							...(isText(element)
+								? [stringCall("stringRetain", [module.local.get(held, wasm)])]
+								: []),
+							storeAt(
+								element,
+								module.call(`${ARRAYS_PREFIX}arrayPush`, [array], binaryen.i32),
+								module.local.get(held, wasm)
+							)
+						]);
+					};
+					usesLists = true;
+					if (keyed !== null) usesTables = true;
+					return module.block(null, [
+						module.local.set(
+							items,
+							made
+								? ownedValue(source, type)
+								: lendValue(source, type, "borrow", [])
+						),
+						module.local.set(index, module.i32.const(0)),
+						module.block(`${label}.done`, [
+							module.loop(
+								`${label}.next`,
+								module.block(null, [
+									module.br(
+										`${label}.done`,
+										module.i32.ge_s(
+											at(),
+											module.call(
+												keyed === null
+													? `${ARRAYS_PREFIX}arrayLength`
+													: `${MAPS_PREFIX}mapUsed`,
+												[get()],
+												binaryen.i32
+											)
+										)
+									),
+									keyed === null
+										? push()
+										: module.block(null, [
+												module.local.set(
+													entry,
+													module.call(
+														`${MAPS_PREFIX}mapEntryAt`,
+														[get(), at()],
+														binaryen.i32
+													)
+												),
+												module.if(module.local.get(entry, binaryen.i32), push())
+											]),
+									module.local.set(
+										index,
+										module.i32.add(at(), module.i32.const(1))
+									),
+									module.br(`${label}.next`)
+								])
+							)
+						]),
+						...(made ? [releaseValue(type, get())] : [])
+					]);
+				};
+
+				/**
 				 * @param {number} node what an owning binding is initialized with, or a function returns
 				 * @param {string} type a typed array or class
 				 * @returns {ExpressionRef} a new array or instance, or one a call moves out
@@ -6980,6 +7111,8 @@ const compile = async (
 					if (site.type(node) === NodeType.Identifier) {
 						return moveValue(node, []);
 					}
+					const thawed = frozenValue(node);
+					if (thawed !== 0) return ownedValue(thawed, type);
 					// An object literal of a record: each field written, `undefined` where left out.
 					if (
 						site.type(node) === NodeType.ObjectExpression &&
@@ -7050,7 +7183,17 @@ const compile = async (
 							const item = site.field(i, Field.elements, node);
 							if (item === 0) throw notSupported(node);
 							code.push(
-								pushItem(module.local.get(array, binaryen.i32), item, listed)
+								site.type(item) === NodeType.SpreadElement
+									? spreadItems(
+											module.local.get(array, binaryen.i32),
+											site.field(0, Field.argument, item),
+											listed
+										)
+									: pushItem(
+											module.local.get(array, binaryen.i32),
+											item,
+											listed
+										)
 							);
 						}
 						code.push(module.local.get(array, binaryen.i32));
