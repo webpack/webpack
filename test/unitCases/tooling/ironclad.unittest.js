@@ -942,8 +942,6 @@ describe("ironclad/compile", () => {
 				"refused.js:149:2: CallExpression is not supported yet",
 				"refused.js:159:2: `limit` is a module-level constant",
 				"refused.js:169:2: `MAXIMUM_PAGES` of memory.js is not supported yet",
-				"refused.js:173:30: an object at module level needs constant members, as an enum",
-				"refused.js:191:20: an object at module level needs constant members, as an enum",
 				"refused.js:201:2: a call's new array or object needs a `const` to own it",
 				"refused.js:213:15: leaving a `try` by `break` or `continue` is not supported yet",
 				"refused.js:235:9: an expression needs a number type",
@@ -2189,6 +2187,64 @@ describe("ironclad/compiled programs", () => {
 				"holes.js"
 			)
 		).rejects.toThrow("holes.js:2:30: ArrayExpression is not supported yet");
+		const kept = [
+			'"use strict";',
+			"const READER = {",
+			"\tget value() {",
+			"\t\treturn 1;",
+			"\t}",
+			"};",
+			"class Loose {",
+			"\tconstructor() {",
+			"\t\tthis.value = undefined;",
+			"\t}",
+			"\t/** @returns {number} one */",
+			"\tone() {",
+			"\t\tvar one = 1;",
+			"\t\treturn one;",
+			"\t}",
+			"}",
+			"function untyped(a) {",
+			"\treturn a;",
+			"}"
+		];
+		// What nothing reads stops nothing.
+		await expect(
+			compile(
+				[
+					...kept,
+					"/** @returns {number} two */",
+					"function two() {",
+					"\treturn 2;",
+					"}",
+					"module.exports = { two };"
+				].join("\n"),
+				"kept.js"
+			)
+		).resolves.toBeDefined();
+		await expect(
+			compile(
+				[
+					...kept,
+					"/** @returns {number} an object no enum */",
+					"function read() {",
+					"\treturn READER;",
+					"}",
+					"/** @returns {number} what a function with no signature gives */",
+					"function call() {",
+					"\treturn untyped(1);",
+					"}",
+					"module.exports = { call, read };"
+				].join("\n"),
+				"read.js"
+			)
+		).rejects.toThrow(
+			[
+				"read.js:7:1: the field `value` needs a type: a number, a typed array or a class",
+				"read.js:22:9: `READER`: a static getter or setter, or one in an object literal, runs code where a field is read or written (no-accessor)",
+				"read.js:26:9: `untyped` is left out: it needs a type for each parameter and for what it returns"
+			].join("\n")
+		);
 		await expect(
 			compile(
 				[

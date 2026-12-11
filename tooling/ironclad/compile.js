@@ -1545,7 +1545,7 @@ const compile = async (
 		/** @type {string[]} */
 		const starts = [];
 		// Each function that could not be lowered, by its name in the module: why.
-		/** @type {Map<string, { start: number, text: string }[]>} */
+		/** @type {Map<string, { file: string, found: { start: number, text: string }[] }>} */
 		const stubs = new Map();
 		// Why each class left out was, by name: code using it refuses.
 		/** @type {Map<string, string>} */
@@ -2073,7 +2073,13 @@ const compile = async (
 						continue;
 					}
 					if (site.type(init) === NodeType.ObjectExpression) {
-						addEnum(site, site.name(id), init);
+						// An object that is no enum is refused where it is read.
+						try {
+							addEnum(site, site.name(id), init);
+						} catch (err) {
+							if (!(err instanceof Refusal)) throw err;
+							unreadable.set(site.name(id), err.message);
+						}
 						continue;
 					}
 					const callee =
@@ -5164,6 +5170,19 @@ const compile = async (
 						}
 						const runtimeName = runtimeImports.get(name);
 						const runtime = facts.signatures.get(name);
+						// A function with no signature was left out.
+						for (const signed of [runtime, facts.signatures.get(name)]) {
+							if (
+								signed !== undefined &&
+								(signed.returns === null || signed.parameters.includes(null)) &&
+								!lookupLocal(name)
+							) {
+								throw new Refusal(
+									`\`${name}\` is left out: it needs a type for each parameter and for what it returns`,
+									site.start(node)
+								);
+							}
+						}
 						if (
 							runtimeName !== undefined &&
 							runtime !== undefined &&
@@ -9445,30 +9464,81 @@ const compile = async (
 								refused.push(err);
 							}
 						}
+						// Where each function's declaration starts: `const f = () => …` at `f`.
+						/** @type {Map<string, number>} */
+						const declared = new Map();
+						for (const statement of statementsOf(site)) {
+							if (site.type(statement) !== NodeType.VariableDeclaration) {
+								continue;
+							}
+							const count = site.fieldCount(Field.declarations, statement);
+							for (let i = 0; i < count; i++) {
+								const declarator = site.field(i, Field.declarations, statement);
+								const id = site.field(0, Field.id, declarator);
+								if (site.type(id) !== NodeType.Identifier) continue;
+								const name = site.name(id);
+								if (functions.has(name)) {
+									declared.set(name, site.start(declarator));
+									continue;
+								}
+								// A problem in a module-level constant is refused where it is read.
+								const inside = located.filter(
+									({ start }) =>
+										start >= site.start(declarator) &&
+										start < site.end(declarator)
+								);
+								if (inside.length === 0) continue;
+								unreadable.set(name, inside[0].text.replace(/^[^ ]* /, ""));
+								for (const problem of inside) {
+									located.splice(located.indexOf(problem), 1);
+								}
+							}
+						}
+						/**
+						 * @param {string} name a function
+						 * @param {number} fn its node
+						 * @param {number} start where a problem is
+						 * @returns {boolean} whether the problem is in its declaration
+						 */
+						const within = (name, fn, start) =>
+							start >= (declared.get(name) || site.start(fn)) &&
+							start < site.end(fn);
 						// A problem outside every function stops the file, as before any code is built.
-						const outside = located.filter(({ start }) =>
-							[...functions.values(), ...leftOut].every(
-								(fn) => start < site.start(fn) || start >= site.end(fn)
-							)
+						const outside = located.filter(
+							({ start }) =>
+								[...functions].every(
+									([name, fn]) => !within(name, fn, start)
+								) &&
+								leftOut.every(
+									(node) => start < site.start(node) || start >= site.end(node)
+								)
 						);
 						if (outside.length > 0) {
 							throw new Error(outside.map(({ text }) => text).join("\n"));
 						}
 						for (const [name, fn] of functions) {
 							const thisType = thisTypes.get(name) || boundThis(name);
-							const found = located.filter(
-								({ start }) => start >= site.start(fn) && start < site.end(fn)
+							const found = located.filter(({ start }) =>
+								within(name, fn, start)
 							);
 							if (found.length === 0) {
+								// A borrow error stops only the function it is in.
+								const before = refused.length;
+								/** @type {Refusal[]} */
+								const stopped = [];
 								try {
 									lowerFunction(site, fn, name, functions, thisType);
-									continue;
+									if (refused.length === before) continue;
+									module.removeFunction(prefix + name);
 								} catch (err) {
 									if (!(err instanceof Refusal)) throw err;
-									const { line, column } = locations.get(err.start);
+									stopped.push(err);
+								}
+								for (const error of [...refused.splice(before), ...stopped]) {
+									const { line, column } = locations.get(error.start);
 									found.push({
-										start: err.start,
-										text: `${file}:${line}:${column + 1}: ${err.message}`
+										start: error.start,
+										text: `${file}:${line}:${column + 1}: ${error.message}`
 									});
 								}
 							}
@@ -9500,7 +9570,7 @@ const compile = async (
 								[],
 								module.unreachable()
 							);
-							stubs.set(prefix + name, found);
+							stubs.set(prefix + name, { file, found: stubbed });
 							stubbed.push(...found);
 						}
 						// The tables and the code between declarations, run once when the program starts.
@@ -9881,12 +9951,19 @@ const compile = async (
 		// Only what the exports and the start function reach stays: a program links what it calls.
 		module.runPasses(["remove-unused-module-elements"]);
 		// A stub the exports or the start function still reach: its function is refused.
-		const reached = [...stubs].filter(
-			([name]) => module.getFunction(name) !== 0
-		);
-		if (reached.length > 0) {
+		// Each file one is in lists every function it stopped, as a stub hides what it calls.
+		/** @type {Map<string, { start: number, text: string }[]>} */
+		const reached = new Map();
+		for (const [name, { file: where, found }] of stubs) {
+			if (module.getFunction(name) !== 0) reached.set(where, found);
+		}
+		if (reached.size > 0) {
 			throw new Error(
-				reached.flatMap(([, found]) => found.map(({ text }) => text)).join("\n")
+				[...reached.values()]
+					.flatMap((found) =>
+						[...found].sort((a, b) => a.start - b.start).map(({ text }) => text)
+					)
+					.join("\n")
 			);
 		}
 		// Binaryen's optimizer and the engines assume a valid module; Binaryen prints what is wrong.
