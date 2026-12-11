@@ -1350,7 +1350,16 @@ describe("ironclad/compiled programs", () => {
 			await differences("strings", [
 				...callsOf("scan", [[0], [1], [2]]),
 				...callsOf("joined", [[0], [1], [2], [3], [6]]),
-				...callsOf("starts", [[0], [3], [5], [9]])
+				...callsOf("starts", [[0], [3], [5], [9]]),
+				...callsOf("methods", [
+					[" \t ab x\u00a0\n", 4],
+					["", 0],
+					["caf\u00e9 \u2192 abab", -1],
+					["abab", 3],
+					["abab", 9],
+					["\ufeff\u3000 x \u2028", 2]
+				]),
+				...callsOf("upper", [["Hello, World 42"], [""]])
 			])
 		).toEqual([]);
 	});
@@ -3916,6 +3925,62 @@ describe("ironclad/strings", () => {
 		expect(() => strings.stringToLowerCase(wide)).toThrow("unreachable");
 		for (const text of [mixed, lowered, wide]) strings.stringRelease(text);
 		// The trap left the new string it was writing.
+		expect(heap.liveBlocks()).toBe(live + 1);
+	});
+
+	it("runs on Node.js: charAt, endsWith, lastIndexOf, repeat, trim and toUpperCase as String.prototype's", () => {
+		const live = heap.liveBlocks();
+		const inputs = ["", "abab", " \t\u00a0x y\u2028\ufeff ", "\u2192ab\u3000"];
+		/** @type {number[]} */
+		const made = [];
+		/**
+		 * @param {string} text a JavaScript string
+		 * @returns {number} it in linear memory, released at the end
+		 */
+		const kept = (text) => {
+			const address = make(text);
+			made.push(address);
+			return address;
+		};
+		/**
+		 * @param {number} address a new string
+		 * @returns {string} it, read then released
+		 */
+		const taken = (address) => {
+			const text = read(address);
+			strings.stringRelease(address);
+			return text;
+		};
+		const positions = [-1, 0, 1, 2, 3, 100];
+		for (const input of inputs) {
+			const text = kept(input);
+			const search = kept("ab");
+			expect(
+				positions.map((at) => taken(strings.stringCharAt(text, at)))
+			).toEqual(positions.map((at) => input.charAt(at)));
+			expect(
+				positions.map((at) => strings.stringEndsWith(text, search, at))
+			).toEqual(positions.map((at) => input.endsWith("ab", at)));
+			expect(
+				positions.map((at) => strings.stringLastIndexOf(text, search, at))
+			).toEqual(positions.map((at) => input.lastIndexOf("ab", at)));
+			expect(
+				[0, 1, 3].map((count) => taken(strings.stringRepeat(text, count)))
+			).toEqual([0, 1, 3].map((count) => input.repeat(count)));
+			expect([
+				taken(strings.stringTrim(text, true, true)),
+				taken(strings.stringTrim(text, true, false)),
+				taken(strings.stringTrim(text, false, true))
+			]).toEqual([input.trim(), input.trimStart(), input.trimEnd()]);
+		}
+		const ascii = kept("Hello, world 42");
+		expect(taken(strings.stringToUpperCase(ascii))).toBe("HELLO, WORLD 42");
+		expect(() => strings.stringRepeat(ascii, -1)).toThrow("unreachable");
+		expect(() => strings.stringToUpperCase(kept("\u2192"))).toThrow(
+			"unreachable"
+		);
+		for (const text of made) strings.stringRelease(text);
+		// The upper-casing trap left the new string it was writing.
 		expect(heap.liveBlocks()).toBe(live + 1);
 	});
 

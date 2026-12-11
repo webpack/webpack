@@ -186,13 +186,46 @@ function find(text, search, from) {
 	return text.indexOf(search, from);
 }
 
+/**
+ * @param {string} text a string, borrowed
+ * @param {i32} at a position
+ * @returns {string} what the string methods give for it, joined
+ */
+function methods(text, at) {
+	const parts = [
+		text.charAt(at),
+		text.charAt(),
+		String(text.endsWith("x")),
+		String(text.endsWith("ab", at)),
+		String(text.lastIndexOf("a")),
+		String(text.lastIndexOf("a", at)),
+		text.repeat(at < 0 ? 0 : at),
+		text.trim(),
+		text.trimStart(),
+		text.trimEnd()
+	];
+	let joined = "";
+	for (const part of parts) joined += "[" + part + "]";
+	return joined;
+}
+
+/**
+ * @param {string} text ASCII, borrowed
+ * @returns {string} it uppercased
+ */
+function upper(text) {
+	return text.toUpperCase();
+}
+
 module.exports = {
 	find,
 	joined,
 	keywordKind,
+	methods,
 	readString,
 	readWord,
 	scan,
 	scanSource,
-	starts
+	starts,
+	upper
 };
