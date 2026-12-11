@@ -1525,6 +1525,12 @@ const compile = async (
 		// Each function that could not be lowered, by its name in the module: why.
 		/** @type {Map<string, { start: number, text: string }[]>} */
 		const stubs = new Map();
+		// Why each class left out was, by name: code using it refuses.
+		/** @type {Map<string, string>} */
+		const leftOutClasses = new Map();
+		// Each global module state in a `let` writes, by its name in the module.
+		/** @type {Set<string>} */
+		const mutableGlobals = new Set();
 		// Each program file's prefix, by path, known before any is lowered: a cycle calls ahead.
 		/** @type {Map<string, string>} */
 		const filePrefixes = new Map();
@@ -1558,6 +1564,12 @@ const compile = async (
 			/** @type {{ start: number, text: string }[]} */
 			const stubbed = [];
 			let stopsFile = false;
+			// Each function left out with no signature, by name: why.
+			/** @type {Map<string, { start: number, text: string }[]>} */
+			const unsigned = new Map();
+			// Each class left out: what its methods' problems stop is left out with it.
+			/** @type {number[]} */
+			const leftOut = [];
 			const located = problems.map((problem) => ({
 				start: lineStarts[problem.line - 1] + problem.column - 1,
 				text: `${file}:${problem.line}:${problem.column}: ${problem.message} (${problem.rule})`
@@ -2197,6 +2209,64 @@ const compile = async (
 			};
 
 			/**
+			 * Module state in a `let`: a number, boolean or string with a value known
+			 * when the program compiles, a mutable global, as Rust's `static mut`.
+			 * @param {JavascriptPath} site the path
+			 * @param {number} statement the declaration
+			 */
+			const addState = (site, statement) => {
+				const count = site.fieldCount(Field.declarations, statement);
+				for (let i = 0; i < count; i++) {
+					const declarator = site.field(i, Field.declarations, statement);
+					const id = site.field(0, Field.id, declarator);
+					const init = site.field(0, Field.init, declarator);
+					if (site.type(id) !== NodeType.Identifier) {
+						throw notSupportedAt(site, id);
+					}
+					const name = site.name(id);
+					const type = facts.types.get(rangeKey(site, id));
+					const text =
+						type === "string" &&
+						init !== 0 &&
+						site.type(init) === NodeType.Literal
+							? site.value(init)
+							: null;
+					const number =
+						type === undefined ||
+						type === null ||
+						init === 0 ||
+						!(
+							SMALL_INTEGER_BITS.has(type) ||
+							type === "f64" ||
+							type === "f32" ||
+							type === "bool"
+						)
+							? null
+							: foldConstant(site, init, type);
+					if (typeof text !== "string" && number === null) {
+						unreadable.set(
+							name,
+							"module state in a `let` is a number, boolean or string known when the program compiles, for now"
+						);
+						continue;
+					}
+					globals.set(name, /** @type {string} */ (type));
+					mutableGlobals.add(prefix + name);
+					module.addGlobal(
+						prefix + name,
+						wasmType(/** @type {string} */ (type), binaryen),
+						true,
+						typeof text === "string"
+							? module.i32.const(literalAddress(text))
+							: constant(
+									/** @type {string} */ (type),
+									/** @type {number | bigint} */ (number)
+								)
+					);
+				}
+			};
+
+			/**
 			 * An object literal of constants as an enum: each member a constant, `Quote.Double`.
 			 * @param {JavascriptPath} site the path
 			 * @param {string} name the object's binding
@@ -2495,6 +2565,15 @@ const compile = async (
 							site.start(parameter)
 						);
 					}
+					const why = leftOutClasses.get(
+						/** @type {string} */ (unwrapped(type))
+					);
+					if (why !== undefined) {
+						throw new Refusal(
+							`\`${type}\` is left out: ${why}`,
+							site.start(parameter)
+						);
+					}
 					const mode = signature.modes[i];
 					const owning = isOwned(type);
 					declare(scopes[0], site.name(parameter), {
@@ -2744,7 +2823,7 @@ const compile = async (
 				 */
 				const writable = (node) => {
 					const binding = lookup(site.name(node), node);
-					if (binding.global !== null) {
+					if (binding.global !== null && !mutableGlobals.has(binding.global)) {
 						throw new Refusal(
 							`\`${site.name(node)}\` is a module-level constant`,
 							site.start(node)
@@ -2752,6 +2831,41 @@ const compile = async (
 					}
 					return binding;
 				};
+
+				/**
+				 * @param {Binding} binding a local, or module state in a `let`
+				 * @param {number} wasm its WebAssembly type
+				 * @returns {ExpressionRef} its value
+				 */
+				const readBinding = (binding, wasm) =>
+					binding.global === null
+						? module.local.get(binding.index, wasm)
+						: module.global.get(binding.global, wasm);
+
+				/**
+				 * @param {Binding} binding a local, or module state in a `let`
+				 * @param {ExpressionRef} value its new value
+				 * @returns {ExpressionRef} the write
+				 */
+				const writeBinding = (binding, value) =>
+					binding.global === null
+						? module.local.set(binding.index, value)
+						: module.global.set(binding.global, value);
+
+				/**
+				 * @param {Binding} binding a local, or module state in a `let`
+				 * @param {ExpressionRef} value its new value
+				 * @param {number} wasm its WebAssembly type
+				 * @returns {ExpressionRef} the write, giving the value
+				 */
+				const teeBinding = (binding, value, wasm) =>
+					binding.global === null
+						? module.local.tee(binding.index, value, wasm)
+						: module.block(
+								null,
+								[writeBinding(binding, value), readBinding(binding, wasm)],
+								wasm
+							);
 
 				/**
 				 * @param {number} node an expression
@@ -2762,6 +2876,24 @@ const compile = async (
 					if (type === undefined || type === null) {
 						throw new Refusal(
 							"an expression needs a number type",
+							site.start(node)
+						);
+					}
+					return keptType(type, node);
+				};
+
+				/**
+				 * @param {string} type a type
+				 * @param {number} node where it is used
+				 * @returns {string} it, when its class was not left out
+				 */
+				const keptType = (type, node) => {
+					const why = leftOutClasses.get(
+						/** @type {string} */ (unwrapped(type))
+					);
+					if (why !== undefined) {
+						throw new Refusal(
+							`\`${type}\` is left out: ${why}`,
 							site.start(node)
 						);
 					}
@@ -4310,25 +4442,26 @@ const compile = async (
 					if (site.type(argument) !== NodeType.Identifier) {
 						throw notSupported(node);
 					}
-					const { index, type } = writable(argument);
+					const counted = writable(argument);
+					const { type } = counted;
 					const wasm = wasmType(type, binaryen);
 					const one = { type, literal: false, emit: () => constant(type, 1) };
 					const current = {
 						type,
 						literal: false,
-						emit: () => module.local.get(index, wasm)
+						emit: () => readBinding(counted, wasm)
 					};
 					const next = lowerBinary(operator, current, one, node).expression;
 					if (site.flag(Flag.prefix, node)) {
-						return { expression: module.local.tee(index, next, wasm), type };
+						return { expression: teeBinding(counted, next, wasm), type };
 					}
 					const old = addLocal(wasm);
 					return {
 						expression: module.block(
 							null,
 							[
-								module.local.set(old, module.local.get(index, wasm)),
-								module.local.set(index, next),
+								module.local.set(old, readBinding(counted, wasm)),
+								writeBinding(counted, next),
 								module.local.get(old, wasm)
 							],
 							wasm
@@ -4419,7 +4552,8 @@ const compile = async (
 						);
 					}
 					if (site.type(left) !== NodeType.Identifier) throw notSupported(node);
-					const { index, type } = writable(left);
+					const written = writable(left);
+					const { type } = written;
 					if (isOwned(type)) {
 						throw new Refusal(
 							"reassigning an owning binding is not supported yet: declare a new `const`",
@@ -4440,7 +4574,7 @@ const compile = async (
 								{
 									type,
 									literal: false,
-									emit: () => module.local.get(index, wasm)
+									emit: () => readBinding(written, wasm)
 								},
 								operandOf(right),
 								node
@@ -4453,8 +4587,8 @@ const compile = async (
 								null,
 								[
 									module.local.set(next, value),
-									releaseValue(type, module.local.get(index, wasm)),
-									module.local.set(index, module.local.get(next, wasm)),
+									releaseValue(type, readBinding(written, wasm)),
+									writeBinding(written, module.local.get(next, wasm)),
 									module.local.get(next, wasm)
 								],
 								wasm
@@ -4473,14 +4607,14 @@ const compile = async (
 								type,
 								literal: false,
 								emit: (/** @type {string} */ as) =>
-									convert(module.local.get(index, wasm), type, as, node)
+									convert(readBinding(written, wasm), type, as, node)
 							},
 							operandOf(right),
 							node
 						);
 						value = convert(result.expression, result.type, type, node);
 					}
-					return { expression: module.local.tee(index, value, wasm), type };
+					return { expression: teeBinding(written, value, wasm), type };
 				};
 
 				/**
@@ -8566,7 +8700,11 @@ const compile = async (
 								if (site.type(id) !== NodeType.Identifier) {
 									throw notSupported(id);
 								}
-								const type = facts.types.get(rangeKey(site, id));
+								const written = facts.types.get(rangeKey(site, id));
+								const type =
+									written === undefined || written === null
+										? written
+										: keptType(written, id);
 								if (
 									site.type(init) === NodeType.ArrowFunctionExpression ||
 									site.type(init) === NodeType.FunctionExpression
@@ -9162,7 +9300,23 @@ const compile = async (
 							if (isCompileTimeOnly(site, statement, compileTimeOnly)) continue;
 							try {
 								if (site.type(statement) === NodeType.ClassDeclaration) {
-									addClass(site, statement, functions, thisTypes);
+									try {
+										addClass(site, statement, functions, thisTypes);
+									} catch (err) {
+										if (!(err instanceof Refusal)) throw err;
+										// Left out: code that uses the class refuses.
+										const { line, column } = locations.get(err.start);
+										const left = {
+											start: err.start,
+											text: `${file}:${line}:${column + 1}: ${err.message}`
+										};
+										stubbed.push(left);
+										leftOut.push(statement);
+										leftOutClasses.set(
+											site.name(site.field(0, Field.id, statement)),
+											err.message
+										);
+									}
 									continue;
 								}
 								if (site.type(statement) === NodeType.FunctionDeclaration) {
@@ -9201,10 +9355,8 @@ const compile = async (
 									continue;
 								}
 								if (site.type(statement) === NodeType.VariableDeclaration) {
-									throw new Refusal(
-										"module state in a `let` is not supported yet: a `const` table is built once, at start",
-										site.start(statement)
-									);
+									addState(site, statement);
+									continue;
 								}
 								const entries = exportsOf(site, statement);
 								if (entries !== null) {
@@ -9221,7 +9373,7 @@ const compile = async (
 						}
 						// A problem outside every function stops the file, as before any code is built.
 						const outside = located.filter(({ start }) =>
-							[...functions.values()].every(
+							[...functions.values(), ...leftOut].every(
 								(fn) => start < site.start(fn) || start >= site.end(fn)
 							)
 						);
@@ -9252,10 +9404,9 @@ const compile = async (
 								signature === undefined || signature.returns === null
 									? null
 									: signature.parameters;
-							// With no signature to stand in for, it stops the file.
+							// With no signature to stand in for, it is left out: a call to it refuses.
 							if (types === null || types.includes(null)) {
-								stubbed.push(...found);
-								stopsFile = true;
+								unsigned.set(name, found);
 								continue;
 							}
 							module.addFunction(
@@ -9330,6 +9481,12 @@ const compile = async (
 							// A module-level constant is exported as an immutable global.
 							if (globals.has(functionName) && !functions.has(functionName)) {
 								module.addGlobalExport(prefix + functionName, exportName);
+								continue;
+							}
+							const left = unsigned.get(functionName);
+							if (left !== undefined) {
+								stubbed.push(...left);
+								stopsFile = true;
 								continue;
 							}
 							const signature = facts.signatures.get(functionName);
