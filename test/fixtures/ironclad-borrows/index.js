@@ -312,11 +312,18 @@ function staticNotMutable() {
 }
 
 /**
+ * @param {i32[]} list a list it owns
+ * @returns {i32} its length
+ */
+function consumeList(list) {
+	return list.length;
+}
+
+/**
  * @returns {i32} rejected: E0507, a module-level table is lent, never moved
  */
 function staticMoved() {
-	const limits = LIMITS;
-	return limits.length;
+	return consumeList(LIMITS);
 }
 
 class Bundle {

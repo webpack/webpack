@@ -140,7 +140,11 @@ function expression is a function.
 A top-level `const` holding `new Class(…)` is an instance the module owns,
 built when the program starts, as Rust's `static`: functions borrow it and
 cannot write it. Declared `/** @mut */`, it is Rust's `static mut`: functions
-write its fields and lend it mutably.
+write its fields and lend it mutably. A `const` naming one,
+`const tree = T`, borrows it. A field its class's constructor sets to one,
+`this.tree = T`, is Rust's `&'static`: no drop frees it, and only a static may
+be stored in it. A typed array of no items, `new Int32Array(0)`, is Rust's
+`const`: wherever it moves, a new empty one does, as nothing tells two apart.
 
 ## Closures
 
