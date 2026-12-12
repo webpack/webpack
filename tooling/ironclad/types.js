@@ -396,6 +396,33 @@ const layoutUnion = (name, filename) => {
 /**
  * @param {string} name a type name
  * @param {string} filename the file it is written in
+ * @returns {{ type: string, filename: string } | null} what its `@typedef` is written as, and where, when that is no object type: another name, `@typedef {SyntaxPath} HtmlPath`, or what one names, `ReturnType<typeof f>`
+ */
+const aliasOf = (name, filename) => {
+	const declared = lookup(name, filename);
+	return declared !== null &&
+		declared.type.trim() !== "object" &&
+		!/^\{[^]*\}$/.test(declared.type.trim())
+		? { type: declared.type.trim(), filename: declared.filename }
+		: null;
+};
+
+/**
+ * @param {string} owner an object type's name
+ * @param {string} key one of its properties
+ * @param {string} filename the file it is written in
+ * @returns {string | null} the property's type as written, `| undefined` when it may be left out
+ */
+const propertyType = (owner, key, filename) => {
+	const found = lookupProperties(owner, filename);
+	const property = found && found.properties.get(key);
+	if (!property) return null;
+	return property.optional ? `${property.type} | undefined` : property.type;
+};
+
+/**
+ * @param {string} name a type name
+ * @param {string} filename the file it is written in
  * @returns {Set<string>} the fields its `@typedef` marks `@cell`
  */
 const cellFields = (name, filename) => {
@@ -428,6 +455,7 @@ const layoutOwner = (name, filename) => {
 };
 
 module.exports = {
+	aliasOf,
 	allowsUndefined,
 	cellFields,
 	layoutOwner,
@@ -435,6 +463,7 @@ module.exports = {
 	literalUnion,
 	members,
 	numberType,
+	propertyType,
 	recordType,
 	tagType
 };
