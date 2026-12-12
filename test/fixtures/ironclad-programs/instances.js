@@ -92,10 +92,25 @@ function held() {
 	return count + third.tally.count + FIXED.count;
 }
 
+/**
+ * @param {i32} value what to store
+ * @returns {i32} the item written through a binding that lends the field mutably
+ */
+function lentField(value) {
+	/** @bm */
+	const items = LEFT.items;
+	items[1] = value;
+	/** @mut */
+	/** @type {i32[]} */
+	const list = [];
+	list.push(value);
+	return LEFT.items[1] + list.length;
+}
+
 const FIXED = new Tally(7);
 /** @mut */
 const LEFT = new Tally(0);
 /** @mut */
 const RIGHT = new Tally(1);
 
-module.exports = { add, held, named, spare };
+module.exports = { add, held, lentField, named, spare };

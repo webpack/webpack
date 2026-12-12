@@ -10036,11 +10036,15 @@ const compile = async (
 								const field =
 									site.type(init) === NodeType.MemberExpression &&
 									!site.flag(Flag.computed, init);
-								// A field read into a binding is lent, as Rust's `&self.field`.
+								// A field read into a binding is lent, as Rust's `&self.field`;
+								// one declared `@bm` mutably, as `&mut self.field`.
+								const lent = facts.lentMutably.has(rangeKey(site, id))
+									? "borrowMut"
+									: "borrow";
 								if (owned && field) {
 									const local = addLocal(binaryen.i32);
 									current.code.push(
-										module.local.set(local, lendValue(init, type, "borrow", []))
+										module.local.set(local, lendValue(init, type, lent, []))
 									);
 									const declared = site.end(declarator);
 									loans.push({
@@ -10052,8 +10056,8 @@ const compile = async (
 										type,
 										global: null,
 										owned: false,
-										mode: "borrow",
-										mutable: false,
+										mode: lent,
+										mutable: lent === "borrowMut",
 										name: site.name(id),
 										start: site.start(id)
 									});
