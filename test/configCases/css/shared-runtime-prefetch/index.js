@@ -6,7 +6,7 @@ it("should load a prefetched stylesheet that is initial for another entry", asyn
 		expect(Array.from(links, (link) => link.rel)).toContain("stylesheet");
 		expect(Array.from(links, (link) => link.href).some((href) => href.includes("shared."))).toBe(true);
 		expect(getComputedStyle(document.body).getPropertyValue("color")).toBe(
-			" red"
+			"red"
 		);
 		await import(/* webpackPrefetch: true */ "./feature.js");
 		expect(Array.from(document.getElementsByTagName("link"), (link) => link.rel).filter((rel) => rel === "stylesheet")).toHaveLength(1);

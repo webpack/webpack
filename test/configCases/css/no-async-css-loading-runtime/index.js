@@ -2,7 +2,7 @@ import "./style.css";
 
 it("should apply the initial stylesheet", () => {
 	const style = getComputedStyle(document.body);
-	expect(style.getPropertyValue("background")).toBe(" red");
+	expect(style.getPropertyValue("background")).toBe("red");
 });
 
 it("should load a javascript-only chunk", done => {

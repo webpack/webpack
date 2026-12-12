@@ -10,7 +10,7 @@ it("should still load the stylesheet through the runtime form", async () => {
 	// The neutral runtime guards the DOM, so the stylesheet only lands where there is one.
 	if (typeof document !== "undefined") {
 		expect(getComputedStyle(document.body).getPropertyValue("background")).toBe(
-			" red"
+			"red"
 		);
 	}
 });
