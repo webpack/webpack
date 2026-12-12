@@ -6556,7 +6556,7 @@ declare class CssLoadingRuntimeModule extends RuntimeModule {
 	 */
 	static getSourceBasicTypes(module: Module): ReadonlySet<string>;
 }
-declare abstract class CssModule extends NormalModule {
+declare abstract class CssModule extends NormalModule<CssModuleState> {
 	cssLayer: CssLayer;
 	supports: Supports;
 	media: Media;
@@ -6716,6 +6716,10 @@ declare interface CssModuleParserOptions {
 	 */
 	urlHints?: UrlHintRule[];
 }
+type CssModuleState = ModuleState & { buildInfo: NormalModuleBuildInfo } & {
+	buildInfo: CssModuleBuildInfo;
+	buildMeta: CssModuleBuildMeta;
+};
 declare class CssModulesPlugin {
 	constructor();
 
@@ -12153,7 +12157,7 @@ declare interface ExternalItemValueWithOptions {
 	 */
 	sideEffects?: boolean;
 }
-declare class ExternalModule extends Module {
+declare class ExternalModule extends Module<ExternalModuleState> {
 	/**
 	 * Creates an instance of ExternalModule.
 	 */
@@ -12334,6 +12338,7 @@ declare interface ExternalModuleInfo {
 	linkedImports?: Map<string, string>;
 }
 type ExternalModuleRequest = string | string[] | RequestRecord;
+type ExternalModuleState = ModuleState & { buildInfo: ExternalModuleBuildInfo };
 type Externals =
 	| string
 	| RegExp
@@ -24672,7 +24677,9 @@ declare interface MkdirSync {
 		options?: null | string | number | MakeDirectoryOptions
 	): undefined | string;
 }
-declare class Module extends DependenciesBlock {
+declare class Module<
+	TState extends ModuleState = ModuleState
+> extends DependenciesBlock {
 	/**
 	 * Creates an instance of Module.
 	 */
@@ -24686,8 +24693,8 @@ declare class Module extends DependenciesBlock {
 	factoryMeta?: FactoryMeta;
 	useSourceMap: boolean;
 	useSimpleSourceMap: boolean;
-	buildMeta?: BuildMeta;
-	buildInfo?: BuildInfo;
+	buildMeta?: TState["buildMeta"];
+	buildInfo?: TState["buildInfo"];
 	presentationalDependencies?: Dependency[];
 	codeGenerationDependencies?: Dependency[];
 
@@ -26403,18 +26410,6 @@ declare interface ModuleSettings {
 	type?: string;
 
 	/**
-	 * Options for parsing.
-	 */
-	parser?:
-		| AssetParserOptions
-		| EmptyParserOptions
-		| CssParserOptions
-		| CssModuleParserOptions
-		| JavascriptParserOptions
-		| JsonParserOptions
-		| { [index: string]: any };
-
-	/**
 	 * The options for the module generator.
 	 */
 	generator?:
@@ -26424,6 +26419,18 @@ declare interface ModuleSettings {
 		| CssModuleGeneratorOptions
 		| HtmlGeneratorOptions
 		| JsonGeneratorOptions
+		| { [index: string]: any };
+
+	/**
+	 * Options for parsing.
+	 */
+	parser?:
+		| AssetParserOptions
+		| EmptyParserOptions
+		| CssParserOptions
+		| CssModuleParserOptions
+		| JavascriptParserOptions
+		| JsonParserOptions
 		| { [index: string]: any };
 
 	/**
@@ -26447,6 +26454,14 @@ declare interface ModuleSettings {
 	 * @experimental
 	 */
 	threads?: boolean;
+}
+
+/**
+ * The property types a module subclass can specialize.
+ */
+declare interface ModuleState {
+	buildInfo: BuildInfo;
+	buildMeta: BuildMeta;
 }
 declare abstract class ModuleTemplate {
 	type: string;
@@ -27201,13 +27216,15 @@ declare interface NodeTemplatePluginOptions {
 }
 type NodeWebpackOptions = false | NodeOptions;
 type NonNullable<T> = T & {};
-declare class NormalModule extends Module {
+declare class NormalModule<
+	TState extends NormalModuleState = NormalModuleState
+> extends Module<TState> {
 	constructor(__0: NormalModuleCreateData<string>);
 	request: string;
 	userRequest: string;
 	rawRequest: string;
 	binary: boolean;
-	parser?: Parser;
+	parser?: Parser<NormalModule>;
 	parserOptions?:
 		| AssetParserOptions
 		| EmptyParserOptions
@@ -27216,7 +27233,7 @@ declare class NormalModule extends Module {
 		| JavascriptParserOptions
 		| JsonParserOptions
 		| { [index: string]: any };
-	generator?: Generator;
+	generator?: Generator<NormalModule>;
 	generatorOptions?:
 		| AssetGeneratorOptions
 		| EmptyGeneratorOptions
@@ -27654,6 +27671,7 @@ declare class NormalModuleReplacementPlugin {
 	 */
 	apply(compiler: Compiler): void;
 }
+type NormalModuleState = ModuleState & { buildInfo: NormalModuleBuildInfo };
 declare abstract class NormalReexportItem {
 	name: string;
 	ids: string[];
@@ -44967,7 +44985,9 @@ declare namespace exports {
 		JsonModuleBuildInfo,
 		BuildInfo,
 		BuildMeta,
+		ModuleState,
 		NormalModuleBuildInfo,
+		NormalModuleState,
 		ConcatenatedModuleBuildInfo,
 		SyncWasmModuleBuildMeta,
 		Asset,

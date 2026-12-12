@@ -35,3 +35,105 @@ declare namespace jest {
 		toEndWith: (expected: string) => void;
 	}
 }
+
+// Check source classes too: the public declarations do not expose every subclass.
+type AssertModuleState<T extends true> = T;
+type SameModuleState<Left, Right> =
+	(<T>() => T extends Left ? 1 : 2) extends <T>() => T extends Right ? 1 : 2
+		? true
+		: false;
+
+type NormalModuleBuildInfoMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/module/NormalModule")["buildInfo"],
+		import("./lib/module/NormalModule").NormalModuleBuildInfo | undefined
+	>
+>;
+
+type HtmlModuleBuildInfoMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/html/HtmlModule")["buildInfo"],
+		import("./lib/html/HtmlModule").HtmlModuleBuildInfo | undefined
+	>
+>;
+
+type AssetModuleBuildInfoMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/asset/AssetModule")["buildInfo"],
+		import("./lib/asset/AssetModule").AssetModuleBuildInfo | undefined
+	>
+>;
+
+type JsonModuleBuildInfoMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/json/JsonModule")["buildInfo"],
+		import("./lib/json/JsonModule").JsonModuleBuildInfo | undefined
+	>
+>;
+
+type JavascriptModuleBuildInfoMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/javascript/JavascriptModule")["buildInfo"],
+		| import("./lib/javascript/JavascriptModule").JavascriptModuleBuildInfo
+		| undefined
+	>
+>;
+
+type JavascriptModuleBuildMetaMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/javascript/JavascriptModule")["buildMeta"],
+		| import("./lib/javascript/JavascriptModule").JavascriptModuleBuildMeta
+		| undefined
+	>
+>;
+
+type CssModuleBuildInfoMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/css/CssModule")["buildInfo"],
+		import("./lib/css/CssModule").CssModuleBuildInfo | undefined
+	>
+>;
+
+type CssModuleBuildMetaMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/css/CssModule")["buildMeta"],
+		import("./lib/css/CssModule").CssModuleBuildMeta | undefined
+	>
+>;
+
+type SyncWasmModuleBuildMetaMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/wasm-sync/SyncWasmModule")["buildMeta"],
+		import("./lib/wasm-sync/SyncWasmModule").SyncWasmModuleBuildMeta | undefined
+	>
+>;
+
+type ContextModuleBuildInfoMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/context/ContextModule")["buildInfo"],
+		import("./lib/context/ContextModule").ContextModuleBuildInfo | undefined
+	>
+>;
+
+type ExternalModuleBuildInfoMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/externals/ExternalModule")["buildInfo"],
+		import("./lib/externals/ExternalModule").ExternalModuleBuildInfo | undefined
+	>
+>;
+
+type ConcatenatedModuleBuildInfoMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/optimize/ConcatenatedModule")["buildInfo"],
+		| import("./lib/optimize/ConcatenatedModule").ConcatenatedModuleBuildInfo
+		| undefined
+	>
+>;
+
+type ConcatenatedModuleBuildMetaMatches = AssertModuleState<
+	SameModuleState<
+		import("./lib/optimize/ConcatenatedModule")["buildMeta"],
+		| import("./lib/javascript/JavascriptModule").JavascriptModuleBuildMeta
+		| undefined
+	>
+>;
