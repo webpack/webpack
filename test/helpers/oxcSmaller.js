@@ -260,7 +260,6 @@ const OXC_SMALLER_BY_REASON = [
 		[
 			"oxc minifier: peephole/minimize_conditions.rs:test_dont_remove_duplicate_statements_without_normalization:aba12567",
 			"oxc minifier: peephole/minimize_conditions.rs:test_compress_conditional_expression_inside:3cdfe4ac",
-			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:bd27c609",
 			"oxc minifier: peephole/minimize_conditions.rs:test_derived_constructor_this_captured_by_arrow:7be56e2e"
 		]
 	],
