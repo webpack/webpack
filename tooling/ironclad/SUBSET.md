@@ -33,7 +33,10 @@ record too, so a cast between them is free; two number types in one field
 meet as `number`, and a field only some members have is there all the same.
 A literal of one member leaves the others' fields out; they hold a zero,
 which no code reads before testing which member it has. Members that
-disagree on a field's type are refused where the union is used. `Math.min` and `Math.max`
+disagree on a field's type are refused where the union is used. A
+`@cell field` tag in a record's `@typedef` comment makes that number or
+boolean field Rust's `Cell`: it may be written through a shared borrow, as
+`Cell::set` does; on any other field it changes nothing. `Math.min` and `Math.max`
 of integers of one type keep that type, as the least or greatest is one of
 them.
 

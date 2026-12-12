@@ -26,6 +26,7 @@ const path = require("path");
  * @property {Map<string, string>} aliases each `@typedef {T} Name`, by name
  * @property {Map<string, Map<string, Property>>} properties each `@typedef {object}`'s `@property` tags, by name
  * @property {Map<string, { request: string, name: string }>} imports each name an `@import` brings in, by its local name
+ * @property {Map<string, Set<string>>} cells each `@typedef`'s fields its comment marks `@cell`, by name
  */
 
 /** @type {Map<string, FileTypes | null>} */
@@ -119,7 +120,8 @@ const fileTypes = (filename) => {
 		filename,
 		aliases: new Map(),
 		properties: new Map(),
-		imports: new Map()
+		imports: new Map(),
+		cells: new Map()
 	};
 	if (filename.endsWith(".d.ts")) {
 		const aliasRegexp = /^export type ([A-Za-z_$][\w$]*) = ([^;]+);/gm;
@@ -160,6 +162,11 @@ const fileTypes = (filename) => {
 		const name = /^\s*([A-Za-z_$][\w$]*)/.exec(comment.slice(found[1]));
 		if (name === null) continue;
 		types.aliases.set(name[1], found[0]);
+		// `@cell field`: Rust's `Cell`, a field written through a shared borrow.
+		const cells = [...comment.matchAll(/@cell\s+([A-Za-z_$][\w$]*)/g)];
+		if (cells.length > 0) {
+			types.cells.set(name[1], new Set(cells.map((cell) => cell[1])));
+		}
 		/** @type {Map<string, Property>} */
 		const properties = new Map();
 		const propertyRegexp = /@property\s*(?=\{)/g;
@@ -386,6 +393,16 @@ const layoutUnion = (name, filename) => {
 		: null;
 };
 
+/**
+ * @param {string} name a type name
+ * @param {string} filename the file it is written in
+ * @returns {Set<string>} the fields its `@typedef` marks `@cell`
+ */
+const cellFields = (name, filename) => {
+	const types = fileTypes(filename);
+	return (types !== null && types.cells.get(name)) || new Set();
+};
+
 // Each file's object types that a union of them in the same file holds, with that union.
 /** @type {Map<string, Map<string, string>>} */
 const layoutOwners = new Map();
@@ -412,6 +429,7 @@ const layoutOwner = (name, filename) => {
 
 module.exports = {
 	allowsUndefined,
+	cellFields,
 	layoutOwner,
 	layoutUnion,
 	literalUnion,

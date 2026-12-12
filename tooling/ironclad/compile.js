@@ -24,6 +24,7 @@ const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ARRAY_ELEMENTS,
 	CALLBACK_METHODS,
+	CELL_FIELDS,
 	CLOSURE,
 	ERRORS_FILE,
 	GLOBAL_CONSTANTS,
@@ -7473,6 +7474,17 @@ const compile = async (
 				 */
 				const checkWritable = (target) => {
 					const object = site.field(0, Field.object, target);
+					// A `@cell` field is written through any borrow, as Rust's `Cell::set`.
+					if (
+						!site.flag(Flag.computed, target) &&
+						CELL_FIELDS.has(
+							`${unwrapped(typeAt(object))}.${site.name(
+								site.field(0, Field.property, target)
+							)}`
+						)
+					) {
+						return;
+					}
 					if (
 						site.flag(Flag.computed, target) &&
 						isLent(placeName(object), site.start(target))

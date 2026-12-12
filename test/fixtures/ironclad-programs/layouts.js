@@ -11,7 +11,10 @@ const END = 3;
 
 /** @typedef {{ start: number, count: number }} Span */
 /** @typedef {{ type: typeof WORD, text: string, span: Span }} WordToken */
-/** @typedef {{ type: typeof MARK, text: string, closing?: boolean }} MarkToken */
+/**
+ * @typedef {{ type: typeof MARK, text: string, closing?: boolean }} MarkToken
+ * @cell closing marked through the token a reader is lent, as Rust's `Cell`
+ */
 /** @typedef {{ type: i32 }} EndToken */
 /** @typedef {WordToken | MarkToken | EndToken} Token */
 /** @typedef {{ type: number, text: string, span: Span, closing: boolean }} MutableToken */
@@ -22,6 +25,16 @@ const END = 3;
  * @borrow token
  */
 const isMark = (token) => token.type === MARK;
+
+/**
+ * @param {Token} token a token
+ * @returns {void}
+ * @borrow token
+ */
+const markClosing = (token) => {
+	const mark = /** @type {MarkToken} */ (token);
+	if (mark.text === "br") mark.closing = true;
+};
 
 /**
  * @param {string} part what could not be read
@@ -75,6 +88,7 @@ function tokens(text, spaced) {
 		reused.closing = part.startsWith("</");
 		reused.span.start = out.length;
 		reused.span.count = part.length;
+		if (marked) markClosing(/** @type {Token} */ (reused));
 		out += describe(/** @type {Token} */ (reused));
 		if (spaced === 1) out += " ";
 		if (kept.length === 0) {
