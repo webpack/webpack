@@ -68,6 +68,24 @@ const sized = (tables) =>
 	tables.some(({ size, name }) => size === name.length);
 
 /**
+ * Callbacks as the HTML parser's options declare them.
+ * @typedef {object} Hooks
+ * @property {((total: i32, step: i32) => i32)=} add adds a step
+ */
+
+/** @type {NonNullable<Hooks["add"]>} */
+const addStep = (total, step) => total + step;
+
+/**
+ * @param {i32} n how deep to go
+ * @param {i32=} depth how deep it is, `0` when left out
+ * @param {boolean=} odd whether the depth is odd, `false` when left out
+ * @returns {string} the depth reached, and whether it is odd
+ */
+const deepen = (n, depth = 0, odd = false) =>
+	n > 0 ? deepen(n - 1, depth + 1, !odd) : `${depth}${odd}`;
+
+/**
  * @param {i32} a a number
  * @param {i32} b another
  * @returns {string} what each pattern took apart
@@ -102,7 +120,7 @@ function patterns(a, b) {
 		{ memo: [], noted: new Int32Array(0), size: a, name: "ab", pending: [] }
 	];
 	const pairs = `${counted(entries)},${sized(tables)}`;
-	const truth = `${Boolean(a)},${Boolean(table.name === "t" && b > 0)}`;
+	const truth = `${addStep(a, b)},${deepen(a)},${Boolean(a)},${Boolean(table.name === "t" && b > 0)}`;
 	return `${truth}|${pairs}|${before}|${describe(table)}${table.noted[0]}${table.pending.length}|${sum},${difference},${second}|${determinant([a, b, 1, 2])}`;
 }
 

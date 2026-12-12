@@ -585,7 +585,13 @@ borrowed unchecked, never moved.
 
 `const x = holder.field; holder.field = null;` is Rust's
 `let x = holder.field.take().unwrap();`: the value moves out whole, and an
-absent one stops the program. `Boolean(x)` is whether JavaScript reads `x` as
+absent one stops the program. `let x = map.get(k); if (x === undefined) { x = v;
+map.set(k, x); }` is Rust's `map.entry(k).or_insert_with(|| v)`. A default
+written as a number or boolean literal is passed where a call leaves it out. An
+override written with `number` where what it overrides has an integer, or
+without its `@mut this`, takes that signature, as a Rust trait's impl does. A
+function returning a static's field or `null` lends an
+`Option<&'static mut T>`. `Boolean(x)` is whether JavaScript reads `x` as
 true. The `stubs` compile option names functions that may stay refused though
 reached: each traps when called, and the result lists them in `trapped`.
 

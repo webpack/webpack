@@ -2580,7 +2580,8 @@ describe("ironclad/compiled programs", () => {
 				"refused-layouts.js:214:10: RestElement is not supported yet",
 				"refused-layouts.js:222:18: a pattern takes apart a record, a tuple or an array",
 				"refused-layouts.js:235:27: error[E0502]: cannot borrow `holder.inner` as mutable because it is also borrowed as immutable",
-				"refused-layouts.js:246:2: AssignmentExpression is not supported yet"
+				"refused-layouts.js:246:2: AssignmentExpression is not supported yet",
+				"refused-layouts.js:261:9: `unknownCallback` is left out: it needs a type for each parameter and for what it returns"
 			].join("\n")
 		);
 	});
@@ -2919,6 +2920,8 @@ describe("ironclad/compiled programs", () => {
 				]),
 				...callsOf("churn", [[0], [10], [100]]),
 				...callsOf("temporary", [[]]),
+				...callsOf("grouped", [["ab ac b ab"], ["x"]]),
+				...callsOf("groupedInField", [["ab ac b ab"], ["x"]]),
 				...callsOf("zeros", [[0], [-0], [0 / 0], [1.5]]),
 				...callsOf("wide", [[0], [3], [40]]),
 				...callsOf("chunk", [[0], [7], [30]]),
