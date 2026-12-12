@@ -117,7 +117,53 @@ function longOrNull(text) {
 	return found === undefined ? null : found;
 }
 
+/**
+ * @param {string} text a text
+ * @param {i32} which which branch is absent
+ * @returns {string} what optionals made by `?:` hold
+ */
+function chosen(text, which) {
+	const lower = which === 0 ? text.toLowerCase() : undefined;
+	const kept = which === 1 ? null : text;
+	const count = which === 2 ? undefined : text.length;
+	const ratio = which === 3 ? 0.5 : null;
+	const again = which > 1 ? lower : undefined;
+	return (
+		String(lower === undefined ? "-" : lower) +
+		"/" +
+		String(kept === null ? "-" : kept) +
+		"/" +
+		String(count === undefined ? -1 : count) +
+		"/" +
+		String(ratio === null ? -1 : ratio) +
+		"/" +
+		String(again === undefined ? "-" : again)
+	);
+}
+
+/**
+ * @param {string} text a text
+ * @param {i32} count a count
+ * @param {f64} ratio a ratio
+ * @returns {string} what `||` gives for each
+ */
+function either(text, count, ratio) {
+	/** @type {Map<string, i32>} */
+	const sizes = new Map([["a", 0], ["b", 2]]);
+	const capacity = count || 4096;
+	const widened = count || 0.5;
+	const word = text || "none";
+	const fresh = text.toLowerCase() || text.toUpperCase() || "empty";
+	const size = sizes.get(text) || -1;
+	const share = ratio || count;
+	const flags = (count > 1 || ratio > 1) && text !== "";
+	const doubled = (count || 7) * 2;
+	return `${capacity},${widened},${word},${fresh},${size},${share},${flags},${doubled}`;
+}
+
 module.exports = {
+	either,
+	chosen,
 	described,
 	entries,
 	firstLong,
