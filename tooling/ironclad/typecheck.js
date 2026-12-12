@@ -2152,6 +2152,10 @@ const checkNumbers = (code, filename, facts) => {
 			return null;
 		};
 
+		// Each `let x;` with no type yet, by name, with its scope and range.
+		/** @type {Map<string, { scope: Map<string, string | null>, key: string }>} */
+		const unassigned = new Map();
+
 		/**
 		 * @param {number} node an expression
 		 * @returns {boolean} whether it is `undefined`, which no local hides, or `null`
@@ -2911,6 +2915,21 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.AssignmentExpression: {
 					const left = site.field(0, Field.left, node);
 					const right = typeOf(site.field(0, Field.right, node));
+					const pending =
+						site.type(left) === NodeType.Identifier
+							? unassigned.get(site.name(left))
+							: undefined;
+					if (
+						pending !== undefined &&
+						right.type !== null &&
+						pending.scope.get(site.name(left)) === null &&
+						scopes.includes(pending.scope)
+					) {
+						const type = right.type;
+						pending.scope.set(site.name(left), type);
+						if (facts) facts.types.set(pending.key, type);
+						unassigned.delete(site.name(left));
+					}
 					// A typed array's element is written like a variable of its type.
 					const target =
 						site.type(left) === NodeType.Identifier
@@ -3491,6 +3510,13 @@ const checkNumbers = (code, filename, facts) => {
 						if (site.type(id) === NodeType.Identifier) {
 							const type = declared === null ? value.type : declared;
 							scopes[scopes.length - 1].set(site.name(id), type);
+							// `let x;`: its first assignment gives its type, as Rust infers `let x;`.
+							if (init === 0 && declared === null) {
+								unassigned.set(site.name(id), {
+									scope: scopes[scopes.length - 1],
+									key: rangeKey(site, id)
+								});
+							}
 							if (facts) {
 								facts.types.set(rangeKey(site, id), type);
 								const doc = docBefore(code, comments, site.start(node));

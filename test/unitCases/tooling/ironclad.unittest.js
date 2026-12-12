@@ -2440,6 +2440,45 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on bindings declared with no value and assigned before each read", async () => {
+		expect(
+			await differences("deferred", [
+				...callsOf("escaped", [['"a<b> & c"'], [""], ["\u2192&"]]),
+				...callsOf("kinds", [[4], [3], [-7], [7], [0]])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses a read some path reaches before the binding is assigned, as rustc's E0381", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-deferred.js"
+		);
+		await expect(
+			compile(
+				fs.readFileSync(filename, "utf8"),
+				"refused-deferred.js",
+				filename
+			)
+		).rejects.toThrow(
+			[
+				"refused-deferred.js:13:21: error[E0381]: used binding `total` is possibly-uninitialized",
+				"refused-deferred.js:23:2: error[E0381]: used binding `total` is possibly-uninitialized",
+				"refused-deferred.js:34:14: error[E0381]: used binding `at` is possibly-uninitialized",
+				"refused-deferred.js:44:9: error[E0381]: used binding `value` is possibly-uninitialized",
+				"refused-deferred.js:54:19: error[E0381]: used binding `value` is possibly-uninitialized",
+				"refused-deferred.js:69:9: error[E0381]: used binding `value` is possibly-uninitialized",
+				"refused-deferred.js:79:9: error[E0381]: used binding `last` is possibly-uninitialized",
+				"refused-deferred.js:94:9: error[E0381]: used binding `result` is possibly-uninitialized",
+				"refused-deferred.js:104:8: a variable needs a number type and an initial value",
+				"refused-deferred.js:104:20: error[E0381]: used binding `name` is possibly-uninitialized",
+				"refused-deferred.js:112:6: an array or object declared with no value is not supported yet: give it one"
+			].join("\n")
+		);
+	});
+
 	it("matches Node.js on records: object literals written in place or named by a `@typedef`", async () => {
 		expect(
 			await differences("records", [
@@ -3764,7 +3803,7 @@ describe("ironclad/borrow check", () => {
 			__dirname,
 			"../../fixtures/ironclad-borrows/index.js"
 		);
-		// The same 26 errors `rustc main.rs` gives, beside it, in the same order.
+		// The same 29 errors `rustc main.rs` gives, beside it, in the same order.
 		await expect(
 			compile(fs.readFileSync(file, "utf8"), "index.js", file)
 		).rejects.toThrow(
@@ -3794,7 +3833,10 @@ describe("ironclad/borrow check", () => {
 				"index.js:352:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
 				"index.js:361:27: error[E0502]: cannot borrow `list` as mutable because it is also borrowed as immutable",
 				"index.js:380:39: error[E0502]: cannot borrow `bundle` as mutable because it is also borrowed as immutable",
-				"index.js:389:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed"
+				"index.js:389:39: error[E0506]: cannot assign to `bundle.modules` because it is borrowed",
+				"index.js:399:9: error[E0381]: used binding `sign` is possibly-uninitialized",
+				"index.js:415:9: error[E0381]: used binding `kind` is possibly-uninitialized",
+				"index.js:425:9: error[E0381]: used binding `last` is possibly-uninitialized"
 			].join("\n")
 		);
 	});
