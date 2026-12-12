@@ -355,6 +355,7 @@
     "nonrecursive",
     "noresize",
     "normalises",
+    "nomodule",
     "noscript",
     "noshade",
     "nosource",

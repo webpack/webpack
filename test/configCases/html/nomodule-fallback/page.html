@@ -1,0 +1,13 @@
+<!doctype html>
+<html>
+	<head>
+		<title>nomodule</title>
+	</head>
+	<body>
+		<script type="module" src="./app.js"></script>
+		<script type="module">
+			import { value } from "./dep.js";
+			window.inline = value;
+		</script>
+	</body>
+</html>

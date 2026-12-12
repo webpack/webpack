@@ -16593,6 +16593,19 @@ Object {
     "multiple": false,
     "simpleType": "string",
   },
+  "output-html-nomodule": Object {
+    "configs": Array [
+      Object {
+        "description": "Also build a classic script for each \`<script type=\\"module\\">\` a page loads, added as \`<script nomodule>\` for browsers without ES modules. \`true\` always builds it, \`false\` never does. Left unset, it is built with a warning when \`output.module\` is on and the browserslist targets include browsers without ES modules.",
+        "multiple": false,
+        "path": "output.html.nomodule",
+        "type": "boolean",
+      },
+    ],
+    "description": "Also build a classic script for each \`<script type=\\"module\\">\` a page loads, added as \`<script nomodule>\` for browsers without ES modules. \`true\` always builds it, \`false\` never does. Left unset, it is built with a warning when \`output.module\` is on and the browserslist targets include browsers without ES modules.",
+    "multiple": false,
+    "simpleType": "boolean",
+  },
   "output-html-script-loading": Object {
     "configs": Array [
       Object {

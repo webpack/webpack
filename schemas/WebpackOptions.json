@@ -6096,6 +6096,11 @@
           },
           "added": "5.109.0"
         },
+        "nomodule": {
+          "description": "Also build a classic script for each `<script type=\"module\">` a page loads, added as `<script nomodule>` for browsers without ES modules. `true` always builds it, `false` never does. Left unset, it is built with a warning when `output.module` is on and the browserslist targets include browsers without ES modules.",
+          "type": "boolean",
+          "added": "5.114.0"
+        },
         "scriptLoading": {
           "description": "How injected `<script>` tags load. `auto` (default) emits a module script for ES module output and `defer` otherwise; `defer` forces a deferred script; `blocking` emits a plain blocking script.",
           "enum": ["auto", "blocking", "defer"]
