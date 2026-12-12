@@ -98,7 +98,7 @@ var log=[];function check(value){return value}function run(x,y){if(x)if(2)if(che
 ## prints {"mode":"minify","compress":{},"mangle":true}: code
 
 ```
-var log=[];function check(e){return e}function run(e,l){if(e){if(!check(l))log.push("inner")}else log.push("outer")}run(!1,!0),run(!0,!1),console.log(log.join());
+var log=[];function check(e){return e}function run(e,l){if(e){check(l)||log.push("inner")}else log.push("outer")}run(!1,!0),run(!0,!1),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code

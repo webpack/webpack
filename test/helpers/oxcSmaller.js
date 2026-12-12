@@ -59,7 +59,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/next/47005/input.js",
 			"swc minifier: fixture/next/66237/input.js",
 			"swc minifier: fixture/next/regression-1/framework-798bab57daac3897/input.js",
-			"swc minifier: fixture/projects/backbone/11/input.js",
 			"swc minifier: fixture/projects/backbone/2/input.js",
 			"swc minifier: fixture/projects/backbone/5/input.js",
 			"swc minifier: fixture/projects/jquery/1/input.js",
@@ -153,7 +152,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"webpack writes the same program in a spelling longer or compressing worse than oxc's",
 		[
-			"swc minifier: fixture/issues/2011/actual/input.js",
 			"swc exec: terser_reduce_vars_unsafe_evaluate_escaped",
 			"terser compress: reduce_vars/unsafe_evaluate_escaped",
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_eval_alias_stays_indirect:a6d4c905",
@@ -268,8 +266,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/minimize_conditions.rs:test_dont_remove_duplicate_statements_without_normalization:aba12567",
 			"oxc minifier: peephole/minimize_conditions.rs:test_compress_conditional_expression_inside:3cdfe4ac",
 			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:bd27c609",
-			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:83707411",
-			"oxc minifier: peephole/minimize_conditions.rs:test_fold_one_child_blocks:a2352bc2",
 			"oxc minifier: peephole/minimize_conditions.rs:test_derived_constructor_this_captured_by_arrow:7be56e2e"
 		]
 	],
@@ -358,13 +354,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: collapse_vars/collapse_vars_switch",
 			"terser compress: collapse_vars/cascade_if_1",
 			"terser compress: collapse_vars/issue_2873_1"
-		]
-	],
-	[
-		"oxc goes further than webpack on what terser's `reduce_vars` tests cover",
-		[
-			"terser compress: reduce_vars/inner_var_if",
-			"terser compress: reduce_vars/var_if"
 		]
 	],
 	[
@@ -659,13 +648,11 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/d3-color/1/input.js",
 			"swc minifier: fixture/issues/do-while-false-terminal-jump/rejected/input.js",
 			"swc minifier: fixture/projects/angular/5/input.js",
-			"swc minifier: fixture/projects/backbone/17/input.js",
 			"swc minifier: fixture/projects/backbone/20/input.js",
 			"swc minifier: fixture/projects/jquery/.17/input.js",
 			"swc minifier: fixture/projects/jquery/10/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
 			"swc minifier: fixture/projects/jquery/15/input.js",
-			"swc minifier: fixture/projects/jquery/21/input.js",
 			"swc minifier: fixture/projects/react/16/input.js",
 			"swc minifier: fixture/projects/underscore/8/input.js",
 			"swc minifier: fixture/projects/yui/14/input.js",

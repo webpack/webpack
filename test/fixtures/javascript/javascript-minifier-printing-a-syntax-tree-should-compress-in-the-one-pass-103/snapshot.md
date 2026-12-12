@@ -147,7 +147,7 @@ function f(c){{if(c){var x;x=s();g(x)}let g=q}}function h(c){let g=q;if(c){var x
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false}}: code
 
 ```
-function f(n){{if(n){var x=s();c(x)}let c=q}}function h(n){let x=q;if(n)x(s())}function k(){class n{}s()}function m(){return function(){s()}}
+function f(n){{if(n){var x=s();c(x)}let c=q}}function h(n){let x=q;n&&x(s())}function k(){class n{}s()}function m(){return function(){s()}}
 ```
 
 ## prints {"mode":"copy"}: code

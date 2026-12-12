@@ -9,10 +9,10 @@
 	},
 	{
 		"relation": "second pass",
-		"contains": ";a(n+r())}(),console.log",
+		"contains": ";if(!i(n)&&!i(r))a(2),a(3)}function u(n,i){if(!(n<i||i>1))a(4),a",
 		"presets": [
 			"default"
 		],
-		"why": "known bug: a `var` whose dropped declarator's value prints as a statement of its own keeps the statement after it apart, a bare `var` alike, which a second pass joins"
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
 	}
 ]

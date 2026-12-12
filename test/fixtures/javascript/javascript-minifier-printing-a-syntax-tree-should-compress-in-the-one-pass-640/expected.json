@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "do{if(b)x()}while(0);else y();",
+		"contains": "if(a)b&&x();else y();",
 		"presets": [
 			"default"
 		],

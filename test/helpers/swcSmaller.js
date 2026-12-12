@@ -331,15 +331,12 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/10/input.js",
 			"swc minifier: fixture/projects/jquery/12/input.js",
 			"swc minifier: fixture/projects/jquery/15/input.js",
-			"swc minifier: fixture/projects/jquery/21/input.js",
 			"swc minifier: fixture/projects/jquery/28/input.js",
-			"swc minifier: fixture/projects/jquery/4/input.js",
 			"swc minifier: fixture/projects/mootools/8/input.js",
 			"swc minifier: fixture/projects/next/extra/if_return/1/input.js",
 			"swc minifier: fixture/projects/underscore/8/input.js",
 			"swc minifier: fixture/projects/yui/13/input.js",
 			"swc minifier: fixture/projects/yui/14/input.js",
-			"swc minifier: fixture/projects/yui/8/input.js",
 			"terser compress: issue-640/conditional",
 			"swc minifier: fixture/projects/jquery/2/input.js"
 		]
@@ -470,7 +467,8 @@ const SWC_SMALLER_BY_REASON = [
 		"an `if` printed as `||` or `&&` compresses larger than the `if`",
 		[
 			"swc minifier: fixture/issues/8643/input.js",
-			"swc minifier: fixture/issues/react-countup/1/input.js"
+			"swc minifier: fixture/issues/react-countup/1/input.js",
+			"terser compress: dead-code/throw_assignment"
 		]
 	],
 	[
