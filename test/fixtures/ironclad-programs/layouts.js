@@ -214,6 +214,15 @@ const sharedAt = (parent) => {
 const chosenAt = (parent) => sharedAt(parent);
 
 /**
+ * @param {i32} parent a parent, negative for none
+ * @returns {Place | null} the shared place, or none, as Rust's `Option<&'static mut Place>`
+ */
+const sharedIf = (parent) => {
+	if (parent < 0) return null;
+	return sharedAt(parent);
+};
+
+/**
  * @param {Place=} place a place, the shared one when left out
  * @returns {i32} its parent
  * @borrow place
@@ -221,6 +230,21 @@ const chosenAt = (parent) => sharedAt(parent);
 const placedAt = (place) => {
 	const chosen = place || chosenAt(9);
 	return chosen.parent;
+};
+
+/**
+ * @param {i32} given a parent
+ * @returns {i32} what a shared place that may be absent reads as, and one lent by a choice
+ */
+const pickedAt = (given) => {
+	const maybe = sharedIf(given - 2);
+	const first = maybe === null ? 7 : maybe.parent;
+	const absent = given > 2 ? TREE.shared : undefined;
+	return (
+		first +
+		(absent === undefined ? 10 : 20) +
+		placedAt(given > 2 ? { parent: given, before: 0 } : undefined) * 100
+	);
 };
 
 /**
@@ -236,7 +260,8 @@ function shared(given) {
 		second * 10 +
 		placedAt() * 100 +
 		placedAt({ parent: 4, before: 0 }) * 1000 +
-		parentOf(chosenAt(5)) * 10000
+		parentOf(chosenAt(5)) * 10000 +
+		pickedAt(given) * 100000
 	);
 }
 

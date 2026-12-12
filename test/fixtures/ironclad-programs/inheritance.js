@@ -91,12 +91,13 @@ class Counter extends Scanner {
 		this.lengths.push(end - start);
 	}
 
+	// Written as the HTML parser writes its overrides: `number`, and no
+	// `@mut this`, both taken from the method it overrides.
 	/**
-	 * @mut this
 	 * @param {string} input the input
-	 * @param {i32} start where the tag starts
-	 * @param {i32} end where it ends
-	 * @returns {i32} where to scan on from
+	 * @param {number} start where the tag starts
+	 * @param {number} end where it ends
+	 * @returns {number} where to scan on from
 	 */
 	onTag(input, start, end) {
 		this.tags++;
@@ -106,11 +107,9 @@ class Counter extends Scanner {
 
 class Upper extends Counter {
 	/**
-	 * @mut this
 	 * @param {string} input the input
-	 * @param {i32} start where the text starts
-	 * @param {i32} end where it ends
-	 * @returns {void}
+	 * @param {number} start where the text starts
+	 * @param {number} end where it ends
 	 */
 	onText(input, start, end) {
 		this.texts += 1000 + input.charCodeAt(start);
