@@ -216,5 +216,5 @@ var log=[];function f(v){log.push(v);return v+1}function a(foo){switch(1){case 1
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function f(v){return log.push(v),v+1}function a(foo){switch(1){case 1:f("x");if(foo)break;f("y")}}function b(){switch(2){case f(0):case f(1):f(2);case 2:f(5)}}function c(t){if(1===t())f("at");f("one");return"undefined"}a(0),a(1),b(),console.log(log.join(),c(function(){return 0}));
+var log=[];function f(v){return log.push(v),v+1}function a(foo){switch(1){case 1:f("x");if(foo)break;f("y")}}function b(){switch(2){case f(0):case f(1):f(2);case 2:f(5)}}function c(t){if(t()===1)f("at");f("one");return"undefined"}a(0),a(1),b(),console.log(log.join(),c(function(){return 0}));
 ```

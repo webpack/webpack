@@ -199,17 +199,17 @@ var a=100,b=10;function f(){switch(1){case 1:b=a++;return++b;var b}}f();console.
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var o=100;!function(){e=o++;return++e;var e}(),console.log(o,10),console.log(3),console.log("effect"),console.log(void 0);if(Math.random()<2)console.log("kept");else console.log(3);console.log(void 0);if(1===(console.log("labeled"),2))var e;console.log(e);
+var o=100;!function(){e=o++;return++e;var e}(),console.log(o,10),console.log(3),console.log("effect"),console.log(void 0);if(Math.random()<2)console.log("kept");else console.log(3);console.log(void 0);if((console.log("labeled"),2)===1)var e;console.log(e);
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var a=100,b=10,y;function f(){b=a++;return++b;var b}f(),console.log(a,b);function h(){return 3}console.log(h()),console.log("effect"),console.log(y);var c=Math.random()<2;if(c)switch(1){case console.log("kept"),2:var z}else console.log(3);console.log(z);if(1===(console.log("labeled"),2))var w;console.log(w);
+var a=100,b=10,y;function f(){b=a++;return++b;var b}f(),console.log(a,b);function h(){return 3}console.log(h()),console.log("effect"),console.log(y);var c=Math.random()<2;if(c)switch(1){case console.log("kept"),2:var z}else console.log(3);console.log(z);if((console.log("labeled"),2)===1)var w;console.log(w);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var a=100;function f(){b=a++;return++b;var b}f(),console.log(a,10);function h(){return 3}console.log(h()),console.log("effect"),console.log(void 0);if(Math.random()<2)console.log("kept");else console.log(3);console.log(void 0);if(1===(console.log("labeled"),2))var w;console.log(w);
+var a=100;function f(){b=a++;return++b;var b}f(),console.log(a,10);function h(){return 3}console.log(h()),console.log("effect"),console.log(void 0);if(Math.random()<2)console.log("kept");else console.log(3);console.log(void 0);if((console.log("labeled"),2)===1)var w;console.log(w);
 ```

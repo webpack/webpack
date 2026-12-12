@@ -15,7 +15,7 @@ module.exports = {
 		expect(code).not.toContain("found:");
 		expect(code).toContain('function(log){log.push("one");return log}');
 		expect(code).not.toContain('"two"');
-		expect(code).toContain('1===at()?log.push("at"):log.push("one")');
+		expect(code).toContain('at()===1?log.push("at"):log.push("one")');
 		expect(code).toContain("if(flag)break");
 		expect(code).toContain('function(log){return log.push("undefined"),log}');
 	}

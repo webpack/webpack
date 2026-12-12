@@ -142,11 +142,11 @@ var log=[];function t(v){log.push(v);return v}var a=0,b=1;switch(0){default:b=2;
 ## prints {"mode":"minify","compress":{"toplevel":true},"mangle":false}: code
 
 ```
-var log=[];function t(v){return log.push(v),v}var a=0,b=1;if(0===a)a=3;console.log(a,b),t(1),t(2),2===(t(6)||2)&&log.push("or"),t(7),log.push("sequence"),console.log(log.join());
+var log=[];function t(v){return log.push(v),v}var a=0,b=1;if(a===0)a=3;console.log(a,b),t(1),t(2),(t(6)||2)===2&&log.push("or"),t(7),log.push("sequence"),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function t(v){return log.push(v),v}var a=0,b=1;if(0===a)a=3;console.log(a,b),t(1),t(2),2===(t(6)||2)&&log.push("or"),t(7),log.push("sequence"),console.log(log.join());
+var log=[];function t(v){return log.push(v),v}var a=0,b=1;if(a===0)a=3;console.log(a,b),t(1),t(2),(t(6)||2)===2&&log.push("or"),t(7),log.push("sequence"),console.log(log.join());
 ```

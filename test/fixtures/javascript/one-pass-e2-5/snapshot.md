@@ -138,5 +138,5 @@ function log(name){console.log(name)}var k=1;switch(1){case log("a"),k:log("one"
 ## prints {"mode":"minify","compress":{"ecma":2020},"ecma":2020,"mangle":false}: code
 
 ```
-function log(name){console.log(name)}var k=1;if(1===(log(`a`),k))log(`one`);function f(q){if(q)log(`b`)}log(`c`);log(f(1));
+function log(name){console.log(name)}var k=1;if((log(`a`),k)===1)log(`one`);function f(q){if(q)log(`b`)}log(`c`);log(f(1));
 ```
