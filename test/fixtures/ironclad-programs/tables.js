@@ -290,7 +290,52 @@ function groupedInField(text) {
 	return seen;
 }
 
+/**
+ * @param {i32[]} ids ids to store a value for
+ * @returns {string} what four ids read back, as the HTML parser pages its XML attribute values
+ */
+function paged(ids) {
+	/** @mut */
+	/** @type {((string | undefined)[] | undefined)[]} */
+	const pages = [];
+	for (const id of ids) {
+		const page = id >> 2;
+		while (pages.length <= page) pages.push(undefined);
+		// Rust's `pages[page].get_or_insert_with(|| vec![None; 4])`.
+		/** @bm */
+		let values = pages[page];
+		if (values === undefined) {
+			// eslint-disable-next-line unicorn/no-new-array
+			values = /** @type {(string | undefined)[]} */ (new Array(4));
+			pages[page] = values;
+		}
+		values[id & 3] = `v${id}`;
+	}
+	let out = "";
+	for (const id of [0, 1, 5, 9]) {
+		const values = id >> 2 < pages.length ? pages[id >> 2] : undefined;
+		const known = values === undefined ? undefined : values[id & 3];
+		out += known === undefined ? "-" : known;
+	}
+	return out;
+}
+
+/**
+ * @param {string} text ids written with spaces between
+ * @returns {string} what `paged` reads back for them
+ */
+function pagedIds(text) {
+	/** @mut */
+	/** @type {i32[]} */
+	const ids = [];
+	for (const word of text.split(" ")) {
+		if (word !== "") ids.push(Number(word));
+	}
+	return paged(ids);
+}
+
 module.exports = {
+	pagedIds,
 	grouped,
 	groupedInField,
 	chunk,

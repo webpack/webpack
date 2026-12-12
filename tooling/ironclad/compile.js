@@ -7111,8 +7111,48 @@ const compile = async (
 				const heldType = (node) => optionalBase(typeAt(node)) || typeAt(node);
 
 				/**
+				 * @param {number} call an expression
+				 * @param {number} map the map `x` came from
+				 * @param {number} id `x`
+				 * @returns {boolean} whether it is `map.set(k, x)`
+				 */
+				const isInserted = (call, map, id) => {
+					const callee = site.field(0, Field.callee, call);
+					return (
+						site.type(call) === NodeType.CallExpression &&
+						site.fieldCount(Field.arguments, call) === 2 &&
+						site.type(callee) === NodeType.MemberExpression &&
+						site.name(site.field(0, Field.property, callee)) === "set" &&
+						placeName(site.field(0, Field.object, callee)) === placeName(map) &&
+						site.type(site.field(1, Field.arguments, call)) ===
+							NodeType.Identifier &&
+						site.name(site.field(1, Field.arguments, call)) === site.name(id)
+					);
+				};
+
+				/**
+				 * @param {number} write an expression
+				 * @param {number} item the item `x` came from, `items[i]`
+				 * @param {number} id `x`
+				 * @returns {boolean} whether it is `items[i] = x`, the same place written the same way
+				 */
+				const isPutBack = (write, item, id) => {
+					const left = site.field(0, Field.left, write);
+					const right = site.field(0, Field.right, write);
+					return (
+						site.type(write) === NodeType.AssignmentExpression &&
+						site.textOf(Part.operator, write) === "=" &&
+						sourceOf(site.start(left), site.end(left)) ===
+							sourceOf(site.start(item), site.end(item)) &&
+						site.type(right) === NodeType.Identifier &&
+						site.name(right) === site.name(id)
+					);
+				};
+
+				/**
 				 * `let x = map.get(k); if (x === undefined) { x = v; map.set(k, x); }`:
-				 * Rust's `let x = map.entry(k).or_insert_with(|| v);`. `x` is lent from
+				 * Rust's `let x = map.entry(k).or_insert_with(|| v);`; or an array's
+				 * `items[i]`, put back by `items[i] = x`, as `get_or_insert_with`. `x` is lent from
 				 * the map, but not while it is absent, so the insert in between is free.
 				 * @param {number} statement a statement
 				 * @param {number} next the one after it, `0` for none
@@ -7132,12 +7172,19 @@ const compile = async (
 					const id = site.field(0, Field.id, declarator);
 					const init = site.field(0, Field.init, declarator);
 					const map = tableReceiver(init);
+					// `let x = items[i]`, put back by `items[i] = x`.
+					const array =
+						map === init &&
+						site.type(init) === NodeType.MemberExpression &&
+						site.flag(Flag.computed, init) &&
+						isLentPlace(init);
 					const test = site.field(0, Field.test, next);
 					const body = site.field(0, Field.consequent, next);
 					if (
 						site.type(id) !== NodeType.Identifier ||
-						map === init ||
-						keyOf(optionalBase(typeAt(map)) || typeAt(map)) === null ||
+						(!array &&
+							(map === init ||
+								keyOf(optionalBase(typeAt(map)) || typeAt(map)) === null)) ||
 						site.type(test) !== NodeType.BinaryExpression ||
 						site.textOf(Part.operator, test) !== "===" ||
 						site.type(site.field(0, Field.left, test)) !==
@@ -7155,31 +7202,14 @@ const compile = async (
 						site.field(0, Field.body, body)
 					);
 					const insert = site.field(1, Field.body, body);
-					const call =
-						site.type(insert) === NodeType.ExpressionStatement
-							? site.field(0, Field.expression, insert)
-							: 0;
-					const callee =
-						call !== 0 && site.type(call) === NodeType.CallExpression
-							? site.field(0, Field.callee, call)
-							: 0;
-					const inserted =
-						callee !== 0 && site.fieldCount(Field.arguments, call) === 2
-							? site.field(1, Field.arguments, call)
-							: 0;
+					const call = site.field(0, Field.expression, insert);
 					if (
 						assign === 0 ||
 						site.type(assign) !== NodeType.AssignmentExpression ||
 						site.type(site.field(0, Field.left, assign)) !==
 							NodeType.Identifier ||
 						site.name(site.field(0, Field.left, assign)) !== site.name(id) ||
-						callee === 0 ||
-						site.type(callee) !== NodeType.MemberExpression ||
-						site.name(site.field(0, Field.property, callee)) !== "set" ||
-						placeName(site.field(0, Field.object, callee)) !== placeName(map) ||
-						inserted === 0 ||
-						site.type(inserted) !== NodeType.Identifier ||
-						site.name(inserted) !== site.name(id)
+						!(array ? isPutBack(call, init, id) : isInserted(call, map, id))
 					) {
 						return false;
 					}
@@ -7231,14 +7261,21 @@ const compile = async (
 					current.code.push(
 						module.local.set(
 							lent.index,
-							lowerTableCall(
-								init,
-								map,
-								heldType(map),
-								"get",
-								[site.field(0, Field.arguments, init)],
-								true
-							).expression
+							array
+								? lendValue(
+										init,
+										lent.type,
+										/** @type {"borrow" | "borrowMut"} */ (lent.mode),
+										[]
+									)
+								: lowerTableCall(
+										init,
+										map,
+										heldType(map),
+										"get",
+										[site.field(0, Field.arguments, init)],
+										true
+									).expression
 						)
 					);
 					absent = false;
@@ -8971,6 +9008,15 @@ const compile = async (
 				};
 
 				/**
+				 * @param {number} node an expression
+				 * @returns {boolean} whether it is `x.field` or an array's `x[i]`, lent through `x`
+				 */
+				const isLentPlace = (node) =>
+					site.type(node) === NodeType.MemberExpression &&
+					(!site.flag(Flag.computed, node) ||
+						listElement(typeAt(site.field(0, Field.object, node))) !== null);
+
+				/**
 				 * @param {number} node a static's field, or a call lending one back
 				 * @param {string} type its type
 				 * @returns {ExpressionRef} its address, lent with no loan, as Rust leaves a `static mut` unchecked
@@ -8988,7 +9034,7 @@ const compile = async (
 					// Nothing lent: the null pointer, as Rust's `None`.
 					if (isStaticCall(node) || isUndefined(node)) return true;
 					if (site.type(node) === NodeType.MemberExpression) {
-						return !site.flag(Flag.computed, node);
+						return isLentPlace(node);
 					}
 					if (site.type(node) !== NodeType.Identifier) return false;
 					if (!lookupLocal(site.name(node))) {
@@ -9553,11 +9599,28 @@ const compile = async (
 				 * @returns {ExpressionRef | null} the new array, `null` when it is no such call
 				 */
 				const arrayOfLength = (node, type) => {
+					const element = listElement(type);
+					// `new Array(n)` of items that may be absent: each hole reads `undefined`.
+					if (
+						site.type(node) === NodeType.NewExpression &&
+						site.type(site.field(0, Field.callee, node)) ===
+							NodeType.Identifier &&
+						site.name(site.field(0, Field.callee, node)) === "Array" &&
+						site.fieldCount(Field.arguments, node) === 1 &&
+						element !== null &&
+						optionalBase(element) !== null
+					) {
+						return filledArray(
+							site.field(0, Field.arguments, node),
+							element,
+							0,
+							node
+						);
+					}
 					const callee =
 						site.type(node) === NodeType.CallExpression
 							? site.field(0, Field.callee, node)
 							: 0;
-					const element = listElement(type);
 					const sizes =
 						callee !== 0 && site.fieldCount(Field.arguments, node) > 0
 							? site.field(0, Field.arguments, node)
@@ -9586,9 +9649,24 @@ const compile = async (
 					) {
 						return null;
 					}
+					return filledArray(
+						site.field(0, Field.value, property),
+						element,
+						filler === 0 ? 0 : site.field(0, Field.body, filler),
+						node
+					);
+				};
+
+				/**
+				 * Rust's `vec![value; n]`: a new array of `n` items, each `value`.
+				 * @param {number} length how many
+				 * @param {string} element the item type
+				 * @param {number} fill each item's value, `0` for `undefined`
+				 * @param {number} node the expression making it
+				 * @returns {ExpressionRef} the new array
+				 */
+				const filledArray = (length, element, fill, node) => {
 					usesLists = true;
-					const length = site.field(0, Field.value, property);
-					const fill = filler === 0 ? 0 : site.field(0, Field.body, filler);
 					const array = addLocal(binaryen.i32);
 					const count = addLocal(binaryen.i32);
 					const get = (/** @type {number} */ local) =>
@@ -12150,9 +12228,7 @@ const compile = async (
 								}
 								const owned = isOwned(type);
 								const map = tableReceiver(init);
-								const field =
-									site.type(init) === NodeType.MemberExpression &&
-									!site.flag(Flag.computed, init);
+								const field = isLentPlace(init);
 								// A field read into a binding is lent, as Rust's `&self.field`;
 								// one declared `@bm` mutably, as `&mut self.field`.
 								const lent = facts.lentMutably.has(rangeKey(site, id))
