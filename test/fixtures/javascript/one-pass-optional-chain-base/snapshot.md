@@ -122,7 +122,7 @@ var i=0;(i++,null)?.unused;(i++,null)?.a.b,(i++,void 0)?.(i++);(i++,null)?.[i++]
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":{"toplevel":true}}: code
 
 ```
-var i=0;i++,i++,i++,i++;var l=(i++,null)?.d;(i++,{}).e;let n=42..toString();console.log(i,l,n);
+var i=0;i++,i++,i++,i++;var l=(i++,null)?.d;(i++,{}).e,console.log(i,l,"42");
 ```
 
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
@@ -134,7 +134,7 @@ var i=0;i++,i++,i++,i++;var kept=(i++,null)?.d;(i++,{}).e;const obj={key:42},val
 ## prints {"mode":"minify","compress":{"toplevel":true,"inline":false},"mangle":false}: code
 
 ```
-var i=0;i++,i++,i++,i++;var kept=(i++,null)?.d;(i++,{}).e;let val=42..toString();console.log(i,kept,val);
+var i=0;i++,i++,i++,i++;var kept=(i++,null)?.d;(i++,{}).e,console.log(i,kept,"42");
 ```
 
 ## prints {"mode":"copy"}: code
