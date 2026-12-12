@@ -39,3 +39,18 @@ fn(
 ```
 fn(bifornCringerMoshedPerplexSawder,askTrovenaBeenaDependsRowans,glimseGlyphsHazardNoopsTieTie===averredBathersBoxroomBuggyNurl&&anodyneCondosMalateOverateRetinol?annularCooeedSplicesWalksWayWay:kochabCooieGameOnOboleUnweave);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fn(
+  bifornCringerMoshedPerplexSawder,
+  askTrovenaBeenaDependsRowans,
+  glimseGlyphsHazardNoopsTieTie === averredBathersBoxroomBuggyNurl &&
+    anodyneCondosMalateOverateRetinol
+      ? annularCooeedSplicesWalksWayWay
+      : kochabCooieGameOnOboleUnweave
+);
+// TODO(rattrayalex): try to indent consequent/alternate here.
+
+```

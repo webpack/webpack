@@ -26,3 +26,10 @@ export const foo = 1;
 ```
 export const foo=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const foo = 1;
+
+```

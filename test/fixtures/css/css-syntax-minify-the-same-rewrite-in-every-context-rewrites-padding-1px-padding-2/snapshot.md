@@ -47,3 +47,9 @@ Stylesheet[0,71]
 ```
 @media (width>=600px){.a{padding:env(safe-area-inset-top)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>=600px){.a{padding:1px;padding:env(safe-area-inset-top)}}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{animation-name:unknown}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-name: unknown; }
+```

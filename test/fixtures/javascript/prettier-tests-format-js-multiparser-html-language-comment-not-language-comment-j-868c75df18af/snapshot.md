@@ -26,3 +26,12 @@ const html = `<DIV>\n\n</DIV>`;
 ```
 const html=`<DIV>\n\n</DIV>`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const html /* HTML */ = `<DIV>
+
+</DIV>`;
+
+```

@@ -44,3 +44,9 @@ export{f};function f(){g()}f();
 ```
 export{f};function f(){g()}f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*#__NO_SIDE_EFFECTS__*/ export { f }; function f() { g(); } f();
+```

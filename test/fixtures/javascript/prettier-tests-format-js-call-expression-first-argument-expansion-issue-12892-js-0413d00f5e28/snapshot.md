@@ -48,3 +48,17 @@ setTimeout(
 ```
 setTimeout(()=>{console.log("test")},someFunctionCall(veryLongParameterName1,veryLongParameterName2,veryLongParameterName3,veryLongParameterName4));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+setTimeout(() => {
+  console.log('test');
+}, someFunctionCall(
+  veryLongParameterName1,
+  veryLongParameterName2,
+  veryLongParameterName3,
+  veryLongParameterName4,
+));
+
+```

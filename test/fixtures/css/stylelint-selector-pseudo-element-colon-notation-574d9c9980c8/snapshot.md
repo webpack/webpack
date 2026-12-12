@@ -31,3 +31,9 @@ a::grammar-error {
 ```
 a::grammar-error{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::grammar-error { color: pink; }
+```

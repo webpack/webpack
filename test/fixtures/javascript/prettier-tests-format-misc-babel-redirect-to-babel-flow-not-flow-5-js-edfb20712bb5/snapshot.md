@@ -30,3 +30,11 @@ foo = { 1: bar };
 #!/usr/bin/env @flow
 foo={1:bar};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env @flow
+foo = {"1":bar} // "1" should unquoted
+
+```

@@ -20,3 +20,9 @@ Stylesheet[0,13]
 ```
 a:defined {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:defined { }
+```

@@ -81,3 +81,9 @@ Stylesheet[0,103]
 ```
 x a{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{/**/a{overscroll-behavior-block:none}}[a="\""],{{border-style:solid ridge}}x{{b:c}}x{y,{b:c}}x{a{b:c}}
+```

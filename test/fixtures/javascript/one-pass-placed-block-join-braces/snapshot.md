@@ -125,3 +125,26 @@ var a=1;for(var v of[]){console.log("x");console.log("y");a++&&console.log("z")}
 ```
 var a=1;for(var v of[])console.log("x"),console.log("y"),a++&&console.log("z");for(;a>5;)console.log("w"),console.log("v"),a--,a&&console.log("u");console.log("end",a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 1;
+for (var v of []) {
+	console.log("x");
+	if (true) {
+		console.log("y");
+		if (a++) console.log("z");
+	}
+}
+while (a > 5) {
+	console.log("w");
+	{
+		console.log("v");
+		a--;
+		if (a) console.log("u");
+	}
+}
+console.log("end", a);
+
+```

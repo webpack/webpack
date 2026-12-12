@@ -28,3 +28,9 @@ a {
 ```
 a{text-spacing-trim:bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-spacing-trim: bar; }
+```

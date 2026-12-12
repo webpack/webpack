@@ -33,3 +33,13 @@ Stylesheet[0,41]
 ```
 --- --- .class{display:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+---
+
+.class {    display: none;    }
+
+```

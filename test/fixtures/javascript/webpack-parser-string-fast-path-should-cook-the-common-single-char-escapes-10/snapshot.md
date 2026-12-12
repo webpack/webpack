@@ -25,3 +25,9 @@ var x = "aqb";
 ```
 var x="aqb";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = "a\qb"
+```

@@ -86,3 +86,25 @@ var n=0;function f(z){switch(z){case 0:case 1:break;case 2:for(;n++<3;);}}f(2),c
 ```
 var n=0;function f(e){switch(e){case 0:case 1:break;case 2:for(;n++<3;);}}f(2),console.log(n);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var n = 0;
+function f(z) {
+	switch (z) {
+		case 0:
+			break;
+		case 1:
+			break;
+		case 2: {
+			while (n++ < 3);
+			break;
+		}
+		break;
+	}
+}
+f(2);
+console.log(n);
+
+```

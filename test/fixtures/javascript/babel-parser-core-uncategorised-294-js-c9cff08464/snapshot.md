@@ -32,3 +32,9 @@ var hi =
 ```
 var hi=function(){sayHi()};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var hi = function() { sayHi() };
+```

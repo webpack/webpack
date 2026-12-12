@@ -34,3 +34,9 @@ a {
 ```
 a{font:math/normal math}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: math / normal math; }
+```

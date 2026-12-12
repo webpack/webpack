@@ -28,3 +28,9 @@ a {
 ```
 a{-webkit-font-smoothing:antialiased}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-font-smoothing: antialiased; }
+```

@@ -45,3 +45,9 @@ a{-webkit-appearance:none;appearance:none}
 ```
 a{appearance:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{appearance:none}
+```

@@ -27,3 +27,10 @@ Root[0,47]
 ```
 AT&amp;T and &lt;tag&gt; and &#xFC; and &#35;.
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+AT&amp;T and &lt;tag&gt; and &#xFC; and &#35;.
+
+```

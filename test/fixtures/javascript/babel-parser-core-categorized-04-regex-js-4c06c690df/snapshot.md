@@ -34,3 +34,14 @@ function fn() {
 ```
 function fn(){return;function foo(){}/42/i}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function fn() {
+  return
+  function foo() {}
+  /42/i
+}
+
+```

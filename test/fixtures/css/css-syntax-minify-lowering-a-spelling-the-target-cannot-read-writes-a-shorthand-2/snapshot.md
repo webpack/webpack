@@ -35,3 +35,9 @@ a{place-self:center start!important}
 ```
 a{align-self:center!important;justify-self:start!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{place-self:center start!important}
+```

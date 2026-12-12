@@ -40,3 +40,9 @@ function f(a){if(a)for(;;)break;else g()}
 ```
 function f(f){f||g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a)for(;;)break;else g()}
+```

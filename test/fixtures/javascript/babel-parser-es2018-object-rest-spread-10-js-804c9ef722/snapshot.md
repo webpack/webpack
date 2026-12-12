@@ -31,3 +31,10 @@ let { x, y } = obj;
 ```
 let{x,y}=obj;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let { x, y, } = obj;
+
+```

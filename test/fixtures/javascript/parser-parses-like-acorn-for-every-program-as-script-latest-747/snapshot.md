@@ -31,3 +31,10 @@ function g() {}
 ```
 async function f(){}async;function g(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async /* a */ function f() {} async // a
+function g() {}
+```

@@ -52,3 +52,9 @@ Program[0,49] sourceType="module"
 ```
 g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){class A{static x(){return A}} g()})()
+```

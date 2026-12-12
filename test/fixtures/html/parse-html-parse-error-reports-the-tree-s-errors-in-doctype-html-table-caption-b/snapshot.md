@@ -34,3 +34,9 @@ warning[34,44]:expected-one-end-tag-but-got-another warning[44,44]:expected-clos
 ```
 <!doctype html><table><caption><b></b></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><table><caption><b></caption>
+```

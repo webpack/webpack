@@ -89,3 +89,34 @@ test(
 ```
 test("comments after callback",()=>{run()},6e4);it("comments before timeout",function(done){done()},6e4);describe.only("comments after callback",()=>{run()},6e4);test("comments before callback",()=>{run()});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+test("comments after callback", () => {
+  run();
+}, // first
+// second
+// third
+60000);
+
+it("comments before timeout", function (done) {
+  done();
+},
+// first
+// second
+60000);
+
+describe.only("comments after callback", () => {
+  run();
+}, // first
+// second
+60000);
+
+test("comments before callback", // first
+// second
+() => {
+  run();
+});
+
+```

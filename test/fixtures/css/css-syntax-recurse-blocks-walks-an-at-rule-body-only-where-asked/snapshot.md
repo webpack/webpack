@@ -50,3 +50,9 @@ AtRule(media)[0,27] Whitespace[6,7] /Whitespace Ident[7,13] /Ident /AtRule
 ```
 @media screen{a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{a{color:red}}
+```

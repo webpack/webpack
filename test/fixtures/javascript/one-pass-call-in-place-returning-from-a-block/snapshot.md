@@ -57,3 +57,17 @@ var a=1;var c=function(){{return}return a++}();console.log(a,c);
 ```
 var a=1,c=void 0;console.log(a,c);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 1;
+var c = (function () {
+	{
+		return;
+	}
+	return a++;
+})();
+console.log(a, c);
+
+```

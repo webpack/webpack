@@ -76,3 +76,9 @@ x = a--;
 ```
 x=!a;x=~a;x=+a;x=-a;x=typeof a;x=void a;x=delete a.b;x=++a;x=a--;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = !a; x = ~a; x = +a; x = -a; x = typeof a; x = void a; x = delete a.b; x = ++a; x = a--;
+```

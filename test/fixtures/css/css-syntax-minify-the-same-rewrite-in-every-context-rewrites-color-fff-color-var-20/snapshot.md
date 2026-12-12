@@ -42,3 +42,9 @@ Stylesheet[0,43]
 ```
 @keyframes k{0%{color:var(--c)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{color:#fff;color:var(--c)}}
+```

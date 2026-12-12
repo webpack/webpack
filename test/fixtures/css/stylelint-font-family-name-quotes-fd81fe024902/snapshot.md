@@ -39,3 +39,9 @@ a {
 ```
 a{font:italic 892 16px/30px Arial,serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: italic 892 16px/30px Arial, serif; }
+```

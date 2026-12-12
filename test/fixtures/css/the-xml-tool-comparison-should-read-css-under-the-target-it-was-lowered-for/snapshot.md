@@ -31,3 +31,9 @@ Stylesheet[0,45]
 ```
 .a{-webkit-user-select:none;user-select:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{-webkit-user-select:none;user-select:none}
+```

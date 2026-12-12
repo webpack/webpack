@@ -34,3 +34,9 @@ undefined
 ```
 error[0,6]:import-outside-module
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export {}
+```

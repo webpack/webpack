@@ -48,3 +48,13 @@ Document[0,162]
   <rect style="font-size:20px" width="100" height="100"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+  <rect style="font-size:20px" width="100" height="100" />
+</svg>
+
+```

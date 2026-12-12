@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:Noto Serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Noto Serif"; }
+```

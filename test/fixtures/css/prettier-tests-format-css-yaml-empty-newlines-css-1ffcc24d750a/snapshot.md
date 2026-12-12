@@ -32,3 +32,20 @@ Stylesheet[0,36]
 ```
 --- --- a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+
+
+
+---
+
+
+
+a {
+    color: red;
+}
+
+```

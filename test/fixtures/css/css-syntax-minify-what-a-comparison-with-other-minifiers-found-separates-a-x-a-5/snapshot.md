@@ -31,3 +31,9 @@ a {
 ```
 a{x:a - .5}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:a - .5}
+```

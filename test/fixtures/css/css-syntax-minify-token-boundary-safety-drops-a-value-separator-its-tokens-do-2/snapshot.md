@@ -37,3 +37,9 @@ a{transform:translate(1px)scale(2)}
 ```
 a{-ms-transform:translate(1px) scale(2);transform:translate(1px) scale(2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:translate(1px) scale(2)}
+```

@@ -38,3 +38,9 @@ new C;
 ```
 let foo;class C extends(foo=C,class{}){}new C;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let foo; class C extends (foo = C, class {}) {} new C();
+```

@@ -21,3 +21,10 @@ Program[0,14] sourceType="module"
 ```
 (foo?.()).bar;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(foo?.()).bar
+
+```

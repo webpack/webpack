@@ -28,3 +28,14 @@ const { x } = {};
 ```
 const{x}={};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const {
+  /* One */
+  x
+  /* Two */,
+  /* Three */
+} /* Four */ = {};
+```

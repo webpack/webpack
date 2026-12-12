@@ -54,3 +54,12 @@ D;
 ```
 class C{m(){return C}}C;class D{n(){return D}}D;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { m() { return C; } }
+C;
+class D { n() { return D; } }
+D;
+```

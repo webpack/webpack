@@ -29,3 +29,9 @@ a {
 ```
 a{p:U 0-7f}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:U+0-7F}
+```

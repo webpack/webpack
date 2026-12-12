@@ -30,3 +30,11 @@ Program[0,12] sourceType="module"
 ```
 1+_1;1-_1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+1+_1;
+1-_1;
+
+```

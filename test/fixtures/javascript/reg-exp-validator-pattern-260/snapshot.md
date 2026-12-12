@@ -17,3 +17,9 @@ Program[0,11] sourceType="module"
 ```
 /a/dgimsyv;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/a/dgimsvy;
+```

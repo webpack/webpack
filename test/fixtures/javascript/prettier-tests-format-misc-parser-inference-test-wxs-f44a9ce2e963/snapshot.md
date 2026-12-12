@@ -34,3 +34,13 @@ module.exports.message = msg;
 ```
 var msg="hello world";module.exports.message=msg;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var msg =
+"hello world";
+
+module.exports.message = msg;
+
+```

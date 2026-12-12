@@ -31,3 +31,9 @@ Stylesheet[0,50]
 ```
 @unknown{@unknown-at-rule{font-size:14px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@unknown { @unknown-at-rule { font-size: 14px; } }
+```

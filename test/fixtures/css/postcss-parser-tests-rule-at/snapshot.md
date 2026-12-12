@@ -42,3 +42,16 @@ a {
 ```
 a{width:10px;margin:0@width;@mixin mobile{height:100px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+    width: 10px;
+    margin: 0 @width;
+    @mixin mobile {
+        height: 100px;
+    }
+}
+
+```

@@ -42,3 +42,9 @@ x=hasOwnProperty.call(a,b)+constructor.name(1);
 ```
 x=hasOwnProperty.call(a,b)+constructor.name(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=hasOwnProperty.call(a,b)+constructor.name(1)
+```

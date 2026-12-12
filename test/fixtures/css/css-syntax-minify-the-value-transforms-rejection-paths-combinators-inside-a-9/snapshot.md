@@ -41,3 +41,9 @@ Stylesheet[0,31]
 ```
 .x{&:where(.a>.b){color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.x{&:where(.a > .b){color:red}}
+```

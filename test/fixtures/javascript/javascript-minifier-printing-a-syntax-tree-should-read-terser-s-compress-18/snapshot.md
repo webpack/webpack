@@ -38,3 +38,9 @@ var env={};g(env.DEBUG);
 ```
 var env={};g(env.DEBUG);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var env={};g(env.DEBUG);
+```

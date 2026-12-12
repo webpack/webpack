@@ -34,3 +34,9 @@ pre {
 ```
 pre{font-family:your-font,YOUR-font,sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+pre { font-family: "your-font", "YOUR-font", sans-serif}
+```

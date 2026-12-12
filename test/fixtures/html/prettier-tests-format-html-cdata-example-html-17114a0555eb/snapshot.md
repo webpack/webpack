@@ -140,3 +140,20 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,15]:cdata-in-html-cont
 <div> <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br> </div>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<span><![CDATA[<sender>John Smith</sender>]]></span>
+<span><![CDATA[1]]> a <![CDATA[2]]></span>
+<span><![CDATA[1]]> <br> <![CDATA[2]]></span>
+
+<span><![CDATA[<sender>John Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith</sender>]]></span>
+<span><![CDATA[1]]> text  text  text  text  text  text  text  text  text  text  text  text  text  text  text  text <![CDATA[2]]></span>
+<span><![CDATA[1]]> <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br> <![CDATA[2]]></span>
+
+<div><![CDATA[<sender>John Smith Smith Smith Smith Smith Smith Smith Smith Smith Smith</sender>]]></div>
+<div><![CDATA[1]]> text  text  text  text  text  text  text  text  text  text  text  text  text  text  text  text <![CDATA[2]]></div>
+<div><![CDATA[1]]> <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br>  <br> <![CDATA[2]]></div>
+
+```

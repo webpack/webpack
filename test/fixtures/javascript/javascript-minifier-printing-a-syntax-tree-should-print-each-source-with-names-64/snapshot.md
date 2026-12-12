@@ -159,3 +159,9 @@ a.b`x`,a[b]`x`,(a+b)`x`,(a=b)`x`,(new A)`x`,a()`x`
 ```
 (a?b:c)`x`,(a,b)`x`,(-a)`x`,(()=>1)`x`;(function(){})`x`;({}.a)`x`;({}.a)`x`;a.b`x`,a[b]`x`,(a+b)`x`,(a=b)`x`,(new A)`x`,a()`x`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(a ? b : c)`x`; (a, b)`x`; (-a)`x`; (() => 1)`x`; (function () {})`x`; ({}).a`x`; ({}.a)`x`; a.b`x`; a[b]`x`; (a + b)`x`; (a = b)`x`; (new A())`x`; a()`x`;
+```

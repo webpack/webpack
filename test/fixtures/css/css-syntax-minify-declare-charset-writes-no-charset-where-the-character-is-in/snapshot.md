@@ -33,3 +33,9 @@ a{content:"\e900"}
 ```
 a{content:"\e900"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"\e900"}
+```

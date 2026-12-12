@@ -17,3 +17,11 @@ Root[0,28]
     indented
     still code
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+    indented
+    still code
+
+```

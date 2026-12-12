@@ -47,3 +47,9 @@ Object.defineProperty(Object.prototype,"y",{get:f});Object.prototype.y;
 ```
 Object.defineProperty(Object.prototype,"y",{get:f}),Object.prototype.y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.defineProperty(Object.prototype,"y",{get:f});Object.prototype.y
+```

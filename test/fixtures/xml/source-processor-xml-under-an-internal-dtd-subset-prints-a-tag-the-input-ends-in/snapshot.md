@@ -28,3 +28,9 @@ error[5,5]:eof-in-tag
 ```
 <a/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a><b
+```

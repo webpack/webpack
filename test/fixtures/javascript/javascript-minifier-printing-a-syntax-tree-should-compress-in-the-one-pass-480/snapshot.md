@@ -48,3 +48,9 @@ function w3(){const a=[1,2];f(a[0],a[1])}
 ```
 function w3(){let a=[1,/*c*/2];f(a[0],a[1])}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function w3(){const a=[1,/*c*/2];f(a[0],a[1])}
+```

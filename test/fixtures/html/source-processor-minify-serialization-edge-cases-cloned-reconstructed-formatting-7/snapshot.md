@@ -32,3 +32,9 @@ warning[0,21]:expected-doctype-but-got-start-tag warning[0,21]:unexpected-start-
 ```
 <img src=a&b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<image src="a&amp;b">
+```

@@ -42,3 +42,9 @@ export function f(){const r=new C;return r()}
 ```
 export function f(){return(new C)()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(){ const r = new C; return r() }
+```

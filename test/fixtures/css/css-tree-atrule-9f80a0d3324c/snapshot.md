@@ -42,3 +42,9 @@ Stylesheet[0,45]
 ```
 @test x,y x(1 + 2){p:v}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@test  x  ,  y  x(  1  +  2  )  {  p  :  v  }
+```

@@ -57,3 +57,20 @@ warning[0,92]:unknown-doctype
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+  "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+  <head>
+    <title>An HTML standard template</title>
+    <meta charset="utf-8" />
+  </head>
+  <body>
+    <p>… Your HTML content here …</p>
+  </body>
+</html>
+
+```

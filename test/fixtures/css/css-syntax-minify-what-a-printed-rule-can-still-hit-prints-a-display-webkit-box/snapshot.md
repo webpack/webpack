@@ -39,3 +39,9 @@ a{display:-webkit-box;display:-webkit-flex;display:flex}
 ```
 a{display:flex}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:-webkit-box;display:-webkit-flex;display:flex}
+```

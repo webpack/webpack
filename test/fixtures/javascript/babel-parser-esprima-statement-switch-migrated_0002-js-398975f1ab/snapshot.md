@@ -37,3 +37,10 @@ switch (answer) {
 ```
 switch(answer){case 42:hi();break;default:break}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (answer) { case 42: hi(); break; default: break }
+
+```

@@ -41,3 +41,9 @@ function f(){switch(a){case 1:return b}}
 ```
 function f(){if(a===1)return b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(a){case 1:return b}}
+```

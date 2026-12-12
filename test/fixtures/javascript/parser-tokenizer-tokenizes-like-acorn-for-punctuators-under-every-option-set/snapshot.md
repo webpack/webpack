@@ -64,3 +64,9 @@ a || b && c;
 ```
 a.b;a?.b;a?.5:1;a??b;a??=b;a||=b;a&&=b;a||b&&c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.b; a?.b; a?.5:1; a ?? b; a ??= b; a ||= b; a &&= b; a || b && c;
+```

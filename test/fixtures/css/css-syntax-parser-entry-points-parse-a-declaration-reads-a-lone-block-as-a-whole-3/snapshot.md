@@ -40,3 +40,9 @@ color:{a:b}{c:d}
 ```
 undefined
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+color: { a: b } { c: d }
+```

@@ -45,3 +45,9 @@ Program[0,36] sourceType="module"
 ```
 {let a=g();using b=a;h(b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ const a = g(); using b = a; h(b) }
+```

@@ -41,3 +41,19 @@ function a() {
 ```
 function a(){a();b();c();d()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(
+){
+a (
+);
+b (
+);                 c (
+); d(
+);
+
+}
+
+```

@@ -30,3 +30,11 @@ export default async function bar() {}
 ```
 export async function foo(){}export default async function bar(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export async function foo() {}
+export default async function bar() {}
+
+```

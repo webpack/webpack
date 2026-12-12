@@ -53,3 +53,21 @@ Document[0,229]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.n{display:none}.i{display:inline}</style><g id="a"><g class="i"/></g><g class="n" id="b"><g class="i"/></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .n{display:none}
+        .i{display:inline}
+    </style>
+    <g id="a">
+        <g class="i"/>
+    </g>
+    <g id="b" class="n">
+        <g class="i"/>
+    </g>
+</svg>
+
+```

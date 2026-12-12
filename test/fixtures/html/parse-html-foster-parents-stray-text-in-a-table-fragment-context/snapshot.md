@@ -43,3 +43,9 @@ Document[0,20]
 ```
 warning[19,20]:unexpected-character-implies-table-voodoo
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<tr><td>a</td></tr>x
+```

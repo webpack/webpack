@@ -23,3 +23,9 @@ Stylesheet[0,35]
 ```
 @media print , screen {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print /*comment*/, screen {}
+```

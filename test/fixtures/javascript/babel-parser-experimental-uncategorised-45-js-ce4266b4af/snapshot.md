@@ -28,3 +28,9 @@ class Foo {
 ```
 class Foo{static foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo { static foo; }
+```

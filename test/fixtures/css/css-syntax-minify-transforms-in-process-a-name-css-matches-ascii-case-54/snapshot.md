@@ -31,3 +31,9 @@ a {
 ```
 a{color:VAR(--x);display:grid}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:VAR(--x);display:GRID}
+```

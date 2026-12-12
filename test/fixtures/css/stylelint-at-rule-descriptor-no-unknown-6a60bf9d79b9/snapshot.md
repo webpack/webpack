@@ -39,3 +39,9 @@ a {
 ```
 a{@media (width>400px){color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media (width > 400px) { color: red; } }
+```

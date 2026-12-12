@@ -33,3 +33,13 @@ Document[0,127]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>path{marker-mid:url(symbols.svg#m)}</style><path d="M10 50h10 10"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<style>path{marker-mid:url(symbols.svg#m)}</style>
+	<path d="M10 50 h10 10"/>
+</svg>
+
+```

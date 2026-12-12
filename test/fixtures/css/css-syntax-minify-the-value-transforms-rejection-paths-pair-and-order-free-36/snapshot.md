@@ -30,3 +30,9 @@ a {
 ```
 a{place-content:center end}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{align-content:center;justify-content:end}
+```

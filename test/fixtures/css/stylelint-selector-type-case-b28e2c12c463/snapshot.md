@@ -28,3 +28,9 @@ myParentClass {
 ```
 myParentClass{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+myParentClass { color: pink; }
+```

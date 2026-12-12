@@ -37,3 +37,9 @@ a {
 ```
 a{color:lab(FROM red .5 a b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: lab(FROM red .5 a b) }
+```

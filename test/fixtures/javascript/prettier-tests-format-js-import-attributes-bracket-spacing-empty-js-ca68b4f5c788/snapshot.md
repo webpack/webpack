@@ -24,3 +24,9 @@ export * as bar from "bar.json";
 ```
 export*as bar from"bar.json";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * as bar from "bar.json" with { }
+```

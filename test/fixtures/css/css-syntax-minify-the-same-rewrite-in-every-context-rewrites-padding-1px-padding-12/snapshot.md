@@ -41,3 +41,9 @@ Stylesheet[0,65]
 ```
 @starting-style{.a{padding:env(safe-area-inset-top)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{padding:1px;padding:env(safe-area-inset-top)}}
+```

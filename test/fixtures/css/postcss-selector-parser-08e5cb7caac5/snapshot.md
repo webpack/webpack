@@ -28,3 +28,9 @@ Stylesheet[0,22]
 ```
 .\#\.\#\.\#{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.\#\.\#\.\#{color:red}
+```

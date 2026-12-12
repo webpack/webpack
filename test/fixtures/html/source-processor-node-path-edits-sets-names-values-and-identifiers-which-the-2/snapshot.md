@@ -27,3 +27,9 @@ Document[0,19]
 ```
 <!doctype html><p>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><p>x
+```

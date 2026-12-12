@@ -46,3 +46,10 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[58,58]:expected-closing-
 ```
 <ul><li>a<ul><li><style>a{color:red}</style></ul></ul>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<ul><li>a<ul>
+<li><style>  a { color : #ff0000 }  </style>
+```

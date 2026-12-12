@@ -36,3 +36,9 @@ Stylesheet[0,75]
 ```
 @document url-prefix(),x("}.x{color:red}"){.q{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@d\00006f\000063\000075ment url-prefix(),x("}.x{color:red}"){.q{color:red}}
+```

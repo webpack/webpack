@@ -56,3 +56,14 @@ Document[0,222]
   </text>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg width="480" height="360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <text x="50" y="50">
+    A <a xlink:href="#"><tspan>link around tspan</tspan></a> for testing
+  </text>
+</svg>
+
+```

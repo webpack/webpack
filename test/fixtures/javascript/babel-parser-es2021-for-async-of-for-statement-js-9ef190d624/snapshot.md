@@ -26,3 +26,10 @@ for (async of => {}; ;) ;
 ```
 for(async of=>{};;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (async of => {};;);
+
+```

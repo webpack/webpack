@@ -48,3 +48,9 @@ function f(){const x=2;function g(){return x}return g()}
 ```
 function f(){return 2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){const x=2;function g(){return x}return g()}
+```

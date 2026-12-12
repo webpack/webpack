@@ -42,3 +42,9 @@ a{-ms-flex-order:1;order:1;-ms-flex-align:center;align-items:center}
 ```
 a{order:1;align-items:center}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{order:1;align-items:center}
+```

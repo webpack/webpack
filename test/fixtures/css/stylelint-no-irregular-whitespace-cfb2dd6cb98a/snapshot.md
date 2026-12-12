@@ -22,3 +22,9 @@ Stylesheet[0,28]
 ```
 a[attr="test"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a/*foo bar*/[attr="test"] {}
+```

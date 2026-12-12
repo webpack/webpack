@@ -36,3 +36,9 @@ var x = { get i() {}, get i() {} };
 ```
 "use strict";var x={get i(){},get i(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict"; var x = { get i() {}, get i() {} }
+```

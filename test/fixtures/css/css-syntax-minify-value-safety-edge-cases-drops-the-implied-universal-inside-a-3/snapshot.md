@@ -32,3 +32,9 @@ a:has(*.g) {
 ```
 a:has(.g){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:has(*.g){b:c}
+```

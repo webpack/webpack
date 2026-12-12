@@ -46,3 +46,10 @@ function f(){try{let a=1}finally{foo()}}
 ```
 function f(){foo()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { try { let a = 1 } finally { foo() } }
+
+```

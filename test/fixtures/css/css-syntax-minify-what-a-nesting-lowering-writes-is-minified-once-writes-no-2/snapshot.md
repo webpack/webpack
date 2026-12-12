@@ -55,3 +55,9 @@ Stylesheet[0,32]
 ```
 .e,.e f:(1) [2]{g:h}.e .i{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.e,.e f:(1) [2]{g:h}.e .i{top:0}
+```

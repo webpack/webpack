@@ -32,3 +32,13 @@ export { encrypt };
 ```
 {var encrypt}export{encrypt};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  var encrypt
+}
+export { encrypt }
+
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{font-family:"1st Ave"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:"1st Ave"}
+```

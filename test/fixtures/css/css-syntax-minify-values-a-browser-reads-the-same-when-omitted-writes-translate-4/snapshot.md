@@ -28,3 +28,9 @@ a {
 ```
 a{translate:10%0%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{translate:10%0%}
+```

@@ -25,3 +25,9 @@ error[8,8]:eof-in-comment warning[8,8]:expected-doctype-but-got-eof
 ```
 <!-- eof-->
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- eof
+```

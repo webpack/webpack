@@ -39,3 +39,9 @@ a {
 ```
 a{@media print{b{top:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media print { b { top: 0; }}}
+```

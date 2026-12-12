@@ -35,3 +35,9 @@ Stylesheet[0,42]
 ```
 @supports selector(::BEFORE){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(::BEFORE){a{color:red}}
+```

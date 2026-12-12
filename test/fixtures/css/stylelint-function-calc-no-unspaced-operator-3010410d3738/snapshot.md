@@ -33,3 +33,9 @@ a {
 ```
 a{padding:10px calc({10px 5px})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: 10px calc({10px+5px}); }
+```

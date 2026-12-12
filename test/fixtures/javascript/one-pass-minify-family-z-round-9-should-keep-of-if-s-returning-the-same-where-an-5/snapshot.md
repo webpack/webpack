@@ -44,3 +44,9 @@ function f(a, other) {
 ```
 function f(a,other){if(a)return o.value;if(other)return o.value;return other}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,other){if(a)return o.value;if(other)return o.value;return other}
+```

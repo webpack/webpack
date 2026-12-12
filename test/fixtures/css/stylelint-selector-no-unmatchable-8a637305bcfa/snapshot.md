@@ -20,3 +20,9 @@ Stylesheet[0,25]
 ```
 label:enabled {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+label/* foo */:enabled {}
+```

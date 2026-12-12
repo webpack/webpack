@@ -54,3 +54,10 @@ a{b/**/\
 a b/**/\
 {color:red}c{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b\
+{color:red}}c{color:blue}
+```

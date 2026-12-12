@@ -43,3 +43,21 @@ Program[0,205] sourceType="module"
 ```
 [[[[1,2,3,"looooooooooooooooooooooooooooooooooooooooooooooooooong","looooooooooooooooooooooooooooooooooooooooooooooooooong"]]]];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[
+  [
+    [
+      [
+        1,
+        2,
+                3, "looooooooooooooooooooooooooooooooooooooooooooooooooong",
+        "looooooooooooooooooooooooooooooooooooooooooooooooooong",
+      ]
+    ]
+  ]
+]
+
+```

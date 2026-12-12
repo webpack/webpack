@@ -27,3 +27,9 @@ a {
 ```
 a{p:-moz-flex}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-moz-flex}
+```

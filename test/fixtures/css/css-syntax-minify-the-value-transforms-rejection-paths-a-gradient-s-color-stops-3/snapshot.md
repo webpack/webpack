@@ -32,3 +32,9 @@ a {
 ```
 a{background:conic-gradient(red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:conic-gradient(red,blue 360deg)}
+```

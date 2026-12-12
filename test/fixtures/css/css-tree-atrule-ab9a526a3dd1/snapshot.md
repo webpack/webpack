@@ -20,3 +20,9 @@ Stylesheet[0,12]
 ```
 @test x y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@test  x  y;
+```

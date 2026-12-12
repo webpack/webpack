@@ -35,3 +35,9 @@ a {
 ```
 a{transition:color 1s,opacity 2s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:1s ease color,2s opacity}
+```

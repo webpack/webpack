@@ -51,3 +51,9 @@ selector {
 ```
 selector{@container card (inline-size>30em){@container style(--responsive: true){color:green}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+selector { @container card (inline-size > 30em) { @container style(--responsive: true) { color: green; } } }
+```

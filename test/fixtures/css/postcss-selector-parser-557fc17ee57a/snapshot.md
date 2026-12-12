@@ -37,3 +37,9 @@ warning[13,14]:unexpected-right-curly-bracket
 ```
 .#{$classname}{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.#{$classname}{color:red}
+```

@@ -49,3 +49,9 @@ try{new RegExp("a",5)}catch(e){console.log(e.name)}
 ```
 try{RegExp("a",5)}catch(e){console.log(e.name)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try{new RegExp('a', 5)}catch(e){console.log(e.name)}
+```

@@ -33,3 +33,9 @@ warning[19,20]:invalid-first-character-of-tag-name warning[43,44]:invalid-first-
 ```
 <!doctype html><p><%= a %> &lt;%= b %&gt; &lt;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><p><%= a %> &lt;%= b %&gt; <</p>
+```

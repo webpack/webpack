@@ -34,3 +34,9 @@ a {
 ```
 a{font-family:Lucida Grande,Arial,sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { FONT-FAMILY: "Lucida Grande", "Arial", sans-serif; }
+```

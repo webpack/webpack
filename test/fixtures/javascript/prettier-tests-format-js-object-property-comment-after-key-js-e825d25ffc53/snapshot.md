@@ -38,3 +38,16 @@ let b = { a: () => 1 };
 ```
 let a={a:()=>1};let b={a:()=>1};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a = {
+   a /* comment */: () => 1
+};
+
+let b = {
+   "a" /* comment */: () => 1
+};
+
+```

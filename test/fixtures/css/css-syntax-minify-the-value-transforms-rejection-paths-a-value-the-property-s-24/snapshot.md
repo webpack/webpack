@@ -27,3 +27,9 @@ a {
 ```
 a{flood-opacity:initial}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flood-opacity:initial}
+```

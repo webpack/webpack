@@ -35,3 +35,9 @@ a {
 ```
 a{offset-path:xywh(20px 30%150%200%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { offset-path: xywh(20px 30% 150% 200%); }
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{border:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: 1px; }
+```

@@ -29,3 +29,9 @@ Stylesheet[0,37]
   [name="message"] {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"] { [name="message"] {} }
+```

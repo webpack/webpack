@@ -37,3 +37,9 @@ function f(){g();{}}
 ```
 function f(){g();{/*! keep */}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){g();{/*! keep */}}
+```

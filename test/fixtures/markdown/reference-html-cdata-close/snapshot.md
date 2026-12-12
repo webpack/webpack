@@ -20,3 +20,11 @@ Root[0,19]
 
 text
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<![CDATA[x]]>
+text
+
+```

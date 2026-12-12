@@ -27,3 +27,9 @@ Stylesheet[0,32]
 ```
 div :nth-child(2 of .widget) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div :nth-child(2 of .widget) { }
+```

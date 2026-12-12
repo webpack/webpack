@@ -28,3 +28,12 @@ a {
 ```
 a{--custom-prop:value}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { /* comment*/
+
+ --custom-prop: value;
+}
+```

@@ -51,3 +51,9 @@ function f(e) {
 ```
 function f(e){function h(e){return e.a&&e.b}if(c&&h(e))g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(e){function h(e){return e.a&&e.b}if(c&&h(e))g()}
+```

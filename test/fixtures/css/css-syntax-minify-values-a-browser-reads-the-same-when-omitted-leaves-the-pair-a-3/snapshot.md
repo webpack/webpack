@@ -36,3 +36,9 @@ a{--webpack-light:2}
 ```
 a{--webpack-light:1;--webpack-light:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--webpack-light:1;--webpack-light:2}
+```

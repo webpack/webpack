@@ -30,3 +30,9 @@ Stylesheet[0,41]
 ```
 @import url(a.css) screen and/**/(hover);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(a.css) screen and/**/(hover);
+```

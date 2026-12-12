@@ -30,3 +30,9 @@ a {
 ```
 a{clip-path:rect(round 0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:rect(round 0)}
+```

@@ -71,3 +71,9 @@ let count=0;function invoke(){count+=1}function id(v){return v}id(invoke)();id(i
 ```
 let count=0;function invoke(){count+=1}function id(n){return n}id(invoke)(),id(invoke).call(),console.log(count);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let count=0;function invoke(){count+=1}function id(v){return v}(/* @__PURE__ */ id(invoke))();(/* @__PURE__ */ id(invoke)).call();console.log(count)
+```

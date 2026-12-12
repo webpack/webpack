@@ -29,3 +29,9 @@ a {
 ```
 a{background-image:url(https://example.com:3000)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: url('https://example.com:3000'); }
+```

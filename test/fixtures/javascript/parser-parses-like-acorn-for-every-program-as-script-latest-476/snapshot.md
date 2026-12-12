@@ -35,3 +35,9 @@ switch (a) {
 ```
 switch(a){case 1:{using x=y}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case 1: { using x = y; } }
+```

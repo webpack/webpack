@@ -41,3 +41,9 @@ Program[0,24] sourceType="module"
 ```
 (class{static{b}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{static{let a=b}})
+```

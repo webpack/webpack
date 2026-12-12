@@ -62,3 +62,23 @@ Document[0,286]
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sample styled page</title>
+    <style>a { color: red; }</style>
+    <style>
+      body { background: navy; color: yellow; }
+    </style>
+  </head>
+  <body>
+    <h1>Sample styled page</h1>
+    <p>This page is just a demo.</p>
+  </body>
+</html>
+
+```

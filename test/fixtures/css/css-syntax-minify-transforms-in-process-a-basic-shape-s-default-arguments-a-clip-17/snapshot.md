@@ -40,3 +40,9 @@ a {
 ```
 a{clip-path:xywh(0 0 1px 2px round 3px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:xywh(0 0 1px 2px round 3px 3px)}
+```

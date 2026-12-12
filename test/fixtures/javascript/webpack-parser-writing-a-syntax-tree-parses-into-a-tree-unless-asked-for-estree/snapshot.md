@@ -30,3 +30,9 @@ a(1);
 ```
 import a from"b";a(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from 'b'; a(1);
+```

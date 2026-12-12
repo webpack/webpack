@@ -27,3 +27,10 @@ for (var f of filters) {}
 ```
 for(var f of filters){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var f of filters) {}
+
+```

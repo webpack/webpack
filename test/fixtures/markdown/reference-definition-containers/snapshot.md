@@ -23,3 +23,9 @@ Root[0,28]
 > [a
 > b]: /u
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"> [a b]\r\n>\r\n> [a\r\n> b]: /u\r\n"
+```

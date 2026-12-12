@@ -31,3 +31,9 @@ a {
 ```
 a{p:atan2(1px,2px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:atan2(1px, 2px)}
+```

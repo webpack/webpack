@@ -35,3 +35,9 @@ a {
 ```
 a{transform:scale(.5)translate(-100%,-100%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: scale(0.5) translate(-100%, -100%); }
+```

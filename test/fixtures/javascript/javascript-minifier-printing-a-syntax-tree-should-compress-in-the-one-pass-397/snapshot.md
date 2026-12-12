@@ -45,3 +45,9 @@ function f(){{var y=g()}h(y)}
 ```
 function f(){h(g())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){{var y=g()}h(y)}
+```

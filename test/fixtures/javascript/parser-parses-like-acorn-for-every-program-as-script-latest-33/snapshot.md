@@ -50,3 +50,9 @@ async a => a;
 ```
 (a,b)=>a+b;a=>a;async a=>await a;async a=>a;()=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(a, b) => a + b; a => { return a }; async (a) => await a; async a => a; () => {};
+```

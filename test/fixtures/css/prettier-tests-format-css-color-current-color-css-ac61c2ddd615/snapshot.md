@@ -40,3 +40,13 @@ Stylesheet[0,83]
 ```
 .foo{border:1px dashed}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+    border: 1px dashed currentColor;
+    border: 1px dashed currentcolor;
+}
+
+```

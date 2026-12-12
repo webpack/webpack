@@ -39,3 +39,12 @@ export { default as "quux" } from "module-b";
 ```
 import{"foo"as bar,"default"as qux}from"module-a";export*as"foo"from"module-b";export{default as"quux"}from"module-b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { "foo" as bar, "default" as qux } from "module-a";
+export * as "foo" from "module-b";
+export { default as "quux" } from "module-b";
+
+```

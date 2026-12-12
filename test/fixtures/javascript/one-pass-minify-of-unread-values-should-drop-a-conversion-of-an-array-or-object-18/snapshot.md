@@ -39,3 +39,9 @@ Array.prototype.toString=f;+[];
 ```
 Array.prototype.toString=f,+[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype.toString=f;+[]
+```

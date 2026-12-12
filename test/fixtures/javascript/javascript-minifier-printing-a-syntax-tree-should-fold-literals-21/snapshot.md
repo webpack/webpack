@@ -93,3 +93,10 @@ x = "a" + b + "c" + d;
 ```
 ""+b+d,a+""+c,""+b+d,f()+""+g(),a+b+""+d,""+(b+"c")+d,x="a"+b+"c"+d;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a"+b+"c"+d;a+"b"+c+"d";"a"+b+"c"+d+"e";f()+"a"+g();(a+b)+"c"+d;"a"+(b+"c")+d;x="a"+b+"c"+d
+
+```

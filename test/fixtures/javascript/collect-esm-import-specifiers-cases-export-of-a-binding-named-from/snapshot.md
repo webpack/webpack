@@ -29,3 +29,9 @@ import "./a";
 ```
 export let from=1;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export let from = 1; import "./a";
+```

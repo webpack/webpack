@@ -35,3 +35,9 @@ for (var i = 0; i < 10; i++) {
 ```
 for(var i=0;i<10;i++){continue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var i = 0; i < 10; i++) { continue; }
+```

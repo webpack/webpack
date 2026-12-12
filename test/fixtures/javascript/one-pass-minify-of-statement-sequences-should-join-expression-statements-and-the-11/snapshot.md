@@ -54,3 +54,9 @@ f(()=>{q&&y(),a();return b});
 ```
 f(()=>{q&&y(),a();return b});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(()=>{if(q)y();a();return b})
+```

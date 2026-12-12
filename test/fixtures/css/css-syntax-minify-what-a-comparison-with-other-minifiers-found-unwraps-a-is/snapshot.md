@@ -32,3 +32,9 @@ Stylesheet[0,19]
 ```
 .a:is(:before){x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is(:before){x:1}
+```

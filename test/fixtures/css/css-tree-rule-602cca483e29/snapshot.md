@@ -29,3 +29,9 @@ s0,s1 {
 ```
 s0,s1{p:v}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+s0,s1{p:v}
+```

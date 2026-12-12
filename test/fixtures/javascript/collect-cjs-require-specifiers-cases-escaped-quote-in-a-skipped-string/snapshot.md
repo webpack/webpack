@@ -30,3 +30,9 @@ require("./a");
 ```
 const s="a\"require('./nope')";require("./a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = "a\"require('./nope')"; require("./a");
+```

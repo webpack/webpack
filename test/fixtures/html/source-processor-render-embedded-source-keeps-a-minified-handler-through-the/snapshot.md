@@ -59,3 +59,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[29,33]:adoption-agency-1
 ```
 javascript/event-handler:"f( 1 )"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>1<b>2<i onclick="f( 1 )">3</b>4</i>5</p>
+```

@@ -39,3 +39,9 @@ window.Object=f;x=Object();
 ```
 window.Object=f,x=Object();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+window.Object=f;x=Object()
+```

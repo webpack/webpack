@@ -207,3 +207,47 @@ var greeting="PASS";function read(){return greeting}console.log(read(),"FAIL");v
 ```
 console.log("PASS","FAIL"),console.log(7,7,7,7,0);function n(){return t}function e(){return n()+"inner"}console.log(e());var t="set";console.log(e());var r=1;function o(){return r}console.log(o(),2),r=3,console.log(o());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// A call of a function returning a name read as a constant prints that constant.
+var greeting = "PASS";
+function read() {
+	return greeting;
+}
+(function () {
+	var greeting = "FAIL";
+	console.log(read(), greeting);
+})();
+var count = 7;
+function many() {
+	return count;
+}
+(function () {
+	var count = 0;
+	console.log(many(), many(), many(), many(), count);
+})();
+// Read before its `var` is set, the name stays.
+function early() {
+	return late;
+}
+function caller() {
+	var late = "inner";
+	return early() + late;
+}
+console.log(caller());
+var late = "set";
+console.log(caller());
+var written = 1;
+function changing() {
+	return written;
+}
+(function () {
+	var written = 2;
+	console.log(changing(), written);
+})();
+written = 3;
+console.log(changing());
+
+```

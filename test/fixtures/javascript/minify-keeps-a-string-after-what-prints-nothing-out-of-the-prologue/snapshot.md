@@ -116,3 +116,14 @@ function dropsVar(){var unused=1;"use strict";return this===undefined}function d
 ```
 function dropsVar(){;"use strict";return this===void 0}function dropsFunction(){;"use strict";return this===void 0}function dropsTryFinally(){;"use strict";return this===void 0}function dropsTryCatch(){;"use strict";return this===void 0}console.log(dropsVar(),dropsFunction(),dropsTryFinally(),dropsTryCatch());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function dropsVar() { var unused = 1; "use strict"; return this === undefined; }
+function dropsFunction() { function unused() {} "use strict"; return this === undefined; }
+function dropsTryFinally() { try { var unused; } finally { } "use strict"; return this === undefined; }
+function dropsTryCatch() { try { } catch (error) { } "use strict"; return this === undefined; }
+console.log(dropsVar(), dropsFunction(), dropsTryFinally(), dropsTryCatch());
+
+```

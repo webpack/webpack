@@ -23,3 +23,9 @@ Stylesheet[0,20]
 ```
 @media (foo:3/1.6) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (foo:3/1.6){}
+```

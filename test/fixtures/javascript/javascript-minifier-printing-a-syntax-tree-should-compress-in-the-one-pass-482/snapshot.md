@@ -38,3 +38,9 @@ for(;;){if(b)continue;y()}
 ```
 for(;;){if(b)/*c*/continue;y()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;){if(b)/*c*/continue;y()}
+```

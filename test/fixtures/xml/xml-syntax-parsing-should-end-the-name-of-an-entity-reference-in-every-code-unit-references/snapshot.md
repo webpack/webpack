@@ -39,3 +39,12 @@ length 337645, sha256 c63f242a23b3a5f8
 …
 nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n￣m;&n￤m;&n￥m;&n￦m;&n￧m;&n￨m;&n￩m;&n￪m;&n￫m;&n￬m;&n￭m;&n￮m;&n￯m;&n￰m;&n￱m;&n￲m;&n￳m;&n￴m;&n￵m;&n￶m;&n￷m;&n￸m;&n￹m;&n￺m;&n￻m;&n￼m;&n�m;&n￾m;&n￿m;]]></m;&n>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 338064, sha256 e66e4475da2d4e7d
+"&n\u0000m;&n\u0001m;&n\u0002m;&n\u0003m;&n\u0004m;&n\u0005m;&n\u0006m;&n\u0007m;&n\bm;&n\tm;&n\nm;&n\u000bm;&n\fm;&n\rm;&n\u000em;&n\u000fm;&n\u0010m;&n\u0011m;&n\u0012m;&n\u0013m;&n\u0014m;&n\u0015m
+…
+n￘m;&n￙m;&nￚm;&nￛm;&nￜm;&n￝m;&n￞m;&n￟m;&n￠m;&n￡m;&n￢m;&n￣m;&n￤m;&n￥m;&n￦m;&n￧m;&n￨m;&n￩m;&n￪m;&n￫m;&n￬m;&n￭m;&n￮m;&n￯m;&n￰m;&n￱m;&n￲m;&n￳m;&n￴m;&n￵m;&n￶m;&n￷m;&n￸m;&n￹m;&n￺m;&n￻m;&n￼m;&n�m;&n￾m;&n￿m;"
+```

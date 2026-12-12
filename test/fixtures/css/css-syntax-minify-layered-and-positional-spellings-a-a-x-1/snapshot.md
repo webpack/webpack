@@ -31,3 +31,9 @@ Stylesheet[0,14]
 ```
 .a\[,.a\{{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a\{,.a\[{x:1}
+```

@@ -40,3 +40,15 @@ class Foo {
 ```
 class Foo{#a=1;test(){#a in{}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  #\u{61} = 1;
+  test() {
+    #\u{61} in {};
+  }
+}
+
+```

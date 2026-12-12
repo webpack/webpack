@@ -28,3 +28,9 @@ a {
 ```
 a{font:status-bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: status-bar; }
+```

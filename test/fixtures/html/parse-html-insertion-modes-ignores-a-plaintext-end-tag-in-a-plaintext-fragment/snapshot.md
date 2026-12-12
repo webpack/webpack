@@ -26,3 +26,9 @@ Document[0,12]
   childNodes: Element[0,0] name="html"
     childNodes: Text[0,12] value="</plaintext>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</plaintext>
+```

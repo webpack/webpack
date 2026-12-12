@@ -35,3 +35,9 @@ a:NTH-CHILD(2n+1)[href="x"] {
 ```
 a:nth-child(odd)[href=x]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:NTH-CHILD(2n+1)[href="x"]{color:red}
+```

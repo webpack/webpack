@@ -36,3 +36,9 @@ Stylesheet[0,31]
 ```
 .a{x:1}.b{y:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{x:1}@starting-style{}.b{y:2}
+```

@@ -38,3 +38,9 @@ a {
 ```
 a{b{c:d}e{f:g}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b{c:d}e{f:g}}
+```

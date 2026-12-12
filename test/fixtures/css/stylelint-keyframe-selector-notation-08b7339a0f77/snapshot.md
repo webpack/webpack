@@ -33,3 +33,9 @@ Stylesheet[0,28]
 ```
 @keyframes foo{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo { 0%, 0% {} }
+```

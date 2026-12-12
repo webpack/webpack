@@ -42,3 +42,12 @@ y();
  multi
 */z();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a */ x(); // b
+y(); /*
+ multi
+*/ z()
+```

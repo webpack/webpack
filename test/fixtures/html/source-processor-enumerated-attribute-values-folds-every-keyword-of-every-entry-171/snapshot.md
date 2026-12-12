@@ -32,3 +32,9 @@ warning[0,20]:expected-doctype-but-got-start-tag warning[20,20]:expected-closing
 ```
 <form method=post></form>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form method="post">
+```

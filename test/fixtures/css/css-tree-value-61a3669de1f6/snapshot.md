@@ -30,3 +30,9 @@ a {
 ```
 a{p:var(--name,value)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:var(--name,value)}
+```

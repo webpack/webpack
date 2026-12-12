@@ -27,3 +27,9 @@ Stylesheet[0,22]
   .bar:hover {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { .bar:hover {} }
+```

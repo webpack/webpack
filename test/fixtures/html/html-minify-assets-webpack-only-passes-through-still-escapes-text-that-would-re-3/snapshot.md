@@ -36,3 +36,9 @@ ac<table><tr><td>b</td></tr></table>
 ```
 ac<table><tr><td>b</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table>a<tr><td>b</td></tr>c</table>
+```

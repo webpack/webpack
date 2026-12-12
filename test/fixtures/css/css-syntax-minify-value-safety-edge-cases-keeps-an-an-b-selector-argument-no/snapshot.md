@@ -31,3 +31,9 @@ a:nth-last-child(-n+3) {
 ```
 a:nth-last-child(-n+3){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-last-child(-n+3){b:c}
+```

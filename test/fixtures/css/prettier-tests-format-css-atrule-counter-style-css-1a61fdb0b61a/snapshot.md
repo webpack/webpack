@@ -104,3 +104,78 @@ Stylesheet[0,534]
 ```
 @counter-style identifier{system:cyclic;symbols:"\1F44D";suffix:" "}@counter-style identifier{system:cyclic;symbols:"\1F44D";suffix:" "}@counter-style identifier{system:cyclic;symbols:"\1F44D";suffix:" "}@counter-style identifier{system:cyclic;symbols:"\1F44D";suffix:" "}@counter-style identifier{system:cyclic;symbols:"\1F44D";suffix:" "}@counter-style identifier{system:cyclic;symbols:"\1F44D";suffix:" "}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@counter-style identifier {
+    system: cyclic;
+    symbols: "\1F44D";
+    suffix: " ";
+}
+@counter-style identifier {
+system: cyclic;
+symbols: "\1F44D";
+suffix: " ";
+}
+@counter-style identifier{
+    system: cyclic;
+    symbols: "\1F44D";
+    suffix: " ";
+}
+@counter-style  identifier  {
+    system: cyclic;
+    symbols: "\1F44D";
+    suffix: " ";
+}
+@counter-style
+identifier
+{
+system
+:
+cyclic
+;
+symbols
+:
+"\1F44D"
+;
+suffix
+:
+" "
+;
+}
+
+@counter-style
+
+identifier
+
+{
+
+system
+
+:
+
+cyclic
+
+;
+
+symbols
+
+
+:
+
+"\1F44D"
+
+;
+
+suffix
+
+:
+
+" "
+
+;
+
+}
+
+```

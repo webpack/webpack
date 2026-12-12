@@ -39,3 +39,15 @@ a: ;
 ```
 a:;b;a:;a:;a:;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:;
+b
+
+a: /* comment */;
+a: ;/* comment */
+a /* comment */:;
+
+```

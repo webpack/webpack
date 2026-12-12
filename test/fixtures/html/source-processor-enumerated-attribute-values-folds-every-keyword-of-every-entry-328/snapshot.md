@@ -32,3 +32,9 @@ warning[0,31]:expected-doctype-but-got-start-tag warning[31,31]:expected-closing
 ```
 <video crossorigin=anonymous></video>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<video crossorigin="ANONYMOUS">
+```

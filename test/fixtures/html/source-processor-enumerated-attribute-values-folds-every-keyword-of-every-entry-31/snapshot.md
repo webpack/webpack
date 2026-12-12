@@ -32,3 +32,9 @@ warning[0,23]:expected-doctype-but-got-start-tag warning[23,23]:expected-closing
 ```
 <div draggable=false></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div draggable="false">
+```

@@ -37,3 +37,9 @@ warning[33,38]:unexpected-cell-end-tag warning[50,55]:unexpected-end-tag warning
 ```
 <!doctype html><table><tr><td><b></b><td></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><table><tr><td><b></td><td></table></td></caption>
+```

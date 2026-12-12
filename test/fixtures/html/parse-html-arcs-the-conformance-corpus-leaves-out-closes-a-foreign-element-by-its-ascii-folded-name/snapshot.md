@@ -30,3 +30,9 @@ warning[42,51]:unexpected-end-tag warning[42,51]:unexpected-end-tag warning[67,7
 ```
 <!doctype html><body><unit-é><svg><unit-É></unit-É></svg></unit-é><title>x</title></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><body><unit-é><svg><unit-É></unit-é><title>x</title></svg></unit-é>
+```

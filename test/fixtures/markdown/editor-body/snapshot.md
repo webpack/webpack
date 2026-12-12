@@ -17,3 +17,10 @@ Root[0,5]
 ```
 body
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+body
+
+```

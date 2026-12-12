@@ -36,3 +36,9 @@ a:dir(rtl){color:red}
 ```
 a[dir=rtl]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:/**/dir(rtl){color:red}
+```

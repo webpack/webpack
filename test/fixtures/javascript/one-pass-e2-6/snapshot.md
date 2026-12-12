@@ -61,3 +61,15 @@ export const mode="staging";const resolve=()=>mode==="production"?"prod":"other"
 ```
 export const mode=`staging`;export const resolved=`other`;export function late(){return mode+`!`}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const mode = "staging";
+const resolve = () => (mode === "production" ? "prod" : "other");
+export const resolved = resolve();
+export function late() {
+	return mode + "!";
+}
+
+```

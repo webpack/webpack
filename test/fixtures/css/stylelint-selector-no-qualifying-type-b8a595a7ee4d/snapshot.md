@@ -26,3 +26,9 @@ Stylesheet[0,29]
 ```
 div:hover a[href='place'] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div:hover a[href='place'] { }
+```

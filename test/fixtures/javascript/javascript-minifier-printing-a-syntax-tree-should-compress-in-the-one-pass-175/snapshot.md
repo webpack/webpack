@@ -43,3 +43,9 @@ function f(a){var b=class{};return b.name}
 ```
 function f(a){return class{}.name}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var b=class{};return b.name}
+```

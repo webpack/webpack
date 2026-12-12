@@ -41,3 +41,9 @@ new B(1);
 ```
 a?b:c;new A;new B(1);[1,,2];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b : c; new A; new B(1); [1, , 2];
+```

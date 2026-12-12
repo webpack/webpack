@@ -25,3 +25,16 @@ Root[0,110]
 
 `   three   spaces   everywhere   `
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`   three   spaces   everywhere   `
+
+`   three   spaces
+  everywhere   `
+
+`   three   spaces 
+ everywhere   `
+
+```

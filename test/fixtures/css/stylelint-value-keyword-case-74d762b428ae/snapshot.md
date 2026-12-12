@@ -33,3 +33,9 @@ a {
 ```
 a{content:"["counter(cOuNtEr-NaMe)"]"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: '[' counter(cOuNtEr-NaMe) ']'; }
+```

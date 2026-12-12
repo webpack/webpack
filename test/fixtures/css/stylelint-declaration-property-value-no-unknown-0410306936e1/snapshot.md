@@ -30,3 +30,9 @@ a {
 ```
 a{padding:10px --bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: 10px --bar; }
+```

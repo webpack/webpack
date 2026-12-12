@@ -38,3 +38,9 @@ a{color:red}
 ```
 a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:\72 gb(255,0,0)}
+```

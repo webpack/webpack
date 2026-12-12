@@ -28,3 +28,9 @@ a {
 ```
 a{-webkit-perspective:calc(5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-perspective:calc(5)}
+```

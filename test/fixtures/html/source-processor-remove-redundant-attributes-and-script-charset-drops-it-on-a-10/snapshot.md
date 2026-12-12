@@ -50,3 +50,9 @@ warning[63,64]:invalid-first-character-of-tag-name
 ```
 <!doctype html><head><?x <meta charset=gbk></head>?><p a=1>x</p> a < b <meta charset=utf-8><title>t</title><script src=a.js></script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><?x <meta charset=gbk>?><p a="1">x</p> a < b <meta charset="utf-8"><title>t</title><script charset="utf-8" src="a.js"></script>
+```

@@ -29,3 +29,9 @@ a {
 ```
 a{display:bar(--camelCase)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: bar(--camelCase); }
+```

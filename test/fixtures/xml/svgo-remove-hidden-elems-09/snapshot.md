@@ -33,3 +33,14 @@ Document[0,85]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><polyline/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g>
+        <polyline/>
+    </g>
+</svg>
+
+```

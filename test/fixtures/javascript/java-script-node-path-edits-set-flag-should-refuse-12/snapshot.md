@@ -27,3 +27,9 @@ Program[0,14] sourceType="module"
 ```
 ({get a(){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({get a(){}});
+```

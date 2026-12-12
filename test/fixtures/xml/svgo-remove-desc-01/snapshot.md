@@ -32,3 +32,13 @@ Document[0,95]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><desc>Created with Sketch.</desc></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <desc>Created with Sketch.</desc>
+    <g/>
+</svg>
+
+```

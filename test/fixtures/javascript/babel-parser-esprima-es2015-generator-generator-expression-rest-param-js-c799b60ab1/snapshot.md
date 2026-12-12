@@ -26,3 +26,10 @@ Program[0,21] sourceType="module"
 ```
 (function*(...x){});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function*(...x) {})
+
+```

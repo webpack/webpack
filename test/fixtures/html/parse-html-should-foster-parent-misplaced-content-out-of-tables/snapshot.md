@@ -37,3 +37,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,12]:unexpected-start-t
 ```
 <div>Misplaced</div><table><tr><td>OK</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><div>Misplaced</div><tr><td>OK</td></tr></table>
+```

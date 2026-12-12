@@ -198,3 +198,9 @@ function f(H){var x;x=g();switch(x){}x=g();x?1:2;x=g();h(...x);x=g();delete x.y;
 ```
 function f(x){var e=g();return e=g(),h(...e=g()),e=g(),delete e.y,e=g(),e=g(),e=g(),k,e=g(),new x(e=g()),new x(...e=g()),new U(e=g()),[...e=g()],`${e=g()}`,-(e=g()),e}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(H){ var x; x = g(); switch (x) {} x = g(); x ? 1 : 2; x = g(); h(...x); x = g(); delete x.y; x = g(); (x, 1); x = g(); ({ k: x }); x = g(); ({ [k]: x }); x = g(); ({ x }); x = g(); new H(x); x = g(); new H(...x); x = g(); new U(x); x = g(); [...x]; x = g(); `${x}`; x = g(); -x; return x }
+```

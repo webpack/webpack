@@ -33,3 +33,9 @@ f(a, async (x, y) => await ([x, y]), b);
 ```
 f(a,async(x,y)=>await([x,y]),b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(a, async(x, y) => await [x, y], b)
+```

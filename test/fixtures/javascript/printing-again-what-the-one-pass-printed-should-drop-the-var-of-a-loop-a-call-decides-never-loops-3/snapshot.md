@@ -45,3 +45,12 @@ b();
 ```
 a();for(var i=0,j=0;0;j++)x(i,j);b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a();
+for (var i = 0, j = 0; 0; j++) x(i, j);
+b();
+
+```

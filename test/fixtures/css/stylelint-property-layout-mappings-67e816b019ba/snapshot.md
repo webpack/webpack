@@ -28,3 +28,9 @@ a {
 ```
 a{transition-property:INLINE-SIZE}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { TRANSITION-PROPERTY: INLINE-SIZE; }
+```

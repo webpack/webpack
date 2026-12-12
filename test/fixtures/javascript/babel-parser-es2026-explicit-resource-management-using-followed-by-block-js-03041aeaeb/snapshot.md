@@ -29,3 +29,10 @@ using;
 ```
 using;{foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+using
+{ foo }
+```

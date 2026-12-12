@@ -28,3 +28,9 @@ a {
 ```
 a{background:paint(white)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:paint(white)}
+```

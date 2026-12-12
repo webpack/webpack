@@ -45,3 +45,15 @@ var arrow =
 ```
 var arrow=()=>{let i=0;var j=20;console.log(i)};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				var arrow = () => {
+					let i = 0;
+					var j = 20;
+					console.log(i);
+				}
+			
+```

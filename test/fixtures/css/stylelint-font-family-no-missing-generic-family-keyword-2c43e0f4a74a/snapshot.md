@@ -28,3 +28,9 @@ b {
 ```
 b{font-family:unset}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b { font-family: unset; }
+```

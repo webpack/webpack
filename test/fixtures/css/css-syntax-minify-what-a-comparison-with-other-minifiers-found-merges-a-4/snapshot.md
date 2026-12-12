@@ -29,3 +29,9 @@ a {
 ```
 a{container:a/size}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{container:a/size}
+```

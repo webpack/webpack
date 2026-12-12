@@ -46,3 +46,9 @@ export const f=l=>{var m=42+l;return m};
 ```
 export const f=r=>42+r;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const f = l => { var m = 42 + l; return m; };
+```

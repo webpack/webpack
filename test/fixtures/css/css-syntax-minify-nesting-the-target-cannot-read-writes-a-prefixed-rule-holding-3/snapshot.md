@@ -46,3 +46,9 @@ a{&:fullscreen{& .c{left:0}}}
 ```
 a:-webkit-full-screen .c{left:0}a:fullscreen .c{left:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{&:fullscreen{& .c{left:0}}}
+```

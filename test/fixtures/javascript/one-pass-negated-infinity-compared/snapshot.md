@@ -82,3 +82,16 @@ function isNegativeZero(n){return n===0&&1/n==-1/0}function shadowed(Infinity,x)
 ```
 function isNegativeZero(n){return n===0&&1/n==-1/0}function shadowed(n,e){return 1/e===-n}console.log(isNegativeZero(-0),isNegativeZero(0),shadowed(5,.2));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function isNegativeZero(n) {
+	return n === 0 && 1 / n === -Infinity;
+}
+function shadowed(Infinity, x) {
+	return 1 / x === -Infinity;
+}
+console.log(isNegativeZero(-0), isNegativeZero(0), shadowed(5, 0.2));
+
+```

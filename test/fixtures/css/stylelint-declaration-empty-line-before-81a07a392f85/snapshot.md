@@ -31,3 +31,11 @@ a {
 ```
 a{--foo:pink;bottom:5px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+  --foo: pink;
+  bottom: 5px;}
+```

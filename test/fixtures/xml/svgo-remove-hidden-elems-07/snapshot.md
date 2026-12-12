@@ -38,3 +38,15 @@ Document[0,120]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><image width="0"/><image height="0"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g>
+        <image width="0"/>
+        <image height="0"/>
+    </g>
+</svg>
+
+```

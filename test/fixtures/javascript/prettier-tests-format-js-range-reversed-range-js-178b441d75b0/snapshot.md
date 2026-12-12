@@ -35,3 +35,11 @@ baz = 1;
 ```
 foo=1;bar=1;baz=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo = 1.0000;bar = 1.0000;baz=1.0000;
+// The range will be 26~13, should not format anything
+
+```

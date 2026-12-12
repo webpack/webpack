@@ -28,3 +28,9 @@ a {
 ```
 a{top:100.01px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: 100.010px; }
+```

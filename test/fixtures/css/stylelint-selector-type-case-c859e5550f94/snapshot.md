@@ -28,3 +28,9 @@ myFoo {
 ```
 myFoo{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+myFoo { color: pink; }
+```

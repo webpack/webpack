@@ -28,3 +28,9 @@ a {
 ```
 a{display:block}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: bLoCk; }
+```

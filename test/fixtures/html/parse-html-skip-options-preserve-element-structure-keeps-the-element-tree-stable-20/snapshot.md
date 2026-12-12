@@ -78,3 +78,9 @@ Document[0,22]
       childNodes: Element[0,21] name="button" name[1,7] content[8,12] startTag[0,8] endTag[12,21]
         childNodes: Element[8,12] name="p" name[9,10] content[11,12] startTag[8,11]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<button><p>x</button>y
+```

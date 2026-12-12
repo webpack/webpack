@@ -32,3 +32,9 @@ a {
 ```
 a{border:1rem solid purple}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: 1rem solid purple; }
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{p:test(x + y)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:test(  x  +  y  )}
+```

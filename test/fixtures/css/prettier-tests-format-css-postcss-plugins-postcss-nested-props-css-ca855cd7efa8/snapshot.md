@@ -72,3 +72,22 @@ Stylesheet[0,166]
 ```
 .funky{font:{family: fantasy; size: 30em; weight: bold;}}.funky{font: 20px/24px fantasy{weight:bold}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.funky {
+    font: {
+        family: fantasy;
+        size: 30em;
+        weight: bold;
+    }
+}
+
+.funky {
+    font: 20px/24px fantasy {
+        weight: bold;
+    }
+}
+
+```

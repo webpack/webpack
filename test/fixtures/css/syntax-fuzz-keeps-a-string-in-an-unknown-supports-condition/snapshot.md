@@ -30,3 +30,9 @@ Stylesheet[0,40]
 ```
 @supports([="a"]){@view-transition{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ([="a"]){@view-transition/**/{
+```

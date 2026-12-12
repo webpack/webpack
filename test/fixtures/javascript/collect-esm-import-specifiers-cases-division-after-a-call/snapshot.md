@@ -33,3 +33,9 @@ import "./a";
 ```
 const x=f()/2/"1";import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = f() / 2 / "1"; import "./a";
+```

@@ -123,3 +123,21 @@ import{first,second as renamed}from"./a.js";import base,{default as other,named}
 ```
 import{first as o,second as r}from"./a.js";import m,{default as s,named as e}from"./b.js";import i,*as t from"./c.js";import{listed as a}from"./c.js";import j from"./d.json"with{type:"json"};import{more}from"./d.json";console.log(o,r,m,s,e,t,i,a,j,more);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { first } from "./a.js";
+import { second as renamed } from "./a.js";
+import base from "./b.js";
+import other from "./b.js";
+import { named } from "./b.js";
+import * as space from "./c.js";
+import shown from "./c.js";
+import { listed } from "./c.js";
+import { unread } from "./a.js";
+import json from "./d.json" with { type: "json" };
+import { more } from "./d.json";
+console.log(first, renamed, base, other, named, space, shown, listed, json, more);
+
+```

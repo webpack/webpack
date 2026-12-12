@@ -29,3 +29,9 @@ Stylesheet[0,21]
 ```
 .foo{wdth:100px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { wdth: 100px; }
+```

@@ -63,3 +63,18 @@ function identity(value){return value}let count=0;function invoke(){count+=1}ide
 ```
 let count=0;(function(){count+=1})();console.log(count);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function identity(value) {
+	return value;
+}
+let count = 0;
+function invoke() {
+	count += 1;
+}
+identity(invoke)();
+console.log(count);
+
+```

@@ -35,3 +35,9 @@ a {
 ```
 a{-webkit-transition-property:opacity;-webkit-transition:opacity 1s linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-transition-property: opacity; -webkit-transition: opacity 1s linear; }
+```

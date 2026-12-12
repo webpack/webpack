@@ -37,3 +37,12 @@ const testConsole =
 ```
 const testConsole=new TestConsole(config.useStderr?process.stderr:process.stdout);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const testConsole = new TestConsole(
+  config.useStderr ? process.stderr : process.stdout
+);
+
+```

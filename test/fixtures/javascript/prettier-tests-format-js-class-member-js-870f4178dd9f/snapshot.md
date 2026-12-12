@@ -32,3 +32,11 @@ Program[0,29] sourceType="module"
 ```
 (class{})[1];(class{}).a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class {})[1];
+(class {}).a;
+
+```

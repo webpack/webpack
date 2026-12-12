@@ -36,3 +36,10 @@ Document[0,257]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g pointer-events="stroke"><path d="M0 0h10" stroke-linecap="round" stroke-dasharray="2"/></g><path d="M0 0h10" pointer-events="visibleStroke" stroke-linejoin="round"/><path d="M0 0h10"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g pointer-events="stroke"><path d="M0 0h10" stroke-linecap="round" stroke-dasharray="2"/></g><path d="M0 0h10" pointer-events="visibleStroke" stroke-linejoin="round"/><path d="M0 0h10" stroke-linecap="round"/></svg>
+
+```

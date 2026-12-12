@@ -251,3 +251,50 @@ var log=[];function run(){return log.push("run"),0}console.log(void 0);var secon
 ```
 var log=[],first,third,unread;function run(){return log.push("run"),0}console.log(first);var second;run(),console.log(second,log.join());var index=1,other;console.log(index,other,third);var fourth;run(),console.log(fourth,log.join());var fifth;run(),console.log(fifth,log.join());function scoped(){var sixth;log.length+"0";return typeof sixth}console.log(scoped()),console.log("done");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// A loop whose test is known false runs its start and test alone, a `var`
+// declaring the names its body declares, a `while` as a `for`.
+var log = [];
+function run() {
+	log.push("run");
+	return 0;
+}
+while (0) {
+	log.push("never");
+	var first = 1;
+}
+console.log(first);
+while ((run(), 0)) {
+	log.push("never");
+	var second = 2;
+}
+console.log(second, log.join());
+for (var index = 1, other; index && (other || index) && 0; ++index) {
+	log.push("never");
+	var third = 3;
+}
+console.log(index, other, third);
+outer: for (; run() && 0; ) {
+	var fourth = 4;
+	break outer;
+}
+console.log(fourth, log.join());
+inner: while (run() && 0) {
+	var fifth = 5;
+	break inner;
+}
+console.log(fifth, log.join());
+function scoped() {
+	while (!(log.length + "0")) {
+		var sixth = 6;
+	}
+	return typeof sixth;
+}
+console.log(scoped());
+while (0) var unread = 7;
+console.log("done");
+
+```

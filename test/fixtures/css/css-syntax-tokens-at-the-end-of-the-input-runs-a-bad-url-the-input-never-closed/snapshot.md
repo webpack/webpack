@@ -15,3 +15,9 @@ Stylesheet[0,7]
 ```
 warning[5,6]:unexpected-character-in-url error[7,7]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+url(a"b
+```

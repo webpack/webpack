@@ -34,3 +34,9 @@ export { c as d };
 ```
 import{a,b as c}from"m";export{c as d};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { a, b as c } from 'm'; export { c as d };
+```

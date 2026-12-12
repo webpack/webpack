@@ -29,3 +29,9 @@ a {
 ```
 a{margin:unset unset}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin:unset unset}
+```

@@ -22,3 +22,10 @@ Stylesheet[0,22]
 ```
 A, B {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+A, /*comments */
+ B {}
+```

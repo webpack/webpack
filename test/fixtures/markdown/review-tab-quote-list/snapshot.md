@@ -34,3 +34,14 @@ Root[0,35]
 
 > - item
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+  >	- item
+
+ >	- item
+
+   >	- item
+
+```

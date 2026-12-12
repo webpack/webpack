@@ -29,3 +29,15 @@ Stylesheet[0,52]
 ```
 --- hello: world --- .foo {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+hello: world
+---
+
+/* prettier-ignore */
+.foo {}
+
+```

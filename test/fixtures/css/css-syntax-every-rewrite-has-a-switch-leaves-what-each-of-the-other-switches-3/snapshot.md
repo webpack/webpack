@@ -44,3 +44,9 @@ a{border:none;transition:opacity.3s}
 ```
 a{border:medium none currentcolor;transition:opacity.3s 0s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border:medium none currentcolor;transition:opacity .3s 0s}
+```

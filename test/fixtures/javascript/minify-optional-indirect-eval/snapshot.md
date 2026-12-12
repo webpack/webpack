@@ -52,8 +52,8 @@ Program[0,159] sourceType="module"
 ```
 var scope = "global";
 function read() {
-var scope = "local";
-return [ (0, eval)?.("scope"), (0, eval)("scope"), eval("scope") ];
+  var scope = "local";
+  return [(0, eval)?.("scope"), (0, eval)("scope"), eval("scope")];
 }
 console.log(read().join());
 ```
@@ -74,4 +74,16 @@ var scope="global";function read(){var scope="local";return[eval?.("scope"),(0,e
 
 ```
 var scope=`global`;function read(){var scope=`local`;return[eval?.(`scope`),(0,eval)(`scope`),eval(`scope`)]}console.log(read().join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var scope = "global";
+function read() {
+	var scope = "local";
+	return [(0, eval)?.("scope"), (0, eval)("scope"), eval("scope")];
+}
+console.log(read().join());
+
 ```

@@ -38,3 +38,9 @@ a {
 ```
 a{color:rgba(255pix,0,51,1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgba(255pix, 0, 51, 1); }
+```

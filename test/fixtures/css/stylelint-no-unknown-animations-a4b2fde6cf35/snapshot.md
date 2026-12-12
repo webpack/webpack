@@ -28,3 +28,9 @@ a {
 ```
 a{animation:unset}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: unset; }
+```

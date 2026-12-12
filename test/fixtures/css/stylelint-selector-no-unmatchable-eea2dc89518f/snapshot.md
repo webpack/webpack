@@ -28,3 +28,9 @@ a {
   &:is(::after) {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:is(::after) {} }
+```

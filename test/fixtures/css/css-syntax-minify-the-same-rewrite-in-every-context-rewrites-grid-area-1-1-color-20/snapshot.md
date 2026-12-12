@@ -46,3 +46,9 @@ Stylesheet[0,58]
 ```
 @keyframes k{0%{color:red;grid-area:2/1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{grid-area:1/1;color:red;grid-row-start:2}}
+```

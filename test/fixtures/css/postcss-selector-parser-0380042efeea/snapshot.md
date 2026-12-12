@@ -43,3 +43,12 @@ length 28011, sha256 89047035036eca30
 …
 [a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b]()[a=b](){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 32011, sha256 fa512a100ded8bb5
+[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )
+…
+b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( )[a=b]( ){color:red}
+```

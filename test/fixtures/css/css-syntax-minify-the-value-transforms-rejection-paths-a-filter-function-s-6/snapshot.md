@@ -28,3 +28,9 @@ a {
 ```
 a{filter:hue-rotate()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:hue-rotate(0deg)}
+```

@@ -60,3 +60,14 @@ Document[0,248]
 ```
 <svg height="360" width="480" xmlns="http://www.w3.org/2000/svg"><mask id="testMask"/><path d="M100 100H350V250H100" fill="green"/><path d="M100 100H350V250H100" fill="red" mask="url(#testMask)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg width="480" height="360" xmlns="http://www.w3.org/2000/svg">
+  <mask id="testMask" />
+  <rect x="100" y="100" width="250" height="150" fill="green" />
+  <rect x="100" y="100" width="250" height="150" fill="red" mask="url(#testMask)" />
+</svg>
+
+```

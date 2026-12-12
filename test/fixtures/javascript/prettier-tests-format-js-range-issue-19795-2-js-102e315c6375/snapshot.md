@@ -37,3 +37,15 @@ const o =
 ```
 const o={m(){a()}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const o = {
+  m() {
+    // c
+    a();
+  },
+};
+
+```

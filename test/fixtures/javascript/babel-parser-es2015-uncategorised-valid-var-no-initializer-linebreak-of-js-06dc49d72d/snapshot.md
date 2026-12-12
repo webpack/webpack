@@ -27,3 +27,11 @@ of;
 ```
 var x;of;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x
+of
+
+```

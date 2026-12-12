@@ -25,3 +25,9 @@ var _𐒦 = 10;
 ```
 var _𐒦=10;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var _\u{104A6} = 10;
+```

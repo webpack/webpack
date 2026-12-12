@@ -30,3 +30,9 @@ var { b: a = 0 } = {};
 ```
 var{b:a=0}={};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var {b: a = 0} = {};
+```

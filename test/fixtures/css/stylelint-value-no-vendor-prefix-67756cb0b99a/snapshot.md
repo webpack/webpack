@@ -29,3 +29,9 @@ Stylesheet[0,39]
 ```
 .foo{-webkit-user-select:-moz-all}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { -webkit-user-select: -moz-all; }
+```

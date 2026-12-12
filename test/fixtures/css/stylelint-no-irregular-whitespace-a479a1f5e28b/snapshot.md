@@ -39,3 +39,16 @@ Stylesheet[0,283]
 ```
 .foo{padding :  1px 2px calc(5px + 6px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+	/* stylelint-disable-next-line no-irregular-whitespace */
+	padding : /* stylelint-disable-next-line no-irregular-whitespace */
+	  /* stylelint-disable-next-line no-irregular-whitespace */
+	1px 2px
+	/* stylelint-disable-next-line no-irregular-whitespace */
+	calc(5px + 6px);
+}
+```

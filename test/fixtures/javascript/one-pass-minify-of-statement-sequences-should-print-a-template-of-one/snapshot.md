@@ -69,3 +69,9 @@ var x=1,y=2,a=`${x}`,b=[`${x*y}`,`${x+y}`];console.log(a,b,`${x}`.length);
 ```
 var x=1,y=2,a=""+x,b=[""+x*y,`${x+y}`];console.log(a,b,`${x}`.length);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x=1,y=2,a=`${x}`,b=[`${x*y}`,`${x+y}`];console.log(a,b,`${x}`.length)
+```

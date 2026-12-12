@@ -36,3 +36,9 @@ a{-webkit-font-kerning:normal;font-kerning:normal}
 ```
 a{font-kerning:normal}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-font-kerning:normal;font-kerning:normal}
+```

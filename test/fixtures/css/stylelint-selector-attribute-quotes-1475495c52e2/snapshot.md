@@ -22,3 +22,9 @@ Stylesheet[0,19]
 ```
 [title~='text'] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[title~='text'] { }
+```

@@ -44,3 +44,9 @@ Stylesheet[0,41]
 ```
 @scope(.card){.a{width:calc(var(--w)*2)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope(.card){.a{width:calc(var(--w)*2)}}
+```

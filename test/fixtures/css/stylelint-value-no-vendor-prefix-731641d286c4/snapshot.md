@@ -28,3 +28,9 @@ a {
 ```
 a{max-width:max-content}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { max-width: max-content; }
+```

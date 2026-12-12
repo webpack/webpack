@@ -221,3 +221,44 @@ Program[0,806] sourceType="module"
 ```
 !function(){function plugins(options){var ignored=options.ignore,list=[options.name];return ignored!==void 0&&ignored?{plugins:list}:{overrides:list}}function pick(target,fallback){var picked=target.key?target.value:fallback,doubled=target.key?target.value:fallback;return console.log(doubled*2),picked+1}console.log(plugins({name:`a`}),plugins({name:`b`,ignore:!0}),pick({key:1,value:2},3),pick({},4),function(target){return target.key?target.value:5}({}))}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	function plugins(options) {
+		var ignored = options.ignore,
+			ignore = ignored === void 0 ? false : ignored,
+			list = [options.name];
+		if (ignore) return { plugins: list };
+		return { overrides: list };
+	}
+	function pick(target, fallback) {
+		var picked = (function () {
+			if (target.key) return target.value;
+			return fallback;
+		})();
+		var doubled;
+		doubled = (function () {
+			if (target.key) return target.value;
+			return fallback;
+		})();
+		console.log(doubled * 2);
+		return picked + 1;
+	}
+	function either(target, fallback) {
+		return (function () {
+			if (target.key) return target.value;
+			return fallback;
+		})();
+	}
+	console.log(
+		plugins({ name: "a" }),
+		plugins({ name: "b", ignore: true }),
+		pick({ key: 1, value: 2 }, 3),
+		pick({}, 4),
+		either({}, 5)
+	);
+})();
+
+```

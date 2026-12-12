@@ -39,3 +39,9 @@ a {
 ```
 a{b:x"s"#h 1 50%2px+}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:x "s" #h 1 50% 2px +}
+```

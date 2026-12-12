@@ -288,3 +288,78 @@ Program[0,1054] sourceType="module"
 ```
 !function(){Math&&console.log("once");if(Math)console.log("inner"),console.log("outer");console.log("hoisted in its block");for(var i=0;i<2;i++)console.log("each",i);try{{console.log(o);let o=1}}catch(n){console.log(n.name)}function shadowed(){console.log("outer")}console.log("inner"),shadowed();{function viaEval(){return eval("1 + 1")}console.log(viaEval())}}(),console.log("annex"),console.log(typeof annex);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// A strict block's function is bound in the block alone, so one read once moves there.
+(function () {
+	"use strict";
+	if (Math) {
+		function log() {
+			console.log("once");
+		}
+		log();
+	}
+	if (Math) {
+		function inner() {
+			console.log("inner");
+		}
+		function outer() {
+			inner();
+			console.log("outer");
+		}
+		outer();
+	}
+	{
+		later();
+		function later() {
+			console.log("hoisted in its block");
+		}
+	}
+	for (var i = 0; i < 2; i++) {
+		function each() {
+			console.log("each", i);
+		}
+		each();
+	}
+	try {
+		{
+			early();
+			let zone = 1;
+			function early() {
+				console.log(zone);
+			}
+		}
+	} catch (error) {
+		console.log(error.name);
+	}
+	function shadowed() {
+		console.log("outer");
+	}
+	{
+		function shadowed() {
+			console.log("inner");
+		}
+		shadowed();
+	}
+	shadowed();
+	{
+		function viaEval() {
+			return eval("1 + 1");
+		}
+		console.log(viaEval());
+	}
+})();
+// Sloppy, Annex B also binds it in the function, which stays.
+(function () {
+	{
+		function annex() {
+			console.log("annex");
+		}
+		annex();
+	}
+	console.log(typeof annex);
+})();
+
+```

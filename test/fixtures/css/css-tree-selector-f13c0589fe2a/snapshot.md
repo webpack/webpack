@@ -29,3 +29,9 @@ Stylesheet[0,18]
 ```
 :dir(1){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:dir(1){color:red}
+```

@@ -35,3 +35,12 @@ a {
 ```
 a{--foo:red;--bar:value}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+ --foo: red;
+ a {} 
+ --bar: value;}
+```

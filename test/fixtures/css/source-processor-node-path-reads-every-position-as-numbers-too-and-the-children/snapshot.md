@@ -43,3 +43,9 @@ Stylesheet[0,47]
 ```
 @media x{a{b:url(c)1px f(g)}}@import "d";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media x{a{b:url(c) 1px f(g)}}@import 'd';[h]{}
+```

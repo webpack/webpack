@@ -78,3 +78,24 @@ Document[0,662]
 ```
 <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg"><style>path.lg{fill:url(#gradient)}</style><linearGradient id="gradient"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="#00f"/></linearGradient><path d="M0 0h100v80H0z" fill="url(#gradient)"/><path d="M200 0h100v80h-100z" fill="url(#gradient)"/><path d="M0 100h100v80H0z" style="fill:url(#gradient)"/><path d="M200 100h100v80h-100z" style="fill:url(#gradient)"/><path d="M0 200h100v80H0z" class="lg"/><path d="M200 200h100v80h-100z" class="lg"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+    <style>
+        path.lg{fill:url(#gradient);}
+    </style>
+    <linearGradient id="gradient">
+        <stop offset="0" stop-color="#ff0000"/>
+        <stop offset="1" stop-color="#0000ff"/>
+    </linearGradient>
+    <path fill="url(#gradient)" d="M 0 0 H 100 V 80 H 0 z"/>
+    <path fill="url(#gradient)" d="M 200 0 H 300 V 80 H 200 z"/>
+    <path style="fill:url(#gradient)" d="M 0 100 h 100 v 80 H 0 z"/>
+    <path style="fill:url(#gradient)" d="M 200 100 H 300 v 80 H 200 z"/>
+    <path class="lg" d="M 0 200 h 100 v 80 H 0 z"/>
+    <path class="lg" d="M 200 200 H 300 v 80 H 200 z"/>
+</svg>
+
+```

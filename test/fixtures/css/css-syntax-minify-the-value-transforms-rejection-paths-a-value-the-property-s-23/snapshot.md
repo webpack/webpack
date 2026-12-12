@@ -27,3 +27,9 @@ a {
 ```
 a{stop-opacity:initial}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{stop-opacity:initial}
+```

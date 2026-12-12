@@ -29,3 +29,14 @@ switch (a) {
 ```
 switch(a){case 1:break}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) {
+    case 1:
+        break;
+    //no default
+}
+
+```

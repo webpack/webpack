@@ -64,3 +64,17 @@ Document[0,301]
     </g>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g id="test-body-content">
+        <defs>
+            <path id="reference" d="M240 1h239v358H240z"/>
+        </defs>
+        <use xlink:href="#reference" id="use" fill="gray" onclick="test(evt)"/>
+    </g>
+</svg>
+
+```

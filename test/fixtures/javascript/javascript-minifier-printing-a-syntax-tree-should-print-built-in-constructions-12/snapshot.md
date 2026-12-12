@@ -44,3 +44,9 @@ x=[Object(a),Object?.(),window.Object(),new(Object())];
 ```
 x=[Object(a),Object?.(),window.Object(),new{}];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Object(a),Object?.(),window.Object(),new(Object())]
+```

@@ -47,3 +47,9 @@ Stylesheet[0,42]
 ```
 @media not ((min-width:1px) and (max-width:2px)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media not (1px<=width<=2px){a{color:red}}
+```

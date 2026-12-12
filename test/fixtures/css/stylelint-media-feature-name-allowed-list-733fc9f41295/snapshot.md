@@ -27,3 +27,9 @@ Stylesheet[0,44]
 ```
 @media only screen and(min-width: 640px) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media only screen and(min-width: 640px) { }
+```

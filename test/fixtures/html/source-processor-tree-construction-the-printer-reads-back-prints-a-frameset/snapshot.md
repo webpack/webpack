@@ -31,3 +31,9 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[15,25]:unexpected-start-ta
 ```
 <frameset></frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</body><!--x--><frameset>
+```

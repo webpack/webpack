@@ -31,3 +31,9 @@ a::before {
 ```
 a:before{content:"orange"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { content: 'orange' }
+```

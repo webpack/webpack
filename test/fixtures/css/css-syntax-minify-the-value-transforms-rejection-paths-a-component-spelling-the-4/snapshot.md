@@ -29,3 +29,9 @@ a {
 ```
 a{grid-auto-flow:var(--x)dense}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-auto-flow:var(--x)dense}
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{color:color(display-p3 .6 .7 .8)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color(display-p3 .6 .7 .8)}
+```

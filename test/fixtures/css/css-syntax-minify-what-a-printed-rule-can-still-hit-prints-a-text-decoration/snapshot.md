@@ -42,3 +42,9 @@ a{text-decoration:underline red 1px}
 ```
 a{text-decoration:underline;-webkit-text-decoration-style:solid;text-decoration-style:solid;-webkit-text-decoration-color:red;text-decoration-color:red;text-decoration-thickness:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration-line:underline;text-decoration-style:solid;text-decoration-color:red;text-decoration-thickness:1px}
+```

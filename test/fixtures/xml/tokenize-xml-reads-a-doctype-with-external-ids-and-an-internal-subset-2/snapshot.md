@@ -16,3 +16,9 @@ Document[0,80]
 ```
 <!DOCTYPE r PUBLIC "p" 's' [<!ENTITY e "]"><!ENTITY f ']'><!-- ] --><?pi ]?>] >
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a<!DOCTYPE r PUBLIC "p" 's' [<!ENTITY e "]"><!ENTITY f ']'><!-- ] --><?pi ]?>] >
+```

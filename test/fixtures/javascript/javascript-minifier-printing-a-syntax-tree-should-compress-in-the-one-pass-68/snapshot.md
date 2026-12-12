@@ -76,3 +76,9 @@ function f(){function bar(k){console.log(k)}function foo(x){return bar(x)}functi
 ```
 function f(){function o(o){console.log(o)}o(42),o(1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){function bar(k){console.log(k)}function foo(x){return bar(x)}function baz(a){foo(a)}baz(42);baz(1)}
+```

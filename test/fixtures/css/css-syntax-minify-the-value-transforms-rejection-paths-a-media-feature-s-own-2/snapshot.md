@@ -45,3 +45,9 @@ Stylesheet[0,48]
 ```
 @media (min-width:480px) and (max-width:768.5px){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (0480.0px<=width<=768.50px){a{color:red}}
+```

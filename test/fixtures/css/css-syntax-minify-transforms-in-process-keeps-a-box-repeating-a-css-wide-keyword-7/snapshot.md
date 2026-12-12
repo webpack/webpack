@@ -33,3 +33,9 @@ a {
 ```
 a{border-radius:inherit inherit/inherit inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-radius:inherit inherit/inherit inherit}
+```

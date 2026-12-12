@@ -33,3 +33,10 @@ a ? b ? async(eval) : c => d : e;
 ```
 a?b?async(eval):c=>d:e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b ? async(eval) : c => d : e;
+
+```

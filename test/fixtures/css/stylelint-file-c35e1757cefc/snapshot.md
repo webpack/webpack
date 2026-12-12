@@ -34,3 +34,15 @@ e {}f {}@media print {
   h {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+e {}
+f {}
+@media print {
+  g {}
+  h {}
+}
+
+```

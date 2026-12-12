@@ -25,3 +25,11 @@ Stylesheet[0,54]
 ```
 @import url(foo.css);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("foo.css");
+--foo: red;
+a { color: blue; }
+```

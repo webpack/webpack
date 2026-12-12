@@ -28,3 +28,9 @@ a {
 ```
 a{background:#ff1493}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { BACKGROUND: deepPink; }
+```

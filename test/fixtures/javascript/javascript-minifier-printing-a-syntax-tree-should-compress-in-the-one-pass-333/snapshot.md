@@ -50,3 +50,9 @@ function f(){(function(o){return function(){return o}})([1])}
 ```
 function f(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){return function(){return o}})([1])}
+```

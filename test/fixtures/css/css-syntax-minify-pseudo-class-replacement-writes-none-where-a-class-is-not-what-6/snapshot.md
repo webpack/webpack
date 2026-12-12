@@ -37,3 +37,9 @@ a:not(:focus){color:red}
 ```
 a:not(:focus){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(:focus){color:red}
+```

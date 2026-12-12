@@ -36,3 +36,9 @@ a {
 ```
 a{border-image:url(foo.png);border:1px solid#000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-image: url("foo.png"); border: 1px solid black; }
+```

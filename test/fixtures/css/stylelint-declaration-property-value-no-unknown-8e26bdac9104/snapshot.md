@@ -28,3 +28,9 @@ a {
 ```
 a{appearance:base-select}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { appearance: base-select }
+```

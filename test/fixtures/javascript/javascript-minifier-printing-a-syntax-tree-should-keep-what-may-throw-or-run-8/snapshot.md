@@ -50,3 +50,9 @@ t(function(){new function f(){"use strict";f=1}});
 ```
 t(function(){new function n(){"use strict";n=1}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+t(function () { new (function f() { 'use strict'; f = 1; })(); });
+```

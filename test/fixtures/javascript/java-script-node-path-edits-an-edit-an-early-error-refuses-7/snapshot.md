@@ -32,3 +32,13 @@ function f() {
 ```
 x();function f(){return 1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x();
+function f() {
+	return 1;
+}
+
+```

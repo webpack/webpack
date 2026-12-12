@@ -42,3 +42,11 @@ for (let i = 0; i < require("foo").bar; i++) {
 ```
 for(let i=0;i<require("foo").bar;i++){x(i)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let i = 0; i < require('foo').bar; i++) {
+    x(i);
+}
+```

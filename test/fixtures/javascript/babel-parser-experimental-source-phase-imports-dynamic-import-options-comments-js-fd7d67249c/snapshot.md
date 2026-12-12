@@ -25,3 +25,10 @@ import.source("foo", options);
 ```
 import.source("foo",options);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* 0 */import/* 1 */./* 2 */source/* 3 */(/* 4 */"foo"/* 5 */, /* 6 */ options /* 7 */, /* 8 */)/* 9 */;
+
+```

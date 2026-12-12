@@ -21,3 +21,9 @@ Stylesheet[0,15]
 ```
 div#thing a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div#thing a { }
+```

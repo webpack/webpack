@@ -33,3 +33,9 @@ a {
 ```
 a{grid-area:1/3/2/4!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-area:1/3/2/4!important}
+```

@@ -51,3 +51,9 @@ x = 1;
 ```
 !function(...[n]){}(...b),function(...{length:n}){}(),x=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(...[a]){})(...b);(function(...{length}){})();x=1
+```

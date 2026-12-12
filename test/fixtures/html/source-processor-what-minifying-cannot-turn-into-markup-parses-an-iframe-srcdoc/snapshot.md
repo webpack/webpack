@@ -43,3 +43,9 @@ Document[0,18]
       childNodes[0]: Element[0,3] name="p" name[1,2] content[3,3] startTag[0,3]
       childNodes[1]: Element[3,18] name="table" name[4,9] content[10,10] startTag[3,10] endTag[10,18]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><table></table>
+```

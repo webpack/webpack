@@ -40,3 +40,15 @@ Document[0,137]
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<title>shell end tags</title>
+</head>
+<p>the source spelled no shell start tags, only their end tags</p>
+</body>
+</html>
+
+```

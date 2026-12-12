@@ -91,3 +91,9 @@ export default(a,b);export const x=(a,b),y=1;export function f(){}export class C
 ```
 export default(a,b);export const x=(a,b),y=1;export function f(){}export class C{}export let z;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (a, b); export const x = (a, b), y = 1; export function f() {} export class C {} export let z;
+```

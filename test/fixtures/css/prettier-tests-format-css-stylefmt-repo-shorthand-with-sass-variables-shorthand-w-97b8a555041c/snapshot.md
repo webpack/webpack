@@ -33,3 +33,11 @@ Stylesheet[0,41]
 ```
 .class{border:1px solid$color}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.class{border:1px  solid       $color;
+}
+
+```

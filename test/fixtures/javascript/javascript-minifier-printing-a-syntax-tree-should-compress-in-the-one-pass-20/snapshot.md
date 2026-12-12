@@ -168,3 +168,9 @@ function f(a,b){var MAX=4294967295,IDX=MAX-1,S="a"+"b",T=S+"c",B=!0,U=typeof x+"
 ```
 function f(n,e){var a=typeof d+"y";let d;var u=class{};g(n==null,e!=null,n==null,4294967294,"abc","abc".length,!0,(!0).x,d,1,function(){},u,function n(){return n},a,"s"==typeof n)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b){ var MAX = 4294967295, IDX = MAX - 1, S = "a" + "b", T = S + "c", B = !0, U = typeof x + "y"; let x = void 0; var w = undefined; w = 1; var v = function n(){}, c = class C {}, d = function e(){ return e }; g(a === null || a === void 0, b !== void 0 && b !== null, a == undefined, IDX, T, T.length, B, B.x, x, w, v, c, d, U, typeof a === "s"); return }
+```

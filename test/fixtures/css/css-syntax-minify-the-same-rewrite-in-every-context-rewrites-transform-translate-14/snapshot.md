@@ -52,3 +52,9 @@ Stylesheet[0,58]
 ```
 .p{.a{transform:translate(1px,-2vw)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{transform:translate(calc(0% + 1px),calc(0% - 2vw))}}
+```

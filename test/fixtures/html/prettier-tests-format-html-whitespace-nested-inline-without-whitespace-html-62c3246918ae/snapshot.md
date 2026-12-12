@@ -87,3 +87,19 @@ warning[0,58]:expected-doctype-but-got-start-tag
 <span class=word><span class=syllable><span class="letter vowel">i</span><span class="letter consonant">p</span></span><span class=syllable><span class="letter consonant onset">s</span><span class="letter vowel">u</span><span class="letter consonant">m</span></span></span>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href="/wiki/Help:IPA/English" title="Help:IPA/English">/<span style="border-bottom:1px dotted"><span title="/ˌ/: secondary stress follows">ˌ</span
+><span title="/ɪ/: &#39;i&#39; in &#39;kit&#39;">ɪ</span
+><span title="&#39;l&#39; in &#39;lie&#39;">l</span
+><span title="/ə/: &#39;a&#39; in &#39;about&#39;">ə</span
+><span title="/ˈ/: primary stress follows">ˈ</span
+><span title="&#39;n&#39; in &#39;nigh&#39;">n</span
+><span title="/ɔɪ/: &#39;oi&#39; in &#39;choice&#39;">ɔɪ</span></span>/</a>
+
+<span class="word"><span class="syllable"><span class="letter vowel">i</span><span class="letter consonant">p</span></span
+><span class="syllable"><span class="letter consonant onset">s</span><span class="letter vowel">u</span><span class="letter consonant">m</span></span></span>
+
+```

@@ -113,3 +113,9 @@ a=``.length;b=`abc`[1];c="abc"[3];d="a"[1];e=+void 0;f=void 0*2;g=void 0+void 0;
 ```
 a=0,b="b",c=void 0,d="a"[1],e=NaN,f=NaN,g=NaN,h=0,i=!1,j=!0,k=void f()+1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a=``.length;b=`abc`[1];c="abc"[3];d="a"[1];e=+void 0;f=void 0*2;g=void 0+void 0;h=void 0|0;i=void 0<1;j=void 0==null;k=void f()+1
+```

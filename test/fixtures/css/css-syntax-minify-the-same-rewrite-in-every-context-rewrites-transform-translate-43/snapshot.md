@@ -40,3 +40,9 @@ Stylesheet[0,40]
 ```
 .a{transform:translateZ(calc(0% + 1px))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{transform:translateZ(calc(0% + 1px))}
+```

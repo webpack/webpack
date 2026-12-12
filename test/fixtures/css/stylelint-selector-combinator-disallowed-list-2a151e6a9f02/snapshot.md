@@ -38,3 +38,14 @@ Stylesheet[69,232]
 ```
 a + b, a + b, a + b {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-combinator-disallowed-list */
+a + b, /* stylelint-disable-next-line selector-combinator-disallowed-list */
+a + b,
+/* stylelint-disable-next-line selector-combinator-disallowed-list */
+a + b
+{}
+```

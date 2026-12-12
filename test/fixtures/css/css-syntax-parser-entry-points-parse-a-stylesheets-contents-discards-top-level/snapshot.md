@@ -36,3 +36,9 @@ QualifiedRule[5,11] block[6,11]
   declarations: Declaration[7,10] name="x" name[7,8] value[9,10]
     value: Number[9,10] value=1 integer value[9,10]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- a{x:1} -->
+```

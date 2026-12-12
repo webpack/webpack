@@ -22,3 +22,9 @@ Stylesheet[0,24]
 ```
 @media screen, print {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen, print { }
+```

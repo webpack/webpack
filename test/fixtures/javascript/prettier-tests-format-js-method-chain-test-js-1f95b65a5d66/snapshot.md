@@ -60,3 +60,15 @@ method().then(x => x)["abc"](x => x)[abc](x => x);
 ```
 method().then(x=>x)["abc"](x=>x)[abc](x=>x);({}).a().b();({}).a().b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+method().then(x => x)
+  ["abc"](x => x)
+  [abc](x => x);
+
+({}.a().b());
+({}).a().b();
+
+```

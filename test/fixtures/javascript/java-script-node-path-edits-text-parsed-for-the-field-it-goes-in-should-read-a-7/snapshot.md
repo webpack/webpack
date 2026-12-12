@@ -30,3 +30,9 @@ switch (0) {
 ```
 switch(0){case 1:x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(0){case 1:x;}
+```

@@ -40,3 +40,9 @@ a{font:700 LARGE/1.5 serif}
 ```
 a{font:700 LARGE/1.5 serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:bold LARGE serif;line-height:1.5}
+```

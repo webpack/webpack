@@ -31,3 +31,9 @@ li:nth-child(2n+3) {
 ```
 li:nth-child(2n+3){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+li:nth-child(2n+3){color:red}
+```

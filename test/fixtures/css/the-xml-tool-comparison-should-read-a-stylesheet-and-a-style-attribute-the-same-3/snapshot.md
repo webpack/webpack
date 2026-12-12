@@ -29,3 +29,13 @@ Stylesheet[0,29]
 ```
 .dot{fill:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+	.dot {
+		fill: #ff0000;
+	}
+
+```

@@ -41,3 +41,9 @@ a {
 ```
 a{color:oklch(var(--lightness) var(--chroma) var(--hue) / var(--alpha))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklch(var(--lightness) var(--chroma) var(--hue) / var(--alpha)) }
+```

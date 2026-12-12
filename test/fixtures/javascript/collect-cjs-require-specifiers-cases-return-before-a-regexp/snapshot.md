@@ -33,3 +33,10 @@ require("./a");
 ```
 function f(){return/a/}require("./a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return /a/; }
+require("./a");
+```

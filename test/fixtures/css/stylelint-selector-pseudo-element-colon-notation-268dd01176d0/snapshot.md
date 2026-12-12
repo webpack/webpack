@@ -31,3 +31,9 @@ a\:before-none::before {
 ```
 a\:before-none:before{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a\:before-none::before { color: pink; }
+```

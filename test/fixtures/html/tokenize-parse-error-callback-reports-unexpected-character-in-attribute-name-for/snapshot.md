@@ -26,3 +26,9 @@ warning[6,7]:unexpected-character-in-attribute-name warning[0,11]:expected-docty
 ```
 <a foo"bar></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a foo"bar>
+```

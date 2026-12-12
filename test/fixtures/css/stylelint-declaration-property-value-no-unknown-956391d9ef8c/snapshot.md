@@ -32,3 +32,9 @@ a {
 ```
 a{height:calc-size(auto,size)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc-size(auto, size); }
+```

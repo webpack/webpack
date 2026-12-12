@@ -21,3 +21,9 @@ error[3,3]:eof-in-qualified-rule
 ```
 Number[0,3] value=1000 value[0,3]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+1e3
+```

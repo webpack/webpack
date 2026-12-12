@@ -25,3 +25,10 @@ __proto__: test;
 ```
 __proto__:test;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+__proto__: test
+
+```

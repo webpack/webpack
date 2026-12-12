@@ -34,3 +34,20 @@ let y = 1 + 1;
 ```
 let x=1+1;let y=1+1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let x =
+    1
+    +
+    1
+;
+// prettier-ignore
+let y =
+    1
+    +
+    1
+;
+
+```

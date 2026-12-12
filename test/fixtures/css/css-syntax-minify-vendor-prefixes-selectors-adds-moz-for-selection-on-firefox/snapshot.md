@@ -35,3 +35,9 @@ Stylesheet[0,22]
 ```
 ::-moz-selection{color:red}::selection{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::selection{color:red}
+```

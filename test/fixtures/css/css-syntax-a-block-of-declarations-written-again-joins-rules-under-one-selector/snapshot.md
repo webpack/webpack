@@ -44,3 +44,10 @@ Stylesheet[0,85]
 ```
 .a{margin:1px 2px 3px 4px;z:url(a\'b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin-top:1px}
+.a{margin-right:2px;margin-bottom:3px;margin-left:4px;z:url(a\'b)}
+```

@@ -54,3 +54,9 @@ a{.b,.c,.d{top:0}}
 ```
 a .b,a .c,a .d{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{.d{top:0}.c{top:0}.b{top:0}}
+```

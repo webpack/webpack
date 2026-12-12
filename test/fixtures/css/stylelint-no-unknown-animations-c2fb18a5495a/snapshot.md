@@ -46,3 +46,9 @@ Stylesheet[0,78]
 ```
 @keyframes foo{}a{animation:foo.1s cubic-bezier(.1,.7,1.0,.1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {} a { animation: foo 100ms cubic-bezier(0.1, 0.7, 1.0, 0.1); }
+```

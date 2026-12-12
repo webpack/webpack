@@ -37,3 +37,9 @@ Math.sin(...[1]), Math.cos(...`1`);
 ```
 Math.sin(...[1]),Math.cos(...`1`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Math.sin(...[1]),Math.cos(...`1`)
+```

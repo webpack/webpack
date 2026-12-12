@@ -30,3 +30,9 @@ a[c];
 ```
 a.b;a[c];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.b; a[c];
+```

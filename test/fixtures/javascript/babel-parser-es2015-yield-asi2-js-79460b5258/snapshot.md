@@ -33,3 +33,12 @@ function* f() {
 ```
 function*f(){yield;{}/1/g}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function *f() { yield
+{}/1/g
+}
+
+```

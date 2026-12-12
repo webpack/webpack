@@ -21,3 +21,9 @@ Stylesheet[0,13]
 ```
 a::bEfOrE {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::bEfOrE { }
+```

@@ -44,3 +44,14 @@ a {
 ```
 a{--custom-prop:pink;b{color:red}c{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+ --custom-prop: pink; 
+
+ b {color: red; } 
+ c {color: blue; }
+}
+```

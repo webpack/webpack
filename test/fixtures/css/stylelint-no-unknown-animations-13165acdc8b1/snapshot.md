@@ -38,3 +38,9 @@ a {
 ```
 a{animation:BAZ.1s EASE-IN BACKWARDS}@keyframes BAR{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: BAZ 100MS EASE-IN BACKWARDS; } @keyframes BAR {}
+```

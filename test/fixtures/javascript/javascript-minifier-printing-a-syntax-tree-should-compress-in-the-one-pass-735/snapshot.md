@@ -53,3 +53,13 @@ var x=f();g(x),x=x,h(x);
 ```
 var x=f();g(x),h(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = f();
+g(x);
+x = x;
+h(x);
+
+```

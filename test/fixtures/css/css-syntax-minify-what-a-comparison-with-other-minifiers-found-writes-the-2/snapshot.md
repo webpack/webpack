@@ -39,3 +39,9 @@ a {
 ```
 a{animation:.2s cubic-bezier(.38,0,.24,1)forwards x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:.2s cubic-bezier(.38,0,.24,1)forwards x}
+```

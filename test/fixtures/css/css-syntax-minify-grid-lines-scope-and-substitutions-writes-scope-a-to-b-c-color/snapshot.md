@@ -47,3 +47,9 @@ Stylesheet[0,34]
 ```
 @scope(.a) to (.b){.c{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.a) to (.b){.c{color:red}}
+```

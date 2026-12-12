@@ -27,3 +27,9 @@ a {
 ```
 a{grid-area:MyArea}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-area:MyArea}
+```

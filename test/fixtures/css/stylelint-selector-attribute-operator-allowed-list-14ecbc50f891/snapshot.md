@@ -29,3 +29,9 @@ Stylesheet[0,21]
 ```
 :root{--foo:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --foo: 1px; }
+```

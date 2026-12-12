@@ -21,3 +21,9 @@ Stylesheet[0,19]
 ```
 div:hover#thing {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div:hover#thing { }
+```

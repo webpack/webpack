@@ -36,3 +36,9 @@ a {
 ```
 a{container:foo-bar foo-baz/size scroll-state}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container: foo-bar foo-baz / size scroll-state }
+```

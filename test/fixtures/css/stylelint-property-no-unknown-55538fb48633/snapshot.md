@@ -28,3 +28,9 @@ a {
 ```
 a{-moz-align-self:center}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-align-self: center; }
+```

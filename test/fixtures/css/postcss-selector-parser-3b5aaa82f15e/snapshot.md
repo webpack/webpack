@@ -28,3 +28,9 @@ Stylesheet[0,31]
 ```
 .not-pseudo\:\:focus{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.not-pseudo\:\:focus{color:red}
+```

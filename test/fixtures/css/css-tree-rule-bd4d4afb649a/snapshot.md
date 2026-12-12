@@ -32,3 +32,9 @@ selector {
 ```
 selector{@starting-style{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+selector { @starting-style { color: red; } }
+```

@@ -303,3 +303,71 @@ var log=[];function step(name,value){return log.push(name),value}function tested
 ```
 var log=[];function step(e,n){return log.push(e),n}console.log(function(){for(var e=0;step("test",e<3)&&(step("a"),step("b"),!step("exit",e===2));)e++;return e}(),function(){for(var e=0;e++,!(e>2);)step("body");return e}(),function(){for(var e=0;e<5&&(e++,step("keep",e<4));)step("then"),step("rest");return e}(),function(){for(var e=0;e<3;){let n=e++;if(n>1)break;step("scoped"+n)}return e}(),function(){for(var e=0;e<9&&(e++,!(e>1));)step("labeled");return e}(),function(){for(var e=0;e<9;e++){step("emptied");if(e>1)break}return e}(),log);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// Expressions opening a loop's body before its `if(x)break` join its test as a sequence.
+var log = [];
+function step(name, value) {
+	log.push(name);
+	return value;
+}
+function tested() {
+	var n = 0;
+	for (; step("test", n < 3); ) {
+		step("a");
+		step("b");
+		if (step("exit", n === 2)) break;
+		n++;
+	}
+	return n;
+}
+function forever() {
+	var n = 0;
+	for (;;) {
+		n++;
+		if (n > 2) break;
+		step("body");
+	}
+	return n;
+}
+function kept() {
+	var n = 0;
+	while (n < 5) {
+		n++;
+		if (step("keep", n < 4)) step("then");
+		else break;
+		step("rest");
+	}
+	return n;
+}
+function scoped() {
+	var n = 0;
+	for (; n < 3; ) {
+		let m = n++;
+		if (m > 1) break;
+		step("scoped" + m);
+	}
+	return n;
+}
+function labeled() {
+	var n = 0;
+	outer: for (; n < 9; ) {
+		n++;
+		if (n > 1) break outer;
+		step("labeled");
+	}
+	return n;
+}
+function emptied() {
+	var n = 0;
+	for (; n < 9; n++) {
+		step("emptied");
+		if (n > 1) break;
+	}
+	return n;
+}
+console.log(tested(), forever(), kept(), scoped(), labeled(), emptied(), log);
+
+```

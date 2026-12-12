@@ -30,3 +30,9 @@ Stylesheet[0,33]
 ```
 @page :left{margin-left:4cm}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@page :left { margin-left: 4cm; }
+```

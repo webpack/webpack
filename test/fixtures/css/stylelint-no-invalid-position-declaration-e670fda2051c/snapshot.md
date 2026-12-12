@@ -38,3 +38,9 @@ Stylesheet[0,44]
 ```
 @supports(color:red){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (color: red) { a { color: red; } }
+```

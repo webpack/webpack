@@ -28,3 +28,9 @@ Stylesheet[0,15]
 ```
 @--baz{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@--baz { & {} }
+```

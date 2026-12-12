@@ -34,3 +34,9 @@ a {
 ```
 a{p:#0a0a0a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:rgb(10, 10, 10)}
+```

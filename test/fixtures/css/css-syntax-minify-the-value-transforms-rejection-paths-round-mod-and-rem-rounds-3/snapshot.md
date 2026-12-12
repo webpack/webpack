@@ -32,3 +32,9 @@ a {
 ```
 a{x:6px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:round(up,4.5px,2px)}
+```

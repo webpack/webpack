@@ -35,3 +35,10 @@ Stylesheet[0,35]
 ```
 [data\3a foo]{& .child{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[data\3a foo]{& .child{color:red}}
+
+```

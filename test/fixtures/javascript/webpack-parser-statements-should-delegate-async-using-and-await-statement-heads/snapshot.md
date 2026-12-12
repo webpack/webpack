@@ -40,3 +40,9 @@ using?.x;
 ```
 async function f(){await g()}async()=>1;using?.x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { await g(); } async () => 1; using?.x;
+```

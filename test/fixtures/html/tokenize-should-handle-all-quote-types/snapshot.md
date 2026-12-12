@@ -34,3 +34,9 @@ warning[0,21]:expected-doctype-but-got-start-tag warning[21,21]:expected-closing
 ```
 <div a=1 b=2 c=3></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div a="1" b='2' c=3>
+```

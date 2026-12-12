@@ -66,3 +66,9 @@ Document[0,17]
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,17] name="pre" name[1,4] content[5,11] startTag[0,5] endTag[11,17]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<pre>\r\nkeep</pre>"
+```

@@ -33,3 +33,9 @@ a {
 ```
 a{z-index:4}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { z-index: calc(2 + 2); }
+```

@@ -28,3 +28,9 @@ f((new Error).stack);
 ```
 f(Error().stack);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f((new Error()).stack);
+```

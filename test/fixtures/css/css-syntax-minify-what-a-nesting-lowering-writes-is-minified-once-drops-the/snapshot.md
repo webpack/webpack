@@ -80,3 +80,9 @@ Stylesheet[0,104]
 ```
 .z{top:1px}.y{.y{color:olive}--c:1;color:olive}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.y{--c:1;color:olive}.z{top:1px}.y{--c:1;.y{color:olive}color:olive}.y{.y{color:olive}--c:1;color:olive}
+```

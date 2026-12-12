@@ -26,3 +26,9 @@ Stylesheet[0,33]
 ```
 .\30 0000{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+".\\30 \\30\r\\30\r\n\\30\n\\30\f{color:red}"
+```

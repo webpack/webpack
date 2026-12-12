@@ -39,3 +39,9 @@ function f(a){a;g()}
 ```
 function f(a){a,g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ a; /*#__PURE__*/ g() }
+```

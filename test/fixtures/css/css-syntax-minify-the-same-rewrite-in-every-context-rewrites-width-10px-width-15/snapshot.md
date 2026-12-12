@@ -43,3 +43,9 @@ Stylesheet[0,30]
 ```
 .p{.a{width:calc(var(--w)*2)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{width:calc(var(--w)*2)}}
+```

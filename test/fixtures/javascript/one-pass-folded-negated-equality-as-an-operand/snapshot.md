@@ -77,3 +77,12 @@ var b=5,n;console.log(--b+!(n!==1),--b+!(n!==1),n===1);
 ```
 var b=5,n;console.log(--b+!(n!==1),--b+!(n!==1),n===1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var b = 5;
+var n;
+console.log(--b + (1 ? !(n !== 1) : 0), --b + (1 && !(n !== 1)), 1 ? !(n !== 1) : 0);
+
+```

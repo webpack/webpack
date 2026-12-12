@@ -69,3 +69,9 @@ class A{["zKept"](){return 1}zRenamed(){return 2}}var a=new A;console.log(a.zKep
 ```
 class A{["zKept"](){return 1}o(){return 2}}var a=new A;console.log(a.zKept(),a.o());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { ["zKept"]() { return 1; } zRenamed() { return 2; } } var a = new A(); console.log(a.zKept(), a.zRenamed());
+```

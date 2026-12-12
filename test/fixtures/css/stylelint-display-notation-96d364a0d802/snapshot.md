@@ -30,3 +30,9 @@ a {
 ```
 a{display:run-in flow-root}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: run-in flow-root; }
+```

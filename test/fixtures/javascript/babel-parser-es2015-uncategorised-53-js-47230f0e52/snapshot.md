@@ -30,3 +30,9 @@ x = { method(test) {} };
 ```
 x={method(test){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { method(test) { } }
+```

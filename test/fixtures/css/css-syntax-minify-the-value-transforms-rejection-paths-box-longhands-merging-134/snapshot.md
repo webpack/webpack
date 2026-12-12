@@ -33,3 +33,9 @@ a {
 ```
 a{corner-end-start-shape:scoop;corner-block-start-shape:bevel notch}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{corner-end-start-shape:scoop;corner-start-start-shape:bevel;corner-start-end-shape:notch}
+```

@@ -28,3 +28,13 @@ a {
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	DIV {
+		span {}
+	}
+}
+```

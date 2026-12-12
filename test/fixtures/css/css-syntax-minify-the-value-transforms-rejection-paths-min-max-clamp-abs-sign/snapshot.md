@@ -32,3 +32,9 @@ a {
 ```
 a{x:3px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:clamp(1px,5px,3px)}
+```

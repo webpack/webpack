@@ -31,3 +31,9 @@ a {
 ```
 a{aspect-ratio:16}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{aspect-ratio:16 / 1}
+```

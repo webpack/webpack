@@ -48,3 +48,9 @@ Stylesheet[0,44]
 ```
 @supports(mask-image:none) or (x:y){a{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (mask-image:none) or (x:y){a{x:1}}
+```

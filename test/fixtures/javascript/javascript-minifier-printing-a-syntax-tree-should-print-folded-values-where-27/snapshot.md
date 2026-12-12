@@ -47,3 +47,9 @@ f(()=>{var o={};return o.a+1});
 ```
 f(()=>NaN);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(() => { var o = {}; return o.a + 1 })
+```

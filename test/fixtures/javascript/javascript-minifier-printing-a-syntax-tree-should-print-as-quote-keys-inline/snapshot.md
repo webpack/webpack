@@ -43,3 +43,9 @@ var o={a:1};console.log(o.a);
 ```
 var o={"a":1};console.log(o.a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var o={a:1};console.log(o.a)
+```

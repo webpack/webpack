@@ -30,3 +30,9 @@ a {
 ```
 a{line-height:calc(4/3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{line-height:calc(4/3)}
+```

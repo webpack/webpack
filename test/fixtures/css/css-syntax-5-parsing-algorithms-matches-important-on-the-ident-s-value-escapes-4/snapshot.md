@@ -24,3 +24,9 @@ Declaration[0,13] name="a" name[0,1] value[2,13]
   value[1]: Whitespace[3,4] value=" "
   value[2]: Ident[4,13] value="important"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:b important
+```

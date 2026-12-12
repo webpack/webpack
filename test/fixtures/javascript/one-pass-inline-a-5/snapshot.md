@@ -42,3 +42,12 @@ function a(){}a.b;console.log("done");
 ```
 console.log(`done`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {}
+a.b;
+console.log("done");
+
+```

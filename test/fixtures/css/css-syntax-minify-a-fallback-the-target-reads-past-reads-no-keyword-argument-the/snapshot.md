@@ -39,3 +39,9 @@ a{color:red;color:light-dark(canvastext,#000)}
 ```
 a{color:red;color:light-dark(canvastext,#000)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;color:light-dark(canvastext,#000)}
+```

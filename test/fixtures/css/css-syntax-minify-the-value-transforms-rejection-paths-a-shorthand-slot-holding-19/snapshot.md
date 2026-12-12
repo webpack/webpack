@@ -31,3 +31,9 @@ a {
 ```
 a{column-rule:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-rule:medium none red}
+```

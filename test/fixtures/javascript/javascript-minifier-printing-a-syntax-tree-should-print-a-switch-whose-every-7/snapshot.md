@@ -41,3 +41,9 @@ switch(x()){case 1:case 2:g()}
 ```
 switch(x()){case 1:case 2:g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(x()){case 1:case 2:g()}
+```

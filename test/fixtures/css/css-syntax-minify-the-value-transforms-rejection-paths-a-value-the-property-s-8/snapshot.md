@@ -27,3 +27,9 @@ a {
 ```
 a{outline-width:initial}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline-width:initial}
+```

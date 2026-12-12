@@ -32,3 +32,9 @@ a {
 ```
 a{background:none linear-gradient(red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:none linear-gradient(red,blue)}
+```

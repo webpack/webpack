@@ -40,3 +40,9 @@ a{text-decoration:underline;text-decoration:underline dotted 2px}
 ```
 a{text-decoration:underline;text-decoration:underline dotted 2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline;text-decoration:underline dotted 2px}
+```

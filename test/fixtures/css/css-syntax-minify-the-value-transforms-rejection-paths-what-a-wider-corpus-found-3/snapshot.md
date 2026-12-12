@@ -30,3 +30,9 @@ a {
 ```
 a{animation:ease;animation-timing-function:ease}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:ease;animation-timing-function:ease}
+```

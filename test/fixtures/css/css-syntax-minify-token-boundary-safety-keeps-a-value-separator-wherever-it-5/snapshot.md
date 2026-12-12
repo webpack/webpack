@@ -31,3 +31,9 @@ a {
 ```
 a{font-family:My Font,serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:My Font,serif}
+```

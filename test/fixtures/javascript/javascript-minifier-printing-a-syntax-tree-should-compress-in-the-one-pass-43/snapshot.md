@@ -57,3 +57,9 @@ function f(){const t=true,u=false,n=null;return[t,t,t,u,u,u,!t,n,n,n,n]}
 ```
 function f(){let n=null;return[!0,!0,!0,!1,!1,!1,!1,n,n,n,n]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ const t = true, u = false, n = null; return [t, t, t, u, u, u, !t, n, n, n, n] }
+```

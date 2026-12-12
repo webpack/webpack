@@ -54,3 +54,9 @@ Stylesheet[0,52]
 ```
 .a{margin:f(];color:red);top:0}.b{top:1}.c{top:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin:f(];color:red)}.a{top:0}.b{top:1}.c{top:2}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{block-size:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { block-size: 0vb; }
+```

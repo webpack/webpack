@@ -44,3 +44,9 @@ function f(x,y,g){return[x<1!==y>2]}
 ```
 function f(x,y,g){return[x<1!=y>2]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[x<1!==y>2]}
+```

@@ -43,3 +43,9 @@ Document[0,25]
 ```
 warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-tag-ignored warning[25,25]:expected-named-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<tr><noscript><li></html>
+```

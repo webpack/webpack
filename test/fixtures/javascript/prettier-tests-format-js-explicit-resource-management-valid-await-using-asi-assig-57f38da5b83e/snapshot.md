@@ -35,3 +35,13 @@ async function f() {
 ```
 async function f(){await using;using=h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using
+  using = h();
+}
+
+```

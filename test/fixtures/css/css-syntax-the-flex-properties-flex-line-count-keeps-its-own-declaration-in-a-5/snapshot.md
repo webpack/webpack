@@ -36,3 +36,9 @@ a{flex-line-count:2;flex:1}
 ```
 a{flex-line-count:2;flex:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-line-count:2;flex:1}
+```

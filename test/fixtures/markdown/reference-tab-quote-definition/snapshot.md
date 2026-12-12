@@ -22,3 +22,12 @@ Root[0,20]
 >
 > [a]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+>	[a]: /url
+>
+> [a]
+
+```

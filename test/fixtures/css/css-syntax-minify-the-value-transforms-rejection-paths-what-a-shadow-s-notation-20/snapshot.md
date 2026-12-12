@@ -33,3 +33,9 @@ a {
 ```
 a{box-shadow:inset 1px 1px inset}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{box-shadow:inset 1px 1px inset}
+```

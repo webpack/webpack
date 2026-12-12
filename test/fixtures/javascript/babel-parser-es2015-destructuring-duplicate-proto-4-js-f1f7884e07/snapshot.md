@@ -34,3 +34,10 @@ Program[0,54] sourceType="module"
 ```
 ({__proto__:x,__proto__:y,__proto__:z})=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ __proto__: x, __proto__: y, __proto__: z }) => {};
+
+```

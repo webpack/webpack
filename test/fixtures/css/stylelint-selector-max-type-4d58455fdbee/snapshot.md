@@ -27,3 +27,9 @@ Stylesheet[0,35]
   div {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media(min-width: 10rem) { div {} }
+```

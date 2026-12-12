@@ -47,3 +47,9 @@ Stylesheet[0,47]
 ```
 @media print{.kept{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{.gone{color:red}.kept{color:blue}}
+```

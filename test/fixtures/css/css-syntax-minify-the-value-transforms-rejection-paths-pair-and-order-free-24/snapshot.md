@@ -34,3 +34,9 @@ a {
 ```
 a{flex-grow:var(--g);flex-shrink:1;flex-basis:auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-grow:var(--g);flex-shrink:1;flex-basis:auto}
+```

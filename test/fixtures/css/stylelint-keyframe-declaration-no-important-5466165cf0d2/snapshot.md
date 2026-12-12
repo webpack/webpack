@@ -34,3 +34,9 @@ Stylesheet[0,61]
 ```
 @non-keyframes important{from{margin:1px!important}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@non-keyframes important { from { margin: 1px !important; } }
+```

@@ -25,3 +25,9 @@ for (a of b) ;
 ```
 for(a of b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(a of b);
+```

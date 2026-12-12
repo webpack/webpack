@@ -37,3 +37,10 @@ try {
 ```
 try{doThat()}catch(e){say(e)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { doThat(); } catch (e) { say(e) }
+
+```

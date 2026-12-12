@@ -27,3 +27,9 @@ for (const x = 0; ;) ;
 ```
 for(const x=0;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(const x = 0;;);
+```

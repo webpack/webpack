@@ -49,3 +49,9 @@ function f(e, t, g) {
 ```
 function f(e,t,g){x=(e?g("aaaa",e,t,1):g("bbbb",e,t,1))`q`}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(e,t,g){x=(e?g("aaaa",e,t,1):g("bbbb",e,t,1))`q`}
+```

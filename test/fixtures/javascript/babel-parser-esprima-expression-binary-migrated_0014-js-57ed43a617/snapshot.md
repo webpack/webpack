@@ -27,3 +27,10 @@ x ^ y ^ z;
 ```
 x^y^z;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x ^ y ^ z
+
+```

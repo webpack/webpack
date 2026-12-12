@@ -35,3 +35,9 @@ Program[0,21] sourceType="module"
 ```
 (d=>d.b)({a:1})||f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(d=>d.b)({a:1})||f();
+```

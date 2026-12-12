@@ -83,3 +83,12 @@ console.log(function(){let o={n:7,r:/x/};return function(x){console.log(String(x
 ```
 function observe(x){console.log(String(x))}function run(){let o={n:7,r:/x/};return observe(o[/*! @license example */"r"]),7}console.log(run());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function observe(x){console.log(String(x))}
+function run(){const o={n:7,r:/x/};observe(o[/*! @license example */ "r"]);return o.n}
+console.log(run());
+
+```

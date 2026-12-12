@@ -38,3 +38,9 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <div id=a>x</div><p>y<br><p>z
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div id=a>x</div><p>y<br><p>z
+```

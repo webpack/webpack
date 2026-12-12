@@ -42,3 +42,9 @@ a{align-items:flex-start;align-self:flex-end;place-content:space-between space-a
 ```
 a{-ms-flex-align:start;align-items:flex-start;-ms-flex-item-align:end;align-self:flex-end;-ms-flex-pack:distribute;justify-content:space-around;-ms-flex-line-pack:justify;align-content:space-between}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{align-items:flex-start;align-self:flex-end;justify-content:space-around;align-content:space-between}
+```

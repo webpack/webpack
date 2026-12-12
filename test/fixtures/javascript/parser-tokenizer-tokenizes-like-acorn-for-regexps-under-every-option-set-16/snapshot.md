@@ -17,3 +17,9 @@ Program[0,17] sourceType="module"
 ```
 /(?<a>x)|(?<a>y)/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/(?<a>x)|(?<a>y)/
+```

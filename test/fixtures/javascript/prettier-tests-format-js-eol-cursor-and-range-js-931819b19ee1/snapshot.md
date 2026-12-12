@@ -34,3 +34,15 @@ let x;
 ```
 class a{b(){}}let x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+
+class    a {
+  b(   ) {}
+}
+
+let    x
+```

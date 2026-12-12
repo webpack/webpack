@@ -34,3 +34,16 @@ switch (foo) {
 ```
 switch(foo){case 1:case 2:doIt()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(foo) {
+    // foo
+    case 1:
+        // falls through
+    case 2:
+        doIt();
+}
+
+```

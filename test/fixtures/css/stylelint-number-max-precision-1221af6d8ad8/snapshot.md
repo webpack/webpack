@@ -46,3 +46,9 @@ a {
 ```
 a{color:zero(0,one(1.1,two(2.22,three(3.333,zero(calc(.1))))))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: zero(0, one(1.1, two(2.22, ThReE(3.333, zero(calc(0.1)))))); }
+```

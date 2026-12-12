@@ -30,3 +30,9 @@ Stylesheet[0,40]
   ul.list {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width: 700px) { ul.list {} }
+```

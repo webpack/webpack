@@ -51,3 +51,9 @@ Stylesheet[0,72]
 ```
 @container card (width>=400px){.a{transform:translateZ(calc(0% + 1px))}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{transform:translateZ(calc(0% + 1px))}}
+```

@@ -28,3 +28,9 @@ x = { __proto__: 2 };
 ```
 x={__proto__:2};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = {"__proto__": 2 }
+```

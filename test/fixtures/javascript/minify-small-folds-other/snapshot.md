@@ -56,3 +56,15 @@ export default function pick(log){var known=1;if(known)log.push("kept");else log
 ```
 export default function pick(log){return log.push("kept"),log}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default function pick(log) {
+	var known = 1;
+	if (known) log.push("kept");
+	else log.push("never");
+	return log;
+}
+
+```

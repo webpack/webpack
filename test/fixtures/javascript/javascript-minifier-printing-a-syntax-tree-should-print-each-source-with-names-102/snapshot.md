@@ -130,3 +130,9 @@ a.if,a.if,a.𐊧,a?.𐊧,a.ゟ,a.b,a[0],a?.[0],this.x;function n(){}a.b.c.d;
 ```
 a.if,a.if,a.𐊧,a?.𐊧,a.ゟ,a.b,a[0],a?.[0],this.x;function n(){}a.b.c.d;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.if; a['if']; a.𐊧; a?.𐊧; a.ゟ; a['b']; a[0]; a?.[0]; this.x; function n() { new.target } import.meta; a.b.c.d;
+```

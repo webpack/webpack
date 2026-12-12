@@ -44,3 +44,9 @@ class C {
 ```
 let a;class C{static{lbl:{this.b=a}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; class C { static { lbl: { this.b = a } } }
+```

@@ -48,3 +48,10 @@ switch(a){case 3:for(b of c)y();break;default:z()}
 ```
 if(a===3){for(b of c)y()}else z();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case 3: for (b of c) y(); break; default: z() }
+
+```

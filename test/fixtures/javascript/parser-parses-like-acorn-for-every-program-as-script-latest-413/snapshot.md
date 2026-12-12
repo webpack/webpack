@@ -19,3 +19,9 @@ Program[0,9] sourceType="module"
 ```
 x.a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x.\u0061;
+```

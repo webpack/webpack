@@ -38,3 +38,9 @@ a{color:oklch(.648574 .299485 28.958137)}
 ```
 a{color:red;color:color(display-p3 1 .00000360867 .00000153782);color:oklch(.648574 .299485 28.958137)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:oklch(0.648574 0.299485 28.958137)}
+```

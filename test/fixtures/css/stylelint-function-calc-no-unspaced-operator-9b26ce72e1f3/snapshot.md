@@ -32,3 +32,9 @@ a {
 ```
 a{top:rem-calc(10px+ 10px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: rem-calc(10px+ 10px); }
+```

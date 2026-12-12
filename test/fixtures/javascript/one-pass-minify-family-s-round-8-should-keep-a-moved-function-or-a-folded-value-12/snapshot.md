@@ -54,3 +54,9 @@ console.log(g(1, 2));
 ```
 function g(a,b){var r=a+b;return[r][0].toFixed(1)}console.log(g(1,2));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(a,b){var r=a+b;return[r][0].toFixed(1)}console.log(g(1,2))
+```

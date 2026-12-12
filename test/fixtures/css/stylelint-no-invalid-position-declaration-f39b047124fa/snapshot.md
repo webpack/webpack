@@ -9,3 +9,10 @@ ident[0,5] colon[5,6] whitespace[6,7] ident[7,10] semicolon[10,11] whitespace[11
 ```
 Stylesheet[0,30]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+--foo: red;
+a { color: blue; }
+```

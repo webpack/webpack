@@ -34,3 +34,9 @@ a {
 ```
 a{p:clamp(1rad,2deg,3turn)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:clamp(1rad, 2deg, 3turn)}
+```

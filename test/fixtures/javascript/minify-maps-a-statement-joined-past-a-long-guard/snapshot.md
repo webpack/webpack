@@ -39,3 +39,13 @@ function() {
 ```
 a();1,22,function(){work()}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a();
+(1, 22, function () {
+	work();
+}());
+
+```

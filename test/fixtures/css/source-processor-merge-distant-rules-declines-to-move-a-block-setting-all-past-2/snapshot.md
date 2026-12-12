@@ -45,3 +45,9 @@ h1{all:unset}p{color:red}h2{all:unset}
 ```
 h1,h2{all:unset}p{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1{all:unset}p{color:red}h2{all:unset}
+```

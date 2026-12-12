@@ -35,3 +35,9 @@ Stylesheet[0,46]
 ```
 .a{opacity:.166666667;flex:0 0 16.6666667%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{flex:0 0 16.66666667%;opacity:16.66666667%}
+```

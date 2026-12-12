@@ -38,3 +38,9 @@ catch2: {}
 ```
 try{a}catch(e){b}catch2:{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { a } catch (e) { b } catch2: {}
+```

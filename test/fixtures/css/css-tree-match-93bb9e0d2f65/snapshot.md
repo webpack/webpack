@@ -32,3 +32,9 @@ a {
 ```
 a{p:-webkit-calc(1% + 2%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-webkit-calc(1% + 2%)}
+```

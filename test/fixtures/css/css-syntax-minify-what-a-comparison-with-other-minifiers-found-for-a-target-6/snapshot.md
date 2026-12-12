@@ -36,3 +36,9 @@ a{width:1px;width:"var("}
 ```
 a{width:1px;width:"var("}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:1px;width:"var("}
+```

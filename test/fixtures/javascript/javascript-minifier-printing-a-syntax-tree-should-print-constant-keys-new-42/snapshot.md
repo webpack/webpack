@@ -63,3 +63,9 @@ function f(a){var x=(0,a.b);x()}function g(s){var e=(0,eval);e(s)}
 ```
 function f(a){(0,a.b)()}function g(a){(0,eval)(a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var x=(0,a.b);x()}function g(s){var e=(0,eval);e(s)}
+```

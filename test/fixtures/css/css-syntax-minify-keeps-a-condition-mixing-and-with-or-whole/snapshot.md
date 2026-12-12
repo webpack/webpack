@@ -100,3 +100,9 @@ Stylesheet[0,119]
 ```
 @supports(a:b) and (a:b) or (c:d){x{y:z}}@media (a) and (a) or (b){x{y:z}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (a:b) and (a:b) or (c:d){x{y:z}}@supports ((a:b)) and (a:b) or (c:d){x{y:z}}@media (a) and (a) or (b){x{y:z}}
+```

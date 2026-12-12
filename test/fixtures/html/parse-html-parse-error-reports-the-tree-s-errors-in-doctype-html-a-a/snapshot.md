@@ -33,3 +33,9 @@ warning[18,21]:unexpected-start-tag-implies-end-tag warning[21,21]:expected-clos
 ```
 <!doctype html><a></a><a></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><a><a>
+```

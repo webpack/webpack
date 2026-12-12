@@ -39,3 +39,9 @@ a + b c ~ d e {
 ```
 a+b c~d e{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a  +  b  c  ~  d  e{color:red}
+```

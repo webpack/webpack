@@ -47,3 +47,9 @@ function f(o,p){var x=p.q;o.f(x)}
 ```
 function f(f,o){var n=o.q;f.f(n)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,p){var x=p.q;o.f(x)}
+```

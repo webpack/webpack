@@ -42,3 +42,9 @@ Stylesheet[0,33]
 ```
 @supports(a:b) and (c:d){a{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (a:b) and (c:d){a{x:1}}
+```

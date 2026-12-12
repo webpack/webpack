@@ -29,3 +29,12 @@ class Foo {
 ```
 class Foo{accessor=123}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  accessor = 123;
+}
+
+```

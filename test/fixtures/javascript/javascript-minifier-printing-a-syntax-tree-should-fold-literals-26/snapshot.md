@@ -30,3 +30,10 @@ function f() {
 ```
 function f(){return""+/(?<a>x)|(?<a>y)/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return""+/(?<a>x)|(?<a>y)/}
+
+```

@@ -23,3 +23,9 @@ Stylesheet[0,21]
 ```
 a:unknown::before {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:unknown::before { }
+```

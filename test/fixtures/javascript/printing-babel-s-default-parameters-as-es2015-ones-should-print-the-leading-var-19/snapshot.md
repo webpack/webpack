@@ -43,3 +43,9 @@ function f() {
 ```
 function f(){var b=arguments.length>0?arguments[0]:undefined;return[b]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var b=arguments.length>0?arguments[0]:undefined;return[b]}
+```

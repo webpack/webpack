@@ -26,3 +26,10 @@ Document[0,37]
 ```
 <!doctype html><textarea></textarea>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><textarea>
+</textarea>
+```

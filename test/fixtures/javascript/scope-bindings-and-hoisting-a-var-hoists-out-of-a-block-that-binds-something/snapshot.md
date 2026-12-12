@@ -34,3 +34,9 @@ b;
 ```
 {let a;var b}b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ let a; var b; } b;
+```

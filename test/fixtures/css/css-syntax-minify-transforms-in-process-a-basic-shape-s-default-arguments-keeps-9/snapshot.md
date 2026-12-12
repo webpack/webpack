@@ -35,3 +35,9 @@ a {
 ```
 a{clip-path:inset(var(--a) 0 0 0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:inset(var(--a) 0 0 0)}
+```

@@ -39,3 +39,9 @@ if(c)switch(q()){default:g()}
 ```
 if(c)q(),g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(c)switch(q()){default:g()}
+```

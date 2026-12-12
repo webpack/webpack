@@ -31,3 +31,15 @@ const foo = { a: "a", b: "b" };
 ```
 const foo={a:"a",b:"b"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = {
+  a: 'a' /* comment for this line */,
+
+  /* Section B */
+  b: 'b',
+};
+
+```

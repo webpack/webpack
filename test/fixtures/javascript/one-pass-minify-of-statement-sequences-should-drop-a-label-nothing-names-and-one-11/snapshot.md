@@ -41,3 +41,9 @@ L:for(;;){continue L}U:x();
 ```
 L:for(;;){continue L}U:x();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+L:for(;;){continue L}U:x()
+```

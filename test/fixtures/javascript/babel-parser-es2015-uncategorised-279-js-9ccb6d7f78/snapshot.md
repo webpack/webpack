@@ -29,3 +29,9 @@ function x(...{ a }) {}
 ```
 function x(...{a}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function x(...{ a }){}
+```

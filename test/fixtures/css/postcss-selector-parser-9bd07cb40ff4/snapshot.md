@@ -34,3 +34,9 @@ Stylesheet[0,23]
 ```
 [*| href]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[ * | href ]{color:red}
+```

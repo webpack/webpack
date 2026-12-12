@@ -27,3 +27,9 @@ Stylesheet[0,22]
 ```
 @layer{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer { color: red; }
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{transition:foo.8s linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { tRaNsItIoN: foo 0.8s linear; }
+```

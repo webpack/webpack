@@ -27,3 +27,9 @@ a {
 ```
 a{x:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:#ff0000ff}
+```

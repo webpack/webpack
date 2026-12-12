@@ -27,3 +27,10 @@ f < T > e;
 ```
 f<T>e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f<T>(e);
+
+```

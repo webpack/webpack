@@ -31,3 +31,11 @@ new (async x => {});
 ```
 new(async()=>{});new(async x=>{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new (async () => {});
+new (async x => {})();
+
+```

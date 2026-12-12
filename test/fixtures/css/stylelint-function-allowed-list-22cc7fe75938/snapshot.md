@@ -42,3 +42,9 @@ a {
 ```
 a{color:color(#0000 lightness(50%))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: color(rgba(0, 0, 0, 0) lightness(50%)); }
+```

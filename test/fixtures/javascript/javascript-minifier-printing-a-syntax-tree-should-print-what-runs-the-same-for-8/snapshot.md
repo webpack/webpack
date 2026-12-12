@@ -61,3 +61,9 @@ function f(){var x=123;var z=0;z=x&&(z=2);return z}console.log(f());
 ```
 function f(){var n=0;return n=2}console.log(f());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var x=123;var z=0;z=x&&(z=2);return z}console.log(f())
+```

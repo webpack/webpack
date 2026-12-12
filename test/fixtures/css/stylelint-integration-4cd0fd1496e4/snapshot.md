@@ -39,3 +39,11 @@ a {}b {
 b{color:'pink }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+b { color: 'pink }
+
+```

@@ -40,3 +40,9 @@ class C {
 ```
 class C{#x;m(o){return#x in o}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { #x; m(o){ return #x in o; } }
+```

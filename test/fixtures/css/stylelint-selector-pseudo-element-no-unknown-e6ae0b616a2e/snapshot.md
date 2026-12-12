@@ -22,3 +22,9 @@ Stylesheet[0,24]
 ```
 a::part(shadow-part) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::part(shadow-part) { }
+```

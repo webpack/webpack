@@ -65,3 +65,9 @@ Stylesheet[0,77]
 ```
 @layer w{@layer inner{.b{margin:0}.d{padding:0}}.c{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer w{@layer inner{.b{margin:0}}.c{color:blue}@layer inner{.d{padding:0}}}
+```

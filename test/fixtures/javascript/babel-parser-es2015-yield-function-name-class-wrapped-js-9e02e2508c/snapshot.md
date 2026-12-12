@@ -35,3 +35,12 @@ function* wrap() {
 ```
 function*wrap(){class A{*yield(){}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* wrap() {
+    class A {*yield() {}}
+}
+
+```

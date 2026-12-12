@@ -46,3 +46,9 @@ Stylesheet[0,54]
 ```
 @layer a;@layer a.c;@layer a{@layer d{.y{color:blue}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a;@layer a.c;@layer a{@layer d{.y{color:blue}}}
+```

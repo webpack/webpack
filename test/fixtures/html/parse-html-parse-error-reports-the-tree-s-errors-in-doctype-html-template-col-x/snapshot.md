@@ -34,3 +34,9 @@ warning[30,34]:unexpected-end-tag warning[34,34]:eof-in-template
 ```
 <!doctype html><template><col></template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><template><col></x>
+```

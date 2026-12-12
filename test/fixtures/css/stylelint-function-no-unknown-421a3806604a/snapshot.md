@@ -29,3 +29,9 @@ a {
 ```
 a{transform:foo-func(1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: foo-func(1px); }
+```

@@ -35,3 +35,9 @@ if(a){b()}
 ```
 if(a){b()}/* c */
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) { b() } /* c */
+```

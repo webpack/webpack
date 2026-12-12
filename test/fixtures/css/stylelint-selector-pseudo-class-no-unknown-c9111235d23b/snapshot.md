@@ -31,3 +31,9 @@ Stylesheet[0,45]
 ```
 :matches(section, article, aside, nav) h1 {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:matches(section, article, aside, nav) h1 { }
+```

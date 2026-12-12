@@ -21,3 +21,9 @@ error[61,61]:eof-in-qualified-rule
 ```
 op:auto;bottom:0;left:auop:auto;right:0
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+op:auto;right:0em;bottom:0em;left:auop:auto;right:0em;bottom:
+```

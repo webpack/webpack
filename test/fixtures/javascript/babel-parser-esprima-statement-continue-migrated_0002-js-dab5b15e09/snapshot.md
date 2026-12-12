@@ -30,3 +30,10 @@ done: while (true) {
 ```
 done:while(true){continue done}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+done: while (true) { continue done }
+
+```

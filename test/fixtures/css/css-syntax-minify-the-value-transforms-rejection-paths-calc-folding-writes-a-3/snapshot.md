@@ -35,3 +35,9 @@ a {
 ```
 a{color:#bfad40}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:hsl(calc(360/7) 50% 50%)}
+```

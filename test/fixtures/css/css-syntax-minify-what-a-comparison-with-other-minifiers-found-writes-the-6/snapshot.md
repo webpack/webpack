@@ -31,3 +31,9 @@ a {
 ```
 a{animation:1s reverse normal}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:1s reverse normal}
+```

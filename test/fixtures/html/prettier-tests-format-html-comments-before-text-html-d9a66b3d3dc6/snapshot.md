@@ -34,3 +34,12 @@ warning[16,20]:expected-doctype-but-got-chars
 123
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- hello -->
+
+123
+
+```

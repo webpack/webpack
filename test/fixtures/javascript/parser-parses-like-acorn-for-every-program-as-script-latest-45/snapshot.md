@@ -51,3 +51,9 @@ x = a /= / b/;
 ```
 x=/ab+c/gi;x=/[/]/;x=a/b/c;x=/=/;x=a/=/ b/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = /ab+c/gi; x = /[/]/; x = a / b / c; x = /=/; x = a /=/ b/;
+```

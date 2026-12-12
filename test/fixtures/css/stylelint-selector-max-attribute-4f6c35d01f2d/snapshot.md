@@ -33,3 +33,10 @@ Stylesheet[0,60]
 ```
 [type="text"], [type="number"][name="quality"][disabled] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"], 
+[type="number"][name="quality"][disabled] {}
+```

@@ -37,3 +37,9 @@ a {
 ```
 a{margin:20px 10px 30px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { MARGIN-LEFT: 10px; MARGIN-RIGHT: 10px; MARGIN-TOP: 20px; MARGIN-BOTTOM: 30px; }
+```

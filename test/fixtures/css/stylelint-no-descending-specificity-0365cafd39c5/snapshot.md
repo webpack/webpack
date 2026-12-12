@@ -38,3 +38,9 @@ p::-moz-focus-inner {
 ```
 p::-moz-focus-inner{color:red}p{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p::-moz-focus-inner { color: red; } p { color: red; }
+```

@@ -33,3 +33,9 @@ Stylesheet[0,18]
 ```
 .a{&-x{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{&-x{color:red}}
+```

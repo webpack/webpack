@@ -29,3 +29,9 @@ if (f(g(), h())) ;
 ```
 if(f(g(),h()));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(/*#__PURE__*/f(g(),h()));
+```

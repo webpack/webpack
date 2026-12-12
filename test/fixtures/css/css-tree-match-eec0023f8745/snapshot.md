@@ -31,3 +31,9 @@ a {
 ```
 a{p:(b,b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:(b, b)}
+```

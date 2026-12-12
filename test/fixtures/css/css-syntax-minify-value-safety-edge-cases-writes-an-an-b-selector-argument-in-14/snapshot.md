@@ -30,3 +30,9 @@ a:nth-last-of-type(1) {
 ```
 a:last-of-type{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-last-of-type(1){b:c}
+```

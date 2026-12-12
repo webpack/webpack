@@ -54,3 +54,9 @@ Array[Symbol.species]=g;Array.prototype.constructor=h;x=[1].concat(2);
 ```
 Array[Symbol.species]=g,Array.prototype.constructor=h,x=[1].concat(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Array[Symbol.species]=g;Array.prototype.constructor=h;x=[1].concat(2)
+```

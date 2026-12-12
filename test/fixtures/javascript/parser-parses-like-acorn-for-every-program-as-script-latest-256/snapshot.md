@@ -30,3 +30,9 @@ y;
 ```
 do{x}while(a);y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+do x; while (a) y;
+```

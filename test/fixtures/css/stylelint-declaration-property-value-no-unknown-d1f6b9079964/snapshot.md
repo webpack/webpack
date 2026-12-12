@@ -39,3 +39,9 @@ a {
 ```
 a{width:calc-size(auto,round(up,size,1px))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: calc-size(auto, round(up, size, 1px)); }
+```

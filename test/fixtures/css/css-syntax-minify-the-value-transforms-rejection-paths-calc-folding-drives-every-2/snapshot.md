@@ -31,3 +31,9 @@ a {
 ```
 a{x:step-start}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:steps(calc(1),start)}
+```

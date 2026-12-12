@@ -21,3 +21,9 @@ error[3,3]:eof-in-qualified-rule
 ```
 String[0,3] value="x" value[1,2]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"x"
+```

@@ -31,3 +31,9 @@ a {
 ```
 a{font:14px/1.42857143 x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:14px/1.4285714286 x}
+```

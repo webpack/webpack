@@ -33,3 +33,9 @@ a {
 ```
 a{p:var(--foo,1 foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:var(--foo, 1 foo)}
+```

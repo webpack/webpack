@@ -28,3 +28,9 @@ a {
 ```
 a{filter:invert()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:invert(1)}
+```

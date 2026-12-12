@@ -26,3 +26,9 @@ error[122,122]:eof-in-tag
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path id="a" d="M010 020L010 030"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path id="a" d="M010 020L010 030"/><animate href="#a" attributeName="d" to="M1 1"/
+```

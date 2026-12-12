@@ -61,3 +61,9 @@ error[62,62]:eof-in-qualified-rule
 ```
 @media print{@layer x{}{y z@media print{@layer x{}{y/**/ z}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{@layer x{}{y/**/ z@media print{@layer x{}{y/**/ z
+```

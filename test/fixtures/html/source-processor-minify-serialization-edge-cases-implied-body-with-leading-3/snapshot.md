@@ -25,3 +25,9 @@ warning[1,4]:expected-doctype-but-got-chars
 ```
 foo
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ foo
+```

@@ -43,3 +43,9 @@ b {
 ```
 b{font:14px/32px -apple-system,BlinkMacSystemFont,sans-serif,sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b { font: normal 14px/32px -apple-system, BlinkMacSystemFont, sans-serif, sans-serif; }
+```

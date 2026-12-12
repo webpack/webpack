@@ -33,3 +33,9 @@ a {
 ```
 a{right:max(100vw,0rem))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { right: max(100vw, 0rem)); }
+```

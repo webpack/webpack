@@ -38,3 +38,15 @@ a = () => null;
 ```
 a=()=>null;a=()=>null;a=()=>null;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a = () /* before arrow */ =>
+null;
+a = () => /* after arrow */
+null;
+a = (/* in parentheses */) =>
+null;
+
+```

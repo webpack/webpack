@@ -22,3 +22,9 @@ Stylesheet[0,16]
   a {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"@media {\r\n\ta {}}"
+```

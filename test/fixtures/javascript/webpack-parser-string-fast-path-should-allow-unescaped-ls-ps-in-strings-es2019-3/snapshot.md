@@ -31,3 +31,9 @@ var x="a\tb\u2028c";
 ```
 throws: Unterminated string constant (1:8)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = "a\tb c"
+```

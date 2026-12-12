@@ -65,3 +65,9 @@ function f(){var g=function(){return 1};h(g)+1}function i(){var k=()=>{};h(k)}
 ```
 function f(){h(function(){return 1})+1}function i(){h(()=>{})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var g = function(){ return 1 }; h(g) + 1 } function i(){ var k = () => {}; h(k) }
+```

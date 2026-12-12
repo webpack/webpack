@@ -30,3 +30,12 @@ export { toString };
 ```
 const toString=1;export{toString};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const toString = 1;
+
+export { toString };
+
+```

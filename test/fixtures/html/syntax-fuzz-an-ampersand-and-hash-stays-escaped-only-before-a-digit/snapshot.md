@@ -38,3 +38,9 @@ warning[0,77]:expected-doctype-but-got-start-tag warning[109,109]:expected-closi
 ```
 <a a=&amp;#1 b=&amp;#xa c=&#x d=&#a e=&amp;#x; f=&#;>&# &amp;#1 &amp;#X; &#xg</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a a="&amp;#1" b="&amp;#xa" c="&amp;#x" d="&amp;#a" e="&amp;#x;" f="&amp;#;">&amp;# &amp;#1 &amp;#X; &amp;#xg
+```

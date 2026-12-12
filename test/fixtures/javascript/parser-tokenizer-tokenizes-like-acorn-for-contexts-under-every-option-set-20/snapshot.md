@@ -33,3 +33,9 @@ x = { function: /re/, class: 1 } / 2;
 ```
 x={function:/re/,class:1}/2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { function: /re/, class: 1 } / 2
+```

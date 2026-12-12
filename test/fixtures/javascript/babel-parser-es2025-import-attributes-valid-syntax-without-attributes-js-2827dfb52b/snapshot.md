@@ -25,3 +25,10 @@ import foo from "foo.json";
 ```
 import foo from"foo.json";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import foo from "foo.json";
+
+```

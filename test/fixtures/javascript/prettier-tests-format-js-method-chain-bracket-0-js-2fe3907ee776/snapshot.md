@@ -52,3 +52,18 @@ function a() {
 ```
 function a(){function b(){queryThenMutateDOM(()=>{title=SomeThing.call(root,"someLongStringThatPushesThisTextReallyFar")[0]})}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+  function b() {
+	queryThenMutateDOM(
+      () => {
+        title = SomeThing.call(root, 'someLongStringThatPushesThisTextReallyFar')[0];
+      }
+    );
+  }
+}
+
+```

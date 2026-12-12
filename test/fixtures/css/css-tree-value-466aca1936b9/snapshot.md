@@ -28,3 +28,9 @@ a {
 ```
 a{p:expression(expression())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:expression(expression())}
+```

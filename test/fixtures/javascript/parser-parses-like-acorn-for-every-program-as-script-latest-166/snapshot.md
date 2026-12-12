@@ -60,3 +60,9 @@ import j, * as k from "f";
 ```
 import a from"a";import*as b from"b";import{c,d as e,"f"as g}from"c";import"d";import h,{i}from"e";import j,*as k from"f";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from 'a'; import * as b from 'b'; import { c, d as e, 'f' as g } from 'c'; import 'd'; import h, { i } from 'e'; import j, * as k from 'f';
+```

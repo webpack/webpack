@@ -35,3 +35,9 @@ Stylesheet[0,22]
 ```
 :is(.s,.s select){x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.s,.s select){x:1}
+```

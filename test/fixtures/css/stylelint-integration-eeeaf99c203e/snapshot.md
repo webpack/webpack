@@ -21,3 +21,9 @@ Stylesheet[48,56]
 ```
 a, a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable declaration-no-important */ a, a {}
+```

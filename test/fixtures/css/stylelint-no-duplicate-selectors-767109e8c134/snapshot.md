@@ -45,3 +45,9 @@ a b {
 ```
 a b{top:0}a{b,c{color:pink}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a b { top: 0; } a { b, c { color: pink; } }
+```

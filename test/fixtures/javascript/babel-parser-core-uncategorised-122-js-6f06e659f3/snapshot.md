@@ -27,3 +27,9 @@ universe[galaxyName, otherUselessName];
 ```
 universe[galaxyName,otherUselessName];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+universe[galaxyName, otherUselessName]
+```

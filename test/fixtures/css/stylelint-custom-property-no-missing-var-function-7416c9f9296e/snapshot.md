@@ -35,3 +35,9 @@ Stylesheet[0,51]
 ```
 @property --foo{}a{top:anchor(--foo bottom)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo {} a { top: anchor(--foo bottom); }
+```

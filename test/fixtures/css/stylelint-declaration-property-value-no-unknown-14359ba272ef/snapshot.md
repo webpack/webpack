@@ -28,3 +28,12 @@ a {
 ```
 a{top:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+				top: /* a comment */
+					red;
+			}
+```

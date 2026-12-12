@@ -123,3 +123,29 @@ var log=[];function tested(x){log.push("tested")}function counted(x){log.push(ar
 ```
 var log=[];function tested(e){log.push("tested")}function counted(e){log.push(arguments.length)}function effect(){return log.push("effect"),1}tested(),tested(effect()),counted(1),log.push(1),console.log(log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function tested(x) {
+	if (x) {
+	}
+	log.push("tested");
+}
+function counted(x) {
+	if (x) {
+	}
+	log.push(arguments.length);
+}
+function effect() {
+	log.push("effect");
+	return 1;
+}
+tested(1);
+tested(effect());
+counted(1);
+log.push(tested.length);
+console.log(log.join());
+
+```

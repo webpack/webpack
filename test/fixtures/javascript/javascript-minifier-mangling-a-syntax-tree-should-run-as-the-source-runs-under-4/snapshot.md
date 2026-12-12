@@ -88,3 +88,9 @@ result=function(){var t=[];try{throw 1}catch(r){try{throw 2}catch(o){t.push(r,o)
 ```
 result=function(){var t=[];try{throw 1}catch(r){try{throw 2}catch(o){t.push(r,o)}}return t.join()}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function () { var o = []; try { throw 1 } catch (e) { try { throw 2 } catch (f) { o.push(e, f) } } return o.join() })();
+```

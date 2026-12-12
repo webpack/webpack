@@ -37,3 +37,11 @@ warning[16,74]:non-void-html-element-start-tag-with-trailing-solidus warning[75,
 <!doctype html><script xmlns=http://www.w3.org/1999/xhtml src=[...]>
 </script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<script xmlns="http://www.w3.org/1999/xhtml" src="[...]"/>
+
+```

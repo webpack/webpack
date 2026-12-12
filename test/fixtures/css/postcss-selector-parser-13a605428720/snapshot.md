@@ -30,3 +30,9 @@ Stylesheet[0,24]
 ```
 :not(){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not( /*c*/ ){color:red}
+```

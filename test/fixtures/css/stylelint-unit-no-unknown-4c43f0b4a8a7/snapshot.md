@@ -32,3 +32,9 @@ a {
 ```
 a{grid-template-columns:repeat(12,1fr)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-template-columns: repeat(12, 1fr); }
+```

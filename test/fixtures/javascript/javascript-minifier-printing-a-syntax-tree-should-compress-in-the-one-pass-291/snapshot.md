@@ -65,3 +65,9 @@ function f(a,b){var r=function(x,y){var v;v=g(y);return v}(a,b);return[r,r]}
 ```
 function f(r,n){var v=g(n);return[v,v]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){var r=function(x,y){var v;v=g(y);return v}(a,b);return[r,r]}
+```

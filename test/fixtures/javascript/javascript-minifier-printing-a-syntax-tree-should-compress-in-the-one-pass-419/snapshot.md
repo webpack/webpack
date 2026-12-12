@@ -32,3 +32,9 @@ x();
 ```
 {/*! keep */}x();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{/*! keep */}x()
+```

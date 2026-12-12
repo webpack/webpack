@@ -30,3 +30,9 @@ class Test {
 ```
 class Test{async(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Test { async() {} }
+```

@@ -24,3 +24,9 @@ Stylesheet[0,27]
 ```
 ul[target=_blank].class {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ul[target=_blank].class { }
+```

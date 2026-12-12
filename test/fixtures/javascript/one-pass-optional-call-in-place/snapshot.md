@@ -142,3 +142,28 @@ var obj={prop:(console.log("foo"),console.log("bar"),2),none:null,pair:2};consol
 ```
 function foo(){return console.log("foo"),1}function bar(){return console.log("bar"),2}var obj={prop:(foo(),bar()),none:null,pair:2};console.log(obj.prop,obj.none,obj.pair);var x=function(){return"value"}();console.log(x,"element");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo() {
+	console.log("foo");
+	return 1;
+}
+function bar() {
+	console.log("bar");
+	return 2;
+}
+var obj = {
+	prop: (() => (foo(), bar()))?.(),
+	none: (() => null)?.(),
+	pair: (() => (1, 2))?.()
+};
+console.log(obj.prop, obj.none, obj.pair);
+var x;
+x = (function () {
+	return "value";
+})?.();
+console.log(x, [(() => "element")?.()][0]);
+
+```

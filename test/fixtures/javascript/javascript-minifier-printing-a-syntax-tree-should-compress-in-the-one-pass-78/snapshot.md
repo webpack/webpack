@@ -88,3 +88,9 @@ function f(){g();return 1}x=f();function k(){h();return{a:1}}y=k().a;function m(
 ```
 x=(g(),1),y=(h(),{a:1}).a,a(),q(),b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){g();return 1}x=f();function k(){h();return{a:1}}y=k().a;function m(){q();return 2}a(),m(),b()
+```

@@ -45,3 +45,9 @@ function f(a){var b=a&&c;return b?1:2}
 ```
 function f(a){return a&&c?1:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var b=a&&c;return b?1:2}
+```

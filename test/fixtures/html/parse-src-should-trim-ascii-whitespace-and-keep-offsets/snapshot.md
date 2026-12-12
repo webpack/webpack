@@ -31,3 +31,9 @@ a.png
 ```
 [["a.png",2,7]]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+  a.png  
+```

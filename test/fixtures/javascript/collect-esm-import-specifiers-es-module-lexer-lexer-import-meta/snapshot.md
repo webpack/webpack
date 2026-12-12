@@ -37,3 +37,12 @@ console.log(import.meta.url);
 ```
 export var hello="world";console.log(import.meta.url);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      export var hello = 'world';
+      console.log(import.meta.url);
+    
+```

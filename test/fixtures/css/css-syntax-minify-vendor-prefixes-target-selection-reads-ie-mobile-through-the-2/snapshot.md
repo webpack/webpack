@@ -36,3 +36,9 @@ a{-ms-flex-order:1;order:1}
 ```
 a{-ms-flex-order:1;order:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-ms-flex-order:1;order:1}
+```

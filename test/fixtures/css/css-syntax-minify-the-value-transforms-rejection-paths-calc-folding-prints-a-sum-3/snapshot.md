@@ -35,3 +35,9 @@ a {
 ```
 a{x:calc(50% + .5px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc((100% + 1px)/2)}
+```

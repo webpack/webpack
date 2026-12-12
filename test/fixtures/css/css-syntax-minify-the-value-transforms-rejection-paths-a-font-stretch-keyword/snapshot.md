@@ -27,3 +27,9 @@ a {
 ```
 a{--x:condensed}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:condensed}
+```

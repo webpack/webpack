@@ -198,3 +198,34 @@ function member(o){return({x:o.result}=o),o.result}function name(o){let value=0;
 ```
 console.log(function(e){return({x:e.result}=e),e.result}({x:5}),function(){let o=0;return({x:o}={x:7}),o}(),function(e){for({x:e.result}of[e]);return e.result}({x:8}),1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function member(o) {
+	const key = "x";
+	({ [key]: o.result } = o);
+	return o.result;
+	key = 1;
+}
+function name(o) {
+	const key = "x";
+	let value = 0;
+	({ [key]: value } = o);
+	return value;
+	key = 1;
+}
+function forOf(o) {
+	const key = "x";
+	for ({ [key]: o.result } of [o]);
+	return o.result;
+	key = 1;
+}
+function shorthand(o) {
+	let a = 1;
+	if (false) ({ a } = o);
+	return a;
+}
+console.log(member({ x: 5 }), name({ x: 7 }), forOf({ x: 8 }), shorthand({ a: 2 }));
+
+```

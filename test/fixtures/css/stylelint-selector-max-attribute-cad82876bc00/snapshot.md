@@ -33,3 +33,9 @@ Stylesheet[0,41]
   [name="message"] > & {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"] { [name="message"] > & {} }
+```

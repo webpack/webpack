@@ -48,3 +48,9 @@ x =
 ```
 x={get width(){return m_width},set width(width){m_width=width}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get width() { return m_width }, set width(width) { m_width = width; } }
+```

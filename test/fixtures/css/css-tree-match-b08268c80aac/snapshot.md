@@ -32,3 +32,9 @@ a {
 ```
 a{p:-ms-calc(1px + 1%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-ms-calc(1px + 1%)}
+```

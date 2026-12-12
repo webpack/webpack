@@ -29,3 +29,9 @@ a {
 ```
 a{padding-inline:1rem}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{padding-inline:1rem 1rem}
+```

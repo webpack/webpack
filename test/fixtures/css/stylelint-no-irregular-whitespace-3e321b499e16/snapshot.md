@@ -32,3 +32,9 @@ a[title="irregular　whitespace"] {
 ```
 a[title=irregular　whitespace]{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[title="irregular　whitespace"] { color: pink; }
+```

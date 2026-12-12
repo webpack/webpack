@@ -46,3 +46,9 @@ function f(){switch(a){case 1:b();break;default:}}
 ```
 function f(){a===1&&b()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(a){case 1:b();break;default:}}
+```

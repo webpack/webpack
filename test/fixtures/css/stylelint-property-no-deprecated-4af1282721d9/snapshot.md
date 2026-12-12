@@ -28,3 +28,9 @@ a {
 ```
 a{page-break-before:always}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { page-break-before: always; }
+```

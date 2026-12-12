@@ -42,3 +42,9 @@ a{b:c;b:{b:c}}
 ```
 a{b:c;b:{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}a{b:{b:c}
+```

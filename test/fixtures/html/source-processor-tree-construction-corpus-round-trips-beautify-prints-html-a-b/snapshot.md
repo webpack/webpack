@@ -29,3 +29,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[25,35]:non-html-root wa
 ```
 <html a=b><template><div><span></span></div></template></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html a=b><template><div><html b=c><span></template>
+```

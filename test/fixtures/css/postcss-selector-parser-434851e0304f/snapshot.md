@@ -30,3 +30,9 @@ Stylesheet[0,25]
 ```
 [name=james]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[name="james"]{color:red}
+```

@@ -40,3 +40,9 @@ a{color:#10203080}
 ```
 a{color:rgba(16,32,48,.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in srgb,transparent,#102030)}
+```

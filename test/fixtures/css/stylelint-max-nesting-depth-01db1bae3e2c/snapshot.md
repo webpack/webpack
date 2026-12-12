@@ -38,3 +38,9 @@ a {
 ```
 a{b{c{top:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { c { top: 0; }}}
+```

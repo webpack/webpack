@@ -35,3 +35,9 @@ f = function({ x } = { x: 10 }) {};
 ```
 f=function({x}={x:10}){};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f = function({x} = {x: 10}) {}
+```

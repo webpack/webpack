@@ -35,3 +35,9 @@ Stylesheet[0,63]
 ```
 @font-feature-values Font One{@styleset{nice-style:12}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-feature-values Font One { @styleset { nice-style: 12; } }
+```

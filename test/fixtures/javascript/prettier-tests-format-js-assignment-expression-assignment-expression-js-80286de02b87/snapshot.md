@@ -35,3 +35,10 @@ this.size = this._origin = this._capacity = 0;
 ```
 this.size=this._origin=this._capacity=0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+this.size = this._origin = this._capacity = 0;
+
+```

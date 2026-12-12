@@ -22,3 +22,9 @@ Program[0,14] sourceType="module"
 ```
 Math.sin(...a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Math.sin(...a)
+```

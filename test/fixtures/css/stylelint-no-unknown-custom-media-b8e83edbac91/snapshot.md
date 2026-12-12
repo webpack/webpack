@@ -41,3 +41,9 @@ error[57,57]:eof-in-qualified-rule
 ```
 @custom-media --foo (width<=30em);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --foo (max-width: 30em); @media (--foo) {};
+```

@@ -22,3 +22,9 @@ Stylesheet[0,17]
 ```
 [href^=https] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[href^=https] { }
+```

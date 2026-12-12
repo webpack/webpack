@@ -29,3 +29,9 @@ RightCurlyBracket[2,3] value="}"
 ```
 warning[2,3]:unexpected-right-curly-bracket
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+)]}
+```

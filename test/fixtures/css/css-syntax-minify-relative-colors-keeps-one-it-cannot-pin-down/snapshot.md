@@ -37,3 +37,9 @@ a {
 ```
 a{color:rgb(from var(--x) r g b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from var(--x) r g b)}
+```

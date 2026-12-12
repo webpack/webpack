@@ -28,3 +28,9 @@ a {
 ```
 a{background:-moz-element(#Abc)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:-moz-element(#Abc)}
+```

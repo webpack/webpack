@@ -26,3 +26,10 @@ export var foo = 1;
 ```
 export var foo=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export var foo = 1;
+
+```

@@ -54,3 +54,14 @@ const fooooba4 = fooobaarbazzItems || foo ? foo : bar;
 ```
 const fooooba1=fooobaarbazzItems||foo;const fooooba2=fooobaarbazzItems+foo;const fooooba3=fooobaarbazzItems||foo?foo:bar;const fooooba4=fooobaarbazzItems||foo?foo:bar;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const fooooba1 = /** @type {Array.<fooo.barr.baaaaaaz>} */ (fooobaarbazzItems || foo);
+const fooooba2 = /** @type {Array.<fooo.barr.baaaaaaz>} */ (fooobaarbazzItems + foo);
+const fooooba3 = /** @type {Array.<fooo.barr.baaaaaaz>} */ (fooobaarbazzItems || foo) ? foo : bar;
+const fooooba4 = /** @type {Array.<fooo.barr.baaaaaaz>} */
+  (fooobaarbazzItems || foo) ? foo : bar;
+
+```

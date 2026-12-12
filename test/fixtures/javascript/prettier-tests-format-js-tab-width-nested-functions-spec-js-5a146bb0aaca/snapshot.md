@@ -48,3 +48,20 @@ function a() {
 ```
 const c=()=>{};function a(){return function b(){return()=>function(){return c}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const c = () => {};
+
+function a() {
+  return function b() {
+    return () => {
+      return function() {
+        return c;
+      }
+    }
+  }
+}
+
+```

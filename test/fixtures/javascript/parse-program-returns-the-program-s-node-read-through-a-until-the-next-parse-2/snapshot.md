@@ -30,3 +30,9 @@ g();
 ```
 throws: javascript syntax: `output` is the older name of `format`, so only one of them may be given
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+g()
+```

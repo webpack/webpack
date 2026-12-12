@@ -33,3 +33,9 @@ a {
 ```
 a{b:url(./i)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:URL(./i
+```

@@ -29,3 +29,9 @@ a {
 ```
 a{display:inline}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:inline flow}
+```

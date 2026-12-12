@@ -25,3 +25,10 @@ sun => earth;
 ```
 sun=>earth;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(sun) => earth
+
+```

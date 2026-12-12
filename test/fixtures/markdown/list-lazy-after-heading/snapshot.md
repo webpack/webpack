@@ -23,3 +23,11 @@ Root[0,18]
 
 outside
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- # Title
+outside
+
+```

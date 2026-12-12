@@ -27,3 +27,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[16,21]:unexpected-inhead
 ```
 <head><noscript></br><!--foo--></noscript></head>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<head><noscript></br><!--foo--></noscript>
+```

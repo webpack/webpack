@@ -202,3 +202,58 @@ var log=[];function run(make,sink){sink(make()),sink(make()+1),function(){try{th
 ```
 var log=[];function run(n,e){e(n()),e(n()+1),function(){try{throw Error("x")}catch(r){e(r.message);return}}()}function scoped(){{function n(){return"inner"}}return typeof n}run(function(){return log.push("made"),log.length},function(n){log.push(n)}),console.log(scoped(),log);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function run(make, sink) {
+	function assigned() {
+		var value;
+		value = make();
+		{
+			sink(value);
+		}
+	}
+	function declared() {
+		var value = make();
+		{
+			sink(value + 1);
+		}
+	}
+	function caught() {
+		var e;
+		try {
+			throw new Error("x");
+		} catch (error) {
+			e = error;
+			{
+				sink(e.message);
+			}
+			return null;
+		}
+	}
+	assigned();
+	declared();
+	caught();
+}
+function scoped() {
+	{
+		function inner() {
+			return "inner";
+		}
+	}
+	return typeof inner;
+}
+run(
+	function () {
+		log.push("made");
+		return log.length;
+	},
+	function (value) {
+		log.push(value);
+	}
+);
+console.log(scoped(), log);
+
+```

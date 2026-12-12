@@ -37,3 +37,12 @@ export default m256 + 24;
 ```
 const n256=256;const m256=n256*4;export default m256+24;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n256 = 256;
+const m256 = n256 * 4;
+export default m256 + 24;
+
+```

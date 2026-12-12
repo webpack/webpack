@@ -23,3 +23,9 @@ Stylesheet[0,36]
 ```
 [data-style=value][data-loading] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[data-style=value][data-loading] { }
+```

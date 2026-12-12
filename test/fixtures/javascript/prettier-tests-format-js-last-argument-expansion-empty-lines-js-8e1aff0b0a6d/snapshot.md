@@ -37,3 +37,16 @@ all_verylongcall_verylongcall_verylongcall_verylongcall_verylongcall(
 ```
 all_verylongcall_verylongcall_verylongcall_verylongcall_verylongcall((a,b)=>{console.log()});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+all_verylongcall_verylongcall_verylongcall_verylongcall_verylongcall(
+  (a,
+
+   b) => {
+    console.log()
+  }
+)
+
+```

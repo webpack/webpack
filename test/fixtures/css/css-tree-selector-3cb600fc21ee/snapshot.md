@@ -15,3 +15,9 @@ Stylesheet[0,28]
 ```
 error[28,28]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:-webkit-any(.a{){color:red}
+```

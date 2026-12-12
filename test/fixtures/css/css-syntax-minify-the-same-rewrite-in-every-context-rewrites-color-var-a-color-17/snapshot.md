@@ -41,3 +41,9 @@ Stylesheet[0,27]
 ```
 .p{&:hover{color:var(--b)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{color:var(--b)}}
+```

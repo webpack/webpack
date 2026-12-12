@@ -39,3 +39,13 @@ Document[0,165]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:y="urn:y"><rect width="1" height="1" y:note="2"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x" xmlns:y="urn:y">
+	<g display="none" x:note="1"><x:data/></g>
+	<rect width="1" height="1" y:note="2"/>
+</svg>
+
+```

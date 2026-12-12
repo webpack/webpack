@@ -43,3 +43,9 @@ import a from"b"with{type:"json"};a();x="json";
 ```
 import o from"b"with{type:"json"};o(),x=`json`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from 'b' with { type: 'json' }; a(); x = 'json'
+```

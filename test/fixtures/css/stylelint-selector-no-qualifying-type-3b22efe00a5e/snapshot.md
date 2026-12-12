@@ -22,3 +22,9 @@ Stylesheet[0,15]
 ```
 a:hover #id {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover #id { }
+```

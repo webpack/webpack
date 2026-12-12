@@ -40,3 +40,9 @@ warning[23,24]:unexpected-equals-sign-before-attribute-name warning[30,34]:adopt
 ```
 <!doctype html><b x="" =y></b><p><b x="" =y>a</b>b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><b x="" =y><p>a</b>b
+```

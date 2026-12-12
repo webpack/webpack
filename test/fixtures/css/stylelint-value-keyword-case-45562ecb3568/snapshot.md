@@ -42,3 +42,9 @@ a {
 ```
 a{animation:3s ease-in 1s 2 reverse both paused aNiMaTiOn-NaMe}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: 3s ease-in 1s 2 reverse both paused aNiMaTiOn-NaMe; }
+```

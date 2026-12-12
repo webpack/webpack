@@ -40,3 +40,9 @@ Stylesheet[0,49]
 ```
 .b{top:1px}@-moz-document url-prefix(){.a{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.b{top:1px}@-moz-document url-prefix(){.a{top:0}}
+```

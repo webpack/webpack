@@ -15,3 +15,9 @@ Stylesheet[0,51]
 ```
 error[51,51]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+  COLOR : #ff0000 ;  margin : 10px 10px 10px 10px  
+```

@@ -47,3 +47,9 @@ Stylesheet[0,78]
 ```
 @keyframes k{0%{cursor:pointer;line-height:0;display:block;position:relative}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{cursor:pointer;line-height:0;display:block;position:relative}}
+```

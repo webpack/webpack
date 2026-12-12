@@ -27,3 +27,9 @@ Program[0,17] sourceType="script"
 ```
 import.defer("x");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.defer("x")
+```

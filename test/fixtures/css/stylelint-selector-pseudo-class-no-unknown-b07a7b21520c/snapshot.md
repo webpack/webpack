@@ -28,3 +28,9 @@ Stylesheet[0,35]
 ```
 p:has(img):not(:has(:not(img))) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p:has(img):not(:has(:not(img))) { }
+```

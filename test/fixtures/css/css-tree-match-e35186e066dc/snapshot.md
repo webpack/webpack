@@ -31,3 +31,9 @@ a {
 ```
 a{p:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:min(2, 3)}
+```

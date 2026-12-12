@@ -33,3 +33,9 @@ a {
 ```
 a{opacity:.8}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { opacity: calc(0.5 + 0.3); }
+```

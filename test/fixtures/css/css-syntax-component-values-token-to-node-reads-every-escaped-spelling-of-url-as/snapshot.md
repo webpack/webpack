@@ -22,3 +22,9 @@ error[30,30]:eof-in-qualified-rule
 Function[0,30] name="urm" name[0,27]
   value: Ident[28,29] value="a"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"\\000075\r\n\\000072\r\n\\00006d\r\n(a)"
+```

@@ -85,3 +85,9 @@ var a=0;for(;c<b;c++)use();if(x){var d;for(d in b)use()}class C{static{var e=0;f
 ```
 for(var a=0;c<b;c++)use();if(x)for(var d in b)use();class C{static{for(;c<b;c++)use()}}use(C);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a=0;for(;c<b;c++)use();if(x){var d;for(d in b)use()}class C{static{var e=0;for(;c<b;c++)use()}}use(C)
+```

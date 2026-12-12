@@ -28,3 +28,9 @@ a {
 ```
 a{p:test(n)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:test(/*test*/n/*test*/)}
+```

@@ -40,3 +40,9 @@ Stylesheet[0,37]
 ```
 @layer a{.y{color:blue}}.u{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a{.y{color:blue}}.u{color:red}
+```

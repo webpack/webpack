@@ -32,3 +32,9 @@ warning[0,37]:expected-doctype-but-got-start-tag warning[37,37]:expected-closing
 ```
 <audio crossorigin=use-credentials></audio>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<audio crossorigin="use-credentials">
+```

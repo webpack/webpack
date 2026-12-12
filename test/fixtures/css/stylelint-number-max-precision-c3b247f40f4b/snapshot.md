@@ -29,3 +29,9 @@ a {
 ```
 a{color:one(1.1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: ONE(1.1); }
+```

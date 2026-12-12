@@ -56,3 +56,9 @@ Document[0,11]
 ```
 warning[3,10]:unexpected-end-tag warning[3,10]:unexpected-end-tag warning[11,11]:expected-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<g></path>X
+```

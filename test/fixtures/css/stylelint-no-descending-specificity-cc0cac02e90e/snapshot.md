@@ -42,3 +42,9 @@ a:hover {
 ```
 a:hover,a:hover:before{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover { color: red; } a:hover::before { color: red; }
+```

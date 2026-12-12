@@ -34,3 +34,9 @@ warning[22,23]:unexpected-character-implies-table-voodoo warning[23,24]:unexpect
 ```
 <!doctype html>abc<table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><table>abc<!--foo-->
+```

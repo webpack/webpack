@@ -47,3 +47,20 @@ a={viewer:graphql`
     }
   `};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a = {
+  viewer: graphql`
+    fragment x on Viewer {
+      y(named: [
+        "projects_feedback_ids" # PROJECTS_FEEDBACK_IDS
+      ]) {
+        name
+      }
+    }
+  `,
+}
+
+```

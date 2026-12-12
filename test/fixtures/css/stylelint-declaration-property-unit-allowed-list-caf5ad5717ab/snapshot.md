@@ -31,3 +31,9 @@ a::before {
 ```
 a:before{font-size:"1.2rem"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { font-size: "1.2rem"}
+```

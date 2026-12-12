@@ -989,3 +989,178 @@ var log=[];function dead(x){if(x==null)x=1;log.push(x)}function readAfter(x){a1=
 ```
 var log=[];function dead(x){x??(x=1),log.push(x)}function readAfter(x){a1=x,a1==null&&(a1=1),log.push(a1),log.push(x);var a1}function inLoop(x){for(var i=0;i<2;i++)a1=x,a1==null&&(a1=1),log.push(a1);var a1}function closure(x){return a1=x,a1==null&&(a1=1),log.push(a1),function(){return x};var a1}function mapped(x){a1=x,a1==null&&(a1=1),log.push(a1),log.push(arguments[0]);var a1}function outer(x){return function(e){e.done||(b1=x,b1=b1||1,log.push(e.id,b1));var b1}}function local(e){var x=e.x;e.done||(x=x||1,log.push(e.id,x))}dead(),dead(5),readAfter(),inLoop(),log.push(closure()()),mapped(3);var handler=outer();handler({id:"a"}),handler({id:"b"}),local({id:"c"}),local({id:"d",x:2}),local({id:"e",done:!0});var link=function(){function stepped(e,href,shadowed){if(!e.prevented)shadowed=shadowed||href.length,e.go(href,shadowed)}return function(href,scroll){return{click:function(e){if(!e.done)scroll1=scroll,e.prevented||(scroll1=scroll1||href.length,e.go(href,scroll1));var scroll1},link:function(e){if(!e.done)scroll1=scroll,e.tag==="A"&&!e.local||(e.prevent&&e.prevent(),scroll1==null&&href.indexOf("#")>=0&&(scroll1=!1),e.go(href,scroll1));var scroll1},each:function(e){"use strict";for(var i=0;i<2;i++)stepped(e,href,scroll);return typeof shadowed}}}}(),go={go:function(href,scroll){log.push(href+scroll)}},made=link("ab");made.click(go),made.click(go),made.click({done:!0}),made.click({prevented:!0}),log.push(made.each(go)),link("c",7).click(go);var hashed=link("#h");hashed.link(go),hashed.link({tag:"A",go:go.go}),hashed.link({tag:"A",local:!0,go:go.go}),link("d").link(go);var pair=function(){"use strict";return function(x,y){return function(e){if(!e.d)a1=x,b1=y,e.n||(a1=a1||1,b1=b1||2,log.push(a1,b1));var a1,b1}}}();pair(0,0)({}),pair(3,4)({});function readsPassed(x){p1=x,p1++,log.push(x,p1);var p1}function passedTwice(x){a1=x,a1++,log.push(x);var a1}function runsFirst(x){return function(){!function(u,p){p=p||1,log.push(p)}(x=5,x)}}readsPassed(1),passedTwice(1),runsFirst(1)(),console.log(log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function dead(x) {
+	(function (a) {
+		if (a == null) a = 1;
+		log.push(a);
+	})(x);
+}
+function readAfter(x) {
+	(function (a) {
+		if (a == null) a = 1;
+		log.push(a);
+	})(x);
+	log.push(x);
+}
+function inLoop(x) {
+	for (var i = 0; i < 2; i++) {
+		(function (a) {
+			if (a == null) a = 1;
+			log.push(a);
+		})(x);
+	}
+}
+function closure(x) {
+	(function (a) {
+		if (a == null) a = 1;
+		log.push(a);
+	})(x);
+	return function () {
+		return x;
+	};
+}
+function mapped(x) {
+	(function (a) {
+		if (a == null) a = 1;
+		log.push(a);
+	})(x);
+	log.push(arguments[0]);
+}
+function outer(x) {
+	return function (e) {
+		e.done ||
+			(function (a, b) {
+				b = b || 1;
+				log.push(a.id, b);
+			})(e, x);
+	};
+}
+function local(e) {
+	var x = e.x;
+	e.done ||
+		(function (a, b) {
+			b = b || 1;
+			log.push(a.id, b);
+		})(e, x);
+}
+dead();
+dead(5);
+readAfter();
+inLoop();
+log.push(closure()());
+mapped(3);
+var handler = outer();
+handler({ id: "a" });
+handler({ id: "b" });
+local({ id: "c" });
+local({ id: "d", x: 2 });
+local({ id: "e", done: true });
+var link = (function () {
+	function clicked(e, href, scroll) {
+		if (e.prevented) return;
+		scroll = scroll || href.length;
+		e.go(href, scroll);
+	}
+	function stepped(e, href, shadowed) {
+		if (e.prevented) return;
+		shadowed = shadowed || href.length;
+		e.go(href, shadowed);
+	}
+	function linked(e, href, scroll) {
+		var name = e.tag;
+		if (name === "A" && !e.local) {
+			return;
+		}
+		e.prevent && e.prevent();
+		if (scroll == null && href.indexOf("#") >= 0) {
+			scroll = false;
+		}
+		e.go(href, scroll);
+	}
+	function make(href, scroll) {
+		return {
+			click: function (e) {
+				if (!e.done) {
+					clicked(e, href, scroll);
+				}
+			},
+			link: function (e) {
+				if (!e.done) {
+					linked(e, href, scroll);
+				}
+			},
+			each: function (e) {
+				"use strict";
+				for (var i = 0; i < 2; i++) stepped(e, href, scroll);
+				return typeof shadowed;
+			}
+		};
+	}
+	return make;
+})();
+var go = {
+	go: function (href, scroll) {
+		log.push(href + scroll);
+	}
+};
+var made = link("ab");
+made.click(go);
+made.click(go);
+made.click({ done: true });
+made.click({ prevented: true });
+log.push(made.each(go));
+link("c", 7).click(go);
+var hashed = link("#h");
+hashed.link(go);
+hashed.link({ tag: "A", go: go.go });
+hashed.link({ tag: "A", local: true, go: go.go });
+link("d").link(go);
+var pair = (function () {
+	"use strict";
+	function both(e, a, b) {
+		if (e.n) return;
+		a = a || 1;
+		b = b || 2;
+		log.push(a, b);
+	}
+	return function (x, y) {
+		return function (e) {
+			if (!e.d) {
+				both(e, x, y);
+			}
+		};
+	};
+})();
+pair(0, 0)({});
+pair(3, 4)({});
+function readsPassed(x) {
+	(function (p) {
+		p++;
+		log.push(x, p);
+	})(x);
+}
+function passedTwice(x) {
+	(function (a, b) {
+		a++;
+		log.push(b);
+	})(x, x);
+}
+function runsFirst(x) {
+	return function () {
+		(function (u, p) {
+			p = p || 1;
+			log.push(p);
+		})((x = 5), x);
+	};
+}
+readsPassed(1);
+passedTwice(1);
+runsFirst(1)();
+console.log(log.join());
+
+```

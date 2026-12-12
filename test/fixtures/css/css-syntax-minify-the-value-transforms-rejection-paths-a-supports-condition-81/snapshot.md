@@ -41,3 +41,9 @@ Stylesheet[0,49]
 ```
 @supports selector(a[href="x"]){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(a[ href = "x" ]){a{color:red}}
+```

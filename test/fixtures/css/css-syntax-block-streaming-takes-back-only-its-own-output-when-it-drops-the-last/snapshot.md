@@ -79,3 +79,12 @@ length 57802, sha256 e3ca4f609df2d66c
 …
 90{top:2991px}& .m2991{top:2992px}& .m2992{top:2993px}& .m2993{top:2994px}& .m2994{top:2995px}& .m2995{top:2996px}& .m2996{top:2997px}& .m2997{top:2998px}& .m2998{top:2999px}& .m2999{top:3000px}dup:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 57809, sha256 ee5fb1fe84edde95
+.root{lead:1;& .m0{top:1px}& .m1{top:2px}& .m2{top:3px}& .m3{top:4px}& .m4{top:5px}& .m5{top:6px}& .m6{top:7px}& .m7{top:8px}& .m8{top:9px}& .m9{top:10px}& .m10{top:11px}& .m11{top:12px}& .m12{top:13p
+…
+2991px}& .m2991{top:2992px}& .m2992{top:2993px}& .m2993{top:2994px}& .m2994{top:2995px}& .m2995{top:2996px}& .m2996{top:2997px}& .m2997{top:2998px}& .m2998{top:2999px}& .m2999{top:3000px}dup:2;dup:2;}
+```

@@ -38,3 +38,9 @@ warning[31,46]:unexpected-inhead-noscript-tag warning[46,57]:unexpected-end-tag 
 ```
 <!doctype html><head><noscript><img src=x.gif></noscript><title>t</title></head><p>hi
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><noscript><img src=x.gif></noscript><title>t</title></head><p>hi
+```

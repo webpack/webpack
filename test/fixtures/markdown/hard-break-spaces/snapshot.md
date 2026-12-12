@@ -20,3 +20,11 @@ Root[0,7]
 a\
 b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a   
+b
+
+```

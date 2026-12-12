@@ -43,3 +43,10 @@ a {
 a{color:rgb(1 2 3 \
 )}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(1 2 3 \
+)}
+```

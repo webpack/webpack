@@ -36,3 +36,9 @@ a:lang(en){color:red}
 ```
 a:lang(en){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:lang(en){color:red}
+```

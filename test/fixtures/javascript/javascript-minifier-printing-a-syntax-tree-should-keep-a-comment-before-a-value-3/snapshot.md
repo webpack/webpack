@@ -26,3 +26,10 @@ throw new Error("x");
 //c
 throw Error("x");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+throw ( new //c
+ Error ( 'x' ) )
+```

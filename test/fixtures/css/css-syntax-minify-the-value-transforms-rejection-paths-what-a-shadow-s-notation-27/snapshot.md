@@ -33,3 +33,9 @@ a {
 ```
 a{text-shadow:1px 1px red inset}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-shadow:1px 1px red inset}
+```

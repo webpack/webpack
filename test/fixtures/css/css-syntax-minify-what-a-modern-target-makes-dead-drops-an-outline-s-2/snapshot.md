@@ -43,3 +43,9 @@ a{outline:2px solid}
 ```
 a{outline:2px solid currentcolor}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline:2px solid currentColor}
+```

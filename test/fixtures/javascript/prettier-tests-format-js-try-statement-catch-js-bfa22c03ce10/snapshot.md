@@ -50,3 +50,34 @@ try {} catch (foo) {}
 ```
 try{}catch(foo){}try{}catch(foo){}try{}catch(foo){}try{}catch(foo){}try{}catch(foo){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {}
+catch(
+  // comment
+  foo
+) {}
+
+try {}
+catch(foo //comment
+) {}
+
+try {}
+catch(
+  /* comment */ foo
+) {}
+
+try {}
+catch(
+  foo /* comment */
+) {}
+
+try {}
+catch(
+  foo
+  /* comment */
+) {}
+
+```

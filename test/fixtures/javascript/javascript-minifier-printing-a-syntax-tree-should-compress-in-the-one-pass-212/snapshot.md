@@ -43,3 +43,9 @@ function m(){g(greeting+"!");var greeting="hello"}
 ```
 function m(){g(e+"!");var e="hello"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(){g(greeting+"!");var greeting="hello"}
+```

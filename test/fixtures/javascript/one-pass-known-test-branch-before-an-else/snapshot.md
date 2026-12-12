@@ -100,3 +100,24 @@ var log=[];function check(value){return value}function run(x,y){if(x)if(2)if(che
 ```
 var log=[];function check(e){return e}function run(e,l){if(e){if(!check(l))log.push("inner")}else log.push("outer")}run(!1,!0),run(!0,!1),console.log(log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function check(value) {
+	return value;
+}
+function run(x, y) {
+	if (x)
+		if (2)
+			if (check(y)) 0;
+			else log.push("inner");
+		else log.push("dead");
+	else log.push("outer");
+}
+run(false, true);
+run(true, false);
+console.log(log.join());
+
+```

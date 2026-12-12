@@ -110,3 +110,28 @@ export { fitsIn, oneLine };
 ```
 const{runTaskForChanged,description,someOtherLabel,thatMakes,itGo,multiLine,andMore,soWeCanGetItTo80Columns,fitsIn,oneLine}={};export{runTaskForChanged,description,someOtherLabel,thatMakes,itGo,multiLine,andMore,soWeCanGetItTo80Columns};export{fitsIn,oneLine};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const {  runTaskForChanged,
+  description,
+  someOtherLabel,
+  thatMakes,
+  itGo,
+  multiLine,
+  andMore,
+  soWeCanGetItTo80Columns,fitsIn, oneLine} = {}
+export {
+  runTaskForChanged,
+  description,
+  someOtherLabel,
+  thatMakes,
+  itGo,
+  multiLine,
+  andMore,
+  soWeCanGetItTo80Columns
+};
+export {fitsIn, oneLine};
+
+```

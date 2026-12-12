@@ -45,3 +45,10 @@ Stylesheet[0,82]
 ```
 @custom-media --modern (color),(hover);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --modern (color), (hover);
+@media (--modern) and (width > 1024px) {}
+```

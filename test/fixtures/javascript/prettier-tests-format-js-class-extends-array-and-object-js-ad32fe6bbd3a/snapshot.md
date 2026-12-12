@@ -30,3 +30,12 @@ class C extends([]){}
 ```
 class A extends({}){}class C extends([]){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends {} {}
+
+class C extends [] {}
+
+```

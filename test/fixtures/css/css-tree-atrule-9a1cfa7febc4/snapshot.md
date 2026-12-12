@@ -24,3 +24,9 @@ Stylesheet[0,50]
 ```
 @supports not (/*1*/flex :/*3*/1/*4*/) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports not /*0*/(/*1*/flex :/*3*/1/*4*/)/*5*/{}
+```

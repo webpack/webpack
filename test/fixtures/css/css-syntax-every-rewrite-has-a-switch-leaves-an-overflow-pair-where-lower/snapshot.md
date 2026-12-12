@@ -53,3 +53,9 @@ a{overflow:hidden auto}
 ```
 a{overflow:hidden auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow:hidden auto}
+```

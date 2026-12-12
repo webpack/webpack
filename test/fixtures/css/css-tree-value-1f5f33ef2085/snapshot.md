@@ -27,3 +27,9 @@ a {
 ```
 a{p:url(\31 \ \(2\)\.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:url(  \31 \ \(2\)\.png  )}
+```

@@ -27,3 +27,9 @@ x;
 ```
 `a\nb\nc\nd\u2028e\u2029f`;x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"`a\r\nb\rc\nd e f`\nx"
+```

@@ -32,3 +32,9 @@ warning[0,5]:expected-doctype-but-got-chars warning[22,23]:invalid-first-charact
 ```
 &&lt;b><<table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&amp;<table>&lt;b&gt;<</frameset>
+```

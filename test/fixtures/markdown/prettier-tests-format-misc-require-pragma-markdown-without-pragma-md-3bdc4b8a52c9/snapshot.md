@@ -17,3 +17,10 @@ Root[0,39]
 ```
 I     should      stay      as-is   !!
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+I     should      stay      as-is   !!
+
+```

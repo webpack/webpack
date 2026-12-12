@@ -32,3 +32,9 @@ Stylesheet[0,26]
 ```
 {color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[--test:=foo]{}{color:red}
+```

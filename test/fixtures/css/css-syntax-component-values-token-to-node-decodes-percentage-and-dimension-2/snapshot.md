@@ -21,3 +21,9 @@ error[5,5]:eof-in-qualified-rule
 ```
 Dimension[0,5] name="EM" value=1.5 name[3,5] value[0,3]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+1.5EM
+```

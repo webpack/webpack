@@ -63,3 +63,9 @@ Stylesheet[0,85]
 ```
 @supports((a:b) and (c:d)) or (mask-image:none){a{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((a:b) and (c:d)) or (-webkit-mask-image:none) or (mask-image:none){a{x:1}}
+```

@@ -30,3 +30,9 @@ h1 {
 ```
 h1{string-set:Chapter content()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1 { string-set: Chapter content(); }
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{clip-path:inset(1px round 0 5px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:inset(1px round 0 5px)}
+```

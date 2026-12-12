@@ -27,3 +27,9 @@ Document[0,164]
 ```
 <svg xmlns="http://www.w3.org/2000/svg">  <rect width="1"/>  </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>")}b{background:url("data:text/css,a { color : red }")}
+```

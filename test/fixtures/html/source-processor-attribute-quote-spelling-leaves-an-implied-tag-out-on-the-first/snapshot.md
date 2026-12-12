@@ -38,3 +38,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <table><col><tr><td>a</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><colgroup><!--c--><col><tr><td>a</table>
+```

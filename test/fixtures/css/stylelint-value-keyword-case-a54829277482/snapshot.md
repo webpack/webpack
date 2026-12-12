@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:SERIF}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: SERIF; }
+```

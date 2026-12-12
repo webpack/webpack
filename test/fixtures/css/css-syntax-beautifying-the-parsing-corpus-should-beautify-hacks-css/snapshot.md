@@ -73,3 +73,19 @@ html > body .selector {}head ~ body .selector {}.selector {
 ```
 .selector{_property:value;-property:value;property:value\9}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+html > body .selector {
+}head ~ body .selector {
+}.selector {
+_property: value;
+}.selector {
+-property: value;
+}.selector {
+property: value\9;
+}.selector {
+property: value\9;
+}
+```

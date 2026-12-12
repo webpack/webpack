@@ -32,3 +32,13 @@ foo < x > y;
 #!/usr/bin/env node
 "use strict";foo<x>y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env node
+'use strict';
+// arbitrary comment
+// @flow
+foo<x>(y);
+```

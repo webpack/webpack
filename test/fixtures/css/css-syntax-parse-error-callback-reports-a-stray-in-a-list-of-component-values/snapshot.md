@@ -29,3 +29,9 @@ Ident[2,3] value="b"
 ```
 warning[1,2]:unexpected-right-curly-bracket
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a}b
+```

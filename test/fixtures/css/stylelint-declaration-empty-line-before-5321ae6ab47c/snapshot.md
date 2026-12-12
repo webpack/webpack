@@ -33,3 +33,9 @@ a {
 ```
 a{top:15px;bottom:5px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{\n\n top: 15px;\r\n\r\n bottom: 5px;}"
+```

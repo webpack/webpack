@@ -30,3 +30,9 @@ Stylesheet[0,27]
 ```
 var(--test){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(var(--test)){color:red}
+```

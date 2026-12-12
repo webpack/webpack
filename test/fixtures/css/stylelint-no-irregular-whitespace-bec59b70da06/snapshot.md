@@ -33,3 +33,9 @@ Stylesheet[0,42]
 ```
 .firstClass .secondClass  {color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.firstClass .secondClass  { color: pink; }
+```

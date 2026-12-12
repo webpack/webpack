@@ -28,3 +28,9 @@ a {
 ```
 a{--foo:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 0; }
+```

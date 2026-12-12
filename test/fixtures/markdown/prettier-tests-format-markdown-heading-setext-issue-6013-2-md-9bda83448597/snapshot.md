@@ -23,3 +23,12 @@ Heading
 [![Shields.io badge](https://img.shields.io/badge/Shields.io-badge-brightgreen)](https://shields.io)
 ===
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Heading
+[![Shields.io badge](https://img.shields.io/badge/Shields.io-badge-brightgreen)](https://shields.io)
+=======
+
+```

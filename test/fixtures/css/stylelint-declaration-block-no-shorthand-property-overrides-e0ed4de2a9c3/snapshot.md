@@ -35,3 +35,9 @@ a {
 ```
 a{transition-property:opacity;transition:opacity 1s linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-property: opacity; transition: opacity 1s linear; }
+```

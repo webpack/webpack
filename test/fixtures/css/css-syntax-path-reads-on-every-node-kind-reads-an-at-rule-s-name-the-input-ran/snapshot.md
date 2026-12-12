@@ -34,3 +34,9 @@ AtRule(foo�)[0,5] /AtRule
 ```
 AtRule[0,5] name="foo�" name[1,5]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@foo\
+```

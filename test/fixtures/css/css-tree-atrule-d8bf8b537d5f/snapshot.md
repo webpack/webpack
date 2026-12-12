@@ -29,3 +29,9 @@ Stylesheet[0,48]
   selector {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container (inline-size < 150px) { selector {} }
+```

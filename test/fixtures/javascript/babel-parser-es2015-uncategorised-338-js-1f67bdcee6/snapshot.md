@@ -28,3 +28,9 @@ false;
 ```
 export default function foo(){}false;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default function foo() {} false
+```

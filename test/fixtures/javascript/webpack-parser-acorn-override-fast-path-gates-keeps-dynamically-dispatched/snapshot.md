@@ -32,3 +32,9 @@ function f(a, b) {
 ```
 function f(a,b){return a+b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b) { return a + b; }
+```

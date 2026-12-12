@@ -23,3 +23,12 @@ Root[0,61]
 
 [https\:\/\/example\.test\/\?a\=&amp;copy;](https://example.test/?a=&amp;copy;)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<https://example.test/old>
+
+<https://example.test/?a=&copy;>
+
+```

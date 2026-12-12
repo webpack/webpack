@@ -31,3 +31,9 @@ a, a::before {
   &:hover {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a, a::before { &:hover {} }
+```

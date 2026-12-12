@@ -49,3 +49,9 @@ Stylesheet[0,60]
 ```
 @scope(.card){.a{color:red;grid-area:2/1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.card){.a{grid-area:1/1;color:red;grid-row-start:2}}
+```

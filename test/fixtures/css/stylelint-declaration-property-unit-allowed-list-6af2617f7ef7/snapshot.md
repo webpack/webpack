@@ -30,3 +30,9 @@ a {
 ```
 a{background-position:5rem 45%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-position: 5rem 45%; }
+```

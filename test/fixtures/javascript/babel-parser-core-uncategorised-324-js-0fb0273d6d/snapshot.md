@@ -25,3 +25,9 @@ if (1) /  foo/;
 ```
 if(1)/  foo/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(1)/  foo/
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{zoom:reset}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { zOom: /*qux*/reset/*baz*/; }
+```

@@ -32,3 +32,9 @@ Stylesheet[0,34]
 ```
 :dir(ltr){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:dir(  ltr /* test */ ){color:red}
+```

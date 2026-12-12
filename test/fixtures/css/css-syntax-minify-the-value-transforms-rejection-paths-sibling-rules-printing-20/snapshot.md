@@ -60,3 +60,9 @@ Stylesheet[0,41]
 ```
 @media x{.a,.b{q:1}.z{t:0}.a,.b{c:2}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media x{.a,.b{q:1}.z{t:0}.a{c:2}.b{c:2}}
+```

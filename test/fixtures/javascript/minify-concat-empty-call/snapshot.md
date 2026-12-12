@@ -38,3 +38,10 @@ console.log([,].concat().concat(1).join());
 ```
 console.log([,].concat(1).join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log([,].concat().concat(1).join());
+
+```

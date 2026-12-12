@@ -36,3 +36,9 @@ new Map([[foo(),bar()]]);
 ```
 foo(),bar();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new Map([[foo(),bar()]])
+```

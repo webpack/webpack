@@ -96,3 +96,19 @@ var e=[];console.log(typeof Promise.withResolvers((e.push("effect"),1)),e.join("
 ```
 var e=[];console.log(typeof function(){var o=(e.push("effect"),1);return Promise.withResolvers(o)}(),e.join(","));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function effect() {
+	log.push("effect");
+	return 1;
+}
+function f() {
+	var v = effect();
+	return Promise.withResolvers(v);
+}
+console.log(typeof f(), log.join(","));
+
+```

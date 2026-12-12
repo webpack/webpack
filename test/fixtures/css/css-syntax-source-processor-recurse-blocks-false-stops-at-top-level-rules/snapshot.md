@@ -53,3 +53,9 @@ AtRule(media)[0,24] Whitespace[6,7] /Whitespace Ident[7,8] /Ident /AtRule
 ```
 AtRule(media)[0,24] Whitespace[6,7] /Whitespace Ident[7,8] /Ident QualifiedRule[9,16] Delim[9,10] /Delim Ident[10,11] /Ident Declaration(c)[12,15] Number[14,15] /Number /Declaration /QualifiedRule QualifiedRule[16,23] Delim[16,17] /Delim Ident[17,18] /Ident Declaration(d)[19,22] Number[21,22] /Number /Declaration /QualifiedRule /AtRule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media x{.a{c:1}.b{d:2}}
+```

@@ -44,3 +44,12 @@ Document[0,171]
 ```
 <svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg"><path d="M300 200h-150a150 150 0 10150-150z" fill="red" stroke="blue" stroke-width="5"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg">
+    <path d="M300 200 h-150 a150 150 0 1 0 150 -150 z" fill="red" stroke="blue" stroke-width="5" />
+</svg>
+
+```

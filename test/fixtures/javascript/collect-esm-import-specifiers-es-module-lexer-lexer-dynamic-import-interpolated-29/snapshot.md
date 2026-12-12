@@ -35,3 +35,9 @@ import(`${a}${b}${c}${d}` + x);
 ```
 import(`${a}${b}${c}${d}`+x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`${a}${b}${c}${d}` + x)
+```

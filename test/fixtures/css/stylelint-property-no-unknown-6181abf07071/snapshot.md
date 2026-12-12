@@ -35,3 +35,9 @@ Stylesheet[0,52]
 ```
 @-moz-document url-prefix(){.foo{colr:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@-moz-document url-prefix() { .foo { colr: blue; } }
+```

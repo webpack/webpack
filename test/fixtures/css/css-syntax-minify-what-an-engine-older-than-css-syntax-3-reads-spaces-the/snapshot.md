@@ -50,3 +50,9 @@ a{background:#7f007f url(x)no-repeat;background:color-mix(in srgb,red,blue)url(x
 ```
 a{background:#7f007f url(x) no-repeat;background:color-mix(in srgb,red,blue) url(x) no-repeat}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:color-mix(in srgb,red,blue) url(x) no-repeat}
+```

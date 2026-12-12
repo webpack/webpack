@@ -95,3 +95,9 @@ try{Infinity``}catch(e){console.log(e.name)}try{class A extends Infinity{}}catch
 ```
 try{(1/0)``}catch(e){console.log(e.name)}try{class e extends Infinity{}}catch(e){console.log(e.name)}try{(class extends(1/0){})}catch(e){console.log(e.name)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try{Infinity``}catch(e){console.log(e.name)}try{class A extends Infinity{}}catch(e){console.log(e.name)}try{(class extends Number.POSITIVE_INFINITY{})}catch(e){console.log(e.name)}
+```

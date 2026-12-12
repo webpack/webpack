@@ -40,3 +40,12 @@ a:after {
 ```
 a:after,a:before{content:""}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:after  { content:"" }
+a::before  { content:"" }
+
+
+```

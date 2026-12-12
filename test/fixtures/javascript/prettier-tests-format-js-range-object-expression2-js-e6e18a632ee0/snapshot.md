@@ -36,3 +36,19 @@ const y = [{ a: 1 }, { a: 1, b: 2 }];
 ```
 const y=[{a:1},{a:1,b:2}];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+const y =       [
+    {
+                a: 1,
+    },
+    {
+              a: 1,
+              b:2
+    },
+]
+
+```

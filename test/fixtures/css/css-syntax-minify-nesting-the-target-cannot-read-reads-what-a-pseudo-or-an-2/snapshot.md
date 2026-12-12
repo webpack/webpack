@@ -41,3 +41,9 @@ a[href]{& b{color:red}}
 ```
 a[href] b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[href]{& b{color:red}}
+```

@@ -27,3 +27,9 @@ function log(n, op, val) {}
 ```
 function log(n,op,val){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function log(n, op, val,) { }
+```

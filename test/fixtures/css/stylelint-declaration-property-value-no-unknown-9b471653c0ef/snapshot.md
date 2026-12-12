@@ -28,3 +28,9 @@ a {
 ```
 a{text-box-trim:foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-box-trim: foo; }
+```

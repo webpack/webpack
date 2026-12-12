@@ -23,3 +23,9 @@ Stylesheet[0,14]
 ```
 .class ~ p {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.class ~ p { }
+```

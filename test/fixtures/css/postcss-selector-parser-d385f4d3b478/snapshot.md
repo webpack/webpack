@@ -35,3 +35,9 @@ h1:not(.strudel, .food) {
 ```
 h1:not(.strudel,.food){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1:not(.strudel, .food){color:red}
+```

@@ -33,3 +33,9 @@ Stylesheet[0,55]
 ```
 @import url(a.css) layer;@import url(a.css) layer;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("a.css") layer; @import url("a.css") layer;
+```

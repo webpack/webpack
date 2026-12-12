@@ -81,3 +81,9 @@ a{b:c}
 ```
 /*! banner *//* @license L */a{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*inert*//*! banner *//* @license L */a{b:c}/*# sourceMappingURL=x.map */
+```

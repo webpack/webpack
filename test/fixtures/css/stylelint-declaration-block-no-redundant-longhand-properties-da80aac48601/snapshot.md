@@ -34,3 +34,9 @@ a {
 ```
 a{font-synthesis-weight:none;font-synthesis-style:none;font-synthesis-small-caps:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-synthesis-weight: none; font-synthesis-style: none; font-synthesis-small-caps: none; }
+```

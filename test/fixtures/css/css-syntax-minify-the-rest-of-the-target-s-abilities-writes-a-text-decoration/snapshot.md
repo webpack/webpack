@@ -39,3 +39,9 @@ a{text-decoration:underline#fff 2px}
 ```
 a{text-decoration:underline;text-decoration-style:solid;text-decoration-color:#fff;text-decoration-thickness:2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline 2px solid #ffffff}
+```

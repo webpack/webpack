@@ -29,3 +29,9 @@ Program[0,18] sourceType="module"
 ```
 ({[x]:10,y:20});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({[x]: 10, y: 20})
+```

@@ -31,3 +31,9 @@ a {
 ```
 a{animation:none,my-animation}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: none, my-animation; }
+```

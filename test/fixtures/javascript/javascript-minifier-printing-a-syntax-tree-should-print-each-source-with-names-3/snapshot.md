@@ -64,3 +64,9 @@ new(function(){}());
 ```
 new(function(){}());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new(/*a*/(/*b*/function(){}()))
+```

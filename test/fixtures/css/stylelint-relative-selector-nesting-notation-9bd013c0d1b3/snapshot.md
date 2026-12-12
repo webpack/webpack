@@ -29,3 +29,9 @@ a {
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media all { a {} } }
+```

@@ -50,3 +50,9 @@ a{color:hwb(120 20% 30%)}
 ```
 a{color:hwb(120 20% 30%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:hwb(120 20% 30%)}
+```

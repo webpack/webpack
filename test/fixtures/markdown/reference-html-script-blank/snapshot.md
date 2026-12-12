@@ -19,3 +19,13 @@ Root[0,22]
 x
 </script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script>
+
+x
+</script>
+
+```

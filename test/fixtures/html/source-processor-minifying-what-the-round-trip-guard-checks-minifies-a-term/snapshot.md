@@ -50,3 +50,12 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[16,20]:end-tag-too-early
 ```
 <dl><dt>a<dt>b</dt></dl>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<dl>
+<dt>a<div>
+<dt>b</div>
+</dl>
+```

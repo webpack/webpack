@@ -27,3 +27,9 @@ for (using x = a; ;) {}
 ```
 for(using x=a;;){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (using x = a;;) {}
+```

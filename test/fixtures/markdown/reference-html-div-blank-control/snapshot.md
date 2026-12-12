@@ -21,3 +21,13 @@ x
 
 text
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div>
+x
+
+text
+
+```

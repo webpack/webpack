@@ -40,3 +40,12 @@ length 849, sha256 2ace6f44a3edae07
 …
                                                                                                                                                                                          "f(),red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 849, sha256 2ace6f44a3edae07
+.a{background:radial-gradient("a                                                                                                                                                                        
+…
+                                                                                                                                                                                         "f(),red,blue)}
+```

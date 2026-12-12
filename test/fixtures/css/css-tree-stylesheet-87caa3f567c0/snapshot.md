@@ -51,3 +51,14 @@ Stylesheet[0,80]
 ```
 @x{unicode-range:U+2074,U+20AC,U+2212,U+2215,U+E0FF}@x{a:a()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@x {
+  unicode-range: U+2074, U+20AC, U+2212, U+2215, U+E0FF;
+}
+@x {
+  a: a();
+}
+```

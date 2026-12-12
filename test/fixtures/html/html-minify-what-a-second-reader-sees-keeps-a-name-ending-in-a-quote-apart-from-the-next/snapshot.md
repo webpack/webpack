@@ -36,3 +36,9 @@ warning[33,34]:unexpected-character-in-attribute-name warning[36,37]:unexpected-
 ```
 <!doctype html><body><img src=x a"="" ="="">" data-x="y"></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><body><img src=x a" / =">" data-x="y">
+```

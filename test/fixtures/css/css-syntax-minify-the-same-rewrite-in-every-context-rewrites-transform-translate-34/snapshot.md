@@ -38,3 +38,9 @@ Stylesheet[0,46]
 ```
 @starting-style{.a{transform:translate(1rem)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{transform:translate(1rem)}}
+```

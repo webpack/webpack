@@ -32,3 +32,9 @@ warning[0,29]:expected-doctype-but-got-start-tag warning[29,29]:expected-named-c
 ```
 <script fetchpriority=auto></script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script fetchpriority="AUTO">
+```

@@ -27,3 +27,10 @@ var foo = require("foo");
 ```
 var foo=require("foo");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo = require("foo");
+
+```

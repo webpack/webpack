@@ -50,3 +50,10 @@ warning[4,5]:newline-in-string
 "a,.a{}body{display:none}.c{",.b,.z"x
 {top:0}.q{top:3}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.z"x
+,"a,.a{}body{display:none}.c{",.b{top:0}.q{top:3}
+```

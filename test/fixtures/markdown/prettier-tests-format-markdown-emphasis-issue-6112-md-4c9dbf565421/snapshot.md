@@ -28,3 +28,14 @@ Root[0,110]
 
 _[Italic link](../_link_including_underscores_.md)_
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*[Italic link](../_link_including_underscores_.md)*
+
+---
+
+_[Italic link](../_link_including_underscores_.md)_
+
+```

@@ -41,3 +41,9 @@ warning[0,16]:expected-doctype-but-got-start-tag warning[68,74]:non-void-html-el
 ```
 <a href="x?a=1">q</a><a href=plain>u</a><br><input type=text><div>t</div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href="x?a=1">q</a><a href="plain">u</a><br/><input type="text" /><div/>t</div>
+```

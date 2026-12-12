@@ -42,3 +42,9 @@ Program[0,25] sourceType="module"
 ```
 x||g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{if(x)return;g()})()
+```

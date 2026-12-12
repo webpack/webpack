@@ -41,3 +41,10 @@ if(c){function f(a){}}f.length;
 ```
 if(c){function f(a){}}f.length;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(c){function f(a){}}f.length;
+
+```

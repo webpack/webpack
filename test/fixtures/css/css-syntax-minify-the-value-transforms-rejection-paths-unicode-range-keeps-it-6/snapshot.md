@@ -26,3 +26,9 @@ Stylesheet[0,30]
 ```
 @font-face{unicode-range:auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face{unicode-range:auto}
+```

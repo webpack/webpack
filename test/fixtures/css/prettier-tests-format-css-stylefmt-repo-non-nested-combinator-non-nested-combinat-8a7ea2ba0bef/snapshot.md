@@ -62,3 +62,18 @@ Stylesheet[0,207]
 ```
 .card-meta{@include padding(null 1rem 1rem);background-color:$card-base-background-color;color:$meta-font-color;.card-content--with-image+&{padding-top:1rem}a{color:inherit}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.card-meta {
+  @include padding(null 1rem 1rem);background-color: $card-base-background-color;
+  color: $meta-font-color;
+  .card-content--with-image+&
+  {padding-top: 1rem;
+  }a {
+    color: inherit;
+  }
+}
+
+```

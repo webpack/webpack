@@ -47,3 +47,9 @@ Stylesheet[0,71]
 ```
 @supports(display:grid){@media (width>=10px){a{foo:1}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid) { @media (min-width: 10px) { a { foo: 1; } } }
+```

@@ -31,3 +31,9 @@ a {
 ```
 a{p:left length right}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:left length right}
+```

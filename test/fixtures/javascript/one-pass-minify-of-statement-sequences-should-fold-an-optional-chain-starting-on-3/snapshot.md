@@ -46,3 +46,9 @@ x=(null?.a).b;y=null.a?.b;
 ```
 x=(null?.a).b,y=null.a?.b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=(null?.a).b;y=null.a?.b
+```

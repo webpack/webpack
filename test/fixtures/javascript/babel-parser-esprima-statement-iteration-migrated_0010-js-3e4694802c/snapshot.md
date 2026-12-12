@@ -26,3 +26,10 @@ for (x = 0; ;) ;
 ```
 for(x=0;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(x = 0;;);
+
+```

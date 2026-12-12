@@ -45,3 +45,10 @@ warning[47,48]:char-in-head-noscript warning[48,59]:unexpected-end-tag warning[5
 ```
 <!doctype html><title>t</title><noscript>a</noscript><p>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><title>t</title><noscript>a</noscript></head>
+<body><p>x
+```

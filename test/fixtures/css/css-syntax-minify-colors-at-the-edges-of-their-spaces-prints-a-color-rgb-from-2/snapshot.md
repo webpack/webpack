@@ -41,3 +41,9 @@ a {
 ```
 a{color:rgb(from red r g calc(b + 1deg))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from red r g calc(b + 1deg))}
+```

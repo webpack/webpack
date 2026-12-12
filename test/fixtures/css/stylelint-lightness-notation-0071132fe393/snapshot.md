@@ -33,3 +33,9 @@ a {
 ```
 a{color:lch(52.9% .1 241)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: lch(52.9% 0.1 241/*comment*/) }
+```

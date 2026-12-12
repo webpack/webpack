@@ -27,3 +27,9 @@ Stylesheet[0,23]
 ```
 :autofill{}@namespace;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:autofill {}@namespace 
+```

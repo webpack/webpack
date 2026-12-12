@@ -29,3 +29,12 @@ var foo = { [bar()]: "" };
 ```
 var foo={[bar()]:""};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo = {
+  [bar()]: ""
+};
+
+```

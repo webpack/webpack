@@ -18,3 +18,10 @@ Root[0,7]
 ```
 \&amp;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+\&amp;
+
+```

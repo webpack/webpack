@@ -32,3 +32,9 @@ a:not(h2) {
 ```
 a:not(h2){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(   h2   ){color:red}
+```

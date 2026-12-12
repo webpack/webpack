@@ -47,3 +47,9 @@ function f(a){if(a)return;switch(a){case 1:g()}}
 ```
 function f(a){if(!a)a===1&&g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a)return;switch(a){case 1:g()}}
+```

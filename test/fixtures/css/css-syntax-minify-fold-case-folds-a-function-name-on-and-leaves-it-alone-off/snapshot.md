@@ -40,3 +40,9 @@ Stylesheet[0,25]
 ```
 .a{background:url(x.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:URL(x.png)}
+```

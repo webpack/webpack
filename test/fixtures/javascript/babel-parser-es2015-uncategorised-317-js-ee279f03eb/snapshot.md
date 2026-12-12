@@ -26,3 +26,9 @@ Program[0,22] sourceType="module"
 ```
 `${/\d/.exec("1")[0]}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`${/\d/.exec('1')[0]}`
+```

@@ -30,3 +30,9 @@ Stylesheet[0,28]
 ```
 ::selection{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::selection { color: pink; }
+```

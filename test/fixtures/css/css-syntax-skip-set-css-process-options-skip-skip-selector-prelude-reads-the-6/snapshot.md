@@ -41,3 +41,9 @@ a {
 ```
 a{color:red;.b .c .d}.e{width:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;.b .c .d}.e{width:1px}
+```

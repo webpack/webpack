@@ -33,3 +33,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[5,6]:invalid-first-chara
 ```
 <p>a<
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a<<!--c--></p>
+```

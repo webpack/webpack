@@ -29,3 +29,9 @@ g();
 ```
 f(a);g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(a);g();
+```

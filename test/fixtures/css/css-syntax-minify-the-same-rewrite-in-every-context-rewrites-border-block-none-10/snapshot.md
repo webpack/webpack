@@ -40,3 +40,9 @@ Stylesheet[0,30]
 ```
 .p{&:hover{border-block:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{border-block:none}}
+```

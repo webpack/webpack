@@ -37,3 +37,10 @@ Stylesheet[0,52]
 ```
 .a{}@unknown (\{);@namespace "urn:x";div{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{}@unknown (\{);@namespace "urn:x";div{color:red}
+
+```

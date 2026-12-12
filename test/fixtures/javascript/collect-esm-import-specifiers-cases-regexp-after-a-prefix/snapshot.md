@@ -35,3 +35,9 @@ import "./a";
 ```
 let a=1+ +/"/.source.length;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a = 1 + +/"/.source.length; import "./a";
+```

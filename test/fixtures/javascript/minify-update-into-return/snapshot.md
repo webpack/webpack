@@ -77,3 +77,16 @@ function path(dir,type,minified){var result=dir+"/";if(!minified)result+="min";r
 ```
 function path(dir,type,minified){var result=dir+"/";return minified||(result+="min"),result+="."+(type||"css")}console.log(path("a","js",!1),path("b","",!0));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function path(dir, type, minified) {
+	var result = dir + "/";
+	if (!minified) result += "min";
+	result += "." + (type || "css");
+	return result;
+}
+console.log(path("a", "js", false), path("b", "", true));
+
+```

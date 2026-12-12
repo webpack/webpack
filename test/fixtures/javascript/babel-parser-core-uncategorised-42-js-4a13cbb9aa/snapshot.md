@@ -39,3 +39,9 @@ x =
 ```
 x={set null(w){m_null=w}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { set "null"(w) { m_null = w } }
+```

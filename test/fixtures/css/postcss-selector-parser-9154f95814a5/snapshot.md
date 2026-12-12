@@ -28,3 +28,9 @@ Stylesheet[0,22]
 ```
 .\#fake\-id{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.\#fake\-id{color:red}
+```

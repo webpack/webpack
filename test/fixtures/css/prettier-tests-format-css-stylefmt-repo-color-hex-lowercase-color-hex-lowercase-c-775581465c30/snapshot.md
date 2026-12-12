@@ -28,3 +28,10 @@ Stylesheet[0,20]
 ```
 .foo{color:#abcdef}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo{color:#ABCDEF}
+
+```

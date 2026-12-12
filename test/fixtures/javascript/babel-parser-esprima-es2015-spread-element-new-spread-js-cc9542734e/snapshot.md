@@ -20,3 +20,10 @@ Program[0,13] sourceType="module"
 ```
 new f(...g);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new f(...g);
+
+```

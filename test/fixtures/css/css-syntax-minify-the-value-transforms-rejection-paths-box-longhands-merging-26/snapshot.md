@@ -30,3 +30,9 @@ a {
 ```
 a{transition:all}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:.2s;transition-duration:0s}
+```

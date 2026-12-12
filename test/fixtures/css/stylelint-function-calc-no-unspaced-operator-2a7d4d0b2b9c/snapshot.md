@@ -34,3 +34,9 @@ a {
 ```
 a{top:calc(100% - --my-custom-function(1rem))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(100% - --my-custom-function(1rem)); }
+```

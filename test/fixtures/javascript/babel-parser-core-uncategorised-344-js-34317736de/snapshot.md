@@ -29,3 +29,10 @@ object.static();
 ```
 "use strict";object.static();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'use strict';
+object.static();
+```

@@ -29,3 +29,9 @@ a {
 ```
 a{transform:matrix3d(a1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: MATRIX3d(a1); }
+```

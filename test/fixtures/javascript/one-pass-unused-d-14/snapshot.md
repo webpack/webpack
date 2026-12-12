@@ -47,3 +47,12 @@ globalThis.Object[Symbol.hasInstance]=h;[]instanceof Object;1 instanceof Array;
 ```
 globalThis.Object[Symbol.hasInstance]=h,[]instanceof Object,1 instanceof Array;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.Object[Symbol.hasInstance] = h;
+[] instanceof Object;
+1 instanceof Array;
+
+```

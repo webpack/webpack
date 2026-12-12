@@ -42,3 +42,9 @@ z;
 ```
 switch(x){case 1:let y=1;y;function z(){}}z;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (x) { case 1: let y = 1; y; function z() {} } z;
+```

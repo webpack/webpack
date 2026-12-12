@@ -15,3 +15,10 @@ Stylesheet[0,2]
 ```
 warning[0,1]:unexpected-right-curly-bracket error[2,2]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+}
+
+```

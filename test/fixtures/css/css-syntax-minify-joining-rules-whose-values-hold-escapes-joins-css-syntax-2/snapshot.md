@@ -34,3 +34,9 @@ Stylesheet[0,72]
 ```
 .a{content:';color:red}.b{x:1;y:"';background:url(./img\'img.png);top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url(./img\'img.png);content:';color:red}.b{x:1;y:"';top:0}
+```

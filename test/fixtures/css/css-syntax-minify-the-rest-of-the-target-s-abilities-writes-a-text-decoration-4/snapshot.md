@@ -35,3 +35,9 @@ a{text-decoration:dotted red}
 ```
 a{text-decoration:none;text-decoration-style:dotted;text-decoration-color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:dotted red}
+```

@@ -35,3 +35,9 @@ a {
 ```
 a{color:calc(var(--foo) + var(--bar))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: calc(var(--foo) + var(--bar)); }
+```

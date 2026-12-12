@@ -37,3 +37,10 @@ Document[0,139]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><path id="long" d="M1 1h1"/><use uwu:href="#long"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"><path id="long" d="M1 1h1"/><use uwu:href="#long"/></svg>
+
+```

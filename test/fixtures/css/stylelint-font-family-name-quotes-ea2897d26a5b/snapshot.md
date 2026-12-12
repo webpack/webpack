@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:ሀ}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: ሀ; }
+```

@@ -48,3 +48,9 @@ error[50,50]:eof-in-string
 ```
 @supports(dis{play:grid){a{b:"x\}a{!x/* c */ /* d"}}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (dis{play:grid){a{b:"x\}a{!x/* c */ /* d
+```

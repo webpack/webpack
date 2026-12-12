@@ -27,3 +27,9 @@ Stylesheet[14,20]
 ```
 /* @LICENSE */a{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* @LICENSE */a{x:1}
+```

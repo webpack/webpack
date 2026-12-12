@@ -46,3 +46,9 @@ function f(a){return a}f(1);
 ```
 function f(a){return a}f(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(aaa){return aaa}f(1)
+```

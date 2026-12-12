@@ -57,3 +57,9 @@ const [v, , w] = b;
 ```
 var{p,q:[r]}=a,s=(b,c);let{t=1,...u}=x;const[v,,w]=b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var { p, q: [r] } = a, s = (b, c); let { t = 1, ...u } = x; const [v, , w] = b;
+```

@@ -30,3 +30,9 @@ throws: Must contain one or more image candidate strings
 ```
 throws: Must be non-empty
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+   
+```

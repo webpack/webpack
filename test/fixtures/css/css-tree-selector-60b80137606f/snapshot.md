@@ -35,3 +35,9 @@ Stylesheet[0,29]
 ```
 :-moz-any(.a,.b.c){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:-moz-any(.a,.b.c){color:red}
+```

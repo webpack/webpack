@@ -25,3 +25,9 @@ Stylesheet[0,23]
   &[attribute] {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#id { &[attribute] {} }
+```

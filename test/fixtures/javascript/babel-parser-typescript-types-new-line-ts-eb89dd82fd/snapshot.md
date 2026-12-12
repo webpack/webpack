@@ -28,3 +28,11 @@ Foo = string;
 ```
 type;Foo=string;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+type
+Foo = string;
+
+```

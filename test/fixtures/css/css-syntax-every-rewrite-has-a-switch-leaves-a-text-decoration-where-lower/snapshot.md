@@ -51,3 +51,9 @@ a{text-decoration:underline 2px dotted red}
 ```
 a{text-decoration:underline 2px dotted red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline 2px dotted red}
+```

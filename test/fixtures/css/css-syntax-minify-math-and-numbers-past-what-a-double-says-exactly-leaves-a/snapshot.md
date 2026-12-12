@@ -34,3 +34,9 @@ a {
 ```
 a{width:calc(1e300px - 1e300px*1e10)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc(1e300px - 1e300px*1e10)}
+```

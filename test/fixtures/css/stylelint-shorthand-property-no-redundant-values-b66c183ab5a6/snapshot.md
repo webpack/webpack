@@ -30,3 +30,9 @@ a {
 ```
 a{overflow:scroll}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow: scroll scroll; }
+```

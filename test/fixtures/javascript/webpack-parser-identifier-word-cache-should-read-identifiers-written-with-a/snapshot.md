@@ -27,3 +27,9 @@ var abc = abc + ax;
 ```
 var abc=abc+ax;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var \u0061bc = a\u0062c + \u{61}x;
+```

@@ -84,3 +84,9 @@ function m(o){var add=g(),b=h();function f(a){o.x(a)}var c="x";var __proto__=g()
 ```
 function m(o){var _=g(),b=h();return{add:_,b,f:function(_){o.x(_)},c:`x`,["__proto__"]:g()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(o){ var add = g(), b = h(); function f(a){ o.x(a) } var c = "x"; var __proto__ = g(); return { add, b, f, c, __proto__ } }
+```

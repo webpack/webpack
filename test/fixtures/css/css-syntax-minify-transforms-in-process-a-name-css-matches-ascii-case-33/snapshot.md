@@ -27,3 +27,9 @@ a {
 ```
 a{x:1Hz}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1HZ}
+```

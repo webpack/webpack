@@ -50,3 +50,9 @@ console.log.call(console,a);console.log.apply(console,b);g();
 ```
 g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log.call(console,a);console.log.apply(console,b);g();
+```

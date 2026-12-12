@@ -42,3 +42,9 @@ a {
 ```
 a{background:linear-gradient(0deg,color(display-p3 1 0 0)x,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:linear-gradient(to top,color(display-p3 1 0 0)x,blue)}
+```

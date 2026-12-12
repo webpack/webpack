@@ -20,3 +20,10 @@ Root[0,14]
 ```
 [\[x\]](/url)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[\[x\]](/url)
+
+```

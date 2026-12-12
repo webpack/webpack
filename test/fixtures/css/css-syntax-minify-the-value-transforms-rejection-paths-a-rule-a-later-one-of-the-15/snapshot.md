@@ -39,3 +39,9 @@ a {
 ```
 a{color:red}/*! keep */b{x:1}a{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}/*! keep */b{x:1}a{color:blue}
+```

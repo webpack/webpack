@@ -32,3 +32,9 @@ whileTrue;
 ```
 Function;x;internationalization;whileTrue;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Function; x; internationalization; whileTrue;
+```

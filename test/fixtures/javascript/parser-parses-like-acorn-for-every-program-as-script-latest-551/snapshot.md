@@ -35,3 +35,9 @@ a: while (1) {
 ```
 a:while(1){b:{break a}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a: while (1) { b: { break a; } }
+```

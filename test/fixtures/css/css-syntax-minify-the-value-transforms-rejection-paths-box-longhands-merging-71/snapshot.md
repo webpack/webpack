@@ -35,3 +35,9 @@ a {
 ```
 a{transition:a.2s normal allow-discrete;transition-delay:.1s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:a.2s normal allow-discrete;transition-delay:.1s}
+```

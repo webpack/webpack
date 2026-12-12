@@ -57,3 +57,12 @@ bob.doL(
 ```
 bob.doL(({a,b=()=>{console.log}})=>something.else.else({}));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+bob.doL(({ a, b = () => {
+  console.log;
+}}) => something.else.else({}));
+
+```

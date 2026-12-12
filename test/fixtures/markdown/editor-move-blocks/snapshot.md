@@ -21,3 +21,12 @@ first
 
 second
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+first
+
+second
+
+```

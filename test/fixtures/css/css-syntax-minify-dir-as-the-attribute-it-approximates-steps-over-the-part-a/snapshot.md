@@ -39,3 +39,9 @@ a:dir(rtl):before{color:red}
 ```
 a[dir=rtl]:before{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:dir(rtl)::before{color:red}
+```

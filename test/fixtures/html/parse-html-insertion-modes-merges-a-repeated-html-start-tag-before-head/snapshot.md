@@ -33,3 +33,9 @@ warning[21,38]:non-html-root
 ```
 <!doctype html><html abc:def=gh><xyz:abc></xyz:abc></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><html><html abc:def=gh><xyz:abc></xyz:abc>
+```

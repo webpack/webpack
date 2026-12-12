@@ -42,3 +42,9 @@ Stylesheet[0,46]
 ```
 @layer base{.a{transform:translate(1px,-2vw)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{transform:translate(1px,-2vw)}}
+```

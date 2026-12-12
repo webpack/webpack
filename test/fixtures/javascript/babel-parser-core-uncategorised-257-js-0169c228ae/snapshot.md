@@ -32,3 +32,9 @@ target1: target2: while (true) {
 ```
 target1:target2:while(true){continue target1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+target1: target2: while (true) { continue target1; }
+```

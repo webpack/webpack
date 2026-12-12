@@ -32,3 +32,9 @@ a {
 ```
 a{p:-moz-calc(1 + 1.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-moz-calc(1 + 1.5)}
+```

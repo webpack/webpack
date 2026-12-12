@@ -26,3 +26,10 @@ new C(a, b);
 ```
 new C(a,b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new C(a, b, /* comment 1 */) /* comment 2*/;
+
+```

@@ -20,3 +20,9 @@ Stylesheet[0,30]
 ```
 @media (--viewport-medium) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (--viewport-medium) { }
+```

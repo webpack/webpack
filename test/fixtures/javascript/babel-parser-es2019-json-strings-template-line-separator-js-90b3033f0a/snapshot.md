@@ -18,3 +18,11 @@ Program[0,102] sourceType="module"
 ```
 `before\u2028after`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(`before after`);
+//      ^ That's a U+2028 LINE SEPARATOR UTF-16 char (between 'before' and 'after')
+
+```

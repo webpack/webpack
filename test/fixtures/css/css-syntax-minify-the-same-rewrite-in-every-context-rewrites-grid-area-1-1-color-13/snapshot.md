@@ -42,3 +42,9 @@ Stylesheet[0,44]
 ```
 @starting-style{.a{color:red;grid-area:2/1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{color:red;grid-area:2/1}}
+```

@@ -44,3 +44,9 @@ Comment[7,12]
 Comment[16,21]
 QualifiedRule[5,22] !stop
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*a*/x{/*b*/y:1;/*c*/}/*d*/z{}
+```

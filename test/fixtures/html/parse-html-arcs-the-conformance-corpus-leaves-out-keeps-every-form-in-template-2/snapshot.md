@@ -29,3 +29,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[17,23]:unexpected-form-
 ```
 <template><table><form></form><form></form></table></template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<template><table><form><form>
+```

@@ -67,3 +67,9 @@ console.log(Infinity,Number.POSITIVE_INFINITY,-Number.NEGATIVE_INFINITY,Infinity
 ```
 console.log(1/0,1/0,-(-1/0),(1/0)(),new(-1/0),delete Number.POSITIVE_INFINITY,Number.POSITIVE_INFINITY(),(1/0)``);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(Infinity, Number.POSITIVE_INFINITY, -Number.NEGATIVE_INFINITY, Infinity(), new Number.NEGATIVE_INFINITY, delete Number.POSITIVE_INFINITY, Number.POSITIVE_INFINITY(), Infinity``)
+```

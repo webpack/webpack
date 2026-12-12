@@ -39,3 +39,14 @@ Stylesheet[0,55]
 ```
 @container style(--a: red /* k */){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container style(--a: red /* k */) {
+	a {
+		b: c;
+	}
+}
+
+```

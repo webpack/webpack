@@ -31,3 +31,9 @@ a::before10px {
 ```
 a::before10px{margin:10em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before10px { margin: 10em; }
+```

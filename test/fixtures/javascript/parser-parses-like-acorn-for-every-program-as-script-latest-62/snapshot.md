@@ -42,3 +42,9 @@ x = { get [a]() {}, set [b](v) {}, async [c]() {}, * [d]() {} };
 ```
 x={get[a](){},set[b](v){},async[c](){},*[d](){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get [a]() {}, set [b](v) {}, async [c]() {}, *[d]() {} }
+```

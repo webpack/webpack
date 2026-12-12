@@ -50,3 +50,9 @@ a {
 ```
 a{width:var(--a)}b{x:1}a{width:var(--b);& c{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:var(--a)}b{x:1}a{width:var(--b);& c{top:0}}
+```

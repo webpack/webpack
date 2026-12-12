@@ -28,3 +28,9 @@ Stylesheet[0,27]
 ```
 @page{size:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@page { size: var(--foo); }
+```

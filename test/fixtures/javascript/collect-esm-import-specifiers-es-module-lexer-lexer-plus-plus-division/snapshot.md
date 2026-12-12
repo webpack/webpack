@@ -33,3 +33,11 @@ f = 1 + ")";
 ```
 tick++/fetti;f=1+")";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      tick++/fetti;f=(1)+")";
+    
+```

@@ -21,3 +21,12 @@ Root[0,15]
 
 body
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+# remove
+
+body
+
+```

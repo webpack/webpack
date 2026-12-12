@@ -21,3 +21,9 @@ Program[0,15] sourceType="module"
 ```
 import(`${x}*`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`${x}*`)
+```

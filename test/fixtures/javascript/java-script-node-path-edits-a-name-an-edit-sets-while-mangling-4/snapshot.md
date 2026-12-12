@@ -37,3 +37,12 @@ Program[0,65] sourceType="module"
 ```
 (function(longParameter){return obj.x(longParameter)})(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function (longParameter) {
+	return obj.x(longParameter);
+})(1);
+
+```

@@ -18,3 +18,12 @@ Stylesheet[17,22]
 ```
 a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+ * comment
+*/
+a {}
+```

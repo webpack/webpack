@@ -50,3 +50,16 @@ Document[0,141]
 ```
 <svg viewBox="0 0 1 1" xmlns="http://www.w3.org/2000/svg"><style/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1">
+  <style>
+    <!-- uwu -->
+    #a13 {} <!-- xyz -->
+    #b13 {}
+  </style>
+</svg>
+
+```

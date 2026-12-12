@@ -261,3 +261,10 @@ var log=[];function f(){var a={get b(){log.push("getter");return 1}};return{...a
 ```
 var log=[];function f(){return{...{get b(){return log.push("getter"),1}}}.b}function g(){return[0,log.push(1),log.push(2)]}function h(){return{y:1,x:log.push("x")}}function k(){var copy={x:log.push("k")};return{y:log.push("y"),...copy}}function m(){return Math.max(log.push(3))}function n(before){var after={x:log.push("after")};return{...before,...after}}console.log(f(),g().join(),JSON.stringify(h()),JSON.stringify(k()),m(),JSON.stringify(n({get z(){return log.push("z"),0}})),log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = []; function f() { var a = { get b() { log.push("getter"); return 1; } }; return ({ ...a }).b; } function g() { var items = [log.push(1), log.push(2)]; return [0, ...items]; } function h() { var rest = { x: log.push("x") }; return { y: 1, ...rest }; } function k() { var copy = { x: log.push("k") }; return { y: log.push("y"), ...copy }; } function m() { var parts = [log.push(3)]; return Math.max(...parts); } function n(before) { var after = { x: log.push("after") }; return { ...before, ...after }; } console.log(f(), g().join(), JSON.stringify(h()), JSON.stringify(k()), m(), JSON.stringify(n({ get z() { log.push("z"); return 0; } })), log.join());
+
+```

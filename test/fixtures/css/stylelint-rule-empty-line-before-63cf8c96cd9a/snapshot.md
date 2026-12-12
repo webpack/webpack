@@ -21,3 +21,9 @@ Stylesheet[0,15]
 ```
 b {}a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"b {}\t\r\n\r\n\ta\r\n{}"
+```

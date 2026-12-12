@@ -48,3 +48,9 @@ a{-webkit-user-select:none;user-select:none}
 ```
 a{-webkit-user-select:none;user-select:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-user-select:none;user-select:none}
+```

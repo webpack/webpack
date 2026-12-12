@@ -31,3 +31,10 @@ import.source("x", { with: { attr: "val" } });
 ```
 import.source("x",{with:{attr:"val"}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.source("x", { with: { attr: "val" } });
+
+```

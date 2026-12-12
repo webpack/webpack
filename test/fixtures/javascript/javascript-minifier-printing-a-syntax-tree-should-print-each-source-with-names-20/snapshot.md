@@ -81,3 +81,9 @@ if(a){if(b)c}else d;if(a)for(;;)b?c:d;
 ```
 if(a){if(b)c}else d;if(a)for(;;)b?c:d;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) { if (b) c; } else d; if (a) for (;;) if (b) c; else d;
+```

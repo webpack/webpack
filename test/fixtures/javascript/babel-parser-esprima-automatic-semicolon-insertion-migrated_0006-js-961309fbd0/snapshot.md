@@ -30,3 +30,11 @@ while (true) {
 ```
 while(true){continue;there}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (true) { continue /* Multiline
+Comment */there; }
+
+```

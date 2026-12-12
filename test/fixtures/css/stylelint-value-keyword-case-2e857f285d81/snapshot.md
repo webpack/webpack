@@ -28,3 +28,9 @@ ol {
 ```
 ol{list-style-type:custom-counter-style}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ol { list-style-type: custom-counter-style; }
+```

@@ -25,3 +25,9 @@ warning[3,4]:unexpected-null-character warning[0,6]:expected-doctype-but-got-sta
 ```
 "<di\u0000v></di\u0000v>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<di\u0000v>"
+```

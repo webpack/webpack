@@ -39,3 +39,9 @@ a{display:block;overflow-wrap:anywhere;overflow-x:hidden}
 ```
 a{display:block;overflow-wrap:anywhere;overflow-x:hidden}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow-wrap:anywhere;display:block;overflow-x:hidden}
+```

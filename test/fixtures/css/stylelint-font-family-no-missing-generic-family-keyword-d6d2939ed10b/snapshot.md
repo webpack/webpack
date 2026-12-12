@@ -31,3 +31,9 @@ a {
 ```
 a{font-family:Noto Serif,fangsong}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Noto Serif", fangsong; }
+```

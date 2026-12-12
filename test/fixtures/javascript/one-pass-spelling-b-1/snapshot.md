@@ -59,3 +59,19 @@ x=[()=>void 0,()=>undefined,()=>void 0,a=>void 0,()=>void f(),()=>g];
 ```
 x=[()=>{},()=>{},()=>{},d=>{},()=>void f(),()=>g];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = [
+	() => void 0,
+	() => undefined,
+	() => {
+		return void 0;
+	},
+	(a) => void 0,
+	() => void f(),
+	() => g
+];
+
+```

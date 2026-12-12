@@ -45,3 +45,9 @@ Stylesheet[0,35]
 ```
 .p{&:hover{gap:1px;grid:auto/auto}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{gap:1px;grid:auto/auto}}
+```

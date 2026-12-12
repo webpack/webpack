@@ -18,3 +18,9 @@ Stylesheet[0,8]
 ```
 a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"\r\n\r\na {}"
+```

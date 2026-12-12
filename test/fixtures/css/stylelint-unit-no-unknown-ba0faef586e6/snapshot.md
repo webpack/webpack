@@ -28,3 +28,9 @@ a {
 ```
 a{margin:url(13pix)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: URL(13pix); }
+```

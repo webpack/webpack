@@ -28,3 +28,9 @@ a {
 ```
 a{top:calc()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(); }
+```

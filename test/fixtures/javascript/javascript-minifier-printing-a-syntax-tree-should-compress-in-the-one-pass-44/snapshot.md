@@ -49,3 +49,9 @@ function f(){const t=true;if(!t)g();return t?1:2}
 ```
 function f(){return 1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ const t = true; if (!t) g(); return t ? 1 : 2 }
+```

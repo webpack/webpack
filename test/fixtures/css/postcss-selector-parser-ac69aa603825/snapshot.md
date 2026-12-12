@@ -38,3 +38,9 @@ Stylesheet[0,34]
 ```
 :current(p,li,dt,dd){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:current(p, li, dt, dd){color:red}
+```

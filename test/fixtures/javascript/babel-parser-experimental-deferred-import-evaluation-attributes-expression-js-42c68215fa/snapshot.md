@@ -31,3 +31,10 @@ import.defer("x", { with: { attr: "val" } });
 ```
 import.defer("x",{with:{attr:"val"}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.defer("x", { with: { attr: "val" } });
+
+```

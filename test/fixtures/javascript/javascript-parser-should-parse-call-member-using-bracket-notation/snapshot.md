@@ -21,3 +21,10 @@ Program[0,70] sourceType="module"
 ```
 cde["abc"]("membertest");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// eslint-disable-next-line dot-notation
+				cde["abc"]("membertest");
+```

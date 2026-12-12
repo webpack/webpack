@@ -27,3 +27,9 @@ Program[0,35] sourceType="module"
 ```
 import(`a${x}${import(`y`)}${w}`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`a${x}${ import(`y`) }${w}`)
+```

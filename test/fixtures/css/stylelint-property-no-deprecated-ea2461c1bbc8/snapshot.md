@@ -15,3 +15,11 @@ Stylesheet[0,74]
 ```
 error[74,74]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+display: -webkit-box;
+-webkit-box-orient: vertical;
+-webkit-line-clamp: 2;
+```

@@ -59,3 +59,9 @@ function f(a){g((a=x(),a));return(a=y(),a).b+(a=z(),a)}
 ```
 function f(a){g(a=x());return(a=y()).b+(a=z())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){g((a=x(),a));return(a=y(),a).b+(a=z(),a)}
+```

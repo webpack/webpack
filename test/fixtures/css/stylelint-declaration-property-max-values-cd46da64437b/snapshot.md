@@ -32,3 +32,9 @@ a {
 ```
 a{-webkit-transform:scale(1)rotate(30deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-transform: scale(1) rotate(30deg); }
+```

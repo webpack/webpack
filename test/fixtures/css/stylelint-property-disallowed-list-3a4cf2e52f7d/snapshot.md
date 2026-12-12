@@ -28,3 +28,9 @@ a {
 ```
 a{no-background:sure}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { no-background: sure; }
+```

@@ -70,3 +70,12 @@ console.a.b.c(),console.log.x.y(g());function run(log){console[log].b.c()}
 ```
 console.a.b.c(),console.log.x.y(g());function run(log){console[log].b.c()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.a.b.c();
+console.log.x.y(g());
+function run(log) { console[log].b.c(); }
+
+```

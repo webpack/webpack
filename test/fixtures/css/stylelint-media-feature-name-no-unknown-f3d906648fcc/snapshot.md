@@ -25,3 +25,9 @@ Stylesheet[0,30]
 ```
 @media (width) or (height) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width) or (height) { }
+```

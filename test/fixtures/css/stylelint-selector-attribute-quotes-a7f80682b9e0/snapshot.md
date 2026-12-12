@@ -21,3 +21,9 @@ Stylesheet[0,32]
 ```
 [data-attribute='component'] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[data-attribute='component'] { }
+```

@@ -29,3 +29,10 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[25,26]:char-in-head-nosc
 <head><noscript><!--c-->
 x</noscript></head>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<head><noscript><!--c-->
+x
+```

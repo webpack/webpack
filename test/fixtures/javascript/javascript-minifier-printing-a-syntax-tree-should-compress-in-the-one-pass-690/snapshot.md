@@ -58,3 +58,9 @@ Reflect["set"](Math,"sign",f);Object["assign"](Number,o);x=[Math.sign(1),Number.
 ```
 Reflect.set(Math,"sign",f),Object.assign(Number,o),x=[Math.sign(1),Number.isNaN(1)];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Reflect["set"](Math,"sign",f);Object["assign"](Number,o);x=[Math.sign(1),Number.isNaN(1)]
+```

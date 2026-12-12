@@ -33,3 +33,9 @@ a{x:4.5cm}
 ```
 a{x:45mm}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:4.5cm}
+```

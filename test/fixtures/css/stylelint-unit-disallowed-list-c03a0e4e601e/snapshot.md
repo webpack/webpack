@@ -31,3 +31,9 @@ a {
 ```
 a{top:calc(10em*2rem)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(10em*2rem); }
+```

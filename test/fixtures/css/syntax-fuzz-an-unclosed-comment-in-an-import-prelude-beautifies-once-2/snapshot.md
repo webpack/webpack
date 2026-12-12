@@ -24,3 +24,9 @@ error[13,13]:eof-in-comment
 ```
 @import a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import a(/*)
+```

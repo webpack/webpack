@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:custom-font}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: custom-font; }
+```

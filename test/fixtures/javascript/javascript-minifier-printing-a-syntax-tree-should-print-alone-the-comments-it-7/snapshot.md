@@ -28,3 +28,9 @@ g();
 ```
 f();g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* keep */ f(); /* keep */ g();
+```

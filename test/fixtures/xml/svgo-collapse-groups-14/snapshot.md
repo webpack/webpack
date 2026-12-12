@@ -70,3 +70,23 @@ Document[0,246]
         </g>
     </switch></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <switch>
+        <g id="a">
+            <g class="i"/>
+        </g>
+        <g id="b" class="n">
+            <g class="i"/>
+        </g>
+        <g>
+            <g/>
+        </g>
+    </switch>
+
+</svg>
+
+```

@@ -48,3 +48,10 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <table><thead><tr><th>h<tbody><tr><td>d</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><thead><tr><th>h</thead>
+<tbody><tr><td>d</table>
+```

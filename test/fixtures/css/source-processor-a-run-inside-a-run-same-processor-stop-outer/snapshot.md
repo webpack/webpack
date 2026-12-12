@@ -36,3 +36,10 @@ a {
 ```
 a{color:red;top:0}b{left:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;top:0}b{left:0}
+
+```

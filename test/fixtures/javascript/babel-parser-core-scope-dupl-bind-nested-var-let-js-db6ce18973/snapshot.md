@@ -34,3 +34,13 @@ Program[0,26] sourceType="module"
 ```
 {var a;{let a}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  var a;
+  { let a; }
+}
+
+```

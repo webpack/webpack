@@ -33,3 +33,9 @@ warning[28,43]:unexpected-doctype warning[43,46]:unexpected-start-tag-after-body
 ```
 <!doctype html><body><b></b>x</body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><body></body><!DOCTYPE html><b></b>x</html>
+```

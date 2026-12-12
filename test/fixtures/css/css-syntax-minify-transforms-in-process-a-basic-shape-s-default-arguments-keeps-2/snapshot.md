@@ -30,3 +30,9 @@ a {
 ```
 a{clip-path:circle(closest-side closest-side)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:circle(closest-side closest-side)}
+```

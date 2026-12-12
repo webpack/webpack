@@ -41,3 +41,10 @@ function g(i){return[f(),2][[i]]}
 ```
 function g(i){return[f(),2][[i]]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(i){return [f(),2][[i]]}
+
+```

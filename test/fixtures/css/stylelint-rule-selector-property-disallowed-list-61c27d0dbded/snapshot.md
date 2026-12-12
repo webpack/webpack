@@ -30,3 +30,9 @@ html.foo {
 ```
 html.foo{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+html.foo { color: red; }
+```

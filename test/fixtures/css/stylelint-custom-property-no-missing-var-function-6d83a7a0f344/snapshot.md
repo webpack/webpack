@@ -28,3 +28,9 @@ a {
 ```
 a{timeline-scope:--foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { timeline-scope: --foo; }
+```

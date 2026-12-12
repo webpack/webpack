@@ -27,3 +27,9 @@ a {
 ```
 a{animation-name:Spin}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation-name:Spin}
+```

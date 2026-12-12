@@ -47,3 +47,9 @@ function f(){switch(d){case 1:if(a)b();else c()}}
 ```
 function f(){if(d===1)a?b():c()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(d){case 1:if(a)b();else c()}}
+```

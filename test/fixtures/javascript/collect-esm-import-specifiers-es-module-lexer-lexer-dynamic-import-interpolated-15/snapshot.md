@@ -34,3 +34,9 @@ import(`./p/${x}.js`, { with: { type: "json" } });
 ```
 import(`./p/${x}.js`,{with:{type:"json"}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`./p/${x}.js`, { with: { type: "json" } })
+```

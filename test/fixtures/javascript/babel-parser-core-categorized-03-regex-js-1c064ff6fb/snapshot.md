@@ -36,3 +36,12 @@ Program[0,50] sourceType="module"
 ```
 (function(){return function fn(){}/42/i});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+  return function fn() {} /42/i
+})
+
+```

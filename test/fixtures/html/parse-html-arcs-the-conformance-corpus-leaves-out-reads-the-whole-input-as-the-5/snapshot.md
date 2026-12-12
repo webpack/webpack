@@ -34,3 +34,9 @@ Document[0,15]
   childNodes: Element[0,0] name="html"
     childNodes: Text[0,15] value="</noscript><b>x"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</noscript><b>x
+```

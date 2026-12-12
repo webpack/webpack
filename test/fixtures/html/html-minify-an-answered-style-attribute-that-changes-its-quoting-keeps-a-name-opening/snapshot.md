@@ -40,3 +40,9 @@ warning[22,23]:unexpected-equals-sign-before-attribute-name warning[0,25]:expect
 ```
 <p style=color:red /=x>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="color: red" =x>x
+```

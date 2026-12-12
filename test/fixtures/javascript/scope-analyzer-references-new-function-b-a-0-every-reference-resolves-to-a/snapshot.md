@@ -33,3 +33,9 @@ new function({ b: a = 0 } = {}) {};
 ```
 new function({b:a=0}={}){};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new function({b: a = 0} = {}) {}
+```

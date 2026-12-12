@@ -42,3 +42,9 @@ a{flex:1 1 0;flex-line-count:2}
 ```
 a{flex:1 1 0;flex-line-count:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-grow:1;flex-shrink:1;flex-basis:0;flex-line-count:2}
+```

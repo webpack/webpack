@@ -78,3 +78,9 @@ f=c=>!(c.e&&c.e.u);g=a=>!({}.a===1&&b);x=!(a||!(b>0));x=!(a||!(b in c));
 ```
 f=a=>!a.e||!a.e.u,g=a=>!0,x=!a&&b>0,x=!a&&b in c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f=c=>!(c.e&&c.e.u);g=a=>!({}.a===1&&b);x=!(a||!(b>0));x=!(a||!(b in c))
+```

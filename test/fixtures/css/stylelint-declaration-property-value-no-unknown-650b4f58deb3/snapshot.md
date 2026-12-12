@@ -33,3 +33,9 @@ a {
 ```
 a{--foo:var(--foo);top:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: var(--foo); top: var(--foo); }
+```

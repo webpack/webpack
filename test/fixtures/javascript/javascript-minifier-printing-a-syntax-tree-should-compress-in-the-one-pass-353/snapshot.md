@@ -43,3 +43,9 @@ function f(){[1,2].join();g()}
 ```
 function f(){g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){[1,2].join();g()}
+```

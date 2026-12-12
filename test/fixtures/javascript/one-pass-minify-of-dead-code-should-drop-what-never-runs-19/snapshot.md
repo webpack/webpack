@@ -45,3 +45,10 @@ function f(){if(p)return q;if(x())return a;return a}
 ```
 function f(){return p?q:x()?a:a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { if (p) return q; if (x()) return a; return a; }
+
+```

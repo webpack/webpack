@@ -33,3 +33,11 @@ export * from "./all.js";
 ```
 export{x as y}from"./m.js";export*as ns from"./n.js";export*from"./all.js";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { x as y } from './m.js';
+export * as ns from './n.js';
+export * from './all.js';
+```

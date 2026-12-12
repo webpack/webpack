@@ -31,3 +31,9 @@ Stylesheet[0,22]
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.cd { .de { .fg {} } }
+```

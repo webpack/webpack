@@ -36,3 +36,9 @@ var x = { set i(x) {}, i: 42 };
 ```
 "use strict";var x={set i(x){},i:42};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict"; var x = { set i(x) {}, i: 42 }
+```

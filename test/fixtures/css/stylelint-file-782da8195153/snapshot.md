@@ -25,3 +25,10 @@ Stylesheet[0,40]
 ```
 @import url(./tokens/animations.css);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("./tokens/animations.css");
+
+```

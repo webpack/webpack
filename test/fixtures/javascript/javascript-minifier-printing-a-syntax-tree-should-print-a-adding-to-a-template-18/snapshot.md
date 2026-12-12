@@ -45,3 +45,9 @@ function f(x,y,g){return[`${x}$`+"{b}"+"c"]}
 ```
 function f(x,y,g){return[`${x}$`+"{b}c"]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[`${x}$`+'{b}'+'c']}
+```

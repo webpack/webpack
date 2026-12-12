@@ -30,3 +30,9 @@ f(a);
 ```
 let a=1;f(a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a = 1; f(a)
+```

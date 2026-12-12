@@ -39,3 +39,10 @@ try {
 ```
 try{true}catch(e){true}finally{true}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { true } catch (e) { true } finally { true }
+
+```

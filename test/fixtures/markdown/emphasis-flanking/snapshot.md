@@ -19,3 +19,10 @@ Root[0,25]
 ```
 ** not strong ** and *a*
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+** not strong ** and *a*
+
+```

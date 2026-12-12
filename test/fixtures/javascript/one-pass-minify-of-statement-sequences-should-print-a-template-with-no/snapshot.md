@@ -48,3 +48,9 @@ console.log(`\${ beep }`,`a\${b`,`plain`,`it"s`,`a\nb`,`x\`y`,`${1}\${`);
 ```
 console.log("${ beep }","a${b",`plain`,`it"s`,`a\nb`,"x`y","1${");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(`\${ beep }`,`a\${b`,`plain`,`it"s`,`a\nb`,`x\`y`,`${1}\${`)
+```

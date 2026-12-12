@@ -26,3 +26,10 @@ while (true) doSomething();
 ```
 while(true)doSomething();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (true) doSomething()
+
+```

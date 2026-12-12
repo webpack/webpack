@@ -32,3 +32,12 @@ Document[0,130]
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><text lang="en-US" xml:lang="en-CA">English text</text></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <text xml:lang="en-CA" lang="en-US">English text</text>
+</svg>
+
+```

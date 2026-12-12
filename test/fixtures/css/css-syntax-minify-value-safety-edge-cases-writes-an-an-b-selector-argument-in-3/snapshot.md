@@ -34,3 +34,9 @@ a:nth-child(2N + 1) {
 ```
 a:nth-child(odd){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(2N + 1){b:c}
+```

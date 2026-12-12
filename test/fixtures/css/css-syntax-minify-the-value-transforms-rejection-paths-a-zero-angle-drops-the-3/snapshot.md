@@ -30,3 +30,9 @@ a {
 ```
 a{transform:skew(0,0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:skew(0deg,0deg)}
+```

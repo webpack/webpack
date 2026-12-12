@@ -25,3 +25,9 @@ A {
   & B {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+A { & B {}}
+```

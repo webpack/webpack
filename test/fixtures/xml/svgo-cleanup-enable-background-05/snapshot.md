@@ -38,3 +38,12 @@ Document[0,157]
   <circle cx="50" cy="50" fill="red" r="40" stroke="#000" stroke-width="3"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg height="100" width="100" style="enable-background:new 0 0 100 100">
+  <circle cx="50" cy="50" r="40" stroke="#000" stroke-width="3" fill="red"/>
+</svg>
+
+```

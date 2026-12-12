@@ -39,3 +39,9 @@ a{b:"d"}
 ```
 String[4,6] value="d"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:"d
+```

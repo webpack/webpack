@@ -28,3 +28,12 @@ a {
 ```
 a{top:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+				top: /* stylelint-disable-next-line declaration-property-value-no-unknown */
+					red;
+			}
+```

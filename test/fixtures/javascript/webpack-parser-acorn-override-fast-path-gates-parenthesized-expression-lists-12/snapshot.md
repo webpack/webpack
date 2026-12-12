@@ -29,3 +29,9 @@ async function f() {
 ```
 async function f(){return await value}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { return (await (value)); }
+```

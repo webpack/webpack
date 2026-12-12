@@ -60,3 +60,16 @@ for (var i = 0; i < 10; ++i) 0;
 ```
 for(;;){}for(initialize;;){}for(;condition;){}for(var i=0;i<10;++i){}for(;;)0;for(var i=0;i<10;++i)0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (;;) {}
+for (initialize;;) {}
+for (; condition;) {}
+for (var i = 0; i < 10; ++i) {}
+
+for (;;) 0;
+for (var i = 0; i < 10; ++i) 0;
+
+```

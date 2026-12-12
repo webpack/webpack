@@ -41,3 +41,9 @@ function f(){switch(d){case 1:"use strict"}}
 ```
 function f(){d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(d){case 1:"use strict"}}
+```

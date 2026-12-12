@@ -17,3 +17,10 @@ Root[0,99]
 ```
 `this is a long long long long long long long long long long long long long long long inline code`
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`this is a long long long long long long long long long long long long long long long inline code`
+
+```

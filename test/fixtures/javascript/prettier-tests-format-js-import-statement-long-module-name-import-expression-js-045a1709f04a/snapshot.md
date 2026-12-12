@@ -39,3 +39,15 @@ import.meta.resolve(
 ```
 import("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");import("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");import.meta.resolve("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module")
+import(
+  // Comment
+  "./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module"
+)
+import.meta.resolve("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
+
+```

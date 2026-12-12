@@ -40,3 +40,9 @@ Stylesheet[0,33]
 ```
 .a[href="a'\")b"]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is([href="a'\")b"]){color:red}
+```

@@ -51,3 +51,9 @@ Reflect.get(Math,"max");x=[[1].concat(2),Math.max(1,2)];
 ```
 Reflect.get(Math,"max"),x=[[1,2],2];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Reflect.get(Math,"max");x=[[1].concat(2),Math.max(1,2)]
+```

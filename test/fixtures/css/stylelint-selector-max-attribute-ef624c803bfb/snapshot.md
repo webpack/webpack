@@ -35,3 +35,10 @@ Stylesheet[0,69]
 ```
 [type="text"][name="message"], [type="password"][name="password"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"][name="message"], 
+[type="password"][name="password"] {}
+```

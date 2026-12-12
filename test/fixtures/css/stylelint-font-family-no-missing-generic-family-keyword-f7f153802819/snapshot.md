@@ -28,3 +28,9 @@ b {
 ```
 b{font-family:initial}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b { font-family: initial; }
+```

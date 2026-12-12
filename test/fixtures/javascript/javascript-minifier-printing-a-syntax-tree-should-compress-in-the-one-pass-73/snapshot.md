@@ -104,3 +104,9 @@ function f(){g(this);return 1}x=f();function h(){g(arguments);return 1}y=h();fun
 ```
 x=function(){return g(this),1}(),y=function(){return g(arguments),1}(),z=function(){return g(new.target),1}();function m(){return g(m),1}w=m();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){g(this);return 1}x=f();function h(){g(arguments);return 1}y=h();function k(){g(new.target);return 1}z=k();function m(){g(m);return 1}w=m()
+```

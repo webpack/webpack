@@ -36,3 +36,9 @@ a {
 ```
 a{p:calc(1% + 6em)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(1% + 2 * 3em)}
+```

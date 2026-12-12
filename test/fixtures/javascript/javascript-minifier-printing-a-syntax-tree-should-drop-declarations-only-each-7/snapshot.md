@@ -58,3 +58,9 @@ Program[0,67] sourceType="module"
 ```
 h(),g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var x = /a/ && h(), y = 1 || h(), z = 0 ?? h(); g()})()
+```

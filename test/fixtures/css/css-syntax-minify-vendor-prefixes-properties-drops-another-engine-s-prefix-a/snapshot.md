@@ -36,3 +36,9 @@ a{-moz-user-select:none;user-select:none}
 ```
 a{user-select:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-moz-user-select:none;user-select:none}
+```

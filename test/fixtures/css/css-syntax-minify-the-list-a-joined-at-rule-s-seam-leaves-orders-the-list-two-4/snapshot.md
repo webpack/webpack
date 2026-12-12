@@ -47,3 +47,9 @@ Stylesheet[0,50]
 ```
 @scope(.x){.a,.b{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope(.x){.b{color:red}}@scope(.x){.a{color:red}}
+```

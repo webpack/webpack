@@ -60,3 +60,9 @@ function f(o){var h=function(){return o.m};const k=()=>undeclaredY;return[h()(),
 ```
 function f(n){return[(0,n.m)(),typeof(0,undeclaredY)]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o) { var h = function () { return o.m }; const k = () => undeclaredY; return [h()(), typeof k()] }
+```

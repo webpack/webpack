@@ -28,3 +28,9 @@ a {
 ```
 a{transform:skew(1deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:skewx(1deg)}
+```

@@ -47,3 +47,9 @@ Stylesheet[0,52]
 ```
 .p{@media (width>=600px){color:var(--c)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media (width>=600px){color:#fff;color:var(--c)}}
+```

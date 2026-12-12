@@ -30,3 +30,12 @@ var a;
 ```
 "use strict";"use loose";var a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+"use loose";
+var a;
+
+```

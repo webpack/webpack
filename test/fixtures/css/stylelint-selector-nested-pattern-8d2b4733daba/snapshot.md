@@ -29,3 +29,16 @@ a {
   b b b {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	/* stylelint-disable-next-line selector-nested-pattern */
+	b /* stylelint-disable-next-line selector-nested-pattern */
+	b
+	/* stylelint-disable-next-line selector-nested-pattern */
+	b
+	{}
+}
+```

@@ -32,3 +32,9 @@ warning[0,36]:expected-doctype-but-got-start-tag warning[36,36]:expected-closing
 ```
 <form enctype=multipart/form-data></form>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form enctype="multipart/form-data">
+```

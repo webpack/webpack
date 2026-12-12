@@ -39,3 +39,9 @@ a {
 ```
 a{height:clamp(1px,2 + 3px,10px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: clamp(1px, 2 + 3px, 10px); }
+```

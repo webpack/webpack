@@ -38,3 +38,9 @@ a{width:2px}
 ```
 a{width:2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:c\61 lc(1px + 1px)}
+```

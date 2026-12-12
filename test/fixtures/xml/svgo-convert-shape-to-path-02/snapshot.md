@@ -50,3 +50,15 @@ Document[0,210]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><line x2="100%" y2="100%"/><path d="M24 0"/><path d="M10 10"/><path d="M10 10l40 10" stroke="#000"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <line x2="100%" y2="100%"/>
+    <line x1="24" y2="24"/>
+    <line x1="10" y1="10" x2="50" y2="20"/>
+    <line stroke="#000" x1="10" y1="10" x2="50" y2="20"/>
+</svg>
+
+```

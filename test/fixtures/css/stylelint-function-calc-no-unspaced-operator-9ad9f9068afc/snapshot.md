@@ -33,3 +33,9 @@ a {
 ```
 a{rotate:rem(10turn,2turn 1turn)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { rotate: rem(10turn, 2turn+1turn); }
+```

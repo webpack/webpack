@@ -61,3 +61,9 @@ function f(){var r=function(){var p=1;const v={p:p};return v}();return[r,r]}
 ```
 function f(){var r={p:1};return[r,r]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var r=function(){var p=1;const v={p};return v}();return[r,r]}
+```

@@ -40,3 +40,9 @@ a:is(.gone,.kept){color:red}
 ```
 a:is(.gone,.kept){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:is(.gone,.kept){color:red}
+```

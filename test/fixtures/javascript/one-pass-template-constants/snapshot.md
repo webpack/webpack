@@ -233,3 +233,42 @@ function upper(text){return`${text.toUpperCase()}\nLINE 2`}function literal(text
 ```
 function upper(text){return`${text.toUpperCase()}\nLINE 2`}function literal(text){return`${text.trim()}k`}function number(text){return`<${text.trim()}|2>`}function read(object,key){let head=object.toString(),tail=key.length;return`${head}${tail}`}var seen=[];function converts(text){let tail=seen.length;return`${text}${tail}`}console.log(upper("a"),literal(" b "),number(" c "),read(1,"de")),console.log(converts({toString:()=>(seen.push("toString"),"counted")}),seen.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function upper(text) {
+	const head = text.toUpperCase();
+	const tail = "line 2".toUpperCase();
+	return `${head}\n${tail}`;
+}
+function literal(text) {
+	const head = text.trim();
+	const tail = "k";
+	return `${head}${tail}`;
+}
+function number(text) {
+	const head = text.trim();
+	const tail = 2;
+	return `<${head}|${tail}>`;
+}
+function read(object, key) {
+	const head = object.toString();
+	const tail = key.length;
+	return `${head}${tail}`;
+}
+var seen = [];
+var counted = {
+	toString() {
+		seen.push("toString");
+		return "counted";
+	}
+};
+function converts(text) {
+	const tail = seen.length;
+	return `${text}${tail}`;
+}
+console.log(upper("a"), literal(" b "), number(" c "), read(1, "de"));
+console.log(converts(counted), seen.join());
+
+```

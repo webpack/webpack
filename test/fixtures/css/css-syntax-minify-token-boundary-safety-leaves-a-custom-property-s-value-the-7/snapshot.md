@@ -34,3 +34,9 @@ a {
 ```
 a{--x:f(")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:f(")
+```

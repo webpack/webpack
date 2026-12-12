@@ -19,3 +19,10 @@ Program[0,21] sourceType="module"
 ```
 require("./a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+require // c
+("./a");
+```

@@ -38,3 +38,9 @@ var a=/1/;a.test(1);
 ```
 /1/.test(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = /1/; a.test(1);
+```

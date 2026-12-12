@@ -45,3 +45,10 @@ warning[0,6]:expected-doctype-but-got-start-tag
 <title>K</title><body><!--#include file="a.html"--><p>ssi</p>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html><head><title>K</title></head><body><!--#include file="a.html"--><p>ssi</p></body></html>
+
+```

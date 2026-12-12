@@ -52,3 +52,9 @@ fn(
 ```
 fn(typeof a,typeof require,typeof x.y,typeof(()=>1),void 0,void a,!0,~1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fn(typeof a, typeof require, typeof x.y, typeof (() => 1), void 0, void a, !0, ~1);
+```

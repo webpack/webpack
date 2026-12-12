@@ -66,3 +66,19 @@ if (n() || t()) y();
 ```
 function m(){g();return t()}function n(){h();return t()}while(m()&&t())x();if(n()||t())y();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m() {
+	g();
+	return t();
+}
+function n() {
+	h();
+	return t();
+}
+while (m() && t()) x();
+if (n() || t()) y();
+
+```

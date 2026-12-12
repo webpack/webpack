@@ -40,3 +40,9 @@ Stylesheet[0,29]
 ```
 .{color:red}.kept{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.{color:red}.kept{color:blue}
+```

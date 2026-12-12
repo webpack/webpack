@@ -32,3 +32,9 @@ Stylesheet[0,31]
 ```
 .a{padding:0 2px 2px!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{padding:0 2px 2px!important}
+```

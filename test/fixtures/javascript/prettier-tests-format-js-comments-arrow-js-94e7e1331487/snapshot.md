@@ -35,3 +35,12 @@ const fn2 = () => doSomething(anything);
 ```
 const fn=()=>doSomething();const fn2=()=>doSomething(anything);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const fn = (/*event, data*/) => doSomething();
+
+const fn2 = (/*event, data*/) => doSomething(anything);
+
+```

@@ -115,3 +115,20 @@ Document[0,712]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><a href="a.html" target="_blank"><rect width="1" height="1"/></a><a href="b.html" target="_self"><rect width="1" height="1"/></a><a href="c.html" xlink:show="embed" xlink:type="extended"><rect width="1" height="1"/></a><a href="d.html" xlink:show="new" target="frame"><rect width="1" height="1"/></a><use href="#x" xlink:show="new"/><a href="e.html"><rect width="1" height="1"/></a><a href="f.html"/><a href="g.html"/><s:a xmlns:s="http://www.w3.org/2000/svg"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<a href="a.html" xlink:show="new" xlink:type="simple"><rect width="1" height="1"/></a>
+	<a href="b.html" xlink:show="replace"><rect width="1" height="1"/></a>
+	<a href="c.html" xlink:show="embed" xlink:type="extended"><rect width="1" height="1"/></a>
+	<a href="d.html" xlink:show="new" target="frame"><rect width="1" height="1"/></a>
+	<use href="#x" xlink:show="new"/>
+	<a href="e.html" xlink:title="Duck &amp; &lt;Go&gt;"><rect width="1" height="1"/></a>
+	<a href="f.html" xlink:title="kept"><title>own</title></a>
+	<a href="g.html" xlink:title=" "/>
+	<s:a xmlns:s="http://www.w3.org/2000/svg" xlink:title="prefixed"/>
+</svg>
+
+```

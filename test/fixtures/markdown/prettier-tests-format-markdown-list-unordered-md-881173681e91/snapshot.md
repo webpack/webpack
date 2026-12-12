@@ -38,3 +38,14 @@ Root[0,92]
   - fourth line
     - fifth line
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- first line
+    - second line indented
+- third line
+    - fourth line
+        - fifth line
+
+```

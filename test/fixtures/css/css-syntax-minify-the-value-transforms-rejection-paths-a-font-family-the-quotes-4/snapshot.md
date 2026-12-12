@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:foo("Arial")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:foo("Arial")}
+```

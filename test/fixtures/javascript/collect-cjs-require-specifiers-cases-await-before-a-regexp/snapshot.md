@@ -38,3 +38,10 @@ require("./a");
 ```
 async function f(){await/require\("\.\/nope"\)/.test(s)}require("./a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { await /require\("\.\/nope"\)/.test(s); }
+require("./a");
+```

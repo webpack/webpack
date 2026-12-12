@@ -31,3 +31,13 @@ Program[0,42] sourceType="module"
 ```
 ({async get(){},async set(){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({
+  async get() {},
+  async set() {}
+});
+
+```

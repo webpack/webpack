@@ -33,3 +33,9 @@ if (a) f(g(), h()); else b();
 ```
 if(a)f(g(),h());else b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(a)/*#__PURE__*/f(g(),h());else b()
+```

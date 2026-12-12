@@ -32,3 +32,9 @@ Document[0,28]
 ```
 warning[0,8]:unexpected-end-tag warning[8,16]:unexpected-end-tag warning[16,24]:unexpected-end-tag
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</tbody></tfoot></thead><td>
+```

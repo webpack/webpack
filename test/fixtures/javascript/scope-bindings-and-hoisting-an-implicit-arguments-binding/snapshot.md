@@ -34,3 +34,9 @@ const g = () => arguments;
 ```
 function f(){return arguments}const g=()=>arguments;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return arguments; } const g = () => arguments;
+```

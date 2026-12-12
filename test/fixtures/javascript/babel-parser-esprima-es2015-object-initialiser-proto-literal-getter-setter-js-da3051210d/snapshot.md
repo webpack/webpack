@@ -35,3 +35,10 @@ Program[0,63] sourceType="module"
 ```
 ({__proto__:null,get __proto__(){},set __proto__(x){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ "__proto__": null, get __proto__(){}, set __proto__(x){} })
+
+```

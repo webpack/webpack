@@ -42,3 +42,9 @@ a {
 ```
 a{color:oklch(from lch(.5 0 0) l c h)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklch(from lch(.5 0 0) l c h) }
+```

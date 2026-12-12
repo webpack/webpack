@@ -29,3 +29,9 @@ a {
 ```
 a{width:foo(1x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: foo(1x); }
+```

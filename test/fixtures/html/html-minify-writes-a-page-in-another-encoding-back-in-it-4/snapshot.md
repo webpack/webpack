@@ -40,3 +40,11 @@ warning[0,26]:expected-doctype-but-got-start-tag
 <meta charset=shift_jis><p title=a>日本</p>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<meta charset="shift_jis">
+<p   title="a" >日本</p>
+
+```

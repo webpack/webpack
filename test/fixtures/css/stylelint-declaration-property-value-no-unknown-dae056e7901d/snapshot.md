@@ -28,3 +28,9 @@ a {
 ```
 a{field-sizing:bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { field-sizing: bar; }
+```

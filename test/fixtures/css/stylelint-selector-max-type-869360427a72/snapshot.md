@@ -28,3 +28,9 @@ Stylesheet[0,22]
   & :is(div) {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { & :is(div) {} }
+```

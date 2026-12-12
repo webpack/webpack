@@ -30,3 +30,9 @@ function f() {
 ```
 function f(){for(a of b);}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(a of b);}
+```

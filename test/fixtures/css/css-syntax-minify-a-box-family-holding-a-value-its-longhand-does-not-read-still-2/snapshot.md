@@ -33,3 +33,9 @@ a{inset:INITIAL}
 ```
 a{top:INITIAL;right:INITIAL;bottom:INITIAL;left:INITIAL}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{inset:INITIAL}
+```

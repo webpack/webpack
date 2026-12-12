@@ -27,3 +27,13 @@ Stylesheet[0,53]
 ```
 @if (true){}@else-mixin{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @if(true) {
+      } @else-mixin {
+      }
+    
+```

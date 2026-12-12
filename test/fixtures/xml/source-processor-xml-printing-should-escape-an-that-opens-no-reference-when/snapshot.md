@@ -23,3 +23,9 @@ Document[0,7]
 ```
 <r>&amp;amp</r>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<r>&amp
+```

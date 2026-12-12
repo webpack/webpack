@@ -30,3 +30,9 @@ export { v as x };
 ```
 const v=1;export{v as x};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const v = 1; export {v as x};
+```

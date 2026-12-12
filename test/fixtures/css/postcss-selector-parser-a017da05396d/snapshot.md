@@ -28,3 +28,9 @@ Stylesheet[0,17]
 ```
 :hover{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:hover{color:red}
+```

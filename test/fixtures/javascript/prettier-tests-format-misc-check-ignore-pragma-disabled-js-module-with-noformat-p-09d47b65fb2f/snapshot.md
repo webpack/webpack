@@ -33,3 +33,23 @@ function foo(bar) {
 ```
 function foo(bar){return bar+3+4}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+ * @flow
+ * @noformat
+ */
+
+function      foo(bar)
+
+
+{
+
+  return bar +
+    3 +
+  4;
+}
+
+```

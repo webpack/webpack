@@ -33,3 +33,9 @@ a {
 ```
 a{--x:url(foo�)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:url(foo\
+```

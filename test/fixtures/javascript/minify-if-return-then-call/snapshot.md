@@ -39,3 +39,10 @@ function f(){if(x)return;y()}
 ```
 function f(){x||y()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(x)return;y()}
+
+```

@@ -36,3 +36,9 @@ Stylesheet[0,27]
 ```
 [title="a:-\\b"]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[title="a:-\\b"]{color:red}
+```

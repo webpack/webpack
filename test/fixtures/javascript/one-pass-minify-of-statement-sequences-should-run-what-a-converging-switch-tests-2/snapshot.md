@@ -39,3 +39,9 @@ switch(x(),a){default:y()}
 ```
 x(),a,y();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(((x(),a))){default:y()}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{text-decoration-line:blink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-decoration-line: /* foo */blink/* bar */; }
+```

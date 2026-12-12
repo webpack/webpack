@@ -67,3 +67,9 @@ Document[0,18]
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[1,17] name="table" name[2,7] content[8,9] startTag[1,8] endTag[9,17]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a<table>b</table>c
+```

@@ -30,3 +30,13 @@ function ehllooo() {
 ```
 function ehllooo(){const hi="hi"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// hi lol
+function ehllooo () {
+  const hi = "hi"
+}
+
+```

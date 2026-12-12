@@ -39,3 +39,15 @@ a {
 ```
 a{*color : black;_background:white;font-size:big;$(var)-size: 100%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+    *color : black;
+    _background: white;
+    font-size/**/: big;
+    $(var)-size: 100%;
+}
+
+```

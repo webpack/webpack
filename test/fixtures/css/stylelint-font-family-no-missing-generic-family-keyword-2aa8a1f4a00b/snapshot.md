@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:Cambria Math}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Cambria Math"; }
+```

@@ -17,3 +17,10 @@ Program[0,17] sourceType="module"
 ```
 "use\x20strict";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use\x20strict";
+
+```

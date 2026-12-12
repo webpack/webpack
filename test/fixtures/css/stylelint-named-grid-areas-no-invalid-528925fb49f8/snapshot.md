@@ -30,3 +30,9 @@ a {
 ```
 a{grid-template-areas:"a a a""b b b"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { GRID-TEMPLATE-AREAS: "a a a" "b b b"; }
+```

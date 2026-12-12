@@ -27,3 +27,9 @@ Hash[0,4] value="ab�" id name[1,4]
 ```
 error[3,4]:eof-in-escape
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#ab\
+```

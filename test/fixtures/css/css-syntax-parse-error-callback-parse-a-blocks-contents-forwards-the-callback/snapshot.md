@@ -41,3 +41,9 @@ Declaration[0,4] name="b" name[0,1] value[2,4]
 ```
 error[4,4]:eof-in-string
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b:"x
+```

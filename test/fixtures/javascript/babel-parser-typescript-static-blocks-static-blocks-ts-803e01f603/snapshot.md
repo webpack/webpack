@@ -27,3 +27,12 @@ class Foo {
 ```
 class Foo{static{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  static {}
+}
+
+```

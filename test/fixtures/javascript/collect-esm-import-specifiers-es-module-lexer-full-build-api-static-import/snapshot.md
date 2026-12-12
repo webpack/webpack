@@ -25,3 +25,9 @@ import a from "./a.js";
 ```
 import a from"./a.js";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from './a.js';
+```

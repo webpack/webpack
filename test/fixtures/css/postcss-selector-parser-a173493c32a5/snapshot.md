@@ -34,3 +34,9 @@ h1 h2 >> h3 {
 ```
 h1 h2>>h3{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1 h2 >> h3{color:red}
+```

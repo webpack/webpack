@@ -32,3 +32,9 @@ a {
 ```
 a{x:calc(1e308 + 1e308)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(1e308 + 1e308)}
+```

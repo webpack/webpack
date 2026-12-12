@@ -29,3 +29,11 @@ export { foo };
 ```
 let foo;export{foo};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let foo;
+export {foo};
+
+```

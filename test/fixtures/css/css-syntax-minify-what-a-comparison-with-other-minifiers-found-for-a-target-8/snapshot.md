@@ -42,3 +42,9 @@ a{background-image:-webkit-linear-gradient(red,#ffffff26);background-image:linea
 ```
 a{background-image:-webkit-linear-gradient(red,#ffffff26);background-image:linear-gradient(red,rgba(255,255,255,.15))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-image:-webkit-linear-gradient(red,#ffffff26);background-image:linear-gradient(red,#ffffff26)}
+```

@@ -29,3 +29,9 @@ a {
 ```
 a{-webkit-transition:visibility}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-transition:visibility 0s}
+```

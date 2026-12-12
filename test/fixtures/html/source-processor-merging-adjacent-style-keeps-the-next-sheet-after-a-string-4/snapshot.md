@@ -36,3 +36,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 <style>a{content:"x
 ;color:blue}b{color:red}</style>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<style>a{content:\"x\r\n;color:blue}</style><style>b{color:red}</style>"
+```

@@ -44,3 +44,9 @@ a{grid-template-areas:"a";grid-template-rows:1fr;grid:auto/auto;grid-template-co
 ```
 a{grid-template-areas:"a";grid-template-rows:1fr;grid:auto/auto;grid-template-columns:1fr}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-areas:"a";grid-template-rows:1fr;grid:auto/auto;grid-template-columns:1fr}
+```

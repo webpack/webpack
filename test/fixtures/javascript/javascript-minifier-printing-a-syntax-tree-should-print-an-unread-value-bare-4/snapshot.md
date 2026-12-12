@@ -124,3 +124,9 @@ d(
 ```
 !function(){w}(),a(),b(),c,d(void 0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){if(!w)return;function f(){}})();a();(function(){return;var v})();b();if(c)(function(r){return})(this);(()=>{return;var v})();(function(){if(1)return 2;else return 3})();d(function(){return;var v}())
+```

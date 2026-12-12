@@ -40,3 +40,20 @@ console.log(a.foo());
 ```
 var a=window["s"].toString();console.log(a.foo());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a =
+/**
+ * bla bla bla
+ * @type {string |
+  * number
+ * }
+* bla bla bla
+ */
+//2
+ ((window['s'])).toString();
+console.log(a.foo());
+
+```

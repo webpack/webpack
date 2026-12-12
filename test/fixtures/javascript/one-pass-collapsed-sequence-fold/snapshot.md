@@ -183,3 +183,42 @@ function e(e){return console.log("emit",e),e}console.log(function(){return(e(1),
 ```
 function emit(value){return console.log("emit",value),value}function nested(){return(emit(1),42)+1}function negated(){return-(emit(2),42)}function compared(){return typeof(emit(3),"a")}function tested(){return(emit(4),0)?1:2}function finished(){try{return(emit(5),emit(6),3)<<1}finally{emit(7)}}console.log(nested(),negated(),compared(),tested(),finished());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function emit(value) {
+	console.log("emit", value);
+	return value;
+}
+function nested() {
+	let value = 1;
+	{
+		let value2 = (emit(value), 42);
+		return value2 + value;
+	}
+}
+function negated() {
+	const value = (emit(2), 42);
+	return -value;
+}
+function compared() {
+	let value = (emit(3), "a");
+	return typeof value;
+}
+function tested() {
+	let value = (emit(4), 0);
+	if (value) return 1;
+	return 2;
+}
+function finished() {
+	try {
+		let value = (emit(5), emit(6), 3);
+		return value << 1;
+	} finally {
+		emit(7);
+	}
+}
+console.log(nested(), negated(), compared(), tested(), finished());
+
+```

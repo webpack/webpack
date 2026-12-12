@@ -95,3 +95,9 @@ function f(c){var a,b;if(c)return(a=2)+(b=3)}function g(){var a;return(a=2).toFi
 ```
 function f(c){if(c)return 5}function g(){return 2..toFixed()}function h(){return-1}console.log(f(1),g(),h());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(c){var a,b;if(c)return(a=2)+(b=3)}function g(){var a;return(a=2).toFixed()}function h(){var a;return 1-(a=2)}console.log(f(1),g(),h())
+```

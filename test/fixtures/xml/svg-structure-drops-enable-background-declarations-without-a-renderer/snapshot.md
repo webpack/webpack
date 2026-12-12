@@ -36,3 +36,10 @@ Document[0,128]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100;opacity:.5"><rect width="1" height="1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100;opacity:.5"><rect width="1" height="1"/></svg>
+
+```

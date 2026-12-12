@@ -22,3 +22,9 @@ Stylesheet[0,22]
 ```
 @media not (width) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media not (width) { }
+```

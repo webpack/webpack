@@ -31,3 +31,9 @@ a {
 ```
 a{-webkit-box-flex:0 0 auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-box-flex:0 0 auto}
+```

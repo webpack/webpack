@@ -29,3 +29,14 @@ Stylesheet[71,241]
 ```
 :focus, :focus, :focus {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+:focus, /* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+:focus,
+/* stylelint-disable-next-line selector-pseudo-class-disallowed-list */
+:focus
+{}
+```

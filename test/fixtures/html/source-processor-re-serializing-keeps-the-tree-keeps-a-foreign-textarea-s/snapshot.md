@@ -28,3 +28,10 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[18,18]:expected-closing-
 <math><textarea>
 y</textarea></math>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<math><textarea>
+y
+```

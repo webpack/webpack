@@ -32,3 +32,9 @@ warning[0,24]:expected-doctype-but-got-start-tag warning[24,24]:expected-closing
 ```
 <div spellcheck=false></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div spellcheck="FALSE">
+```

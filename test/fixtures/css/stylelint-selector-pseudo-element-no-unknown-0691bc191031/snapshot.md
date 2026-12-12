@@ -21,3 +21,9 @@ Stylesheet[0,15]
 ```
 div::shadow {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div::shadow { }
+```

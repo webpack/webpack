@@ -23,3 +23,9 @@ error[12,12]:eof-in-tag
 ```
 <r>x</r>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<r>x<y a='1'
+```

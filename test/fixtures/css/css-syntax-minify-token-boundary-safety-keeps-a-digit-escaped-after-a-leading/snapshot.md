@@ -28,3 +28,9 @@ Stylesheet[0,12]
 ```
 .-\31x{a:b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.-\31 x{a:b}
+```

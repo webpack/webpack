@@ -25,3 +25,9 @@ Stylesheet[0,17]
 ```
 @atrule url(..);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule url('..')
+```

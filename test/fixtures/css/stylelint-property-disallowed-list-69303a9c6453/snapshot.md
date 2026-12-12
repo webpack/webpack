@@ -32,3 +32,9 @@ a {
 ```
 a{color:red;-webkit-transform:scale(1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: red; -webkit-transform: scale(1); }
+```

@@ -37,3 +37,9 @@ f(...args);
 ```
 a,b,c;f(...args);[...xs];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a, b, c; f(...args); [...xs];
+```

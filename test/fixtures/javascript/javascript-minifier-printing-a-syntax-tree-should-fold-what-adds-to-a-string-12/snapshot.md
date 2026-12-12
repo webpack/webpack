@@ -39,3 +39,9 @@ function f(b,c){return[[]+0]}
 ```
 function f(b,c){return["0"]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[[]+0]}
+```

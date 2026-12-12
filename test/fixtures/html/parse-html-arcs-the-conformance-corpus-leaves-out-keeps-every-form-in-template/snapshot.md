@@ -42,3 +42,9 @@ Document[0,19]
 ```
 warning[7,13]:unexpected-form-in-table warning[13,19]:unexpected-form-in-table
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><form><form>
+```

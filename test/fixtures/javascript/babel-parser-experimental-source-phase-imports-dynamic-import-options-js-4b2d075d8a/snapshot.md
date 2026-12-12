@@ -28,3 +28,10 @@ import.source("foo", { type: "bar" });
 ```
 import.source("foo",{type:"bar"});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.source("foo", { type: "bar" });
+
+```

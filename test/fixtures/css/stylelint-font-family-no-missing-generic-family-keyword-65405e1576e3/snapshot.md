@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:Times}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Times; }
+```

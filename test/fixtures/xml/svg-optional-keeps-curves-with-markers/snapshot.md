@@ -41,3 +41,13 @@ Document[0,128]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><marker id="m"><path d="M0 0h1"/></marker><path d="M0 0c2.8 0 5 2.2 5 5"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<marker id="m"><path d="M0 0h1"/></marker>
+<path d="M0 0c2.761 0 5 2.239 5 5"/>
+</svg>
+
+```

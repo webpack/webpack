@@ -35,3 +35,13 @@ Program[0,95] sourceType="module"
 ```
 !function(){this.sub}.call(ijk);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// @ts-expect-error
+				!function () {
+					// @ts-expect-error
+					this.sub;
+				}.call(ijk);
+```

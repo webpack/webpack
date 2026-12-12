@@ -35,3 +35,10 @@ Stylesheet[0,63]
 ```
 @media screen and (min-width: 768px) and (min-width: 1000px) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen and (min-width: 768px)
+and (min-width: 1000px) {}
+```

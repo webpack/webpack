@@ -28,3 +28,9 @@ a {
 ```
 a{content:url(http://www.example.com/test.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: url(http://www.example.com/test.png) ; }
+```

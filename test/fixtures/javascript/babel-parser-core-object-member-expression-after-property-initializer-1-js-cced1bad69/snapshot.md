@@ -35,3 +35,9 @@ Program[0,26] sourceType="module"
 ```
 ({a=42,b:test.d}={});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({a = 42, b: test.d} = {})
+```

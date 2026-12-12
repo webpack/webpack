@@ -37,3 +37,9 @@ window.Object=f;Object();
 ```
 window.Object=f,Object();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+window.Object=f;Object()
+```

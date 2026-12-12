@@ -41,3 +41,9 @@ Stylesheet[0,25]
 ```
 :nth-child(2n){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:NTH-CHILD(2n){color:red}
+```

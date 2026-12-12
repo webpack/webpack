@@ -52,3 +52,9 @@ for (var i = 0; i < 3; i++) {}
 ```
 var a=1,b;{let c=2}d=3;for(var i=0;i<3;i++){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 1, b; { let c = 2; } d = 3; for (var i = 0; i < 3; i++) {}
+```

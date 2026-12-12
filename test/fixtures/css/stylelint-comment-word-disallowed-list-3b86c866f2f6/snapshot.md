@@ -9,3 +9,9 @@ comment[0,14|2,12|0,2]/* end=14
 ```
 Stylesheet[14,14]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* bad-word */
+```

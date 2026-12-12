@@ -43,3 +43,9 @@ Number[13,14] value=5 flag:id=false flag:integer=true
 String[25,28] value="x" flag:id=false flag:integer=false
 Hash[37,41] value="123" flag:id=false flag:integer=false
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { z-index: 5; content: "x"; color: #123 }
+```

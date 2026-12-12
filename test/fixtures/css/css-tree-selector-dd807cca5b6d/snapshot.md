@@ -37,3 +37,9 @@ Stylesheet[0,39]
 ```
 :nth-child(2n+1 of li,.test){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-child(2n+1 of li,.test){color:red}
+```

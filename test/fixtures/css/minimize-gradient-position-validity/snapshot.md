@@ -254,3 +254,50 @@ Stylesheet[83,1343]
 ```
 /*! at cannot follow a color stop; the earlier declaration must remain effective */.named{background-image:linear-gradient(red,blue);background-image:radial-gradient(red at center,blue)}/*! a hex color with a position is still a stop */.hex{background-image:repeating-radial-gradient(#123 10px at 50%,blue 20px)}/*! a color function is also a stop */.function{background-image:conic-gradient(red at center center,blue);background-image:conic-gradient(color(display-p3 1 0 0) at center center,blue)}/*! a context-dependent color can carry a position */.current{background-image:repeating-conic-gradient(currentColor 10deg at 50% 50%,blue 20deg)}/*! a conic stop can put its angle before its color */.angle-first{background-image:conic-gradient(10deg red at center,blue)}/*! system colors are stops too */.system{background-image:radial-gradient(Canvas at center,blue)}/*! valid preludes still lose their default positions */.shape{background-image:radial-gradient(circle,red,blue)}.position-only{background-image:radial-gradient(red,blue)}.size{background-image:repeating-radial-gradient(10px 20px,red,blue 5px)}.rotation{background-image:conic-gradient(from 90deg,red,blue)}.repeating{background-image:repeating-conic-gradient(red,blue 20deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! at cannot follow a color stop; the earlier declaration must remain effective */
+.named {
+	background-image: linear-gradient(red, blue);
+	background-image: radial-gradient(red at center, blue);
+}
+/*! a hex color with a position is still a stop */
+.hex {
+	background-image: repeating-radial-gradient(#123 10px at 50%, blue 20px);
+}
+/*! a color function is also a stop */
+.function {
+	background-image: conic-gradient(color(display-p3 1 0 0) at center center, blue);
+}
+/*! a context-dependent color can carry a position */
+.current {
+	background-image: repeating-conic-gradient(currentColor 10deg at 50% 50%, blue 20deg);
+}
+/*! a conic stop can put its angle before its color */
+.angle-first {
+	background-image: conic-gradient(10deg red at center, blue);
+}
+/*! system colors are stops too */
+.system {
+	background-image: radial-gradient(Canvas at center, blue);
+}
+/*! valid preludes still lose their default positions */
+.shape {
+	background-image: radial-gradient(circle at center, red, blue);
+}
+.position-only {
+	background-image: radial-gradient(at 50% 50%, red, blue);
+}
+.size {
+	background-image: repeating-radial-gradient(10px 20px at center center, red, blue 5px);
+}
+.rotation {
+	background-image: conic-gradient(from 90deg at 50%, red, blue);
+}
+.repeating {
+	background-image: repeating-conic-gradient(at center, red, blue 20deg);
+}
+
+```

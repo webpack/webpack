@@ -32,3 +32,9 @@ a {
 ```
 a{width:max(10px,50%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: max(10px, 50%); }
+```

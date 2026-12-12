@@ -135,3 +135,9 @@ result=function(){function t(t){var n=[];for(let c=0;c<t.length;c++){let r=t[c];
 ```
 result=function(){function t(t){var n=[];for(let c=0;c<t.length;c++){let r=t[c];n.push(function(){return r+c})}try{throw n}catch(r){return r.map(function(t){return t()}).join()}}return t([3,4,5])}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function () { function w(p) { var acc = []; for (let i = 0; i < p.length; i++) { let v = p[i]; acc.push(function () { return v + i }) } try { throw acc } catch (z) { return z.map(function (f) { return f() }).join() } } return w([3, 4, 5]) })();
+```

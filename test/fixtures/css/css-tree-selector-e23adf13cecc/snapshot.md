@@ -15,3 +15,9 @@ Stylesheet[0,29]
 ```
 error[29,29]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:host-context(.a{){color:red}
+```

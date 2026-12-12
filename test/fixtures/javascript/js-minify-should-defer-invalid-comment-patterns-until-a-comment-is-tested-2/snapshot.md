@@ -18,3 +18,9 @@ Program[0,20] sourceType="module"
 ```
 run();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* comment */ run();
+```

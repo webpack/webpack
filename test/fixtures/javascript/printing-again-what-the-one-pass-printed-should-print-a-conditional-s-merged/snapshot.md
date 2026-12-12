@@ -45,3 +45,9 @@ function f(e, t) {
 ```
 function f(e,t){t&&(e?console.error("a",e):console.error("b",e))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(e,t){t&&(e?console.error("a",e):console.error("b",e))}
+```

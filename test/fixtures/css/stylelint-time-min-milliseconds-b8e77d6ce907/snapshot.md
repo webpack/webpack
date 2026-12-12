@@ -43,3 +43,9 @@ a {
 ```
 a{animation:foo.8s.2s,bar 20ms.2s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: foo 0.8s ease 0.2s, bar 20ms ease 0.2s; }
+```

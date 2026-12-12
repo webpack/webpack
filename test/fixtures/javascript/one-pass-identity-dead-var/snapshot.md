@@ -104,3 +104,23 @@ console.log(1,"two",3,!0,5,6);
 ```
 var id=function(x){return x};function same(y){return y}function first(a){return a}console.log(id(1),id("two"),same(3),same(!0),first(5),first(6));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var id = function (x) {
+	return x;
+	var x;
+};
+function same(y) {
+	return y;
+	var y, z;
+}
+function first(a) {
+	return a;
+	var a;
+	var a;
+}
+console.log(id(1), id("two"), same(3), same(true), first(5), first(6));
+
+```

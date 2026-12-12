@@ -59,3 +59,15 @@ Program[0,84] sourceType="module"
 ```
 !function(b){b=2,console.log(arguments.length,b)}(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function (b) {
+	(() => {
+		b = 2;
+	})();
+	console.log(arguments.length, b);
+})(1);
+
+```

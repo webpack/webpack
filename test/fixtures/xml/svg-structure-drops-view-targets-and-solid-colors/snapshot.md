@@ -44,3 +44,15 @@ Document[0,197]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><view id="one" viewBox="0 0 10 10"/><solidColor solid-color="red"/><solidColor id="named"/><g viewTarget="kept"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<view id="one" viewBox="0 0 10 10" viewTarget="a"/>
+	<solidColor solid-color="red"/>
+	<defs><solidColor id="named"/></defs>
+	<g viewTarget="kept"/>
+</svg>
+
+```

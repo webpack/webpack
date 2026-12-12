@@ -38,3 +38,9 @@ a {
 ```
 a,a:after{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: red; } a::after { color: red; }
+```

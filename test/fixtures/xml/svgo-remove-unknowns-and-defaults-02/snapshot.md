@@ -50,3 +50,20 @@ Document[0,181]
         test
     </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://">
+    <test>
+        test
+    </test>
+    <test:test>
+        test
+    </test:test>
+    <g>
+        test
+    </g>
+</svg>
+
+```

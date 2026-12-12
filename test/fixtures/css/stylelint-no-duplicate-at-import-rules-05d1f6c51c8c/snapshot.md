@@ -30,3 +30,9 @@ Stylesheet[0,63]
 ```
 @import "a.css" screen;@import "b.css" tv;@import "a.css" tv;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "a.css" screen; @import "b.css" tv; @import "a.css" tv;
+```

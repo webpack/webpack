@@ -20,3 +20,9 @@ Program[0,12] sourceType="module"
 ```
 new Map([1]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new Map([1])
+```

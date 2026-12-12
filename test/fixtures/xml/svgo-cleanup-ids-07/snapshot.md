@@ -55,3 +55,15 @@ Document[0,191]
     <circle id="circle001" fill="red" cx="60" cy="60" r="50"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <script>
+        …
+    </script>
+    <circle id="circle001" fill="red" cx="60" cy="60" r="50"/>
+</svg>
+
+```

@@ -38,3 +38,9 @@ a {
 ```
 a{b:c}@media x{d{e:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}@media x{d{e:blue
+```

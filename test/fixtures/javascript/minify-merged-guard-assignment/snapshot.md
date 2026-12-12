@@ -99,3 +99,25 @@ globalThis.findPackage=(visit,find)=>{let result;visit(name=>{if(name==="node_mo
 ```
 globalThis.findPackage=(e,n)=>{let a;return e(e=>{if(e==="node_modules"||(a=n(e)))return!0}),a},console.log(globalThis.findPackage(e=>e("project"),e=>e+"/package.json"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.findPackage = (visit, find) => {
+	let result;
+	visit((name) => {
+		if (name === "node_modules") return true;
+		result = find(name);
+		if (result) return true;
+	});
+	return result;
+};
+
+console.log(
+	globalThis.findPackage(
+		(check) => check("project"),
+		(name) => name + "/package.json"
+	)
+);
+
+```

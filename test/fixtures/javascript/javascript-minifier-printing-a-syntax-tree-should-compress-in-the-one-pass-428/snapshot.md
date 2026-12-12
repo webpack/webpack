@@ -44,3 +44,9 @@ function f(){switch(foo){case"bar":baz();break}}
 ```
 function f(){foo==="bar"&&baz()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(foo){case"bar":baz();break}}
+```

@@ -36,3 +36,9 @@ class A {
 ```
 class A{get foo(){}set foo(v){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { get foo() {} set foo(v) {}}
+```

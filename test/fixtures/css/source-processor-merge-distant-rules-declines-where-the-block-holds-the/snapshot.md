@@ -48,3 +48,9 @@ Stylesheet[0,33]
 ```
 .a{inset:0}.b{top:1px}.c{inset:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{inset:0}.b{top:1px}.c{inset:0}
+```

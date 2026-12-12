@@ -28,3 +28,9 @@ a {
 ```
 a{list-style:SQUARE}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: SQUARE; }
+```

@@ -37,3 +37,9 @@ async function* g(p = 1, { q }) {
 ```
 async function*g(p=1,{q}){yield*await r}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function* g(p = 1, { q }) { yield* await r; }
+```

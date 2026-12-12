@@ -33,3 +33,9 @@ a {
 ```
 a{text-decoration:underline 1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-decoration: underline 1px; text-decoration-thickness: 1px; }
+```

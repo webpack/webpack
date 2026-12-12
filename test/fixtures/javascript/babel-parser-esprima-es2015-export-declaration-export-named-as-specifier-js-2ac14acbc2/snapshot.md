@@ -31,3 +31,11 @@ export { foo as bar };
 ```
 var foo,bar;export{foo as bar};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo, bar;
+export {foo as bar};
+
+```

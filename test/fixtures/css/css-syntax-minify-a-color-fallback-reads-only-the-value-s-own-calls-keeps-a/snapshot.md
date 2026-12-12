@@ -35,3 +35,9 @@ Stylesheet[0,50]
 ```
 .a{background:"oklch(.7 .2 150)"oklch(.7 .2 150)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:"oklch(.7 .2 150)" oklch(.7 .2 150)}
+```

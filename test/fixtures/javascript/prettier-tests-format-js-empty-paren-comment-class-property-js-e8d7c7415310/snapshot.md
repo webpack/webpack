@@ -61,3 +61,18 @@ class Foo {
 ```
 class Foo{f(){}f(){}f=()=>{};static f(){}static f=()=>{};static f=function(){};static f=function f(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  f(/* ... */) {}
+  f() /* ... */ {}
+  f = (/* ... */) => {};
+  static f(/* ... */) {};
+  static f = (/* ... */) => {};
+  static f = function(/* ... */) {};
+  static f = function f(/* ... */) {};
+}
+
+```

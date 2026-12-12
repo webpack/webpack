@@ -33,3 +33,9 @@ warning[20,21]:missing-qualified-rule-block
 ```
 .foo{*width: 100px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { *width: 100px; }
+```

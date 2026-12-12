@@ -46,3 +46,9 @@ Stylesheet[0,59]
 ```
 .foo{.bar &{color:green}div:hover{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo{ .bar & { color: green; }; div:hover { color: red; } }
+```

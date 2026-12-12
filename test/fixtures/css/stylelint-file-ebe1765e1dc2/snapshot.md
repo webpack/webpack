@@ -21,3 +21,15 @@ Stylesheet[35,131]
 ```
 a {}a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable color-named */
+a {}
+/* stylelint-enable */
+/* stylelint-disable block-no-empty */
+a {}
+/* stylelint-enable */
+
+```

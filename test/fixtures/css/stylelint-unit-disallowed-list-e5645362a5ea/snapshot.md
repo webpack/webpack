@@ -40,3 +40,9 @@ Stylesheet[0,64]
 ```
 @media not (resolution:-300dpi){body{background:green}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media not (resolution: -300dpi) { body { background: green; } }
+```

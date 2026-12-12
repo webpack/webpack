@@ -36,3 +36,9 @@ input::placeholder{color:red}
 ```
 input::-webkit-input-placeholder{color:red}input::placeholder{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::placeholder{color:red}
+```

@@ -30,3 +30,10 @@ Document[0,240]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="translate(10)"><rect width="1" height="1" transform="rotate(45)" transform-origin="5 5"/></g><g transform="translate(10)"><rect width="1" height="1" transform-box="fill-box"/></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g transform="translate(10)"><rect width="1" height="1" transform="rotate(45)" transform-origin="5 5"/></g><g transform="translate(10)"><rect width="1" height="1" transform-box="fill-box"/></g></svg>
+
+```

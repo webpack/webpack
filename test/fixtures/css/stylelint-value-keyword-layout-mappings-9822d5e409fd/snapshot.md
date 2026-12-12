@@ -28,3 +28,9 @@ a {
 ```
 a{clear:left}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { clear: left; }
+```

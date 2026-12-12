@@ -97,3 +97,9 @@ Stylesheet[0,29]
 ```
 .a{margin:2px 1px 1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin:1px;margin-top:2px}
+```

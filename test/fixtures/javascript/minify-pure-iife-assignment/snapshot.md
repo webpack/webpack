@@ -41,3 +41,10 @@ var x=(()=>{foo()})();
 ```
 var x=void 0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = /* @__PURE__ */ (() => { foo() })();
+
+```

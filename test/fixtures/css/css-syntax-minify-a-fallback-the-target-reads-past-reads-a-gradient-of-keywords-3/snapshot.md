@@ -43,3 +43,9 @@ a{background:red;background:linear-gradient(in oklch,red,blue)}
 ```
 a{background:red;background:linear-gradient(in oklch,red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:red;background:linear-gradient(in oklch,red,blue)}
+```

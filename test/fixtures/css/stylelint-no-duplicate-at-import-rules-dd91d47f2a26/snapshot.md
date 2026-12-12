@@ -32,3 +32,9 @@ Stylesheet[0,44]
 ```
 @import url(a.css) tv;@import "a.css" tv;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url('a.css') tv; @import 'a.css' tv;
+```

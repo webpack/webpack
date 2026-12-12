@@ -32,3 +32,10 @@ const ArtistInput =
 ```
 const ArtistInput=connect(mapStateToProps,mapDispatchToProps,mergeProps)(Component);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const ArtistInput = connect(mapStateToProps, mapDispatchToProps, mergeProps)(Component);
+
+```

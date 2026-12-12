@@ -49,3 +49,16 @@ a {
 ```
 a{--foo:BIGGER}@property --foo{syntax:"big | bigger | BIGGER";inherits:false;initial-value:big}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: bigger; }
+a { --foo: BIGGER; }
+
+@property --foo {
+	syntax: "big | bigger | BIGGER";
+	inherits: false;
+	initial-value: big;
+}
+```

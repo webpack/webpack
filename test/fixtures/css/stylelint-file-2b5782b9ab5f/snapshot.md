@@ -18,3 +18,11 @@ Stylesheet[35,41]
 ```
 a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable color-named */
+a {}
+
+```

@@ -44,3 +44,9 @@ Stylesheet[0,39]
 ```
 @media print{a{b{c{top:0}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { a { b { c { top: 0; }}}}
+```

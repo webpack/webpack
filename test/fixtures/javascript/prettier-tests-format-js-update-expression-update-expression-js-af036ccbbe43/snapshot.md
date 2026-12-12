@@ -49,3 +49,13 @@ const uuid = String(this._uuidCounter++);
 ```
 (this.x++).toString();new(r++);(x++)();const uuid=String(this._uuidCounter++);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(this.x++).toString()
+new (r++);
+(x++)();
+const uuid = String(this._uuidCounter++);
+
+```

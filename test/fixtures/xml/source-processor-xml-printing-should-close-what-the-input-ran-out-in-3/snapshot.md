@@ -17,3 +17,9 @@ Document[0,26]
 ```
 <r>]]&gt;&#13;</r>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<r><![CDATA[]]>]]&gt;&#13;
+```

@@ -38,3 +38,9 @@ const g = x => x + 1;
 ```
 function f(a){return a}const g=x=>x+1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a) { return a; } const g = (x) => x + 1;
+```

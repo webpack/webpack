@@ -39,3 +39,12 @@ Program[0,132] sourceType="module"
 ```
 (veryLongVeryLongVeryLong||e).prop;(veryLongVeryLongVeryLong||anotherVeryLongVeryLongVeryLong||veryVeryVeryLongError).prop;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(veryLongVeryLongVeryLong || e).prop;
+
+(veryLongVeryLongVeryLong || anotherVeryLongVeryLongVeryLong || veryVeryVeryLongError).prop;
+
+```

@@ -36,3 +36,9 @@ a{--x:light-dark(red,blue)}
 ```
 a{--x:light-dark(red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:light-dark(red,blue)}
+```

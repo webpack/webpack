@@ -40,3 +40,9 @@ a{color:color-mix(in srgb,currentcolor,red)}
 ```
 a{color:color-mix(in srgb,currentcolor,red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in srgb,currentcolor,red)}
+```

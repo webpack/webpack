@@ -31,3 +31,9 @@ a::first-line {
 ```
 a:first-line{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::first-line { color: pink; }
+```

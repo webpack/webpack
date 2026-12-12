@@ -36,3 +36,9 @@ Stylesheet[0,42]
 ```
 @media screen and/**/(hover){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen and/**/(hover){a{color:red}}
+```

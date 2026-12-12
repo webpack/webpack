@@ -36,3 +36,9 @@ a {
 ```
 a{color:rgb(from red url(x) g b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from red url(x) g b)}
+```

@@ -56,3 +56,18 @@ Document[0,261]
 		.st1:focus { fill: green }
 	</style><rect width="100" height="100" class="st0"/><rect width="10" height="10" class="st1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+	<style>
+		.st0:hover { stroke: red }
+		.st0 { stroke: blue }
+		.st1:focus { fill: green }
+	</style>
+	<rect width="100" height="100" class="st0"/>
+	<rect width="10" height="10" class="st1"/>
+</svg>
+
+```

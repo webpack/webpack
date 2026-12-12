@@ -35,3 +35,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[7,11]:unexpected-cell-in
 ```
 <table><td>n</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><td>n</table>
+```

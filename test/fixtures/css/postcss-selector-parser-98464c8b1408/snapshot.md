@@ -30,3 +30,9 @@ ns|h1#foo {
 ```
 ns|h1#foo{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ns|h1#foo{color:red}
+```

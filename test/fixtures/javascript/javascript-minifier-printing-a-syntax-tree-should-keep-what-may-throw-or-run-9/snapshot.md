@@ -48,3 +48,9 @@ Program[0,40] sourceType="module"
 ```
 {function f(){n=1}t(f);let n}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ function f() { x = 1; } t(f); let x; }
+```

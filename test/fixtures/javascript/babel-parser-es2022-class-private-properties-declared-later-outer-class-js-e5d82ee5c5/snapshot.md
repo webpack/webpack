@@ -45,3 +45,17 @@ class B {
 ```
 class B{meth(){class A{#x=this.#y}}#y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class B {
+  meth() {
+    class A {
+      #x = this.#y;
+    }
+  }
+
+  #y;
+}
+```

@@ -42,3 +42,9 @@ Stylesheet[0,36]
 ```
 .p{&:hover{column-rule:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{column-rule:medium none}}
+```

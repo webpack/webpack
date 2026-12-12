@@ -52,3 +52,9 @@ f(()=>(s?a():b(),x));
 ```
 f(()=>(s?a():b(),x));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(()=>{s?a():b();return x})
+```

@@ -34,3 +34,15 @@ Program[0,70] sourceType="module"
 ```
 (function(){try{}catch(e){}})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					try {
+					} catch (e) {
+					}
+				}());
+			
+```

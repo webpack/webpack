@@ -40,3 +40,12 @@ async function f2() {
 ```
 async function*f(){await(yield x)}async function f2(){await(()=>{})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function *f(){ await (yield x); }
+
+async function f2(){ await (() => {}); }
+
+```

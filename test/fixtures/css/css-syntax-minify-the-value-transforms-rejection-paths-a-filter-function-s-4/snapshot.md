@@ -28,3 +28,9 @@ a {
 ```
 a{filter:grayscale()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:grayscale(1)}
+```

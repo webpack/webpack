@@ -32,3 +32,9 @@ warning[0,16]:expected-doctype-but-got-start-tag warning[16,16]:expected-closing
 ```
 <div dir=auto></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div dir="auto">
+```

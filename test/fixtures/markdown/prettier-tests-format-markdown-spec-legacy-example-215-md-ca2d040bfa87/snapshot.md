@@ -23,3 +23,12 @@ Root[0,11]
 
 two
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- one
+
+two
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{p:test(x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:test(x)}
+```

@@ -45,3 +45,9 @@ a::-webkit-input-placeholder{x:1}a::placeholder{x:1}
 ```
 a::placeholder{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::-webkit-input-placeholder{x:1}a::placeholder{x:1}
+```

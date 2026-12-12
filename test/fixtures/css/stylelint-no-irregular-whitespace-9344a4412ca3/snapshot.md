@@ -46,3 +46,14 @@ a {
 ```
 a{grid-template:"a a a"40px"b c c"40px"b c c"40px/1fr 1fr 1fr}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	grid-template:
+		"a a a" 40px
+		"b c c" 40px
+		"b c c" 40px / 1fr 1fr 1fr;
+}
+```

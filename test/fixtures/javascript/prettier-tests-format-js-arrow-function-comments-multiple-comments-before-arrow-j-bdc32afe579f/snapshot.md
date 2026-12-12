@@ -62,3 +62,16 @@ const f4 = a => a;
 ```
 const f11=a=>a;const f12=a=>a;const f13=a=>a;const f2=async a=>a;const f3=a=>a;const f4=a=>a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const f11 = (a) /* b */ /* c */ => a;
+const f12 = (a) /* b *//* c */ => a;
+const f13 = (a) /* b */   /* c */ => a;
+
+const f2 = async (a) /* b */ /* c */ => a;
+const f3 = a /* b */ /* c */ /* d */ => a;
+const f4 = (a) /* b *//* c */ /* d */ => a;
+
+```

@@ -22,3 +22,11 @@ Root[0,16]
 - foo
 -       foo
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+-    foo
+-		foo
+
+```

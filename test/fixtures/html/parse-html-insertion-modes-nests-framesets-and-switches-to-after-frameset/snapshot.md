@@ -29,3 +29,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[0,7]:unexpected-start-ta
 ```
 <frameset><frame><frameset><frame></frameset><noframes></frameset><noframes></noframes></frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<frame></frame></frame><frameset><frame><frameset><frame></frameset><noframes></frameset><noframes>
+```

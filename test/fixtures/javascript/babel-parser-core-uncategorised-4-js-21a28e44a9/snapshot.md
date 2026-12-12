@@ -17,3 +17,9 @@ Program[0,8] sourceType="module"
 ```
 /foobar/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/foobar/
+```

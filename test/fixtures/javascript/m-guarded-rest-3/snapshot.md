@@ -95,3 +95,27 @@ function a(skip){if(skip)return;if(log()||1){(()=>{work()})();done()}}function b
 ```
 function a(skip){if(!skip){log();{work(),done()}}}function b(skip){if(skip)g();else{log();{work(),done()}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a(skip) {
+	if (skip) return;
+	if (log() || 1) {
+		(() => {
+			work();
+		})();
+		done();
+	}
+}
+function b(skip) {
+	if (skip) g();
+	else if (log() || 1) {
+		(() => {
+			work();
+		})();
+		done();
+	}
+}
+
+```

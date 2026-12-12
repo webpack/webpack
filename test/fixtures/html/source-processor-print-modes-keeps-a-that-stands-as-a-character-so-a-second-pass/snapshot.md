@@ -38,3 +38,11 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[0,6]:non-void-html-eleme
 <<<<>foo
 >><</boo>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<boo/>hay
+<<<<>foo
+<!-- -->>><
+```

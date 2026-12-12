@@ -75,3 +75,10 @@ function f(){return 1/0+(a,b)}
 /*!a*/
 function f(){return 1/0+(a,b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*!a*/
+function f(){return /*x*/ 1e999+(a,b)}
+```

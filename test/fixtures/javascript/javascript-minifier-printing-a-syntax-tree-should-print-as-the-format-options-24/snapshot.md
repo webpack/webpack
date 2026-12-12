@@ -44,3 +44,9 @@ x={a,b:function(){}};
 ```
 x={a:a,b:function(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { a: a, b: function () {} }
+```

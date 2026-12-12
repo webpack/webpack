@@ -32,3 +32,9 @@ a {
 ```
 a{column-rule:1px solid red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-rule:1px solid;column-rule-color:red}
+```

@@ -29,3 +29,9 @@ a {
 ```
 a{margin:INHERIT INHERIT}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin:INHERIT INHERIT}
+```

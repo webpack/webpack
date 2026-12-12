@@ -40,3 +40,25 @@ class C11 {
 ```
 class C11{constructor(){}method(){}get getter(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C11 {
+    constructor(
+        //a
+        //b
+    ){}
+
+    method(
+        //a
+        //b
+    ){}
+
+    get getter(
+        //a
+        //b
+    ){}
+}
+
+```

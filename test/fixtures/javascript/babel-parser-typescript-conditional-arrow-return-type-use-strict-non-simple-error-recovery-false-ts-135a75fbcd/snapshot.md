@@ -37,3 +37,10 @@ a ? b ? x = 1 : c => {
 ```
 a?b?x=1:c=>{"use strict"}:e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b ? (x = 1) : c => { "use strict"; } : e;
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{background:url(somefile.swvg#abcdef)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url(somefile.swvg#abcdef)}
+```

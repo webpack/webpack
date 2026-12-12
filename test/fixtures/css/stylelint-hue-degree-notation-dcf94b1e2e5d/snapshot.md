@@ -38,3 +38,9 @@ a {
 ```
 a{color:lch(56.29% 19.86 var(--hue) / 100%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: lch(56.29% 19.86 var(--hue) / 100%) }
+```

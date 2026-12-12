@@ -45,3 +45,10 @@ function f(){return x+y}function g(){return x}
 function f(){/* a */return x+/* b */y}function g(){// c
 return x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ return /* a */ x + /* b */ y } function g(){ return ( // c
+ x) }
+```

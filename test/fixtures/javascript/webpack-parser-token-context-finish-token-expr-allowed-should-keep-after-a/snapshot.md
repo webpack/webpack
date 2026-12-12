@@ -34,3 +34,9 @@ a.of / c;
 ```
 a.in/b;a.of/c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.in / b; a.of / c;
+```

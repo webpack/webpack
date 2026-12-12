@@ -31,3 +31,9 @@ Stylesheet[0,26]
 ```
 .a :-khtml-gone{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a :-khtml-gone{color:red}
+```

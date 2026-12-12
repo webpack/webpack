@@ -28,3 +28,9 @@ a {
 ```
 a{color:threedshadow}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: ThreeDShadow; }
+```

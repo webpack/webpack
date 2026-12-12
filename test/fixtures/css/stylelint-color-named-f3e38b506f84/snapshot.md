@@ -32,3 +32,9 @@ a {
 ```
 a{background:#ccc,#fff,#12345a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background:#cccccc,white,#12345a; }
+```

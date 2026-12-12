@@ -41,3 +41,9 @@ Stylesheet[0,39]
 ```
 @supports(--x:a< !--b){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (--x: a < !--b){a{color:red}}
+```

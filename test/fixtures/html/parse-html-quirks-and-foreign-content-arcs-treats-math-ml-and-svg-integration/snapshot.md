@@ -35,3 +35,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[16,19]:unexpected-html-e
 ```
 <math><mi>a</mi></math><p>b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<math><mi>a</mi><p>b</p></math>
+```

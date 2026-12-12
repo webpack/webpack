@@ -31,3 +31,9 @@ a {
 ```
 a{font-family:-webkit-control,-moz-button}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: '-webkit-control', '-moz-button'; }
+```

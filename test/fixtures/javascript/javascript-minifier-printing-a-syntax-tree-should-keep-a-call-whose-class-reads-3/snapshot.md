@@ -61,3 +61,9 @@ it(function(){g(function(){return class{m(){return this.x}}}())});
 ```
 it(function(){g(class{m(){return this.x}})});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+it(function () { g((function () { return class { m() { return this.x } }; })()); });
+```

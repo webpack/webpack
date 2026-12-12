@@ -30,3 +30,9 @@ a:nth-of-type(1) {
 ```
 a:first-of-type{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-of-type(1){b:c}
+```

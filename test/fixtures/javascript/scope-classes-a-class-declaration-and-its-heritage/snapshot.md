@@ -35,3 +35,9 @@ new Derived;
 ```
 class Derived extends Base{constructor(){}}new Derived;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Derived extends Base { constructor() {} } new Derived();
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{text-rendering:optimizelegibility}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-rendering: OPTIMIZELEGIBILITY; }
+```

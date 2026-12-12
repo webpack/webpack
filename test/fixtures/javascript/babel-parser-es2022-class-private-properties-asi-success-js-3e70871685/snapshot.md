@@ -31,3 +31,13 @@ class Foo {
 ```
 class Foo{#x;#y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  #x
+  #y
+}
+
+```

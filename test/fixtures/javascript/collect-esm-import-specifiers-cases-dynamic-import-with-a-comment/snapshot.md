@@ -18,3 +18,9 @@ Program[0,22] sourceType="module"
 ```
 import("./a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(/* c */ "./a");
+```

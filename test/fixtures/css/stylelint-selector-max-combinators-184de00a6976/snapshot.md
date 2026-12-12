@@ -24,3 +24,10 @@ Stylesheet[0,18]
 ```
 .foo, bar baz {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+	.foo,
+	bar baz {}
+```

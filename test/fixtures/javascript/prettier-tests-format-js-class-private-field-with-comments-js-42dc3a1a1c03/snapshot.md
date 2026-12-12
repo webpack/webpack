@@ -31,3 +31,16 @@ class A {
 ```
 class A{#foobar=1+2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  #foobar =
+    // comment to break
+    1 +
+    // comment to break again
+    2;
+}
+
+```

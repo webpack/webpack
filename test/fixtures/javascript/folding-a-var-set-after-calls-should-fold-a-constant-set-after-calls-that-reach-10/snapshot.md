@@ -52,3 +52,9 @@ console.log(f(), f());
 ```
 init();var A=4;function f(){return A}export{f};console.log(f(),f());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+init();var A=4;function f(){return A}export{f};console.log(f(),f())
+```

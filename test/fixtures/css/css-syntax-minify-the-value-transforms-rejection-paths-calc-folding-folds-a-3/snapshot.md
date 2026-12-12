@@ -30,3 +30,9 @@ a {
 ```
 a{animation-delay:-.25s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation-delay:calc(-1s/4)}
+```

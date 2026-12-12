@@ -38,3 +38,9 @@ debug(g());f(g());
 ```
 g(),g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+debug(g());/*@__PURE__*/f(g())
+```

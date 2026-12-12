@@ -42,3 +42,9 @@ x = y.z;
 ```
 f(a,[b]);{c:d}x=y.z;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(a, [b]); { c: d } x = y.z;
+```

@@ -35,3 +35,9 @@ null;
 ```
 this;true;false;null;1.5;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+this; true; false; null; 1.5;
+```

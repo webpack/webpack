@@ -39,3 +39,9 @@ Stylesheet[0,40]
 ```
 .a{unicode-range:U+0//**/*x}.next{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{unicode-range:U+0//**/*x}.next{top:0}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{top:15px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a {\r\n\r\n top: 15px;\r\n}"
+```

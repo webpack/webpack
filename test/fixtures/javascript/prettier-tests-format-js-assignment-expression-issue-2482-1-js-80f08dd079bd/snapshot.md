@@ -57,3 +57,24 @@ aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
 ```
 aParticularlyLongAndObnoxiousNameForIllustrativePurposes=anotherVeryLongNameForIllustrativePurposes;aParticularlyLongAndObnoxiousNameForIllustrativePurposes="a very long string for illustrative purposes".length;aParticularlyLongAndObnoxiousNameForIllustrativePurposes=anotherVeryLongNameForIllustrativePurposes();aParticularlyLongAndObnoxiousNameForIllustrativePurposes=anotherVeryLongNameForIllustrativePurposes.length;aParticularlyLongAndObnoxiousNameForIllustrativePurposes=anotherVeryLongNameForIllustrativePurposes+1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
+  anotherVeryLongNameForIllustrativePurposes;
+
+aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
+  'a very long string for illustrative purposes'.length;
+
+aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
+  anotherVeryLongNameForIllustrativePurposes();
+
+aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
+  anotherVeryLongNameForIllustrativePurposes.length;
+
+aParticularlyLongAndObnoxiousNameForIllustrativePurposes =
+  anotherVeryLongNameForIllustrativePurposes + 1;
+
+
+```

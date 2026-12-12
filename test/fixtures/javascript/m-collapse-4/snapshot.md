@@ -60,3 +60,10 @@ export function m(p){var o={x:p};if(g()){let q=k();h(o,q,q)}}
 ```
 export function m(o){var p={x:o};if(g()){let o=k();h(p,o,o)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function m(p) { var o = { x: p }; if (g()) { let q = k(); h(o, q, q); } }
+
+```

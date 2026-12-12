@@ -23,3 +23,10 @@ Program[0,26] sourceType="module"
 ```
 console.log(import.meta);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(import.meta);
+
+```

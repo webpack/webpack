@@ -26,3 +26,12 @@ function a() {}
 #!/usr/bin/env node
 function a(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env node
+
+function a() {}
+
+```

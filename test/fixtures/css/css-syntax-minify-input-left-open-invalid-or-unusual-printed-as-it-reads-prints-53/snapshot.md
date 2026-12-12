@@ -41,3 +41,9 @@ a {
 ```
 a{b:c;mara{mara{b:c}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}a{mara{mara{b:c}
+```

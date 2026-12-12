@@ -32,3 +32,9 @@ a {
 ```
 a{p:+m+ 1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:+m + 1}
+```

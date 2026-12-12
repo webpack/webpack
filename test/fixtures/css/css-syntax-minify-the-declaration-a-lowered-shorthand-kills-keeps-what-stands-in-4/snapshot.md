@@ -38,3 +38,9 @@ a{place-items:center;place-items:center start}
 ```
 a{place-items:center;place-items:center start}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{place-items:center;place-items:center start}
+```

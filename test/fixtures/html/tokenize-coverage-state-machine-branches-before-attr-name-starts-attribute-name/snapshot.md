@@ -26,3 +26,9 @@ warning[3,4]:unexpected-equals-sign-before-attribute-name warning[0,8]:expected-
 ```
 <a =foo></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a =foo>
+```

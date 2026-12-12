@@ -235,3 +235,61 @@ console.log("b","b",void 0,!0,"string","undefined",void 0,void 0,[console.log("s
 ```
 function charAt(){return"b"}function charAtKey(){return"b"}function pastString(){return void 0}function compareChar(){return!0}function typeofChar(){return"string"}function typeofPastString(){return"undefined"}function pastArray(){return void 0}function arrayHole(){return void 0}function sideEffectArray(){return[console.log("side"),2][5]}function deletePastString(){return delete"abc"[5]}console.log(charAt(),charAtKey(),pastString(),compareChar(),typeofChar(),typeofPastString(),pastArray(),arrayHole(),sideEffectArray(),deletePastString());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function charAt() {
+	const s = "abc";
+	return s[1];
+}
+function charAtKey() {
+	const s = "abc";
+	return s["1"];
+}
+function pastString() {
+	const s = "abc";
+	return s[5];
+}
+function compareChar() {
+	const s = "abc";
+	return s[1] === "b";
+}
+function typeofChar() {
+	const s = "abc";
+	return typeof s[1];
+}
+function typeofPastString() {
+	const s = "abc";
+	return typeof s[5];
+}
+function pastArray() {
+	const a = [1, 2];
+	return a[5];
+}
+function arrayHole() {
+	const a = [1, , 3];
+	return a[1];
+}
+function sideEffectArray() {
+	const a = [console.log("side"), 2];
+	return a[5];
+}
+function deletePastString() {
+	const s = "abc";
+	return delete s[5];
+}
+console.log(
+	charAt(),
+	charAtKey(),
+	pastString(),
+	compareChar(),
+	typeofChar(),
+	typeofPastString(),
+	pastArray(),
+	arrayHole(),
+	sideEffectArray(),
+	deletePastString()
+);
+
+```

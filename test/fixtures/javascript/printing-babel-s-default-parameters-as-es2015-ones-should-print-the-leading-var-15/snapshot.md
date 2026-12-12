@@ -64,3 +64,9 @@ function f(a) {
 ```
 function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;function k(){return arguments.length}return[b,k(1)]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var b=arguments.length>1&&arguments[1]!==void 0?arguments[1]:5;function k(){return arguments.length}return[b,k(1)]}
+```

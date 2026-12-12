@@ -25,3 +25,11 @@ function method(param) {}
 ```
 function method(param){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function method(param /*: string */) /*: number */ {
+}
+
+```

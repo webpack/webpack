@@ -28,3 +28,9 @@ s {
 ```
 s{p:v}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+s  {  p  :  v  }
+```

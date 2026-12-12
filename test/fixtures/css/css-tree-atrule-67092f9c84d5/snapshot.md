@@ -23,3 +23,9 @@ Stylesheet[0,9]
 ```
 @atrule{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule {
+```

@@ -41,3 +41,9 @@ function f(n,o){return n?-o:-o}
 ```
 function f(n,o){return-o}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(n,o){return n?-o:-o}
+```

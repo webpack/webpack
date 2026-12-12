@@ -26,3 +26,11 @@ classa;
 ```
 export default abstract;classa;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default abstract
+class\u{61};
+
+```

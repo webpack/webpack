@@ -29,3 +29,9 @@ a {
 ```
 a{mask:luminance}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask:none luminance}
+```

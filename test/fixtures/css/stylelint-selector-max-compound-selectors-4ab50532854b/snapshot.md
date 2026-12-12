@@ -31,3 +31,9 @@ Stylesheet[0,31]
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { .cd { .de {} } }
+```

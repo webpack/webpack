@@ -32,3 +32,9 @@ warning[28,29]:unexpected-char-after-body
 ```
 <!doctype html><body>x</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><body></body>x
+```

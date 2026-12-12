@@ -31,3 +31,9 @@ try {} catch (e) {
 ```
 try{}catch(e){var e}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {} catch (e) { var e; }
+```

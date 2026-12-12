@@ -29,3 +29,11 @@ let x;
 ```
 let x;!function(){};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let x
+!function() {};
+
+```

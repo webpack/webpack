@@ -30,3 +30,9 @@ Stylesheet[0,55]
 ```
 @font-face{font-family:foo;src:url(@variable)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-family: 'foo'; src: url(@variable); }
+```

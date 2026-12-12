@@ -30,3 +30,10 @@ Document[0,109]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><marker><use href="#p"/></marker><path id="p" d="M0 0h1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><marker><a/><use href="#p"/></marker><path id="p" d="M0 0h1"/></svg>
+
+```

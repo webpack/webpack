@@ -20,3 +20,9 @@ Stylesheet[0,16]
 ```
 a {}@media {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a {}\n\r\n@media {}"
+```

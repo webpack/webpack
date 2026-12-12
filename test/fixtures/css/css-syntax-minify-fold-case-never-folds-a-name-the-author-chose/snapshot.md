@@ -58,3 +58,9 @@ Stylesheet[0,98]
 ```
 @keyframes Spin{0%{opacity:0}}.a{--Foo:1;color:var(--Foo);animation-name:Spin}#Abc{grid-area:Foot}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes Spin{0%{opacity:0}}.a{--Foo:1;color:var(--Foo);animation-name:Spin}#Abc{grid-area:Foot}
+```

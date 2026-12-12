@@ -41,3 +41,9 @@ d;
 ```
 switch(a){case 1:{let c;var d}}d;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case 1: { let c; var d; } } d;
+```

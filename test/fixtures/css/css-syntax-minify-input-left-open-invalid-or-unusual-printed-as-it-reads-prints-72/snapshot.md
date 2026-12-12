@@ -63,3 +63,9 @@ a,b{x:1}a{content:"x"}
 ```
 a,b{x:1}a{content:"x"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1}b{x:1}a{content:"x"}a{x:1}b{x:1}a{content:"x"}
+```

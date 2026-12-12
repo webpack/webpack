@@ -38,3 +38,9 @@ Stylesheet[0,52]
 ```
 @supports(color:red){}@namespace y "u";a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (color:red){}@namespace y "u";a{color:red}
+```

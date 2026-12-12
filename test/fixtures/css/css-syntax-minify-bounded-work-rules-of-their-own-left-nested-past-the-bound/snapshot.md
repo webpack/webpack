@@ -58,3 +58,12 @@ length 36714, sha256 0b59ee205e08841b
 …
 :243px}.c244{top:244px}.c245{top:245px}.c246{top:246px}.c247{top:247px}.c248{top:248px}.c249{top:249px}.c250{top:250px}.c251{top:251px}.c252{top:252px}.c253{top:253px}.c254{top:254px}.c255{top:255px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 36722, sha256 9178e0cea6d9db7d
+.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+…
+:243px}.c244{top:244px}.c245{top:245px}.c246{top:246px}.c247{top:247px}.c248{top:248px}.c249{top:249px}.c250{top:250px}.c251{top:251px}.c252{top:252px}.c253{top:253px}.c254{top:254px}.c255{top:255px}}
+```

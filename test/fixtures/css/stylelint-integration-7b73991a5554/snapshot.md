@@ -28,3 +28,9 @@ a {
 ```
 a{color:--bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: --bar; }
+```

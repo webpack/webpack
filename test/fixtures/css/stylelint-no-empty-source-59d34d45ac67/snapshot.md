@@ -19,3 +19,9 @@ Stylesheet[0,11]
 ```
 .class {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"\r\n.class {}"
+```

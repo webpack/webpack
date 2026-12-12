@@ -27,3 +27,10 @@ Stylesheet[0,21]
 ```
 .e:extend(.f, .g) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.e:extend(.f, .g) {}
+
+```

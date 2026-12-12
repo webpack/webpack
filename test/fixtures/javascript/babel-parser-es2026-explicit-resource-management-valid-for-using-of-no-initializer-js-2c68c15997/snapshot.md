@@ -30,3 +30,12 @@ Program[0,26] sourceType="module"
 ```
 {for(using x of y);}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  for (using x of y);
+}
+
+```

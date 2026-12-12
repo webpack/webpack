@@ -63,3 +63,9 @@ function f(){function g(a,b){return a}return[g(1,2),g(x,y()),g(1,2,3),g(...z,1)]
 ```
 function f(){function n(n,g){return n}return[1,n(x,y()),1,n(...z,1)]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){function g(a,b){return a}return[g(1,2),g(x,y()),g(1,2,3),g(...z,1)]}
+```

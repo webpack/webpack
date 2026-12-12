@@ -46,3 +46,9 @@ function f(){const c=undefined;g(c);g(c)}
 ```
 function f(){let c;g(c),g(c)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){const c=undefined;g(c);g(c)}
+```

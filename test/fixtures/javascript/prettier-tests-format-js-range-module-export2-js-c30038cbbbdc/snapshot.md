@@ -40,3 +40,18 @@ export default 42;
 ```
 import def,{named}from"x";export*from"d";export const x=42;export default 42;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import  def , {named}  from    'x'
+
+export *  from   'd'
+
+export    const  x
+  =  42
+
+export   default    42
+
+
+```

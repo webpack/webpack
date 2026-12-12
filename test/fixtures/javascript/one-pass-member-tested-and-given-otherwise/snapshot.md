@@ -165,3 +165,32 @@ function enabled(options,value){return options.enabled&&value}function nested(op
 ```
 function enabled(e,n){return e.enabled&&n}function nested(e){return e.a.b&&e.a.b+1}var counter={count:0,get next(){return++this.count}};function getter(e){return counter.next?e:counter.next}console.log(enabled({enabled:!0},"on"),enabled({enabled:0},"on"),nested({a:{b:2}}),nested({a:{b:""}}),getter("x"),counter.count);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function enabled(options, value) {
+	return options.enabled ? value : options.enabled;
+}
+function nested(options) {
+	return options.a.b ? options.a.b + 1 : options.a.b;
+}
+var counter = {
+	count: 0,
+	get next() {
+		return ++this.count;
+	}
+};
+function getter(value) {
+	return counter.next ? value : counter.next;
+}
+console.log(
+	enabled({ enabled: true }, "on"),
+	enabled({ enabled: 0 }, "on"),
+	nested({ a: { b: 2 } }),
+	nested({ a: { b: "" } }),
+	getter("x"),
+	counter.count
+);
+
+```

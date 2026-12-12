@@ -378,3 +378,91 @@ const array=[{},{}];const object={renamed:{},value:3};function arrayTarget(){let
 ```
 const array=[{},{}],object={renamed:{},value:3};function arrayTarget(){let e={};[,e]=array,console.log("array target")}function objectTarget(){let e={};({renamed:e}=object),console.log("object target")}function shorthandTarget(){let e={};({value:e}=object),console.log("shorthand target")}function arrayRestTarget(){let e={};[...e]=array,console.log("array rest target")}function objectRestTarget(){let e={};({...e}=object),console.log("object rest target")}function nestedTarget(){let e={};[[e]]=[[1]],console.log("nested target")}function defaultedTarget(){let e={};[e=1]=[],console.log("defaulted target")}function parenthesizedTarget(){let e={};[e]=array,console.log("parenthesized target")}function defaultIsRead(){let e;return[e="default"]=[],e}function computedKeyIsRead(){let e;return({7:e}={7:"seven",8:"eight"}),e}function memberBaseIsRead(){let e={field:1};return[e.field]=array,e.field}arrayTarget(),objectTarget(),shorthandTarget(),arrayRestTarget(),objectRestTarget(),nestedTarget(),defaultedTarget(),parenthesizedTarget(),console.log(defaultIsRead()),console.log(computedKeyIsRead()),console.log(memberBaseIsRead());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const array = [{}, {}];
+const object = { renamed: {}, value: 3 };
+
+function arrayTarget() {
+	let value = {};
+	[, value] = array;
+	console.log("array target");
+}
+
+function objectTarget() {
+	let value = {};
+	({ renamed: value } = object);
+	console.log("object target");
+}
+
+function shorthandTarget() {
+	let value = {};
+	({ value } = object);
+	console.log("shorthand target");
+}
+
+function arrayRestTarget() {
+	let value = {};
+	[...value] = array;
+	console.log("array rest target");
+}
+
+function objectRestTarget() {
+	let value = {};
+	({ ...value } = object);
+	console.log("object rest target");
+}
+
+function nestedTarget() {
+	let value = {};
+	[[value]] = [[1]];
+	console.log("nested target");
+}
+
+function defaultedTarget() {
+	let value = {};
+	[value = 1] = [];
+	console.log("defaulted target");
+}
+
+function parenthesizedTarget() {
+	let value = {};
+	[(value)] = array;
+	console.log("parenthesized target");
+}
+
+function defaultIsRead() {
+	let value = "default";
+	let other;
+	[other = value] = [];
+	return other;
+}
+
+function computedKeyIsRead() {
+	let value = 7;
+	let other;
+	({ [value]: other } = { 7: "seven", 8: "eight" });
+	return other;
+}
+
+function memberBaseIsRead() {
+	let value = { field: 1 };
+	[value.field] = array;
+	return value.field;
+}
+
+arrayTarget();
+objectTarget();
+shorthandTarget();
+arrayRestTarget();
+objectRestTarget();
+nestedTarget();
+defaultedTarget();
+parenthesizedTarget();
+console.log(defaultIsRead());
+console.log(computedKeyIsRead());
+console.log(memberBaseIsRead());
+
+```

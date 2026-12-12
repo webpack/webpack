@@ -36,3 +36,9 @@ input::-moz-range-thumb{width:1px}
 ```
 input::-moz-range-thumb{width:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::-moz-range-thumb{width:1px}
+```

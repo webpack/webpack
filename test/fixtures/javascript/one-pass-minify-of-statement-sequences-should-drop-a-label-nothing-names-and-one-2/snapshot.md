@@ -78,3 +78,9 @@ L:for(var i=0;i<3;i++){M:for(var j=0;j<3;j++){if(j==1)continue L;if(i==2)break L
 ```
 i:for(var i=0;i<3;i++)for(var j=0;j<3;j++){if(j==1)continue i;if(i==2)break i;console.log(i,j)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+L:for(var i=0;i<3;i++){M:for(var j=0;j<3;j++){if(j==1)continue L;if(i==2)break L;console.log(i,j)}}
+```

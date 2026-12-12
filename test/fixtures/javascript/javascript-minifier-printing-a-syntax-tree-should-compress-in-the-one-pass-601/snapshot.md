@@ -49,3 +49,9 @@ a&&(1&&(x=1));const T=1;b&&(T&&(y=1));
 ```
 a&&(x=1);const T=1;b&&(y=1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a&&(1&&(x=1));const T=1;b&&(T&&(y=1))
+```

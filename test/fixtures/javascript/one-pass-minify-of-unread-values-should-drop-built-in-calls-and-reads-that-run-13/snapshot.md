@@ -37,3 +37,9 @@ Object.create({},{a:1});
 ```
 Object.create({},{a:1});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.create({},{a:1})
+```

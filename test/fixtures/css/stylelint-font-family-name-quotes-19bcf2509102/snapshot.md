@@ -48,3 +48,9 @@ a {
 ```
 a{font-family:-apple-system,Hawaii 5 0,BlinkMacSystemFont,Segoe UI,Roboto,"sans-serif"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: -apple-system, Hawaii 5-0, 'BlinkMacSystemFont', Segoe UI, 'Roboto', 'sans-serif'; }
+```

@@ -35,3 +35,9 @@ a{display:block ruby}
 ```
 a{display:block ruby}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:block ruby}
+```

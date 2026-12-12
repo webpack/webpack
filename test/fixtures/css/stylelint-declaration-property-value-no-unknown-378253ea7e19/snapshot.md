@@ -46,3 +46,9 @@ a {
 ```
 a{color:oklch(from red l c calc(h/2) / alpha)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklch(from red l c calc(h / 2) / alpha); }
+```

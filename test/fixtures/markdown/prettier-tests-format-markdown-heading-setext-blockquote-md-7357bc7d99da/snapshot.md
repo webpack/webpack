@@ -44,3 +44,21 @@ Root[0,79]
 > > Line
 > > ===
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+> Multi
+> Line
+> ===
+
+> Multi
+> Line
+> Three
+> ---
+
+> > Multi
+> > Line
+> > ===
+
+```

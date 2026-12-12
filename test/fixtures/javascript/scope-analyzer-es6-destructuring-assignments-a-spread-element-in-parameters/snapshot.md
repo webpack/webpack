@@ -33,3 +33,12 @@ Program[0,63] sourceType="module"
 ```
 (function([a,b,...rest],...rest2){})(array);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function ([a, b, ...rest], ...rest2) {
+				}(array));
+			
+```

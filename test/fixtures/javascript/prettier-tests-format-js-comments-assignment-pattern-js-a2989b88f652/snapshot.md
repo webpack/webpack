@@ -50,3 +50,15 @@ let { d = b } = c;
 ```
 const{a=1}=b;const{c=1}=d;let{d=b}=c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const { a /* comment */ = 1 } = b;
+
+const { c = 1 /* comment */ } = d;
+
+let {d //comment
+= b} = c
+
+```

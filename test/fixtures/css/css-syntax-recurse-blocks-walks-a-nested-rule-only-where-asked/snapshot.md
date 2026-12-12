@@ -49,3 +49,9 @@ QualifiedRule[0,16] Ident[0,1] /Ident /QualifiedRule
 ```
 b{c{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b{c{color:blue}}
+```

@@ -37,3 +37,12 @@ export default m386 + 9;
 ```
 const n386=386;const m386=n386*2;export default m386+9;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n386 = 386;
+const m386 = n386 * 2;
+export default m386 + 9;
+
+```

@@ -35,3 +35,9 @@ Stylesheet[0,27]
 ```
 .held,.threw{left:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.held{left:0}.threw{left:0}
+```

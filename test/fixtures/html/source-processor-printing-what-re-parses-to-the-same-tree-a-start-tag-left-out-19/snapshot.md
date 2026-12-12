@@ -40,3 +40,10 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[17,23]:unexpected-start
 <template><tbody><tr> 
  <tr></tbody><area><p></template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<template><tbody><area></p><tr> 
+ <tr>
+```

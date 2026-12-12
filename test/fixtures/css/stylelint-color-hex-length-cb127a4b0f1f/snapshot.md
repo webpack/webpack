@@ -28,3 +28,9 @@ a {
 ```
 a{padding:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: 000000; }
+```

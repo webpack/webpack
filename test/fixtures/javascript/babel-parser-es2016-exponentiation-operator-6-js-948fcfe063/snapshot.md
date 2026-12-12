@@ -27,3 +27,9 @@ Program[0,11] sourceType="module"
 ```
 2**(3**2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+2 ** 3 ** 2
+```

@@ -29,3 +29,9 @@ async function f() {
 ```
 async function f(){await/x/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { await /x/; }
+```

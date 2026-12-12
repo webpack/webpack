@@ -38,3 +38,9 @@ a{x:11mm}
 ```
 a{x:11mm}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(1cm + 1mm)}
+```

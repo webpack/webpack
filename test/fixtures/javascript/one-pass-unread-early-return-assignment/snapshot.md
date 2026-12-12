@@ -91,3 +91,23 @@ var target,n=0;function check(){return n++>0}function arg(){return 0}arg(),check
 ```
 var target,n=0;!function(){if(!(n++>0))target=1}(),console.log(target);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var target,
+	n = 0;
+function check() {
+	return n++ > 0;
+}
+function arg() {
+	return 0;
+}
+(function (unused) {
+	if (check()) return;
+	var dead = (target = 1);
+	unused;
+})(arg());
+console.log(target);
+
+```

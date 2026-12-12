@@ -192,3 +192,39 @@ console.log(42..missingProperty),console.log("42.0"),console.log("101010"),conso
 ```
 function missing(){return 42..missingProperty}console.log(missing());function called(){return"42.0"}console.log(called());function dotted(){return"101010"}console.log(dotted());function indexed(){return 42[0]+42["a b"]}console.log(indexed());function seven(){return"7.00"}console.log(seven());function text(){return 1}console.log(text());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function missing() {
+	var value = (0, 42);
+	return value["missingProperty"];
+}
+console.log(missing());
+function called() {
+	var value = (0, 42);
+	return value["toFixed"](1);
+}
+console.log(called());
+function dotted() {
+	var value = (0, 42);
+	return value.toString(2);
+}
+console.log(dotted());
+function indexed() {
+	var value = (0, 42);
+	return value[0] + value["a b"];
+}
+console.log(indexed());
+function seven() {
+	var value = (0, 7);
+	return value["toFixed"](2);
+}
+console.log(seven());
+function text() {
+	var value = (0, "s");
+	return value["length"];
+}
+console.log(text());
+
+```

@@ -30,3 +30,9 @@ a {
 ```
 a{padding-inline:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding-inline: 0vw 0vh; }
+```

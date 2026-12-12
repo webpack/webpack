@@ -27,3 +27,9 @@ Stylesheet[11,17]
 ```
 /*! keep */a{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! keep */a{b:c}
+```

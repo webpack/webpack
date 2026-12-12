@@ -56,3 +56,9 @@ Stylesheet[0,64]
 ```
 @media not ((a:1) and (b:2)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m (a:1) and (b:2);@media not (--m){a{color:red}}
+```

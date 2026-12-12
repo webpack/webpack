@@ -36,3 +36,9 @@ a {
 ```
 a{color:gray}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:oklab(from #808080 l a b)}
+```

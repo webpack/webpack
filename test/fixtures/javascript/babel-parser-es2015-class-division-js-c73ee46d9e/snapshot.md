@@ -54,3 +54,18 @@ x = class {} / foo / g(x = class {} / foo)(x = class {} / foo / g);
 ```
 x=class{}/foo;x=class{}/foo/g(x=class{}/foo)(x=class{}/foo/g);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = class{} / foo
+
+x = class{}
+/ foo / g
+
+(x = class{} / foo)
+
+(x = class{}
+/ foo / g)
+
+```

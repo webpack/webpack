@@ -33,3 +33,9 @@ a {
 ```
 a{flex-grow:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { flex-grow: calc(2 - 1); }
+```

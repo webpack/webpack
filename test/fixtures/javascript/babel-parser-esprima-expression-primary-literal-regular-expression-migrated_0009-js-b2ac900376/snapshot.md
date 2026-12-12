@@ -25,3 +25,9 @@ var x = /[P QR]/i;
 ```
 var x=/[P QR]/i;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = /[P QR]/i
+```

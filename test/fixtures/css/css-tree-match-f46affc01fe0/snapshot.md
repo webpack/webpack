@@ -27,3 +27,9 @@ a {
 ```
 a{p:2n-1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:+2n-1}
+```

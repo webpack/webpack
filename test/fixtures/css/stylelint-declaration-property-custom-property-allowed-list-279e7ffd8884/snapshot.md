@@ -33,3 +33,9 @@ a {
 ```
 a{background-color:var(--foo-baz,var(--qux))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-color: var(--foo-baz, var(--qux)); }
+```

@@ -52,3 +52,14 @@ Document[0,161]
 
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+<head><!-- inert --><meta charset="utf-8"><title>Catalog</title></head>
+<body><p>page</p><ul><li>one</li><li>two</li></ul></body>
+</html>
+
+```

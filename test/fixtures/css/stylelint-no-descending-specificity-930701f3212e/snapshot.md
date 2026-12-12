@@ -43,3 +43,9 @@ b > a[foo] {
 ```
 a[foo],b>a[foo]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b > a[foo] { color: red; } a[foo] { color: red; }
+```

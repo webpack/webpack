@@ -28,3 +28,9 @@ x = { answer: 42 };
 ```
 x={answer:42};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { "answer": 42 }
+```

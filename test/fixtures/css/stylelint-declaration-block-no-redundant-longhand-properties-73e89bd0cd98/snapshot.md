@@ -40,3 +40,15 @@ a {
 ```
 a{color:blue;margin:20px 10px 30px 40px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	margin-left: 40px;
+	margin-right: 10px;
+	margin-top: 20px;
+	color: blue;
+	margin-bottom: 30px;
+}
+```

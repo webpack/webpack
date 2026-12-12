@@ -46,3 +46,17 @@ a {
 ```
 a{prop:12.34px;prop:0;prop:1px\\9;prop:1e;prop:1unknown}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+prop: 10px;
+prop: .10px;
+prop: 12.34px;
+prop: 0000.000px;
+prop: 1px\\9;
+prop: 1e;
+prop: 1unknown;
+}
+```

@@ -33,3 +33,9 @@ warning[0,29]:unknown-doctype warning[39,39]:expected-closing-tag-but-got-eof
 ```
 <!doctype html PUBLIC "html"><p><table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html PUBLIC "html"><p><table>
+```

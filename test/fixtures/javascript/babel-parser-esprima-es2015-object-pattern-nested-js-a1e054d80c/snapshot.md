@@ -28,3 +28,10 @@ let { a: {} } = 0;
 ```
 let{a:{}}=0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let {a:{}} = 0
+
+```

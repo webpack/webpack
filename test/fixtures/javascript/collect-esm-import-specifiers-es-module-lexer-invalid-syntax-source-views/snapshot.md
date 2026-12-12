@@ -23,3 +23,9 @@ import "small";
 ```
 import"small";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import 'small'
+```

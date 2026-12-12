@@ -22,3 +22,9 @@ error[10,10]:eof-in-qualified-rule
 Declaration[0,10] name="color" name[0,5] value[7,10]
   value: Ident[7,10] value="red"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+color: red
+```

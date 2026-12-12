@@ -34,3 +34,9 @@ a {
 ```
 a{animation:loader 1s infinite.3s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:loader 1s infinite;animation-delay:.3s}
+```

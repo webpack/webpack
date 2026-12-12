@@ -37,3 +37,9 @@ function f(o, i) {
 ```
 function f(o,i){return(o=i=[1]).length}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,i){return(o=i=[1]).length}
+```

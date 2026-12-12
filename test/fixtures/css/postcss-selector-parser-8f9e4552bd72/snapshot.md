@@ -31,3 +31,9 @@ div .foo {
 ```
 div .foo{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div    /* wtf */    .foo{color:red}
+```

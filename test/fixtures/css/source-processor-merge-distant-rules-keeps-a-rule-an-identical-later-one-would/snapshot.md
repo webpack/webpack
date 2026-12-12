@@ -62,3 +62,9 @@ Stylesheet[0,107]
 ```
 .c,.selector-long-enough-to-decline{a:b}.q{margin:0}.z{margin:1px}.selector-long-enough-to-decline{a:b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.selector-long-enough-to-decline{a:b}.q{margin:0}.c{a:b}.z{margin:1px}.selector-long-enough-to-decline{a:b}
+```

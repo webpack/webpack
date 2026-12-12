@@ -29,3 +29,9 @@ Stylesheet[0,48]
 ```
 .foo{list-style-type:-moz-hangul-consonant}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { list-style-type: -moz-hangul-consonant; }
+```

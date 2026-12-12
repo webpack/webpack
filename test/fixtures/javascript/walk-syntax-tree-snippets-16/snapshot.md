@@ -55,3 +55,9 @@ define(["a"], a => a);
 ```
 require("a").b.c();module.exports.x=1;exports.y=require;define(["a"],a=>a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+require('a').b.c(); module.exports.x = 1; exports.y = require; define(['a'], (a) => a);
+```

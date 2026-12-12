@@ -34,3 +34,9 @@ a {
 ```
 a{height:calc(var(--foo) + 2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc(var(--foo) + 2); }
+```

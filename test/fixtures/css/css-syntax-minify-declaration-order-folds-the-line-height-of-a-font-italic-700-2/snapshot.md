@@ -41,3 +41,9 @@ a{font:italic 700 12px/2 serif}
 ```
 a{font:italic 700 12px/2 serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:italic 700 12px/2 serif}
+```

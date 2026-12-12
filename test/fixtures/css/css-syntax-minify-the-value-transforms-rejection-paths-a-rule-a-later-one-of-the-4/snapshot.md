@@ -52,3 +52,9 @@ Stylesheet[0,49]
 ```
 @media all{b{x:1}a{display:grid}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{a{display:block}b{x:1}a{display:grid}}
+```

@@ -27,3 +27,10 @@ for (let x = 0; ;) ;
 ```
 for(let x=0;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(let x = 0;;);
+
+```

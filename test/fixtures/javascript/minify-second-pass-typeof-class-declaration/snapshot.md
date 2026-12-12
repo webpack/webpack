@@ -48,3 +48,13 @@ console.log(typeof x, typeof y);
 ```
 console.log("function","function");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+class x {}
+const y = x;
+console.log(typeof x, typeof y);
+
+```

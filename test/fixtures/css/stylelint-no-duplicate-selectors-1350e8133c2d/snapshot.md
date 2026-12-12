@@ -47,3 +47,9 @@ Stylesheet[0,47]
 ```
 :is(a, c), :is(b, c) {}:is(b, c), :is(c, a) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(a, c), :is(b, c) {} :is(b, c), :is(c, a) {}
+```

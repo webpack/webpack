@@ -39,3 +39,9 @@ a {
 ```
 a{--x:a /*! k */ b;y:blue}b{c:d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x: a /*! k */ b;y:blue}b{c:d}
+```

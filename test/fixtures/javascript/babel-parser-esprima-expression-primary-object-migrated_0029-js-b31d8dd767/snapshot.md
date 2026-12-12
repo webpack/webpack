@@ -30,3 +30,9 @@ Program[0,24] sourceType="module"
 ```
 ({get i(){},i:42});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ get i() { }, i: 42 })
+```

@@ -25,3 +25,9 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[7,18]:expected-eof-but-got
 ```
 <body> leading ws</body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</html> leading ws
+```

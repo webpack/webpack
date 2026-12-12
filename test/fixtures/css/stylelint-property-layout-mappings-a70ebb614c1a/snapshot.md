@@ -32,3 +32,9 @@ a {
 ```
 a{will-change:margin-left,width}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { will-change: margin-left, /* foo */ width; }
+```

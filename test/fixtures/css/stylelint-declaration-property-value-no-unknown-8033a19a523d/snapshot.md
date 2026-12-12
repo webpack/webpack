@@ -21,3 +21,9 @@ a {
   view-transition-name: ;
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { view-transition-name:; }
+```

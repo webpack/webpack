@@ -21,3 +21,9 @@ error[9,9]:eof-in-qualified-rule
 ```
 --x:(1,2
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+--x:(1, 2
+```

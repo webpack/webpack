@@ -30,3 +30,9 @@ Stylesheet[0,32]
 ```
 :matches(var(--test)){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:matches(var(--test)){color:red}
+```

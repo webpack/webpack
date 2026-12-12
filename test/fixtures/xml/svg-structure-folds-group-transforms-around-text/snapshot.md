@@ -35,3 +35,10 @@ Document[0,162]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g transform="scale(2)">x<rect width="1" height="1"/></g><rect width="1" height="1" transform="scale(3)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g transform="scale(2)">x<rect width="1" height="1"/></g><g transform="scale(3)"><rect width="1" height="1"/>  </g></svg>
+
+```

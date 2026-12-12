@@ -31,3 +31,9 @@ Stylesheet[0,22]
 ```
 [f\oo|bar]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[f\oo |bar]{color:red}
+```

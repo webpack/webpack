@@ -51,3 +51,15 @@ export * from "./test.json"with{
 ```
 import"./test.json"with{type:"json"};import a from"./test.json"with{type:"json"};export{default as c}from"./test.json"with{type:"json"};export*from"./test.json"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import "./test.json" /* assert */ with /* assert */  { type: "json" }
+import a from "./test.json" /* assert */ with /* assert */  { type: "json" }
+
+export {default as c} from "./test.json" /* assert */ with /* assert */  { type: "json" }
+
+export * from "./test.json" /* assert */ with /* assert */  { type: "json" }
+
+```

@@ -23,3 +23,13 @@ _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c 
 …
  _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 513, sha256 a8e9f3353ad25dc7
+_a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c 
+…
+a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c _a _b_c 
+
+```

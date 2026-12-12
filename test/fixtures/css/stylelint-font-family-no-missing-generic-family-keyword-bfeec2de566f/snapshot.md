@@ -28,3 +28,9 @@ a {
 ```
 a{font:baz-7}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: baz-7 }
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{--gap:calc(1px + 2px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--gap:calc(1px + 2px)}
+```

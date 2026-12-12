@@ -28,3 +28,9 @@ a {
 ```
 a{text-align-last:end}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-align-last: end; }
+```

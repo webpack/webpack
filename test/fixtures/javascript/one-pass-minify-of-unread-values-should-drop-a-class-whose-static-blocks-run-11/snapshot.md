@@ -40,3 +40,9 @@ Program[0,23] sourceType="module"
 ```
 (class{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{static{if(1);}})
+```

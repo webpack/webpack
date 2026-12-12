@@ -41,3 +41,9 @@ Stylesheet[0,41]
 ```
 ::--h{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--h h1;::--h{color:red}
+```

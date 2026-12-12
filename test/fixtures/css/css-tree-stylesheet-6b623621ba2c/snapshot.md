@@ -33,3 +33,9 @@ warning[25,26]:unexpected-right-curly-bracket
 ```
 .foo{var(--side): 20px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { var(--side): 20px }
+```

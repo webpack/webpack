@@ -35,3 +35,9 @@ a {
 ```
 a{width:10px;width:min(50%,10px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: 10px; width: min(50%, 10px); }
+```

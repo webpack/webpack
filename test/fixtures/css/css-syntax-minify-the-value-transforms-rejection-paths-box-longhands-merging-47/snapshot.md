@@ -30,3 +30,9 @@ a {
 ```
 a{list-style:disc;list-style-position:inside}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{list-style:disc;list-style-position:inside}
+```

@@ -66,3 +66,9 @@ x =
 ```
 (class{[a](){}static["b"]=1;#p;get[c](){}static{}static d=1}),x=(class{[e]},1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{[a](){}static["b"]=1;#p;get[c](){}static{}static d=1}),x=(class{[e]},1);
+```

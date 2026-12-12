@@ -32,3 +32,9 @@ Document[0,160]
 ```
 <svg><g transform="translate(5 0) scale(2 2) rotate(30 0 0)"><animateTransform attributeName="transform" type="scale" by="3" dur="2s" additive="sum"/></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><g transform="translate(5 0) scale(2 2) rotate(30 0 0)"><animateTransform attributeName="transform" type="scale" by="3" dur="2s" additive="sum"/></g></svg>
+```

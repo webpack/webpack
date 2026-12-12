@@ -41,3 +41,9 @@ async function g(){await using x=f()}g();
 ```
 async function g(){await using n=f()}g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function g(){ await using x = f(); } g();
+```

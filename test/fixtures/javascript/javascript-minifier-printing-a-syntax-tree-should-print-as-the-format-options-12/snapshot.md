@@ -19,3 +19,10 @@ Program[0,25] sourceType="module"
 #!/usr/bin/env node
 foo();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env node
+foo()
+```

@@ -31,3 +31,9 @@ f\oo|h1.foo {
 ```
 f\oo|h1.foo{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f\oo|h1.foo{color:red}
+```

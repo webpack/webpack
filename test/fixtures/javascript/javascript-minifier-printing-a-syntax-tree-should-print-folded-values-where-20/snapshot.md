@@ -49,3 +49,9 @@ export function f(){const c=(n,U)=>g(n,U);return c("file",h)}
 ```
 export function f(){return(c=>g("file",c))(h)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(){ const c = (n, U) => g(n, U); return c("file", h) }
+```

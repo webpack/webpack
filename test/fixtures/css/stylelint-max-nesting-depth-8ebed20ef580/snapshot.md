@@ -75,3 +75,18 @@ a {
 ```
 a{color:red;&{color:blue}b{color:gray;&{color:#fff}&:hover{color:orange}&,&:hover{color:purple}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	color: red;
+	& { color: blue; }
+	b {
+		color: gray;
+		& { color: white; }
+		&:hover { color: orange; }
+		&, &:hover { color: purple; }
+	}
+}
+```

@@ -26,3 +26,9 @@ Program[0,11] sourceType="module"
 ```
 ({[x]:10});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({[x]: 10})
+```

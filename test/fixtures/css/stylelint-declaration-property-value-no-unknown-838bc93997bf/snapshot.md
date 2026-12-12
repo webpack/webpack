@@ -33,3 +33,9 @@ a {
 ```
 a{line-height:1.8}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { line-height: calc(1.5 * 1.2); }
+```

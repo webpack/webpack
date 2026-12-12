@@ -42,3 +42,9 @@ a{& [title="&"]{color:red}}
 ```
 a [title="&"]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{& [title="&"]{color:red}}
+```

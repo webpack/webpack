@@ -49,3 +49,9 @@ Stylesheet[0,53]
 ```
 @supports(color:red){@\6c ayer a;s{p:v}@\6c ayer a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (color:red){@\6c ayer a;s{p:v}@\6c ayer a;}
+```

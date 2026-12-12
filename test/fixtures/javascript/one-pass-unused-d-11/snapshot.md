@@ -66,3 +66,11 @@ for((!a||b===c)&&d();e();(!f||g===h)&&i())j();for(1,k();e();l,m())j();
 ```
 for(a&&b!==c||d();e();f&&g!==h||i())j();for(k();e();l,m())j();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for ((!a || b === c) && d(); e(); (!f || g === h) && i()) j();
+for (1, k(); e(); l, m()) j();
+
+```

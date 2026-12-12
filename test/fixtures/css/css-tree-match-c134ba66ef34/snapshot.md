@@ -28,3 +28,9 @@ a {
 ```
 a{p:.70710678}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:sin(45deg)}
+```

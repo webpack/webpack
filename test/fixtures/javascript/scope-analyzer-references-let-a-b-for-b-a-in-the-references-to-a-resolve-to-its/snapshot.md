@@ -34,3 +34,9 @@ for ([b = a] in []) ;
 ```
 let a,b;for([b=a]in[]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a,b; for ([b = a] in []);
+```

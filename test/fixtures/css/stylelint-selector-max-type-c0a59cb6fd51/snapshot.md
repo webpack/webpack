@@ -34,3 +34,9 @@ Stylesheet[0,33]
 ```
 @keyframes spin{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes spin { to {} from {} }
+```

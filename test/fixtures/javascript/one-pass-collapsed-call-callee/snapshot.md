@@ -114,3 +114,26 @@ var store={read:function(label){return console.log("read",label),function(){retu
 ```
 var store={read:function(label){return console.log("read",label),function(){return this===store?"bound":"unbound"}}};function second(skip){console.log(store.read("second")())}second(store),console.log(store.read("again")());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var store = {
+	read: function (label) {
+		console.log("read", label);
+		return function () {
+			return this === store ? "bound" : "unbound";
+		};
+	}
+};
+function second(skip) {
+	console.log(
+		(function (run) {
+			return run();
+		})((skip, store.read("second")))
+	);
+}
+second(store);
+console.log(store.read("again")());
+
+```

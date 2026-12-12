@@ -28,3 +28,9 @@ a {
 ```
 a{box-sizing:border-box}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { box-sizing: border-box; }
+```

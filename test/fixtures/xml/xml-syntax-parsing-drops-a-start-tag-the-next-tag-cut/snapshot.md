@@ -24,3 +24,10 @@ Document[0,22]
 ```
 <c x="1"><a/></c>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<c x="1"><a><text</c>
+
+```

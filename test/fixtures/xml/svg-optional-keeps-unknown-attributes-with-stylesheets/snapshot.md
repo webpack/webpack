@@ -41,3 +41,14 @@ Document[0,175]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>[made-up] { fill: red }</style><rect width="1" height="1" made-up="1"/><rect width="1" height="1" onclick="go()"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<style>[made-up] { fill: red }</style>
+	<rect width="1" height="1" made-up="1"/>
+	<rect width="1" height="1" onclick="go()"/>
+</svg>
+
+```

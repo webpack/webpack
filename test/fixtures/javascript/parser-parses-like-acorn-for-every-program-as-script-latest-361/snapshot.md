@@ -25,3 +25,9 @@ x = "a\u2028b";
 ```
 x="a\u2028b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = 'a b'
+```

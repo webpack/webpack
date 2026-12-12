@@ -32,3 +32,9 @@ warning[12,13]:unexpected-null-character warning[0,16]:unknown-doctype
 ```
 "<!doctype ht\u0000ml><p>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<!DOCTYPE ht\u0000ml><p>"
+```

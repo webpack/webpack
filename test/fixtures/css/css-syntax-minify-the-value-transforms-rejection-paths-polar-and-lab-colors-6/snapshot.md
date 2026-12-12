@@ -32,3 +32,9 @@ a {
 ```
 a{x:#fff}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:oklab(1 0 0)}
+```

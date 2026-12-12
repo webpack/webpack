@@ -26,3 +26,9 @@ Stylesheet[0,20]
 ```
 .\31 abc{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+".\\31\r\nabc{color:red}"
+```

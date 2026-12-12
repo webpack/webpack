@@ -37,3 +37,9 @@ p {
 ```
 p{border-color:#ff0 green#000 red;border-color:#000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { border-color: yellow green #000 red; border-color: black; }
+```

@@ -93,3 +93,10 @@ function f(){if(a)return;if(b)return}function g(){x();if(a)return;if(b)return;if
 ```
 function f(){a||b}function g(){x();a||b||(c=1)}function h(){b}for(;;){x();a||b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { if (a) return; if (b) return } function g() { x(); if (a) return; if (b) return; if (c = 1) return } function h() { if (function () {}()) return; if (b) return } for (;;) { x(); if (a) continue; if (b) continue }
+
+```

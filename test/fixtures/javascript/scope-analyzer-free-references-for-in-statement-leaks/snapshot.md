@@ -30,3 +30,12 @@ function outer() {
 ```
 function outer(){for(x in y){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				function outer() {
+					for (x in y) { }
+				}
+```

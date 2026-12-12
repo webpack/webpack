@@ -36,3 +36,9 @@ button{background:light-dark(#aaa,#444)}
 ```
 button{background:light-dark(#aaa,#444)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+button{background:light-dark(#aaa,#444)}
+```

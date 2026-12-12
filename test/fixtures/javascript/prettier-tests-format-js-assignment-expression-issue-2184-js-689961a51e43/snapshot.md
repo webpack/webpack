@@ -38,3 +38,13 @@ const areaPercentageDiff =
 ```
 const areaPercentageDiff=(topRankedZoneFit.areaPercentageRemaining-previousZoneFitNow.areaPercentageRemaining).toFixed(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const areaPercentageDiff = (
+    topRankedZoneFit.areaPercentageRemaining
+  - previousZoneFitNow.areaPercentageRemaining
+).toFixed(2)
+
+```

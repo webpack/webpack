@@ -15,3 +15,9 @@ Stylesheet[0,14]
 ```
 error[14,14]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"str\31 23ing"
+```

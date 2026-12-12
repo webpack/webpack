@@ -87,3 +87,9 @@ function f(g){var h=function(){return g.a};function k(){return g.b}return[h(),k(
 ```
 function f(n){return[n.a,n.b,{a:1},(n.c+1)*2]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(g) { var h = function () { return g.a }; function k() { return g.b } return [h(), k(), (() => ({ a: 1 }))(), (function () { return g.c + 1 })() * 2] }
+```

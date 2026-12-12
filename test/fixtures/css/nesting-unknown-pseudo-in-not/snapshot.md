@@ -43,3 +43,10 @@ Stylesheet[0,46]
 ```
 .parent,:not(:bad){.target{color:#010203}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.parent,:not(:bad){.target{color:rgb(1,2,3)}}
+
+```

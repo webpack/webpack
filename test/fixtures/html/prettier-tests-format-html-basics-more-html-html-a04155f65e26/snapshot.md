@@ -52,3 +52,16 @@ warning[0,6]:expected-doctype-but-got-start-tag
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html>
+<head></head>
+<body>
+    <a href="#">Anchor</a>
+    <div hidden class="foo" id=bar></div>
+</body>
+</html>
+
+```

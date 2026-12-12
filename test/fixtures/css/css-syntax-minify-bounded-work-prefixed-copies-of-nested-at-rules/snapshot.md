@@ -57,3 +57,12 @@ length 584, sha256 687d9137a913724c
 …
 efix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){a{top:0}}}}}}}}}}}}}}}}}}}}}}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 584, sha256 687d9137a913724c
+@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-pr
+…
+efix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){@document url-prefix(){a{top:0}}}}}}}}}}}}}}}}}}}}}}}}}
+```

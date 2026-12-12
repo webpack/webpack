@@ -38,3 +38,9 @@ Stylesheet[0,34]
 ```
 *|*:is(:hover,:focus){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*|*:is(:hover, :focus) {color:red}
+```

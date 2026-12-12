@@ -122,3 +122,26 @@ a?.[1].toString;
 ```
 1..toString();1..toString?.();1?.toString();1..toString();1?.toString();1..toString;1?.toString;a[1].toString();a[1].toString?.();a[1]?.toString();a?.[1].toString();a[1].toString;a[1]?.toString;a?.[1].toString;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(1.).toString();
+(1.).toString?.();
+(1.)?.toString();
+(1).toString();
+(1)?.toString();
+
+(1.).toString;
+(1.)?.toString;
+
+a[1.].toString();
+a[1.].toString?.();
+a[1.]?.toString();
+a?.[1.].toString();
+
+a[1.].toString;
+a[1.]?.toString;
+a?.[1.].toString;
+
+```

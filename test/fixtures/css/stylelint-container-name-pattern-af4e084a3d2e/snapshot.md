@@ -32,3 +32,9 @@ a {
 ```
 a{container:foo-bar/inline-size}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container: foo-bar / inline-size; }
+```

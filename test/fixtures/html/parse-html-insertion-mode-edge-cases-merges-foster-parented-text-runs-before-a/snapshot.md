@@ -34,3 +34,9 @@ xy<table><tr></tr></table>
 ```
 xy<table><tr></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table>x<tr></tr>y</table>
+```

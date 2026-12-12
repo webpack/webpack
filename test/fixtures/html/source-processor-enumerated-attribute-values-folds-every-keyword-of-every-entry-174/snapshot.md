@@ -38,3 +38,9 @@ warning[0,26]:expected-doctype-but-got-start-tag warning[26,26]:expected-closing
 ```
 <form></form>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form method="ZzCustomZz">
+```

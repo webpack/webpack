@@ -28,3 +28,9 @@ Stylesheet[0,27]
 ```
 .\[attr\=value\]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.\[attr\=value\]{color:red}
+```

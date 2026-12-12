@@ -36,3 +36,9 @@ a {
 ```
 a{transform:scale(calc(1/3),.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:scale(calc(1/3),calc(1/2))}
+```

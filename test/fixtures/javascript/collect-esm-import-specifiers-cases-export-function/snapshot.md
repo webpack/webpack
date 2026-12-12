@@ -30,3 +30,9 @@ export class C {}
 ```
 export function f(){}export class C{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f() {} export class C {}
+```

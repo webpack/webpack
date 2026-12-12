@@ -29,3 +29,9 @@ a {
 ```
 a{background:10px center}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:10px center}
+```

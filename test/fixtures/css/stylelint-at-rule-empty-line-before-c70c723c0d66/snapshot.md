@@ -27,3 +27,9 @@ Stylesheet[0,34]
 ```
 @import "x.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset 'UTF-8'; @import 'x.css';
+```

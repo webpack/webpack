@@ -65,3 +65,9 @@ new a;
 ```
 new a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new(function(){}, /*c*/ a);
+```

@@ -40,3 +40,9 @@ Stylesheet[0,46]
 ```
 @supports selector(a:has(>b)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(a:has( > b )){a{color:red}}
+```

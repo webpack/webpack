@@ -44,3 +44,15 @@ function f(){while(x){if(y)throw a;throw b}}
 ```
 function f(){for(;x;)throw y?a:b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+	while (x) {
+		if (y) throw a;
+		throw b;
+	}
+}
+
+```

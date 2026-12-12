@@ -30,3 +30,9 @@ a {
 ```
 a{z-index:.0;order:.0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{z-index:0.0;order:00.000}
+```

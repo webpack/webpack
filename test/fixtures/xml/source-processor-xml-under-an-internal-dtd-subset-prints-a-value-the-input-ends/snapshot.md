@@ -15,3 +15,9 @@ Document[0,7]
 ```
 error[7,7]:eof-in-tag
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a x="1
+```

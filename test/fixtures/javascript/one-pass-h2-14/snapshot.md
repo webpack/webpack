@@ -62,3 +62,13 @@ function f(x){return[[x+"$","{oops}"].join(""),[x+"a","{b}"].join("")]}console.l
 ```
 function f(x){return[[x+`$`,`{oops}`].join(``),x+`a{b}`]}console.log(f(1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x) {
+	return [[x + "$", "{oops}"].join(""), [x + "a", "{b}"].join("")];
+}
+console.log(f(1));
+
+```

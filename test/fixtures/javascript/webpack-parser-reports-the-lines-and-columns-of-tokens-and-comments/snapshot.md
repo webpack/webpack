@@ -35,3 +35,15 @@ f;
 ```
 a;b;`x\ny${e}z`;f;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a;
+// c
+b; /* d
+*/ `x
+y${e}z`;
+f
+
+```

@@ -90,3 +90,9 @@ Document[0,22]
       childNodes[1]: Element[0,0] name="b"
         childNodes: Element[0,21] name="i"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a<b>b<i>c</p>d</i>e
+```

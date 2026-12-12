@@ -34,3 +34,9 @@ a {
 ```
 a{color:color(--my 1 2 3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color(--my 1 2 3)}
+```

@@ -30,3 +30,9 @@ Stylesheet[0,53]
 ```
 @fontface{src:url(font.eof);src:url(font.woff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@fontface { SRC: url(font.eof); SRC: url(font.woff) }
+```

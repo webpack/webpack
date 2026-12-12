@@ -83,3 +83,9 @@ function f(a){return[[`${a}<`,"/script>"].join(""),[`${a}<`,"!--"].join(""),[`${
 ```
 function f(a){return[[`${a}<`,"/script>"].join(""),[`${a}<`,"!--"].join(""),[`${a}-`,"->"].join(""),`${a}-b`]}console.log(f(1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){return[[`${a}<`,"/script>"].join(""),[`${a}<`,"!--"].join(""),[`${a}-`,"->"].join(""),`${a}-b`]}console.log(f(1));
+```

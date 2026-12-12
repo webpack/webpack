@@ -27,3 +27,9 @@ a {
 ```
 a{grid-auto-flow:row}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-auto-flow:row}
+```

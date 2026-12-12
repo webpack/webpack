@@ -34,3 +34,9 @@ Stylesheet[0,31]
 ```
 @media screen{a{foo:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen { a { foo: 1; } }
+```

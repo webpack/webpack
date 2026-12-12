@@ -45,3 +45,9 @@ a {
 ```
 a{transition-delay:.5s,1s;transition-duration:.25s,2s;transition-timing-function:ease-in-out;transition-property:transform,visibility}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-delay: 500ms,    1s; transition-duration: 250ms,2s; transition-timing-function: ease-in-out; transition-property: transform, visibility; }
+```

@@ -98,3 +98,9 @@ Program[0,139] sourceType="module"
 ```
 console.log(1,3,4),function(o){o.a++,console.log(o.a,Object.keys(o))}({a:1,b:[2]});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+!function(){function g(a,b){return a}console.log(g(1,2),g(3),g(4,5,6))}();(function(o){o.a++;console.log(o.a,Object.keys(o))})({a:1,b:[2]})
+```

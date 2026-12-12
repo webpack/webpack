@@ -34,3 +34,9 @@ error[15,15]:eof-in-qualified-rule
 ```
 @@media print{M}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@@media print{M
+```

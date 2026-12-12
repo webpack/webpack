@@ -19,3 +19,12 @@ Root[0,24]
 > x
 > ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+>	```js title
+> x
+> ```
+
+````

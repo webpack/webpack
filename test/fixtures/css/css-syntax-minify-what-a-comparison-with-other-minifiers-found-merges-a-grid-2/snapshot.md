@@ -33,3 +33,9 @@ a {
 ```
 a{grid-template:"a b""c d"1fr/1fr 2fr}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template:"a b""c d"1fr/1fr 2fr}
+```

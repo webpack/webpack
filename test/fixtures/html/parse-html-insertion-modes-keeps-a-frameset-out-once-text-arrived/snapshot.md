@@ -31,3 +31,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[7,8]:unexpected-null-cha
 ```
 aa
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<html>a\u0000a<frameset></frameset>"
+```

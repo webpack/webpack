@@ -16,3 +16,10 @@ Root[0,21]
 ```
 <!-- hello world -->
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- hello world -->
+
+```

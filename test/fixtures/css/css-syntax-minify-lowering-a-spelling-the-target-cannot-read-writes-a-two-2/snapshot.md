@@ -44,3 +44,9 @@ a{background:conic-gradient(from 45deg,red 10deg 20deg,blue)}
 ```
 a{background:conic-gradient(from 45deg,red 10deg,red 20deg,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:conic-gradient(from 45deg,red 10deg 20deg,blue)}
+```

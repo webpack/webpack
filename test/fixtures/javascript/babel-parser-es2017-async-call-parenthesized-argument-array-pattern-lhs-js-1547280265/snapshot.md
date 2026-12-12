@@ -30,3 +30,10 @@ async([a = []] = []);
 ```
 async([a=[]]=[]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async ([(a) = [] ] = []);
+
+```

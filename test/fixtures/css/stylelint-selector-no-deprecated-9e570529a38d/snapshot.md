@@ -32,3 +32,11 @@ Stylesheet[0,54]
 ```
 :matches(a) {}:top-layer::backdrop {}:drop(valid) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:matches(a) {}
+:top-layer::backdrop {}
+:drop(valid) {}
+```

@@ -18,3 +18,9 @@ Stylesheet[0,32]
 ```
 @custom-media --Purr-piratePlant;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --Purr-piratePlant
+```

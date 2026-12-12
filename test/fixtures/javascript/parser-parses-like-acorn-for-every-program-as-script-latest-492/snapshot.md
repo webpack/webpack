@@ -30,3 +30,9 @@ function f() {
 ```
 function f(){using x=1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { using \u0078 = 1; }
+```

@@ -27,3 +27,10 @@ Program[0,13] sourceType="module"
 ```
 4+5<<6;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+4 + 5 << (6)
+
+```

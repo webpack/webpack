@@ -47,3 +47,9 @@ function f(){if(a){{g();h()}}}
 ```
 function f(){if(a)g(),h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(a){{g();h()}}}
+```

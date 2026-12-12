@@ -56,3 +56,9 @@ Stylesheet[0,68]
 ```
 @keyframes k{to{opacity:1}}.b{margin:0}@keyframes k{0%{opacity:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{to{opacity:1}}.b{margin:0}@keyframes k{from{opacity:0}}
+```

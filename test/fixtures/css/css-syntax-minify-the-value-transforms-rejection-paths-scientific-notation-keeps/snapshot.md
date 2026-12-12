@@ -35,3 +35,9 @@ Stylesheet[0,33]
 ```
 @supports(opacity:0.2e1){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (opacity:0.2e1){a{b:c}}
+```

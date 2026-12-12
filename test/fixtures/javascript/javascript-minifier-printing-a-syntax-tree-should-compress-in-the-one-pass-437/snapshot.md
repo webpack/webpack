@@ -44,3 +44,9 @@ function f(){switch(a+b){case 1:b()}}
 ```
 function f(){switch(a+b){case 1:b()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(a+b){case 1:b()}}
+```

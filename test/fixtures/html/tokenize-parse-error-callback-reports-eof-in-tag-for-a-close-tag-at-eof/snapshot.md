@@ -25,3 +25,9 @@ warning[0,3]:expected-doctype-but-got-start-tag error[6,6]:eof-in-tag warning[6,
 ```
 <a></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a></a
+```

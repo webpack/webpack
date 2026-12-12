@@ -36,3 +36,9 @@ a {
 ```
 a{transition:opacity var(--x)var(--y)ease-out}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: opacity var(--x) var(--y) ease-out }
+```

@@ -34,3 +34,9 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ```
 <a href=x data-y=1>t</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<A HREF='x'   dATa-Y=1 >t</A>
+```

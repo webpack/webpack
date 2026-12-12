@@ -27,3 +27,10 @@ abstract instanceof abstract in {};
 ```
 abstract instanceof abstract in{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+abstract instanceof abstract in {};
+
+```

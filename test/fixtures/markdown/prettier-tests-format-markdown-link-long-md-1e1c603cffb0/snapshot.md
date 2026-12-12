@@ -18,3 +18,10 @@ Root[0,94]
 ```
 [podium context](https://github.schibsted.io/finn/podium/tree/master/packages/podium-context)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[podium context](https://github.schibsted.io/finn/podium/tree/master/packages/podium-context)
+
+```

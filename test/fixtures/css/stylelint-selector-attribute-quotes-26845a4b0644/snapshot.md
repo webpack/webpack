@@ -40,3 +40,14 @@ Stylesheet[59,230]
 ```
 a[title=flower], a[class^=top], a[title~=text] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-attribute-quotes */
+a[title=flower], /* stylelint-disable-next-line selector-attribute-quotes */
+a[class^=top],
+/* stylelint-disable-next-line selector-attribute-quotes */
+a[title~=text]
+{ }
+```

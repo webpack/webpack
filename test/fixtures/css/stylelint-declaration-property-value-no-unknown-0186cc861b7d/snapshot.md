@@ -28,3 +28,9 @@ a {
 ```
 a{view-timeline-name:foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { view-timeline-name: foo; }
+```

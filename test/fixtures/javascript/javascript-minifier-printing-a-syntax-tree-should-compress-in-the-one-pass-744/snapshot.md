@@ -84,3 +84,11 @@ Symbol(),x=[Symbol(),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("
 ```
 Symbol("kDog"),x=[Symbol("a"),Symbol(a),Symbol("a",b),Symbol(),new Symbol("a"),Symbol?.("a"),Symbol(`a`),Symbol(1)];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Symbol("kDog");
+x = [Symbol("a"), Symbol(a), Symbol("a", b), Symbol(), new Symbol("a"), Symbol?.("a"), Symbol(`a`), Symbol(1)];
+
+```

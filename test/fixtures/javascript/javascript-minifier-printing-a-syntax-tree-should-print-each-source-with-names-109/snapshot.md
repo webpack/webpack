@@ -70,3 +70,9 @@ function f(){}
 ```
 function f(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { var x = 1.50; 'use asm'; }
+```

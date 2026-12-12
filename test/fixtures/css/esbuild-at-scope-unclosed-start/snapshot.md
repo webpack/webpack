@@ -39,3 +39,10 @@ Stylesheet[0,33]
 ```
 @scope(a{div{color: red}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (a { div { color: red } }
+
+```

@@ -58,3 +58,10 @@ if(t)f("a',\"(",c);else d();if(t)f(`x`,c);else d();if(t)f();else d();
 ```
 t?f("a',\"(",c):d(),t?f(`x`,c):d(),t?f():d();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (t) f("a',\"(", c); else d(); if (t) f(`x`, c); else d(); if (t) f(); else d()
+
+```

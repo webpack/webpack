@@ -77,3 +77,9 @@ result=function(){var r="outer";function t(){try{throw"in"}catch(r){return r}}re
 ```
 result=function(){var r="outer";function t(){try{throw"in"}catch(r){return r}}return t()+r}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function () { var e = 'outer'; function q() { try { throw 'in' } catch (e) { return e } } return q() + e })();
+```

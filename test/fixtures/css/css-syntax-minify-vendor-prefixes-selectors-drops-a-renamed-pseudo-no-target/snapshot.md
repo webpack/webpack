@@ -47,3 +47,9 @@ Stylesheet[0,47]
 ```
 :is(a,b){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:-webkit-any(a,b){color:red}:is(a,b){color:red}
+```

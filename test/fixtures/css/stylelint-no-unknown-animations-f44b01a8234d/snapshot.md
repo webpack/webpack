@@ -35,3 +35,9 @@ Stylesheet[0,49]
 ```
 @keyframes foo{}a{animation-name:foo,bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {} a { animation-name: foo, bar; }
+```

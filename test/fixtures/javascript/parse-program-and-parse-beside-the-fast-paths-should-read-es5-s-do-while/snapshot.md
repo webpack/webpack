@@ -36,3 +36,9 @@ do {} while (0);
 ```
 do{}while(0);({a:1,b:{c:2}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+do ; while (0); ({ a: 1, b: { c: 2 } });
+```

@@ -35,3 +35,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing-
 ```
 <table><tr><td scope=colgroup></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><tr><td scope="colgroup">
+```

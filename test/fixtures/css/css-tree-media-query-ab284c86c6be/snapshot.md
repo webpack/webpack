@@ -24,3 +24,9 @@ Stylesheet[0,46]
 ```
 @media all (/*1*/foo/*2*/:/*3*/1/*4*/) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all /*0*/ (/*1*/foo/*2*/:/*3*/1/*4*/){}
+```

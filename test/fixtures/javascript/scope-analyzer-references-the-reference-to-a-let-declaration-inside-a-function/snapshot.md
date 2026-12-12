@@ -35,3 +35,14 @@ function foo() {
 ```
 let a=0;function foo(){let b=a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+					let a = 0;
+					function foo() {
+						let b = a;
+					}
+				
+```

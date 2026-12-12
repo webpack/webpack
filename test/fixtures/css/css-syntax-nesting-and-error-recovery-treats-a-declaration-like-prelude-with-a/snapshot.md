@@ -9,3 +9,9 @@ ident[0,8] colon[8,9] whitespace[9,10] left-curly-bracket[10,11] whitespace[11,1
 ```
 Stylesheet[0,17]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+--custom: { a:1 }
+```

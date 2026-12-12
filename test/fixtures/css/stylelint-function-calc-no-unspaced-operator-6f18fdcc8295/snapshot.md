@@ -33,3 +33,9 @@ a {
 ```
 a{color:color(red s(-10%))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: color(red s( -10%)); }
+```

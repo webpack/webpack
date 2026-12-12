@@ -35,3 +35,9 @@ Stylesheet[0,18]
 ```
 .a:not(.b .c){d:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:not(.b .c){d:1}
+```

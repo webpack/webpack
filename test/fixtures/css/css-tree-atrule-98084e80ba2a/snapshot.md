@@ -30,3 +30,9 @@ Stylesheet[0,27]
 ```
 @layer test{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer test { selector {} }
+```

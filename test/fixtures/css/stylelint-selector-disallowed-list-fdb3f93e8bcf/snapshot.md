@@ -33,3 +33,11 @@ Stylesheet[0,35]
 ```
 @keyframes fade-in{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes fade-in {
+	from, to {}
+}
+```

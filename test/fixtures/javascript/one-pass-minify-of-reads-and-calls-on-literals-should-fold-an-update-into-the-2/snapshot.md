@@ -31,3 +31,9 @@ throw x;
 ```
 var x;x++;throw x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x;x++;throw x
+```

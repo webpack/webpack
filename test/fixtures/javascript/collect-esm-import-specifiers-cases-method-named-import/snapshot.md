@@ -37,3 +37,9 @@ const o =
 ```
 const o={import(x){return x}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const o = { import(x) { return x; } };
+```

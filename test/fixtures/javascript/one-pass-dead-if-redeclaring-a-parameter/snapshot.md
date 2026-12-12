@@ -63,3 +63,16 @@ function g(q){return q}console.log(g(2),g(3));
 ```
 function g(g){return g}console.log(g(2),g(3));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(q) {
+	{
+		return q;
+	}
+	if (0) var q = 1;
+}
+console.log(g(2), g(3));
+
+```

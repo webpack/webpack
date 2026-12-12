@@ -33,3 +33,12 @@ const t = () => ({ v: v => v in z });
 ```
 const t=()=>({v:v=>v in z});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const t = () => ({
+  v: (v) => v in z
+})
+
+```

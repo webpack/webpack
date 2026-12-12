@@ -35,3 +35,9 @@ Stylesheet[0,24]
 ```
 :has(.a,.b.c){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:has(.a,.b.c){color:red}
+```

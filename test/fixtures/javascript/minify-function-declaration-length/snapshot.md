@@ -52,3 +52,10 @@ function defaultFirst(a=1,b){}function plain(a,b){}console.log(defaultFirst.leng
 ```
 function defaultFirst(){}function plain(a,b){}console.log(0,2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function defaultFirst(a = 1, b) {} function plain(a, b) {} console.log(defaultFirst.length, plain.length);
+
+```

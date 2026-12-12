@@ -16,3 +16,14 @@ Program[0,149] sourceType="module"
 #!/there/is-space-here->         
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/there/is-space-here->         
+
+// Do not trim trailing whitespace from this source file!
+
+// There is some space here ->                        
+
+```

@@ -48,3 +48,9 @@ function f(a){x()&&0?a=1:a=2;return a}
 ```
 function f(a){return a=x()&&0?1:2,a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){x()&&0?a=1:a=2;return a}
+```

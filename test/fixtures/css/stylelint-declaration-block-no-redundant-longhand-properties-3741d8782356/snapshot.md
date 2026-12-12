@@ -31,3 +31,9 @@ a {
 ```
 a{inset-block:1px 2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { inset-block-start: 1px; inset-block-end: 2px; }
+```

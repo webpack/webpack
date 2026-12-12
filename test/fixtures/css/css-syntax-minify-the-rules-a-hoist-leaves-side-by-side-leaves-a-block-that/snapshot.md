@@ -44,3 +44,9 @@ a{top:0;.x{top:0}left:0}
 ```
 a{top:0;.x{top:0}left:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{top:0;.x{top:0}left:0}
+```

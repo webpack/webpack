@@ -29,3 +29,9 @@ x = { get undef() {} };
 ```
 x={get undef(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get "undef"() {} }
+```

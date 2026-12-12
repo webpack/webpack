@@ -33,3 +33,9 @@ class C {
 ```
 class C{f=g;static s=h}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { f = g; static s = h; }
+```

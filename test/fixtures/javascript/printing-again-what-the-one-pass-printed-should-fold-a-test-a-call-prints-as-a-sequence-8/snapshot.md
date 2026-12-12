@@ -44,3 +44,14 @@ f((g(), n()) ? a : b);
 ```
 function n(){h();return 0}f((g(),n())?a:b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function n() {
+	h();
+	return 0;
+}
+f((g(), n()) ? a : b);
+
+```

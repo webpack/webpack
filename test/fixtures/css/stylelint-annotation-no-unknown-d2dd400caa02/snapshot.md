@@ -31,3 +31,9 @@ a {
 ```
 a{color:green!imprtant}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: green !ImPrTaNt }
+```

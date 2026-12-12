@@ -29,3 +29,9 @@ a {
 ```
 a{transition:2s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:ease 2s}
+```

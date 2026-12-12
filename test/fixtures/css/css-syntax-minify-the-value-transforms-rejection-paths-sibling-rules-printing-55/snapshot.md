@@ -50,3 +50,9 @@ a {
 ```
 a{@media x{.p,.q{t:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{@media x{.p{t:0}}@media x{.q{t:0}}}
+```

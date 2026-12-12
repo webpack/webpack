@@ -32,3 +32,9 @@ label: {
 ```
 label:{let a;break label}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+label: { let a; break label; }
+```

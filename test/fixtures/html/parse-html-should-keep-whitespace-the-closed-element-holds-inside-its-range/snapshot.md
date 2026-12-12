@@ -34,3 +34,9 @@ x<table><colgroup> </colgroup></table>
 ```
 x<table><colgroup> </table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><colgroup> x</table>
+```

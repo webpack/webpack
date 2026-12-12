@@ -32,3 +32,9 @@ Program[0,23] sourceType="module"
 ```
 1,void{a:g()}.b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! c */1,void{a:g()}.b
+```

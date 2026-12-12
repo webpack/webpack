@@ -31,3 +31,9 @@ a {
 ```
 a{transition:5s linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:all 5s linear}
+```

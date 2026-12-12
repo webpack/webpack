@@ -34,3 +34,10 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[12,12]:expected-closing-
 
 <div></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body>
+<div>
+```

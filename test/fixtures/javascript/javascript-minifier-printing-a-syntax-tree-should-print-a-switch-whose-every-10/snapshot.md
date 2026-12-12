@@ -43,3 +43,9 @@ switch(x()){default:g();break;function q(){}}
 ```
 switch(x()){default:g();break;function q(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(x()){default:g();break;function q(){}}
+```

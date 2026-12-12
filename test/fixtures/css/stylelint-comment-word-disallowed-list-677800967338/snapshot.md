@@ -9,3 +9,9 @@ comment[0,19|2,17|0,2]/* end=19
 ```
 Stylesheet[19,19]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* tOdO: comment */
+```

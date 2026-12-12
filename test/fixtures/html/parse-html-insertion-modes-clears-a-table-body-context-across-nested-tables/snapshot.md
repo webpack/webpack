@@ -39,3 +39,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[10,14]:unexpected-cell-i
 ```
 <a><table><td><a><table></table><a></tr><a></table><a><b>X</b>C</a><a>Y</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a><table><td><a><table></table><a></tr><a></table><b>X</b>C<a>Y
+```

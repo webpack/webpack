@@ -54,3 +54,9 @@ const [l1, [l2], { l3 }] = require("x");
 ```
 const{o1,o2:{o3},[k]:o4,...o5}=fn();const[l1,[l2],{l3}]=require("x");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const { o1, o2: { o3 }, [k]: o4, ...o5 } = fn(); const [l1, [l2], { l3 }] = require('x');
+```

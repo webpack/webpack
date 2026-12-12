@@ -31,3 +31,9 @@ Stylesheet[0,12]
 ```
 .a\, .b{c:d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a\, .b{c:d}
+```

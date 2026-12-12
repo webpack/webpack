@@ -21,3 +21,10 @@ Root[0,119]
 ```
 ## LaraCart - Laravel Shopping Cart Package (<a href="http://laracart.lukepolo.com/">http://laracart.lukepolo.com</a>)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+## LaraCart - Laravel Shopping Cart Package (<a href="http://laracart.lukepolo.com/">http://laracart.lukepolo.com</a>)
+
+```

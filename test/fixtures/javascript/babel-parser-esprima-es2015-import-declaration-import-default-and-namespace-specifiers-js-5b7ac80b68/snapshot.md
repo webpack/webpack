@@ -27,3 +27,10 @@ import foo, * as bar from "foo";
 ```
 import foo,*as bar from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import foo, * as bar from "foo";
+
+```

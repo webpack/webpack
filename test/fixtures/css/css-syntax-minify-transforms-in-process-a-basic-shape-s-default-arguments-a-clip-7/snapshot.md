@@ -39,3 +39,9 @@ a {
 ```
 a{clip-path:inset(0 0 0 0 round var(--r))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:inset(0 0 0 0 round var(--r))}
+```

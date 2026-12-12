@@ -23,3 +23,9 @@ Stylesheet[0,83]
 ```
 @media (-webkit-min-device-pixel-ratio: 1) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (-webkit-min-device-pixel-ratio: 1) { /* -webkit-min-device-pixel-ratio */ }
+```

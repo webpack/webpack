@@ -32,3 +32,9 @@ import "./a";
 ```
 if(a)/"/.test(a);import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) /"/.test(a); import "./a";
+```

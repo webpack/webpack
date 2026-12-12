@@ -29,3 +29,9 @@ x = { get if() {} };
 ```
 x={get if(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get if() {} }
+```

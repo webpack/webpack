@@ -33,3 +33,18 @@ try {} catch (e) {}
 ```
 try{}catch(e){}finally{}try{}catch(e){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+} catch (e) {
+}
+finally {
+}
+
+try {
+} catch (e) {
+}
+
+```

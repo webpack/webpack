@@ -28,3 +28,9 @@ a {
 ```
 a{color:var(--x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:v\61r(--x)}
+```

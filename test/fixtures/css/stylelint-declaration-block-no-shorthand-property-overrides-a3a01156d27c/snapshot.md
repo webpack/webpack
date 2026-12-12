@@ -31,3 +31,9 @@ a {
 ```
 a{padding-left:10px;padding:20px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { PADDING-LEFT: 10PX; PADDING: 20PX; }
+```

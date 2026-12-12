@@ -29,3 +29,9 @@ Stylesheet[0,19]
 ```
 :lang(1){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:lang(1){color:red}
+```

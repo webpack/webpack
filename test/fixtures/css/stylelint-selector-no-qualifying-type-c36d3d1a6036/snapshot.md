@@ -19,3 +19,9 @@ Stylesheet[0,12]
 ```
 [target] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[target] { }
+```

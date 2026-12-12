@@ -28,3 +28,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[18,22]:unexpected-start-
 ```
 <ruby><rtc><table><rb></rb></table></rtc></ruby>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<ruby><rtc><table><rb>
+```

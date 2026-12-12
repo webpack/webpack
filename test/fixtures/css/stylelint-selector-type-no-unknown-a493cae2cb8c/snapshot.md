@@ -34,3 +34,9 @@ Stylesheet[0,55]
   unknown {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media only screen and (min-width: 35em) { unknown {} }
+```

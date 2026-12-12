@@ -30,3 +30,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[8,12]:unexpected-end-tag
 ```
 <p>1<b>2</b></p><b>3</b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>1<b>2</p>3</b>
+```

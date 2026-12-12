@@ -37,3 +37,9 @@ Program[0,21] sourceType="module"
 ```
 x,`${y}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`stuff ${x?1:2} ${y}`
+```

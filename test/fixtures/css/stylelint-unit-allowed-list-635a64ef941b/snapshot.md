@@ -35,3 +35,9 @@ a {
 ```
 a{background-position:100%0%,10px 20px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-position: top right, 10px 20px; }
+```

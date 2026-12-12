@@ -35,3 +35,10 @@ a {
 a{p:'asd
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:'asd
+}
+```

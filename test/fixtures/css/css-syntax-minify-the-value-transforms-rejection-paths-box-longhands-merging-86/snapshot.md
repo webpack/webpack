@@ -39,3 +39,9 @@ Stylesheet[0,31]
 ```
 .a,input::-ms-expand{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a,input::-ms-expand{color:red}
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{inset:1px 2px 3px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { inset: 1px 2px 3px; }
+```

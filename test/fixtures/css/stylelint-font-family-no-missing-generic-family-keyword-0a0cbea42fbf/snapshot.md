@@ -31,3 +31,9 @@ b {
 ```
 b{font-family:Courier,monospace}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b { font-family: Courier, monospace; }
+```

@@ -31,3 +31,9 @@ a {
 ```
 a{x:271.8281828px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(exp(1)*100px)}
+```

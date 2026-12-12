@@ -52,3 +52,9 @@ Stylesheet[0,102]
 ```
 :is(.a\:--bar,[data-z="a\"b' :--bar"]){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--bar h1;@custom-selector :--foo .a\:--bar,[data-z="a\"b' :--bar"];:--foo{color:red}
+```

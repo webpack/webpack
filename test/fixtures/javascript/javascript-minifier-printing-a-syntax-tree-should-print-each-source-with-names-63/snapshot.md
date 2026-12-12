@@ -78,3 +78,9 @@ a< /script/.test(b),a</x/,f(/a/,/script/);
 ```
 a< /script/.test(b),a</x/,f(/a/,/script/);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a < /script/.test(b); a < /x/; f(/a/, /script/);
+```

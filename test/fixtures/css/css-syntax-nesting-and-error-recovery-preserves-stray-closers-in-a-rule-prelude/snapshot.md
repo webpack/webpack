@@ -35,3 +35,9 @@ a}b {
 ```
 a}b{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a}b{x:1}
+```

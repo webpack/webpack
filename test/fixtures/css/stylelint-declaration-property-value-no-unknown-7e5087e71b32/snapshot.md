@@ -40,3 +40,10 @@ Stylesheet[0,84]
 ```
 @property --foo{syntax:"<color> | <length>"}a{--foo:red;top:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: "<color> | <length>"; }
+a { --foo: red; top: var(--foo); }
+```

@@ -26,3 +26,9 @@ warning[0,4]:expected-doctype-but-got-chars warning[11,12]:unexpected-character-
 ```
 TextMisplaced<table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Text<table>Misplaced</table>
+```

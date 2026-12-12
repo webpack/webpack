@@ -33,3 +33,10 @@ export default css`:host { solid 1px black }`;
 ```
 const css=String.raw;export default css`:host { solid 1px black }`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const css = String.raw;
+        export default css`:host { solid 1px black }`;
+```

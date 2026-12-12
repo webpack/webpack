@@ -49,3 +49,9 @@ Stylesheet[0,64]
 ```
 @keyframes stay{0%{opacity:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes gone{from{opacity:0}}@keyframes stay{from{opacity:0}}
+```

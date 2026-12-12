@@ -39,3 +39,9 @@ x=[Number("0b1"),Math.abs(" 0O7")];
 ```
 x=[1,7];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Number("0b1"),Math.abs(" 0O7")]
+```

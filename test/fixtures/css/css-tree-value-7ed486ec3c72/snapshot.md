@@ -28,3 +28,9 @@ a {
 ```
 a{p:-moz-element(#foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-moz-element(#foo)}
+```

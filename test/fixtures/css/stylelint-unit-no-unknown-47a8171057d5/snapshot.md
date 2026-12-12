@@ -43,3 +43,9 @@ a {
 ```
 a{background-image:url(first.png),image-set(url(second.png) 1x),image-set(url(third.png) 1x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: url('first.png'), image-set(url('second.png') 1x), image-set(url('third.png') 1x) }
+```

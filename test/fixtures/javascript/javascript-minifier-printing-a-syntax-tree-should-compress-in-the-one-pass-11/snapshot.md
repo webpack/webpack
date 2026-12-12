@@ -87,3 +87,9 @@ f(true,false);x=true.toString();y=true**b;z=b**true;w={a:false};t=typeof true;ne
 ```
 f(!0,!1),x="true",y=true**b,z=b**!0,w={a:!1},t=typeof!0,new(!0),true`x`,v=a(!0)(!1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(true, false); x = true.toString(); y = true ** b; z = b ** true; w = { a: false }; t = typeof true; new true; true`x`; v = a(true)(false)
+```

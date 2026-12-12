@@ -28,3 +28,9 @@ Stylesheet[0,17]
 ```
 :has(){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:has(){color:red}
+```

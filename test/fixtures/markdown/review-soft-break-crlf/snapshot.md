@@ -20,3 +20,9 @@ Root[0,10]
 ```
 "> a\r\n> b"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"> a\r\n> b\r\n"
+```

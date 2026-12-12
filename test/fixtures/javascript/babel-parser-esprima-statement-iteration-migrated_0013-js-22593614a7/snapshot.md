@@ -30,3 +30,10 @@ for (var x = 0, y = 1; ;) ;
 ```
 for(var x=0,y=1;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(var x = 0, y = 1;;);
+
+```

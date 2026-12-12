@@ -56,3 +56,9 @@ function f(a,b){return[a==b?!0:x,!a?!0:x,a<b?x:!1]}
 ```
 function f(a,b){return[a==b||x,!a||x,a<b&&x]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){return[a==b?!0:x,!a?!0:x,a<b?x:!1]}
+```

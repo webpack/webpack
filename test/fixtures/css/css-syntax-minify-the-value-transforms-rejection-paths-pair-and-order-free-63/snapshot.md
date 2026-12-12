@@ -36,3 +36,9 @@ a {
 ```
 a{grid-row-start:inherit;grid-column:2/4;grid-row-end:3}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-row-start:inherit;grid-column-start:2;grid-row-end:3;grid-column-end:4}
+```

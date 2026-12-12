@@ -58,3 +58,9 @@ switch (a) {
 ```
 try{fn()}catch({message}){fn(message)}finally{fn(0)}switch(a){case 1:fn()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { fn(); } catch ({ message }) { fn(message); } finally { fn(0); } switch (a) { case 1: fn(); }
+```

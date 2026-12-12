@@ -33,3 +33,9 @@ Stylesheet[0,55]
 ```
 @-webkit-keyframes bar{}.baz{animation-name:foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes bar {} .baz { animation-name: foo; }
+```

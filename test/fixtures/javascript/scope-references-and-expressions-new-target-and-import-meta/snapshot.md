@@ -37,3 +37,9 @@ import.meta.url;
 ```
 function f(){new.target}import.meta.url;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { new.target; } import.meta.url;
+```

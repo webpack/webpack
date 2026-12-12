@@ -34,3 +34,9 @@ a {
 ```
 a{@media screen{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @media screen { color: red; } }
+```

@@ -42,3 +42,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>x<style>a{}</style><div style=color:></div><style>.a{--x:f(</style><style>.b{color:red}</style><script>1</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>x<style>a{}</style><div style="color:"></div><style>.a{--x:f(</style><style>.b{color:red}</style><script>1</script>
+```

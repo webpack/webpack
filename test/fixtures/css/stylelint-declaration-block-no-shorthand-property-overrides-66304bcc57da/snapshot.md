@@ -41,3 +41,9 @@ a {
 ```
 a{border-top-width:1px;border-bottom:2px solid blue;top:0;bottom:3px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-top-width: 1px; top: 0; bottom: 3px; border-bottom: 2px solid blue; }
+```

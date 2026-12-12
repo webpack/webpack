@@ -36,3 +36,9 @@ a {
 ```
 a{text-decoration:foo blink bar qux baz}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-decoration: foo blink bar qux baz; }
+```

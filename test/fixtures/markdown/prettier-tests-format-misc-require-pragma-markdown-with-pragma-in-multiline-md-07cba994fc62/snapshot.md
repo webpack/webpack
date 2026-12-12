@@ -26,3 +26,18 @@ Root[0,98]
 
 I     should      be      formatted       !!
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--
+  MIT LICENSE 
+  
+  bla bla bla
+
+  @format
+-->
+
+I     should      be      formatted       !!
+
+```

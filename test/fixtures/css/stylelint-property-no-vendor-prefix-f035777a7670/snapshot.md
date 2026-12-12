@@ -30,3 +30,9 @@ a {
 ```
 a{-webkit-background-size:1px 2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-background-size: 1px 2px; }
+```

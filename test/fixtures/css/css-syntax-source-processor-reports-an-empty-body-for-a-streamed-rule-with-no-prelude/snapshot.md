@@ -88,3 +88,12 @@ length 140004, sha256 9bbdbcc3042b6ec2
   a: ;
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 60002, sha256 d3a02ed95db7cd66
+{a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a
+…
+;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;a:;}
+```

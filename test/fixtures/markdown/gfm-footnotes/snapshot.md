@@ -40,3 +40,14 @@ Root[0,76]
     children: Paragraph[62,76]
       children: Text[62,75] value="Footnote body"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Here is a footnote[^1].
+
+Missing stays text[^missing].
+
+[^1]: Footnote body
+
+```

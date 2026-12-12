@@ -107,3 +107,9 @@ function f(fn){var frame=c.get(fn);if(frame!==void 0)return frame;var control;g(
 ```
 function f(r){var a=c.get(r),n;if(a!==void 0)return a;return g(n=h()),n}function k(){var r=g(),a;h(r,a);var n,e,[f]=r,o;use(n,e,f,o)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(fn){var frame=c.get(fn);if(frame!==void 0)return frame;var control;g(control=h());return control}function k(){var a=g(),b;h(a,b);var c,d;var [e]=a;var q;use(c,d,e,q)}
+```

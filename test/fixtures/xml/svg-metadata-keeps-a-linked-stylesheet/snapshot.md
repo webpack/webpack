@@ -49,3 +49,14 @@ Document[0,267]
 	
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml">
+	<metadata><h:link rel="help" href="a.html"/>text</metadata>
+	<metadata><h:link rel="author stylesheet" href="a.css"/></metadata>
+	<metadata><h:meta name="a"/><h:link/></metadata>
+</svg>
+
+```

@@ -44,3 +44,9 @@ a {
 ```
 a{&:--custom-pseudo,.my-selector{b{top:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:--custom-pseudo, .my-selector { b { top: 0; } } }
+```

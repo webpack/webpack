@@ -36,3 +36,9 @@ a{color:red}
 ```
 @CHARSET "utf-8";a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@CHARSET "utf-8";a{color:red}
+```

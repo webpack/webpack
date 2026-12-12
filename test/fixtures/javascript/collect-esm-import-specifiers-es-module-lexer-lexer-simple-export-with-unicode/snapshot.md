@@ -27,3 +27,9 @@ export var p𓀀s, q;
 ```
 export var p𓀀s,q;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export var p𓀀s,q
+```

@@ -67,3 +67,9 @@ Document[0,32]
     childNodes[1]: Element[0,0] name="body"
       childNodes: Element[0,21] name="div" name[1,4] content[5,15] startTag[0,5] endTag[15,21]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div>&#32;&#32;</div>plain  text
+```

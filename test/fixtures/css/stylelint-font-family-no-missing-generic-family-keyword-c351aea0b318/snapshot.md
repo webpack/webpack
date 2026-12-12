@@ -31,3 +31,9 @@ a {
 ```
 a{font:font,@font-family}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: "font", @font-family; }
+```

@@ -33,3 +33,9 @@ a{x:12pt}
 ```
 a{x:1pc}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:12pt}
+```

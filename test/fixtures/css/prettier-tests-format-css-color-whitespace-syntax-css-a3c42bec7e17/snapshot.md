@@ -86,3 +86,16 @@ Stylesheet[0,185]
 ```
 .foo{color:hsl(270 60% 50% / .15);color:#0000ff0d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+    color: rgba(51 170 51 / 0.4);
+    color: rgba(51 170 51 / 40%);
+    color: hsl(270 60% 50% / .15);
+    color: hsla(240 100% 50% / .05);
+    color: hsla(240 100% 50% / 5%);
+}
+
+```

@@ -68,3 +68,9 @@ function f(){var a=0;for(;a<9;a++)use(a)}function h(){var a=0;for(;a<9;a++)use(a
 ```
 function f(){var a=0;/* c */for(;a<9;a++)use(a)}function h(){for(var a=0;a<9;a++)use(a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a=0;/* c */for(;a<9;a++)use(a)}function h(){var a=0;for(;a<9;a++)use(a)}
+```

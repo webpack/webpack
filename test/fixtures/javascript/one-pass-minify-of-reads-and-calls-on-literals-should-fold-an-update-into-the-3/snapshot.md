@@ -38,3 +38,9 @@ g(f);
 ```
 function f(café){café++;return café}g(f);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(café){café++;return café}g(f)
+```

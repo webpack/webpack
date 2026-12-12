@@ -31,3 +31,9 @@ Stylesheet[0,32]
 ```
 [href=test i]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[href=test/* wow */i]{color:red}
+```

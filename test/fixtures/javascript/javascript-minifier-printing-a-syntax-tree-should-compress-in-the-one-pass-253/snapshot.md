@@ -42,3 +42,9 @@ function f(a,b){if(a)return;if(b)return 1}
 ```
 function f(f,n){if(!f&&n)return 1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){if(a)return;if(b)return 1}
+```

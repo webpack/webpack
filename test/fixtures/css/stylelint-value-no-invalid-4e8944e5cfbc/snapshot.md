@@ -34,3 +34,9 @@ a {
 ```
 a{content:attr(data-foo type(<string>))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: attr(data-foo type(<string>)); }
+```

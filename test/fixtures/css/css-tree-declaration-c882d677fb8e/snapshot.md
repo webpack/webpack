@@ -28,3 +28,9 @@ a {
 ```
 a{property:!important\9}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{property:!important\9}
+```

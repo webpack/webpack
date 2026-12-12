@@ -18,3 +18,12 @@ Root[0,22]
 x
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+```
+~~~lang a&#10;b
+x
+~~~
+
+```

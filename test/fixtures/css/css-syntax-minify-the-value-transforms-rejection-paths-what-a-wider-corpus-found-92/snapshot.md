@@ -37,3 +37,9 @@ Stylesheet[0,46]
 ```
 @media (aspect-ratio:1.42857143/1){a{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (aspect-ratio:1.4285714286/1){a{top:0}}
+```

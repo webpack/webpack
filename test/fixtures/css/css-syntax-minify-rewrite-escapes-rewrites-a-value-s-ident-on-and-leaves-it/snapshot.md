@@ -40,3 +40,9 @@ Stylesheet[0,20]
 ```
 .a{grid-area:foot}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{grid-area:\66oot}
+```

@@ -30,3 +30,9 @@ a {
 ```
 a{x:mod(10px,-2px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:mod(10px,-2px)}
+```

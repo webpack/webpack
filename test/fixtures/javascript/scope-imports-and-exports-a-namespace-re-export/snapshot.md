@@ -24,3 +24,9 @@ export * as p from "q";
 ```
 export*as p from"q";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * as p from 'q';
+```

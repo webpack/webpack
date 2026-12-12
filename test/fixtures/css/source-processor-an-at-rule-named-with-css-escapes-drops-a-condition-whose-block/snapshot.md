@@ -40,3 +40,9 @@ Stylesheet[0,39]
 ```
 .a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red}@\73 upports (color:red){}
+```

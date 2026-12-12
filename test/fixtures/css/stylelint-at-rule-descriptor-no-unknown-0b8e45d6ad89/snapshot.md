@@ -29,3 +29,9 @@ Stylesheet[0,27]
 ```
 @property --foo{bar:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { bar: 0; }
+```

@@ -38,3 +38,15 @@ try {
 ```
 try{1;if(condition){body}}catch(err){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+1;if (condition) {
+    body
+  }
+}
+catch (err) {}
+
+```

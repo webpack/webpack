@@ -29,3 +29,11 @@ Stylesheet[0,52]
 ```
 @-webkit-keyframes foo{}@-webkit-keyframes bar{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes foo {}
+
+@-webkit-keyframes bar {}
+```

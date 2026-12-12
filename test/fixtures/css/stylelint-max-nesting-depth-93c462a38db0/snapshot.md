@@ -45,3 +45,9 @@ a {
 ```
 a{&:--custom-pseudo,&:visited{b{top:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:--custom-pseudo, &:visited { b { top: 0; } } }
+```

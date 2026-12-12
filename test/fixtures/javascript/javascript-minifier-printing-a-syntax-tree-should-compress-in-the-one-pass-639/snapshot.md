@@ -52,3 +52,9 @@ function m(){function g(){}f();g(1,h(),...a);k()}
 ```
 function m(){f(),[h(),...a],k()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(){function g(){}f();g(1,h(),...a);k()}
+```

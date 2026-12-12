@@ -43,3 +43,9 @@ a:totally-made-up{top:0}b:totally-made-up{top:0}
 ```
 a:totally-made-up{top:0}b:totally-made-up{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:totally-made-up{top:0}b:totally-made-up{top:0}
+```

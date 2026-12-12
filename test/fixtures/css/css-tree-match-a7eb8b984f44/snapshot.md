@@ -28,3 +28,9 @@ a {
 ```
 a{p:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:tan(45deg)}
+```

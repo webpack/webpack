@@ -36,3 +36,9 @@ h1:after , h2:after {
 ```
 h1:after,h2:after{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+  h1:after   ,  h2:after   {color:red}
+```

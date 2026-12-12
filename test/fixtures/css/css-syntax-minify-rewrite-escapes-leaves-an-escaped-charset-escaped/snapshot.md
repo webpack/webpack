@@ -36,3 +36,9 @@ Stylesheet[0,24]
 ```
 @char\73 et "x";a{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@char\73 et "x";a{top:0}
+```

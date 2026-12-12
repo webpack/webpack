@@ -39,3 +39,9 @@ do {
 ```
 while(a){let b=a}do{let c}while(c);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (a) { let b = a; } do { let c; } while (c);
+```

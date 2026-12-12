@@ -39,3 +39,10 @@ async function f() {
 ```
 async function f(){a?b?x=await y:c=>d:e}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { a ? b ? (x = await y) : c => d : e }
+
+```

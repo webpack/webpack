@@ -46,3 +46,9 @@ button {
 ```
 button{--state:normal;background-color:if(style(--state: hover): gray;else: white;)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+button { --state: normal; background-color: if(style(--state: hover): gray; else: white;); }
+```

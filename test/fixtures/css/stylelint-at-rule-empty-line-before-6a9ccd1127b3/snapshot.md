@@ -26,3 +26,12 @@ a {}@--my-at-rule {}
 ```
 @--my-at-rule{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+			a {}
+			@--my-at-rule {}
+		
+```

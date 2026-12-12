@@ -44,3 +44,18 @@ export class F {
 ```
 export class F{reformatThis(){return 1}dontTouchThis(){return 2}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export class F {
+  reformatThis() {
+    return 1;
+  }
+
+  dontTouchThis(){
+    return 2    ;
+  }
+}
+
+```

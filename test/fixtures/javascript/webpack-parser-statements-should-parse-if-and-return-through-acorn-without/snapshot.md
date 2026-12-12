@@ -45,3 +45,9 @@ function f(){if(a)return 1;return 2}if(b)c();
 ```
 Program[0,55](body=[FunctionDeclaration[0,43](id=Identifier[9,10](name="f") expression=false generator=false async=false params=[] body=BlockStatement[13,43](body=[IfStatement[15,31](test=Identifier[19,20](name="a") consequent=ReturnStatement[22,31](argument=Literal[29,30](value=1 raw="1")) alternate=null),ReturnStatement[32,41](argument=Literal[39,40](value=2 raw="2"))])),IfStatement[44,55](test=Identifier[48,49](name="b") consequent=ExpressionStatement[51,55](expression=CallExpression[51,54](callee=Identifier[51,52](name="c") arguments=[] optional=false)) alternate=null)] sourceType="script")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { if (a) return 1; return 2; } if (b) c();
+```

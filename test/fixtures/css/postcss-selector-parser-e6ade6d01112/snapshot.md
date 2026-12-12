@@ -30,3 +30,9 @@ button::"after" {
 ```
 button::"after"{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+button::"after"{color:red}
+```

@@ -35,3 +35,9 @@ a{font-family:system-ui,sans-serif}
 ```
 a{font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:system-ui,sans-serif}
+```

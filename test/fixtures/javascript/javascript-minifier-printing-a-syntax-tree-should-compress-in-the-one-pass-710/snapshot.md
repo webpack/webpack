@@ -52,3 +52,9 @@ Program[0,56] sourceType="module"
 ```
 console.log(1),console.log(1,1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+!function(){let r=(console.log(1),1);console.log(r,r)}()
+```

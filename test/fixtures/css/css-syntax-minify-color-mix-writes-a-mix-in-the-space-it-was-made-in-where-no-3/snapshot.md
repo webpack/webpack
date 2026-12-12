@@ -46,3 +46,9 @@ a {
 ```
 a{color:lab(70 20 -5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in lab, lab(80% 90 -70), lab(60% -50 60))}
+```

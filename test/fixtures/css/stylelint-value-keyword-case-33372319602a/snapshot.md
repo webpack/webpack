@@ -35,3 +35,9 @@ a {
 ```
 a{font:italic 2em fOnT-FaMiLy,sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: italic 2em fOnT-FaMiLy, sans-serif; }
+```

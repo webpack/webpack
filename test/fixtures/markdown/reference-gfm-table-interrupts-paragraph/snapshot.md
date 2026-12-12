@@ -23,3 +23,12 @@ intro
 | a | b |
 | - | - |
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+intro
+| a | b |
+| - | - |
+
+```

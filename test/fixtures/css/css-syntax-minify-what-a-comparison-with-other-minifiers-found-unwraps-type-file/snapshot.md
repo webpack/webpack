@@ -37,3 +37,9 @@ Stylesheet[0,57]
 ```
 [type=file]::file-selector-button:is([aria-current]){x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type=file]::file-selector-button:is([aria-current]){x:1}
+```

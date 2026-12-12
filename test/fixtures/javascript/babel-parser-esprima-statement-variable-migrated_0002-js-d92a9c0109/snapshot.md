@@ -25,3 +25,10 @@ var x = 42;
 ```
 var x=42;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 42
+
+```

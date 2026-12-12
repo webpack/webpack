@@ -45,3 +45,9 @@ define(()=>{var w=42;return w+l});
 ```
 define(()=>42+l);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+define(() => { var w = 42; return w + l })
+```

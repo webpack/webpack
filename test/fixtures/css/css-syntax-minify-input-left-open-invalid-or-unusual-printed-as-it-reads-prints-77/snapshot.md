@@ -21,3 +21,9 @@ warning[38,39]:unexpected-right-curly-bracket warning[77,78]:unexpected-right-cu
 ```
 op:auto;left:auto}op:auto;right:0;bottom:0;left:auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+op:auto;right:0em;bottom:0em;left:auto}op:auto;right:0em;bottom:0em;left:auto}
+```

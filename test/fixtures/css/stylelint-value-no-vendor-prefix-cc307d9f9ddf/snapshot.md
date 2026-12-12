@@ -28,3 +28,9 @@ a {
 ```
 a{display:-webkit-box}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: -webkit-box /*-webkit-flex*/; }
+```

@@ -33,3 +33,9 @@ warning[0,17]:unknown-doctype warning[27,27]:expected-closing-tag-but-got-eof
 ```
 <!doctype potato><p><table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE potato><p><table>
+```

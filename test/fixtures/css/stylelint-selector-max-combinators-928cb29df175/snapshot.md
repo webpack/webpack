@@ -29,3 +29,9 @@ foo {
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo { @media print { bar {} } }
+```

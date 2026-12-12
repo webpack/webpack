@@ -38,3 +38,9 @@ a {
 ```
 a{border-radius:1px 1px/var(--foo)var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-radius: 1px 1px / var(--foo) var(--foo); }
+```

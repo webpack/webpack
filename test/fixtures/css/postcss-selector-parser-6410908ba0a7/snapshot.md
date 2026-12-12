@@ -31,3 +31,9 @@ a:link.external {
 ```
 a:link.external{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:link.external{color:red}
+```

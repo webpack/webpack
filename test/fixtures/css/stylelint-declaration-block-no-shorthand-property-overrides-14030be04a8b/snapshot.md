@@ -33,3 +33,9 @@ Stylesheet[0,75]
 ```
 @media (color){background-repeat:no-repeat;background:url(lion.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (color) { background-repeat: no-repeat; background: url(lion.png); }
+```

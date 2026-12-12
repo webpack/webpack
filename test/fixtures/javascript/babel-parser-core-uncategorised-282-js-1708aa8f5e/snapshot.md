@@ -44,3 +44,9 @@ try {
 ```
 try{doThat()}catch(e){say(e)}finally{cleanup(stuff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { doThat(); } catch (e) { say(e) } finally { cleanup(stuff) }
+```

@@ -36,3 +36,20 @@ const objectWithComment2 = { foo: bar };
 ```
 const objectWithComment={foo:bar};const objectWithComment2={foo:bar};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const objectWithComment = /** @type MyType */ (
+  /* comment */
+  {
+    foo: bar
+  }
+);
+
+const objectWithComment2 = /** @type MyType */ (  /* comment */  {
+    foo: bar
+  }
+);
+
+```

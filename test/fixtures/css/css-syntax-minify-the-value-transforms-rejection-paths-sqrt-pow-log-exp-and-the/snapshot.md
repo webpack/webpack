@@ -28,3 +28,9 @@ a {
 ```
 a{x:90deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:asin(1)}
+```

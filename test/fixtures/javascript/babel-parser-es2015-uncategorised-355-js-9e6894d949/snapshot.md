@@ -30,3 +30,10 @@ function x({ set = null }) {}
 ```
 function x({set=null}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function x({ set = null }) {}
+
+```

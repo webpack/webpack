@@ -135,3 +135,33 @@ var log=[];function next(){return log.push("next"),log.length}function single(){
 ```
 var log=[];function next(){return log.push("next"),log.length}function single(){next()===1&&log.push("one");log.push("single")}function jumped(){next()===7?log.push("seven"):log.push("default")}single(),jumped(),console.log(log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function next() {
+	log.push("next");
+	return log.length;
+}
+function single() {
+	A: switch (next()) {
+		case 1:
+			log.push("one");
+	}
+	log.push("single");
+}
+function jumped() {
+	C: switch (next()) {
+		case 7:
+			log.push("seven");
+			break C;
+		default:
+			log.push("default");
+	}
+}
+single();
+jumped();
+console.log(log.join());
+
+```

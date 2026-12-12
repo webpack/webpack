@@ -45,3 +45,9 @@ Program[0,26] sourceType="module"
 ```
 g(),x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+1,!!(function(){g()}()==x)
+```

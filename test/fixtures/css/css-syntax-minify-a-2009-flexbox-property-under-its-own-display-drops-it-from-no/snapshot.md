@@ -37,3 +37,9 @@ Stylesheet[0,50]
 ```
 .a{justify-content:center}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{-webkit-box-pack:center;justify-content:center}
+```

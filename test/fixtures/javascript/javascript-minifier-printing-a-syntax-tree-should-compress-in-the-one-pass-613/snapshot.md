@@ -72,3 +72,9 @@ if(c)if(1?a||b:0)d();if(c)if(1?a:0)d();if(c)if(0||(a||b))d();if(c)if(0||a)d();
 ```
 if(c)if(a||b)d();if(c&&a)d();if(c)if(a||b)d();if(c&&a)d();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(c)if(1?a||b:0)d();if(c)if(1?a:0)d();if(c)if(0||(a||b))d();if(c)if(0||a)d()
+```

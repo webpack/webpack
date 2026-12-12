@@ -37,3 +37,9 @@ Stylesheet[0,40]
 ```
 @supports selector(ns | a){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(ns | a){a{color:red}}
+```

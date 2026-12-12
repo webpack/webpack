@@ -64,3 +64,9 @@ function k(t){let e=t;try{throw 2}catch(t){return e}}result=k(1);
 ```
 function k(e){let a=e;try{throw 2}catch(e){return a}}result=k(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function k(e) { let a = e; try { throw 2 } catch (e) { return a } } result = k(1);
+```

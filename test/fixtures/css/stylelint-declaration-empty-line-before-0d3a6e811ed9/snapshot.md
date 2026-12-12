@@ -28,3 +28,10 @@ a {
 ```
 a{bottom:5px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {/* I am a comment */ 
+ bottom: 5px;}
+```

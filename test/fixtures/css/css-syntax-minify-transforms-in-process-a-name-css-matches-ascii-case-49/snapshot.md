@@ -30,3 +30,9 @@ a {
 ```
 a{float:left;position:absolute}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{position:ABSOLUTE;float:LEFT}
+```

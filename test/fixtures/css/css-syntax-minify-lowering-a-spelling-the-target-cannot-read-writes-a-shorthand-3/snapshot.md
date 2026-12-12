@@ -35,3 +35,9 @@ a{inset:.2em.4em}
 ```
 a{top:.2em;right:.4em;bottom:.2em;left:.4em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{inset:.2em .4em}
+```

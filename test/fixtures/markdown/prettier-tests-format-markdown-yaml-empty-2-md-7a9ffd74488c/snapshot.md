@@ -41,3 +41,13 @@ Content
 
 Content
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+---
+
+Content
+
+```

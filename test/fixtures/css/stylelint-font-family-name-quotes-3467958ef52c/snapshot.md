@@ -36,3 +36,9 @@ a {
 ```
 a{font-family:Red/Black,Arial,sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Red/Black, Arial, sans-serif; }
+```

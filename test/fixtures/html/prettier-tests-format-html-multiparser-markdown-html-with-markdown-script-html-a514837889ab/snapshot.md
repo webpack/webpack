@@ -50,3 +50,21 @@ Document[0,171]
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script type="text/markdown">
+        # hello
+        + **foo**
+        + __bar__
+    </script>
+</head>
+<body></body>
+</html>
+
+
+```

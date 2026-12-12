@@ -51,3 +51,9 @@ Program[0,51] sourceType="module"
 ```
 !function(NaN){eval(""),console.log(0/0,NaN)}(5);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(NaN){eval("");console.log(1*"a",NaN)})(5)
+```

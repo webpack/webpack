@@ -49,3 +49,21 @@ Document[0,252]
         test
     </g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style>
+        .used { p: 1 }
+        .unused { p: 2 }
+    </style>
+    <script>
+        /* script element prevents removing unused styles */
+    </script>
+    <g class="used">
+        test
+    </g>
+</svg>
+
+```

@@ -43,3 +43,18 @@ runtimeAgent.getProperties(
 ```
 runtimeAgent.getProperties(objectId,false,false,false,(error,properties,internalProperties)=>1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+runtimeAgent.getProperties(
+  objectId,
+  false, // ownProperties
+  false, // accessorPropertiesOnly
+  false, // generatePreview
+  (error, properties, internalProperties) => {
+    return 1
+  },
+);
+
+```

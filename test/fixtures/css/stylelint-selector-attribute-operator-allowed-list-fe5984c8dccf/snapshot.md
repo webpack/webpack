@@ -41,3 +41,14 @@ Stylesheet[74,278]
 ```
 a[class*="foo"], a[id*="foo"], a[data-foo*="foo"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-attribute-operator-allowed-list */
+a[class*="foo"], /* stylelint-disable-next-line selector-attribute-operator-allowed-list */
+a[id*="foo"],
+/* stylelint-disable-next-line selector-attribute-operator-allowed-list */
+a[data-foo*="foo"]
+{ }
+```

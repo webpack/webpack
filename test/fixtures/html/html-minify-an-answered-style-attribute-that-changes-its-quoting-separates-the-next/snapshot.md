@@ -40,3 +40,9 @@ warning[22,23]:unexpected-solidus-in-tag warning[0,34]:expected-doctype-but-got-
 ```
 <p style=color:red data-x=MARK>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="color: red"/data-x=MARK>x
+```

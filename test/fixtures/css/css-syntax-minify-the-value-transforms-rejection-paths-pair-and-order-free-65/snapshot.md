@@ -36,3 +36,9 @@ a {
 ```
 a{column-rule:groove#639;color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-rule-width:medium;color:red;column-rule-style:groove;column-rule-color:rebeccapurple}
+```

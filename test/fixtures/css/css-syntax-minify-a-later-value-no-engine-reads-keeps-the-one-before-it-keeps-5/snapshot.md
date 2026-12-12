@@ -48,3 +48,9 @@ a{background-image:linear-gradient(red,blue);background-image:linear-gradient(bo
 ```
 a{background-image:linear-gradient(red,blue);background-image:linear-gradient(bogus,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-image:linear-gradient(red,blue);background-image:linear-gradient(bogus,blue)}
+```

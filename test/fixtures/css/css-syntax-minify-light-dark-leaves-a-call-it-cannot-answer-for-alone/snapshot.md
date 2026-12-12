@@ -41,3 +41,9 @@ a{color:light-dark(oklch(.7 .1 20),red)}
 ```
 a{color:light-dark(oklch(.7 .1 20),red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:light-dark(oklch(.7 .1 20),red)}
+```

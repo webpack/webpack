@@ -33,3 +33,9 @@ a {
 ```
 a{height:5px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc(10px / 2); }
+```

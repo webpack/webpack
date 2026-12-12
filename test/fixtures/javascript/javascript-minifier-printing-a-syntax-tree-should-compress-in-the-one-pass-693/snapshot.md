@@ -49,3 +49,9 @@ Array.prototype[Symbol.isConcatSpreadable]=!1;x=[1].concat([2]);
 ```
 Array.prototype[Symbol.isConcatSpreadable]=!1,x=[1].concat([2]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype[Symbol.isConcatSpreadable]=!1;x=[1].concat([2])
+```

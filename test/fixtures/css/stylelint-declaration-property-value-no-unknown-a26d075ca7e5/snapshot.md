@@ -28,3 +28,9 @@ a {
 ```
 a{anchor-name:foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { anchor-name: foo; }
+```

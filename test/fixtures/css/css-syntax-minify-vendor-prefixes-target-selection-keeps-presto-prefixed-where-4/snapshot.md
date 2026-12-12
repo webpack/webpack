@@ -39,3 +39,9 @@ a{-o-object-fit:cover;object-fit:cover}
 ```
 a{object-fit:cover}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{object-fit:cover}
+```

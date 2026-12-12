@@ -40,3 +40,22 @@ extra space(s)
 <                                           
 </span></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- 
+#7241, 
+reproduction:
+two different element,
+linebreak
+`<`
+extra space(s)
+-->
+<div><span>
+
+
+
+<                                           
+
+```

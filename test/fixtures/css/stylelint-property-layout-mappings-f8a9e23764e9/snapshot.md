@@ -28,3 +28,9 @@ a {
 ```
 a{will-change:auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { will-change: auto; }
+```

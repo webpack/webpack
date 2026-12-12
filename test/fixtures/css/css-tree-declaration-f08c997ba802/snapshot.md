@@ -27,3 +27,9 @@ a {
 ```
 a{--var:value!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--var:value!important}
+```

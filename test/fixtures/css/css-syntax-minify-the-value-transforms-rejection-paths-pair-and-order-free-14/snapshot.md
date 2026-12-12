@@ -30,3 +30,9 @@ a {
 ```
 a{justify-content:baseline;align-content:baseline}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{justify-content:baseline;align-content:baseline}
+```

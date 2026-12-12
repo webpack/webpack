@@ -22,3 +22,12 @@ Root[0,10]
 >
 > b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+> a
+>
+> b
+
+```

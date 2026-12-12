@@ -28,3 +28,10 @@ x = a`b`;
 ```
 x=a`b`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = a
+`b`
+```

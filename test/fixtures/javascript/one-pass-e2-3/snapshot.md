@@ -84,3 +84,19 @@ function pick(flag){if(flag)var seen=false;return seen?"bad":"ok"}function count
 ```
 function pick(flag){return`ok`}function count(flag){return flag?`set`:`unset`}console.log(pick(!0),pick(!1),count(!1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function pick(flag) {
+	if (flag) var seen = false;
+	return seen ? "bad" : "ok";
+}
+function count(flag) {
+	if (flag) var seen = false;
+	seen = flag;
+	return seen ? "set" : "unset";
+}
+console.log(pick(true), pick(false), count(false));
+
+```

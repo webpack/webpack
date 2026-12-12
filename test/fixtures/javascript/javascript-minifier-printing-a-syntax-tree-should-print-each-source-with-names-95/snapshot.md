@@ -66,3 +66,9 @@ export default(function(){}).call(this);
 ```
 export default(function(){}).call(this);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (function () {}).call(this);
+```

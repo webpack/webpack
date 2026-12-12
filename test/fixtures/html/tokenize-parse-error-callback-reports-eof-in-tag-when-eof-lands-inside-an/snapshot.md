@@ -18,3 +18,9 @@ Document[0,14]
 ```
 warning[14,15]:missing-semicolon-after-character-reference error[14,14]:eof-in-tag warning[14,14]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href="x&amp
+```

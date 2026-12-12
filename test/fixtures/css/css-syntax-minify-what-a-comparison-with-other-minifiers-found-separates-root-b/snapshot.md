@@ -32,3 +32,9 @@ Stylesheet[0,28]
 ```
 :root{--b:var(--w) var(--s)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root{--b:var(--w) var(--s)}
+```

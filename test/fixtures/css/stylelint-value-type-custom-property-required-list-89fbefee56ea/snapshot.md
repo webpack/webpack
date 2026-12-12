@@ -43,3 +43,10 @@ Stylesheet[0,100]
 ```
 @property --foo{syntax:"<color>";inherits:false;initial-value:red}a{color:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: "<color>"; inherits: false; initial-value: red; }
+a { color: var(--foo); }
+```

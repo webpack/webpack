@@ -88,3 +88,23 @@ Array.prototype.__proto__={get answer(){return console.log("prototype getter"),1
 ```
 Array.prototype.__proto__={get answer(){return console.log("prototype getter"),1}};function key(){console.log("key");return"answer"}[1,2][key()];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype.__proto__ = {
+	get answer() {
+		console.log("prototype getter");
+		return 1;
+	}
+};
+/**
+ * @returns {string} the inherited key
+ */
+function key() {
+	console.log("key");
+	return "answer";
+}
+[1, 2][key()];
+
+```

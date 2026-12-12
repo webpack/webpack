@@ -57,3 +57,13 @@ Program[0,78] sourceType="module"
 ```
 console.log(1,2,(1/0).x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	var a = [1, 2, 3];
+	console.log(a[0], a[1], (1e400).x);
+})();
+
+```

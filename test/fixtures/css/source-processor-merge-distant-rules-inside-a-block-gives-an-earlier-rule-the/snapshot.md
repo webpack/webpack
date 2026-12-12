@@ -61,3 +61,9 @@ Stylesheet[0,106]
 ```
 @media screen{.aaaaaaaa,.cccccccc{color:red;background:blue}.bbbbbbbb{margin:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{.aaaaaaaa{color:red;background:blue}.bbbbbbbb{margin:0}.cccccccc{color:red;background:blue}}
+```

@@ -39,3 +39,9 @@ a{--x\2e y:1}
 ```
 a{--x\.y:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x\2e y:1}
+```

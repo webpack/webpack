@@ -41,3 +41,9 @@ Stylesheet[0,41]
 ```
 @supports(display:grid) or (x){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((display:grid) or (x)){a{b:c}}
+```

@@ -28,3 +28,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[54,54]:expected-closing-
 ```
 <math><annotation-xml><svg></svg></annotation-xml><mi></mi></math>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<math><annotation-xml><svg></svg></annotation-xml><mi>
+```

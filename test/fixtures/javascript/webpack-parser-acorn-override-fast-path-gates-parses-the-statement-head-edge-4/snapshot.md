@@ -42,3 +42,9 @@ outer:for(;;){for(;;){continue outer}break outer}
 ```
 Program[0,61](body=[LabeledStatement[0,61](body=ForStatement[7,61](init=null test=null update=null body=BlockStatement[16,61](body=[ForStatement[18,46](init=null test=null update=null body=BlockStatement[27,46](body=[ContinueStatement[29,44](label=Identifier[38,43](name="outer"))])),BreakStatement[47,59](label=Identifier[53,58](name="outer"))])) label=Identifier[0,5](name="outer"))] sourceType="script")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+outer: for (;;) { for (;;) { continue outer; } break outer; }
+```

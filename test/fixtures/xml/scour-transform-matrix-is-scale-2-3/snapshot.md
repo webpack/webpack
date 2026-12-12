@@ -34,3 +34,12 @@ Document[0,164]
 ```
 <svg viewBox="0 0 18 27" xmlns="http://www.w3.org/2000/svg"><path d="M9 9 0 0" stroke="rgba(255,0,0,0.5)" transform="scale(2 3)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 18 27">
+ <line stroke="rgba(255,0,0,0.5)" y1="9" x1="9" transform="matrix(2 0 0 3 0 0)"/>
+</svg>
+
+```

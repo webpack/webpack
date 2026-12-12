@@ -32,3 +32,9 @@ a {
 ```
 a{flex:0 9e9 auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { flex: 0 9e9 auto; }
+```

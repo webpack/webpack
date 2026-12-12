@@ -33,3 +33,9 @@ p {
 ```
 p{width:var(--foo);width:var(--bar)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: var(--foo); width: var(--bar); }
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{p:2.5}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:CALC(1 + 1.5)}
+```

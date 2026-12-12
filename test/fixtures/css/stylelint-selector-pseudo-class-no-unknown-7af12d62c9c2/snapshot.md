@@ -22,3 +22,9 @@ Stylesheet[0,45]
 ```
 ::-webkit-scrollbar-thumb:window-inactive {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::-webkit-scrollbar-thumb:window-inactive { }
+```

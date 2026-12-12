@@ -41,3 +41,9 @@ Stylesheet[0,56]
 ```
 .a{background:url(data:image/png;base64,iVBORw0KGgo=)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url("data:image/png;base64,iVBORw0KGgo=")}
+```

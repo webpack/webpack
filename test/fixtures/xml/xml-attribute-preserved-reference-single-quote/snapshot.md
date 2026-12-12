@@ -24,3 +24,10 @@ Document[0,53]
 ```
 <!DOCTYPE r [<!ENTITY e "x&#9;y">]><r a='&e;&apos;'/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE r [<!ENTITY e "x&#9;y">]><r a='&e;&#39;'/>
+
+```

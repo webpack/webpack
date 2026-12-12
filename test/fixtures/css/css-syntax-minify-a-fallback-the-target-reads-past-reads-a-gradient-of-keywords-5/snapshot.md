@@ -39,3 +39,9 @@ a{content:"a";content:var(--c,"\)")}
 ```
 a{content:var(--c,"\)")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"a";content:var(--c,"\)")}
+```

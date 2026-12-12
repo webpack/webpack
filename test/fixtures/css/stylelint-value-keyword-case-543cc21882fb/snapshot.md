@@ -32,3 +32,9 @@ input[type=block] {
 ```
 input[type=block]{display:block}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input[type=block] { display: BLOCK; }
+```

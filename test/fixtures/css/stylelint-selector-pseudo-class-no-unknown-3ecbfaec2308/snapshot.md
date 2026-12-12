@@ -19,3 +19,9 @@ Stylesheet[0,14]
 ```
 :--heading {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:--heading { }
+```

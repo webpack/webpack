@@ -32,3 +32,9 @@ warning[0,29]:expected-doctype-but-got-start-tag warning[29,29]:expected-named-c
 ```
 <iframe loading=ZzCustomZz></iframe>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<iframe loading="ZzCustomZz">
+```

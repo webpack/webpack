@@ -30,3 +30,13 @@ Program[0,19] sourceType="module"
 ```
 {using x;of}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  using x
+  of
+}
+
+```

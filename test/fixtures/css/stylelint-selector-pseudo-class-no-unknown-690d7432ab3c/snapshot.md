@@ -26,3 +26,9 @@ Stylesheet[0,24]
   &:horizontal {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { &:horizontal {} }
+```

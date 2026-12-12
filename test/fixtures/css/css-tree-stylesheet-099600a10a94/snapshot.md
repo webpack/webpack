@@ -9,3 +9,9 @@ whitespace[0,2] end=2
 ```
 Stylesheet[0,2]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+  
+```

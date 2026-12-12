@@ -91,3 +91,27 @@ function f(a,b,c){return 1+-(a*b()*c)}console.log(f({valueOf(){console.log("a");
 ```
 function f(a,b,c){return 1+-(a*b()*c)}console.log(f({valueOf:()=>(console.log("a"),2)},function(){return console.log("b"),3},4));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b, c) {
+	return 1 + -(a * b() * c);
+}
+console.log(
+	f(
+		{
+			valueOf() {
+				console.log("a");
+				return 2;
+			}
+		},
+		function () {
+			console.log("b");
+			return 3;
+		},
+		4
+	)
+);
+
+```

@@ -56,3 +56,18 @@ Document[0,174]
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+<body>
+	<table>
+		<caption><template>in-caption</template></caption>
+		<tr><td><template><p>in-cell</p></template></td></tr>
+	</table>
+</body>
+</html>
+
+```

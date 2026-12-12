@@ -52,3 +52,9 @@ Stylesheet[0,93]
 ```
 @import "a.css";@media screen{a{color:red!important;width:1px}}c{d:f(1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "a.css"; @media screen { a { color: red !important; width: 1px } b {} } c { d: f(1) }
+```

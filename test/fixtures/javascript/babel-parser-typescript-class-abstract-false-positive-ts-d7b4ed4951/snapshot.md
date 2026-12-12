@@ -17,3 +17,11 @@ Program[0,88] sourceType="module"
 ```
 export default abstract;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// Exports an identifier, doesn't try parsing `abstract class`
+export default abstract;
+
+```

@@ -53,3 +53,9 @@ function m(){function g(){return greeting}f();var greeting="hello";g(greeting)}
 ```
 function m(){f()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(){function g(){return greeting}f();var greeting="hello";g(greeting)}
+```

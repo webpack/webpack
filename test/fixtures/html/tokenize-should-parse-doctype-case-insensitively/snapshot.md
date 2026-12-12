@@ -25,3 +25,9 @@ warning[15,30]:unexpected-doctype
 ```
 <!doctype html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><!DoCtYpE html>
+```

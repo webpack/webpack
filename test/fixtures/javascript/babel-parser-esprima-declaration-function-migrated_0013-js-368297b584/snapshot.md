@@ -25,3 +25,10 @@ function universe(__proto__) {}
 ```
 function universe(__proto__){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function universe(__proto__) { }
+
+```

@@ -30,3 +30,10 @@ const { async = true } = foo;
 ```
 const{async=true}=foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const { async = true } = foo;
+
+```

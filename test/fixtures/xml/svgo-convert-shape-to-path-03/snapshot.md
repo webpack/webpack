@@ -64,3 +64,20 @@ Document[0,484]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><polyline points="10,10 20"/><path d="M10 80l10-30 30-30 30-10"/><polyline points="20 10 50 40 30.5 -1e-1 20 10"/><path d="M10 10l10 10h-10" stroke="#000"/><polygon points="10,10 20"/><path d="M10 80l10-30 30-30 30-10"/><path d="M20 10l30 30-20-20"/><path d="M10 10l10 10h-10z" stroke="#000"/><path d="M10 10L20 20H10"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <polyline points="10,10 20"/>
+    <polyline points="10,80 20,50 50,20 80,10"/>
+    <polyline points="20 ,10  50    40 30.5-1e-1 , 20 10"/>
+    <polyline stroke="#000" points="10,10 20,20 10,20"/>
+    <polygon points="10,10 20"/>
+    <polygon points="10,80 20,50 50,20 80,10"/>
+    <polygon points="20 10  50 40 30,20"/>
+    <polygon stroke="#000" points="10,10 20,20 10,20"/>
+    <polygon stroke="none" points="10,10 20,20 10,20"/>
+</svg>
+
+```

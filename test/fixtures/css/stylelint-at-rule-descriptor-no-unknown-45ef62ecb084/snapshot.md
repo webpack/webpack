@@ -35,3 +35,9 @@ Stylesheet[0,74]
 ```
 @counter-style foo{system:cyclic;symbols:url(bar.svg);suffix:" "}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@counter-style foo { system: cyclic; symbols: url(bar.svg); suffix: " "; }
+```

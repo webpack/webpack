@@ -41,3 +41,9 @@ function f(b,c){return[""+({}+"x")]}
 ```
 function f(b,c){return[""+({}+"x")]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[""+({}+"x")]}
+```

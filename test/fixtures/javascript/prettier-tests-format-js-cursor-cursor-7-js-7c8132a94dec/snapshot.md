@@ -30,3 +30,13 @@ const z = 9;
 ```
 const y=5;const z=9;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const y = 5
+
+
+const z = 9
+
+```

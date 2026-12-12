@@ -26,3 +26,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[64,64]:expected-named-cl
 ```
 <style>@supports()or ((((()))))or (()){@font-feature-values"",a{</style>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>@supports()or ((((()))))or (()){@font-feature-values"",a{
+```

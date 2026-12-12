@@ -41,3 +41,9 @@ a {
 ```
 a{b{&::selection{color:#64ffda}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { &::selection { color: #64FFDA; }}}
+```

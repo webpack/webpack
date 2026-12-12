@@ -78,3 +78,12 @@ length 19986, sha256 14c7326d7ffc21b3
 …
  .n978,& .n979,& .n98,& .n980,& .n981,& .n982,& .n983,& .n984,& .n985,& .n986,& .n987,& .n988,& .n989,& .n99,& .n990,& .n991,& .n992,& .n993,& .n994,& .n995,& .n996,& .n997,& .n998,& .n999{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 43386, sha256 b04e5b4c3bc14cb5
+.root{color:red;& .n0{color:red}& .n1{color:red}& .n2{color:red}& .n3{color:red}& .n4{color:red}& .n5{color:red}& .n6{color:red}& .n7{color:red}& .n8{color:red}& .n9{color:red}& .n10{color:red}& .n11{
+…
+olor:red}& .n2331{color:red}& .n2332{color:red}& .n2333{color:red}& .n2334{color:red}& .n2335{color:red}& .n2336{color:red}& .n2337{color:red}& .n2338{color:red}& .n2339{color:red}& .n2340{color:red}}
+```

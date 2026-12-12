@@ -39,3 +39,9 @@ Stylesheet[0,69]
 ```
 .foo{background:-webkit-linear-gradient(to bottom,#fff,#000)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { background: -webkit-linear-gradient(to bottom, #fff, #000 ); }
+```

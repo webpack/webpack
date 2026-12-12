@@ -27,3 +27,9 @@ abcdef {
 ```
 abcdef{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+abcdef{color:red}
+```

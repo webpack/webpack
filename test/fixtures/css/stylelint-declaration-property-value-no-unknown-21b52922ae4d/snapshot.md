@@ -30,3 +30,9 @@ a {
 ```
 a{font-family:math math}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: math math; }
+```

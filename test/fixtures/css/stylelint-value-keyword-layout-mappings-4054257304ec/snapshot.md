@@ -28,3 +28,9 @@ a {
 ```
 a{clear:inline-end}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { clear: inline-end; }
+```

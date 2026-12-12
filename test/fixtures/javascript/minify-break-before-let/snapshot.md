@@ -34,3 +34,10 @@ a: {
 ```
 a:{break a;let x=effect()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:{break a;let x=effect()}
+
+```

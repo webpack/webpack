@@ -31,3 +31,9 @@ hello&lt;
 ```
 hello<
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+hello<
+```

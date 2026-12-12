@@ -32,3 +32,9 @@ warning[9,10]:unexpected-right-curly-bracket
 ```
 .f{&:is()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.f{&:is()}
+```

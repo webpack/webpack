@@ -65,3 +65,9 @@ console.log([1][0].toString(),[this][0]===this,[function(){return 2}()][0].toFix
 ```
 console.log("1",this===this,2..toFixed());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log([1][0].toString(), [this][0] === this, [function(){return 2}()][0].toFixed())
+```

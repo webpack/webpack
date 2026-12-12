@@ -40,3 +40,9 @@ p {
 ```
 p{margin:10dvh 10dvw;margin:10vw;padding:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { margin: 10dvh 10dvw 10dvh; margin: 10vw 10vw; padding: 0; }
+```

@@ -26,3 +26,10 @@ Program[0,11] sourceType="module"
 ```
 "a\u2028b\u2029c";"d";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'a b c'
+'d'
+```

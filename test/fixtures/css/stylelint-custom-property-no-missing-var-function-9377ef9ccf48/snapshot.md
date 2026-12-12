@@ -47,3 +47,9 @@ Stylesheet[0,96]
 ```
 @property --state{}button{background-color:if(style(--state: hover): gray;else: white;)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --state {} button { background-color: if(style(--state: hover): gray; else: white;); }
+```

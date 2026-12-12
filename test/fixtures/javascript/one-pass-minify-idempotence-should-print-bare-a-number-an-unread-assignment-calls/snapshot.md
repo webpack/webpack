@@ -62,3 +62,9 @@ function g(){var a;return(a=2)()}try{g()}catch(e){console.log(e instanceof TypeE
 ```
 function g(){return 2()}try{g()}catch(e){console.log(e instanceof TypeError)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(){var a;return(a=2)()}try{g()}catch(e){console.log(e instanceof TypeError)}
+```

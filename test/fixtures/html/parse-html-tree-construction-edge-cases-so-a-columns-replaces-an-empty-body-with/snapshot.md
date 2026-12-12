@@ -35,3 +35,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,24]:unexpected-start-t
 ```
 <frameset rows=1> <frameset cols=2><frame></frameset></frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><frameset rows="1"> <frameset cols="2"><frame></frameset></frameset>
+```

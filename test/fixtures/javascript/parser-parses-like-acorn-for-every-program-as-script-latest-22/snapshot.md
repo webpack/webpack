@@ -26,3 +26,10 @@ let [a] = b;
 ```
 let[a]=b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let
+[a] = b;
+```

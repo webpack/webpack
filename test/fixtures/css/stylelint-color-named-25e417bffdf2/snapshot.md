@@ -37,3 +37,9 @@ a {
 ```
 a{background:#302,#000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a { background: #302, rgb(\n0 ,\n 0 ,\r\n 0) }"
+```

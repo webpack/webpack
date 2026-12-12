@@ -32,3 +32,9 @@ a {
 ```
 a{animation-name:foo}@keyframes foo{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-name: foo; } @keyframes foo {}
+```

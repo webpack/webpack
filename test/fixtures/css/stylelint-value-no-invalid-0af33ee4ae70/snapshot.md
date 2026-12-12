@@ -34,3 +34,9 @@ a {
 ```
 a{color:if(media(all): red;)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: if(media(all): red;); }
+```

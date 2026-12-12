@@ -21,3 +21,13 @@ Document[0,109]
     test
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml-stylesheet href="style.css" type="text/css"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+    test
+</svg>
+
+```

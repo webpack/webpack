@@ -88,3 +88,9 @@ a=false.toString();b=NaN.toString();c=(1/0).toString();d=Number(void 0);e=String
 ```
 a="false",b="NaN",c="Infinity",d=NaN,e="\0",f="1,,",g="1";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a=false.toString();b=NaN.toString();c=(1/0).toString();d=Number(void 0);e=String.fromCharCode(void 0);f=[1,,,]+"";g=`${1n}`
+```

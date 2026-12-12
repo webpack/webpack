@@ -27,3 +27,9 @@ a {
 ```
 a{p:1cqmax}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1CQMAX}
+```

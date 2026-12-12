@@ -52,3 +52,18 @@ computedDescriptionLines =
 ```
 const computedDescriptionLines=showConfirm&&descriptionLinesConfirming||focused&&!loading&&descriptionLinesFocused||descriptionLines;computedDescriptionLines=focused&&!loading&&descriptionLinesFocused||descriptionLines;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const computedDescriptionLines = (showConfirm &&
+  descriptionLinesConfirming) ||
+  (focused && !loading && descriptionLinesFocused) ||
+  descriptionLines;
+
+computedDescriptionLines = (focused &&
+  !loading &&
+  descriptionLinesFocused) ||
+  descriptionLines;
+
+```

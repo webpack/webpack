@@ -36,3 +36,11 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[10,11]:invalid-first-cha
 <<<<>foo
 >><</boo>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<boo>hay
+<<<<>foo
+>>&lt;</boo>
+```

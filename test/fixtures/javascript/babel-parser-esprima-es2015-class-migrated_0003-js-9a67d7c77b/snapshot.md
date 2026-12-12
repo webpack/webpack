@@ -24,3 +24,10 @@ class A {}
 ```
 class A{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {;;}
+
+```

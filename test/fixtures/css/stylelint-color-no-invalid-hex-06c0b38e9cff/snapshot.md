@@ -28,3 +28,9 @@ a {
 ```
 a{background-image:url(x.svg#a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: url(x.svg#a); }
+```

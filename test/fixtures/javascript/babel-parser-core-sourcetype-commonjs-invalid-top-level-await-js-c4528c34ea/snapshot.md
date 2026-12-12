@@ -21,3 +21,10 @@ Program[0,25] sourceType="module"
 ```
 await Promise.resolve();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+await Promise.resolve();
+
+```

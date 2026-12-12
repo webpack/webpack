@@ -35,3 +35,9 @@ Stylesheet[0,41]
 ```
 @supports not(display:grid){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports not(display:grid){a{color:red}}
+```

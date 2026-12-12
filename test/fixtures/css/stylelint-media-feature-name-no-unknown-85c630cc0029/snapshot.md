@@ -24,3 +24,9 @@ Stylesheet[0,31]
 ```
 @media screen and (UNKNOWN) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen and (UNKNOWN) { }
+```

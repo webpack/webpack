@@ -38,3 +38,11 @@ warning[0,26]:expected-doctype-but-got-start-tag
 ```
 <meta charset=shift_jis><p title=ú{>ºÐ & © A
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<meta charset="shift_jis">
+<!-- a comment -->
+<p   title="ú{" >ºÐ &amp; &copy; &#x41;</p>
+```

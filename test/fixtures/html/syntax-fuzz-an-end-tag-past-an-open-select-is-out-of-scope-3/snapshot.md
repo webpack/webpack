@@ -34,3 +34,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[22,28]:unexpected-end-ta
 ```
 <div><select><option>aa</select></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><select><option>a</div>a
+```

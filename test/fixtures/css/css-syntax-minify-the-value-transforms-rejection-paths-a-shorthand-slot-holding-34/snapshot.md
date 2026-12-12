@@ -33,3 +33,9 @@ a {
 ```
 a{transition:.5s,opacity 1s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:all .5s,opacity 1s}
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{-my-property:value}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-my-property:value}
+```

@@ -42,3 +42,9 @@ a {
 ```
 a{transition:a 1s,b 2s,c 3s;transition:-webkit-a 1s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:a 1s,b 2s,c 3s;transition:-webkit-a 1s}
+```

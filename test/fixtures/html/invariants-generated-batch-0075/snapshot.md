@@ -42,3 +42,11 @@ Document[0,176]
 <!doctype html><head><meta charset=utf-8><title>g75</title></head><body><main id=m75><p data-i=75>A&B 7<ul><li>18<li>6</ul></main>
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<html><head><meta charset="utf-8"><title>g75</title></head><body><main id="m75"><p data-i="75">A&amp;B 7</p><ul><li>18</li><li>6</li></ul></main></body></html>
+
+```

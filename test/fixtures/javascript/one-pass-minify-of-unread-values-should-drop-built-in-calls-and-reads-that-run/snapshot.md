@@ -35,3 +35,9 @@ Object(), new Object, new Object({}), new Object(...[1]);
 ```
 Object(),new Object,new Object({}),new Object(...[1]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object(),new Object,new Object({}),new Object(...[1])
+```

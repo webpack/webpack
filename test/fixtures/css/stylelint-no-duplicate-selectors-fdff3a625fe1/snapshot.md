@@ -37,3 +37,9 @@ Stylesheet[0,37]
 ```
 .foo > .baz.bar {}.foo > .bar.baz {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo > .baz.bar {} .foo > .bar.baz {}
+```

@@ -29,3 +29,9 @@ try {} catch ({ message }) {}
 ```
 try{}catch({message}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {} catch ({message}) {}
+```

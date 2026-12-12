@@ -62,3 +62,16 @@ warning[38,41]:unexpected-start-tag-implies-table-voodoo warning[41,42]:unexpect
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+<body>
+	<table><b>before<tr><td>cell</td></tr>after</b>tail</table>
+	<table>one<b>two</b>three<tr><td>x</td></tr></table>
+</body>
+</html>
+
+```

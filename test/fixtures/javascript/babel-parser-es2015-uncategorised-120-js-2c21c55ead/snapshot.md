@@ -31,3 +31,9 @@ class A {
 ```
 class A{static set(v){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static set(v) {};}
+```

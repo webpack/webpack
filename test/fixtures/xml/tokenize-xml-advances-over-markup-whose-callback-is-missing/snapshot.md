@@ -38,3 +38,9 @@ error[76,76]:eof-in-tag
 ```
 <?g?><!DOCTYPE i><k l="m"/><q>r<t>u</t></q>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a<!--c-->b<![CDATA[d]]>e<!X>f<?g?>h<!DOCTYPE i>j<k l='m'/>n</k>o<q>r<s<t>u<p
+```

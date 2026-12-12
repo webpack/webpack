@@ -38,3 +38,20 @@ class C {
 ```
 class C{name(){}}({name(){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+class C {
+  name/*comment*/() {
+  }
+};
+
+
+({
+  name/*comment*/() {
+  }
+});
+
+```

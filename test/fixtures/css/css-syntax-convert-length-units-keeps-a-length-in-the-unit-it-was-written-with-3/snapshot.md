@@ -39,3 +39,9 @@ a{width:2in}
 ```
 a{width:192px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:192px}
+```

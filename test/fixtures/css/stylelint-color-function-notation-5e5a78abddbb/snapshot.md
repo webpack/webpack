@@ -44,3 +44,9 @@ a {
 ```
 a{color:rgba(var(--r,20),var(--g),var(--b),.6)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgba(var(--r, 20), var(--g), var(--b), 0.6); }
+```

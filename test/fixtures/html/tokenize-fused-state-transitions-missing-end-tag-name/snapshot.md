@@ -18,3 +18,9 @@ Document[0,3]
 ```
 warning[2,3]:missing-end-tag-name warning[3,3]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</>
+```

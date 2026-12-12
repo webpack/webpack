@@ -104,3 +104,28 @@ Document[0,830]
 ```
 <svg height="120" width="340" xmlns="http://www.w3.org/2000/svg"><linearGradient id="gradient_1"><stop offset="5%" stop-color="green"/><stop offset="95%" stop-color="gold"/></linearGradient><linearGradient id="gradient_2"><stop offset="5%" stop-color="red"/><stop offset="95%" stop-color="#000"/></linearGradient><linearGradient id="gradient_3"><stop offset="5%" stop-color="blue"/><stop offset="95%" stop-color="orange"/></linearGradient><path d="M10 10H110V110H10z" fill="url(#gradient_1)"/><path d="M120 10H220V110H120z" fill="url(#gradient_2)"/><path d="M230 10H330V110H230z" fill="url(#gradient_3)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg width="340" height="120" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <linearGradient id="gradient_1">
+            <stop offset="5%" stop-color="green"/>
+            <stop offset="95%" stop-color="gold"/>
+        </linearGradient>
+        <linearGradient id="gradient_2">
+            <stop offset="5%" stop-color="red"/>
+            <stop offset="95%" stop-color="black"/>
+        </linearGradient>
+        <linearGradient id="gradient_3">
+            <stop offset="5%" stop-color="blue"/>
+            <stop offset="95%" stop-color="orange"/>
+        </linearGradient>
+    </defs>
+    <rect fill="url(#gradient_1)" x="10" y="10" width="100" height="100"/>
+    <rect fill="url(#gradient_2)" x="120" y="10" width="100" height="100"/>
+    <rect fill="url(#gradient_3)" x="230" y="10" width="100" height="100"/>
+</svg>
+
+```

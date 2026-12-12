@@ -51,3 +51,9 @@ function f(){var a=g(),b=h(),c=k();use(a,c)}
 ```
 function f(){var a=g();h();use(a,k())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = g(), b = h(), c = k(); use(a, c) }
+```

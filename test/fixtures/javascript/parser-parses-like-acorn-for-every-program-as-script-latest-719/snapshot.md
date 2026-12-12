@@ -29,3 +29,9 @@ x = { a: function() {} };
 ```
 x={a:function(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { a: function () {} };
+```

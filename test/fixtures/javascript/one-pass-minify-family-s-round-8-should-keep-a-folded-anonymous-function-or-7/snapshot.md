@@ -42,3 +42,9 @@ function f(y, o) {
 ```
 function f(y,o){y?o.p=function(){}:o.p=2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(y,o){y?o.p=function(){}:o.p=2}
+```

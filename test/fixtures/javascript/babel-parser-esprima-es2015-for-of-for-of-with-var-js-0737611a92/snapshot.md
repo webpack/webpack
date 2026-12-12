@@ -27,3 +27,10 @@ for (var x of list) ;
 ```
 for(var x of list);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var x of list);
+
+```

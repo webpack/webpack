@@ -41,3 +41,9 @@ a {
 ```
 a{color:#669}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(from rebeccapurple r calc(g * 2) b)}
+```

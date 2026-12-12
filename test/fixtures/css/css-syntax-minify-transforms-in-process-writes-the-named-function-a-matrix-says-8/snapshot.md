@@ -38,3 +38,9 @@ a {
 ```
 a{transform:rotate(90deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:matrix(0,1,-1,0,0,0)}
+```

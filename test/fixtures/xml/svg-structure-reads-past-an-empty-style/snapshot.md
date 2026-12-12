@@ -50,3 +50,14 @@ Document[0,132]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style/><style>  </style><path d="M0 0h1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<style/>
+	<style> <!-- nothing --> </style>
+	<g><path id="unused" d="M0 0h1"/></g>
+</svg>
+
+```

@@ -30,3 +30,9 @@ a:nth-of-type(2n-1) {
 ```
 a:nth-of-type(odd){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-of-type(2n-1){b:c}
+```

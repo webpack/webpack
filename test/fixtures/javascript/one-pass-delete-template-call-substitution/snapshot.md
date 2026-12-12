@@ -28,3 +28,10 @@ delete `x${f()}`;
 ```
 delete`x${f()}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+delete`x${f()}`
+
+```

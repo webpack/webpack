@@ -29,3 +29,9 @@ export default r;
 ```
 var r=function(){};export default r;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var r=function(){};export default r
+```

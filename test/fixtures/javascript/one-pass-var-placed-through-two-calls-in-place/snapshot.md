@@ -100,3 +100,26 @@ var b=10;function outer(){function middle(){function inner(){var count=2;while(c
 ```
 !function(){for(var e=2;console.log(e)&&--e>0;);function n(){return--o}var o=n();console.log(o)}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var b = 10;
+function outer() {
+	function middle() {
+		function inner() {
+			var count = 2;
+			while (console.log(count) && --count > 0);
+		}
+		inner(0);
+	}
+	middle();
+	function late() {
+		return --b;
+	}
+	var b = late();
+	console.log(b);
+}
+outer(0);
+
+```

@@ -32,3 +32,9 @@ function* foo() {
 ```
 function*foo(){console.log(yield)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* foo() { console.log(yield); }
+```

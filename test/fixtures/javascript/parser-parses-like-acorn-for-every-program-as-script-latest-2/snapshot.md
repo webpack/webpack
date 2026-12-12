@@ -34,3 +34,9 @@ if (a) b; else if (c) d; else {
 ```
 if(a)b;else if(c)d;else{e}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) b; else if (c) d; else { e; }
+```

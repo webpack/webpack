@@ -37,3 +37,10 @@ Stylesheet[0,70]
 ```
 @property --foo{syntax:"<custom-ident>"}a{color:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: "<custom-ident>"; }
+a { color: var(--foo); }
+```

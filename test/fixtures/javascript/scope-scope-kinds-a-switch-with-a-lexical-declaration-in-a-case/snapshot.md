@@ -42,3 +42,9 @@ switch (a) {
 ```
 switch(a){case b:let c=1;c;break;default:d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case b: let c = 1; c; break; default: d; }
+```

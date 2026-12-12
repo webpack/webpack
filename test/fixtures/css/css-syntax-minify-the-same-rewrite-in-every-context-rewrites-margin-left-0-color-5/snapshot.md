@@ -51,3 +51,9 @@ Stylesheet[0,91]
 ```
 @supports(display:grid){.a{color:red;margin-left:0;margin-inline-start:8px;display:block}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{color:red;margin-left:0;margin-inline-start:8px;display:block}}
+```

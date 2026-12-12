@@ -9,3 +9,10 @@ end=2
 ```
 Program[0,2] sourceType="module"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ 
+
+```

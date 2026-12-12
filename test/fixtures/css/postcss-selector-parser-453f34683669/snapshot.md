@@ -33,3 +33,9 @@ a > b {
 ```
 a>b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a /*before*/ > /*after*/ b{color:red}
+```

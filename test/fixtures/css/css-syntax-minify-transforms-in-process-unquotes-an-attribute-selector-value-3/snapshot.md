@@ -31,3 +31,9 @@ a[href="--x"] {
 ```
 a[href=--x]{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[href="--x"]{b:c}
+```

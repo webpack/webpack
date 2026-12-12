@@ -32,3 +32,11 @@ warning[2,3]:invalid-first-character-of-processing-instruction-target warning[12
 ```
 <? hello ?>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<? hello ?>
+<!- world ->
+
+```

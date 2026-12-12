@@ -30,3 +30,10 @@ fn(x < y, x >= y);
 ```
 fn(x<y,x>=y);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fn(x < y, x >= y)
+
+```

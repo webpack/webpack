@@ -21,3 +21,9 @@ Program[0,13] sourceType="module"
 ```
 isNaN(...[1]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+isNaN(...[1])
+```

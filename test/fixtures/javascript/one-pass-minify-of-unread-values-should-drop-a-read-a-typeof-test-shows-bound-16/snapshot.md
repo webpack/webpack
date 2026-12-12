@@ -36,3 +36,9 @@ typeof x!=="undefined"&&x.y;
 ```
 typeof x<"u"&&x.y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+typeof x!=="undefined"&&x.y
+```

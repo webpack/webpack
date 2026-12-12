@@ -48,3 +48,9 @@ if(window.x){console.log("clicked",event)}else{alert("no")}
 ```
 window.x?console.log("clicked",event):alert("no")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (window.x) { console.log("clicked", event); } else { alert("no"); }
+```

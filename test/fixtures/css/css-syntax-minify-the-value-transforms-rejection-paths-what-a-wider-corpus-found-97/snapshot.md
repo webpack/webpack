@@ -64,3 +64,9 @@ Stylesheet[0,76]
 ```
 .b{top:0}@media x{.c{top:1px}.a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media x{.a{color:red}}.b{top:0}@media x{.c{top:1px}}@media x{.a{color:red}}
+```

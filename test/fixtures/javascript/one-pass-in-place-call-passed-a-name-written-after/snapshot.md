@@ -209,3 +209,38 @@ function toBytes(bytes){return ArrayBuffer.isView(bytes)||(bytes=[bytes]),bytes}
 ```
 function toBytes(e){return ArrayBuffer.isView(e)||(e=[e]),e}function before(e){return 3}function writes(e){return function(t){return e=3,t}(e)}function closure(e){var t=function(e){return()=>e}(e);return t()}function aliased(e){var t=arguments,r=function(e){return t[0]=2,e}(e);return e=3,r}console.log(toBytes(1),before(),writes(1),closure(1),aliased(1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function toBytes(bytes) {
+	if (!(function (value) { return ArrayBuffer.isView(value); })(bytes)) bytes = [bytes];
+	return bytes;
+}
+function before(bytes) {
+	bytes = 2;
+	return (function (value) { return value + 1; })(bytes);
+}
+function writes(bytes) {
+	return (function (value) { return (bytes = 3), value; })(bytes);
+}
+function closure(bytes) {
+	var later = (function (value) { return () => value; })(bytes);
+	bytes = 4;
+	return later();
+}
+function aliased(bytes) {
+	var args = arguments;
+	function change() {
+		args[0] = 2;
+	}
+	var result = (function (value) {
+		change();
+		return value;
+	})(bytes);
+	bytes = 3;
+	return result;
+}
+console.log(toBytes(1), before(1), writes(1), closure(1), aliased(1));
+
+```

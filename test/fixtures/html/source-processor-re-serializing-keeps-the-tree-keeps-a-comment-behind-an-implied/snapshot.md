@@ -34,3 +34,9 @@ warning[0,2]:expected-doctype-but-got-chars warning[2,16]:non-html-root
 ```
 <html b=2 a=1>ab</html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ab<html B=2 a=1></html><!--0-->
+```

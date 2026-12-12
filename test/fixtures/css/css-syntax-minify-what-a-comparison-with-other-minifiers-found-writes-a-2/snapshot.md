@@ -33,3 +33,9 @@ a {
 ```
 a{transform:translate(-16px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:translate(calc(0% - 16px))}
+```

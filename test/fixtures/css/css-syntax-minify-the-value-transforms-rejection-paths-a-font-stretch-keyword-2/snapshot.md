@@ -30,3 +30,9 @@ a {
 ```
 a{font-stretch:var(--x,condensed)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-stretch:var(--x,condensed)}
+```

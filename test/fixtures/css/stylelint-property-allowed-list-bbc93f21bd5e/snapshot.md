@@ -30,3 +30,9 @@ a {
 ```
 a{@less: 0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @less: 0; }
+```

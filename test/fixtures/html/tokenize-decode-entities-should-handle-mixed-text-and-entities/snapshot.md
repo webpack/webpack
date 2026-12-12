@@ -31,3 +31,9 @@ foo &amp; bar A baz
 ```
 foo & bar A baz
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo &amp; bar &#x41; baz
+```

@@ -34,3 +34,9 @@ function f(a, b = 1, ...rest) {
 ```
 function f(a,b=1,...rest){return a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b = 1, ...rest) { return a }
+```

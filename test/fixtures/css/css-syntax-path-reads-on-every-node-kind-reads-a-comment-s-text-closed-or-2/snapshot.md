@@ -21,3 +21,9 @@ error[2,2]:eof-in-comment
 ```
 Comment[0,2] value=""
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*
+```

@@ -32,3 +32,9 @@ warning[23,31]:unexpected-select-in-select
 ```
 <!doctype html><select></select>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><select><select>
+```

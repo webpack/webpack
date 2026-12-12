@@ -28,3 +28,9 @@ typeof x == "undefined" || x;
 ```
 typeof x=="undefined"||x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+typeof x=="undefined"||x
+```

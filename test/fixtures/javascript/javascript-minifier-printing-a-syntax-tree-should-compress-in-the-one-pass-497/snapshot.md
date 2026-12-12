@@ -111,3 +111,9 @@ new (1 ? x.y : 2);
 ```
 (0,x.y)(),(0,x[y])``,f(typeof(0,x),(x.y,!0)),(0,x?.y)(),(0,eval)(s),x(),new x.y,(c?x.y:2)(),(0,x.y)();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(true&&x.y)();(1?x[y]:2)``;f(typeof(1?x:2),delete(0?1:x.y));(0||x?.y)();(1?eval:2)(s);(1?x:2)();new(1?x.y:2);(c?x.y:2)();(null??x.y)()
+```

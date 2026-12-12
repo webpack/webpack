@@ -28,3 +28,9 @@ a {
 ```
 a{clip-path:circle(farthest-side)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:circle(farthest-side)}
+```

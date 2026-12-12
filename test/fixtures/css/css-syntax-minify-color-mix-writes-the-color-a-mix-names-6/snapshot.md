@@ -38,3 +38,9 @@ a {
 ```
 a{color:#1e2f40}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in display-p3, #112233, #445566 25%)}
+```

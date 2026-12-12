@@ -32,3 +32,10 @@ o = { f: function(a, ...b) {} };
 ```
 o={f:function(a,...b){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+o = { f: function(a, ...b) {} }
+
+```

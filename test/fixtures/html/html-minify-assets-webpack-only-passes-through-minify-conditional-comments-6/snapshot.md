@@ -42,3 +42,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[50,55]:unexpected-start-
 ```
 <div><!--[if IE]><i  class="y">2</i><![endif]--></div><table><!--[if IE]><b  class="x">1</b><![endif]--><tr><td title=t>c</table><p title=x>kept
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><!--[if IE]><b  class="x">1</b><![endif]--><div><!--[if IE]><i  class="y">2</i><![endif]--></div><tr><td title="t">c</td></tr></table><p title="x">kept</p>
+```

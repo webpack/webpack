@@ -46,3 +46,9 @@ export function q(x,o){return x?o.read():o.read()}
 ```
 export function q(o,r){return o,r.read()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function q(x,o){return x?o.read():o.read()}
+```

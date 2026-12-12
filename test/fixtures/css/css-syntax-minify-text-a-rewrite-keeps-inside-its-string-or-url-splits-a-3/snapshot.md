@@ -39,3 +39,9 @@ k[52,64]
 ```
 .b{background:linear-gradient(red,'x"y' 10% 20%)}.e{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.b{background:linear-gradient(red,"x\"y" 10% 20%)}.e{color:blue}
+```

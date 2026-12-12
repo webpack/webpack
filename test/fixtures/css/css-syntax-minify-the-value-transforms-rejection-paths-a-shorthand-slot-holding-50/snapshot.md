@@ -29,3 +29,9 @@ a {
 ```
 a{background:none url(a.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:none url(a.png)}
+```

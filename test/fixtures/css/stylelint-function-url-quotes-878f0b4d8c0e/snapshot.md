@@ -29,3 +29,9 @@ a {
 ```
 a{background:url(image\ file.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url("image file.png"); }
+```

@@ -38,3 +38,9 @@ Stylesheet[0,30]
   & c {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(a, b) c {} a, b { & c {} }
+```

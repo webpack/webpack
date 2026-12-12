@@ -17,3 +17,9 @@ Program[0,33] sourceType="module"
 ```
 /[\uD834\uDF06-\uD834\uDF08a-z]/u;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/[\uD834\uDF06-\uD834\uDF08a-z]/u
+```

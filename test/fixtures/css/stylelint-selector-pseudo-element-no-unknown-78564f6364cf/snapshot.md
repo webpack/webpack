@@ -21,3 +21,9 @@ Stylesheet[0,21]
 ```
 a::spelling-error {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::spelling-error { }
+```

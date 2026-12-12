@@ -39,3 +39,9 @@ Stylesheet[0,36]
 ```
 @starting-style{.a{grid-column:1/3}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{grid-column:1/3}}
+```

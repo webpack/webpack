@@ -33,3 +33,14 @@ Stylesheet[0,33]
 ```
 .foo{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+  color: pink;
+}
+
+.bar {}
+
+```

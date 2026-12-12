@@ -45,3 +45,9 @@ Stylesheet[0,56]
 ```
 .foo{color:red}:host{.bar{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.foo) { color: red; } :host { .bar { color: red; } }
+```

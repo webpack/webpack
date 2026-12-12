@@ -30,3 +30,9 @@ a {
 ```
 a{animation:foo 3s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: foo 3s; }
+```

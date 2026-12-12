@@ -35,3 +35,16 @@ export default struct;
 ```
 struct;NotStructId;{}export default struct;{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+struct
+NotStructId
+{};
+
+export default struct
+{};
+
+
+```

@@ -24,3 +24,9 @@ export default Object();
 ```
 export default{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default Object()
+```

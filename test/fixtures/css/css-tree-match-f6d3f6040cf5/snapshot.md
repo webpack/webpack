@@ -32,3 +32,9 @@ a {
 ```
 a{p:417.2957795deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(1rad + 1turn)}
+```

@@ -143,3 +143,9 @@ a,b{x:1}a{x:1;color:rgb(from red 1dea{x:1}b{x:1}a{border-radius:1px 2px / 3px 4p
 ```
 a,b{x:1}a{x:1;color:rgb(from red 1dea{x:1}b{x:1}a{border-radius:1px 2px / 3px 4px}a{x:1}b{x:}a{border-radius:1px 2px / 3px 4px}a{color:rgb(from red 1de)});border-radius:1px 2px/3px 4px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1}b{x:1}a{border-radius:1px 2px / 3px 4px}a{x:1}b{x:}a{border-radius:1px 2px / 3px 4px}a{color:rgb(from red 1dea{x:1}b{x:1}a{border-radius:1px 2px / 3px 4px}a{x:1}b{x:}a{border-radius:1px 2px / 3px 4px}a{color:rgb(from red 1de
+```

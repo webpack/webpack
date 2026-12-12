@@ -27,3 +27,9 @@ func(...a, b);
 ```
 func(...a,b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+func(...a, b)
+```

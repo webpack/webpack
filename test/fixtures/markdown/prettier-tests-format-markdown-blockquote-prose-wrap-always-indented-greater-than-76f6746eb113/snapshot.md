@@ -46,3 +46,20 @@ Root[0,87]
 > first
 > \>\> second
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+> first
+    > second
+
+> first
+	> second
+
+> > first
+    > second
+
+> first
+    >> second
+
+```

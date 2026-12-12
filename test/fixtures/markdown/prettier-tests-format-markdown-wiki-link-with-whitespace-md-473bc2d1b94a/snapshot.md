@@ -17,3 +17,10 @@ Root[0,62]
 ```
 [[ Here is a link with leading and trailing whitespace.    ]]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[[ Here is a link with leading and trailing whitespace.    ]]
+
+```

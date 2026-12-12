@@ -34,3 +34,10 @@ Program[0,35] sourceType="module"
 ```
 (function*(x,y,z){yield*x});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function*(x, y, z) { yield* x; })
+
+```

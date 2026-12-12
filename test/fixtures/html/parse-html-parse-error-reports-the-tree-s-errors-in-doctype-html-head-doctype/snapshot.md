@@ -31,3 +31,9 @@ warning[21,36]:unexpected-doctype warning[36,42]:two-heads-are-not-better-than-o
 ```
 <!doctype html><head></head>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><head><!DOCTYPE html><head></x>
+```

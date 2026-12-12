@@ -37,3 +37,9 @@ a{animation-timing-function:steps(calc(1),jump-none)}
 ```
 a{animation-timing-function:steps(calc(1),jump-none)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation-timing-function:steps(calc(1),j\75 mp-none)}
+```

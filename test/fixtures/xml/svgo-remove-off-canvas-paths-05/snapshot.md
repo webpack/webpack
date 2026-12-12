@@ -43,3 +43,15 @@ Document[0,250]
 ```
 <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M-100-100h50v50h-50" fill="red" transform="translate(100 100)"/><path d="M-100-100h50v50h-50" fill="blue" transform="translate(150 150)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <path d="M-100-100h50v50h-50z" fill="red" transform="translate(100 100)"/>
+    <g transform="translate(150 150)">
+        <path d="M-100-100h50v50h-50z" fill="blue"/>
+    </g>
+</svg>
+
+```

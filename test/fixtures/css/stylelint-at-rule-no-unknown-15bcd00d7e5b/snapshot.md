@@ -41,3 +41,9 @@ Stylesheet[0,53]
 ```
 .foo{color:red;@nest .parent &{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { color: red; @nest .parent & { color: blue; } }
+```

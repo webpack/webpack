@@ -29,3 +29,9 @@ a {
 ```
 a{flex-flow:row}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-flow:nowrap row}
+```

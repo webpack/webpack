@@ -27,3 +27,11 @@ of;
 ```
 const x;of;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x
+of
+
+```

@@ -50,3 +50,9 @@ Program[0,29] sourceType="module"
 ```
 {let a=g();h(a),h(a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{let a=g();h(a);h(a)})()
+```

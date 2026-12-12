@@ -51,3 +51,9 @@ function f() {
 ```
 function f(){var a=g();{var b=h(a);k(b)}return[a,b]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a=g();/* c */{var b=h(a);k(b)}return[a,b]}
+```

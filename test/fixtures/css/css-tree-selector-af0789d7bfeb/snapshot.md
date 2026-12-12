@@ -27,3 +27,9 @@ Stylesheet[0,22]
 ```
 \123456123{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+\123456 123{color:red}
+```

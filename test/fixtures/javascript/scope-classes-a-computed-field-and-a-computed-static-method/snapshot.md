@@ -45,3 +45,9 @@ class C {
 ```
 class C{[k]=v;static[k2](){}get a(){}set a(v2){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { [k] = v; static [k2]() {} get a() {} set a(v2) {} }
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{@nest b{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @nest b { top: 0; }}
+```

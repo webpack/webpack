@@ -34,3 +34,9 @@ warning[0,13]:expected-doctype-but-got-start-tag
 ```
 <ol type=A><li>x</ol>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<ol type="A"><li>x</ol>
+```

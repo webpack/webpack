@@ -36,3 +36,9 @@ function f(){(function(){})()}
 ```
 function f(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(){})()}
+```

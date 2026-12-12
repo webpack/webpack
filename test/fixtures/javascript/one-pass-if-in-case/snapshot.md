@@ -117,3 +117,29 @@ function pick(k){switch(k){case 1:console.log("one");break;case 2:console.log("t
 ```
 function pick(k){switch(k){case 1:console.log("one");break;case 2:console.log("two");break;default:console.log(void 0)}}pick(1),pick(2),pick(3);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function pick(k) {
+	switch (k) {
+		case 1:
+			if (1) console.log("one");
+			else console.log("never");
+			break;
+		case 2:
+			if (0) console.log("never");
+			console.log("two");
+			break;
+		default:
+			if ("") {
+				var hidden = 1;
+			}
+			console.log(hidden);
+	}
+}
+pick(1);
+pick(2);
+pick(3);
+
+```

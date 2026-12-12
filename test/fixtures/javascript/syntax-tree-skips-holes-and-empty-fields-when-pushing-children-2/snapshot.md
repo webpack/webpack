@@ -48,3 +48,12 @@ export { c };
 ```
 export{a}from"./a"with{type:"json"};export{b}from"./b"with{type:"json"};import c from"./c";export{c};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { a } from "./a" assert { type: "json" };
+export { b } from "./b" assert { type: "json" };
+import c from "./c";
+export { c };
+```

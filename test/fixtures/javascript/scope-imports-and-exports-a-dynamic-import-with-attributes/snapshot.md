@@ -33,3 +33,9 @@ const p = import("m", { with: { type: "json" } });
 ```
 const p=import("m",{with:{type:"json"}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const p = import('m', { with: { type: 'json' } });
+```

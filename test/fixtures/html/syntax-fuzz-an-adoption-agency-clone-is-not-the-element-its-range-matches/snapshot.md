@@ -28,3 +28,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[9,13]:adoption-agency-1.
 ```
 <b><b></b><p><b></b></p></b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<b><b><p></b>
+```

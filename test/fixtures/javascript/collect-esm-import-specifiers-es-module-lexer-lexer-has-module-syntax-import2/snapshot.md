@@ -25,3 +25,9 @@ const foo = "import";
 ```
 const foo="import";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = "import"
+```

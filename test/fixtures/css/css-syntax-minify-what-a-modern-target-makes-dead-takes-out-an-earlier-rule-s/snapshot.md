@@ -47,3 +47,9 @@ a{width:var(--a)}b{x:1}a{width:var(--b)}
 ```
 b{x:1}a{width:var(--b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:var(--a)}b{x:1}a{width:var(--b)}
+```

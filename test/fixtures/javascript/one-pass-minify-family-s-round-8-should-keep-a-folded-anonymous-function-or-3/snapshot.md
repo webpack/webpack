@@ -27,3 +27,9 @@ export default 1 ? class {} : null;
 ```
 export default 1?class{}:null;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default 1?class{}:null
+```

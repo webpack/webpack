@@ -53,3 +53,9 @@ console.log(typeof t);
 ```
 `a\${b`;"use strict";var t=function(){return this}();console.log(typeof t);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`a\${b`;"use strict";var t=function(){return this}();console.log(typeof t)
+```

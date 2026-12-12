@@ -49,3 +49,17 @@ Document[0,311]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50"/><path d="M10 50c10-20 30 0 50 20"/><path d="M10 50c10-20 30 0 50 20s-40-40-30-10"/><path d="M10 50q20 10 20 20"/><path d="M10 50q20 10 20 20t10 0"/><path d="M10 50a20 60 45 0130 20"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path d="M 10,50 L 20,30"/>
+    <path d="M 10,50 C 20,30 40,50 60,70"/>
+    <path d="M 10,50 C 20,30 40,50 60,70 S 20,30 30,60"/>
+    <path d="M 10,50 Q 30,60 30,70"/>
+    <path d="M 10,50 Q 30,60 30,70 T 40,70"/>
+    <path d="M 10,50 A 20,60 45 0,1 40,70"/>
+</svg>
+
+```

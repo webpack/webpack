@@ -50,3 +50,13 @@ for (using``.foo of of) ;
 ```
 for(using of of);for(using.foo of of);for(using().foo of of);for(using``.foo of of);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (using of of);
+for (using.foo of of);
+for (using().foo of of);
+for (using``.foo of of);
+
+```

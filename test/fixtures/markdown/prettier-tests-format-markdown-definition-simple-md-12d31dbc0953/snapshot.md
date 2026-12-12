@@ -16,3 +16,10 @@ Root[0,28]
 ```
 [alpha]: http://example.com
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[alpha]: http://example.com
+
+```

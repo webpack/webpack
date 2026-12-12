@@ -249,3 +249,58 @@ var count=0;function step(){return++count}console.log(function(){return count+=1
 ```
 var count=0;function step(){return++count}function plain(){return count+=1,count=1+count,count}console.log(plain());function passed(){return step(),step(),count}console.log(passed());function kept(){return void step()}console.log(kept());function guarded(){return count>100||step(),count}console.log(guarded());function reads(x){return x=5,x}console.log(reads(1));function selfNamed(){(function named(){return step(),named})();return count}console.log(selfNamed());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var count = 0;
+function step() {
+	return ++count;
+}
+function plain() {
+	var unused = (function () {
+		count = 1 + count;
+	})((count = count + 1));
+	return count;
+}
+console.log(plain());
+function passed() {
+	var unused = (function (value) {
+		step(value);
+	})(step());
+	return count;
+}
+console.log(passed());
+function kept() {
+	var used = (function () {
+			step();
+		})(),
+		other = used;
+	return other;
+}
+console.log(kept());
+function guarded() {
+	let unused = (function () {
+		if (count > 100) return;
+		step();
+	})();
+	return count;
+}
+console.log(guarded());
+function reads(x) {
+	var unused = (function () {
+		x = 5;
+	})();
+	return x;
+}
+console.log(reads(1));
+function selfNamed() {
+	var unused = (function named() {
+		step();
+		return named;
+	})();
+	return count;
+}
+console.log(selfNamed());
+
+```

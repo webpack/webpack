@@ -55,3 +55,21 @@ alert(2)
 //-->
 </script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+<script>
+<!--
+alert(1)
+-->
+</script>
+
+<script>
+<!--
+alert(2)
+//-->
+</script>
+
+```

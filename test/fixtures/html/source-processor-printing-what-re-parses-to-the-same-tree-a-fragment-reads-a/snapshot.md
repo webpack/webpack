@@ -46,3 +46,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[84,88]:non-void-html-ele
 ```
 <p><script>a()</script><input value class><span></span><b>x& y</b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><script type="text/javascript">a()</script><input value="" class=""><span></span><b/>x&amp y</p>
+```

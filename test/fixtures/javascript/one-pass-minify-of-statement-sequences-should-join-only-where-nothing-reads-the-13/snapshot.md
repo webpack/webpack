@@ -62,3 +62,9 @@ function f() {
   n;
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var x=g();var y=h();a(x,y);b(x);return y}
+```

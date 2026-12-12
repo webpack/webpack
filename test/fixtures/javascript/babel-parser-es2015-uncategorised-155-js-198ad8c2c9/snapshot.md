@@ -36,3 +36,9 @@ Program[0,33] sourceType="module"
 ```
 ({f:function({x}={x:10}){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({f: function({x} = {x: 10}) {}})
+```

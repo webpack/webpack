@@ -32,3 +32,9 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[9,9]:expected-closing-ta
 ```
 <a a></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<a a=''\r>"
+```

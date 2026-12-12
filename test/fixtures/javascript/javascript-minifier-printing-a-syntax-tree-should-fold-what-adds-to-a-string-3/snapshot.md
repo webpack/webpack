@@ -44,3 +44,9 @@ Array.prototype.valueOf=()=>7;a=[1]+"";
 ```
 Array.prototype.valueOf=()=>7,a=[1]+"";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype.valueOf=()=>7;a=[1]+""
+```

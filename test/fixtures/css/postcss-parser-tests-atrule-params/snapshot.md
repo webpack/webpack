@@ -22,3 +22,10 @@ Stylesheet[0,70]
 ```
 @-moz-document url("example.com/{") {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@-moz-document/* near */ /* filter */ url("example.com/{") /* a */ {}
+
+```

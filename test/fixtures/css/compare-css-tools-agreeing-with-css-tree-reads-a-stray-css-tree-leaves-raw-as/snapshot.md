@@ -28,3 +28,9 @@ Stylesheet[0,11]
 ```
 .a{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{top:0;;}
+```

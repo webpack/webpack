@@ -32,3 +32,9 @@ Stylesheet[0,43]
 ```
 :heading, :heading(1, 4), :heading(odd) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:heading, :heading(1, 4), :heading(odd) { }
+```

@@ -54,3 +54,12 @@ foo.a().b().c({ n: n, o: o });
 ```
 foo.a().b().c([n,o]);foo.a().b().c({n:n,o:o});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo.a().b().c([n, o])
+
+foo.a().b().c({n, o})
+
+```

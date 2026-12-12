@@ -29,3 +29,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[10,20]:end-tag-with-attr
 ```
 <style>a{}</style><style></style><style>b{}</style>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>a{}</style x><style></style><style>b{}
+```

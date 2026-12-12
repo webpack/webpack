@@ -38,3 +38,9 @@ Stylesheet[0,66]
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display: grid) { @media (min-width: 10rem) { div {} } }
+```

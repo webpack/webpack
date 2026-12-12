@@ -39,3 +39,10 @@ Stylesheet[0,63]
 ```
 @property --foo,--bar{syntax:"<color>"}a{--bar:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo, --bar { syntax: "<color>"; }
+a { --bar: 1px; }
+```

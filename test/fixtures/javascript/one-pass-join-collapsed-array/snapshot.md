@@ -138,3 +138,29 @@ console.log("1-2"),console.log(""),console.log(function(parts){return parts.join
 ```
 var list=[1,2];console.log(list.join("-"));function joined(parts){return parts.join()}console.log(joined([])),console.log(function(parts){return parts.join("+")+typeof parts}([3,4]));function later(){sideEffect();return"a"}function sideEffect(){console.log("side")}console.log(later());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var list = [1, 2];
+console.log(list.join("-"));
+function joined(parts) {
+	return parts.join();
+}
+console.log(joined([]));
+console.log(
+	(function (parts) {
+		return parts.join("+") + typeof parts;
+	})([3, 4])
+);
+function later() {
+	var kept = ["a"];
+	sideEffect();
+	return kept.join();
+}
+function sideEffect() {
+	console.log("side");
+}
+console.log(later());
+
+```

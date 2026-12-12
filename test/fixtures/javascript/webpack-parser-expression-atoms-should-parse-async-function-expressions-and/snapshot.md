@@ -31,3 +31,9 @@ const f =
 ```
 const f=async function(){return 1};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const f = async function() { return 1; };
+```

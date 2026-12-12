@@ -44,3 +44,9 @@ Stylesheet[0,45]
 ```
 :--a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--a :--a .x;:--a{color:red}
+```

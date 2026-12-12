@@ -34,3 +34,9 @@ a {
 ```
 a{scrollbar-color:--foo(background,bar)menu}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scrollbar-color: --foo(background, bar) menu; }
+```

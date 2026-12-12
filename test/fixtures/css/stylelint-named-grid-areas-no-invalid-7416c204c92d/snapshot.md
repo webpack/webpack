@@ -32,3 +32,13 @@ a {
 ```
 a{grid-template-areas:"head head""nav main""nav foot"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	grid-template-areas: "head head"
+		"nav  main"
+		"nav  foot";
+}
+```

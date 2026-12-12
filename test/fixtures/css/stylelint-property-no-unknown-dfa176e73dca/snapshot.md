@@ -28,3 +28,9 @@ a {
 ```
 a{-moz-box-flex:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-box-flex: 0; }
+```

@@ -68,3 +68,9 @@ Stylesheet[0,89]
 ```
 @media all{@layer x{.a:disabled,.b:disabled{top:0}}@layer y{.q{top:1px}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{@layer x{.a:disabled{top:0}}@layer y{.q{top:1px}}@layer x{.b:disabled{top:0}}}
+```

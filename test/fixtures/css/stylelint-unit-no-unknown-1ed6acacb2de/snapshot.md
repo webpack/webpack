@@ -48,3 +48,9 @@ a {
 ```
 a{background:image-set("img1x.png" 1x,"img2x.png" 2x)left 20x/15%60%repeat-x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: image-set('img1x.png' 1x, 'img2x.png' 2x) left 20x / 15% 60% repeat-x; }
+```

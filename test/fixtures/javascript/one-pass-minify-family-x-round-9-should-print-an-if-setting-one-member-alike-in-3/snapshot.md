@@ -46,3 +46,9 @@ function f(t, o) {
 ```
 function f(t,o){if(t)o.a=x+y+z;else o.a=1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t,o){if(t)o.a=x+y+z;else o.a=1}
+```

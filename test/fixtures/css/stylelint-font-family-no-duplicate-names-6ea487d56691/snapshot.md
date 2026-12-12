@@ -37,3 +37,9 @@ a {
 ```
 a{font-family:Times,Times,"serif",serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: 'Times', Times, "serif", serif; }
+```

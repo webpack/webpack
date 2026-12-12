@@ -37,3 +37,9 @@ a {
 ```
 a{border-radius:1em 2em 3em 4em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-top-left-radius: 1em; border-top-right-radius: 2em; border-bottom-right-radius: 3em; border-bottom-left-radius: 4em; }
+```

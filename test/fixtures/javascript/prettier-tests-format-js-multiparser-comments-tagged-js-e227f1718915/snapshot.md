@@ -22,3 +22,11 @@ Program[0,48] sourceType="module"
 ```
 foo(html` <div><p>bar</p>foo</div> `);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo(html // oops
+` <div><p>bar</p>foo</div> `);
+
+```

@@ -31,3 +31,9 @@ ul {
 ```
 ul{gap:1px;list-style:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ul { list-style : none ; gap : 1px }
+```

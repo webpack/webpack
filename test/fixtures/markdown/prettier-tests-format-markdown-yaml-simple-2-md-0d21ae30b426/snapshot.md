@@ -45,3 +45,14 @@ hello: world
 
 Content
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+hello: world
+---
+
+Content
+
+```

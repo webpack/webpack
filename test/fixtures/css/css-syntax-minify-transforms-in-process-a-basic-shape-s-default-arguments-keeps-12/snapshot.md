@@ -36,3 +36,9 @@ a {
 ```
 a{clip-path:polygon(evenodd,0 0,1px 1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:polygon(evenodd,0 0,1px 1px)}
+```

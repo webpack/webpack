@@ -32,3 +32,9 @@ a {
 ```
 a{column-count:calc(0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{column-count:calc(1 - 1)}
+```

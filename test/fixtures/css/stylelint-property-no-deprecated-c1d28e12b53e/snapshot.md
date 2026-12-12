@@ -31,3 +31,12 @@ a {
 ```
 a{-moz-box-flex:revert;-moz-box-pack:start}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	-moz-box-flex: revert;
+	-moz-box-pack: start;
+}
+```

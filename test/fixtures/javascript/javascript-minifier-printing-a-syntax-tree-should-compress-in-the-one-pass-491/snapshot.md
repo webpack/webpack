@@ -48,3 +48,9 @@ x=(Infinity||a||3).toString();y=(1?Infinity:a).b;
 ```
 x="Infinity",y=(1/0).b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=((Infinity)||a||3).toString();y=(1?Infinity:a).b
+```

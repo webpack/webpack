@@ -24,3 +24,10 @@ Stylesheet[0,14]
 ```
 a, b::after {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a,
+b::after {}
+```

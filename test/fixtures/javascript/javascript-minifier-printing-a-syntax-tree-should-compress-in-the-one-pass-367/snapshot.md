@@ -43,3 +43,9 @@ function f(o){o.p=o.p+1}
 ```
 function f(o){o.p+=1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o){o.p=o.p+1}
+```

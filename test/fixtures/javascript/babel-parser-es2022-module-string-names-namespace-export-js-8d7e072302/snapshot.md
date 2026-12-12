@@ -24,3 +24,10 @@ export * as "忠恕。" from "Confucius";
 ```
 export*as"忠恕。"from"Confucius";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * as "忠恕。" from "Confucius";
+
+```

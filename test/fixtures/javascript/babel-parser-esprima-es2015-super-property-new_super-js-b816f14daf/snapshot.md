@@ -38,3 +38,14 @@ class A extends B {
 ```
 class A extends B{foo(){new super.bar}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B {
+    foo() {
+        new super.bar()
+    }
+}
+
+```

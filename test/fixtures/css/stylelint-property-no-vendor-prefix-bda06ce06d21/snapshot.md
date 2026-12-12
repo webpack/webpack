@@ -28,3 +28,9 @@ a {
 ```
 a{-webkit-background-size:initial}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-background-size: initial; }
+```

@@ -35,3 +35,9 @@ Stylesheet[0,17]
 ```
 .a:is(.b .c){x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is(.b .c){x:1}
+```

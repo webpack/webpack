@@ -32,3 +32,9 @@ a {
 ```
 a{--foo:initial;top:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: initial; top: var(--foo); }
+```

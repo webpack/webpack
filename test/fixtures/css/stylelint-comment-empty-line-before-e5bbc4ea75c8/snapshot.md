@@ -28,3 +28,10 @@ a {
 ```
 a{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { /** shared-line comment */
+ color: pink; }
+```

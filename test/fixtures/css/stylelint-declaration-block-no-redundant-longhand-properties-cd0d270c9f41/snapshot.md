@@ -37,3 +37,9 @@ a {
 ```
 a{inset:0 0 auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: 0; right: 0; bottom: initial; left: 0; }
+```

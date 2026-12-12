@@ -28,3 +28,9 @@ a {
 ```
 a{border-start-start-radius:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-start-start-radius: 0; }
+```

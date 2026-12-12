@@ -61,3 +61,9 @@ var { d1 = 2, d2: d3 } = await fn();
 ```
 var{d1=2,d2:d3}=await fn();({d4,d5}=fn());({d6}=({d7}=fn()));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var { d1 = 2, d2: d3 } = await fn(); ({ d4, d5 } = fn()); ({ d6 } = { d7 } = fn());
+```

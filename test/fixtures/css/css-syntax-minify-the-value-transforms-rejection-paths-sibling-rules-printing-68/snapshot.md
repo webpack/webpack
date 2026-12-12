@@ -37,3 +37,9 @@ Stylesheet[0,20]
 ```
 &.x{top:0}&.y{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&.x{top:0}&.y{top:0}
+```

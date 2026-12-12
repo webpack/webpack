@@ -28,3 +28,9 @@ a {
 ```
 a{top:6.123other-unit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: 6.123other-unit; }
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{cursor:url(foo.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { cursor: url(foo.png); }
+```

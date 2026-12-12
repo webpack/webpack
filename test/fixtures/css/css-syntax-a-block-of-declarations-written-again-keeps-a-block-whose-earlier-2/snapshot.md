@@ -44,3 +44,10 @@ Stylesheet[0,44]
 ```
 .b{display:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a::-ms-clear{display:none}
+.b{display:none}
+```

@@ -41,3 +41,9 @@ a {
 ```
 a{i{y:2}}b{i{y:2}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{i{y:2}}b{i{y:2}}
+```

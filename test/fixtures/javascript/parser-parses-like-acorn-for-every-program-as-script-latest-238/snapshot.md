@@ -27,3 +27,10 @@ for (let of of []) {}
 ```
 for(let of of[]){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let
+of of []) {}
+```

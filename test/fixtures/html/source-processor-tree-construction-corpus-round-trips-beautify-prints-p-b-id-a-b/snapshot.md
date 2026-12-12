@@ -53,3 +53,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[55,64]:end-tag-too-early
 ```
 <p><b id=a><b id=a><b id=a><b><object><b id=a><b id=a>X</b></b></object></b></b></b></b><p><b id=a><b id=a><b id=a><b>Y</b></b></b></b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><b id=a><b id=a><b id=a><b><object><b id=a><b id=a>X</object><p>Y
+```

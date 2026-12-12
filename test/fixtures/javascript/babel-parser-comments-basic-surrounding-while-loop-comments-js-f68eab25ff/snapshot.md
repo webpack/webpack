@@ -33,3 +33,10 @@ function f() {
 ```
 function f(){while(true){}var each}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { /* infinite */ while (true) { } /* bar */ var each; }
+
+```

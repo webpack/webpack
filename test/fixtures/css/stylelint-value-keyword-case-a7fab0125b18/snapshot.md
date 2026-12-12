@@ -28,3 +28,9 @@ a {
 ```
 a{color:-moz-nativehyperlinktext}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: -moz-NativeHyperlinkText; }
+```

@@ -35,3 +35,9 @@ a {
 ```
 a{grid-template-columns:repeat(2,1fr)minmax(0,1fr)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-columns:repeat(2,1fr) minmax(0,1fr)}
+```

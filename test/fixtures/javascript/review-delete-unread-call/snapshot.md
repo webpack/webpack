@@ -30,10 +30,12 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(delete function() {
-console.log("side effect");
-return 7;
-}());
+console.log(
+  delete function() {
+    console.log("side effect");
+    return 7;
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code
@@ -52,4 +54,14 @@ console.log((console.log("side effect"),!0));
 
 ```
 console.log((console.log("side effect"),!0));
+```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(delete (function () {
+	console.log("side effect");
+	return 7;
+})());
+
 ```

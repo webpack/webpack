@@ -36,3 +36,9 @@ warning[19,20]:invalid-first-character-of-tag-name
 ```
 <!doctype html><p><%= a %> & b</p><a title="<?php c ' ?>">x</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><p><%= a %> &amp; b</p><a title='<?php c &#39; ?>'>x</a>
+```

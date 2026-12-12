@@ -41,3 +41,9 @@ warning[0,1]:expected-doctype-but-got-chars warning[13,14]:unexpected-solidus-in
 ```
 ><table><col></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+><table><col/span='01'>
+```

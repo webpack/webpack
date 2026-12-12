@@ -31,3 +31,9 @@ warning[21,36]:unexpected-doctype warning[36,40]:end-tag-after-implied-root
 ```
 <!doctype html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><html><!DOCTYPE html></x>
+```

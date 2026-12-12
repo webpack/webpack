@@ -29,3 +29,9 @@ a {
 ```
 a{-webkit-transform:translateY(-50%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -WEBKIT-tranSFoRM: translateY(-50%); }
+```

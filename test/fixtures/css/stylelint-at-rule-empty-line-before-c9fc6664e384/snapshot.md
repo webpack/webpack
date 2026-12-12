@@ -31,3 +31,15 @@ Stylesheet[0,67]
 ```
 @else{color:pink}@if true{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @else {
+        color: pink;
+      }
+
+      @if true {}
+    
+```

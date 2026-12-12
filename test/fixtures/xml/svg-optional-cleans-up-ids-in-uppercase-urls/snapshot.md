@@ -32,3 +32,10 @@ Document[0,163]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="a"><stop/><stop offset="1"/></linearGradient><rect width="1" height="1" fill="url(#a)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="paint"><stop/><stop offset="1"/></linearGradient><rect width="1" height="1" fill="URL(#paint)"/></svg>
+
+```

@@ -34,3 +34,12 @@ class A {
 ```
 class A{#x=this.#y;#y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  #x = this.#y;
+  #y;
+}
+```

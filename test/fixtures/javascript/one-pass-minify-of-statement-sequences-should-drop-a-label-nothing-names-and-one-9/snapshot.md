@@ -39,3 +39,9 @@ if(a){L:{}b()}
 ```
 if(a){a:;b()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(a){L:{}b()}
+```

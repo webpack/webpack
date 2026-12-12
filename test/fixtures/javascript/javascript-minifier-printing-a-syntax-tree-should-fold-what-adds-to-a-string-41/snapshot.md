@@ -42,3 +42,9 @@ function f(b,c){return[(b?"x":"y")+""]}
 ```
 function f(b,c){return[(b?"x":"y")+""]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[(b?"x":"y")+""]}
+```

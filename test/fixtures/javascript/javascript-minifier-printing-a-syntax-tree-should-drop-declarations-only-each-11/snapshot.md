@@ -49,3 +49,9 @@ Program[0,57] sourceType="module"
 ```
 !function(){var f=()=>{};class C extends f{}g()}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var f = () => {}; class C extends f{} g()})()
+```

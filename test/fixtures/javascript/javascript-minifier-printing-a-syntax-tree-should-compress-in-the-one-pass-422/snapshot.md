@@ -46,3 +46,9 @@ function f(){while(foo){x();y();continue}}
 ```
 function f(){for(;foo;)x(),y()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){while(foo){x();y();continue}}
+```

@@ -77,3 +77,9 @@ x={a:a,b:b=1,c:c,"d e":d};
 ```
 x={a:a,b:b=1,c:c,"d e":d};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { 'a': a, 'b': b = 1, c: c, 'd e': d };
+```

@@ -36,3 +36,13 @@ async function f() {
 ```
 async function f(){await(async()=>{});await(async x=>{})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await (async () => {});
+  await (async x => {});
+}
+
+```

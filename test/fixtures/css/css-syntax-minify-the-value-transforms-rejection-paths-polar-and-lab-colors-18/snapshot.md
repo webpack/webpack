@@ -40,3 +40,9 @@ a{x:#f00c}
 ```
 a{x:rgba(255,0,0,.8)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:rgba(255,0,0,.8)}
+```

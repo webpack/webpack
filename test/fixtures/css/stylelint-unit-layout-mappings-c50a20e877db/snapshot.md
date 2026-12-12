@@ -28,3 +28,9 @@ a {
 ```
 a{min-inline-size:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { min-inline-size: 0cqw; }
+```

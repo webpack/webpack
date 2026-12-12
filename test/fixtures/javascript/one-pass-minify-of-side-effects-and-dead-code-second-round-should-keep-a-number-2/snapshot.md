@@ -50,3 +50,9 @@ var g=globalThis;g.Number={MIN_VALUE:1};console.log(Number.MIN_VALUE);
 ```
 var g=globalThis;g.Number={MIN_VALUE:1},console.log(Number.MIN_VALUE);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var g=globalThis;g.Number={MIN_VALUE:1};console.log(Number.MIN_VALUE)
+```

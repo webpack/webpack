@@ -37,3 +37,9 @@ Stylesheet[0,35]
 ```
 @container Card (width>0px){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container Card (width>0px){a{b:c}}
+```

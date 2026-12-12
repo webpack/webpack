@@ -42,3 +42,9 @@ a {
 ```
 a{background:repeating-radial-gradient(10px 20px,red,blue 5px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:repeating-radial-gradient(10px 20px AT Center Center,red,blue 5px)}
+```

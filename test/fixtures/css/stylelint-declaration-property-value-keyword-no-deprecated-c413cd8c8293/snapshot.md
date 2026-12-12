@@ -28,3 +28,9 @@ a {
 ```
 a{box-sizing:padding-box}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { box-sizing: PADDING-BOX; }
+```

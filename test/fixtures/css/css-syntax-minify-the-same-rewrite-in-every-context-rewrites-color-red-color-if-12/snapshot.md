@@ -51,3 +51,9 @@ Stylesheet[0,64]
 ```
 @keyframes k{0%{color:red;color:if(style(--x:1):red;else:blue)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{color:red;color:if(style(--x:1):red;else:blue)}}
+```

@@ -58,3 +58,9 @@ Stylesheet[0,61]
 ```
 @supports(a:b) or (c:d){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports ((a:b) or (c:d)) and ((a:b) or (c:d)){a{color:red}}
+```

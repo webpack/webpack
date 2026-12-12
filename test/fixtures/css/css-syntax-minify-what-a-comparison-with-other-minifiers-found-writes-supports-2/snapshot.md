@@ -46,3 +46,9 @@ Stylesheet[0,40]
 ```
 @supports not ((a:b) or (c:d)){a{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports not (((a:b) or (c:d))){a{x:1}}
+```

@@ -87,3 +87,9 @@ length 414, sha256 9be7a203ac117491
 ```
 .p{color:red}.p .c0{z-index:0}.p .c1{z-index:1}.p .c2{z-index:2}.p .c3{z-index:3}.p .a{top:0}.q{.b{top:0}color:red;.d0{left:0}.d1{left:1px}.d2{left:2px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{top:0}.c0{z-index:0}.c1{z-index:1}.c2{z-index:2}.c3{z-index:3}color:red;.c0{z-index:0}.c1{z-index:1}.c2{z-index:2}.c3{z-index:3}.a{top:0}}.q{.b{top:0}color:red;.d0{left:0px}.d1{left:1px}.d2{left:2px}}
+```

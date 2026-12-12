@@ -66,3 +66,18 @@ var log=console.log;var outer=function(unused){{var inner=function(){log("first"
 ```
 var log=console.log,outer=function(){log("first"),log("second")}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = console.log;
+var outer = (function (unused) {
+	{
+		var inner = (function () {
+			log("first");
+			return log("second");
+		})(({}));
+	}
+})();
+
+```

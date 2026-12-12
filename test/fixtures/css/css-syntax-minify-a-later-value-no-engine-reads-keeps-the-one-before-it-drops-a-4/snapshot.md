@@ -38,3 +38,9 @@ a{transform:scale(1)!important;-moz-transform:scale(1)!important}
 ```
 a{transform:scale(1)!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:scale(1)!important;-moz-transform:scale(1)!important}
+```

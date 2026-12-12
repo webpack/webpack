@@ -47,3 +47,10 @@ function f(){if(a()){b();return}c()}
 ```
 function f(){a()?b():c()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { if (a()) { b(); return; } c(); }
+
+```

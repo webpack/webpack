@@ -44,3 +44,9 @@ String.prototype.concat=f;x="a".concat(b);
 ```
 String.prototype.concat=f,x="a".concat(b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+String.prototype.concat=f;x="a".concat(b)
+```

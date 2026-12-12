@@ -36,3 +36,11 @@ Document[0,177]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 10"><g id="g319"><rect x="0" y="0" width="24" height="10"/><text x="1" y="9">319</text></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 10"><g id="g319"><rect x="0" y="0" width="24" height="10" /><text x="1" y="9">319</text></g></svg>
+
+```

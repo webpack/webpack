@@ -21,3 +21,9 @@ Stylesheet[0,20]
 ```
 a::not-my-pseudo {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::not-my-pseudo { }
+```

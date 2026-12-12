@@ -35,3 +35,9 @@ Stylesheet[0,41]
 ```
 @font-face{src:url(a.woff);font-family:x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face{src:url(a.woff);font-family:x}
+```

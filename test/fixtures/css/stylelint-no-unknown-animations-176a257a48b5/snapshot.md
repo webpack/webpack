@@ -37,3 +37,9 @@ Stylesheet[0,68]
 ```
 @keyframes foo{}a{animation:var(--custom-property)2s linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {} a { animation: var(--custom-property) 2s linear; }
+```

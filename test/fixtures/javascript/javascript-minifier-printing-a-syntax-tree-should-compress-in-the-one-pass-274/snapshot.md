@@ -47,3 +47,9 @@ function f(a){if(a)return;try{g()}catch(e){}}
 ```
 function f(t){if(!t)try{g()}catch(t){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a)return;try{g()}catch(e){}}
+```

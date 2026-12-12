@@ -43,3 +43,11 @@ var e=Math.random();console.log(e<1);
 ```
 console.log(Math.random()<1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var e = Math.random();
+console.log(e < 1);
+
+```

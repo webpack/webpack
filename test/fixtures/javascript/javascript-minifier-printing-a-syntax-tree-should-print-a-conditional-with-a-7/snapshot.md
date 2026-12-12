@@ -52,3 +52,9 @@ function f(x,y,g){return[x===y?!0:1?(g(),!0):!1]}
 ```
 function f(x,y,g){return[x===y||(g(),!0)]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[x===y?!0:1?(g(),!0):!1]}
+```

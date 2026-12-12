@@ -27,3 +27,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[11,11]:eof-in-template
 ```
 <template>x</template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<template>x
+```

@@ -33,3 +33,9 @@ a{overflow:hidden}
 ```
 a{overflow:hidden}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow:hidden}
+```

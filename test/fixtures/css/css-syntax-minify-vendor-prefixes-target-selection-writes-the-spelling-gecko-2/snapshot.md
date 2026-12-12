@@ -36,3 +36,9 @@ a{-moz-text-size-adjust:none;text-size-adjust:none}
 ```
 a{-moz-text-size-adjust:none;text-size-adjust:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-moz-text-size-adjust:none;text-size-adjust:none}
+```

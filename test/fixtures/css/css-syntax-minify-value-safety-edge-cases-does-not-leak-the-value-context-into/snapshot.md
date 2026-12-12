@@ -27,3 +27,9 @@ Stylesheet[0,16]
 ```
 #Face{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#Face{color:red}
+```

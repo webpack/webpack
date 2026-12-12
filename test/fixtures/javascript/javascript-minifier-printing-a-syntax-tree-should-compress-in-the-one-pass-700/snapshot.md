@@ -127,3 +127,9 @@ new WeakSet;new WeakSet([{},[],function(){},()=>{}]);new WeakSet([1]);new WeakSe
 ```
 new WeakSet([1]),new WeakSet([,{}]),new WeakMap([[1,1]]),new WeakMap([[]]),new WeakMap([1]),new WeakMap([,]),new Map([,]),new Map("ab"),JSON.stringify(1),x=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new WeakSet;new WeakSet([{},[],function(){},()=>{}]);new WeakSet([1]);new WeakSet([,{}]);new WeakMap([[{},1],[[]]]);new WeakMap([[1,1]]);new WeakMap([[]]);new WeakMap([1]);new WeakMap([,]);new Map([[1],[]]);new Map([,]);new Map("ab");new Set([1]);JSON.stringify(1);x=1
+```

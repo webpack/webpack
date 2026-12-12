@@ -30,3 +30,16 @@ foo = { 1: bar };
 #!/usr/bin/env node
 foo={1:bar};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env node
+/**
+ * @format
+ *                      @noflow
+ */
+
+foo = {"1":bar} // "1" should quoted
+
+```

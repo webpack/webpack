@@ -23,3 +23,10 @@ Program[0,36] sourceType="module"
 ```
 universe.milkyway.solarsystem.Earth;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+universe.milkyway.solarsystem.Earth
+
+```

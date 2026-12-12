@@ -40,3 +40,10 @@ Program[0,10] sourceType="script"
   body[1]: ExpressionStatement[8,10]
     expression: Identifier[8,9] name="z"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x <!--y
+z;
+```

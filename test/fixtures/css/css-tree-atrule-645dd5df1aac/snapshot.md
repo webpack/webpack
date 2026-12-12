@@ -33,3 +33,9 @@ Stylesheet[0,98]
 ```
 @atrule x y{s{p:v}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@atrule/*test*/x/*test*/ y/*test*/{/*test*/s/*test*/{/*test*/p/*test*/:/*test*/v/*test*/}/*test*/}
+```

@@ -33,3 +33,9 @@ a {
 ```
 a{color:red;grid-area:2/1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-column:1;color:red;grid-row:2}
+```

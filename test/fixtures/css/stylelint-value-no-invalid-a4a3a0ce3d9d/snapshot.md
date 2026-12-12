@@ -36,3 +36,9 @@ a {
 ```
 a{height:min(1px + 2,5px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: min(1px + 2, 5px); }
+```

@@ -147,3 +147,13 @@ function a(){var k=function(){if(p)q();r()}();x()}function b(){let k=function(){
 ```
 function a(){p&&q(),r(),x()}function b(){{let v=p();v&&r(v)}x()}function c(){x(function(){p&&q(),r()}())}function d(){(function(){p&&q(),r()})();x(1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { var k = function () { if (p) q(); r(); }(); x(); }
+function b() { let k = function () { let v = p(); if (v) r(v); }(); x(); }
+function c() { var k = function () { if (p) q(); r(); }(); x(k); }
+function d() { var j = 1, k = function () { if (p) q(); r(); }(); x(j); }
+
+```

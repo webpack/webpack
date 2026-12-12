@@ -42,3 +42,9 @@ a {
 ```
 a{color:#000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsl(FROM lch(0 0 10) 0 s l) }
+```

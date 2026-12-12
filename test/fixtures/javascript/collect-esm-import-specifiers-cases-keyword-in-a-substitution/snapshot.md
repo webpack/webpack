@@ -32,3 +32,9 @@ import "./b";
 ```
 const s=`x${import("./a")}y`;import"./b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = `x${import("./a")}y`; import "./b";
+```

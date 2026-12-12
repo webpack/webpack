@@ -18,3 +18,10 @@ Program[0,14] sourceType="module"
 "Hello\
 world";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"Hello\
+world"
+```

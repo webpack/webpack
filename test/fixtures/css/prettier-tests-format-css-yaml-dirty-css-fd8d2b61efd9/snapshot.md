@@ -39,3 +39,21 @@ Stylesheet[0,86]
 ```
 --- hello: world a: - 123 - 666 --- .class {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+hello:     world
+a:       
+            - 123
+            - 666
+---
+
+.class {
+
+
+
+}
+
+```

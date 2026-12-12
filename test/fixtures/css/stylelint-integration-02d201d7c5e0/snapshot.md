@@ -28,3 +28,11 @@ a {
 ```
 a{top:.123px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      /* stylelint-disable-line */ a { top: 0.123px; }
+    
+```

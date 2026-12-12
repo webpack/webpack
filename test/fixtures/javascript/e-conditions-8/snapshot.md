@@ -64,3 +64,17 @@ function f(){if(x)y=3;else y=4;if(x)y+=3;else y+=4;if(x)y=3;else z=4}
 ```
 function f(){y=x?3:4,x?y+=3:y+=4,x?y=3:z=4}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+	if (x) y = 3;
+	else y = 4;
+	if (x) y += 3;
+	else y += 4;
+	if (x) y = 3;
+	else z = 4;
+}
+
+```

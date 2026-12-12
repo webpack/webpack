@@ -54,3 +54,9 @@ function f(o, t) {
 ```
 function f(o,t){var w=typeof o==="string"?!o:void 0;g();t.w=w;return t}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,t){var w=typeof o==="string"?!o:void 0;g();t.w=w;return t}
+```

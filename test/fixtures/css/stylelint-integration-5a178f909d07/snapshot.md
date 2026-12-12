@@ -29,3 +29,9 @@ Stylesheet[0,35]
 ```
 @example custom-ident{foo:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@example custom-ident { foo: red; }
+```

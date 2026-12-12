@@ -31,3 +31,9 @@ export async function f() {
 ```
 export async function f(){await import("./a")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export async function f() { await import("./a"); }
+```

@@ -30,3 +30,9 @@ a {
 ```
 a{background-position:10%73%,90%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-position:10%73%,90%}
+```

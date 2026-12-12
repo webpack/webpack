@@ -30,3 +30,9 @@ Stylesheet[0,21]
 ```
 @font-face{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { a:b {} }
+```

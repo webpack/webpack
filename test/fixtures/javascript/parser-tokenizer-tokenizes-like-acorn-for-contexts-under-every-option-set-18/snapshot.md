@@ -27,3 +27,9 @@ switch (a) {
 ```
 switch(a){case/re/:}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case /re/: }
+```

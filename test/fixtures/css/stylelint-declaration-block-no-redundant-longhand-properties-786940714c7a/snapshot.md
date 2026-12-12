@@ -31,3 +31,9 @@ div {
 ```
 div{overscroll-behavior:auto contain}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div { overscroll-behavior-y: contain; overscroll-behavior-x: auto; }
+```

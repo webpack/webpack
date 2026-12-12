@@ -47,3 +47,9 @@ function f() {
   b();
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(x)return;a();b()}
+```

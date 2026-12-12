@@ -55,3 +55,9 @@ h(g());
 ```
 !function(){function f(){return g()}h(f())}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){function f(){return g()}h(f())})()
+```

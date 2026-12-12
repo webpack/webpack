@@ -26,3 +26,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,15]:unexpected-end-tag
 ```
 <div>x</div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div></sarcasm>x
+```

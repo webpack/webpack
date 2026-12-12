@@ -29,3 +29,9 @@ a {
 ```
 a{transform:skewX(var(--a))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:skewX(var(--a))}
+```

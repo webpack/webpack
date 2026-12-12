@@ -33,3 +33,9 @@ a{font-family:Foo}
 ```
 a{font-family:"Foo"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:"Foo"}
+```

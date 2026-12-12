@@ -62,3 +62,9 @@ Program[0,86] sourceType="module"
 ```
 (function(){if(init()){function g(){return A}}init(g);var A=4;console.log(g(),g())})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){if(init()){function g(){return A}}init(g);var A=4;console.log(g(),g())})()
+```

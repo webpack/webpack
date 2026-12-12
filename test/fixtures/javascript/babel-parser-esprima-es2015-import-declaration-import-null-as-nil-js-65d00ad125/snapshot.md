@@ -26,3 +26,10 @@ import { null as nil } from "bar";
 ```
 import{null as nil}from"bar";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { null as nil } from "bar"
+
+```

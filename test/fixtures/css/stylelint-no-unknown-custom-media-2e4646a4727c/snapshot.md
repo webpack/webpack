@@ -25,3 +25,9 @@ error[14,14]:eof-in-qualified-rule
 ```
 @media all {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all {};
+```

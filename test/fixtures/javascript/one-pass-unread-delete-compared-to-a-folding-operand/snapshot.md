@@ -64,3 +64,17 @@ var picked=function(key){switch(key){case delete(0,"unused")<("text"&&Infinity):
 ```
 var picked="matched";console.log(picked);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var picked = (function (key) {
+	switch (key) {
+		case delete (0, "unused") < ("text" && Infinity):
+			return "matched";
+	}
+	return "missed";
+})(true);
+console.log(picked);
+
+```

@@ -35,3 +35,9 @@ Stylesheet[0,18]
 ```
 .v:has(.a)~.s{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.v:has(.a)~.s{x:1}
+```

@@ -57,3 +57,9 @@ if(s){if(a){f()}else{if(b){g()}}}else{h()}
 ```
 s?a?f():b&&g():h();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (s) { if (a) { f() } else { if (b) { g() } } } else { h() }
+```

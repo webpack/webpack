@@ -30,3 +30,9 @@ Stylesheet[0,32]
 ```
 :nth-last-child(odd){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:Nth-last-Child(2n+1){color:red}
+```

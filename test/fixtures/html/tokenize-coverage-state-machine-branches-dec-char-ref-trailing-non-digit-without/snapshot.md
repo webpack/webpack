@@ -25,3 +25,9 @@ warning[5,6]:missing-semicolon-after-character-reference warning[0,6]:expected-d
 ```
 aAb
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a&#65b
+```

@@ -34,3 +34,12 @@ length 1129, sha256 d4e42f7d80a03926
 …
 ></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></div></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 522, sha256 ea758f2b158ac848
+<!doctype html><body><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div
+…
+div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div><div>x
+```

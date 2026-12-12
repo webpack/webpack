@@ -43,3 +43,10 @@ function f(){if(x()){return a}return a}
 ```
 function f(){return x(),a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { if (x()) { return a } return a; }
+
+```

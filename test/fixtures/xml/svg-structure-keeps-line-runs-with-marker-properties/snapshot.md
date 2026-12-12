@@ -34,3 +34,13 @@ Document[0,129]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path marker-end="url(#missing)" d="M10 50h10 10"/><path d="M10 50h10 10"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<path marker-end="url(#missing)" d="M10 50 h10 10"/>
+	<path d="M10 50 h10 10"/>
+</svg>
+
+```

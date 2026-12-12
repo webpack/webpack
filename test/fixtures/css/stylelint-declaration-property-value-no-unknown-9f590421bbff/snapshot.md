@@ -31,3 +31,9 @@ a {
 ```
 a{anchor-name:--bar,--qux}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { anchor-name: --bar, --qux; }
+```

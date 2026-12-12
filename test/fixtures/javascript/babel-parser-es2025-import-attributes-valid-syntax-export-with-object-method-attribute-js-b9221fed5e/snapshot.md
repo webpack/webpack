@@ -32,3 +32,10 @@ export { default } from "foo.json"with{ type: "json", hasOwnProperty: "true" };
 ```
 export{default}from"foo.json"with{type:"json",hasOwnProperty:"true"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { default } from "foo.json" with { type: "json", hasOwnProperty: "true" };
+
+```

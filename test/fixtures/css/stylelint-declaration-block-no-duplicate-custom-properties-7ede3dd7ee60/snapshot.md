@@ -32,3 +32,9 @@ a {
 ```
 a{color:var(--custom-property,--custom-property)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: var(--custom-property, --custom-property) }
+```

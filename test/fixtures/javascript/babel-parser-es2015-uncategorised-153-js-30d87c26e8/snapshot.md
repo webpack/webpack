@@ -33,3 +33,9 @@ function f({ x } = { x: 10 }) {}
 ```
 function f({x}={x:10}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f({x} = {x: 10}) {}
+```

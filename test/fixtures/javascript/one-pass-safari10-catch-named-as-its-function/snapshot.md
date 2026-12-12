@@ -78,3 +78,19 @@ var seen=[];(function f(){seen.push(typeof f);try{seen.push(typeof f)}catch(f){s
 ```
 var seen=[];!function e(){seen.push(typeof e);try{seen.push(typeof e)}catch(e){seen.push(e)}}(),console.log(seen);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var seen = [];
+(function f() {
+	seen.push(typeof f);
+	try {
+		seen.push(typeof f);
+	} catch (f) {
+		seen.push(f);
+	}
+})();
+console.log(seen);
+
+```

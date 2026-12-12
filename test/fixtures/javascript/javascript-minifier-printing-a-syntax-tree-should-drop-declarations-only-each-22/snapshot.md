@@ -59,3 +59,9 @@ Program[0,74] sourceType="module"
 ```
 g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){var a; function f(){return a} function u(){return f()} g()})()
+```

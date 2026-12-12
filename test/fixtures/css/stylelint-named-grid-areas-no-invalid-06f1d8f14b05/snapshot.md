@@ -28,3 +28,12 @@ a {
 ```
 a{grid-template-areas:""}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	grid-template-areas: /* none */
+			"" /* none */;
+}
+```

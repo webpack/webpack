@@ -33,3 +33,9 @@ a {
 ```
 a{x:hsl(var(--h),100%,50%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:hsl(var(--h),100%,50%)}
+```

@@ -25,3 +25,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 ```
 ab
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<td>a</td><tr><td>b
+```

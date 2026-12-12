@@ -26,3 +26,9 @@ a {
   &::before {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &::before {} }
+```

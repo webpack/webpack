@@ -28,3 +28,9 @@ a {
 ```
 a{color:-moz-initial}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: -moz-initial; }
+```

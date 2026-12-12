@@ -28,3 +28,12 @@ Foo;
 ```
 namespace;Foo;{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+namespace
+Foo
+{}
+
+```

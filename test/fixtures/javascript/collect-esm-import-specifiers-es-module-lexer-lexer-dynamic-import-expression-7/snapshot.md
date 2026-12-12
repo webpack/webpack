@@ -31,3 +31,9 @@ import((() => "foo")(x, y), attributes);
 ```
 import((()=>"foo")(x,y),attributes);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import((() => { return "foo" })(x, y), attributes)
+```

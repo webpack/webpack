@@ -146,3 +146,34 @@ function label(options){return options.label||"none"}function enabled(options,va
 ```
 function label(e){return e.label||"none"}function enabled(e,n){return e.enabled&&n}var counter={count:0,get next(){return++this.count}};function getter(){return counter.next?counter.next:0}console.log(label({label:"x"}),label({}),enabled({enabled:1},"on"),enabled({enabled:""},"on"),getter());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function label(options) {
+	if (options.label) return options.label;
+	return "none";
+}
+function enabled(options, value) {
+	if (options.enabled) return value;
+	return options.enabled;
+}
+var counter = {
+	count: 0,
+	get next() {
+		return ++this.count;
+	}
+};
+function getter() {
+	if (counter.next) return counter.next;
+	return 0;
+}
+console.log(
+	label({ label: "x" }),
+	label({}),
+	enabled({ enabled: 1 }, "on"),
+	enabled({ enabled: "" }, "on"),
+	getter()
+);
+
+```

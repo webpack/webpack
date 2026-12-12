@@ -37,3 +37,9 @@ Stylesheet[0,56]
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo:last-child { .bar:first-child { .baz:visited {} } }
+```

@@ -63,3 +63,31 @@ x {
 ```
 x{p:v}@media test{a{p:v}@page{p:v}b{p:v}}y{p:v}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x {
+    p:v;
+}
+
+@media test {
+    a {
+        p:v;
+    }
+
+    /* comment */
+
+    @page {
+        p: v;
+    }
+
+    b {
+        p:v;
+    }
+}
+
+y {
+    p:v;
+}
+```

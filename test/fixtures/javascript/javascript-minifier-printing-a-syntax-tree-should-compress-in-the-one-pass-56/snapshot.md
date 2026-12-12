@@ -63,3 +63,9 @@ function f(o){const[,a]=o,{b}=o;const[c]=o;c=1;return a+b+c}
 ```
 function f(o){const[,c]=o,{b:n}=o,[t]=o;return t=1,c+n+t}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o){ const [, a] = o, { b } = o; const [c] = o; c = 1; return a + b + c }
+```

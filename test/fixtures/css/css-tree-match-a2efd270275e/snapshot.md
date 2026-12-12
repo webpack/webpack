@@ -29,3 +29,9 @@ a {
 ```
 a{p:progid:foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:progid:foo}
+```

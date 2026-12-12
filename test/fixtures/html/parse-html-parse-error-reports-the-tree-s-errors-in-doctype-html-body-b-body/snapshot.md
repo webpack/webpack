@@ -32,3 +32,9 @@ warning[22,25]:unexpected-start-tag-after-body warning[25,32]:expected-one-end-t
 ```
 <!doctype html><b></b></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html></body><b></body>
+```

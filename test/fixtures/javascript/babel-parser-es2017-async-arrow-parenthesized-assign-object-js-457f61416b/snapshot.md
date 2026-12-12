@@ -31,3 +31,9 @@ async ({ __proto__: x, __proto__: y }) => {};
 ```
 async({__proto__:x,__proto__:y})=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async ({ __proto__: x, __proto__: y }) => {}
+```

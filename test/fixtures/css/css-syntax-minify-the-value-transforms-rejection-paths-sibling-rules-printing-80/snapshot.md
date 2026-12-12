@@ -51,3 +51,9 @@ a {
 ```
 a{top:0;& i{top:1px}}b{top:0;& i{top:1px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{top:0;& i{top:1px}}b{top:0;& i{top:1px}}
+```

@@ -22,3 +22,9 @@ Stylesheet[0,31]
 ```
 ::selection:window-inactive {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::selection:window-inactive { }
+```

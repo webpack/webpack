@@ -35,3 +35,9 @@ a {
 ```
 a{background:0%0%/50%auto red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:0% 0%/50% auto red}
+```

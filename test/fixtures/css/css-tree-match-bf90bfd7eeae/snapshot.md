@@ -29,3 +29,9 @@ a {
 ```
 a{p:foo 1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:foo 1px}
+```

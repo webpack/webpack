@@ -32,3 +32,17 @@ Stylesheet[0,44]
 ```
 ---yaml title: Hello slug: home --- a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---yaml
+
+title: Hello
+slug: home
+
+---
+
+a {}
+
+```

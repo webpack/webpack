@@ -57,3 +57,9 @@ function f(){var m=function(){};h(m)}function i(){var n=1;g(n)}
 ```
 function f(){var n=/* keep */function(){};h(n)}function i(){g(1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var m = /* keep */ function(){}; h(m) } function i(){ /* keep */ var n = 1; g(n) }
+```

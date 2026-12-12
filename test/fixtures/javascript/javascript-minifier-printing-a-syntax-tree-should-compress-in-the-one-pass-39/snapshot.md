@@ -49,3 +49,9 @@ function h(c){if(c){var a=f(),b=2}return b}
 ```
 function h(c){if(c){f();var n=2}return n}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function h(c) { if (c) { var a = f(), b = 2 } return b }
+```

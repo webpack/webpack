@@ -34,3 +34,9 @@ a {
 ```
 a{font-style:oblique 15deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-style:oblique calc(10deg + 5deg)}
+```

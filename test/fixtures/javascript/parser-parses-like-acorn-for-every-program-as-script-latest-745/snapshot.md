@@ -38,3 +38,9 @@ let [z] = 1;
 ```
 let[x]=1;let[y]=1;let[z]=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"let /* \r */ [x] = 1; let /*   */ [y] = 1; let /*   */ [z] = 1;"
+```

@@ -34,3 +34,9 @@ Stylesheet[0,26]
 ```
 :host(.a.b){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:host(  .a.b  ){color:red}
+```

@@ -39,3 +39,9 @@ x,
 ```
 x,!!(1==function(){g()}());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x,!!(1==function(){g()}())
+```

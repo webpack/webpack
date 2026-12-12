@@ -35,3 +35,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[19,19]:expected-closing-
 ```
 <dd>a<section><dt>b</dt></section>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<dd>a<section><dt>b
+```

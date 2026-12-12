@@ -28,3 +28,9 @@ a {
 ```
 a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a {/*\r\n*/\n color: red;}"
+```

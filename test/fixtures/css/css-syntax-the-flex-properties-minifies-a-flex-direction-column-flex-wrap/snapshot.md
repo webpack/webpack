@@ -30,3 +30,9 @@ a {
 ```
 a{flex-direction:column;flex-wrap:balance}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-direction:column;flex-wrap:balance}
+```

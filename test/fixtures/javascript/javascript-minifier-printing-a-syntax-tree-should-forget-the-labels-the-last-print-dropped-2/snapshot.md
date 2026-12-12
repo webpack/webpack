@@ -32,3 +32,11 @@ outer: inner: b();
 ```
 a();outer:inner:b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a();
+outer: /*! keep */ inner: b();
+
+```

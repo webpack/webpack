@@ -54,3 +54,9 @@ function f(){function g(a,b=1){return a}return[g(1,2),g(3,4)]}
 ```
 function f(){return[1,3]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){function g(a,b=1){return a}return[g(1,2),g(3,4)]}
+```

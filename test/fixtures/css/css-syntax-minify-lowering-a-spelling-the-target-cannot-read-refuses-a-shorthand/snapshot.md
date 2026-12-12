@@ -34,3 +34,9 @@ a{place-items:var(--x)}
 ```
 a{place-items:var(--x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{place-items:var(--x)}
+```

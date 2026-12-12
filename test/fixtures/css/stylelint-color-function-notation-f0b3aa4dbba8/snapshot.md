@@ -41,3 +41,9 @@ a {
 ```
 a{color:hsl(var(--hue) var(--sat) var(--sat) / var(--alpha))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsl(var(--hue) var(--sat) var(--sat) / var(--alpha)) }
+```

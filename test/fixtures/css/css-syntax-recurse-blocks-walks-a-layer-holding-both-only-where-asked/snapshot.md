@@ -54,3 +54,9 @@ AtRule(layer)[0,21] Whitespace[6,7] /Whitespace Ident[7,8] /Ident /AtRule
 ```
 @layer a{d{e{top:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a{d{e{top:0}}}
+```

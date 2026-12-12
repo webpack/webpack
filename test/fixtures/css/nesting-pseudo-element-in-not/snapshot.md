@@ -44,3 +44,10 @@ Stylesheet[0,50]
 ```
 .parent,:not(:before){.target{color:#010203}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.parent,:not(::before){.target{color:rgb(1,2,3)}}
+
+```

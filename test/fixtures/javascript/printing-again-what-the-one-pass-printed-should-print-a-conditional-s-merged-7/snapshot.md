@@ -43,3 +43,9 @@ function w(a) {
 ```
 function w(a){x=function(b){return b}(a||g())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function w(a){x=(function(b){return b})(a||g())}
+```

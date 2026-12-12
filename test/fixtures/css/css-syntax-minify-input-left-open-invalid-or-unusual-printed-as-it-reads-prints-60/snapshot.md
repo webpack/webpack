@@ -40,3 +40,9 @@ A {
 ```
 A{border-radius:1px;BORDER-RAD;ius:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+A{BORDER-RADIUS:1PX}A{BORDER-RAD;IUS:1PX}
+```

@@ -70,3 +70,13 @@ var u=(()=>{})(a),v=function(){}(b(),1);f((()=>{})(c));w=(()=>{})(...d);x=functi
 ```
 var u=void a,v=void b();f(void c),w=(()=>{})(...d),x=function(a={}){}(e);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var u = (() => {})(a), v = (function () {})(b(), 1);
+f((() => {})(c));
+w = (() => {})(...d);
+x = (function (a = {}) {})(e);
+
+```

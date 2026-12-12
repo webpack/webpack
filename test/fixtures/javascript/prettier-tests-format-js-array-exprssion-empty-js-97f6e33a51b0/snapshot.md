@@ -40,3 +40,11 @@ const b =
 ```
 const a=someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression||[];const b=someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression||{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression || [];
+const b = someVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeryVeLong.Expression || {};
+
+```

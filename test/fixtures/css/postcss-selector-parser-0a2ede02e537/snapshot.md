@@ -34,3 +34,9 @@ a:before, a:after {
 ```
 a:after,a:before{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:before, a:after{color:red}
+```

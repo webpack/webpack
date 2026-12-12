@@ -51,3 +51,21 @@ switch (1) {
 ```
 switch(1){case 1:{{}using x=bar()}default:{{}using x=bar()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(1) {
+  case 1:
+    {
+      {}
+      using x = bar();
+    }
+  default:
+    {
+      {}
+      using x = bar();
+    }
+}
+
+```

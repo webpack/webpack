@@ -47,3 +47,9 @@ function f(a,o){if(a)return;for(var k of o)g(k)}
 ```
 function f(f,o){if(!f)for(var r of o)g(r)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,o){if(a)return;for(var k of o)g(k)}
+```

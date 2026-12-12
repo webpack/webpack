@@ -26,3 +26,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[19,19]:expected-closing-
 ```
 <body><?t 1?><span></span></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><?t 1?><span>
+```

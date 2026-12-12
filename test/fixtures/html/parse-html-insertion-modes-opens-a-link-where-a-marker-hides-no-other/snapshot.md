@@ -27,3 +27,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[12,12]:expected-closing-
 ```
 <applet><a>x</a></applet>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<applet><a>x
+```

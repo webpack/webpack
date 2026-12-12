@@ -34,3 +34,9 @@ a {
 ```
 a{animation:foo.8s ease-in-out -20ms}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: foo 0.8s ease-in-out -20ms; }
+```

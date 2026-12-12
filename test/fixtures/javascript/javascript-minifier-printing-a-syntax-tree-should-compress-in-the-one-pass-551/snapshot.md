@@ -43,3 +43,9 @@ Program[0,33] sourceType="module"
 ```
 (0,eval)(),f(),(0,eval)();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(0,1,eval)(),(0,1,f)(),(0,eval)()
+```

@@ -23,3 +23,9 @@ Declaration[0,10] name="color" value=""
 Declaration[12,34] name="background" value=""
 Url[24,34] name="" value="a.png"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+color: red; background: url(a.png)
+```

@@ -25,3 +25,10 @@ foo ?? 1;
 ```
 foo??1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo ?? 1;
+
+```

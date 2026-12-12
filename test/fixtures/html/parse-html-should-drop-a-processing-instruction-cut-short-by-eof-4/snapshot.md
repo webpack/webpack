@@ -25,3 +25,9 @@ warning[0,6]:expected-doctype-but-got-start-tag error[15,15]:eof-in-processing-i
 ```
 <body>x</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body>x<?t data
+```

@@ -41,3 +41,9 @@ Stylesheet[0,51]
 ```
 @scope(.card){.a{padding:env(safe-area-inset-top)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope(.card){.a{padding:env(safe-area-inset-top)}}
+```

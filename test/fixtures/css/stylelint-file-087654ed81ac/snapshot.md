@@ -35,3 +35,15 @@ a {
 ```
 a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable block-no-empty */
+a { color: red; }
+
+/* stylelint-disable foo */
+a { color: red; }
+
+
+```

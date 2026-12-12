@@ -30,3 +30,9 @@ a::BEFORE {
 ```
 a:before{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::BEFORE{b:c}
+```

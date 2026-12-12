@@ -45,3 +45,9 @@ Stylesheet[0,62]
 ```
 @container scroll-state(stuck:top) and style(--x: 1){a{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container scroll-state(stuck : top) and style(--x: 1){a{x:1}}
+```

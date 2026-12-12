@@ -30,3 +30,11 @@ warning[8,9]:missing-qualified-rule-block
 ```
 {y/**/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ {
+y/**/;
+}
+```

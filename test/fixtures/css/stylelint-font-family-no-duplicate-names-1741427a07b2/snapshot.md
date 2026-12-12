@@ -39,3 +39,9 @@ a {
 ```
 a{font:1em Lucida Grande,Arial,"sans-serif",sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: 1em "Lucida Grande", 'Arial', "sans-serif", sans-serif; }
+```

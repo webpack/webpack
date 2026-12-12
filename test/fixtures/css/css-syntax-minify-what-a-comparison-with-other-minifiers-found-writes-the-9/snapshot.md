@@ -34,3 +34,9 @@ a {
 ```
 a{animation:x 1s ease steps(2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s ease steps(2)}
+```

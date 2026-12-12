@@ -30,3 +30,9 @@ a:nth-last-child(1) {
 ```
 a:last-child{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-last-child(1){b:c}
+```

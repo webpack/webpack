@@ -42,3 +42,9 @@ a {
 ```
 a{color:oklch(from hsl(270deg 60% 50%) l c h)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklch(from hsl(270deg 60% 50%) l c h) }
+```

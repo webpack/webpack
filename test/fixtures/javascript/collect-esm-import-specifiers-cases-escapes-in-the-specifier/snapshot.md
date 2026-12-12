@@ -27,3 +27,9 @@ import("./c");
 ```
 import"./a..b";import("./c");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import "./a\x2e\u{2e}b"; import("\u002E/c");
+```

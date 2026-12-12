@@ -27,3 +27,9 @@ Stylesheet[0,39]
   &:horizontal {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::-webkit-scrollbar { &:horizontal {} }
+```

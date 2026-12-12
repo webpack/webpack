@@ -123,3 +123,18 @@ function g(){console.log("g")}(g(),"0b1")!=1?console.log("ne"):console.log("eq")
 ```
 function g(){console.log("g")}g(),console.log("eq"),console.log((g(),"y")),console.log((g(),"0b1")<2&&"lt"),console.log((g(),"joined")),console.log((g(),"t"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g() {
+	console.log("g");
+}
+if ((g(), "0b1") != 1) console.log("ne");
+else console.log("eq");
+console.log((g(), "0o7") == 7 ? "y" : "n");
+console.log((g(), "0b1") < 2 && "lt");
+console.log((g(), "0b1") + 1 ? "joined" : "empty");
+console.log((g(), "0b1") === 1 ? "s" : "t");
+
+```

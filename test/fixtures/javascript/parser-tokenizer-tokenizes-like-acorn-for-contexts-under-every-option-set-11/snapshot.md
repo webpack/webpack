@@ -35,3 +35,9 @@ function* g() {}
 ```
 x=function*(){}/2;function*g(){}/re/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = function* () {} / 2; function* g() {} /re/
+```

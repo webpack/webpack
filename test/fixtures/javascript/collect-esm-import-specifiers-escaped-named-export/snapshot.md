@@ -32,3 +32,11 @@ export { a as alias } from "fixed";
 ```
 export{async}from"braced";export{a as alias}from"fixed";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { asyn\u{63} as async } from "braced";
+export { \u0061 as alias } from "fixed";
+
+```

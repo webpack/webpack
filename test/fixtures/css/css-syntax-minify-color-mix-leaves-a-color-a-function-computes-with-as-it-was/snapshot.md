@@ -35,3 +35,9 @@ a {
 ```
 a{background:linear-gradient(hsl(209.32 16.5% 53.41%),red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:linear-gradient(hsl(209.32 16.5% 53.41%),red)}
+```

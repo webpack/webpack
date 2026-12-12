@@ -30,3 +30,11 @@ Stylesheet[0,57]
 ```
 @import url(x.css);@import url(y.css);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "UTF-8";
+@import url(x.css);
+@import url(y.css);
+```

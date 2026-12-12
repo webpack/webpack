@@ -32,3 +32,9 @@ a:not(*.g) {
 ```
 a:not(.g){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(*.g){b:c}
+```

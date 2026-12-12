@@ -130,3 +130,12 @@ n
 -body
 -html
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 560015, sha256 3bc585304b2f177a
+<p><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><
+…
+/span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><span>x</span><div>y</div>
+```

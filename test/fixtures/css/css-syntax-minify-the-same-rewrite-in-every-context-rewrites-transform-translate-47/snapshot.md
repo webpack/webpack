@@ -45,3 +45,9 @@ Stylesheet[0,53]
 ```
 @layer base{.a{transform:translateZ(calc(0% + 1px))}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{transform:translateZ(calc(0% + 1px))}}
+```

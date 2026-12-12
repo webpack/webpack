@@ -22,3 +22,11 @@ export {};
 ```
 export{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      export {};
+    
+```

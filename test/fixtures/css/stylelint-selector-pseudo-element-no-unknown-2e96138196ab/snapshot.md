@@ -29,3 +29,10 @@ Stylesheet[0,22]
 ```
 a, b > .foo::error {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a,
+b > .foo::error { }
+```

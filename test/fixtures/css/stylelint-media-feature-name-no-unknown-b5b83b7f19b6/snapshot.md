@@ -24,3 +24,9 @@ Stylesheet[0,45]
 ```
 @media screen and (my-media-feature-name) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen and (my-media-feature-name) { }
+```

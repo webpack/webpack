@@ -23,3 +23,9 @@ a {
   #ABABA {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { #ABABA {} }
+```

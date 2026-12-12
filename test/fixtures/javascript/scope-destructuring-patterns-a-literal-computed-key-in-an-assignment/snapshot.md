@@ -28,3 +28,9 @@ Program[0,19] sourceType="module"
 ```
 ({["a"]:b}=c);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ ['a']: b } = c);
+```

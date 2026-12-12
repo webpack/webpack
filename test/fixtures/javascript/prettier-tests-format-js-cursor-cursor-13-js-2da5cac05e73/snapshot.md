@@ -33,3 +33,12 @@ function myFunction() {
 ```
 import lib from"./lib.js";function myFunction(){return"foo"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+      import lib from './lib.js';
+  
+        function myFunction() { return 'foo'; }
+
+```

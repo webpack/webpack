@@ -46,3 +46,9 @@ for ([g = h] of i) ;
 ```
 [a=b]=c;({d=e}=f);for([g=h]of i);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[a = b] = c; ({ d = e } = f); for ([g = h] of i);
+```

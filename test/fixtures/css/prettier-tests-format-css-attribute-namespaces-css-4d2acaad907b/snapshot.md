@@ -49,3 +49,14 @@ Stylesheet[0,88]
 ```
 @namespace foo "http://www.example.com";[foo|att=val]{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@namespace foo "http://www.example.com";
+[foo|att=val] {}
+[*|att] {}
+[|att] {}
+[att] {}
+
+```

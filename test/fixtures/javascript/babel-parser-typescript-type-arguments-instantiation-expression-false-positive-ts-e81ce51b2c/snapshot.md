@@ -28,3 +28,10 @@ makeBox < number > [a];
 ```
 makeBox<number>[a];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+makeBox<number>[a]
+
+```

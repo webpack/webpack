@@ -24,3 +24,13 @@ class MyClass {}
 ```
 class MyClass{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class MyClass {
+  /*flow-include prop: string; */
+  /*      flow-include foo: number; */
+}
+
+```

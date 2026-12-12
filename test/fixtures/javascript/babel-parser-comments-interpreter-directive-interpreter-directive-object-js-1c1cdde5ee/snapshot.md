@@ -30,3 +30,12 @@ var { spawn } = x;
 #!/usr/bin/env babel-node
 var{spawn}=x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env babel-node
+
+var { spawn } = x;
+
+```

@@ -31,3 +31,9 @@ p {
 ```
 p{image:url(#foo);image:url(#bar)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { image: url(#foo); image: url(#bar); }
+```

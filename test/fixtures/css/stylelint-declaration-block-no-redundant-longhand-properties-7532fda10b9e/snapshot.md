@@ -31,3 +31,9 @@ div {
 ```
 div{overflow:hidden visible}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div { overflow-y: visible; overflow-x: hidden; }
+```

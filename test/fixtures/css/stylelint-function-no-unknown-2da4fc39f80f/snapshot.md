@@ -30,3 +30,9 @@ a {
 ```
 a{color:contrast-color(var(--qux))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: contrast-color(var(--qux)); }
+```

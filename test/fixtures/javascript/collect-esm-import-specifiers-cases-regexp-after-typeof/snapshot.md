@@ -29,3 +29,9 @@ import "./a";
 ```
 const t=typeof/"/;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const t = typeof /"/; import "./a";
+```

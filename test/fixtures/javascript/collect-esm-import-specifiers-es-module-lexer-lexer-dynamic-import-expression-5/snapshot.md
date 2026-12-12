@@ -28,3 +28,9 @@ import((() => "foo")());
 ```
 import((()=>"foo")());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import((() => { return "foo" })() /* comment */)
+```

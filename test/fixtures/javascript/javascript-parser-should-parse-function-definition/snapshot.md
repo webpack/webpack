@@ -61,3 +61,22 @@ fgh.sub;
 ```
 function abc(){}function cde(){}function fgh(){}abc("test");cde.abc("test");cde.ddd.abc("test");fgh;fgh.sub;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function abc() {}
+
+				function cde() {}
+
+				function fgh() {}
+				// @ts-expect-error
+				abc("test");
+				// @ts-expect-error
+				cde.abc("test");
+				// @ts-expect-error
+				cde.ddd.abc("test");
+				fgh;
+				// @ts-expect-error
+				fgh.sub;
+```

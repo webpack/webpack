@@ -33,3 +33,9 @@ Stylesheet[0,35]
 ```
 @media (width<=1000px){@b{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (max-width:1000px){a{};@b{}}
+```

@@ -83,3 +83,12 @@ second";
 @media (width>=600px){.card,.panel{color:red;--tokens:first second;content:"first\
 second";&:hover{margin:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width:600px){.card,.panel{color:red;--tokens: first
+  second;content:"first\
+second";&:hover{margin:0}}}
+
+```

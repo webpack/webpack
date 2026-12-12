@@ -149,3 +149,18 @@ function x(){y()}function y(){console.log(1)}function z(){function y(){console.l
 ```
 function z(){console.log(1),console.log(2)}z(),z();var q=g();function a(){b()}function b(){console.log(q)}function c(){function b(){console.log(3)}a(),b(),b()}c(),c();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function x() { y(); }
+function y() { console.log(1); }
+function z() { function y() { console.log(2); } x(); y(); }
+z(); z();
+var q = g();
+function a() { b(); }
+function b() { console.log(q); }
+function c() { var q = 3; function b() { console.log(q); } a(); b(); b(); }
+c(); c();
+
+```

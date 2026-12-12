@@ -35,3 +35,9 @@ hello <i x="1"></i><p a="1"></p>
 ```
 hello <i x=1></i><p a=1>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+hello <i x="1"></i><p a="1">
+```

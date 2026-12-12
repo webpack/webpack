@@ -38,3 +38,9 @@ a{-webkit-border-before:1px solid;border-right-width:2px}
 ```
 a{-webkit-border-before:1px solid;border-right-width:2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-border-before:1px solid;border-right-width:2px}
+```

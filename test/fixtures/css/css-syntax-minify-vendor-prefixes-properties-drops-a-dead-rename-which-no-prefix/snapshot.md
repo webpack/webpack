@@ -36,3 +36,9 @@ a{-webkit-margin-start:1px;margin-inline-start:1px}
 ```
 a{margin-inline-start:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-margin-start:1px;margin-inline-start:1px}
+```

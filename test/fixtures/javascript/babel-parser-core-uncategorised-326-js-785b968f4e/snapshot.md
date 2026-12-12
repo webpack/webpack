@@ -27,3 +27,9 @@ a.in / b;
 ```
 a.in/b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.in / b
+```

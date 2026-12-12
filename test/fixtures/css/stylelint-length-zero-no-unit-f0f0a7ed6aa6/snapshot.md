@@ -37,3 +37,9 @@ a {
 ```
 a{margin:var(--foo,0px)0 --bar(0px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: var(--foo, 0px) 0px --bar(0px); }
+```

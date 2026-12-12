@@ -34,3 +34,9 @@ var hi =
 ```
 var hi=function(...r){sayHi()};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var hi = function (...r) { sayHi() };
+```

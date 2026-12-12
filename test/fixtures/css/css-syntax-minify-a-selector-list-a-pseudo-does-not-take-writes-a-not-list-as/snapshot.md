@@ -52,3 +52,9 @@ p:not(:first-child,.lead){margin-top:1em}
 ```
 p:not(:first-child,.lead){margin-top:1em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p:not(:first-child,.lead){margin-top:1em}
+```

@@ -30,3 +30,9 @@ a {
 ```
 a{padding:6.12345%3.1234%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: 6.12345% 3.1234%; }
+```

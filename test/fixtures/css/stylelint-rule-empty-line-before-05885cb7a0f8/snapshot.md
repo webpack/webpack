@@ -21,3 +21,14 @@ Stylesheet[0,14]
 ```
 b {}a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b
+{}
+  	
+
+a
+{}
+```

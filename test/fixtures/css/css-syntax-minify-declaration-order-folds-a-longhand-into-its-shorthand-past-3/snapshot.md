@@ -42,3 +42,9 @@ a{-ms-flex:1;flex:1;-ms-flex-preferred-size:100%;flex-basis:100%}
 ```
 a{flex:100%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-ms-flex:1;flex:1;-ms-flex-preferred-size:100%;flex-basis:100%}
+```

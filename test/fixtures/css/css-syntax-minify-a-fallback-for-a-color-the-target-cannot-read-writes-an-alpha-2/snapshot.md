@@ -42,3 +42,9 @@ a{color:hwb(194 0% 0% / .999)}
 ```
 a{color:#00c3ff;color:hwb(194 0% 0% / .999)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:hwb(194 0% 0% / .999)}
+```

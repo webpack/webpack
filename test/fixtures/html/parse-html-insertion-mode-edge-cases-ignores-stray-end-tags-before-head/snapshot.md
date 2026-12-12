@@ -32,3 +32,9 @@ warning[0,6]:expected-doctype-but-got-end-tag warning[0,6]:unexpected-end-tag-be
 ```
 <p>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</div><p>x</p>
+```

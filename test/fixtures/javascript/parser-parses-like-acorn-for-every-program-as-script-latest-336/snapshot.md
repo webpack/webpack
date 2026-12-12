@@ -31,3 +31,9 @@ class A {
 ```
 class A{m=new.target}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { m = new.target }
+```

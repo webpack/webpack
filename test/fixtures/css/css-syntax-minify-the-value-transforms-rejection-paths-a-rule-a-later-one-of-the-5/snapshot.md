@@ -58,3 +58,9 @@ Stylesheet[0,95]
 ```
 @media all{.d{width:2px}.c{color:red;width:3px;margin-left:.75em}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{.c{margin-left:1em;width:1px}.d{width:2px}.c{width:3px;margin-left:.75em;color:red}}
+```

@@ -36,3 +36,15 @@ class A {
 ```
 class A{constructor(){new.target}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				class A {
+					constructor() {
+						new.target;
+					}
+				}
+			
+```

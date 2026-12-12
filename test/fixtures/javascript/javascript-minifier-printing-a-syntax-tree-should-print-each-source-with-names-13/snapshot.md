@@ -65,3 +65,9 @@ export default(class{}).name;
 ```
 export default(class{}).name;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (class C {}).name
+```

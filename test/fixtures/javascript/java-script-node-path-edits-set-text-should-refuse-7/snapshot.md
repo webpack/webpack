@@ -31,3 +31,9 @@ function f() {
 ```
 function f(){let[a]=b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){let [a]=b;}
+```

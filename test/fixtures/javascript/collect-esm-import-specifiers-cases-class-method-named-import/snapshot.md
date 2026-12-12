@@ -36,3 +36,9 @@ class A {
 ```
 class A{import(a){}export(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { import(a) {} export() {} }
+```

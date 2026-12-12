@@ -55,3 +55,11 @@ o.__proto__=p;function a(){var{x,y}={x:1};return x}
 ```
 o.__proto__=p;function a(){var{x:o,y:r}={x:1};return o}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+o.__proto__ = p;
+function a() { var { x, y } = { x: 1 }; return x; }
+
+```

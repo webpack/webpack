@@ -23,3 +23,9 @@ Stylesheet[0,34]
 ```
 @media (forced-colors: active) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (forced-colors: active) { }
+```

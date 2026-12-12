@@ -27,3 +27,9 @@ a {
 ```
 a{p:bar12}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:bar12}
+```

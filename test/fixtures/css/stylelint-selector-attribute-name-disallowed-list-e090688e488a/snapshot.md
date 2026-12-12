@@ -23,3 +23,9 @@ Stylesheet[0,19]
 ```
 a[href$=".pdf"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[href$=".pdf"] { }
+```

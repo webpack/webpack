@@ -29,3 +29,9 @@ Program[0,18] sourceType="module"
 ```
 (1/n)**(1/2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(1 / n) ** (1 / 2)
+```

@@ -21,3 +21,15 @@ Root[0,55]
 }
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```jsonc
+   // comment
+{
+     "foo"   :    "bar"
+}
+```
+
+````

@@ -28,3 +28,10 @@ Document[0,186]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="a"><stop stop-color="red"/></linearGradient><rect width="1" height="1" fill="url(#\61)"/><path id="unused" d="M0 0h1"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="a"><stop stop-color="red"/></linearGradient><rect width="1" height="1" fill="url(#\61)"/><path id="unused" d="M0 0h1"/></svg>
+
+```

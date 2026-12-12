@@ -28,3 +28,14 @@ Root[0,75]
 
 <mailto:hello@example.com>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<https://www.example.com>
+
+<hello@example.com>
+
+<mailto:hello@example.com>
+
+```

@@ -31,3 +31,9 @@ FOO&amp;&amp;&amp;&gt;BAR
 ```
 FOO&&&>BAR
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+FOO&&&&gt;BAR
+```

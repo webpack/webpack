@@ -32,3 +32,9 @@ a {
 ```
 a{font-family:"font",var(--font)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "font", var(--font); }
+```

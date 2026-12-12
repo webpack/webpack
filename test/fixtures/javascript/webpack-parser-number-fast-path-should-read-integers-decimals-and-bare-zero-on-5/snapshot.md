@@ -25,3 +25,9 @@ var x = 100;
 ```
 var x=100;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 100.
+```

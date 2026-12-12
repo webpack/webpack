@@ -39,3 +39,9 @@ a[type = "value"].class[data-val] {
 ```
 a[type=value].class[data-val]{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[ type = "value"].class[data-val] { top: 0; }
+```

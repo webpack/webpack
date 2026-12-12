@@ -30,3 +30,15 @@ a {
 ```
 a{border-radius:1em 0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+			a {
+				border-radius:
+					1em
+					0; /* comment */
+			}
+		
+```

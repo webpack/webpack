@@ -39,3 +39,9 @@ x =
 ```
 x={m(){()=>super.x}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { m() { () => super.x } }
+```

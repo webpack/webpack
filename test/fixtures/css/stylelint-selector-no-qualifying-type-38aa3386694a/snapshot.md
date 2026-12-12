@@ -20,3 +20,9 @@ Stylesheet[0,11]
 ```
 :not(p) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not(p) { }
+```

@@ -35,3 +35,9 @@ a {
 ```
 a{color:red;border:5px solid}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: RED; border: 5px SOLID CURRENTCOLOR; }
+```

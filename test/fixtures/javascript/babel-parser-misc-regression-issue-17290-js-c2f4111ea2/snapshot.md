@@ -46,3 +46,18 @@ class Reflection {
 ```
 class Reflection{get attributes(){return this.#parseAttributes()}#parseAttributes(){111}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Reflection {
+  get attributes() {
+    return this.#parseAttributes()
+  }
+
+  #parseAttributes() {
+    111;
+  }
+}
+
+```

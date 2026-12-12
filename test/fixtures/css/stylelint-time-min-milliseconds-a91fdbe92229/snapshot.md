@@ -32,3 +32,9 @@ a {
 ```
 a{animation:foo 8ms linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: foo 0.008s linear; }
+```

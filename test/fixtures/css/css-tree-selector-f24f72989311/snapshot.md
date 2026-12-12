@@ -27,3 +27,9 @@ Stylesheet[0,18]
 ```
 -x-test{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+-x-test{color:red}
+```

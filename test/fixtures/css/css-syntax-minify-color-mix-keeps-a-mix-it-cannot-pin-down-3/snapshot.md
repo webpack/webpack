@@ -36,3 +36,9 @@ a {
 ```
 a{color:color-mix(in oklab-ish,red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in oklab-ish, red, blue)}
+```

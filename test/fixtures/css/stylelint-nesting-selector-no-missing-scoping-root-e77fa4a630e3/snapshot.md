@@ -37,3 +37,9 @@ a {
 ```
 a{@scope(&) to (.foo){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @scope (&) to (.foo) {} }
+```

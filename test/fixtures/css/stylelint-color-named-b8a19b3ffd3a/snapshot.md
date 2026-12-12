@@ -29,3 +29,9 @@ a {
 ```
 a{color:gray(70%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: gray(70%); }
+```

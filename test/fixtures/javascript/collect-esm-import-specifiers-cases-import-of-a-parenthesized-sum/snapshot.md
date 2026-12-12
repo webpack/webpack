@@ -26,3 +26,9 @@ import("./nope" + a);
 ```
 import("./nope"+a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(("./nope") + a);
+```

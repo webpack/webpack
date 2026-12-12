@@ -39,3 +39,9 @@ a{b:c}d{e:f}
 ```
 a{b:c}/*k1*/d{e:f}/*k2*/
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}/*k1*/d{e:f}/*k2*/
+```

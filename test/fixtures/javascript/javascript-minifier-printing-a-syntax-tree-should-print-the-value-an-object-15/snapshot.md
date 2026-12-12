@@ -42,3 +42,9 @@ function f(x,g){return[{["__proto__"]:5}.__proto__]}
 ```
 function f(x,g){return[5]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({["__proto__"]:5}).__proto__]}
+```

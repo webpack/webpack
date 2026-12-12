@@ -38,3 +38,9 @@ a{text-decoration:overline!important;text-decoration:underline dotted}
 ```
 a{text-decoration:overline!important;text-decoration:underline;text-decoration-style:dotted}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:overline!important;text-decoration:underline dotted}
+```

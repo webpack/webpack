@@ -43,3 +43,9 @@ Stylesheet[0,42]
 ```
 @media screen{@-webkit-keyframes s{to{opacity:1}}@keyframes s{to{opacity:1}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{@keyframes s{to{opacity:1}}}
+```

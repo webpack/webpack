@@ -44,3 +44,9 @@ a {
 ```
 a{--color:if(media(width >= 1px): red; else: green)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --color: if(media(width >= 1px): red; else: green); }
+```

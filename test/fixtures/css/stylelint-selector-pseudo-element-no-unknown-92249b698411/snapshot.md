@@ -21,3 +21,9 @@ Stylesheet[0,20]
 ```
 input::-moz-test {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::-moz-test { }
+```

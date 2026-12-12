@@ -34,3 +34,9 @@ Object.getOwnPropertyDescriptor({},a);
 ```
 Object.getOwnPropertyDescriptor({},a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.getOwnPropertyDescriptor({},a)
+```

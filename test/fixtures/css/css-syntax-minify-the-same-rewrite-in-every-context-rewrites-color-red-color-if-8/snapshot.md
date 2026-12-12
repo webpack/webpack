@@ -50,3 +50,9 @@ Stylesheet[0,67]
 ```
 @starting-style{.a{color:red;color:if(style(--x:1):red;else:blue)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{color:red;color:if(style(--x:1):red;else:blue)}}
+```

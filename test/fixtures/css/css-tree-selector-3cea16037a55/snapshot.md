@@ -32,3 +32,9 @@ Stylesheet[0,29]
 ```
 :-webkit-any(.a,,){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:-webkit-any(.a,,){color:red}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{font-size:13pp}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: 13pp; }
+```

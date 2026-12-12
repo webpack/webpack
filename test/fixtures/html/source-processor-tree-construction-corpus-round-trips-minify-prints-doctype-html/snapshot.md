@@ -35,3 +35,10 @@ x { content:"</style" } </style></body>
 <!doctype html><body><title>X</title><meta name=z><link rel=foo><style>
 x { content:"</style" } </style></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><body><title>X</title><meta name=z><link rel=foo><style>
+x { content:"</style" } </style>
+```

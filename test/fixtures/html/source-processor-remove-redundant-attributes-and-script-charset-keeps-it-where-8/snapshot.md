@@ -45,3 +45,9 @@ warning[120,120]:expected-closing-tag-but-got-eof
 ```
 <!doctype html><div title=x data-a="<meta charset=utf-8>"><title>t</title><script charset=utf-8 src=a.js></script></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><div title='x' data-a="<meta charset=utf-8>"><title>t</title><script charset="utf-8" src="a.js"></script>
+```

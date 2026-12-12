@@ -32,3 +32,9 @@ input[type=10px] {
 ```
 input[type=10px]{margin:10em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input[type=10px] { margin: 10em; }
+```

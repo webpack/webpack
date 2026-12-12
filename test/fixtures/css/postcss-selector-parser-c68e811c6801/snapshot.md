@@ -31,3 +31,9 @@ a:before.\31\ 0 {
 ```
 a:before.\31\ 0{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:before.\31\ 0{color:red}
+```

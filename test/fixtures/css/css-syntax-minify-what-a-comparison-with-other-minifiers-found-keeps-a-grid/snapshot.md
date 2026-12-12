@@ -36,3 +36,9 @@ a {
 ```
 a{grid-template-areas:"a";-webkit-x:1;grid-template-rows:1fr;grid-template-columns:1fr}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template-areas:"a";-webkit-x:1;grid-template-rows:1fr;grid-template-columns:1fr}
+```

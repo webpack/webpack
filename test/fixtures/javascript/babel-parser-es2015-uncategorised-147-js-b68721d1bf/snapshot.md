@@ -31,3 +31,9 @@ var { [x]: y } = { y: y };
 ```
 var{[x]:y}={y:y};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var {[x]: y} = {y}
+```

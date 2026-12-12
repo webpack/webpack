@@ -30,3 +30,9 @@ a {
 ```
 a{transform:translateY(-100%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:translate(0%,-100%)}
+```

@@ -61,3 +61,9 @@ var n=0;console.log(`${1,2} ${/a/,/b/}`,`a${0,/c/g}`,`a${n++,/d/}`,n);
 ```
 var n=0;console.log("2 /b/","a/c/g",`a${n++,/d/}`,n);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var n=0;console.log(`${1,2} ${/a/,/b/}`,`a${(0,/c/g)}`,`a${(n++,/d/)}`,n)
+```

@@ -28,3 +28,11 @@ const a = (b => {})();
 ```
 const a=(b=>{})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = /** @param {*} b */
+((b) => {})();
+
+```

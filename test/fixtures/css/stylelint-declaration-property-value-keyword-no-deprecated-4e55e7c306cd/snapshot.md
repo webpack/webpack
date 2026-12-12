@@ -28,3 +28,9 @@ a {
 ```
 a{appearance:searchfield}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { appearance: searchfield; }
+```

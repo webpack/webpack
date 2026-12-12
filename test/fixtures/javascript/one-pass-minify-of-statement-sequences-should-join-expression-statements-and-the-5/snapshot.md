@@ -49,3 +49,9 @@ function f(n){if(!n)return a(),1}
 ```
 function f(n){if(!n)return a(),1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(c){if(c)return;a();return 1}
+```

@@ -94,3 +94,9 @@ Stylesheet[0,15]
 ```
 .a{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{b:c}/*note*/
+```

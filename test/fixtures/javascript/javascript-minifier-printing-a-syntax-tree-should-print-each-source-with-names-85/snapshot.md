@@ -148,3 +148,9 @@ import a,*as h from"c";import"a";import"b";import"d";export{};export{a as defaul
 ```
 import a,*as h from"c";import"a";import"b";import"d";export{};export{a as default,a,h};export{"a b"as g}from"d";export*as"a b"from"c";export*from"x"with{type:"json"};export{y}from"z"with{type:"json"};import"k"with{__proto__:"x"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a, * as b from 'c'; import {} from 'a'; import { d as d } from 'b'; import { 'e' as e } from 'b'; import { 'a b' as f } from 'd'; export {}; export { a as default }; export { 'a b' as g } from 'd'; export * as 'a b' from 'c'; export { a as 'a' }; export { b as 'h' }; export * from 'x' with { type: 'json' }; export { y } from 'z' with { type: 'json' }; import j from 'k' with { __proto__: 'x' };
+```

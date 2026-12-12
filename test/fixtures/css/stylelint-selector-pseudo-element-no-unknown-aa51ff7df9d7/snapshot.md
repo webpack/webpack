@@ -21,3 +21,9 @@ Stylesheet[0,14]
 ```
 li::marker {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+li::marker { }
+```

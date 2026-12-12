@@ -28,3 +28,9 @@ Stylesheet[0,24]
 ```
 @page :blank:unknown{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@page :blank:unknown { }
+```

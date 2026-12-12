@@ -48,3 +48,12 @@ const s = "\x3c!--";
 ```
 let b=2;export const x=1< !--b,y=[1< !--b];const s="\x3c!--";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let b = 2;
+export const x = 1 <!--b, y = [1<!--b];
+const s = "<!--";
+
+```

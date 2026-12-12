@@ -54,3 +54,25 @@ a {
 ```
 a{top:15px;bottom:5px;@extends "x";& b{prop:15px}prop:15px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+
+ top: 15px; 
+
+ bottom: 5px; 
+ /* comment */ 
+
+ prop: 15px;
+
+ @extends 'x';
+ prop: 15px; 
+ & b {
+
+ prop: 15px;
+ } 
+ prop: 15px; 
+ }
+```

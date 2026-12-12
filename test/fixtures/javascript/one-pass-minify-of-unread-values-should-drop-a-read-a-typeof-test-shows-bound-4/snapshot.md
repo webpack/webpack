@@ -28,3 +28,9 @@ typeof x === "object" && x;
 ```
 typeof x==="object"&&x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+typeof x==="object"&&x
+```

@@ -43,3 +43,9 @@ function f(a,b){return a instanceof b?!0:!1}
 ```
 function f(n,a){return n instanceof a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){return a instanceof b?!0:!1}
+```

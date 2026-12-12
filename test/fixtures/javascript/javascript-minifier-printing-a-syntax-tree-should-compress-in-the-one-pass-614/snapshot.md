@@ -73,3 +73,9 @@ x=!((e&6)==0);x=!((e&6)!=0);x=-((e&6)==0);function f(){return 0===(e&6)?g():!0}
 ```
 x=!!(e&6),x=!(e&6),x=-((e&6)==0);function f(){return!!(e&6)||g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=!((e&6)==0);x=!((e&6)!=0);x=-((e&6)==0);function f(){return 0===(e&6)?g():!0}
+```

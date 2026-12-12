@@ -59,3 +59,30 @@ func({});
 ```
 func(first,second,third,fourth,fifth,aReallyLongArgumentsListToForceItToBreak,{});func({});func({});func({});func({});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+func(first, second, third, fourth, fifth, aReallyLongArgumentsListToForceItToBreak, {
+  // comment
+})
+
+func({
+  // comment
+})
+
+func(
+  {} // comment
+)
+
+func(
+  {}
+  // comment
+)
+
+func(
+  // comment
+  {}
+)
+
+```

@@ -41,3 +41,9 @@ Stylesheet[0,54]
 ```
 .a{color:red;background:url(a{b.png);top:1px}.a{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red;background:url(a{b.png);top:1px}.a{top:0}
+```

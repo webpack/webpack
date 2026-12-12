@@ -44,3 +44,9 @@ function f(a){if(a)return;do{g()}while(a)}
 ```
 function f(a){if(!a)do{g()}while(a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a)return;do g();while(a)}
+```

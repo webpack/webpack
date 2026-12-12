@@ -88,3 +88,9 @@ try{Number.POSITIVE_INFINITY()}catch(e){console.log(e.name)}try{new Number.NEGAT
 ```
 try{Number.POSITIVE_INFINITY()}catch(I){console.log(I.name)}try{new(-1/0)}catch(I){console.log(I.name)}console.log("Infinity",-(-1/0));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try{Number.POSITIVE_INFINITY()}catch(e){console.log(e.name)}try{new Number.NEGATIVE_INFINITY}catch(e){console.log(e.name)}console.log(Number.POSITIVE_INFINITY.toString(), -Number.NEGATIVE_INFINITY)
+```

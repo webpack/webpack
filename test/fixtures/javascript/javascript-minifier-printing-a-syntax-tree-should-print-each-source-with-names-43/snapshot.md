@@ -86,3 +86,9 @@ async function f(){/*! a */ /*! b */return(await x).y}function*g(){/*! c */yield
 ```
 async function f(){/*! a */ /*! b */return(await x).y}function*g(){/*! c */yield a?b:c;/*! d */throw a+++b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f(){ return /*! a */ (await /*! b */ x).y } function* g(){ yield /*! c */ a ? b : c; throw /*! d */ a++ + b }
+```

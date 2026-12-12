@@ -83,3 +83,9 @@ function f(n){switch(n){case 1:switch(a()){case 2:break;default:e()}break;defaul
 ```
 function f(c){if(c===1){a()===2||e()}else e()}({a:1})[k()]===1?x():y();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(n){switch(n){case 1:switch(a()){case 2:break;default:e()}break;default:e()}}(d=>d[k()])({a:1})===1?x():y()
+```

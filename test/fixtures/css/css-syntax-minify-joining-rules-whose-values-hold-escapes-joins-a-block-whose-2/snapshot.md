@@ -52,3 +52,10 @@ warning[76,77]:newline-in-string
 .a{margin:1px 2px 3px 4px;z:"x
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin-top:1px;margin-right:2px;margin-bottom:3px}.a{margin-left:4px;z:"x
+}
+```

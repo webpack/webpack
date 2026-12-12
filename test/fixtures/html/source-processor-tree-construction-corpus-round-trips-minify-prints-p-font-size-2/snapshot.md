@@ -51,3 +51,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p><font size=4><font size=4><font size=4><font size=5><font size=4></font></font></font></font></font><p><font size=4><font size=4><font size=5><font size=4>X</font></font></font></font>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><font size=4><font size=4><font size=4><font size=5><font size=4></font></font></font></font></font><p><font size=4><font size=4><font size=5><font size=4>X</font></font></font></font>
+```

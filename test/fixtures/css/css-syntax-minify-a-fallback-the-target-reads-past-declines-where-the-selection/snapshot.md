@@ -41,3 +41,9 @@ a{color:#c65d06;color:lab(50% 100 -100)}
 ```
 a{color:#c65d06;color:lab(50% 100 -100)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#c65d06;color:lab(50% 100 -100)}
+```

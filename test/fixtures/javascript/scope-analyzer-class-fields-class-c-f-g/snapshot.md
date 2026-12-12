@@ -29,3 +29,9 @@ class C {
 ```
 class C{f=g}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { f = g }
+```

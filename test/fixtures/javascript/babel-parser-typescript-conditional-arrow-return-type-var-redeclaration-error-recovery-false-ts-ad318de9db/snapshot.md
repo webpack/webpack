@@ -36,3 +36,10 @@ a ? b ? x : c => {
 ```
 a?b?x:c=>{let x}:e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b ? (x) : c => { let x; } : e;
+
+```

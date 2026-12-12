@@ -34,3 +34,10 @@ function outer() {
 ```
 debugger;function outer(){if(outer){debugger}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+debugger;
+function outer() { if (outer) { debugger; } }
+```

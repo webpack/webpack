@@ -31,3 +31,11 @@ assert({ type: "json" });
 ```
 import"x";assert({type:"json"});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import "x"
+assert ({type: 'json'});
+
+```

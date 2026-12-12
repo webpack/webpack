@@ -17,3 +17,10 @@ Root[0,20]
 ```
 `const x = "中文123"`
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`const x = "中文123"`
+
+```

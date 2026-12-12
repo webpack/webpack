@@ -40,3 +40,13 @@ Document[0,182]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill-opacity="0"/><circle r="5"><animate attributeName="r" begin="click" to="9" dur="1s"/></circle></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<rect width="100" height="100" fill-opacity="0"/>
+	<circle r="5"><animate attributeName="r" begin="click" to="9" dur="1s"/></circle>
+</svg>
+
+```

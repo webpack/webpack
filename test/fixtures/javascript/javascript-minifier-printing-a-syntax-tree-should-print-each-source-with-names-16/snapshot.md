@@ -117,3 +117,9 @@ a=b?c:d,b?c:d,a??(b||c),(a??b)||c,a**-b,(-a)**b;
 ```
 a=b?c:d,b?c:d,a??(b||c),(a??b)||c,a**-b,(-a)**b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a = b ? c : d; (a, b) ? c : d; a ?? (b || c); (a ?? b) || c; a ** -b; (-a) ** b; async () => { await (a, b); (await x) ** 2 }
+```

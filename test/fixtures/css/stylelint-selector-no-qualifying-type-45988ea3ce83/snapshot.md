@@ -33,3 +33,9 @@ div {
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div { & > a { &#id {} } }
+```

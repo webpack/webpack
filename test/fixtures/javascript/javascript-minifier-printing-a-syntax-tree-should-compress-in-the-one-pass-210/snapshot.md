@@ -37,3 +37,9 @@ function m(RegExp){new RegExp("a")}
 ```
 function m(e){new e("a")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(RegExp){new RegExp("a")}
+```

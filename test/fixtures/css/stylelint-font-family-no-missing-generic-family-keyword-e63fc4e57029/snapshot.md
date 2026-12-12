@@ -28,3 +28,9 @@ a {
 ```
 a{font:small-caption}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: small-caption; }
+```

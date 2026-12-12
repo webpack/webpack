@@ -54,3 +54,9 @@ Math.abs(Math.random());Math.random=g;Math.random();x=1;
 ```
 Math.abs(Math.random()),Math.random=g,Math.random(),x=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Math.abs(Math.random());Math.random=g;Math.random();x=1
+```

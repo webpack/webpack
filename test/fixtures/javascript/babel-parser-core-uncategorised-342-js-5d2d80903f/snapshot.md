@@ -39,3 +39,10 @@ Program[0,16] sourceType="script"
       left: Identifier[0,3] name="foo"
       right: Identifier[13,16] name="baz"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo <!--bar
++baz
+```

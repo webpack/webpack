@@ -30,3 +30,10 @@ async function a() {
 ```
 async function a(){for(b of c);}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function a() { for (b of c); }
+
+```

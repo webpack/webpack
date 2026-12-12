@@ -38,3 +38,9 @@ var x=foo(1);h(x);
 ```
 var x=foo(1);h(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x=foo(1);h(x);
+```

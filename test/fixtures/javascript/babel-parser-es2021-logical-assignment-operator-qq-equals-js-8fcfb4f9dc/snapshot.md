@@ -32,3 +32,11 @@ obj.a ??= b;
 ```
 a??=b;obj.a??=b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ??= b;
+obj.a ??= b;
+
+```

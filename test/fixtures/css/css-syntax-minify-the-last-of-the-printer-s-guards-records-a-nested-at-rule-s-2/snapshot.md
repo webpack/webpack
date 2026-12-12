@@ -42,3 +42,9 @@ Stylesheet[0,51]
 ```
 .p{@media print{display:flex}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@media print{display:-webkit-flex;display:flex}}
+```

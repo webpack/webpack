@@ -18,3 +18,10 @@ Root[0,31]
 ```
 [https\:\/\/example\.com\/a&amp;copy;b](https://example.com/a&amp;copy;b)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<https://example.com/a&copy;b>
+
+```

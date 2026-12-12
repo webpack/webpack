@@ -34,3 +34,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[17,21]:unexpected-html-e
 ```
 <form><svg><form></form></svg><dd></form>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form><svg><form><dd>
+```

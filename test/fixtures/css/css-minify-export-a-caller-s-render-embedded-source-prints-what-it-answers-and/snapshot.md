@@ -37,3 +37,9 @@ Stylesheet[0,105]
 ```
 .a{background:url(data:image/svg+xml,<svg></svg>)}.b{background:url("data:text/css,a { color : red }")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url("data:image/svg+xml,<svg></svg>")}.b{background:url("data:text/css,a { color : red }")}
+```

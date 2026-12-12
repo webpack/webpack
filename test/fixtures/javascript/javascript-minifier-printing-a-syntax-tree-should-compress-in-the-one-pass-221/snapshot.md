@@ -47,3 +47,9 @@ function f(a){return[a/-Infinity,-Infinity/a,(-Infinity).x]}
 ```
 function f(n){return[n/-(1/0),-1/0/n,(-(1/0)).x]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){return[a/-Infinity,-Infinity/a,(-Infinity).x]}
+```

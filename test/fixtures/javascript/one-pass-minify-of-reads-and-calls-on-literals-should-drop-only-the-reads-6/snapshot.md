@@ -185,3 +185,10 @@ console.log(log.join());
 ```
 var log=[],empty=null,unset,held,flag=log.length>5;function record(){log.push("record")}try{(record(),empty).a}catch(e){log.push(e.name)}try{(flag?record():empty).b}catch(e){log.push(e.name)}try{(flag||empty).c}catch(e){log.push(e.name)}try{(record(),unset).d}catch(e){log.push(e.name)}try{(held=empty).e}catch(e){log.push(e.name)}console.log(log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [], empty = null, unset, held, flag = log.length > 5; function record() { log.push("record"); } try { (record(), empty).a; } catch (e) { log.push(e.name); } try { (flag ? record() : empty).b; } catch (e) { log.push(e.name); } try { (flag || empty).c; } catch (e) { log.push(e.name); } try { (record(), unset).d; } catch (e) { log.push(e.name); } try { (held = empty).e; } catch (e) { log.push(e.name); } console.log(log.join());
+
+```

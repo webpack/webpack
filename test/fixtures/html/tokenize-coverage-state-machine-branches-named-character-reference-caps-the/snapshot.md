@@ -31,3 +31,9 @@ warning[0,51]:expected-doctype-but-got-chars
 ```
 &aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+```

@@ -27,3 +27,9 @@ Program[0,31] sourceType="module"
 ```
 (first=>first)(second);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+((first) => (first))((second));
+```

@@ -30,3 +30,9 @@ a {
 ```
 a{offset-path:path(nonzero,"M0 0H100")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{offset-path:path(nonzero,"M0 0H100")}
+```

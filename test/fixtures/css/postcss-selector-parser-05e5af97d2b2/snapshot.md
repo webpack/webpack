@@ -29,3 +29,9 @@ button.btn-primary {
 ```
 button.btn-primary{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+button.btn-primary{color:red}
+```

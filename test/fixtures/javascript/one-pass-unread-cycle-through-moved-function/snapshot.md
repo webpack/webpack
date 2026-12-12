@@ -159,3 +159,44 @@ f(()=>{function first(){g(last)}function middle(){first(first)}function last(){m
 ```
 f(()=>{});var modules={0(){}};function load(n){modules[n]()}load(0);function f(n){n(),console.log("done")}function g(n){console.log(typeof n)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(() => {
+	function first() {
+		g(last);
+	}
+	function middle() {
+		first(first);
+	}
+	function last() {
+		middle();
+	}
+});
+var modules = {
+	0() {
+		async function save() {
+			if (valid) await confirm();
+		}
+		async function confirm() {
+			if (ok) await save();
+		}
+		async function unused() {
+			await save();
+		}
+	}
+};
+function load(id) {
+	modules[id]();
+}
+load(0);
+function f(callback) {
+	callback();
+	console.log("done");
+}
+function g(value) {
+	console.log(typeof value);
+}
+
+```

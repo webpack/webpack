@@ -51,3 +51,9 @@ function f(a){g(1||-a?1:2,1||Math.PI?3:4)}
 ```
 function f(a){g(1,3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ g((1 || -a) ? 1 : 2, (1 || Math.PI) ? 3 : 4) }
+```

@@ -53,3 +53,9 @@ Stylesheet[0,70]
 ```
 @media (width>=600px){.a{transform:translate3d(1px,0,calc(0% + 2px))}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>=600px){.a{transform:translate3d(1px,0,calc(0% + 2px))}}
+```

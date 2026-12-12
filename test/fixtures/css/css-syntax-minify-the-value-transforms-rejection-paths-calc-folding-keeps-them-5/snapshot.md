@@ -31,3 +31,9 @@ a {
 ```
 a{x:steps(calc(1),JUMP-NONE)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:STEPS(calc(1),JUMP-NONE)}
+```

@@ -42,3 +42,12 @@ Document[0,104]
     test
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="-25 -25 50 50">
+    test
+</svg>
+
+```

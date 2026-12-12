@@ -34,3 +34,9 @@ Stylesheet[0,39]
 ```
 @keyframes foo{0%{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo { from { color: red; } }
+```

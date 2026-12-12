@@ -30,3 +30,9 @@ a {
 ```
 a{offset-anchor:block-start inline-end}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { offset-anchor: block-start inline-end; }
+```

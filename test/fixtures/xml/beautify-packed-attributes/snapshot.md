@@ -76,3 +76,10 @@ Document[0,210]
     first="alpha" second="beta"
 /></root>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<root id="example" class="one two" first="alpha" second="beta" third="gamma" note="keep these words together">first <b>bold</b> last<item x="1" y="2" width="30" height="40" first="alpha" second="beta"/></root>
+
+```

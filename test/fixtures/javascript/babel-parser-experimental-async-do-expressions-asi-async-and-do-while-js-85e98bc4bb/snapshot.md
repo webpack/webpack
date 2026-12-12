@@ -31,3 +31,14 @@ do {
 ```
 async;do{42}while(false);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async
+do {
+  42
+}
+while (false);
+
+```

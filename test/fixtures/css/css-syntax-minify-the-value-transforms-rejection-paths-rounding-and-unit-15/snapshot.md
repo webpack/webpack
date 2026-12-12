@@ -27,3 +27,9 @@ a {
 ```
 a{x:-1.25s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:-1250ms}
+```

@@ -44,3 +44,9 @@ function f(a){if(a()){}if(a){}else b()}
 ```
 function f(f){f(),f||b()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a()){}if(a){}else b()}
+```

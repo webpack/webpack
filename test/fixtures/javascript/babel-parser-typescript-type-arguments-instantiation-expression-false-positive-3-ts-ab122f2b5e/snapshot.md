@@ -43,3 +43,12 @@ f < T > -1;
 ```
 f<T>true;f<T>+1;f<T>-1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f < T > true;
+f < T > +1;
+f < T > -1;
+
+```

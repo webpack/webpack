@@ -15,3 +15,10 @@ Stylesheet[0,9]
 ```
 warning[4,5]:newline-in-string error[9,9]:eof-in-string error[9,9]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"str
+ing"
+```

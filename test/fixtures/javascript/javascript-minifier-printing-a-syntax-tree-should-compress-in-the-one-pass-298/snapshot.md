@@ -44,3 +44,9 @@ function f(x){if(!!x)return!0;return!1}
 ```
 function f(n){return!!n}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){if(!!x)return!0;return!1}
+```

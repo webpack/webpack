@@ -25,3 +25,9 @@ warning[4,5]:absence-of-digits-in-numeric-character-reference warning[0,6]:expec
 ```
 a&amp;#x;b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a&#x;b
+```

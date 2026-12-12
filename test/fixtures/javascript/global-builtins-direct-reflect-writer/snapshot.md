@@ -50,3 +50,10 @@ console.log(Math.abs(-1));
 ```
 Reflect.set(Math,"abs",function(){return 99});console.log(Math.abs(-1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Reflect.set(Math, 'abs', function () { return 99; }); console.log(Math.abs(-1));
+
+```

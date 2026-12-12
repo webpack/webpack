@@ -38,3 +38,9 @@ a {
 ```
 a{color:color-mix(in hsl longer arc,red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hsl longer arc,red,blue)}
+```

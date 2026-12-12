@@ -76,3 +76,9 @@ Program[0,102] sourceType="module"
 ```
 !function(){console.log(function(){var v={[k]:1}.a;return v+v}());var k="a"}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){console.log(f());var k="a";function f(){var v={[k]:1}.a;g(v);return v+v}function g(){}})()
+```

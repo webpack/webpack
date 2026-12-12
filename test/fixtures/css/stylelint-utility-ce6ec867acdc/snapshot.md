@@ -40,3 +40,17 @@ a {}@media print {
   c {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+	a {}
+	@media print {
+		b {}
+	}
+	@media (min-width: 900px) {
+		c {}
+	}
+	
+```

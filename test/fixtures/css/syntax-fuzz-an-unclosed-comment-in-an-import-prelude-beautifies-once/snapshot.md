@@ -23,3 +23,9 @@ error[11,11]:eof-in-comment
 ```
 @import[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import[/*]
+```

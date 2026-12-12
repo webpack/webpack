@@ -41,3 +41,12 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[23,29]:non-void-html-ele
 </bar></foo>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<foo>
+                 <bar/>
+</foo>
+
+```

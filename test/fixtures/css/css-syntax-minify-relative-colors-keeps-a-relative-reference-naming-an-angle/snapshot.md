@@ -41,3 +41,9 @@ a {
 ```
 a{color:hsl(from red calc(h + 40deg) s l)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:hsl(from red calc(h + 40deg) s l)}
+```

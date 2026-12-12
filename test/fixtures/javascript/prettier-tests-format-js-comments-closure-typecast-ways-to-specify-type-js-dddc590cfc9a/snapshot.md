@@ -75,3 +75,22 @@ const v5 = value;
 ```
 const curlyBraces=foo;const curlyBraces2=foo;const noWhitespace=foo;const noWhitespace2=foo;const noBraces=foo;const parens=foo;const v1=value;const v2=value;const v3=value;const v4=value;const v5=value;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const curlyBraces = /** @type {string} */ (foo);
+const curlyBraces2 = /**@type {string} */ (foo);
+const noWhitespace = /** @type{string} */ (foo);
+const noWhitespace2 = /**@type{string} */ (foo);
+const noBraces = /** @type string */ (foo);
+const parens = /** @type (string | number) */ (foo);
+
+// Prettier just searches for "@type" and doesn't check the syntax of types.
+const v1 = /** @type {} */ (value);
+const v2 = /** @type {}} */ (value);
+const v3 = /** @type } */ (value);
+const v4 = /** @type { */ (value);
+const v5 = /** @type {{} */ (value);
+
+```

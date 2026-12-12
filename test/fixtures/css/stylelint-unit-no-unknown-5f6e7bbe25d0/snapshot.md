@@ -29,3 +29,9 @@ a {
 ```
 a{width:my-func(1x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: my-func(1x); }
+```

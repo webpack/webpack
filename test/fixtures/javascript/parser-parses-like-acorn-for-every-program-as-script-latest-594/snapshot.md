@@ -26,3 +26,9 @@ import { a } from "b";
 ```
 import{a}from"b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { a, } from 'b';
+```

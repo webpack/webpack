@@ -25,3 +25,9 @@ Document[0,22]
 ```
 <a><b><c/></b>x</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a><b><c></b>x</a></z>
+```

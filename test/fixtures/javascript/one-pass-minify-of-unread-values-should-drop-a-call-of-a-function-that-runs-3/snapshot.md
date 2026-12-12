@@ -46,3 +46,9 @@ function(...r) {
 ```
 (function(){function t(){}return t})(),function(...r){return r}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){function t(){}return t})(),(function(...r){return r})()
+```

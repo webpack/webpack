@@ -18,3 +18,10 @@ Program[0,7] sourceType="module"
 ```
 let a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a;
+
+```

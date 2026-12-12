@@ -50,3 +50,11 @@ Program[0,45] sourceType="module"
 ```
 Program[0,45](body=[ExpressionStatement[0,13](expression=Literal[0,12](value="use strict" raw="\"use strict\"")),FunctionDeclaration[14,44](id=Identifier[23,24](name="f") params=[] body=BlockStatement[27,44](body=[ExpressionStatement[29,42](expression=Literal[29,41](value="use strict" raw="\"use strict\""))]) expression=false)] sourceType="script")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+function f() { "use strict"; }
+
+```

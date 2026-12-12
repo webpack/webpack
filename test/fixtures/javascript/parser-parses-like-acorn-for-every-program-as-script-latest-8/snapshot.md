@@ -40,3 +40,9 @@ switch (a) {
 ```
 switch(a){case 1:b;break;default:c;case 2:}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case 1: b; break; default: c; case 2: }
+```

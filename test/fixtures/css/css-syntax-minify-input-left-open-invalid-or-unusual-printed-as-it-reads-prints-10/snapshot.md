@@ -35,3 +35,9 @@ warning[14,15]:unexpected-right-curly-bracket
 ```
 .z{color:t;eal}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.z{color:t;eal}
+```

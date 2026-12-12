@@ -29,3 +29,9 @@ Stylesheet[0,44]
 ```
 :nth-last-child(123456n+123378){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-last-child(123456n-12345678){color:red}
+```

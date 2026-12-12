@@ -48,3 +48,17 @@ class C extends B {
 ```
 class B{static foo(){}}class C extends B{static{this.bar=super.foo}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class B {
+  static foo() {}
+}
+class C extends B {
+  static {
+    this.bar = super.foo;
+  }
+}
+
+```

@@ -50,3 +50,9 @@ x();
 ```
 {let a=f();g(a,a)}x();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){let a=f();g(a,a)})();x()
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{font-stretch:50%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-stretch:ultra-condensed}
+```

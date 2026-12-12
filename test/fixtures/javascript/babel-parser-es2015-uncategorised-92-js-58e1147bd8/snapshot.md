@@ -25,3 +25,9 @@ import $ from "jquery";
 ```
 import $ from"jquery";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import $ from "jquery"
+```

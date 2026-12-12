@@ -37,3 +37,9 @@ a {
 ```
 a{color:color(--foo 0% 0% 0% 0%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: color(--foo 0% 0% 0% 0%); }
+```

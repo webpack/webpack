@@ -23,3 +23,9 @@ Stylesheet[0,31]
 ```
 @media (my-max-width: 50em) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (my-max-width: 50em) { }
+```

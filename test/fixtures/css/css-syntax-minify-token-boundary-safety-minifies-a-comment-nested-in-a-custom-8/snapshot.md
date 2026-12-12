@@ -31,3 +31,9 @@ a {
 ```
 a{--x:foo(a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:foo( /*c*/ a )}
+```

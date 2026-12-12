@@ -147,19 +147,21 @@ Program[0,591] sourceType="module"
 
 ```
 function isRecord(value, kind) {
-return kind !== 1 && typeof value === "object" && value !== null;
+  return kind !== 1 && typeof value === "object" && value !== null;
 }
 function isOther(value, kind) {
-return kind === 1 || typeof value !== "object" || value === null;
+  return kind === 1 || typeof value !== "object" || value === null;
 }
 function mixed(value, kind) {
-return (kind || typeof value === "object") && value !== null;
+  return (kind || typeof value === "object") && value !== null;
 }
-var values = [ null, {}, 0, "s", undefined ];
+var values = [null, {}, 0, "s", undefined];
 var log = [];
 for (var i = 0; i < values.length; i++) {
-log.push(isRecord(values[i], 0), isOther(values[i], 0), mixed(values[i], 1));
-if (i > 0 && typeof values[i] === "object" && values[i] !== null) log.push("record");
+  log.push(isRecord(values[i], 0), isOther(values[i], 0), mixed(values[i], 1));
+  if (i > 0 && typeof values[i] === "object" && values[i] !== null) log.push(
+    "record"
+  );
 }
 console.log(log.join());
 ```
@@ -180,4 +182,26 @@ function isRecord(value,kind){return kind!==1&&"object"==typeof value&&!!value}f
 
 ```
 function isRecord(value,kind){return kind!==1&&`object`==typeof value&&!!value}function isOther(value,kind){return kind===1||`object`!=typeof value||!value}function mixed(value,kind){return(kind||`object`==typeof value)&&value!==null}for(var values=[null,{},0,`s`,void 0],log=[],i=0;i<values.length;i++)log.push(isRecord(values[i],0),isOther(values[i],0),mixed(values[i],1)),i>0&&`object`==typeof values[i]&&values[i]!==null&&log.push(`record`);console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function isRecord(value, kind) {
+	return kind !== 1 && typeof value === "object" && value !== null;
+}
+function isOther(value, kind) {
+	return kind === 1 || typeof value !== "object" || value === null;
+}
+function mixed(value, kind) {
+	return (kind || typeof value === "object") && value !== null;
+}
+var values = [null, {}, 0, "s", undefined];
+var log = [];
+for (var i = 0; i < values.length; i++) {
+	log.push(isRecord(values[i], 0), isOther(values[i], 0), mixed(values[i], 1));
+	if (i > 0 && typeof values[i] === "object" && values[i] !== null) log.push("record");
+}
+console.log(log.join());
+
 ```

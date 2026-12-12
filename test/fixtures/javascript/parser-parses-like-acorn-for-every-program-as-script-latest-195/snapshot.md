@@ -46,3 +46,9 @@ class A {
 ```
 class A{static static(){}async async(){}get get(){}set set(v){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static static() {} async async() {} get get() {} set set(v) {} }
+```

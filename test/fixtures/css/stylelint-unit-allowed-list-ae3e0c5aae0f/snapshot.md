@@ -30,3 +30,9 @@ a:hover10rem {
 ```
 a:hover10rem{margin:10em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover10rem { margin: 10em; }
+```

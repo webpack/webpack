@@ -40,3 +40,13 @@ function fn() {
 ```
 function fn(){class A{foo=function f(){arguments}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function fn() {
+  class A {
+    foo = function f() { arguments };
+  }
+}
+```

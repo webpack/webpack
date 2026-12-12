@@ -29,3 +29,9 @@ a {
 ```
 a{transform:stewx(10deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: stewX(10deg); }
+```

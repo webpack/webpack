@@ -31,3 +31,9 @@ a {
 ```
 a{--b:[blue]{blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--b:[blue] {blue}}
+```

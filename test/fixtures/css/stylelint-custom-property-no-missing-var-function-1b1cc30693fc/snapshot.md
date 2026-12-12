@@ -28,3 +28,9 @@ a {
 ```
 a{animation-timeline:--foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-timeline: --foo; }
+```

@@ -31,3 +31,9 @@ var x = 14, y = 3, z = 1977;
 ```
 var x=14,y=3,z=1977;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 14, y = 3, z = 1977
+```

@@ -215,3 +215,41 @@ Program[0,514] sourceType="module"
 ```
 !function(){var n;for(let f=0;f<2;f++){var o=function(){return f};if(f==0)n=()=>o()}console.log(n())}(),function(){var n=[];for(let f of["a","b"]){var o=function(){return f};n.push(()=>o())}console.log(n.map(n=>n()).join())}(),function(){for(var n=[],o=0;o<2;){let g=o++;var f=function(){return g};n.push(()=>f())}console.log(n.map(n=>n()).join())}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	var g;
+	for (let i = 0; i < 2; i++) {
+		var f = function () {
+			return i;
+		};
+		if (i == 0) g = () => f();
+	}
+	console.log(g());
+})();
+(function () {
+	var gs = [];
+	for (const s of ["a", "b"]) {
+		var f = function () {
+			return s;
+		};
+		gs.push(() => f());
+	}
+	console.log(gs.map((g) => g()).join());
+})();
+(function () {
+	var gs = [];
+	var n = 0;
+	while (n < 2) {
+		let s = n++;
+		var f = function () {
+			return s;
+		};
+		gs.push(() => f());
+	}
+	console.log(gs.map((g) => g()).join());
+})();
+
+```

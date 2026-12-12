@@ -31,3 +31,9 @@ a {
 ```
 a{transition:a.2s;transition-timing-function:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:a.2s;transition-timing-function:red}
+```

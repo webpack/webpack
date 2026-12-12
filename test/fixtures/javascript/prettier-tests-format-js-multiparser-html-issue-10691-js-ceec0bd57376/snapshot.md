@@ -35,3 +35,19 @@ export default function include_photoswipe(gallery_selector = ".my-gallery") {
 ```
 export default function include_photoswipe(gallery_selector=".my-gallery"){return`\n\t\t<script>\n\t\t\twindow.addEventListener("load", () =>\n\t\t\t\tinitPhotoSwipeFromDOM("${gallery_selector}")\n\t\t\t);\n\t\t<\/script>`}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default function include_photoswipe(
+	gallery_selector = ".my-gallery"
+) {
+	return /* HTML */ `
+		<script>
+			window.addEventListener("load", () =>
+				initPhotoSwipeFromDOM("${gallery_selector}")
+			);
+		</script>`;
+}
+
+```

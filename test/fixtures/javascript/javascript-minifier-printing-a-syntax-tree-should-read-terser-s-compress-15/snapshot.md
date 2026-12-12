@@ -41,3 +41,9 @@ Program[0,30] sourceType="module"
 ```
 !function(DEBUG){g(DEBUG)}(h);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(DEBUG){g(DEBUG)})(h)
+```

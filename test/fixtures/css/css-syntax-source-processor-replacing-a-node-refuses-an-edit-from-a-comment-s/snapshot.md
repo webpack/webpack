@@ -33,3 +33,9 @@ Stylesheet[8,28]
 ```
 /*! x */a{color:red}b{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! x */a{color:red}b{top:0}
+```

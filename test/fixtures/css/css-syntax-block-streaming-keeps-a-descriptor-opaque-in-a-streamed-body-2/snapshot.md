@@ -63,3 +63,12 @@ length 74146, sha256 6ccdf98b472b7eb9
 …
 6>d1796:hover{color:red;margin:1797px}.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}initial-value:rgb(255,0,0)0.50px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 74146, sha256 6ccdf98b472b7eb9
+@property --x{syntax:"*";inherits:false;.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2:hover{color:red;margin:3px}.c3>d3:hover{color:red;margin:4px}.c4>d4:hover{color:red;m
+…
+6>d1796:hover{color:red;margin:1797px}.c1797>d1797:hover{color:red;margin:1798px}.c1798>d1798:hover{color:red;margin:1799px}.c1799>d1799:hover{color:red;margin:1800px}initial-value:rgb(255,0,0)0.50px}
+```

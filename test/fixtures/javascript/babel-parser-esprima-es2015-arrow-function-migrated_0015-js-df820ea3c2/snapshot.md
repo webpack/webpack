@@ -25,3 +25,10 @@ x => x;
 ```
 x=>x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(x => x)
+
+```

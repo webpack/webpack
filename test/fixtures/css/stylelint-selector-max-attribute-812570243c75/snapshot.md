@@ -27,3 +27,10 @@ Stylesheet[0,34]
 ```
 [type="text"], [type="number"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"], 
+[type="number"] {}
+```

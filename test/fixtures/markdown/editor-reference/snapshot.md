@@ -20,3 +20,12 @@ body
 
 [target]: /url
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+body
+
+[target]: /url
+
+```

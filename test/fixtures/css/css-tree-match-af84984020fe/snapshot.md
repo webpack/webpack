@@ -32,3 +32,9 @@ a {
 ```
 a{p:100%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(50% * 2)}
+```

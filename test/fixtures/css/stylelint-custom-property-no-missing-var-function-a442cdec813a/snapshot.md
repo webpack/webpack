@@ -36,3 +36,9 @@ Stylesheet[0,39]
 ```
 :root{--bar:0}a{--foo:--bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --bar: 0; } a { --foo: --bar; }
+```

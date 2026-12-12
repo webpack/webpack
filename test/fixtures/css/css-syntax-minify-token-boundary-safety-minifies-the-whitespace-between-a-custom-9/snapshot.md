@@ -29,3 +29,9 @@ a {
 ```
 a{--x:url(a)b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:url(a) b}
+```

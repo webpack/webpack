@@ -42,3 +42,9 @@ a {
 ```
 a{color:hsla(var(--hue),var(--sat),var(--sat),var(--alpha))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsla(var(--hue), var(--sat), var(--sat), var(--alpha)) }
+```

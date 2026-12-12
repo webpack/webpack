@@ -46,3 +46,9 @@ function f(){for(;;){{g()}h()}}
 ```
 function f(){for(;;)g(),h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(;;){{g()}h()}}
+```

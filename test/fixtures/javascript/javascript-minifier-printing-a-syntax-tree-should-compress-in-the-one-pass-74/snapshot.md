@@ -76,3 +76,9 @@ a=""*(x="s");b=""-(x+="s");function f(){var t=import("x");return new t}console.l
 ```
 a=""*(x="s"),b=""-(x+="s");function f(){return new(import("x"))}console.log(void g());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a=""*(x="s");b=""-(x+="s");function f(){var t=import("x");return new t}console.log(function(){return void g()}())
+```

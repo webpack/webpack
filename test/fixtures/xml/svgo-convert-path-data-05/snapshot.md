@@ -41,3 +41,15 @@ Document[0,242]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10.3467 50.09"/><path d="M20 20"/><path d="m0 0 .1133 1 .1133 2 .1133 3"/><path d="m0 0 .0025 3 .0025 2 .0025 3 .0025 2"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path d="M 10.3467,50.09 L 10.0000,50.20"/>
+    <path d="m 10 10 l 1 1 M 20 20"/>
+    <path d="m 0 0 l .1133 1 l .1133 2 l .1133 3"/>
+    <path d="m 0 0 l .0025 3 .0025 2 .0025 3 .0025 2"/>
+</svg>
+
+```

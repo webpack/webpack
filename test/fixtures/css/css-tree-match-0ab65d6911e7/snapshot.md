@@ -31,3 +31,9 @@ a {
 ```
 a{p:5}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:max(4, 5)}
+```

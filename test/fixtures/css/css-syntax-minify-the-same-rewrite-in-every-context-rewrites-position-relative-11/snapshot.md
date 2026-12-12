@@ -49,3 +49,9 @@ Stylesheet[0,79]
 ```
 @scope(.card){.a{cursor:pointer;line-height:0;display:block;position:relative}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope(.card){.a{cursor:pointer;line-height:0;display:block;position:relative}}
+```

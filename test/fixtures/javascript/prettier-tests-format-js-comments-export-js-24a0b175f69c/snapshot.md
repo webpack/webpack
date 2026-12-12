@@ -99,3 +99,49 @@ export { fooooo, barrrr as bazz };
 ```
 export{};export{};const foo="";export{foo};const bar="";export{bar};const fooo="";const barr="";export{fooo,barr};const foooo="";const barrr="";export{foooo,barrr as baz}from"foo";const fooooo="";const barrrr="";export{fooooo,barrrr as bazz};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export //comment
+{}
+
+export /* comment */ {};
+
+const foo = ''
+export {
+  foo // comment
+}
+
+const bar = ''
+export {
+  // comment
+  bar
+}
+
+const fooo = ''
+const barr = ''
+export {
+  fooo, // comment
+  barr, // comment
+}
+
+const foooo = ''
+const barrr = ''
+export {
+  foooo,
+
+  barrr as  // comment
+		 baz,
+} from 'foo'
+
+const fooooo = ''
+const barrrr = ''
+export {
+  fooooo,
+
+  barrrr as  // comment
+		 bazz,
+}
+
+```

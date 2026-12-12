@@ -51,3 +51,9 @@ function f() {
 ```
 function f(){var a=arguments.length>0&&arguments[0]!==void 0?arguments[0]:g();return[a]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a=arguments.length>0&&arguments[0]!==void 0?arguments[0]:g();return[a]}
+```

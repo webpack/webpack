@@ -35,3 +35,14 @@ Stylesheet[70,244]
 ```
 a::after, a::after, a::after {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-pseudo-element-allowed-list */
+a::after, /* stylelint-disable-next-line selector-pseudo-element-allowed-list */
+a::after,
+/* stylelint-disable-next-line selector-pseudo-element-allowed-list */
+a::after
+{}
+```

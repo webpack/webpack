@@ -57,3 +57,9 @@ L:for(var i=0;i<3;i++)switch(i){case 1:break L;default:console.log(i)}
 ```
 i:for(var i=0;i<3;i++){if(i===1)break i;console.log(i)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+L:for(var i=0;i<3;i++)switch(i){case 1:break L;default:console.log(i)}
+```

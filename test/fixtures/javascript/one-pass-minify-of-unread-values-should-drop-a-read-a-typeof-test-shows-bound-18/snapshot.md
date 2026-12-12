@@ -34,3 +34,9 @@ typeof x+"u"&&x;
 ```
 x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+typeof x+"u"&&x
+```

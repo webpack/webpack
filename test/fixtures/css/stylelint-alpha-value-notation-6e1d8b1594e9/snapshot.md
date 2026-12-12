@@ -28,3 +28,9 @@ feDropShadow {
 ```
 feDropShadow{flood-opacity:50%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+feDropShadow { flood-opacity: 50% }
+```

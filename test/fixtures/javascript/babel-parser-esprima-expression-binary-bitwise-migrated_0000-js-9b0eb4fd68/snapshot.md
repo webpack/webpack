@@ -25,3 +25,10 @@ x & y;
 ```
 x&y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x & y
+
+```

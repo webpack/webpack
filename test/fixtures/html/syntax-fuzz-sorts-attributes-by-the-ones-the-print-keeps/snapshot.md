@@ -40,3 +40,10 @@ warning[0,13]:expected-doctype-but-got-start-tag warning[13,26]:unexpected-start
 ```
 <a a style=%></a><a style=;></a><a style=a a></a><a style=;></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a a style=%><a style=";"><a style='a'a><a
+style=';'>
+```

@@ -49,3 +49,9 @@ a {
 ```
 a{animation:3ms cubic-bezier(.17,.67,.83,.67)1ms infinite alternate none slidein}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: 3ms cubic-bezier(.17,.67,.83,.67) 1ms infinite alternate none running slidein; }
+```

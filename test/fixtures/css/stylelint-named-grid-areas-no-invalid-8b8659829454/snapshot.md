@@ -36,3 +36,9 @@ a {
 ```
 a{grid-template-areas:1fr/auto 1fr auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-template-areas: 1fr / auto 1fr auto; }
+```

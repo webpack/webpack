@@ -34,3 +34,9 @@ a {
 ```
 a{font-family:"  Lucida Grande ",Lucida Grande,sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { fOnT-fAmIlY: '  Lucida Grande ', "Lucida Grande", sans-serif; }
+```

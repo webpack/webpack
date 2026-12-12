@@ -38,3 +38,9 @@ d;
 ```
 function f(a){b}c;stop;d;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a) { b; } c; stop; d;
+```

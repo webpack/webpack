@@ -40,3 +40,12 @@ new (import("foo")`bar`);
 ```
 new(import("foo"));new(import("foo").bar);new(import("foo")`bar`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new (import("foo"))();
+new (import("foo").bar)();
+new (import("foo")`bar`)();
+
+```

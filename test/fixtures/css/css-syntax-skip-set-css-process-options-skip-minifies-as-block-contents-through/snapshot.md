@@ -21,3 +21,9 @@ error[29,29]:eof-in-qualified-rule
 ```
 inset:0
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+top:0;right:0;bottom:0;left:0
+```

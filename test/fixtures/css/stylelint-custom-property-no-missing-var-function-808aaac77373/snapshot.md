@@ -45,3 +45,15 @@ a {
 ```
 a{--foo:red;--bar:blue;--baz:green;color:var(--foo,var(--bar,--baz))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	--foo: red;
+	--bar: blue;
+	--baz: green;
+
+	color: var(--foo, var(--bar, --baz));
+}
+```

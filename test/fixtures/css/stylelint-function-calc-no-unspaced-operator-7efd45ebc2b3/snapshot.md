@@ -34,3 +34,9 @@ a {
 ```
 a{top:-.2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(1px * (-0.2)); }
+```

@@ -26,3 +26,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[15,25]:unexpected-end-ta
 ```
 <body><bgsound>A</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><bgsound></bgsound>A
+```

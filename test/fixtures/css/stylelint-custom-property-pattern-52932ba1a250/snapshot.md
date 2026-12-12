@@ -41,3 +41,9 @@ Stylesheet[0,85]
 ```
 :root{--foo-sub-color:#f00}a{color:var(--foo-color,var(--boo-sub-color))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --foo-sub-color: #f00; } a { color: var(--foo-color, var(--boo-sub-color)); }
+```

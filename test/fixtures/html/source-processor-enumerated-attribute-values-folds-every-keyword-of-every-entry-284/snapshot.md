@@ -32,3 +32,9 @@ warning[0,38]:expected-doctype-but-got-start-tag warning[38,38]:expected-named-c
 ```
 <script crossorigin=use-credentials></script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script crossorigin="USE-CREDENTIALS">
+```

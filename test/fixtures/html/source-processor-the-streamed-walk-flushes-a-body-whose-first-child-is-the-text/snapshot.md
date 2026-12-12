@@ -129,3 +129,12 @@ ta
 -body
 -html
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 300015, sha256 04236e8b305873a8
+<head><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><m
+…
+meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta><meta>x<p>y</p>
+```

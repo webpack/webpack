@@ -31,3 +31,9 @@ Stylesheet[0,29]
   .foo & {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all { & {} .foo & {} }
+```

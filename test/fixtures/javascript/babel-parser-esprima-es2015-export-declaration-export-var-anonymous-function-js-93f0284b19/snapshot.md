@@ -27,3 +27,10 @@ export var foo = function() {};
 ```
 export var foo=function(){};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export var foo = function () {};
+
+```

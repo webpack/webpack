@@ -32,3 +32,9 @@ a {
 ```
 a{transform:scale(2,3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:scale3d(2,3,1)}
+```

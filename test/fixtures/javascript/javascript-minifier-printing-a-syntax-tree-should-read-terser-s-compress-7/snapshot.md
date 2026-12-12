@@ -38,3 +38,9 @@ var console=k;console.log(1);
 ```
 var console=k;console.log(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var console=k;console.log(1);
+```

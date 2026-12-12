@@ -39,3 +39,9 @@ a {
 ```
 a{color:color-mix(in lch,lch(50% 0 30),red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in lch,lch(50% 0 30),red)}
+```

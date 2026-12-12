@@ -26,3 +26,9 @@ export const foo = "foo";
 ```
 export const foo="foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const foo = "foo"
+```

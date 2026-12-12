@@ -39,3 +39,9 @@ Stylesheet[0,41]
 ```
 @media only all and (color){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media only all and (color){a{color:red}}
+```

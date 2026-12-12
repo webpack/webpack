@@ -28,3 +28,9 @@ a {
 ```
 a{my-property:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { my-property: red; }
+```

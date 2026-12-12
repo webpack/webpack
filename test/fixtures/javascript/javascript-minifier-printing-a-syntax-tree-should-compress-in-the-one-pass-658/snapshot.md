@@ -36,3 +36,9 @@ var NaN;x=+"a";
 ```
 var NaN;x=0/0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var NaN;x=+"a"
+```

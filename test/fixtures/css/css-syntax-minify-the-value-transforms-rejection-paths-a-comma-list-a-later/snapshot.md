@@ -38,3 +38,9 @@ a {
 ```
 a{animation:spin 1s,-webkit-spin 1s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:spin 1s;animation:spin 1s,-webkit-spin 1s}
+```

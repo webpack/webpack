@@ -41,3 +41,9 @@ a {
 ```
 a{something:black,#fff1a1,#fafa00}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { something: black, #fff1a1, rgb(250, 250, 0); }
+```

@@ -125,3 +125,18 @@ second"
 </section>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<section id="sample" data-empty="" title='a "quote"'>
+  <x-item a="one" b='two'>text</x-item>
+  <x-item a = "one"  b = 'two' >spaced</x-item>
+  <x-item class=small href=/path hidden data-note="quoted">unquoted</x-item>
+  <svg><g class="small"><rect x="1" y="2" /></g></svg>
+  <input hidden data-note="quoted" />
+  <span title="first
+second">opaque</span>
+</section>
+
+```

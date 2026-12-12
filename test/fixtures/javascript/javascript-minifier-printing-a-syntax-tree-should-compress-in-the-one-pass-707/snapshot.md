@@ -55,3 +55,9 @@ function f(a,b){if(a==b)return;g(!c?1:2,a===b?x:!0)}
 ```
 function f(a,b){a==b||g(c?2:1,a!==b||x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b){ if (a == b) return; g(!c ? 1 : 2, a === b ? x : !0) }
+```

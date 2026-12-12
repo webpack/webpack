@@ -29,3 +29,10 @@ var a = async (options = {}) => options;
 ```
 var a=async(options={})=>options;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = async (options = {}) => options;
+
+```

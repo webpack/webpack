@@ -22,3 +22,11 @@ Stylesheet[0,25]
 ```
 div:not(:last-child) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div:not(:last-child) {
+}
+
+```

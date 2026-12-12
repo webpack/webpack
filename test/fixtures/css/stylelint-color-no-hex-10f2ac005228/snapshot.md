@@ -51,3 +51,16 @@ Stylesheet[0,264]
 ```
 @font-face{font-family:dashicons;src:url(data:application/font-woff;charset=utf-8;base64, ABCDEF==)format("woff"),url(../fonts/dashicons.ttf)format("truetype"),url(../fonts/dashicons.svg#dashicons)format("svg");font-weight:400;font-style:normal}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face {
+font-family: dashicons;
+src: url(data:application/font-woff;charset=utf-8;base64, ABCDEF==) format("woff"),
+url(../fonts/dashicons.ttf) format("truetype"),
+url(../fonts/dashicons.svg#dashicons) format("svg");
+font-weight: normal;
+font-style: normal;
+}
+```

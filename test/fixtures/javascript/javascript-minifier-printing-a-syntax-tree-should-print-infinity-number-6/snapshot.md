@@ -53,3 +53,9 @@ var x;x=Number.POSITIVE_INFINITY;for(var k in Number.NEGATIVE_INFINITY);console.
 ```
 var x=1/0;for(var k in-1/0);console.log(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x;x=Number.POSITIVE_INFINITY;for(var k in Number.NEGATIVE_INFINITY);console.log(x)
+```

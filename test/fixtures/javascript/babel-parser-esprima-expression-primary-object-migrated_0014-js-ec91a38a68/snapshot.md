@@ -29,3 +29,9 @@ x = { get null() {} };
 ```
 x={get null(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get null() {} }
+```

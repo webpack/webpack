@@ -32,3 +32,9 @@ a {
 ```
 a{transition:margin-inline-start 0 ease}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: margin-inline-start 0 ease; }
+```

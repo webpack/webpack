@@ -16,3 +16,9 @@ Document[0,10]
 ```
 <!ELEMENT>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a<!ELEMENT
+```

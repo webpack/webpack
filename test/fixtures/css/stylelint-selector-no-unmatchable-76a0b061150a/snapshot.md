@@ -27,3 +27,9 @@ a {
   & :host {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { & /* foo */ :host {} }
+```

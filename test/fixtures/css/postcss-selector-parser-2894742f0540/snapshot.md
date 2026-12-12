@@ -27,3 +27,9 @@ Stylesheet[0,16]
 ```
 12.5%{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+12.5%{color:red}
+```

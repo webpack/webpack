@@ -29,3 +29,10 @@ Program[0,22] sourceType="module"
 ```
 {using 𠮷=foo()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ using 𠮷 = foo(); }
+
+```

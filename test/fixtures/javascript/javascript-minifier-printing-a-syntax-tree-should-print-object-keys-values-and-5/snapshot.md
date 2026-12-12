@@ -46,3 +46,9 @@ console.log(Object.keys({[Infinity]:1,[NaN]:2}).join());
 ```
 console.log("Infinity,NaN");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(Object.keys({[Infinity]:1, [NaN]:2}).join())
+```

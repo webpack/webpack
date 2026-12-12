@@ -29,3 +29,9 @@ a {
 ```
 a{offset-anchor:0%0%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{offset-anchor:left top}
+```

@@ -40,3 +40,9 @@ function f(){if(1??x())g()}
 ```
 function f(){g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(1??x())g()}
+```

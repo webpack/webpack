@@ -23,3 +23,10 @@ Stylesheet[0,12]
 ```
 .ab, .cd {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.ab, 
+.cd {}
+```

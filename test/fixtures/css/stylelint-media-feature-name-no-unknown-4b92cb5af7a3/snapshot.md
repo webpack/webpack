@@ -25,3 +25,9 @@ Stylesheet[0,28]
 ```
 @media (UNKNOWN >= 50em) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (UNKNOWN >= 50em) { }
+```

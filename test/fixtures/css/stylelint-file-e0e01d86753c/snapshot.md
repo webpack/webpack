@@ -29,3 +29,10 @@ Stylesheet[0,17]
 ```
 .foo{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { top: 0; }
+
+```

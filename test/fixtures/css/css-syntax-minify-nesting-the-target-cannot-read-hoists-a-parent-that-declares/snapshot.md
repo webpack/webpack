@@ -42,3 +42,9 @@ a{top:0;&:fullscreen{left:0}}
 ```
 a{top:0}a:-webkit-full-screen{left:0}a:fullscreen{left:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{top:0;&:fullscreen{left:0}}
+```

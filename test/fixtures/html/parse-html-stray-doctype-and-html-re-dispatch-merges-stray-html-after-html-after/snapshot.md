@@ -33,3 +33,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[15,30]:non-html-root
 ```
 <html lang=z><p>x</html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>x</p></html><html lang='z'>
+```

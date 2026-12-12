@@ -31,3 +31,15 @@ Stylesheet[0,60]
 ```
 @if (true){}@if (false){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @if (true)
+      {}
+
+      @if (false) {
+      }
+    
+```

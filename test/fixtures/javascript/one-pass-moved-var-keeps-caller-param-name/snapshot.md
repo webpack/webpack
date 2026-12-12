@@ -90,3 +90,20 @@ function f(){var q=String(Math.random()<2);console.log(q,q)}function g(a){f();co
 ```
 function o(n){var o=String(Math.random()<2);console.log(o,o),console.log(n,n);return n}console.log(o("A")),console.log(o("B"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+	var q = String(Math.random() < 2);
+	console.log(q, q);
+}
+function g(a) {
+	f();
+	console.log(a, a);
+	return a;
+}
+console.log(g("A"));
+console.log(g("B"));
+
+```

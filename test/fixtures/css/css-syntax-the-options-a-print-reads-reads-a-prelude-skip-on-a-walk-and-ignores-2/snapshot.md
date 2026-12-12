@@ -43,3 +43,9 @@ Ident[6,7]
 ```
 a b{c:d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a b{c:d}
+```

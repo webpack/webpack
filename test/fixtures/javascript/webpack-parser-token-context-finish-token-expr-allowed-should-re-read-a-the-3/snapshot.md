@@ -35,3 +35,9 @@ class A {
 ```
 class A{static{class B{}/=a/g}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static { class B {} /=a/g; } }
+```

@@ -79,3 +79,21 @@ var converted=0;var object={valueOf:function(){converted++;return 1}};function r
 ```
 var converted=0,object={valueOf:function(){return converted++,1}};function run(e){(e|object)*0}run(2),console.log(converted);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var converted = 0;
+var object = {
+	valueOf: function () {
+		converted++;
+		return 1;
+	}
+};
+function run(a) {
+	void ((a | object) * 0, 0);
+}
+run(2);
+console.log(converted);
+
+```

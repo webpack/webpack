@@ -29,3 +29,9 @@ Stylesheet[0,42]
 ```
 @counter-style counter{system:cyclic}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@counter-style counter { system: cyclic; }
+```

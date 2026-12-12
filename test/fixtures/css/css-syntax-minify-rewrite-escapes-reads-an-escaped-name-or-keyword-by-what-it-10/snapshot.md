@@ -40,3 +40,9 @@ a{margin:var(--x)0 0 0}
 ```
 a{margin:var(--x)0 0 0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin:v\61 r(--x) 0 0 0}
+```

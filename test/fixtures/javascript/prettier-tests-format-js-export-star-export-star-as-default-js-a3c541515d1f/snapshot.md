@@ -24,3 +24,10 @@ export * as default from "foo";
 ```
 export*as default from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * as default from 'foo'
+
+```

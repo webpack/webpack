@@ -33,3 +33,9 @@ warning[22,25]:unexpected-start-tag-implies-table-voodoo warning[25,25]:expected
 ```
 <!doctype html><p><table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><table><p>
+```

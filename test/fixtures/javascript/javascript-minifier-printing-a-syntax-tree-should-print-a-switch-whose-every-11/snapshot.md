@@ -37,3 +37,9 @@ switch(x()){default:g()}
 ```
 switch(x()){/*! c */default:g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(x()){/*! c */default:g()}
+```

@@ -42,3 +42,9 @@ function g(a, b) {
 ```
 function g(a,b){var r=a+b;h([r][0])}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(a,b){var r=a+b;h([r][0])}
+```

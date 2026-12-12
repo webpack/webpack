@@ -43,3 +43,14 @@ a {
 ```
 a{--foo:var(--bar)}@property --foo{syntax:"<color>";inherits:false;initial-value:#c0ffee}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: var(--bar); }
+@property --foo {
+	syntax: "<color>";
+	inherits: false;
+	initial-value: #c0ffee;
+}
+```

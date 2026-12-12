@@ -9,3 +9,11 @@ whitespace[0,4] comment[4,17|6,15|4,6]/* whitespace[17,18] comment[18,31|20,29|1
 ```
 Stylesheet[0,34]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+			/* comment */ /* comment */
+		
+```

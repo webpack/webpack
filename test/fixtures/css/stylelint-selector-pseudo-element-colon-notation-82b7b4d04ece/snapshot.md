@@ -30,3 +30,9 @@ a:after {
 ```
 a:after{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:after { color: pink; }
+```

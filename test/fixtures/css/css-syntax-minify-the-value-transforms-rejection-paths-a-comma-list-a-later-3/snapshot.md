@@ -38,3 +38,9 @@ a {
 ```
 a{transition:box-shadow.25s,-webkit-box-shadow.25s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:-webkit-box-shadow .25s;transition:box-shadow .25s,-webkit-box-shadow .25s}
+```

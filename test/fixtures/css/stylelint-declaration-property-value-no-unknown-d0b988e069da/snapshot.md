@@ -49,3 +49,16 @@ a {
 ```
 a{--foo:10%}@property --foo{syntax:"<length> | <percentage>";inherits:false;initial-value:10px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 10px; }
+a { --foo: 10%; }
+
+@property --foo {
+	syntax: "<length> | <percentage>";
+	inherits: false;
+	initial-value: 10px;
+}
+```

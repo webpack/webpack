@@ -25,3 +25,10 @@ new (import("foo"));
 ```
 new(import("foo"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new (import("foo"));
+
+```

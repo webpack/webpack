@@ -30,3 +30,9 @@ void ({ a } = g());
 ```
 void({a}=g());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+void ({a}=g());
+```

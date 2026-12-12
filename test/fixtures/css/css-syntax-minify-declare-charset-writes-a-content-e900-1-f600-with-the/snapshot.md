@@ -33,3 +33,9 @@ a{content:"\e900\1F600"}
 ```
 @charset "UTF-8";a{content:"\e900😀"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"\e900\1F600"}
+```

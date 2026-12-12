@@ -43,3 +43,9 @@ a{+c,>b,d{top:0}}
 ```
 a d,a+c,a>b{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{>b,+c,d{top:0}}
+```

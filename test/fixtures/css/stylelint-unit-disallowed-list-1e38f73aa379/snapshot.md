@@ -29,3 +29,9 @@ Stylesheet[0,42]
 ```
 @font-face{unicode-range:U+100-24F}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { unicode-range: U+0100-024F; }
+```

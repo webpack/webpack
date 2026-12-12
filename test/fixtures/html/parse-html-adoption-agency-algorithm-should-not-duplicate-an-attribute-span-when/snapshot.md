@@ -36,3 +36,9 @@ warning[0,14]:expected-doctype-but-got-start-tag warning[20,24]:adoption-agency-
 ```
 <a href=x.png></a><div><a href=x.png>y</a></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href=x.png><div>y</a>
+```

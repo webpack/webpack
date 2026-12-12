@@ -27,3 +27,9 @@ let x = [1, 2];
 ```
 let x=[1,2];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let  x = [ 1 , 2 ]
+```

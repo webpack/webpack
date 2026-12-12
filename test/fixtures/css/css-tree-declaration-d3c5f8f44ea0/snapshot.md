@@ -31,3 +31,9 @@ a {
 ```
 a{+property:value}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{+property:value}
+```

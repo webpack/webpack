@@ -31,3 +31,9 @@ a {
 ```
 a{color:orange}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { cOlOr: pink; color: orange }
+```

@@ -37,3 +37,9 @@ warning[15,21]:non-void-html-element-start-tag-with-trailing-solidus warning[54,
 ```
 <!doctype html><div><br><svg/><math/><svg><g/></svg></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><div/><br/><svg/><math/><svg><g/></svg>
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{font-size:1rem}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: min(1rem, 3rem); }
+```

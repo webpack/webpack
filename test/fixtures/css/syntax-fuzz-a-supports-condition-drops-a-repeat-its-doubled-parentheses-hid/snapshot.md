@@ -40,3 +40,9 @@ Stylesheet[0,57]
 ```
 @supports(){@font-feature-values"",a{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports()or ((((()))))or (()){@font-feature-values"",a{
+```

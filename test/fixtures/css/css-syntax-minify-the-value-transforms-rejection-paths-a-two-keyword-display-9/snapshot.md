@@ -29,3 +29,9 @@ a {
 ```
 a{display:inline table}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:inline table}
+```

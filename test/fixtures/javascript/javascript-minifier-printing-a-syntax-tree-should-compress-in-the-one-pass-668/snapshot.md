@@ -47,3 +47,9 @@ window[k]=f;x=[parseInt("1"),Math.abs(-1)];
 ```
 window[k]=f,x=[parseInt("1"),Math.abs(-1)];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+window[k]=f;x=[parseInt("1"),Math.abs(-1)]
+```

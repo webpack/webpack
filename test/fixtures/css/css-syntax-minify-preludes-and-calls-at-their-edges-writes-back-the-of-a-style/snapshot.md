@@ -22,3 +22,9 @@ Stylesheet[0,23]
 ```
 @container style(--x: 1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container style(--x: 1
+```

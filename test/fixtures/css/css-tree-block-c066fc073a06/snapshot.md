@@ -33,3 +33,9 @@ a {
 ```
 a{@foo a b;test:123}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{@foo a b;test:123}
+```

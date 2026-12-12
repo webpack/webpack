@@ -35,3 +35,9 @@ class A {
 ```
 class A{a=this.#b;#b=1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { a = this.#b; #b = 1; }
+```

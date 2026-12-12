@@ -25,3 +25,9 @@ var x = 1e3;
 ```
 var x=1e3;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 1e3
+```

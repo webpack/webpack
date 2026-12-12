@@ -58,3 +58,9 @@ Root[0,80]
 > | --- | --- |
 > | [two](/second) | x |
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+" >\t| [one](/first \"title\") | `a\\|b` |\r\n >\t| - | - |\r\n >\t| [two](/second) | x |\r\n"
+```

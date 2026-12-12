@@ -30,3 +30,9 @@ a {
 ```
 a{x:env(--a,#fff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:env(--a,#ffffff)}
+```

@@ -56,3 +56,9 @@ a{text-decoration:underline;text-decoration-style:dotted}
 ```
 a{text-decoration:overline;text-decoration:underline dotted}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:overline;text-decoration:underline dotted}
+```

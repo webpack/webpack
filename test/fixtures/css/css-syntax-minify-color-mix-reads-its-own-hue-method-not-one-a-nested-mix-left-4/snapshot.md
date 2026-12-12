@@ -50,3 +50,9 @@ a {
 ```
 a{color:#8a3399}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hsl longer hue,hsl(60 50% 40%) 30%,hsl(30 50% 40%))}
+```

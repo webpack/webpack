@@ -29,3 +29,10 @@ Stylesheet[0,32]
 ```
 .class{display:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.class {    display: none;    }
+
+```

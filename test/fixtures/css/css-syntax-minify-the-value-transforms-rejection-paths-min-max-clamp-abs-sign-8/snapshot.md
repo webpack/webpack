@@ -30,3 +30,9 @@ a {
 ```
 a{x:calc-size(auto,size)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc-size(auto,size)}
+```

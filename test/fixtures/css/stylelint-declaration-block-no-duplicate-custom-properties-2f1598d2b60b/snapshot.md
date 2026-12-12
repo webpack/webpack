@@ -44,3 +44,9 @@ a {
 ```
 a{--cUstOm-prOpErtY:pink;{&:hover{--custom-property:orange;--cUstOm-prOpErtY:black}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --cUstOm-prOpErtY: pink; { &:hover { --custom-property: orange; --cUstOm-prOpErtY: black; } } }
+```

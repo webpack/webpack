@@ -33,3 +33,9 @@ Stylesheet[0,26]
 ```
 .selected || td{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.selected || td{color:red}
+```

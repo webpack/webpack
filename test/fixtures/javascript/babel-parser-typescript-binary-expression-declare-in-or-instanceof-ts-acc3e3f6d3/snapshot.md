@@ -27,3 +27,10 @@ declare instanceof declare in {};
 ```
 declare instanceof declare in{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+declare instanceof declare in {};
+
+```

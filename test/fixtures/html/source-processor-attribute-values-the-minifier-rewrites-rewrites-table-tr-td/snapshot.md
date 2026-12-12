@@ -37,3 +37,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <table><tr><td colspan=2 rowspan=+3>x</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><tr><td colspan=' 02' rowspan='+3'>x</table>
+```

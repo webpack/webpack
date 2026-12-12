@@ -33,3 +33,9 @@ A{top:A}
 ```
 A{top:A}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+A{TOP:A
+```

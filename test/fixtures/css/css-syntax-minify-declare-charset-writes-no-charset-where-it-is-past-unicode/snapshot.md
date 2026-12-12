@@ -33,3 +33,9 @@ a{content:"\110000"}
 ```
 a{content:"\110000"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"\110000"}
+```

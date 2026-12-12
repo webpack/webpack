@@ -44,3 +44,9 @@ function x({ a: { w, x }, b: [y, z] }, ...[a, b, c]) {}
 ```
 function x({a:{w,x},b:[y,z]},...[a,b,c]){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function x({ a: { w, x }, b: [y, z] }, ...[a, b, c]){}
+```

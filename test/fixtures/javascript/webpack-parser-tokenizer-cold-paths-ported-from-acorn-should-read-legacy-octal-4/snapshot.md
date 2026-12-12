@@ -25,3 +25,9 @@ var x = 150;
 ```
 var x=150;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 1.5e+2
+```

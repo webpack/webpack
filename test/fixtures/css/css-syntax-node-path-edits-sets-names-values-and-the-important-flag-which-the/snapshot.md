@@ -30,3 +30,9 @@ a {
 ```
 a{color:red;width:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;width:1px}
+```

@@ -38,3 +38,9 @@ x =
 ```
 x={get m(){super.x}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get m() { super.x } }
+```

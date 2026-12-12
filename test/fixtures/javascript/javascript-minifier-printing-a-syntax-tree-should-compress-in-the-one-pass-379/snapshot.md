@@ -42,3 +42,9 @@ function f(a,b){return a?a:b?1:2}
 ```
 function f(a,n){return a?a:n?1:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){return a?a:b?1:2}
+```

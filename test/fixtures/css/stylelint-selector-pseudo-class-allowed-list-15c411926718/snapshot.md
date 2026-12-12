@@ -29,3 +29,14 @@ Stylesheet[15,73]
 ```
 :focus, :focus, :focus {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+:focus, /* a comment */
+:focus,
+/* a comment */
+:focus
+{}
+```

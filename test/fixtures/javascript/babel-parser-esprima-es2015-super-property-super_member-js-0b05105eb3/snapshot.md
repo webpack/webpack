@@ -37,3 +37,14 @@ class A extends B {
 ```
 class A extends B{X(){return super.y}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B {
+    X() {
+        return super.y
+    }
+}
+
+```

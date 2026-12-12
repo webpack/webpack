@@ -38,3 +38,13 @@ Program[0,68] sourceType="module"
 ```
 (function(){for(let[a,b,c]in array);})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					for (let [a, b, c] in array);
+				}());
+			
+```

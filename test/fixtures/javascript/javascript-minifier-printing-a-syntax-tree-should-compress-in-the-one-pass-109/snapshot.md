@@ -38,3 +38,9 @@ function f(a){if(0)x()}
 ```
 function f(f){0&&x()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ if (0) x() }
+```

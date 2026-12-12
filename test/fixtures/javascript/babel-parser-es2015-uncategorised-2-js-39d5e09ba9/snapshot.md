@@ -17,3 +17,9 @@ Program[0,27] sourceType="module"
 ```
 "\u{20BB7}\u{91CE}\u{5BB6}";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"\u{20BB7}\u{91CE}\u{5BB6}"
+```

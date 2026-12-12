@@ -28,3 +28,14 @@ import.source("./a/long/long/long/long/long/long/long/long/long/long/long/long/p
 ```
 import.source("./a/long/long/long/long/long/long/long/long/long/long/long/long/path/to/module");import.source("./a/long/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.source("./a/long/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
+import.source(
+  // Comment
+  "./a/long/long/long/long/long/long/long/long/long/long/long/long/path/to/module"
+)
+
+```

@@ -24,3 +24,10 @@ function* foo() {}
 ```
 function*foo(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function *foo() {}
+
+```

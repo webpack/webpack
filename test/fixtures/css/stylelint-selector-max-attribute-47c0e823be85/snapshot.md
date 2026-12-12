@@ -31,3 +31,10 @@ Stylesheet[0,56]
 ```
 [type="text"][disabled], [type="password"][disabled] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"][disabled], 
+[type="password"][disabled] {}
+```

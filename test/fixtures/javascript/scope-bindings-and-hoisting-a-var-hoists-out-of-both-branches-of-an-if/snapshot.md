@@ -41,3 +41,9 @@ c;
 ```
 if(a){var b}else{var c}b;c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) { var b; } else { var c; } b; c;
+```

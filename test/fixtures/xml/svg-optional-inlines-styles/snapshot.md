@@ -97,3 +97,26 @@ Document[0,514]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style type="text/invalid">.a{fill:pink}</style><g id="b"><rect class="keep" style="fill:red;opacity:.5;stroke:blue;fill:yellow"/><rect width="2" style="fill:red;fill:green!important;stroke:blue"/></g><path d="M0 0h1" fill="red" style="stroke-width:2"/><path d="M0 0h2" fill="blue" data-x="1" style="stroke:blue"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<style type="text/css"><![CDATA[
+		.a { fill: red; }
+		#b rect, [data-x='1'] { stroke: blue }
+		.a.c { fill: green !important }
+		path:not([fill=blue]) { stroke-width: 2 }
+		rect:first-child { opacity: .5 }
+		.unused { fill: black }
+	]]></style>
+	<style type="text/invalid">.a{fill:pink}</style>
+	<g id="b">
+		<rect class="a keep" style="fill:yellow"/>
+		<rect class="a c" width="2"/>
+	</g>
+	<path d="M0 0h1" fill="red"/>
+	<path d="M0 0h2" fill="blue" data-x="1"/>
+</svg>
+
+```

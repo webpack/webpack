@@ -9,3 +9,10 @@ comment[0,12|2,10|0,2]/* end=12
 ```
 Stylesheet[12,12]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*comment
+*/
+```

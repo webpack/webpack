@@ -40,3 +40,9 @@ class C {
 ```
 class C{#x=1;m(){return this.#x}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { #x = 1; m() { return this.#x; } }
+```

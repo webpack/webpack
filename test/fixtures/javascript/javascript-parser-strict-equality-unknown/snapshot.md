@@ -36,3 +36,11 @@ test(null !== unknown());
 ```
 test(unknown()===true);test(null!==unknown());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+test(unknown() === true);
+test(null !== unknown());
+
+```

@@ -46,3 +46,13 @@ Stylesheet[0,59]
 ```
 .foo a, b > .bar, #baz {}#baz, .foo a,b>.bar {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo   a, b	> .bar,
+#baz {}
+  #baz,
+
+  .foo     a,b>.bar {}
+```

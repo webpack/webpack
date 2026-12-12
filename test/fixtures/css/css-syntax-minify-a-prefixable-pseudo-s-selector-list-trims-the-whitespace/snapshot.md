@@ -42,3 +42,9 @@ Stylesheet[0,31]
 ```
 .a::-webkit-input-placeholder{color:red}.a::placeholder,.b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a::placeholder , .b{color:red}
+```

@@ -33,3 +33,9 @@ div > h1 span {
 ```
 div>h1 span{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div > h1 span{color:red}
+```

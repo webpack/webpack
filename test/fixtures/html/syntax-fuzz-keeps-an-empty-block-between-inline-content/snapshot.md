@@ -39,3 +39,9 @@ a<aside></aside><
 ```
 a<aside></aside><
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a<aside></aside><
+```

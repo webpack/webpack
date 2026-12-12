@@ -48,3 +48,9 @@ class A extends B {
 ```
 class A extends B{static#x=1;get y(){return super.y}static{var z}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B { static #x = 1; get y() { return super.y } static { var z } }
+```

@@ -36,3 +36,9 @@ class A {
 ```
 class A{field;static field2=2;["computed"]=3}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { field; static field2 = 2; ['computed'] = 3 }
+```

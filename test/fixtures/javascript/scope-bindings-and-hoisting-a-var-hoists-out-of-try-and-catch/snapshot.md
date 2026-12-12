@@ -49,3 +49,9 @@ d;
 ```
 try{let a;var b}catch{let c;var d}b;d;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { let a; var b; } catch { let c; var d; } b; d;
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{-moz-border-radius-topright:40px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-border-radius-topright: 40px; }
+```

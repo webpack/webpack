@@ -49,3 +49,9 @@ Stylesheet[0,51]
 ```
 @\6c ayer{.a{color:red}}@\6c ayer{.a{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@\6c ayer {.a{color:red}}@\6c ayer {.a{color:blue}}
+```

@@ -35,3 +35,12 @@ Program[0,52] sourceType="module"
 ```
 (function*(){return{*[yield iter](){}}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function*() {
+    return { *[yield iter]() {} }
+})
+
+```

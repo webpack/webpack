@@ -33,3 +33,9 @@ a {
 ```
 a{&:hover{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{&:hover{x:1}}
+```

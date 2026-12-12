@@ -48,3 +48,9 @@ export function r(g){Object[g]=1;return Object.keys([1])}
 ```
 export function r(e){return Object[e]=1,Object.keys([1])}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function r(g){Object[g]=1;return Object.keys([1])}
+```

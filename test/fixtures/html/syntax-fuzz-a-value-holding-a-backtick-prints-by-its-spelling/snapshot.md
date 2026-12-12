@@ -27,3 +27,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[16,17]:unexpected-charac
 ```
 <aaaaa a=`></aaaaa><table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><aaaaa a=`>
+```

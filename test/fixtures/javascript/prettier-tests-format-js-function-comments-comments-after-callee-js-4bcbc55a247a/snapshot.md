@@ -32,3 +32,11 @@ a = new A;
 ```
 a=foo();a=new A;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a = (foo /* comment */)()
+a = new (A /* comment */)()
+
+```

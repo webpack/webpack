@@ -25,3 +25,12 @@ const y = 5;
 ```
 const y=5;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// howdy
+// hi lol
+const y = 5
+
+```

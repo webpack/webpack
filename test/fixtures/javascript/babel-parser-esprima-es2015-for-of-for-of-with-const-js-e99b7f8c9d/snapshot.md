@@ -27,3 +27,10 @@ for (const y of list) ;
 ```
 for(const y of list);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (const y of list);
+
+```

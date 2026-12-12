@@ -28,3 +28,9 @@ a {
 ```
 a{transform:var(--t)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:var(--t)}
+```

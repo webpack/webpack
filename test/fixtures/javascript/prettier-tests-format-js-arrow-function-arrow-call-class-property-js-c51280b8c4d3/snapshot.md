@@ -38,3 +38,13 @@ const composition =
 ```
 const composition=(ViewComponent,ContainerComponent)=>class extends React.Component{static propTypes={}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const composition = (ViewComponent, ContainerComponent) =>
+  class extends React.Component {
+    static propTypes = {};
+  };
+
+```

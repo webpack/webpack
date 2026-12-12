@@ -43,3 +43,9 @@ Stylesheet[0,48]
 ```
 @supports selector(:is(.a>.b)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(:is( .a > .b )){a{color:red}}
+```

@@ -26,3 +26,13 @@ for (;;) ;
 ```
 for(;;);for(;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for // comment
+(;;);
+
+for /* comment */(;;);
+
+```

@@ -41,3 +41,10 @@ class A {
 ```
 class A{static a(){}static get a(){}static set a(b){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {static a(){} static get a(){} static set a(b){} }
+
+```

@@ -27,3 +27,10 @@ a {}@import 'foo.css';
 ```
 @import "foo.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+@import 'foo.css';
+```

@@ -42,3 +42,9 @@ Stylesheet[0,70]
 ```
 @media print and (resolution>=300dpi){ body{font-size:13em}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print and (min-resolution: 300dpi) { body { font-size: 13em } }
+```

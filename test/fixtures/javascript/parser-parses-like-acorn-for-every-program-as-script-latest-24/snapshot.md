@@ -78,3 +78,9 @@ class A extends B {
 ```
 class A extends B{constructor(){super()}static s(){}get g(){}set s(v){}#p=1;static#q;static{this.x}m(){return#p in this}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B { constructor() { super(); } static s() {} get g() {} set s(v) {} #p = 1; static #q; static { this.x } m() { return #p in this } }
+```

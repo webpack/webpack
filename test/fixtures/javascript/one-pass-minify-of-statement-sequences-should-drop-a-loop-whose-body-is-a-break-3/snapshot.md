@@ -41,3 +41,9 @@ class C{static{for(;;)break;g()}}
 ```
 class C{static{g()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C{static{for(;;)break;g()}}
+```

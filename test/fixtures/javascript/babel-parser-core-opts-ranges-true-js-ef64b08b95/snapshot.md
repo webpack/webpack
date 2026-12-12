@@ -37,3 +37,14 @@ var b = a + 1;
 ```
 var a=1;var b=a+1;1,2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 1;
+
+var b = a + 1;
+
+(1, 2);
+
+```

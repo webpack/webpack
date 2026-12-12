@@ -28,3 +28,9 @@ Stylesheet[0,28]
 ```
 @media (foo:calc(2 + 3)/1) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (foo:calc(2 + 3)/1){}
+```

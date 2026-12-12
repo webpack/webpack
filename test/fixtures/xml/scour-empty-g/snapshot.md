@@ -63,3 +63,16 @@ Document[0,203]
   </g>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+  <g/>
+  <g transform="translate(10,10)">
+    <rect width="300" height="200" fill="green" />
+  </g>
+</svg>
+
+```

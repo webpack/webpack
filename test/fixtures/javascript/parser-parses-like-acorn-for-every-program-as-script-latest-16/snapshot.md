@@ -36,3 +36,9 @@ async function h() {
 ```
 async function h(){await x;for await(const y of z){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function h() { await x; for await (const y of z) {} }
+```

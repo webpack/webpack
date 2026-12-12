@@ -41,3 +41,9 @@ a.class#id[type = "value"]::before {
 ```
 a.class#id[type=value]:before{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.class#id[ type = "value"]::before { top: 0; }
+```

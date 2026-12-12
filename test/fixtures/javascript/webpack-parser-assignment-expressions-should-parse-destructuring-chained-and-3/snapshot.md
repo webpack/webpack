@@ -31,3 +31,9 @@ function* g() {
 ```
 function*g(){const x=yield 1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g(){ const x = yield 1; }
+```

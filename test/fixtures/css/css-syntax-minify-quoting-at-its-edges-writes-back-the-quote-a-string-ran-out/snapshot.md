@@ -33,3 +33,9 @@ a {
 ```
 a{content:'a"}'}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"a\"}
+```

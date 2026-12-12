@@ -30,3 +30,9 @@ a {
 ```
 a{corner-inline-start-shape:bevel notch}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{corner-start-start-shape:bevel;corner-end-start-shape:notch}
+```

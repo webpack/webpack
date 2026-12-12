@@ -34,3 +34,9 @@ Stylesheet[0,21]
 ```
 {color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[a|~=b] {}{color:red}
+```

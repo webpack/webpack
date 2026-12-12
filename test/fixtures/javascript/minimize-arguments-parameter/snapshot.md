@@ -461,3 +461,76 @@ var show=function(value){if(typeof value==="function")return"[function]";try{ret
 ```
 var show=function(e){if("function"==typeof e)return"[function]";try{return String(JSON.stringify(e,function(e,n){return"bigint"==typeof n?n+"n":"function"==typeof n?"[function]":"number"==typeof n&&(n!=n||n===1/0||n===-1/0||n===0&&1/n==-1/0)?(n===0?"-0":String(n))+" (number)":n}))}catch(n){return String(e)}},it=function(e,n){console.log("it",e);try{n(function(){})}catch(e){console.log("throws",e&&e.name)}},expect=function(e){var n=new Proxy({},{get:function(t,r){return r==="not"||r==="resolves"||r==="rejects"?n:function(){if(!/Snapshot$/.test(r)){if(/^toThrow/.test(r)&&"function"==typeof e){try{console.log(r,"returns",show(e()))}catch(e){console.log(r,"throws",e&&e.name)}return}console.log(r,show(e))}}}});return n};it("should preserve a parameter alias while copying arguments into a sized array",()=>{let e=function(e){for(var n=arguments.length,e=Array(n),t=0;t<n;t++)e[t]=arguments[t];return e}(1,2);expect(e[0]).toBe(e),expect(e[1]).toBe(2)}),it("should preserve a parameter alias while copying arguments into an empty array",()=>{let e=function(e){for(var e=[],n=0;n<arguments.length;n++)e[n]=arguments[n];return e}(1,2);expect(e[0]).toBe(e),expect(e[1]).toBe(2)});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// The config case's `it` and `expect`, logging what each assertion reads,
+// so a print that changes a value or a throw runs otherwise.
+var show = function (value) {
+	if (typeof value === "function") return "[function]";
+	try {
+		return String(JSON.stringify(value, function (key, one) {
+			return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (one !== one || one === Infinity || one === -Infinity || (one === 0 && 1 / one === -Infinity)) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+		}));
+	} catch (error) {
+		return String(value);
+	}
+};
+var it = function (title, body) {
+	console.log("it", title);
+	try {
+		body(function () {});
+	} catch (error) {
+		console.log("throws", error && error.name);
+	}
+};
+var expect = function (value) {
+	var matchers = new Proxy({}, {
+		get: function (target, name) {
+			if (name === "not" || name === "resolves" || name === "rejects") return matchers;
+			return function () {
+				if (/Snapshot$/.test(name)) return;
+				if (/^toThrow/.test(name) && typeof value === "function") {
+					try {
+						console.log(name, "returns", show(value()));
+					} catch (error) {
+						console.log(name, "throws", error && error.name);
+					}
+					return;
+				}
+				console.log(name, show(value));
+			};
+		}
+	});
+	return matchers;
+};
+
+// These functions must stay non-strict so parameters alias `arguments`.
+it("should preserve a parameter alias while copying arguments into a sized array", () => {
+	const copy = (function (values) {
+		for (
+			var length = arguments.length, values = Array(length), index = 0;
+			index < length;
+			index++
+		) {
+			values[index] = arguments[index];
+		}
+		return values;
+	})(1, 2);
+	expect(copy[0]).toBe(copy);
+	expect(copy[1]).toBe(2);
+});
+
+it("should preserve a parameter alias while copying arguments into an empty array", () => {
+	const copy = (function (values) {
+		for (var values = [], index = 0; index < arguments.length; index++) {
+			values[index] = arguments[index];
+		}
+		return values;
+	})(1, 2);
+	expect(copy[0]).toBe(copy);
+	expect(copy[1]).toBe(2);
+});
+
+```

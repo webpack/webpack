@@ -44,3 +44,9 @@ Stylesheet[0,50]
 ```
 @media not all{a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m false;@media (--m){a{color:red}}
+```

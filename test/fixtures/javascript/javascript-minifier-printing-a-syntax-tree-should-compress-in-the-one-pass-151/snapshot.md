@@ -171,3 +171,9 @@ function f(){return[function(){g()}(),function(){return}(),function(){return new
 ```
 function f(){return[void g(),void 0,function(){return new.target}(),class{},function(){return 1},function n(){return function(){return n}}(),function(){return 1}]}class A extends B{m(){return super.m()}}function h(n,t){throw n+t}function k(n,t){var r=n%t;g(r),g(r)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return [(function () { g() })(), (function () { return })(), (function () { return new.target })(), (function () { return class {} })(), (function n() { return function () { return 1 } })(), (function n() { return function () { return n } })(), (function () { return function () { return 1 } })()] } class A extends B { m() { return (() => super.m())() } } function h(a, b) { throw (() => a + b)() } function k(a, b) { var v = (() => a % b)(); g(v); g(v) }
+```

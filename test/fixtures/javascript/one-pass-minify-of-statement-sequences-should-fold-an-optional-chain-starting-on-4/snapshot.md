@@ -34,3 +34,9 @@ x=null?.a;
 ```
 x=/* c */null?.a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=/* c */null?.a
+```

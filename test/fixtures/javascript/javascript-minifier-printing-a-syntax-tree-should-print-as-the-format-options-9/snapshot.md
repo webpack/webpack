@@ -48,3 +48,9 @@ f();g({});h([]);function k(){}class C{}
 ```
 f(),g({/* b */}),h([]);function k(){/* d */}class C{/* e */}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(/* a */); g({ /* b */ }); h([ /* c */ ]); function k() { /* d */ } class C { /* e */ }
+```

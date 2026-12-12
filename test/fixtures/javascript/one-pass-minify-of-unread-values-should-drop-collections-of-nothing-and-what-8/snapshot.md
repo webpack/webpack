@@ -19,3 +19,9 @@ Program[0,9] sourceType="module"
 ```
 Set(null);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Set(null)
+```

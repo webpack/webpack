@@ -36,3 +36,9 @@ Stylesheet[0,44]
 ```
 @import url(x.css);a{color:red}b{color:#00f}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url(x.css);a{color:red}b{color:#00f}
+```

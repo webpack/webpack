@@ -46,3 +46,11 @@ if (x.a) console.log(x.b);
 ```
 var x={a:1,b:[2,3]};if(x.a)console.log(x.b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = { a: 1, "b": [2, 3] };
+if (x.a) console.log(x.b);
+
+```

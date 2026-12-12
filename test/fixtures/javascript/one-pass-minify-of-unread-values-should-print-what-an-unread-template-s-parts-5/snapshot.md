@@ -22,3 +22,9 @@ Program[0,11] sourceType="module"
 ```
 `a${1}${2}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`a${1}${2}`
+```

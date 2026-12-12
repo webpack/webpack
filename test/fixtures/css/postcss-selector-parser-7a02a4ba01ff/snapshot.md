@@ -49,3 +49,9 @@ Stylesheet[0,246]
 ```
 [data-weird-attr$="Something=weird SomethingElse=weirder"],[data-weird-attr*="Something=weird SomethingElse=weirder"],[data-weird-attr^="Something=weird SomethingElse=weirder"],[data-weird-attr|="Something=weird SomethingElse=weirder"]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[data-weird-attr*="Something=weird SomethingElse=weirder"],[data-weird-attr^="Something=weird SomethingElse=weirder"],[data-weird-attr$="Something=weird SomethingElse=weirder"],[data-weird-attr|="Something=weird SomethingElse=weirder"]{color:red}
+```

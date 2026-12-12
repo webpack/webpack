@@ -35,3 +35,9 @@ a {
 ```
 a{border-style:dotted;border:1px solid#000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-style: dotted; border: 1px solid black; }
+```

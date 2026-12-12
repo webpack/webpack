@@ -26,3 +26,9 @@ Program[0,33] sourceType="module"
 ```
 (class extends function(){}{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class extends function () {} {})
+```

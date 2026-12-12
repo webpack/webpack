@@ -78,3 +78,9 @@ function e(){/*! a */}x={/*! b */};switch(a){/*! c */}if(a){/*! d */}class K{/*!
 ```
 function e(){/*! a */}x={/*! b */};switch(a){/*! c */}if(a){/*! d */}class K{/*! e */}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function e() { /*! a */ } x = { /*! b */ }; switch (a) { /*! c */ } if (a) { /*! d */ } class K { /*! e */ }
+```

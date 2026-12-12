@@ -26,3 +26,9 @@ a {
   & .foo {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { & .foo {} }
+```

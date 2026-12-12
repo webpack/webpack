@@ -23,3 +23,9 @@ Program[0,21] sourceType="module"
 ```
 Object.entries([f()]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.entries([f()])
+```

@@ -44,3 +44,9 @@ if(function(){h()}())g();else g();
 ```
 (function(){h()})(),g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(function(){h()}())g();else g()
+```

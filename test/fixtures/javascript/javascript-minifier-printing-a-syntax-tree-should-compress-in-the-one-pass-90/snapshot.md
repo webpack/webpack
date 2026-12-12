@@ -80,3 +80,9 @@ function h(){var m=Math,w=window,j=JSON.parse,u=undeclaredThing,k=JSON[x],q=JSON
 ```
 function h(){undeclaredThing,JSON[x]}function t(){try{Math}catch(a){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function h(){ var m = Math, w = window, j = JSON.parse, u = undeclaredThing, k = JSON[x], q = JSON?.p; } function t(){ try { var m = Math; } catch (e) {} }
+```

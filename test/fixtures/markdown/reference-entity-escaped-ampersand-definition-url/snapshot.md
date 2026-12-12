@@ -21,3 +21,12 @@ Root[0,19]
 
 [x]: a&amp;amp;b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[x]
+
+[x]: a\&amp;b
+
+```

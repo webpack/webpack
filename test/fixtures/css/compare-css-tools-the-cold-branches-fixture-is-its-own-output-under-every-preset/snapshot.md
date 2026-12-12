@@ -588,3 +588,37 @@ Stylesheet[0,1176]
 ```
 .m1{transform:scale(2,3)}.m2{transform:translate(10px,20px)}.m3{transform:rotate(90deg)}.m4{transform:rotate(270deg)}.m5{transform:matrix(1,2,3,4,5,6)}.d1{transform:translate(10px,20px)}.d2{transform:translate3d(10px,20px,30px)}.d3{transform:scale3d(2,3,4)}.d4{transform:matrix3d(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)}.z1{transform:scaleZ(2)}.z2{transform:rotate3d(1,1,0,45deg)}.r0{color:gray}.r1{color:#80808080}.r2{color:gray}.r3{color:#80808080}.r4,.r5,.r6,.r7,.r8,.r9{color:gray}.r10{color:rgb(from currentcolor r g b)}.f1{color:rgb(from oklch(.5 .1 200) r g b)}.f2{color:rgb(from color-mix(in oklch,red,blue) r g b)}.f3{color:oklch(.6 .25 320)}.f4{color:oklch(from red calc(l*.8) c h)}.u1{background:url(a\(b\).png)}.k1 col || .k1 td{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.m1{transform:matrix(2,0,0,3,0,0)}
+.m2{transform:matrix(1,0,0,1,10,20)}
+.m3{transform:matrix(0,1,-1,0,0,0)}
+.m4{transform:matrix(0,-1,1,0,0,0)}
+.m5{transform:matrix(1,2,3,4,5,6)}
+.d1{transform:matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,10,20,0,1)}
+.d2{transform:matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,10,20,30,1)}
+.d3{transform:matrix3d(2,0,0,0,0,3,0,0,0,0,4,0,0,0,0,1)}
+.d4{transform:matrix3d(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16)}
+.z1{transform:scale3d(1,1,2)}
+.z2{transform:rotate3d(1,1,0,45deg)}
+.r0{color:rgb(from #808080 r g b)}
+.r1{color:rgba(from #808080 r g b / 0.5)}
+.r2{color:hsl(from #808080 h s l)}
+.r3{color:hsla(from #808080 h s l / 0.5)}
+.r4{color:hwb(from #808080 h w b)}
+.r5{color:lab(from #808080 l a b)}
+.r6{color:oklab(from #808080 l a b)}
+.r7{color:lch(from #808080 l c h)}
+.r8{color:oklch(from #808080 l c h)}
+.r9{color:color(from #808080 srgb r g b)}
+.r10{color:rgb(from currentcolor r g b)}
+.f1{color:rgb(from oklch(0.5 0.1 200) r g b)}
+.f2{color:rgb(from color-mix(in oklch,red,blue) r g b)}
+.f3{color:color-mix(in oklch,oklch(70% .3 30),oklch(50% .2 250))}
+.f4{color:oklch(from red calc(l * 0.8) c h)}
+.u1{background:url(a\(b\).png)}
+.k1 col || .k1 td{color:red}
+
+```

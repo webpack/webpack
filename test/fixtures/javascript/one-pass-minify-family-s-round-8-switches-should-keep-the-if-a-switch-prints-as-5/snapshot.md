@@ -42,3 +42,9 @@ switch (function() {}.x) {
 ```
 switch(function(){}.x){case 1:f();break;default:g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(function(){}.x){case 1:f();break;default:g()}
+```

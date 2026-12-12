@@ -29,3 +29,9 @@ a {
 ```
 a{padding:some-function(5px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { padding: some-Function(5px); }
+```

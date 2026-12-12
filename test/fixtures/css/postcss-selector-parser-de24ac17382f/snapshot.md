@@ -31,3 +31,9 @@ a:global(.b) {
 ```
 a:global(.b){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:global(.b){color:red}
+```

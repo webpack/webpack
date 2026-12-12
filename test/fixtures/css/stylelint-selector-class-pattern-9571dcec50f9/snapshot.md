@@ -40,3 +40,16 @@ a {
   & .foo, & .foo, & .foo {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	/* stylelint-disable-next-line selector-class-pattern */
+	& .foo, /* stylelint-disable-next-line selector-class-pattern */
+	& .foo,
+	/* stylelint-disable-next-line selector-class-pattern */
+	& .foo
+	{}
+}
+```

@@ -24,3 +24,9 @@ Stylesheet[0,28]
 ```
 a:focus-ring, b {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:focus-ring, /* foo */ b {}
+```

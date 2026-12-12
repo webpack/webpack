@@ -28,3 +28,9 @@ a {
 ```
 a{x:sqrt(4px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:sqrt(4px)}
+```

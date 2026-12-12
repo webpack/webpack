@@ -54,3 +54,9 @@ Stylesheet[0,79]
 ```
 @media (width>=1pxcustom-selector:--h h1;;){:--h{b:c}}@custom-media --m (width>=1pxcustom-selector:--h h1;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (--m){:--h{b:c}}@custom-media --m (min-width:1pxcustom-selector :--h h1;
+```

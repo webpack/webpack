@@ -43,3 +43,9 @@ a{& b,& c{color:red}}
 ```
 a b,a c{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{& b,& c{color:red}}
+```

@@ -47,3 +47,9 @@ Stylesheet[0,52]
 ```
 @supports(display:grid){.a{gap:1px;grid:auto/auto}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{gap:1px;grid:auto/auto}}
+```

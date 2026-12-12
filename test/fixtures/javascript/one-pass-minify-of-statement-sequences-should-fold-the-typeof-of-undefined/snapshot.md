@@ -85,3 +85,9 @@ console.log(typeof void 0,typeof undefined,typeof void 0<"u",typeof undefined=="
 ```
 console.log("undefined","undefined",!1,!0);function f(e){return typeof e}console.log(f(1),typeof void console.log(2),!void 0,4);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(typeof void 0,typeof undefined,typeof void 0<"u",typeof undefined=="undefined");function f(undefined){return typeof undefined}console.log(f(1),typeof void console.log(2),!void 0,-undefined?3:4)
+```

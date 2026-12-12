@@ -29,3 +29,12 @@ Stylesheet[16,50]
 ```
 .class{display:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/** @noformat */
+
+.class {    display: none;    }
+
+```

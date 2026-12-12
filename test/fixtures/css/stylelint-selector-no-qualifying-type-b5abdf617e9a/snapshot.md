@@ -29,3 +29,13 @@ div {
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div {
+	div {
+		a#id {}
+	}
+}
+```

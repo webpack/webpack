@@ -27,3 +27,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[9,10]:invalid-processing
 ```
 <body><?a$><?b$><?good?></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><?a$><?b$><?good?>
+```

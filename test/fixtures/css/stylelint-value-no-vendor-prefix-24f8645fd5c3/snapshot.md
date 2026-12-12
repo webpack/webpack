@@ -29,3 +29,9 @@ Stylesheet[0,27]
 ```
 .foo{speak:-xv-digits}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { speak: -xv-digits; }
+```

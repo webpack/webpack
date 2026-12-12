@@ -32,3 +32,9 @@ warning[23,23]:expected-named-closing-tag-but-got-eof
 ```
 <!doctype html><script></script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><script>
+```

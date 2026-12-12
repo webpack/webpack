@@ -30,3 +30,10 @@ for (var x in list) process(x);
 ```
 for(var x in list)process(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var x in list) process(x);
+
+```

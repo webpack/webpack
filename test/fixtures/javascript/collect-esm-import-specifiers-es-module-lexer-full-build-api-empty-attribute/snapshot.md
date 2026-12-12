@@ -23,3 +23,9 @@ import "pkg";
 ```
 import"pkg";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import 'pkg' with {};
+```

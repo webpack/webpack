@@ -34,3 +34,9 @@ p {
 ```
 p{width:100vw;width:100dvw;height:100vh}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: 100vw; width: 100dvw; height: 100vh; }
+```

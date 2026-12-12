@@ -129,3 +129,26 @@ function log2(v){var r,shift;r=(v>65535)<<4;v>>>=r;shift=(v>255)<<3;v>>>=shift;r
 ```
 function log2(v){var r=(v>65535)<<4,shift;return v>>>=r,v>>>=shift=(v>255)<<3,r|=shift,r|v>>1}function keep(v){var a=v+1,d=v;return[a,a,d,d]}console.log(log2(65536),keep(1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function log2(v) {
+	var r, shift;
+	r = (v > 0xffff) << 4;
+	v >>>= r;
+	shift = (v > 0xff) << 3;
+	v >>>= shift;
+	r |= shift;
+	return r | (v >> 1);
+}
+function keep(v) {
+	var a = v + 1, b;
+	b = a;
+	var c, d = v;
+	c = d;
+	return [a, b, c, d];
+}
+console.log(log2(65536), keep(1));
+
+```

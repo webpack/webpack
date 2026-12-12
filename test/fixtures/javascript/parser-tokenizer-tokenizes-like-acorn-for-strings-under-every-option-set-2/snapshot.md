@@ -17,3 +17,9 @@ Program[0,27] sourceType="module"
 ```
 '\x41\u0041\u{41}\u{1F600}';
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'\x41\u0041\u{41}\u{1F600}'
+```

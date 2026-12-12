@@ -41,3 +41,9 @@ function outer() {
 ```
 function outer(){function inner(p=q){var q}var q}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function outer() { function inner(p = q) { var q; } var q; }
+```

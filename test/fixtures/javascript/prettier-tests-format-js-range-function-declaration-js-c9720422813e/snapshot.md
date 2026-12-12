@@ -35,3 +35,10 @@ function ugly({ a = 1, b = 2 }) {}
 ```
 function ugly({a=1,b=2}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function ugly ( {a=1,     b     =   2     }      ) {}
+
+```

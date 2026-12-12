@@ -30,3 +30,9 @@ a {
 ```
 a{--x:1;color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{\2d -x:1;\63olor:red}
+```
