@@ -33,3 +33,9 @@ a /dee\p/ b {
 ```
 a /dee\p/ b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a /dee\p/ b{color:red}
+```

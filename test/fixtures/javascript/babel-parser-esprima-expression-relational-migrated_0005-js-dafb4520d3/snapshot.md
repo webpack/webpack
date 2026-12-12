@@ -19,3 +19,10 @@ Program[0,15] sourceType="module"
 ```
 x instanceof y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x instanceof y
+
+```

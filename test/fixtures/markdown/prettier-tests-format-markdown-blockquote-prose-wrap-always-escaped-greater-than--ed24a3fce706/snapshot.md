@@ -38,3 +38,16 @@ Root[0,41]
 > abc
 > \> abc
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+> \>
+> \>
+
+> *text* > \>
+
+> abc
+> \> abc
+
+```

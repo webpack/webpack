@@ -27,3 +27,9 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[11,11]:expected-closing
 ```
 <a foo bar></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a foo bar>
+```

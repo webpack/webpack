@@ -29,3 +29,10 @@ st";
 a{p:"te\
 st"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:"te\
+st"}
+```

@@ -34,3 +34,9 @@ import "./a";
 ```
 while(f(a))/"/.test(a);import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (f(a)) /"/.test(a); import "./a";
+```

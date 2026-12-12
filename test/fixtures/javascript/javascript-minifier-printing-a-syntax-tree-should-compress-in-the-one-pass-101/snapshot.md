@@ -64,3 +64,9 @@ function f(){var a=typeof x;let x=1;return a}function g(){return k}const k=2;h(g
 ```
 function f(){var n=typeof t;let t=1;return n}function g(){return k}const k=2;h(g());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = typeof x; let x = 1; return a } function g(){ return k } const k = 2; h(g())
+```

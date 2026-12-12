@@ -41,3 +41,11 @@ kept;
 ```
 kept;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* @__PURE__ */ (() => { foo() })();
+kept;
+
+```

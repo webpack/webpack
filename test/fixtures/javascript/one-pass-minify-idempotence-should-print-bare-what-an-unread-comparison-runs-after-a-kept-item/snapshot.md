@@ -33,3 +33,9 @@ Program[0,14] sourceType="module"
 ```
 1,{a:g()}.b==x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+1,{a:g()}.b==x
+```

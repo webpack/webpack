@@ -19,3 +19,9 @@ Program[0,39] sourceType="module"
 ```
 require("./a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* require("./nope") */ require("./a");
+```

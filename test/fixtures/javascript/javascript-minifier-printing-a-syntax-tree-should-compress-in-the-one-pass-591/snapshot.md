@@ -113,3 +113,9 @@ switch(foo){case"bar":bar();break;case"moo":case moo:case"baz":break}switch(a){c
 ```
 switch(foo){case"bar":bar();case"moo":case moo:}switch(a){case 1:b();break;case 2:c()}switch(a){case 1:b();default:case g():}switch(a){case 1:b();break;/*! c */case g():}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(foo){case"bar":bar();break;case"moo":case moo:case"baz":break}switch(a){case 1:b();break;case 2:c();break;case 3:}switch(a){case 1:b();break;default:break;case g():}switch(a){case 1:b();break;/*! c */case g():}
+```

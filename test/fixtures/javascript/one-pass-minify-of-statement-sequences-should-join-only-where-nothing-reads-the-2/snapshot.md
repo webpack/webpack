@@ -46,3 +46,9 @@ function f(){switch(1){case 1:"use "+"strict"}return this}
 ```
 function f(){;"use strict";return this}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(1){case 1:"use "+"strict"}return this}
+```

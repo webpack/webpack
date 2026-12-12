@@ -28,3 +28,9 @@ a {
 ```
 a{-moz-columns:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-columns: 2; }
+```

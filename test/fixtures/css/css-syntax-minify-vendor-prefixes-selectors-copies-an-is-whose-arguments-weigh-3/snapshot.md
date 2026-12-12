@@ -41,3 +41,9 @@ Stylesheet[0,26]
 ```
 :-webkit-any(.a\:b,.b) c{color:red}:-moz-any(.a\:b,.b) c{color:red}:is(.a\:b,.b) c{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.a\:b,.b) c{color:red}
+```

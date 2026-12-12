@@ -36,3 +36,9 @@ console.log(1 + of / 1);
 ```
 const of=1;console.log(1+of/1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const of=1;console.log(1+of/1)
+```

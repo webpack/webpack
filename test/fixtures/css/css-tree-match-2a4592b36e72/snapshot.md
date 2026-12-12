@@ -35,3 +35,9 @@ a {
 ```
 a{p:a b c d from}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:a b c d from}
+```

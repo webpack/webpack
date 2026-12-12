@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:revert-layer}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: revert-layer }
+```

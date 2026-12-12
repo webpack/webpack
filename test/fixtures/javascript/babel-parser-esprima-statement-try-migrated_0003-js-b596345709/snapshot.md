@@ -32,3 +32,10 @@ try {} catch (e) {
 ```
 try{}catch(e){say(e)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { } catch (e) { say(e) }
+
+```

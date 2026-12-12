@@ -27,3 +27,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[54,54]:eof-before-tag-na
 ```
 <svg><style>&#123;&#123;live&#125;&#125; {{literal}}&lt;/</style></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><style>&#123;&#123;live&#125;&#125; {{literal}}</
+```

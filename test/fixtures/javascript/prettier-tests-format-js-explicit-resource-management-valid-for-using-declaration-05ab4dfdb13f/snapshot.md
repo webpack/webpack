@@ -33,3 +33,12 @@ async function f() {
 ```
 async function f(){for(await using basic=reader();;);}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  for (await using basic = reader();;);
+}
+
+```

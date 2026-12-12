@@ -76,3 +76,9 @@ function f(a){a=1;return arguments[0]}function k(b){b=1;return()=>arguments}func
 ```
 function f(n){return n=1,arguments[0]}function k(n){n=1;return()=>arguments}function m(n){return function(){return arguments}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a) { a = 1; return arguments[0] } function k(b) { b = 1; return () => arguments } function m(c) { c = 1; return function () { return arguments } }
+```

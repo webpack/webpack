@@ -28,3 +28,9 @@ a {
 ```
 a{p:sqrt(1%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:sqrt(1%)}
+```

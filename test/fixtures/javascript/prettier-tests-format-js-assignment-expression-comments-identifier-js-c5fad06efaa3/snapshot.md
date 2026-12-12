@@ -36,3 +36,16 @@ const bifornCringerMoshedPerplexSawder =
 ```
 const kochabCooieGameOnOboleUnweave=annularCooeedSplicesWalksWayWay;const bifornCringerMoshedPerplexSawder=glimseGlyphsHazardNoopsTieTie+averredBathersBoxroomBuggyNurl-anodyneCondosMalateOverateRetinol;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const kochabCooieGameOnOboleUnweave = // ???
+      annularCooeedSplicesWalksWayWay;
+
+const bifornCringerMoshedPerplexSawder = // !!!
+  glimseGlyphsHazardNoopsTieTie +
+  averredBathersBoxroomBuggyNurl -
+  anodyneCondosMalateOverateRetinol;
+
+```

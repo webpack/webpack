@@ -30,3 +30,9 @@ s {
 ```
 s{p0:v0;p1:v1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+s{p0:v0;p1:v1}
+```

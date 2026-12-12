@@ -42,3 +42,10 @@ function b() {}
 ```
 "use strict";({get a(){return 1}});function b(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict"; ({ get a() { return 1; } }); function b() {}
+
+```

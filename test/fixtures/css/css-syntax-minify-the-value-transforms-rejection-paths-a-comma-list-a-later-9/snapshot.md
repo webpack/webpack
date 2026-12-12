@@ -38,3 +38,9 @@ a {
 ```
 a{transition:opacity 1s!important;transition:opacity 1s,-webkit-opacity 1s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:opacity 1s!important;transition:opacity 1s,-webkit-opacity 1s}
+```

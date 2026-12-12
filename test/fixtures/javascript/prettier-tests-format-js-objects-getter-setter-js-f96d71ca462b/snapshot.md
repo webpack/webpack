@@ -58,3 +58,13 @@ Program[0,86] sourceType="module"
 ```
 ({set x(foo){}});({get x(){return 1}});({set x(a){}});({get x(){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ set x(foo) {} });
+({ get x() { return 1 } });
+({ set x(a) {} });
+({ get x() {} });
+
+```

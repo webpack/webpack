@@ -138,3 +138,18 @@ var flag=Math.random()<2,count=0;console.log(flag?"PASS":"FAIL"),console.log([fl
 ```
 var flag=Math.random()<2,count=0;console.log(flag?"PASS":"FAIL"),console.log([flag||"no"],count+=2),console.log({key:flag?1:2}.key+1,count++,count);function read(){return flag&&"yes"}console.log(read(),read());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var flag = Math.random() < 2;
+var count = 0;
+console.log({ key: "FAIL", key: flag ? "PASS" : "FAIL" }.key);
+console.log([{ key: flag || "no" }.key], { key: (count += 2) }.key);
+console.log({ key: flag ? 1 : 2 }.key + 1, { key: count++ }.key, count);
+function read() {
+	return { key: flag && "yes" }.key;
+}
+console.log(read(), read());
+
+```

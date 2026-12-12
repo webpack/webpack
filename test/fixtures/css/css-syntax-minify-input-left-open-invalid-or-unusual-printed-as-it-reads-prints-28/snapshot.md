@@ -46,3 +46,9 @@ Stylesheet[0,62]
 ```
 @media print{a{margin:var(--g)var(--g)}a{margin:var(--g)var(-})}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{a{margin:var(--g)var(--g)}a{margin:var(--g)var(-}
+```

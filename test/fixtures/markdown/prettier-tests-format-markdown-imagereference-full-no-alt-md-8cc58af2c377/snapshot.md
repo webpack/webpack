@@ -17,3 +17,10 @@ Root[0,11]
 ```
 ![][world]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+![][world]
+
+```

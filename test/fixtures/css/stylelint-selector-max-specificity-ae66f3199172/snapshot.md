@@ -30,3 +30,9 @@ Stylesheet[0,18]
   & .fg {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.cd .de {& .fg {}}
+```

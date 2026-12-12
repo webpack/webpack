@@ -36,3 +36,9 @@ for (var i = (a in b); ;) break;
 ```
 x=a in b;for(var i=(a in b);;)break;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = a in b; for (var i = (a in b); ;) break;
+```

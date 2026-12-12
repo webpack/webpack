@@ -124,3 +124,12 @@ var s="\ud800";call(s,0);call(s,1);call(s,2);call(s,3);call(s,4);call(s,5);call(
 …
 );call(s,22);call(s,23);call(s,24);call(s,25);call(s,26);call(s,27);call(s,28);call(s,29);call(s,30);call(s,31);call(s,32);call(s,33);call(s,34);call(s,35);call(s,36);call(s,37);call(s,38);call(s,39);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 602, sha256 801093a0247355f9
+"/*! license */\n/* plain */\nvar s = \"\ud800\";\ncall(s, 0);\ncall(s, 1);\ncall(s, 2);\ncall(s, 3);\ncall(s, 4);\ncall(s, 5);\ncall(s, 6);\ncall(s, 7);\ncall(s, 8);\ncall(s, 9);\ncall(s, 10);\ncall(
+…
+;\ncall(s, 26);\ncall(s, 27);\ncall(s, 28);\ncall(s, 29);\ncall(s, 30);\ncall(s, 31);\ncall(s, 32);\ncall(s, 33);\ncall(s, 34);\ncall(s, 35);\ncall(s, 36);\ncall(s, 37);\ncall(s, 38);\ncall(s, 39);\n"
+```

@@ -22,3 +22,11 @@ Document[0,123]
 ```
 <?xml-stylesheet href="a.css"?><svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style><rect class="a"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml-stylesheet href="a.css"?>
+<svg xmlns="http://www.w3.org/2000/svg"><style>.a{fill:red}</style><rect class="a"/></svg>
+
+```

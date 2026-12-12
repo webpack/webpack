@@ -52,3 +52,9 @@ function f(){return a(),function(){}.call(1),b}
 ```
 function f(){return a(),function(){}.call(1),b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){a();(function(){}).call(1);return b}
+```

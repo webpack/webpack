@@ -28,3 +28,10 @@ var x = class A extends(0){};
 ```
 var x=class A extends(0){};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = class A extends 0{}
+
+```

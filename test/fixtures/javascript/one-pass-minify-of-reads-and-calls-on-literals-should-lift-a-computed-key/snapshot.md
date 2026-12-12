@@ -75,3 +75,9 @@ console.log(new X, { [key]: 1, [p]: 2, [n]: 3 });
 ```
 const key="FOO",p="__proto__",c="constructor",n=12;class X{[key]=1;static get[key](){return 2}[c](){}}console.log(new X,{[key]:1,[p]:2,[n]:3});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const key="FOO",p="__proto__",c="constructor",n=12;class X{[key]=1;static get[key](){return 2}[c](){}}console.log(new X,{[key]:1,[p]:2,[n]:3})
+```

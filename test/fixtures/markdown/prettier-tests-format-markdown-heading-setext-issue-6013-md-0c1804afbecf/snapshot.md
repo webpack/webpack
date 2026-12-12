@@ -27,3 +27,16 @@ Setext Heading 2
 
 ## ATX Heading 2
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Setext Heading 1
+================
+
+Setext Heading 2
+----------------
+
+## ATX Heading 2
+
+```

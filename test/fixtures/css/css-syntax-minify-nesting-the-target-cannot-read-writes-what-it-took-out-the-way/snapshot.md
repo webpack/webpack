@@ -29,3 +29,9 @@ a:autofill {
 ```
 a:autofill{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:autofill{color:blue}
+```

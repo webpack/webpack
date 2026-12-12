@@ -44,3 +44,9 @@ export { ea as "b" };
 ```
 export const e1=1;export function e2(){}export default class{}var ea;export{ea as"b"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const e1 = 1; export function e2() {} export default class {} var ea; export { ea as "b" };
+```

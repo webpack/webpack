@@ -51,3 +51,9 @@ a{text-size-adjust:100%}
 ```
 a{text-size-adjust:100%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-size-adjust:100%}
+```

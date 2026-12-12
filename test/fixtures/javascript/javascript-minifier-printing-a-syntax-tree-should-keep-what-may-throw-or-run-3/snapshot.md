@@ -66,3 +66,9 @@ var y={};t(function(){});
 ```
 var y={};t(function(){0==y,y<1});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var y = {}; t(function () { 0 == y; y < 1; y === 1; null == y; });
+```

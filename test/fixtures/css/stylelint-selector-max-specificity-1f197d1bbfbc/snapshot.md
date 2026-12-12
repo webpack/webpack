@@ -37,3 +37,9 @@ Stylesheet[0,32]
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.cd { .de { &:hover > .fg {} } }
+```

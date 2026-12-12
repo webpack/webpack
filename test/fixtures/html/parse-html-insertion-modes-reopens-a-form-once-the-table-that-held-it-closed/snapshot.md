@@ -27,3 +27,9 @@ warning[22,28]:unexpected-form-in-table warning[36,42]:unexpected-start-tag
 ```
 <!doctype html><table><form></form></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><table><form></table><form>
+```

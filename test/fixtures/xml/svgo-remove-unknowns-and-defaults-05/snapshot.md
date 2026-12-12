@@ -65,3 +65,22 @@ Document[0,386]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g fill="red"><g fill="red"><path d="M18.8 86.9l39.2"/><path d="M118.8 186.9l79.2"/><path d="M118.8 186.9l79.2" fill="red" id="red"/></g></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g fill="red">
+        <g fill="red">
+            <g fill="green">
+                <g fill="green">
+                    <path fill="red" d="M18.8 86.9l39.2"/>
+                </g>
+            </g>
+            <path fill="red" d="M118.8 186.9l79.2"/>
+            <path id="red" fill="red" d="M118.8 186.9l79.2"/>
+        </g>
+    </g>
+</svg>
+
+```

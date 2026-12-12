@@ -33,3 +33,9 @@ var foo =
 ```
 var foo=async function(promise){await promise};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo = async function(promise) { await promise; }
+```

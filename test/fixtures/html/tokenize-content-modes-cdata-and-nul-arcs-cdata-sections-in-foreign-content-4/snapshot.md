@@ -38,3 +38,9 @@ open[0,5|1,4] warning[15,16]:unexpected-null-character warning[17,18]:unexpected
 ```
 isForeign=true
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<svg><![CDATA[a\u0000b\u0000c]]></svg>"
+```

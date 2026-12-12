@@ -39,3 +39,9 @@ Program[0,48] sourceType="module"
 ```
 ({get __proto__(){return 1},__proto__:2});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ get __proto__() { return 1 }, __proto__: 2 })
+```

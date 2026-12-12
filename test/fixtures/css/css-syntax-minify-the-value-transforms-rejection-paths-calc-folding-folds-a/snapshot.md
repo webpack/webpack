@@ -30,3 +30,9 @@ a {
 ```
 a{opacity:calc(1/3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{opacity:calc(1/3)}
+```

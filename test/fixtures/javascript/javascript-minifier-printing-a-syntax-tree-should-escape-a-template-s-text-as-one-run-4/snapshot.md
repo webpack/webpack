@@ -52,3 +52,10 @@ console.log(
 ```
 console.log(`${globalThis.name} a${`b${globalThis.name}$`}${"{z}"} c${`d${globalThis.name}`}${"e"}`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(`${globalThis.name} a${`b${globalThis.name}$`}${"{z}"} c${`d${globalThis.name}`}${"e"}`);
+
+```

@@ -15,3 +15,9 @@ Stylesheet[0,48]
 ```
 error[48,48]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not([attr="test"]:not([attr="test"]){color:red}
+```

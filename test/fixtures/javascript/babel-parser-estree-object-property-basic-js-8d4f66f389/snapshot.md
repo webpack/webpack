@@ -28,3 +28,10 @@ const a = { foo: 1 };
 ```
 const a={foo:1};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = { foo: 1 };
+
+```

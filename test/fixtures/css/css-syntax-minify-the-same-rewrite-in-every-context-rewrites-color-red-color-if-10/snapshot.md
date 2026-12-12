@@ -53,3 +53,9 @@ Stylesheet[0,59]
 ```
 .p{&:hover{color:red;color:if(style(--x:1):red;else:blue)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{color:red;color:if(style(--x:1):red;else:blue)}}
+```

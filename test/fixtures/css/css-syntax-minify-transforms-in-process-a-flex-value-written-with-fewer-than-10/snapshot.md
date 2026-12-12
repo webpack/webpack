@@ -29,3 +29,9 @@ a {
 ```
 a{flex:var(--a)1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex:var(--a)1}
+```

@@ -62,3 +62,17 @@ Program[0,111] sourceType="module"
 ```
 {let r=(console.log("REQUIRE"),1);console.log(r)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	const r = f();
+	console.log(r);
+	function f() {
+		console.log("REQUIRE");
+		return 1;
+	}
+})();
+
+```

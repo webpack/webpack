@@ -32,3 +32,9 @@ a {
 ```
 a{overflow:hidden auto scroll}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow: hidden auto scroll; }
+```

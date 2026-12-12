@@ -89,3 +89,19 @@ var log=[];[!0,!1].forEach(function(a){log.push(function(){if(!a);}())}),console
 ```
 var log=[];[!0,!1].forEach(function(o){log.push(function(){if(!o);}())}),console.log(log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+[true, false].forEach(function (a) {
+	log.push(
+		(function () {
+			if (a) return;
+			for (let i = 0; i < 2; i++) break;
+		})()
+	);
+});
+console.log(log.join());
+
+```

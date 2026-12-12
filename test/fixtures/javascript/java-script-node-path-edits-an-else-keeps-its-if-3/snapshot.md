@@ -29,3 +29,10 @@ if (a) for (;;) x(); else e;
 ```
 if(a)for(;;)x();else e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) for (;;) x(); else e;
+
+```

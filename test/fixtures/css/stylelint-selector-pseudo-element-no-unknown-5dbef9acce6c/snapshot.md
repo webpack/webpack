@@ -31,3 +31,9 @@ Stylesheet[0,71]
 ```
 ::scroll-marker, ::scroll-marker-group, ::scroll-button(inline-end) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::scroll-marker, ::scroll-marker-group, ::scroll-button(inline-end) { }
+```

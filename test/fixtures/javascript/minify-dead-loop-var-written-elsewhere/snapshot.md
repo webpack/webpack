@@ -226,3 +226,69 @@ function declaredBefore(){var q=7;while(0)var q;return q}function parameter(q){w
 ```
 function declaredBefore(){var e=7,e;return e}function parameter(e){var e;return e}function writtenBefore(){e=3;var e;return e}function updatedAfter(){var e;return++e}function writtenInClosure(){var e;return e=4,e}function declaredAfter(){var e;return 2}function testKnownLater(){e=3;var e;return e}console.log(declaredBefore(),parameter(9),writtenBefore(),updatedAfter(),writtenInClosure(),declaredAfter(),testKnownLater());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function declaredBefore() {
+	var q = 7;
+	while (0) var q;
+	return q;
+}
+function parameter(q) {
+	while (false) {
+		var q = 1;
+	}
+	return q;
+}
+function writtenBefore() {
+	q = 3;
+	while (0) {
+		var q = 1;
+	}
+	return q;
+}
+function updatedAfter() {
+	while (0) {
+		var q = 1;
+	}
+	q++;
+	return q;
+}
+function writtenInClosure() {
+	while (0) {
+		var q = 1;
+	}
+	function set() {
+		q = 4;
+	}
+	set();
+	return q;
+}
+function declaredAfter() {
+	for (; 0; ) {
+		var q = 1;
+	}
+	var q = 2;
+	return q;
+}
+function testKnownLater() {
+	var test = 1;
+	test = 0;
+	q = 3;
+	while (test) {
+		var q = 1;
+	}
+	return q;
+}
+console.log(
+	declaredBefore(),
+	parameter(9),
+	writtenBefore(),
+	updatedAfter(),
+	writtenInClosure(),
+	declaredAfter(),
+	testKnownLater()
+);
+
+```

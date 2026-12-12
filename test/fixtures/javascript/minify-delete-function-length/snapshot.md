@@ -83,3 +83,17 @@ function plain(a,b){}console.log(plain.length);function removed(a,b){}delete rem
 ```
 function plain(a,b){}console.log(2);function removed(a,b){}delete removed.length,console.log(removed.length);function dynamic(a,b){}delete dynamic[key],console.log(dynamic.length);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function plain(a, b) {}
+console.log(plain.length);
+function removed(a, b) {}
+delete removed.length;
+console.log(removed.length);
+function dynamic(a, b) {}
+delete dynamic[key];
+console.log(dynamic.length);
+
+```

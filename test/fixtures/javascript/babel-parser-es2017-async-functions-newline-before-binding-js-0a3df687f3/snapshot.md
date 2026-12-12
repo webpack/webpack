@@ -28,3 +28,11 @@ x => x;
 ```
 async;x=>x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async
+x => x
+
+```

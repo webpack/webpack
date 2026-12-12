@@ -26,3 +26,15 @@ a {}a {
   b {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+/* stylelint-disable */
+a {}
+/* stylelint-enable */
+a {
+	b {} /* stylelint-disable-line block-no-empty */
+}
+```

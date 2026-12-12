@@ -31,3 +31,10 @@ for (x = 0; x < 42; x++) ;
 ```
 for(x=0;x<42;x++);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(x = 0; x < 42; x++);
+
+```

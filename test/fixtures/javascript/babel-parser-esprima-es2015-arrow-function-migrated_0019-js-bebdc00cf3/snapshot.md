@@ -28,3 +28,10 @@ foo((x, y) => {});
 ```
 foo((x,y)=>{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo((x, y) => {})
+
+```

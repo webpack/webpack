@@ -34,3 +34,9 @@ a {
 ```
 a{border-width:thin}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-width: thin thin thin thin; }
+```

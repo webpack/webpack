@@ -42,3 +42,9 @@ Stylesheet[0,60]
 ```
 :root{--bar:0px}a{color:calc(var(--foo) + --bar)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --bar: 0px; } a { color: calc(var(--foo) + --bar); }
+```

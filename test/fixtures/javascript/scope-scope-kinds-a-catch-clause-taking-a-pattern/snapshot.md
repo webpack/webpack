@@ -46,3 +46,9 @@ try {
 ```
 try{a}catch({m,s:[t]=u}){m;t}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { a } catch ({ m, s: [t] = u }) { m; t; }
+```

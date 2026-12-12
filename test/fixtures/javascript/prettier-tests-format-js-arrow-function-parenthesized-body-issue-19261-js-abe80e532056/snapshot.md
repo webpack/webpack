@@ -64,3 +64,20 @@ multilineCase =
 ```
 fn=()=>a=b;fn=()=>a=b;fn=()=>a=b;multilineCase=someParameter=>someVeryLongIdentifierName=someVeryLongValueExpressionName;multilineCase=someParameter=>someVeryLongIdentifierName=someVeryLongValueExpressionName;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fn = () => (a = b /* abc */);
+fn = () => a = b /* abc */;
+fn = () => a = b; /* abc */
+
+multilineCase = (someParameter) => (
+  someVeryLongIdentifierName = someVeryLongValueExpressionName /* abc */
+);
+
+multilineCase = (someParameter) =>
+  someVeryLongIdentifierName = someVeryLongValueExpressionName /* abc */
+;
+
+```

@@ -76,3 +76,21 @@ const bar =
 ```
 import{createSelector}from"reselect";const foo=createSelector(getIds,getObjects,(ids,objects)=>ids.map(id=>objects[id]));const bar=createSelector([getIds,getObjects],(ids,objects)=>ids.map(id=>objects[id]));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { createSelector } from 'reselect';
+
+const foo = createSelector(
+  getIds,
+  getObjects,
+  (ids, objects) => ids.map(id => objects[id])
+);
+
+const bar = createSelector(
+  [getIds, getObjects],
+  (ids, objects) => ids.map(id => objects[id])
+);
+
+```

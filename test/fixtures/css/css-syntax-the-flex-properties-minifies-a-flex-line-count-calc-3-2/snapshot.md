@@ -30,3 +30,9 @@ a {
 ```
 a{flex-line-count:calc(3/2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-line-count:calc(3/2)}
+```

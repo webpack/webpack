@@ -42,3 +42,9 @@ Number.x=1;console.log(Number.MIN_VALUE);
 ```
 Number.x=1,console.log(5e-324);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Number.x=1;console.log(Number.MIN_VALUE)
+```

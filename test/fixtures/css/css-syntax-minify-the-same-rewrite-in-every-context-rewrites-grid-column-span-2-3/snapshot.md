@@ -45,3 +45,9 @@ Stylesheet[0,42]
 ```
 @media (width>=600px){.a{grid-column:1/3}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>=600px){.a{grid-column:1/3}}
+```

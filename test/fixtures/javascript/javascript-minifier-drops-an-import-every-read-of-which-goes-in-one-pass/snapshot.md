@@ -71,3 +71,12 @@ import{mult}from"a";f(()=>{(x()||x())&&false&&mult()});f(()=>{if(x()&&false)mult
 ```
 import"a";f(()=>{x()||x()}),f(()=>{x()});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { mult } from "a";
+f(() => { (x() || x()) && false && mult(); });
+f(() => { if (x() && false) mult(); });
+
+```

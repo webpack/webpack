@@ -29,3 +29,9 @@ a {
 ```
 a{margin:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: var(--foo); }
+```

@@ -49,3 +49,9 @@ function f(a,c){return c?a:a}console.log(f(1,1));
 ```
 function f(c,n){return n?c/*x*/:c}console.log(f(1,1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,c){return c?a/*x*/:a}console.log(f(1,1))
+```

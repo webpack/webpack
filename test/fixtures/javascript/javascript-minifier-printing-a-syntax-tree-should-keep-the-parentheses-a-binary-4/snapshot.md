@@ -46,3 +46,9 @@ function f(e,t,g){return[!!!(e&6)?t:g]}
 ```
 function f(e,t,g){return[e&6?g:t]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(e,t,g){return[!!!(e&6)?t:g]}
+```

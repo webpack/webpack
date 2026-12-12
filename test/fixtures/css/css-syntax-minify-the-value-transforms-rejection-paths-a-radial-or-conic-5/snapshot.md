@@ -37,3 +37,9 @@ a {
 ```
 a{background:radial-gradient(circle at var(--p),red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:radial-gradient(circle at var(--p),red,blue)}
+```

@@ -41,3 +41,9 @@ Stylesheet[0,60]
 ```
 @starting-style{.a,.b{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.b{color:red}}@starting-style{.a{color:red}}
+```

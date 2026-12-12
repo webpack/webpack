@@ -28,3 +28,9 @@ a {
 ```
 a{--x:f(a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:f(a)}
+```

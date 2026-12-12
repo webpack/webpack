@@ -48,3 +48,9 @@ Stylesheet[0,78]
 ```
 @supports(display:grid){.a{margin:0;margin-inline-start:2px;margin-left:3px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{margin:0;margin-inline-start:2px;margin-left:3px}}
+```

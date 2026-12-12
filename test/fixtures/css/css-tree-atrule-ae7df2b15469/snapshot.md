@@ -23,3 +23,9 @@ Stylesheet[0,18]
 ```
 @layer foo . bar;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer foo . bar ;
+```

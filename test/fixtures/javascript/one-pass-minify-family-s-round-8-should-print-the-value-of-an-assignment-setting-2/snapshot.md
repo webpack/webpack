@@ -39,3 +39,9 @@ function f(o, i) {
 ```
 function f(o,i){(o=i=function(){}).x=1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,i){(o=i=function(){}).x=1}
+```

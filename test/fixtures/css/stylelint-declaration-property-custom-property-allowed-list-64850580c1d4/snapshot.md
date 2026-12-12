@@ -36,3 +36,9 @@ a {
 ```
 a{border:calc(var(--baz)*2)solid}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: calc(var(--baz) * 2) solid; }
+```

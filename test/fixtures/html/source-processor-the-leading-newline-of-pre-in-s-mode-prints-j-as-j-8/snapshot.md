@@ -41,3 +41,10 @@ x<table><td>y</td></table></pre>
 
 x<table><td>y</table></pre>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<pre><table>
+x<td>y</table></pre>
+```

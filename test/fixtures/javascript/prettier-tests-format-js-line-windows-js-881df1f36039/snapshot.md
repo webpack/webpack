@@ -51,3 +51,14 @@ let _commands;
 ```
 const vscode=require("vscode");const{getDir,getActiveFile,uint8arrayToString}=require("./utils");let outChannel;let _commands;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const vscode = require("vscode");
+const {getDir, getActiveFile, uint8arrayToString} = require("./utils");
+
+let outChannel;
+let _commands;
+
+```

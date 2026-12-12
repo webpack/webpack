@@ -35,3 +35,9 @@ n();
 ```
 class a{friendlyName;import}n();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class a{friendlyName;import}n();
+```

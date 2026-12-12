@@ -42,3 +42,12 @@ const y = () => [] in x;
 ```
 const x=()=>[].includes(true)||"ontouchend"in document;const y=()=>[]in x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = () => [].includes(true) || "ontouchend" in document
+
+const y = () => [] in x
+
+```

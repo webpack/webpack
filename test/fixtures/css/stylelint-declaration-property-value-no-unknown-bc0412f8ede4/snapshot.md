@@ -35,3 +35,9 @@ a {
 ```
 a{width:clamp(10px,50%,100px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: clamp(10px, 50%, 100px); }
+```

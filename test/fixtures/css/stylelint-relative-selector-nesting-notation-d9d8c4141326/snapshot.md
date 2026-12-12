@@ -28,3 +28,9 @@ a {
   a, .foo {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { a, .foo /* bar */ {} }
+```

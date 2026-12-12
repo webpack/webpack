@@ -61,3 +61,22 @@ a {
 ```
 a{border-width:1px 2px 3px 4px;border-style:dotted solid dashed double;border-color:red green blue#ff0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	border-top-width: 1px;
+	border-top-style: dotted;
+	border-top-color: red;
+	border-right-width: 2px;
+	border-bottom-width: 3px;
+	border-left-width: 4px;
+	border-right-style: solid;
+	border-bottom-style: dashed;
+	border-left-style: double;
+	border-right-color: green;
+	border-bottom-color: blue;
+	border-left-color: yellow;
+}
+```

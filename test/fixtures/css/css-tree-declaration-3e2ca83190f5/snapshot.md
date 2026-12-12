@@ -27,3 +27,9 @@ a {
 ```
 a{property:value}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{property/*test*/:/*test*/value}
+```

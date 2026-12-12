@@ -46,3 +46,9 @@ g(() => [{ value: 1 }][0].missing, () => [{ value: 1 }][0]);
 ```
 g(()=>[{value:1}][0].missing,()=>[{value:1}][0]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+g(()=>{return[{value:1}][0].missing},()=>{return[{value:1}][0]});
+```

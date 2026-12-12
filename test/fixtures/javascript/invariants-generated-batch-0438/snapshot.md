@@ -37,3 +37,12 @@ export default m438 + 3;
 ```
 const n438=438;const m438=n438*10;export default m438+3;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n438 = 438;
+const m438 = n438 * 10;
+export default m438 + 3;
+
+```

@@ -25,3 +25,9 @@ var abc = abc;
 ```
 var abc=abc;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var abc = \u0061bc;
+```

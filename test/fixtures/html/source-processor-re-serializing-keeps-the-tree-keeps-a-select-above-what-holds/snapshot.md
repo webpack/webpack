@@ -28,3 +28,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[21,28]:unexpected-start-
 ```
 <select><span><table><input></table></span></select>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><span><table><input>
+```

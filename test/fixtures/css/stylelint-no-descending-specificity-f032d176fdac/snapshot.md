@@ -36,3 +36,9 @@ Stylesheet[0,31]
 ```
 :root{foo:{color: red;}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { foo: { color: red; }; }
+```

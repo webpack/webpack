@@ -28,3 +28,9 @@ a {
 ```
 a{color:inactivecaptiontext}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: InactiveCaptionText; }
+```

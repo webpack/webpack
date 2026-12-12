@@ -40,3 +40,15 @@ Document[0,171]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g clip-path="url(#a)" transform="scale(2)"><path d="M0 0l10 20"/><path d="M0 10l20 20"/></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g transform="scale(2)" clip-path="url(#a)">
+        <path d="M0,0 L10,20"/>
+        <path d="M0,10 L20,30"/>
+    </g>
+</svg>
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{p:45deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:atan(1)}
+```

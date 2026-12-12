@@ -29,3 +29,9 @@ Stylesheet[0,25]
 ```
 .a{background:url(a\)b)c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url(a\)b)c}
+```

@@ -26,3 +26,10 @@ import { type as asa } from "x";
 ```
 import{type as asa}from"x";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import {type as as\u{61}} from 'x';
+
+```

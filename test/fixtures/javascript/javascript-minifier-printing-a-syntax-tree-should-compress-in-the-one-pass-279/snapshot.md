@@ -47,3 +47,9 @@ function f(){return[[1].source,"ab".source,/a/.length,1..length]}
 ```
 function f(){return[void 0,"ab".source,/a/.length,1..length]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return[[1].source,"ab".source,/a/.length,1..length]}
+```

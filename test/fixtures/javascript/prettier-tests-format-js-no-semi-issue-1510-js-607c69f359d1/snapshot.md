@@ -47,3 +47,22 @@ a;
 ```
 a;[].b();a;[].b();a;[].b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a;
+
+[].b();
+
+a; // comment
+
+[].b();
+
+a;
+
+// comment
+
+[].b();
+
+```

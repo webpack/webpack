@@ -31,3 +31,9 @@ input::placeholder {
 ```
 input::placeholder{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::placeholder { color: pink; }
+```

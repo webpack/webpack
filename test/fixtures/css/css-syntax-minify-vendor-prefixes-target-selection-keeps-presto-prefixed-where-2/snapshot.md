@@ -40,3 +40,9 @@ a{-o-border-image:url(x)30;border-image:url(x)30}
 ```
 a{-o-border-image:url(x) 30;border-image:url(x) 30}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-o-border-image:url(x) 30;border-image:url(x) 30}
+```

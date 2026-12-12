@@ -43,3 +43,9 @@ Program[0,41] sourceType="module"
 ```
 (function(d){return d.b})({a:1})?x():y();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(d){return d.b})({a:1})?x():y();
+```

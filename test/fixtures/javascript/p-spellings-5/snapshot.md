@@ -87,3 +87,22 @@ var o={toString(){console.log("converted");return"o"}};function f(b){"a"+b;"a"+"
 ```
 var o={toString:()=>(console.log(`converted`),`o`)};function f(b){``+b,``+b+o,o+`c`,``+o.toString()}f(o);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = {
+	toString() {
+		console.log("converted");
+		return "o";
+	}
+};
+function f(b) {
+	"a" + b;
+	"a" + "b" + b + o;
+	o + "c";
+	"d" + o.toString();
+}
+f(o);
+
+```

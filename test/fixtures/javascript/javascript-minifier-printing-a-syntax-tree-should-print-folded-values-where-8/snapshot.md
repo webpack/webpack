@@ -43,3 +43,9 @@ export function g(){var x=new Error;return x.stack}
 ```
 export function g(){return Error().stack}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function g(){ var x = new Error(); return x.stack }
+```

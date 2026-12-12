@@ -37,3 +37,9 @@ a,b{c:1}
 ```
 b,a,b{c:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b,a,b{c:1}
+```

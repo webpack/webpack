@@ -31,3 +31,9 @@ a {
 ```
 a{margin-inline:10px 20px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin-inline: calc(10px)calc(20px); }
+```

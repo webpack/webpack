@@ -37,3 +37,9 @@ label: {}
 ```
 x={a:{}/2};label:{}/re/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { a: {} / 2 }; label: {} /re/
+```

@@ -31,3 +31,9 @@ a::before {
 ```
 a:before{content:"0px 0em 0cm"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { content: "0px 0em 0cm"; }
+```

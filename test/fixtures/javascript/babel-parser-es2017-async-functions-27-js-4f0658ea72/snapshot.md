@@ -32,3 +32,10 @@ const foo = ({ async = true }) => {};
 ```
 const foo=({async=true})=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = ({ async = true }) => {};
+
+```

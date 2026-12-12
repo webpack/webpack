@@ -47,3 +47,9 @@ Stylesheet[0,48]
 ```
 .x:is(h1,h2) .y{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--h h1,h2;.x:--h .y{color:red}
+```

@@ -33,3 +33,13 @@ function foo() {
 ```
 function foo(){"use smth";1+1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo () {
+  "use smth"
+  1+1;
+}
+
+```

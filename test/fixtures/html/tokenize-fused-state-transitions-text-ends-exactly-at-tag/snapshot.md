@@ -27,3 +27,9 @@ warning[0,2]:expected-doctype-but-got-chars warning[6,6]:expected-closing-tag-bu
 ```
 ab<i>c</i>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ab<i>c
+```

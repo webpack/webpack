@@ -39,3 +39,9 @@ console.log(f.length);
 ```
 function f(a,b){return a}console.log(f.length);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){return a}console.log(f.length)
+```

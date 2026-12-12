@@ -38,3 +38,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 Document[0,4] parent=null
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>x
+```

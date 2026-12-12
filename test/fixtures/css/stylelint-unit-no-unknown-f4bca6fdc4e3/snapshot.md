@@ -30,3 +30,9 @@ a {
 ```
 a{margin:1vmin 1vmax}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: 1vmin 1vmax; }
+```

@@ -67,3 +67,31 @@ Stylesheet[0,322]
 ```
 @debug 10em + 12em;@debug 10em+12em;@debug 10em + 12em;@debug 10em + 12em;@debug 10em + 12em;@debug 10em + 12em;@debug $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var + $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@debug 10em + 12em;
+@debug 10em+12em;
+@debug  10em  +  12em  ;
+@debug 10em
+    +
+    12em
+    ;
+@debug
+10em
++
+12em
+;
+@debug
+
+10em
+
++
+
+12em
+
+;
+@debug $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var + $very-very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-var;
+
+```

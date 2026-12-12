@@ -39,3 +39,9 @@ Stylesheet[0,47]
 ```
 @media supports(display : grid){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media supports( display : grid ){a{color:red}}
+```

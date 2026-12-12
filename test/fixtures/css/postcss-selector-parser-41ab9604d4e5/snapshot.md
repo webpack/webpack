@@ -30,3 +30,9 @@ h1::before {
 ```
 h1:before{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1::before{color:red}
+```

@@ -72,3 +72,9 @@ Stylesheet[0,76]
 ```
 [a="b"i], [a="b"i], [a ="b"i], [a = "b"i], [a = "b" i], [a = "b" i] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[a="b"i], [ a="b"i], [ a ="b"i], [ a = "b"i], [ a = "b" i], [ a = "b" i ] {}
+```

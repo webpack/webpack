@@ -27,3 +27,14 @@ function a() {
 ```
 function a(){debugger}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+    /* before */
+    debugger;
+    /* after */
+}
+
+```

@@ -27,3 +27,9 @@ Stylesheet[0,40]
 ```
 @media screen and (max-width: 500px) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen and (max-width: 500px) { }
+```

@@ -50,3 +50,9 @@ Stylesheet[0,70]
 ```
 @supports(display:grid){.a{color:red;grid-area:2/1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{grid-area:1/1;color:red;grid-row-start:2}}
+```

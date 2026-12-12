@@ -40,3 +40,9 @@ Stylesheet[0,42]
 ```
 @layer base{.a{transform:translate(1rem)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{transform:translate(1rem)}}
+```

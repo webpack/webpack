@@ -26,3 +26,9 @@ a {
   b b {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b /* a comment */ b {} }
+```

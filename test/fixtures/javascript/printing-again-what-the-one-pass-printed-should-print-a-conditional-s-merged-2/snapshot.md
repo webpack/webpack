@@ -45,3 +45,9 @@ function f(i, a) {
 ```
 function f(i,a){return 3*(0!==i?Math.abs(i):Math.abs(a))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(i,a){return 3*(0!==i?Math.abs(i):Math.abs(a))}
+```

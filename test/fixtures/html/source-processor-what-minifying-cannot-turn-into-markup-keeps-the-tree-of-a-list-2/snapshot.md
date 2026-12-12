@@ -31,3 +31,9 @@ Document[0,43]
 ```
 <!doctype html><ul><li><dd>x</dd><li>y</ul>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><ul><li><dd>x</dd><li>y</ul>
+```

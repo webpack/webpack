@@ -17,3 +17,9 @@ Program[0,13] sourceType="module"
 ```
 price_9̶9̶_89;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+price_9̶9̶_89
+```

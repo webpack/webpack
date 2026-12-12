@@ -19,3 +19,10 @@ Program[0,26] sourceType="module"
 ```
 import(`asdf`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`asdf` // comment
+)
+```

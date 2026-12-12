@@ -48,3 +48,9 @@ Stylesheet[0,48]
 ```
 @supports(-webkit-bogus:1) or (bogus:1){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (-webkit-bogus:1) or (bogus:1){a{b:c}}
+```

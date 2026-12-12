@@ -26,3 +26,9 @@ foo(bar, baz);
 ```
 foo(bar,baz);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo(bar, baz)
+```

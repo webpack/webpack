@@ -58,3 +58,9 @@ result=function f(){return(new class{m(){return eval("typeof f")}}).m()}();
 ```
 result=function f(){return(new class{m(){return eval("typeof f")}}).m()}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function f() { return new (class { m() { return eval("typeof f") } })().m() })();
+```

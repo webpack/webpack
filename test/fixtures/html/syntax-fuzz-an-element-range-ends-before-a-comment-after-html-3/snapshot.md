@@ -33,3 +33,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[3,10]:expected-one-end-t
 ```
 <html lang=en><a></a></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a></html><!--c--><html lang=en>
+```

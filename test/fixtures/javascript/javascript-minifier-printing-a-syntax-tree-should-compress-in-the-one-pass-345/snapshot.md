@@ -50,3 +50,9 @@ function f(){(function(o){g(o)})([`t${h}`])}
 ```
 function f(){g([`t${h}`])}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){g(o)})([`t${h}`])}
+```

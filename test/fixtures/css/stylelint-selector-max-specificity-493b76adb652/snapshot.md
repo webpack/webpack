@@ -30,3 +30,10 @@ Stylesheet[0,24]
   &.bar {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo(@a, @b) {
+&.bar {}}
+```

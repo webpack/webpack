@@ -31,3 +31,16 @@ B;
 ```
 A={a:42};B;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+A = {
+  a: 42,
+  // One
+}
+
+// Two
+B
+
+```

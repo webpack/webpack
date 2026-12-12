@@ -27,3 +27,10 @@ const x = import.meta;
 ```
 const x=import.meta;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = import.meta;
+
+```

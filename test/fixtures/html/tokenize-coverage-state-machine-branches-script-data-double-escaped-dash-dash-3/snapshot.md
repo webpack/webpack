@@ -34,3 +34,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[44,53]:unexpected-end-ta
 ```
 <script><!-- <script> --> back </script>-->
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script><!-- <script> --> back </script> --></script>
+```

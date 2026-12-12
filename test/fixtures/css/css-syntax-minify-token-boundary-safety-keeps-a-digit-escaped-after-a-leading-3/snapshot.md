@@ -28,3 +28,9 @@ Stylesheet[0,14]
 ```
 .A1x{a:b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.\41\31 x{a:b}
+```

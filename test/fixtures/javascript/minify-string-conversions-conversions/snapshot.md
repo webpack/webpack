@@ -693,3 +693,137 @@ var show=function(value){if(typeof value==="function")return"[function]";try{ret
 ```
 var show=function(e){if(`function`==typeof e)return`[function]`;try{return String(JSON.stringify(e,function(e,t){return`bigint`==typeof t?t+`n`:`function`==typeof t?`[function]`:`number`==typeof t&&(t!=t||t===1/0||t===-1/0||t===0&&1/t==-1/0)?(t===0?`-0`:String(t))+` (number)`:t}))}catch(t){return String(e)}},it=function(e,t){console.log(`it`,e);try{t(function(){})}catch(e){console.log(`throws`,e&&e.name)}},expect=function(e){var t=new Proxy({},{get:function(n,r){return r===`not`||r===`resolves`||r===`rejects`?t:function(){if(!/Snapshot$/.test(r)){if(/^toThrow/.test(r)&&`function`==typeof e){try{console.log(r,`returns`,show(e()))}catch(e){console.log(r,`throws`,e&&e.name)}return}console.log(r,show(e))}}}});return t};function checkPrefix(e,t){``+e,t.push(`branch`)}function checkSuffix(e,t){e+`suffix`,t.push(`branch`)}it(`should preserve toString effects before entering a truthy branch`,()=>{let e=[];checkPrefix({toString:()=>(e.push(`convert`),`value`)},e),expect(e).toEqual([`convert`,`branch`])}),it(`should preserve valueOf effects with the string on the right`,()=>{let e=[];checkSuffix({valueOf:()=>(e.push(`convert`),1)},e),expect(e).toEqual([`convert`,`branch`])}),it(`should preserve the default hint and order of primitive conversion`,()=>{let e=[],t={[Symbol.toPrimitive]:t=>(e.push(t),`value`)};checkPrefix(t,e),checkSuffix(t,e),expect(e).toEqual([`default`,`branch`,`default`,`branch`])}),it(`should preserve errors thrown during conversion`,()=>{let e=[],t=Error(`conversion failed`),n={toString(){throw t}};expect(()=>checkPrefix(n,e)).toThrow(t),expect(()=>checkSuffix(n,e)).toThrow(t),expect(e).toEqual([])}),it(`should reject implicit string conversion of a symbol`,()=>{let e=[];expect(()=>checkPrefix(Symbol(`value`),e)).toThrow(TypeError),expect(()=>checkSuffix(Symbol(`value`),e)).toThrow(TypeError),expect(e).toEqual([])}),it(`should still enter truthy branches for primitive values`,()=>{let e=[];checkPrefix(0,e),checkSuffix(null,e),checkPrefix(void 0,e),checkSuffix(``,e),expect(e).toEqual([`branch`,`branch`,`branch`,`branch`])});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// The config case's `it` and `expect`, logging what each assertion reads,
+// so a print that changes a value or a throw runs otherwise.
+var show = function (value) {
+	if (typeof value === "function") return "[function]";
+	try {
+		return String(JSON.stringify(value, function (key, one) {
+			return typeof one === "bigint" ? one + "n" : typeof one === "function" ? "[function]" : typeof one === "number" && (one !== one || one === Infinity || one === -Infinity || (one === 0 && 1 / one === -Infinity)) ? (one === 0 ? "-0" : String(one)) + " (number)" : one;
+		}));
+	} catch (error) {
+		return String(value);
+	}
+};
+var it = function (title, body) {
+	console.log("it", title);
+	try {
+		body(function () {});
+	} catch (error) {
+		console.log("throws", error && error.name);
+	}
+};
+var expect = function (value) {
+	var matchers = new Proxy({}, {
+		get: function (target, name) {
+			if (name === "not" || name === "resolves" || name === "rejects") return matchers;
+			return function () {
+				if (/Snapshot$/.test(name)) return;
+				if (/^toThrow/.test(name) && typeof value === "function") {
+					try {
+						console.log(name, "returns", show(value()));
+					} catch (error) {
+						console.log(name, "throws", error && error.name);
+					}
+					return;
+				}
+				console.log(name, show(value));
+			};
+		}
+	});
+	return matchers;
+};
+
+/**
+ * @param {unknown} value the value to convert
+ * @param {string[]} events the observable effects
+ * @returns {void}
+ */
+function checkPrefix(value, events) {
+	if ("prefix" + value) events.push("branch");
+}
+
+/**
+ * @param {unknown} value the value to convert
+ * @param {string[]} events the observable effects
+ * @returns {void}
+ */
+function checkSuffix(value, events) {
+	if (value + "suffix") events.push("branch");
+}
+
+it("should preserve toString effects before entering a truthy branch", () => {
+	const events = [];
+	checkPrefix(
+		{
+			toString() {
+				events.push("convert");
+				return "value";
+			}
+		},
+		events
+	);
+	expect(events).toEqual(["convert", "branch"]);
+});
+
+it("should preserve valueOf effects with the string on the right", () => {
+	const events = [];
+	checkSuffix(
+		{
+			valueOf() {
+				events.push("convert");
+				return 1;
+			}
+		},
+		events
+	);
+	expect(events).toEqual(["convert", "branch"]);
+});
+
+it("should preserve the default hint and order of primitive conversion", () => {
+	const events = [];
+	const value = {
+		[Symbol.toPrimitive](hint) {
+			events.push(hint);
+			return "value";
+		}
+	};
+	checkPrefix(value, events);
+	checkSuffix(value, events);
+	expect(events).toEqual(["default", "branch", "default", "branch"]);
+});
+
+it("should preserve errors thrown during conversion", () => {
+	const events = [];
+	const error = new Error("conversion failed");
+	const value = {
+		toString() {
+			throw error;
+		}
+	};
+	expect(() => checkPrefix(value, events)).toThrow(error);
+	expect(() => checkSuffix(value, events)).toThrow(error);
+	expect(events).toEqual([]);
+});
+
+it("should reject implicit string conversion of a symbol", () => {
+	const events = [];
+	expect(() => checkPrefix(Symbol("value"), events)).toThrow(TypeError);
+	expect(() => checkSuffix(Symbol("value"), events)).toThrow(TypeError);
+	expect(events).toEqual([]);
+});
+
+it("should still enter truthy branches for primitive values", () => {
+	const events = [];
+	checkPrefix(0, events);
+	checkSuffix(null, events);
+	checkPrefix(undefined, events);
+	checkSuffix("", events);
+	expect(events).toEqual(["branch", "branch", "branch", "branch"]);
+});
+
+```

@@ -41,3 +41,10 @@ a{inset:au to 0 0 auto}
 ```
 a{inset:au to 0 0 auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{inset:au
+to 0 0 auto}
+```

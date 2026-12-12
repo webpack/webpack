@@ -35,3 +35,9 @@ async function f() {
 ```
 async function f(){if(await(a(),b))c()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f(){if(await(a(),b))c()}
+```

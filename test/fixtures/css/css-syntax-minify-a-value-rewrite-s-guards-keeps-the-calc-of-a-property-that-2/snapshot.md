@@ -32,3 +32,9 @@ a {
 ```
 a{overflow-clip-margin:calc(5px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow-clip-margin:calc(2px + 3px)}
+```

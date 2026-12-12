@@ -29,3 +29,9 @@ warning[23,24]:unexpected-null-character warning[30,35]:unexpected-end-tag warni
 ```
 "<!doctype html><body><x\u0000><svg></svg></x\u0000><title>x</title></body>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<!doctype html><body><x\u0000><svg></x�><title>x</title></svg></x\u0000>"
+```

@@ -60,3 +60,9 @@ Program[0,74] sourceType="module"
 ```
 (function(){init();var A=4,B=5;function f(x){return x&(A|B)}window.f=f})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){init();var A=4,B=5;function f(x){return x&(A|B)}window.f=f})()
+```

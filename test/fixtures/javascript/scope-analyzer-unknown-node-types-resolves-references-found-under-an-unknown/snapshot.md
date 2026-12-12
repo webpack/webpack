@@ -34,3 +34,14 @@ function foo() {
 ```
 let a;function foo(){return bar(a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				let a;
+				function foo() {
+					return bar(a);
+				}
+			
+```

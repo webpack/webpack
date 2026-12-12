@@ -40,3 +40,11 @@ Root[0,14]
         children[1]: Text[9,10] value="\n"
         children[2]: Text[12,13] value="y"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+>	[^a]: x
+>	y
+
+```

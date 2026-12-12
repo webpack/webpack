@@ -29,3 +29,11 @@ function encrypt() {}
 ```
 export{encrypt};function encrypt(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { encrypt }
+function encrypt () {}
+
+```

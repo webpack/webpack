@@ -44,3 +44,9 @@ a{color:red;.x{color:red}}
 ```
 a,a .x{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}a{.x{color:red}}
+```

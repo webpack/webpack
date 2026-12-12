@@ -20,3 +20,9 @@ a {
   property:  !important;
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{property:!IMPORTANT}
+```

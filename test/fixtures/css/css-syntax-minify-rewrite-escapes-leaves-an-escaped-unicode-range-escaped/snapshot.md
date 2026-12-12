@@ -34,3 +34,9 @@ Stylesheet[0,39]
 ```
 @font-face{unicode-range:\55+0025-00FF}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face{unicode-range:\55+0025-00FF}
+```

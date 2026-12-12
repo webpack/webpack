@@ -30,3 +30,9 @@ f(marker);
 ```
 function f(a){}f(marker);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){} f(marker);
+```

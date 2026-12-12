@@ -37,3 +37,11 @@ export { default as foo } from "foo"with{ type: "json" };
 ```
 import foo from"foo"with{type:"json"};export{default as foo}from"foo"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import foo from "foo" with { type: "json", }
+export { default as foo } from "foo" with { type: "json", }
+
+```

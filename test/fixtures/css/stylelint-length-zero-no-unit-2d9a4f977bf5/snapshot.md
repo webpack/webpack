@@ -30,3 +30,9 @@ a {
 ```
 a{grid-template-rows:0fr 1fr}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grId-tEMplate-Rows:0fr  1fr; }
+```

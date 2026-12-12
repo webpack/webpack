@@ -27,3 +27,10 @@ Stylesheet[0,25]
 ```
 foo, bar baz quux bat {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo, 
+bar baz quux bat {}
+```

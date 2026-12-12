@@ -44,3 +44,9 @@ function g(){let x;x=1}g();
 ```
 function g(){}g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g() { let x; x = 1; } g();
+```

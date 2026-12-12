@@ -29,3 +29,15 @@ Document[0,64]
 <!doctype html><body>
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+
+<!-- @prettier -->
+<!doctype html>
+<html>
+            </html>
+
+```

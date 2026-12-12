@@ -29,3 +29,9 @@ a {
 ```
 a{font-family:Foo Bar,"sans-serif"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:"Foo Bar","sans-serif"}
+```

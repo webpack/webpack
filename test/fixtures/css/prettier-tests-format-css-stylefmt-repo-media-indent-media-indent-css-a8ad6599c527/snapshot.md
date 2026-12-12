@@ -37,3 +37,15 @@ Stylesheet[0,87]
 ```
 .foo{@media (width<=1000px){display:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+    @media(max-width:1000px)
+    {
+        display: none;
+          }
+        }
+
+```

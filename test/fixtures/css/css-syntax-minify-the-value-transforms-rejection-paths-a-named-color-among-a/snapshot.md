@@ -34,3 +34,9 @@ a {
 ```
 a{background:conic-gradient(from 0deg,#000,#fff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:conic-gradient(from 0deg,Black,white)}
+```

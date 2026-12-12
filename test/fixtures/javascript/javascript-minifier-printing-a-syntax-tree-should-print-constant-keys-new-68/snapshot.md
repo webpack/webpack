@@ -111,3 +111,9 @@ export function u(y,t){t(5),function(e){if(e)return e;t(e)}(y);void function(e){
 ```
 export function u(t,e){e(5),t||e(t),t||e(6),t||e(7),x=void function(t){e(t)}(t)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function u(y,t){t(5),function(e){if(e)return e;t(e)}(y);void function(e){if(e)return t;t(6)}(y);!function(e){if(e)return;t(7)}(y);x=void function(e){t(e)}(y)}
+```

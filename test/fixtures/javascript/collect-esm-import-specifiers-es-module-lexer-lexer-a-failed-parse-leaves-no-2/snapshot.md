@@ -31,3 +31,9 @@ export { a };
 ```
 import{a}from"y";export{a};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { a } from 'y'; export { a };
+```

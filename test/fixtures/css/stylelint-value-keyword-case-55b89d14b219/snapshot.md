@@ -30,3 +30,9 @@ a {
 ```
 a{grid-column:SPAN SOMEGRIDAREA}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-column: SPAN SOMEGRIDAREA;; }
+```

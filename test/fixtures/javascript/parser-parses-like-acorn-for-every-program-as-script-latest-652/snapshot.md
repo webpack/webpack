@@ -25,3 +25,9 @@ let ab = 1;
 ```
 let ab=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a\u0062 = 1;
+```

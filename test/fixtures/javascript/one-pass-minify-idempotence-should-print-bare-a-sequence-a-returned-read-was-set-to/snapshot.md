@@ -61,3 +61,9 @@ f(), t();
 ```
 function f(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}f(),t();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a=(g(),h());return a}function t(){var a=(g(),h());throw a}f(),t();
+```

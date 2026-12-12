@@ -59,3 +59,9 @@ a{d:e;.b{x:y}}@namespace url(x);a{d:e}a .b{x:y}
 ```
 a{d:e}@namespace url(x);a{d:e}a .b{x:y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{d:e;.b{x:y}}@namespace url(x);a{d:e}a .b{x:y}
+```

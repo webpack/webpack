@@ -30,3 +30,9 @@ Stylesheet[0,15]
 ```
 .P{@supports()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.P{@SUPPORTS( (
+```

@@ -44,3 +44,9 @@ a {
 ```
 a{@my-at-rule print{b{c{top:0}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @my-at-rule print { b { c { top: 0; }}}}
+```

@@ -37,3 +37,12 @@ export default m485 + 21;
 ```
 const n485=485;const m485=n485*2;export default m485+21;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n485 = 485;
+const m485 = n485 * 2;
+export default m485 + 21;
+
+```

@@ -39,3 +39,9 @@ warning[0,11]:expected-doctype-but-got-start-tag warning[71,75]:adoption-agency-
 ```
 <a href=#x></a><div><a href=#x><template shadowrootmode=bogus><slot></slot></template></a></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href=#x><div><template shadowrootmode=bogus><slot></slot></template></a>
+```

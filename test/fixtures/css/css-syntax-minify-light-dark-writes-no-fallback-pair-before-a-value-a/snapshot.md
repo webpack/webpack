@@ -41,3 +41,9 @@ a{color:var(--x,oklch(.7 .1 20))}
 ```
 a{color:var(--x,oklch(.7 .1 20))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:var(--x,oklch(.7 .1 20))}
+```

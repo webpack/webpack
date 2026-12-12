@@ -69,3 +69,9 @@ var a=1;class C{static{h(a)}x=a}h();var b=2;function q(){return b}h();
 ```
 var a=1;class C{static{h(a)}x=a}h();var b=2;function q(){return b}h();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 1; class C { static { h(a) } x = a } h(); var b = 2; function q(){ return b } h()
+```

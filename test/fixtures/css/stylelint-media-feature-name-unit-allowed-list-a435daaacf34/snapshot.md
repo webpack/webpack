@@ -30,3 +30,9 @@ Stylesheet[0,38]
 ```
 @media (100px <= height <= 1000px) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (100px <= height <= 1000px)  {}
+```

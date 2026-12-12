@@ -29,3 +29,10 @@ x = { set() {} };
 ```
 x={set(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { set() { } }
+
+```

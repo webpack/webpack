@@ -32,3 +32,9 @@ a {
 ```
 a{property:calc(1px + 1%)!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{property: calc(1px + 1%) !important}
+```

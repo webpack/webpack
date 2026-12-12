@@ -49,3 +49,9 @@ Program[0,32] sourceType="module"
 ```
 ({}).x.y(),b+c;(class{}).x(),b+c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({}.x.y(),b)+c;(class{}.x(),b)+c
+```

@@ -31,3 +31,9 @@ function f() {
 ```
 function f(){"use strict";return 1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ 'use strict'; return 1; }
+```

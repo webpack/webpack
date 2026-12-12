@@ -29,3 +29,10 @@ Program[0,15] sourceType="module"
 ```
 (x=1)=>x*x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(x=1) => x * x
+
+```

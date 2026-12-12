@@ -44,3 +44,9 @@ Stylesheet[0,38]
 ```
 @layer a{.p{top:0}.q{left:0}}@layer a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a{.p{top:0}.q{left:0}}@layer a;
+```

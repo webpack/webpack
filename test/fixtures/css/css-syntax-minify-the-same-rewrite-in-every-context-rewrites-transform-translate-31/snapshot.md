@@ -47,3 +47,9 @@ Stylesheet[0,57]
 ```
 @scope(.card){.a{transform:translate(1rem)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.card){.a{transform:translateX(calc(1rem - 0%))}}
+```

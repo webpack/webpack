@@ -28,3 +28,10 @@ new A < B > C;
 ```
 new A<B>C;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new A < B > C
+
+```

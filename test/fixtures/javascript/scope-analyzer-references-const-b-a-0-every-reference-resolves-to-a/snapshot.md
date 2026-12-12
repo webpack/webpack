@@ -30,3 +30,9 @@ const { b: a = 0 } = {};
 ```
 const{b:a=0}={};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const {b: a = 0} = {};
+```

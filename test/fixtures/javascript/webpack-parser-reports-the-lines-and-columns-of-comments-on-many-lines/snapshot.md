@@ -174,3 +174,62 @@ a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;
 …
 a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 16000, sha256 f0eecdaaf73fc19c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+
+…
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+a; // c
+
+```

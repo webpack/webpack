@@ -174,3 +174,14 @@ function a(){if(false){var x=1}if(false){var x=2}return x}function b(){var x=2;i
 ```
 function a(){if(0)var f;return f}function b(){return 2}function c(){if(0)var f;return f;var f}function d(f){return f}function e(f){g(()=>1);if(f){var r=1;function a(){}}return[2,r,a]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { if (false) { var x = 1; } if (false) { var x = 2; } return x; }
+function b() { var x = 2; if (false) { var x = 1; } return x; }
+function c() { if (false) { var x = 1; } return x; var x; }
+function d(x) { if (false) { var x = 1; } if (false) { var x; } return x; }
+function e(y) { g(() => 1); if (y) { var z = 1; function k() {} } if (false) { var x = 1; } x = 2; return [x, z, k]; }
+
+```

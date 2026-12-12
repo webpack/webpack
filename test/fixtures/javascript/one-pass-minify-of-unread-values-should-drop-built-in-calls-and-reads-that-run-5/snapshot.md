@@ -40,3 +40,9 @@ Object.keys({}), Object.keys("s"), Object.values([1, 2]);
 ```
 Object.keys({}),Object.keys("s"),Object.values([1,2]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.keys({}),Object.keys("s"),Object.values([1,2])
+```

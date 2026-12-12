@@ -30,3 +30,9 @@ Stylesheet[0,51]
 ```
 @media only speech and (max-device-width > 20%) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media only speech and (max-device-width > 20%) { }
+```

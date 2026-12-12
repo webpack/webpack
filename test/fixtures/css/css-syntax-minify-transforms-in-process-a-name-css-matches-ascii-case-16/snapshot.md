@@ -32,3 +32,9 @@ a:NOT(b:HOVER) {
 ```
 a:not(b:hover){c:d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:NOT(b:HOVER){c:d}
+```

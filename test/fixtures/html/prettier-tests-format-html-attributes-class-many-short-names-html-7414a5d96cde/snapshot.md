@@ -50,3 +50,13 @@ warning[0,144]:expected-doctype-but-got-start-tag
 </div>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div aria-hidden="true" class="border rounded-1 flex-shrink-0 bg-gray px-1 text-gray-light ml-1 f6 d-none d-on-nav-focus js-jump-to-badge-jump">
+  Jump to
+  <span class="d-inline-block ml-1 v-align-middle">x</span>
+</div>
+
+```

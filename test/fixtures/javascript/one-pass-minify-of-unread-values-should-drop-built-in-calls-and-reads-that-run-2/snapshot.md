@@ -27,3 +27,9 @@ RegExp(), new RegExp;
 ```
 RegExp(),new RegExp;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+RegExp(),new RegExp
+```

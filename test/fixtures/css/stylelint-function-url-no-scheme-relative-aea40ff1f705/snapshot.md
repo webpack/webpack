@@ -35,3 +35,9 @@ a {
 ```
 a{background:url(var(--image))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url(var(--image)); }
+```

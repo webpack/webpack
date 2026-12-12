@@ -43,3 +43,9 @@ for (a of b) ;
 ```
 function f(){}()=>1;class A{static m(){}}for(a of b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){}(()=>1);class A{static m(){}}for(a of b);
+```

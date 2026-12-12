@@ -140,3 +140,28 @@ console.log(function(){var o={p:3};return o.q=/foo/,o.r="bar"}()),console.log("x
 ```
 console.log(function(){var o={p:3};return o.q=/foo/,o.r="bar"}()),console.log("xx"),console.log(function(){var o=/a/g;o.lastIndex=1;return"x"+o.lastIndex}());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(
+	(function () {
+		var o = { p: 3 };
+		return (o.q = /foo/), (o.r = "bar");
+	})()
+);
+console.log(
+	(function () {
+		var o = { q: /a/g, r: "x" };
+		return o.r + o.r;
+	})()
+);
+console.log(
+	(function () {
+		var o = { q: /a/g, r: "x" };
+		o.q.lastIndex = 1;
+		return o.r + o.q.lastIndex;
+	})()
+);
+
+```

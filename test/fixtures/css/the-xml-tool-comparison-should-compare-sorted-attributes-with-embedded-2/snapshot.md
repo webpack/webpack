@@ -27,3 +27,9 @@ path {
 ```
 path{fill:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+path{fill:red}
+```

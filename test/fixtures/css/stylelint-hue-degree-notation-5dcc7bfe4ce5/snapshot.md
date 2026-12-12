@@ -37,3 +37,9 @@ a {
 ```
 a{color:#030303}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsl(from red 1deg 1 1) }
+```

@@ -18,3 +18,9 @@ Stylesheet[0,10]
 ```
 @layer x\{;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer x\{
+```

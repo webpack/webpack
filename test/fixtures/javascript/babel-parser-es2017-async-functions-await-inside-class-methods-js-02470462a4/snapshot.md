@@ -36,3 +36,12 @@ Program[0,41] sourceType="module"
 ```
 ()=>class{async m(){await 42}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+() => class {
+  async m() { await 42 }
+}
+
+```

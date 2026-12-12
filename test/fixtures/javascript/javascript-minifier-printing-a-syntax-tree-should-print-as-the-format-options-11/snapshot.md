@@ -32,3 +32,10 @@ x();
 ```
 /* a */x();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env node
+/* a */ x()
+```

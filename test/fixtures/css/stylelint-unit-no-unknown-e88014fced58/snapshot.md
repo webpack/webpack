@@ -28,3 +28,9 @@ a {
 ```
 a{image-resolution:1x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { image-resolution: 1x; }
+```

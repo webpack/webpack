@@ -29,3 +29,10 @@ class C {
 ```
 class C{x=y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { x = y; }
+
+```

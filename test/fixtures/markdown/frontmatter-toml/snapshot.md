@@ -36,3 +36,14 @@ Root[0,30]
   children[1]: Heading[22,30] value=1
     children: Text[24,29] value="After"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
++++
+title = "hi"
++++
+
+# After
+
+```

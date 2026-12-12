@@ -58,3 +58,13 @@ instantiate(
 ```
 instantiate(game,[transform([-.7,.5,0]),render_colored_diffuse(game.MaterialDiffuse,game.Meshes["monkey_flat"],[1,1,.3,1])]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+instantiate(game, [
+  transform([-0.7, 0.5, 0]),
+  render_colored_diffuse(game.MaterialDiffuse, game.Meshes["monkey_flat"], [1, 1, 0.3, 1]),
+]);
+
+```

@@ -31,3 +31,9 @@ a {
 ```
 a{x:red;--y:f(#f00
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:#f00;--y:f(#f00
+```

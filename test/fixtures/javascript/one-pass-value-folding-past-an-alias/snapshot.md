@@ -155,3 +155,34 @@ var log=[];function make(tag){return log.push(tag),tag}function signature(bytes)
 ```
 var log=[];function make(e){return log.push(e),e}function signature(e){return{head:make(e[0]),whole:e}}function swapped(e){return[e,make(e[1])]}var shared=1;function changes(){shared=2}function global(){let e=changes();return[shared,e]}console.log(signature(["a"]),swapped(["b","c"]),global(),log);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function make(tag) {
+	log.push(tag);
+	return tag;
+}
+function signature(bytes) {
+	let head = make(bytes[0]),
+		whole = bytes;
+	return { head: head, whole: whole };
+}
+function swapped(bytes) {
+	let head = make(bytes[1]),
+		whole = bytes;
+	return [whole, head];
+}
+var shared = 1;
+function changes() {
+	shared = 2;
+}
+function global() {
+	let result = changes(),
+		read = shared;
+	return [read, result];
+}
+console.log(signature(["a"]), swapped(["b", "c"]), global(), log);
+
+```

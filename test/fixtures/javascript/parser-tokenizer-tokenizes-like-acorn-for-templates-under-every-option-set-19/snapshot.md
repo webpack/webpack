@@ -34,3 +34,9 @@ Program[0,21] sourceType="module"
 ```
 `${a}`/2;`${/re/}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`${a}` / 2; `${/re/}`
+```

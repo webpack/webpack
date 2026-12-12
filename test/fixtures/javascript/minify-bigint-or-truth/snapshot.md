@@ -32,3 +32,10 @@ Program[0,12] sourceType="module"
 ```
 +1n;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
++(1n || 2);
+
+```

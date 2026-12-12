@@ -37,3 +37,9 @@ a {
 ```
 a{--foo:1px;width:calc(100% - var(--foo))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 1px; width: calc(100% - var(--foo)); }
+```

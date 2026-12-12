@@ -43,3 +43,14 @@ function* f() {
 ```
 function*f(){yield a=>a;yield async a=>a;yield async a=>a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function *f() {
+  (yield a => a);
+  (yield async a => a);
+  (yield async (a) => a);
+}
+
+```

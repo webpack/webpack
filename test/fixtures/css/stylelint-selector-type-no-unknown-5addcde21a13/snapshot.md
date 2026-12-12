@@ -26,3 +26,14 @@ Stylesheet[15,76]
 ```
 unknown, unknown, unknown {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+unknown, /* a comment */
+unknown,
+/* a comment */
+unknown
+{}
+```

@@ -38,3 +38,9 @@ export default e => e;
 ```
 import a,{b as c}from"d";export{c};export default e=>e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a, { b as c } from "d"; export { c }; export default (e) => e;
+```

@@ -32,3 +32,10 @@ f(
 ```
 f(()=>{},scroller.qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(() => {}, scroller.qqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqqq)
+
+```

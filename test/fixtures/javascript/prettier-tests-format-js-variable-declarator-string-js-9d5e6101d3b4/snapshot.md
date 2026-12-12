@@ -30,3 +30,10 @@ elements[0].innerHTML =
 ```
 elements[0].innerHTML="<div></div><div></div><div></div><div></div><div></div><div></div>";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+elements[0].innerHTML = '<div></div><div></div><div></div><div></div><div></div><div></div>';
+
+```

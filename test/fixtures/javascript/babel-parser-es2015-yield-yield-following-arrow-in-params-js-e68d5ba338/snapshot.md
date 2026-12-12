@@ -38,3 +38,12 @@ Program[0,56] sourceType="module"
 ```
 (function*(){function f(_=()=>null){}yield});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function* () {
+  function f(_=()=>null) {}
+  yield;
+});
+```

@@ -56,3 +56,12 @@ a?d:(b,c,d);a?(b,c,d):d;x=a?c:(b,e,c);
 ```
 a||(b,c),d,a&&(b,c),d,x=a?c:(b,e,c);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? d : (b, c, d);
+a ? (b, (c, d)) : d;
+x = a ? c : (b, e, c);
+
+```

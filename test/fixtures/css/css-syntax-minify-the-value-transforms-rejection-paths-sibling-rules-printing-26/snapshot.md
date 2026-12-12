@@ -39,3 +39,9 @@ a {
 ```
 a{color:red;&:hover{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}a{&:hover{color:blue}}
+```

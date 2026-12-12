@@ -22,3 +22,9 @@ Stylesheet[0,21]
 ```
 [href*=w3schools] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[href*=w3schools] { }
+```

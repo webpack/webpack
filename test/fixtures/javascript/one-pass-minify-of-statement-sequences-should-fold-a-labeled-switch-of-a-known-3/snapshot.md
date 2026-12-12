@@ -48,3 +48,9 @@ function s(x){A:switch(1){case 2:x();break A}}
 ```
 function s(c){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function s(x){A:switch(1){case 2:x();break A}}
+```

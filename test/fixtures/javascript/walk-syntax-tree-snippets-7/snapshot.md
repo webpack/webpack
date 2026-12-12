@@ -46,3 +46,9 @@ if (a instanceof b) fn(2);
 ```
 if(typeof a==="undefined")x();if(!a)fn(1);if(a instanceof b)fn(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (typeof a === 'undefined') x(); if (!a) fn(1); if (a instanceof b) fn(2);
+```

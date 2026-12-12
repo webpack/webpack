@@ -28,3 +28,9 @@ a {
 ```
 a{appearance:textfield}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { appearance: textfield; }
+```

@@ -23,3 +23,12 @@ Root[0,29]
 | --- |
 | C:\temp |
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+| cell |
+| --- |
+| C:\temp |
+
+```

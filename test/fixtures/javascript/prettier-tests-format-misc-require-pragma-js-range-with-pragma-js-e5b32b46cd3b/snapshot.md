@@ -25,3 +25,13 @@ var test = true;
 ```
 var test=true;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+ * @prettier
+ */
+var test = true
+
+```

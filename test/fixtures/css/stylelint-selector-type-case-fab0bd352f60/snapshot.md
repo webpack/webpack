@@ -26,3 +26,14 @@ Stylesheet[15,58]
 ```
 A, A, A {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+A, /* a comment */
+A,
+/* a comment */
+A
+{}
+```

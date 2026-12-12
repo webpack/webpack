@@ -22,3 +22,9 @@ Stylesheet[0,14]
 ```
 @-foo123bar;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@-foo\31 23bar
+```

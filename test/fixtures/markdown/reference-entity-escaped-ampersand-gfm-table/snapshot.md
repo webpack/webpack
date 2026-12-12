@@ -25,3 +25,12 @@ Root[0,30]
 | --- |
 | a\&amp;b |
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+| cell |
+| --- |
+| a\&amp;b |
+
+```

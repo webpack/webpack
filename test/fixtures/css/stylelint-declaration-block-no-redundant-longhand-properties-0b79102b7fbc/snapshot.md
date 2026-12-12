@@ -31,3 +31,9 @@ a {
 ```
 a{grid-column:1/2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-column-start: 1; grid-column-end: 2; }
+```

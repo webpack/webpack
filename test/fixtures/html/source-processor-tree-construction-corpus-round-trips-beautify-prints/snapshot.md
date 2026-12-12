@@ -33,3 +33,9 @@ warning[9,10]:missing-whitespace-before-doctype-name
 ```
 <!doctypehtml><p></p><li>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctypehtml><p><li>
+```

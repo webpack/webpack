@@ -58,3 +58,9 @@ Stylesheet[0,82]
 ```
 @container card (width>=400px){.a{color:red;color:if(style(--x:1):red;else:blue)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{color:red;color:if(style(--x:1):red;else:blue)}}
+```

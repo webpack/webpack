@@ -28,3 +28,10 @@ var { yield: x } = foo;
 ```
 var{yield:x}=foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var { yield: x } = foo;
+
+```

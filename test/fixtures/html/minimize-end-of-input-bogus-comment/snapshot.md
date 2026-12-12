@@ -34,3 +34,9 @@ warning[69,72]:disallowed-processing-instruction-target
 ```
 <!doctype html><body><p>a bogus comment the input ends inside<?xml version="1></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html><body><p>a bogus comment the input ends inside<?xml version="1
+```

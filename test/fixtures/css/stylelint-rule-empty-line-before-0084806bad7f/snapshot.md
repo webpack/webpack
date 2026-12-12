@@ -26,3 +26,9 @@ Stylesheet[0,38]
   b {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"@media {\r\na {}\r\n/* comment */\r\n\r\nb {}}"
+```

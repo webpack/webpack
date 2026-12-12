@@ -104,3 +104,42 @@ if (4) {} else {
 ```
 if(1){doThing(foo)}if(1){}else{doThing(foo)}if(2){doThing(foo)}if(2){}else{doThing(foo)}if(3){doThing(foo)}if(3){}else{doThing(foo)}if(4){doThing(foo)}if(4){}else{doThing(foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (1) { // 11
+  doThing(foo);
+}
+if (1){}else { // 12
+  doThing(foo);
+}
+
+if (2)
+// 21
+{
+  doThing(foo);
+}
+if (2){}else
+// 22
+{
+  doThing(foo);
+}
+
+if (3)// 31
+{
+  doThing(foo);
+}
+if (3){}else// 32
+{
+  doThing(foo);
+}
+
+if (4)/* 41 */{
+  doThing(foo);
+}
+if (4){}else/* 42 */{
+  doThing(foo);
+}
+
+```

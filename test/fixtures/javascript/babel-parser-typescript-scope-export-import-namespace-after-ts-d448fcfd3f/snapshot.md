@@ -30,3 +30,11 @@ import * as a from "x";
 ```
 export{a};import*as a from"x";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { a };
+import * as a from "x";
+
+```

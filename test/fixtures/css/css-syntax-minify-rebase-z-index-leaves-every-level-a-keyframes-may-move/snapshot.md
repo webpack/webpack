@@ -64,3 +64,12 @@ Stylesheet[0,101]
 ```
 @keyframes rise{0%{z-index:1}to{z-index:1000}}.a{z-index:10}.b{z-index:2000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes rise { from { z-index: 1 } to { z-index: 1000 } }
+.a { z-index: 10 }
+.b { z-index: 2000 }
+
+```

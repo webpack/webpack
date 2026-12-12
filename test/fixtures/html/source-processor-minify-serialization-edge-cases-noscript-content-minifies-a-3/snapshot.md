@@ -35,3 +35,9 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <body><noscript>a</noscript> <p>x</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><noscript>a</noscript> <p>x</p>
+```

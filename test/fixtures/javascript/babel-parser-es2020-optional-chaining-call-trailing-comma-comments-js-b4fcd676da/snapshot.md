@@ -20,3 +20,10 @@ Program[0,25] sourceType="module"
 ```
 foo?.(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo?.(x, /* 1 */)/* 2 */
+
+```

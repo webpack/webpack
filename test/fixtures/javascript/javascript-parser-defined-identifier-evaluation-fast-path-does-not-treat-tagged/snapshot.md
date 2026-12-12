@@ -28,3 +28,9 @@ f();
 ```
 function f(){}f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){} f();
+```

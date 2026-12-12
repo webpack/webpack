@@ -33,3 +33,10 @@ warning[18,24]:expected-doctype-but-got-start-tag
 ```
 <?php echo $t; ?><body><p>a</body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?php echo $t; ?>
+<html><body><p>a</p></body></html>
+```

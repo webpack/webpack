@@ -29,3 +29,9 @@ Stylesheet[0,18]
 ```
 #z98y{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*#z98y {color:red}
+```

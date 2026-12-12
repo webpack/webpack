@@ -27,3 +27,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[15,16]:expected-eof-but-
 ```
 <p>a</p>z</html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a</p></html>z
+```

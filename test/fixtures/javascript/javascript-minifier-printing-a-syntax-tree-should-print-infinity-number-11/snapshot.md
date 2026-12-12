@@ -63,3 +63,9 @@ function f(b,c,d){if(b?true:false)return 1}console.log(f(1,2,3),f(0,"",null),f("
 ```
 function f(f,l,n){if(f)return 1}console.log(f(1),f(0),f("1"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c,d){if (b ? true : false) return 1}console.log(f(1,2,3),f(0,'',null),f('1',[],{}))
+```

@@ -43,3 +43,9 @@ warning[41,42]:char-in-head-noscript warning[42,53]:unexpected-end-tag
 ```
 <!doctype html><title>t</title><noscript>a</noscript><p>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><title>t</title><noscript>a</noscript><p>x
+```

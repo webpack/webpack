@@ -21,3 +21,9 @@ Program[0,36] sourceType="module"
 ```
 await import(await import("foo"));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+await import (await import  ('foo'))
+```

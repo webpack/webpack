@@ -26,3 +26,12 @@ Program[0,26] sourceType="module"
 ```
 ({interface:"foo"});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({
+  interface: "foo"
+});
+
+```

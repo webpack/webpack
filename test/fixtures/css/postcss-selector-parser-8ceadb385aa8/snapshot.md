@@ -32,3 +32,10 @@ b"] {
 [x="\000061
 b"]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[x="\000061
+b"]{color:red}
+```

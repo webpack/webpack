@@ -23,3 +23,10 @@ switch (c) {}
 ```
 switch(c){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (c)/*1*/ { /*2*/ } /*3*/
+
+```

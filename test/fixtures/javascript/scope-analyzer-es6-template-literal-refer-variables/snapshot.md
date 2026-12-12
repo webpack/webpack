@@ -55,3 +55,16 @@ Program[0,152] sourceType="module"
 ```
 (function(){let i,j,k;function testing(){}let template=testing`testing ${i} and ${j}`;return template})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					let i, j, k;
+					function testing() { }
+					let template = testing`testing ${i} and ${j}`
+					return template;
+				}());
+			
+```

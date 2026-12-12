@@ -32,3 +32,9 @@ elude[2]: Delim[17,18] value="."
 ```
 ".b,[b=\"x\\\r\n],.z,[\"]{top:0}"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"[b=\"x\\\r\n],.z,[\"],.b{top:0}"
+```

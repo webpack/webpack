@@ -32,3 +32,9 @@ Program[0,26] sourceType="module"
 ```
 (class{["prototype"](){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{["prototype"](){}})
+```

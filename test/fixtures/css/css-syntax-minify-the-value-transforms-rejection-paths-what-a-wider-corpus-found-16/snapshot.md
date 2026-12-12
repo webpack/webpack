@@ -81,3 +81,9 @@ Stylesheet[0,118]
 ```
 @supports(x:y){.a,.b{left:1px;right:1px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (x:y){.a{left:1px}}@supports (x:y){.a{right:1px}}@supports (x:y){.b{left:1px}}@supports (x:y){.b{right:1px}}
+```

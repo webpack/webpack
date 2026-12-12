@@ -32,3 +32,9 @@ a {
 ```
 a{transition:opacity.2s allow-discrete}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition:opacity .2s;transition-behavior:allow-discrete}
+```

@@ -44,3 +44,9 @@ function f(){var a=undefined;return 1}f();
 /* p */
 function f(){return 1}f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = undefined; return 1 } f()
+```

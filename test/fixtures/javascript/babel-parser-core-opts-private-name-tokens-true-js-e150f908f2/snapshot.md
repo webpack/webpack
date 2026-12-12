@@ -28,3 +28,12 @@ class C {
 ```
 class C{#p}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  #p
+}
+
+```

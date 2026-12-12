@@ -32,3 +32,9 @@ warning[28,43]:unexpected-doctype warning[43,50]:unexpected-start-tag-out-of-my-
 ```
 <!doctype html><head><title></title></head>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><head></head><!DOCTYPE html><title></title><head></x>
+```

@@ -31,3 +31,9 @@ Declaration[15,32] name="margin-bottom"
 Declaration[33,48] name="margin-left"
 Declaration[49,65] name="margin-right"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+margin-top:1px;margin-bottom:1px;margin-left:2px;margin-right:2px
+```

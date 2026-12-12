@@ -34,3 +34,9 @@ f(
 ```
 f(async function(promise){await promise});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(async function(promise) { await promise })
+```

@@ -45,3 +45,9 @@ a {
 ```
 a{x:y!important}b c d e f g h{z:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:y !important} b c d e f g h{z:1}
+```

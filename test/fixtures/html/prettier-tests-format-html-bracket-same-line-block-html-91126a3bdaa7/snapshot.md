@@ -65,3 +65,17 @@ text
 <div class=a>text</div>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+text
+</div>
+<div long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"></div>
+<div class="a">
+text
+</div>
+<div class="a">text</div>
+
+```

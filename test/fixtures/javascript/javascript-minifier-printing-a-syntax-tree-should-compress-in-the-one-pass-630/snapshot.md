@@ -41,3 +41,9 @@ var a=0;for(;c<b;c++)use();
 ```
 for(;c<b;c++)use();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a=0;for(;c<b;c++)use()
+```

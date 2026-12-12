@@ -26,3 +26,9 @@ import { x } from "mod";
 ```
 import{x}from"mod";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import {x} from "mod";
+```

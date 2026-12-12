@@ -43,3 +43,9 @@ Array.prototype[Symbol.iterator]=f;[...[1]];
 ```
 Array.prototype[Symbol.iterator]=f,[...[1]];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype[Symbol.iterator]=f;[...[1]]
+```

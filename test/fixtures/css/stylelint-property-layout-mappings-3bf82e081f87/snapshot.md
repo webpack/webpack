@@ -28,3 +28,9 @@ a {
 ```
 a{scroll-margin-inline-start:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scroll-margin-inline-start: 0; }
+```

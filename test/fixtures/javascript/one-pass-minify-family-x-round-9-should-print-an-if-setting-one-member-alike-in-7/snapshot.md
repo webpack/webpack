@@ -41,3 +41,9 @@ function f(t, a) {
 ```
 function f(t,a){if(t)a=1;else a=2;return a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t,a){if(t)a=1;else a=2;return a}
+```

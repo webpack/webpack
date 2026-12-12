@@ -28,3 +28,9 @@ function* f() {
 ```
 function*f(){yield}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function*f(){yield}
+```

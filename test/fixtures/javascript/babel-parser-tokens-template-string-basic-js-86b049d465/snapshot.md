@@ -32,3 +32,11 @@ Program[0,34] sourceType="module"
 ```
 `before${x}middle${y}after`;`x`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`before${x}middle${y}after`;
+`x`;
+
+```

@@ -124,3 +124,9 @@ if(!!!!a)u();!!!!a;!!!a.b;b(),!!!(x=1);c||!!(x=1);if(!!!d);if(!(e|+f));Boolean(!
 ```
 a&&u(),a,a.b,b(),x=1,c||(x=1),d,e|+f,g,h(),i,j(),k(),o=l(),m(!!n);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(!!!!a)u();!!!!a;!!!a.b;b(),!!!(x=1);c||!!(x=1);if(!!!d);if(!(e|+f));Boolean(!!g);[!h(),i];!!j(),k();if(!(o=l()));m(!!n);
+```

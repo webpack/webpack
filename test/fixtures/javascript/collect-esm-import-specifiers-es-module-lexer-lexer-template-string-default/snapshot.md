@@ -23,3 +23,9 @@ export default {};
 ```
 export default{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default{};
+```

@@ -39,3 +39,9 @@ x;y();
 ```
 x;y();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"x;\r\ny();\r\n"
+```

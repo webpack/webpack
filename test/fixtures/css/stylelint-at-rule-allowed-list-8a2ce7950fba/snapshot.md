@@ -42,3 +42,14 @@ Stylesheet[0,91]
 ```
 @keyframes name{0%{top:10px}to{top:20px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @keyframes name {
+        from { top: 10px; }
+        to { top: 20px; }
+      }
+    
+```

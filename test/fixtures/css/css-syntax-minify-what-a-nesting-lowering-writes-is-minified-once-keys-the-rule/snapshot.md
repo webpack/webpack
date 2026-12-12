@@ -57,3 +57,9 @@ Stylesheet[0,53]
 ```
 .t{--c:1;color:navy}.t .u{color:navy}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.t{.u{color:navy}}.t{--c:1;color:navy;.u{color:navy}}
+```

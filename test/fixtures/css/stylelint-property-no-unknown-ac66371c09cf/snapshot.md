@@ -29,3 +29,9 @@ Stylesheet[0,29]
 ```
 :export{my-property:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:export { my-property: red; }
+```

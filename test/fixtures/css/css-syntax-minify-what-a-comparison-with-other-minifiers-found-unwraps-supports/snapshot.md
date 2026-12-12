@@ -37,3 +37,9 @@ Stylesheet[0,36]
 ```
 @supports selector(:is(.a)){.b{x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(:is(.a)){.b{x:1}}
+```

@@ -32,3 +32,12 @@ Root[0,58]
 | - | - |
 | C:\temp | a\\\|b |
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+| `a\|b` | **[x](/a*b)** |
+| - | - |
+| C:\temp | a\\\|b |
+
+```

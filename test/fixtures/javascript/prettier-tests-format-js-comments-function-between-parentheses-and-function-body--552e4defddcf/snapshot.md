@@ -87,3 +87,55 @@ class A {
 ```
 function function_declaration(){return 42}(function named(){return 42})();(function(){return 42})();export default function(){return 42}a={foo(){},bar:function(){}};class A{foo(){}bar=function(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function function_declaration()
+// this is a function
+{
+  return 42
+}
+
+(function named()
+// this is a function
+{
+  return 42
+})();
+
+
+(function ()
+// this is a function
+{
+  return 42
+})();
+
+/* anonymous declaration */
+export default function ()
+// this is a function
+{
+  return 42
+}
+
+a = {
+  foo()
+  // this is a function
+  {},
+
+  bar: function()
+  // this is a function
+  {},
+}
+
+class A {
+
+  foo()
+  // this is a function
+  {}
+
+  bar = function()
+  // this is a function
+  {}
+}
+
+```

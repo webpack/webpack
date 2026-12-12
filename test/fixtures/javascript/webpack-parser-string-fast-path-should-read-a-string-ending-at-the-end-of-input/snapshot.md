@@ -25,3 +25,9 @@ var x = "tail";
 ```
 var x="tail";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 'tail'
+```

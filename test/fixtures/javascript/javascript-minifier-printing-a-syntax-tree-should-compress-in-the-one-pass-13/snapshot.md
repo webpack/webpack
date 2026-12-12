@@ -45,3 +45,9 @@ x=undefined;undefined=1;for(undefined in o);undefined++;
 ```
 x=undefined,undefined=1;for(undefined in o);undefined++;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = undefined; undefined = 1; for (undefined in o); undefined++
+```

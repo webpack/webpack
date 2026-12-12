@@ -53,3 +53,9 @@ function f(a,b){void function(){0}();if(a)return;if(b)g()}
 ```
 function f(f,i){if(!f&&i)g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a,b){void function(){0}();if(a)return;if(b)g()}
+```

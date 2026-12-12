@@ -60,3 +60,23 @@ class C {
 ```
 class A{#static;foo(){}}class B{#get;foo(){}}class C{#set;foo(v){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  #static;
+  foo() {}
+}
+
+class B {
+  #get;
+  foo() {}
+}
+
+class C {
+  #set;
+  foo(v) {}
+}
+
+```

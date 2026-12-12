@@ -31,3 +31,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[7,18]:unexpected-end-tag
 ```
 text[0,7] close[7,18|9,17] end=18
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<b></b></textarea>
+```

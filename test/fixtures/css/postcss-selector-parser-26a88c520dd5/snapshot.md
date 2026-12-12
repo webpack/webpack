@@ -31,3 +31,9 @@ label[for="email"] {
 ```
 label[for=email]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+label[for="email"]{color:red}
+```

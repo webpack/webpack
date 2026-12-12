@@ -20,3 +20,12 @@ Root[0,67]
 
 I     should      be      formatted       !!
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- @noprettier -->
+
+I     should      be      formatted       !!
+
+```

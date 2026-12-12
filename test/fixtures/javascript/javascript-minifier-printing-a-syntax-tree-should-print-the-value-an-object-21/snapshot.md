@@ -44,3 +44,9 @@ function f(x,g){return[{ab:1}["a"+"b"]]}
 ```
 function f(x,g){return[1]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({ab:1})["a"+"b"]]}
+```

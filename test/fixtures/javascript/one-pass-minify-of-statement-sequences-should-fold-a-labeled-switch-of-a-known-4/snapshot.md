@@ -61,3 +61,9 @@ function s(x,y){A:switch(1){case 1:x();if(y())break;if(x())break A;y()}}
 ```
 function s(i,a){i:switch(1){case 1:i();if(a())break;if(i())break i;a()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function s(x,y){A:switch(1){case 1:x();if(y())break;if(x())break A;y()}}
+```

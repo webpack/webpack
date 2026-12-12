@@ -41,3 +41,9 @@ a{-o-transform-origin:50% 100%;transform-origin:50% 100%}
 ```
 a{transform-origin:bottom}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform-origin:50% 100%}
+```

@@ -58,3 +58,30 @@ div {
 ```
 div{color:#000;border-radius:3px/7px}a{color:#000}.in/**/side{color:var (--broken);font-family:sans-serif,serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a { color: black } */
+/**/
+/* */
+div {
+    /* inside */
+    color: black;
+    /* between */
+    border-radius: 3px / 7px
+    /* end */
+}
+/* b */
+
+a {
+    color: black;
+    /* c */
+}
+
+.in/**/side {
+  color: var/**/(--broken);
+  font-family: sans-serif,/**/serif;
+}
+
+```

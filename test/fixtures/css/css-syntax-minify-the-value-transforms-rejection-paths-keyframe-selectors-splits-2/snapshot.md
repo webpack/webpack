@@ -37,3 +37,9 @@ Stylesheet[0,37]
 ```
 @keyframes k{[a=","],0%{opacity:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{[a=","],from{opacity:0}}
+```

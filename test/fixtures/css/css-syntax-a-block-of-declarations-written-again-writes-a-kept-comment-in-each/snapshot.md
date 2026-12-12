@@ -35,3 +35,10 @@ Stylesheet[0,45]
 ```
 .a{color:red}/*!kept*/.b{color:red}/*!kept*/
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red/*!kept*/}
+.b{color:red/*!kept*/}
+```

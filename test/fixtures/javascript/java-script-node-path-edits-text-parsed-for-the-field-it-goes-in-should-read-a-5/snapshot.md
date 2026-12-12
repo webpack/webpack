@@ -32,3 +32,9 @@ a: {
 ```
 a:{for(;;){x}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:{for(;;){x;}}
+```

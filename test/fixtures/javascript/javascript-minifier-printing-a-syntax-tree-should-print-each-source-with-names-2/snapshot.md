@@ -71,3 +71,9 @@ new(function(){}());
 ```
 new(function(){}());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new(/**/function(){function s(){}}())
+```

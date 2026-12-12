@@ -25,3 +25,9 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <html><?x><head></head></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html><?x><head>
+```

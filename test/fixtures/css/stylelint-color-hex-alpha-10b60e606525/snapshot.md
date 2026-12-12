@@ -39,3 +39,9 @@ a {
 ```
 a{background:linear-gradient(270deg,#fff,#000)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: linear-gradient(to left, #fff, #000000 100%); }
+```

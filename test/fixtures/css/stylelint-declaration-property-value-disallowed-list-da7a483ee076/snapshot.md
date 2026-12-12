@@ -28,3 +28,9 @@ a {
 ```
 a{text-transform:lowercase}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-transform: lowercase; }
+```

@@ -37,3 +37,9 @@ a {
 ```
 a{--foo:2;top:calc(var(--foo)*2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 2; top: calc(var(--foo) * 2); }
+```

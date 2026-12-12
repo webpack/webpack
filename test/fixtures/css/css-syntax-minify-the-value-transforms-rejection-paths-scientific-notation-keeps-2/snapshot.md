@@ -35,3 +35,9 @@ Stylesheet[0,26]
 ```
 @media (color:8e0){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (color:8e0){a{b:c}}
+```

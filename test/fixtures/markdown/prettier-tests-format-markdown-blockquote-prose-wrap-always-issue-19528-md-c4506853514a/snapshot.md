@@ -31,3 +31,14 @@ Root[0,29]
 
 > \>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+> test\>
+
+> **test**\>
+
+> \>
+
+```

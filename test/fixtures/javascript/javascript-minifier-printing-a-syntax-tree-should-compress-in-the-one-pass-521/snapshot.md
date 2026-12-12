@@ -42,3 +42,9 @@ export function foo() {
 ```
 export function foo(){g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";export function foo(){"use strict";g()}
+```

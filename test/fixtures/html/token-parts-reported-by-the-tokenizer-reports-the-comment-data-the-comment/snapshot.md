@@ -25,3 +25,9 @@ warning[0,2]:incorrectly-opened-comment warning[3,3]:expected-doctype-but-got-eo
 ```
 <!->
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{-webkit-border-radius:10px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-border-radius: 10px; }
+```

@@ -25,3 +25,9 @@ while (1) /foo/;
 ```
 while(1)/foo/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (1) /foo/
+```

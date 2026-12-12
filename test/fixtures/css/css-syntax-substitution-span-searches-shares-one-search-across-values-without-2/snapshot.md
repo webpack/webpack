@@ -37,3 +37,9 @@ a {
 ```
 a{one:1;two:2;three:3;last:var(--x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{one:1;two:2;three:3;last:var(--x)}
+```

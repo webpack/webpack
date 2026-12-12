@@ -32,3 +32,9 @@ Program[0,27] sourceType="module"
 ```
 ({a:[a,b]},...c)=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ a: [a, b] }, ...c) => {}
+```

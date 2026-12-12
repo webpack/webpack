@@ -63,3 +63,9 @@ export default void 0;
 ```
 export default void 0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (function () {})();
+```

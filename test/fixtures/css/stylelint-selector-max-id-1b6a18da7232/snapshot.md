@@ -26,3 +26,9 @@ Stylesheet[0,29]
   #foo #bar {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { #foo #bar {} }
+```

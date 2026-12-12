@@ -28,3 +28,9 @@ a {
 ```
 a{-webkit-overflow-scrolling:auto}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-overflow-scrolling: auto; }
+```

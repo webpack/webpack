@@ -30,3 +30,9 @@ a {
 ```
 a{font:-webkit-xxx-large"Arial"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: -webkit-xxx-large "Arial"; }
+```

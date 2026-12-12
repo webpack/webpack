@@ -32,3 +32,9 @@ a {
 ```
 a{x:3cm}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(2.5cm + 5mm)}
+```

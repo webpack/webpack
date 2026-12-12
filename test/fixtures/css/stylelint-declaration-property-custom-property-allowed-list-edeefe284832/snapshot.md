@@ -34,3 +34,9 @@ a {
 ```
 a{border:var(--baz)solid var(--qux)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: var(--baz) solid var(--qux); }
+```

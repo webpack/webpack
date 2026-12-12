@@ -46,3 +46,9 @@ Stylesheet[0,50]
 ```
 @layer base{.a{width:calc(var(--w)*2)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{width:10px;width:calc(var(--w)*2)}}
+```

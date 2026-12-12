@@ -32,3 +32,9 @@ Stylesheet[0,32]
 ```
 {color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:lang(var(--test)) {}{color:red}
+```

@@ -47,3 +47,9 @@ Stylesheet[0,57]
 ```
 @media (--m){a{color:red}}@custom-media --m (width>1px){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (--m){a{color:red}}@custom-media --m (width>1px){}
+```

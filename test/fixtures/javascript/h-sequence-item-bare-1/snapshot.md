@@ -92,3 +92,16 @@ for(var x of([1,2],[3,4]))f(x);for(let y in 1,o)f(y);({},[]).foo=2;({},a).b();(1
 ```
 for(var x of[3,4])f(x);for(let y in o)f(y);[].foo=2,a.b(),(1,{}).b=2,z=(0,a?.b).c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var x of ([1, 2], [3, 4])) f(x);
+for (let y in (1, o)) f(y);
+({}, []).foo = 2;
+({}, a).b();
+// An object or a chain read a member of keeps its parentheses.
+(1, {}).b = 2;
+z = (0, a?.b).c;
+
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{something:#fff,#aba,#0faa}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { something: #ffffff, #aabbaa, #0fAa; }
+```

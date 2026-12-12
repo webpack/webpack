@@ -31,3 +31,9 @@ Stylesheet[0,31]
 ```
 [href=]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[href= /* value */ ]{color:red}
+```

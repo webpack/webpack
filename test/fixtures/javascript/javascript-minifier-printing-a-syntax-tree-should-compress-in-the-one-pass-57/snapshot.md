@@ -60,3 +60,9 @@ function f(){const t=g();const a=t;try{h(a)}catch(e){h(e)}}
 ```
 function f(){let t=g();try{h(t)}catch(t){h(t)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ const t = g(); const a = t; try { h(a) } catch (e) { h(e) } }
+```

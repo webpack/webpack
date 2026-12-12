@@ -31,3 +31,9 @@ export { next };
 ```
 import{next}from"./next";export{next};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { next } from './next'; export { next };
+```

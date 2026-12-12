@@ -33,3 +33,9 @@ a {
 ```
 a{content:'x"y'}b{color:#00f}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"x\"y"}b{color:#00f}
+```

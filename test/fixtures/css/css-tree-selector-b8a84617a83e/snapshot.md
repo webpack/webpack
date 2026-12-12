@@ -15,3 +15,9 @@ Stylesheet[0,25]
 ```
 error[25,25]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:where(.a,.b{){color:red}
+```

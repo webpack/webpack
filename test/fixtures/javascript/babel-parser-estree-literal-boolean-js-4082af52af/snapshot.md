@@ -30,3 +30,11 @@ var b = false;
 ```
 var a=true;var b=false;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = true;
+var b = false;
+
+```

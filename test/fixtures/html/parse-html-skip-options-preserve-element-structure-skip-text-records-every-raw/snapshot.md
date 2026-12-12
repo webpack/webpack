@@ -33,3 +33,9 @@ warning[0,7]:expected-doctype-but-got-start-tag
 ```
 <title>ti</title><style>.s{}</style></head><body>prose<script>sc</script><textarea>ta</textarea></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<title>ti</title><style>.s{}</style></head><body>prose<script>sc</script><textarea>ta</textarea>
+```

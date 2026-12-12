@@ -34,3 +34,9 @@ Document[0,195]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" xmlns:data="urn:optional"><metadata><data:record/></metadata><e:view/><g e:label="data:Thing"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape" xmlns:data="urn:optional"><metadata><data:record/></metadata><e:view/><g e:label="data:Thing"/></svg>
+```

@@ -33,3 +33,9 @@ a{float:left}
 ```
 a{float:left}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{float:left}
+```

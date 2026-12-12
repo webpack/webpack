@@ -36,3 +36,12 @@ import b from "./b";
 ```
 const num=1;export{a}from"./a";import b from"./b";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const num = 1
+
+export { a } from './a';
+import b from './b';
+```

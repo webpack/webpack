@@ -120,17 +120,17 @@ Program[0,423] sourceType="module"
 
 ```
 function run(test, inner, item) {
-if (!test) {
-while (item.first--) console.log("first");
-while (item.second--) console.log("second");
-} else {
-if (inner) while (item.third--) console.log("third");
+  if (!test) {
+    while (item.first--) console.log("first");
+    while (item.second--) console.log("second");
+  } else {
+    if (inner) while (item.third--) console.log("third");
+  }
 }
-}
-run(true, false, {first: 1, second: 1, third: 1});
-run(true, true, {first: 1, second: 1, third: 1});
-run(false, false, {first: 1, second: 1, third: 1});
-run(false, true, {first: 1, second: 1, third: 1});
+run(true, false, { first: 1, second: 1, third: 1 });
+run(true, true, { first: 1, second: 1, third: 1 });
+run(false, false, { first: 1, second: 1, third: 1 });
+run(false, true, { first: 1, second: 1, third: 1 });
 ```
 
 ## prints {"mode":"minify"}: code
@@ -149,4 +149,22 @@ function run(test,inner,item){if(!test){for(;item.first--;)console.log("first");
 
 ```
 function run(e,t,i){if(!e){for(;i.first--;)console.log("first");for(;i.second--;)console.log("second")}else if(t)for(;i.third--;)console.log("third")}run(!0,!1,{first:1,second:1,third:1}),run(!0,!0,{first:1,second:1,third:1}),run(!1,!1,{first:1,second:1,third:1}),run(!1,!0,{first:1,second:1,third:1});
+```
+
+## prints {"mode":"copy"}: code
+
+```
+function run(test, inner, item) {
+	if (!test) {
+		while (item.first--) console.log("first");
+		while (item.second--) console.log("second");
+	} else {
+		if (inner) while (item.third--) console.log("third");
+	}
+}
+run(true, false, { first: 1, second: 1, third: 1 });
+run(true, true, { first: 1, second: 1, third: 1 });
+run(false, false, { first: 1, second: 1, third: 1 });
+run(false, true, { first: 1, second: 1, third: 1 });
+
 ```

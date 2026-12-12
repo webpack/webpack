@@ -28,3 +28,9 @@ a {
 ```
 a{display:-moz-inline-stack}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: -moz-inline-stack; }
+```

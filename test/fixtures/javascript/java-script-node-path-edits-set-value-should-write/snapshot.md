@@ -26,3 +26,9 @@ x;
 ```
 x;"dev";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x;"dev";
+```

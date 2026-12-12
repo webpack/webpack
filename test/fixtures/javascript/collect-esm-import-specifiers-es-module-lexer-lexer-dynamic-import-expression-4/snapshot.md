@@ -26,3 +26,9 @@ import("foo" + "bar");
 ```
 import("foo"+"bar");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import("foo" + /* comment */ "bar")
+```

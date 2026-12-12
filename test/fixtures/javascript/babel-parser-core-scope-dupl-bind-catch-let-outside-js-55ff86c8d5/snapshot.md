@@ -30,3 +30,13 @@ let foo;
 ```
 try{}catch(foo){}let foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+} catch (foo) {
+}
+let foo;
+
+```

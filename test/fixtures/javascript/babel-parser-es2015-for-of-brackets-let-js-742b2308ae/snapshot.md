@@ -30,3 +30,10 @@ for (let { a } of /b/) {}
 ```
 for(let{a}of/b/){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let {a} of /b/) {}
+
+```

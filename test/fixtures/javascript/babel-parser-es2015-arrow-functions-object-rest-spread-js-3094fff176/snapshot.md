@@ -32,3 +32,12 @@ var foo = ({ title, ...other }) => {};
 ```
 var foo=({title,...other})=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo = ( { title, ...other } ) => {
+  
+};
+
+```

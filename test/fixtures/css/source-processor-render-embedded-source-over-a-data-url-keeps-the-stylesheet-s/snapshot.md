@@ -52,3 +52,18 @@ Stylesheet[0,121]
 ```
 .a{color:red}.b{background:url("data:image/svg+xml,<svg>    <rect/>    </svg>")}.c{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a {
+	color : red ;
+}
+.b {
+	background : url("data:image/svg+xml,<svg>    <rect/>    </svg>") ;
+}
+.c {
+	color : blue ;
+}
+
+```

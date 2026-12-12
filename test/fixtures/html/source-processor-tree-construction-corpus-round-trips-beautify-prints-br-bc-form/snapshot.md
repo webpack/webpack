@@ -57,3 +57,9 @@ Document[0,34]
 ```
 warning[19,26]:end-tag-too-early-ignored warning[27,33]:unexpected-end-tag
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<br>BC<form>D<div>E</form>F</div>G
+```

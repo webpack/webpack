@@ -30,3 +30,9 @@ a:hoverblock {
 ```
 a:hoverblock{display:block}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hoverblock { display: BLOCK; }
+```

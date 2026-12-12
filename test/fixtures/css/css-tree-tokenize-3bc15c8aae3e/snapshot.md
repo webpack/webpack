@@ -15,3 +15,9 @@ Stylesheet[0,1]
 ```
 error[1,1]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+-
+```

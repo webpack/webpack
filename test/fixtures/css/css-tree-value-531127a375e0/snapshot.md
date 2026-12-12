@@ -28,3 +28,9 @@ a {
 ```
 a{p:element(#foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:element(#foo)}
+```

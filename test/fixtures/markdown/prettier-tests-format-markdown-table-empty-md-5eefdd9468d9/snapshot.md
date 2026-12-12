@@ -44,3 +44,13 @@ Y   |
 | X |  |
 | Y |  |
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Foo | Bar
+--- | ---
+X   |
+Y   |
+
+```

@@ -28,3 +28,9 @@ class C {
 ```
 class C{[fname]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { [fname] }
+```

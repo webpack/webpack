@@ -38,3 +38,9 @@ Stylesheet[0,35]
 ```
 .a{content:"a";content:attr(title)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{content:"a";content:attr(title)}
+```

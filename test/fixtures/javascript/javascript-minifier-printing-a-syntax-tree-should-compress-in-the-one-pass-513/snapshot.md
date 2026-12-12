@@ -45,3 +45,9 @@ for(;;){if(x)break;y()}class S{static{}}
 ```
 for(;;){/*c*/if(x)break;y()}class S{/*k*/static{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;){/*c*/if(x)break;y()}class S{/*k*/static{}}
+```

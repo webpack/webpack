@@ -25,3 +25,9 @@ x = /re/g;
 ```
 x=/re/g;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = /re/g
+```

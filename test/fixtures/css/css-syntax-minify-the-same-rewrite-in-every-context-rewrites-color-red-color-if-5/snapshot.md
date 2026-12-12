@@ -52,3 +52,9 @@ Stylesheet[0,63]
 ```
 @layer base{.a{color:red;color:if(style(--x:1):red;else:blue)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{color:red;color:if(style(--x:1):red;else:blue)}}
+```

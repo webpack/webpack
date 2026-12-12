@@ -31,3 +31,9 @@ a {
 ```
 a{@scope(&){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @scope (&) {} }
+```

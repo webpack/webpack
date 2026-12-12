@@ -33,3 +33,9 @@ if (a) {
 ```
 if(a){b}else{c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) { b } else { c }
+```

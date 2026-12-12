@@ -39,3 +39,9 @@ Stylesheet[8,28]
 ```
 throws: css syntax: path.replaceWith() cannot edit from a Comment's visitor, which fires as the source is read
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! x */a{color:red}b{top:0}
+```

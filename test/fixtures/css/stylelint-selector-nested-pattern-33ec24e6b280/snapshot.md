@@ -32,3 +32,9 @@ Stylesheet[0,31]
   .bar:hover, &:focus {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { .bar:hover, &:focus {} }
+```

@@ -40,3 +40,10 @@ Stylesheet[0,108]
 ```
 @media print{a{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>")}b{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{a{background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'/>")}b{color:red}}
+
+```

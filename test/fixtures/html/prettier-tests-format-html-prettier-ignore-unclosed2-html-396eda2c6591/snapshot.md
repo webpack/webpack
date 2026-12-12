@@ -41,3 +41,13 @@ warning[25,28]:expected-doctype-but-got-start-tag warning[50,50]:expected-closin
 <div>
 </div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- prettier-ignore -->
+<p>
+# Hello world!
+<div>
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{color:my-global-value}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: my-global-value; }
+```

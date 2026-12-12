@@ -46,3 +46,9 @@ var a=5;function reset(){a=6}export{a};
 ```
 var a=5;export{a};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 5; function reset() { a = 6 } export { a };
+```

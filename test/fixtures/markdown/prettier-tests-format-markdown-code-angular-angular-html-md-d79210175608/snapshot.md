@@ -23,3 +23,17 @@ Root[0,219]
     }
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```angular-html
+@if (orderForm.couponCode().disabled()) {
+      <div class="info">
+        @for (reason of orderForm.couponCode().disabledReasons(); track reason) {
+<p>{{ reason.message }}</p>
+        }</div>
+    }
+```
+
+````

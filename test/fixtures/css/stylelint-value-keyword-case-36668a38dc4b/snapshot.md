@@ -28,3 +28,9 @@ a {
 ```
 a{counter-reset:cOuNtEr-NaMe}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { counter-reset: cOuNtEr-NaMe; }
+```

@@ -115,3 +115,24 @@ var hits=0,proto=Function.prototype;Object.defineProperty(proto,"prototype",{con
 ```
 var hits=0,proto=Function.prototype;Object.defineProperty(proto,"prototype",{configurable:!0,get:function(){hits++}}),async function(){}.prototype,(()=>{}).prototype,delete proto.prototype,console.log(hits);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var hits = 0;
+var proto = Function.prototype;
+Object.defineProperty(proto, "prototype", {
+	configurable: true,
+	get: function () {
+		hits++;
+	}
+});
+(function () {}).prototype;
+(function* () {}).prototype;
+(class {}).prototype;
+(async function () {}).prototype;
+(() => {}).prototype;
+delete proto.prototype;
+console.log(hits);
+
+```

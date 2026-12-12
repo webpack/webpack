@@ -22,3 +22,9 @@ Document[0,31]
 ```
 <a/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a><!DOCTYPE a [<!ENTITY e "x">
+```

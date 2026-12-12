@@ -113,3 +113,9 @@ var conf={o:1,u:2};conf.o+=1,conf.u+=conf.o,console.log(conf.o,conf.u);
 ```
 var conf={zQuoted:1,zPlain:2};conf.zQuoted+=1,conf.zPlain+=conf.zQuoted,console.log(conf.zQuoted,conf.zPlain);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var conf = { "zQuoted": 1, zPlain: 2 }; conf["zQuoted"] += 1; conf.zPlain += conf["zQuoted"]; console.log(conf["zQuoted"], conf.zPlain);
+```

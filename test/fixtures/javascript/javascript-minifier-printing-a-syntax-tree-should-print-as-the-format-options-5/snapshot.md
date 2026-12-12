@@ -34,3 +34,9 @@ a();f();
 ```
 a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* plain */ a(); /*#__PURE__*/ f()
+```

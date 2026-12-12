@@ -36,3 +36,9 @@ a{b:"x""y"}
 String[4,7] value="x"
 String[8,11] value="y"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:'x' 'y'}
+```

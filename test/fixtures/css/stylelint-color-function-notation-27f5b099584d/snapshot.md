@@ -45,3 +45,14 @@ a {
 ```
 a{color:HSL(calc(var(--hue) + 30) 28% 50% / .2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	color: HSL(
+		calc(var(--hue) + 30)
+		28% 50% / 0.2
+	);
+}
+```

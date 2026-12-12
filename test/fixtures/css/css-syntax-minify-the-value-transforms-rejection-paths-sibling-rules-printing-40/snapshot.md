@@ -61,3 +61,9 @@ a:focus-visible,b:focus-visible{top:0}
 ```
 a:focus-visible,b:focus-visible{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:focus-visible{top:0}b:focus-visible{top:0}
+```

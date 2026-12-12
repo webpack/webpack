@@ -46,3 +46,25 @@ for (;;) foo;
 ```
 for(;;)foo;[];for(;;)foo;foo;for(;;)foo();[];for(;;)foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (;;) foo
+
+// 11
+;[]
+
+for (;;) foo
+
+// 21
+;foo
+
+// prettier-ignore
+for (   ;   ;)   foo (   )
+
+;[]
+
+for (;;) foo /* comment */ ;
+
+```

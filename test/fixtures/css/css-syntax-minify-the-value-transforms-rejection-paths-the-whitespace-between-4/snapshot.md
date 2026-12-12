@@ -31,3 +31,9 @@ a {
 ```
 a{filter:brightness(0)invert()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:brightness(0) invert(1)}
+```

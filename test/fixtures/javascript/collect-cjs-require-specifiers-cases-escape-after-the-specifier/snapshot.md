@@ -30,3 +30,9 @@ const s = "b\tc";
 ```
 require("./a");const s="b\tc";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+require("./a"); const s = "b\tc";
+```

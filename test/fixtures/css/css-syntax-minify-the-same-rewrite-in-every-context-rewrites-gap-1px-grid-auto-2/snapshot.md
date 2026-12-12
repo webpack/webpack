@@ -48,3 +48,9 @@ Stylesheet[0,49]
 ```
 @media (width>=600px){.a{gap:1px;grid:auto/auto}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>=600px){.a{gap:1px;grid:auto/auto}}
+```

@@ -38,3 +38,9 @@ Stylesheet[0,25]
 ```
 @supports(width:16p{x){a}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (width:16p{x){a
+```

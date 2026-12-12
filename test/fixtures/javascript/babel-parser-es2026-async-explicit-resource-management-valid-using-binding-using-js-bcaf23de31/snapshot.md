@@ -37,3 +37,13 @@ async function f() {
 ```
 async function f(){await using using=of;for(await using using of of);}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using using = of;
+  for (await using using of of);
+}
+
+```

@@ -31,3 +31,9 @@ function x({ a, b }) {}
 ```
 function x({a,b}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function x({ a, b }){}
+```

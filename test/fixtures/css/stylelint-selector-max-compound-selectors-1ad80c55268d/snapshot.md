@@ -36,3 +36,9 @@ a ~ h + d {
 ```
 a~h+d{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ~ h + d { top: 0; }
+```

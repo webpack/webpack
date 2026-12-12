@@ -33,3 +33,13 @@ Document[0,137]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 6c0 4 2 6 6 6s6 3 6 6"/><path d="M0 6c0 4 2 6 6 6s6 3 6 6"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 6c0 4 2 6 6 6s6 3 6 6"/>
+    <path d="M0 6C0 10 2 12 6 12S12 15 12 18"/>
+</svg>
+
+```

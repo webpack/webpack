@@ -31,3 +31,9 @@ a {
 ```
 a{transition-property:margin-inline-start,inline-size}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-property: margin-inline-start, inline-size; }
+```

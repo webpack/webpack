@@ -32,3 +32,9 @@ a {
 ```
 a{--foo:{a: b}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: {a: b}; }
+```

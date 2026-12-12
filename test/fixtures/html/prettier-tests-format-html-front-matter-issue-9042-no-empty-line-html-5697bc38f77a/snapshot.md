@@ -43,3 +43,14 @@ layout: foo
 Test <a href=https://prettier.io>abc</a>.
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+layout: foo
+---
+Test <a
+href="https://prettier.io">abc</a>.
+
+```

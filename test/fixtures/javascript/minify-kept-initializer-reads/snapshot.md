@@ -61,3 +61,17 @@ function hoisted(){var t=(h(),4);return t+1;function h(){console.log("in",t)}}ho
 ```
 function hoisted(){var t=(h(),4);return t+1;function h(){console.log("in",t)}}hoisted();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function hoisted() {
+	var t = (h(), 4);
+	return t + 1;
+	function h() {
+		console.log("in", t);
+	}
+}
+hoisted();
+
+```

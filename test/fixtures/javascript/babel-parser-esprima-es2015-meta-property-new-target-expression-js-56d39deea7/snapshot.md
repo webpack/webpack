@@ -33,3 +33,10 @@ var f =
 ```
 var f=function(){new.target};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var f = function() { new.target; }
+
+```

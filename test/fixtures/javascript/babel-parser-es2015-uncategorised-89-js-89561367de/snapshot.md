@@ -36,3 +36,12 @@ export { encrypt, decrypt as dec };
 ```
 function encrypt(){}class decrypt{}export{encrypt,decrypt as dec};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function encrypt() {}
+class decrypt {}
+export { encrypt, decrypt as dec }
+
+```

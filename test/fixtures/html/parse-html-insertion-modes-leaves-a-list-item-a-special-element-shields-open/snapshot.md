@@ -35,3 +35,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[19,19]:expected-closing-
 ```
 <li>a<section><li>b</section>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<li>a<section><li>b
+```

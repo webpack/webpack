@@ -27,3 +27,9 @@ Stylesheet[0,19]
 ```
 #f\~o\~o{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#f\~o\~o{color:red}
+```

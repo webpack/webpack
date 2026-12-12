@@ -36,3 +36,9 @@ Stylesheet[0,26]
 ```
 [ns| href=]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[ ns | href = ]{color:red}
+```

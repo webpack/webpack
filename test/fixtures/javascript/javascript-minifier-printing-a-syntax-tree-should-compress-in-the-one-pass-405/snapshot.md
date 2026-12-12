@@ -53,3 +53,9 @@ function f(x){switch(x){case 1:{var y=g();h(y)}}}
 ```
 function f(c){if(c===1)h(g())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){switch(x){case 1:{var y=g();h(y)}}}
+```

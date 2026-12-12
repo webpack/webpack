@@ -39,3 +39,10 @@ const { foo, bar: bazAndSomething, quxIsLong } =
 ```
 const{foo,bar:bazAndSomething,quxIsLong}=someBigFunctionName("foo")("bar");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const { foo, bar: bazAndSomething, quxIsLong } = someBigFunctionName("foo")("bar");
+
+```

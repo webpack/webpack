@@ -25,3 +25,10 @@ for (using of y) {}
 ```
 for(using of y){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (using
+of y) {}
+```

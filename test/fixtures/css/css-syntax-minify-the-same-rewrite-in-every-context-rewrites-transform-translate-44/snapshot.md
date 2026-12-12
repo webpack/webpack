@@ -49,3 +49,9 @@ Stylesheet[0,63]
 ```
 @media (width>=600px){.a{transform:translateZ(calc(0% + 1px))}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>=600px){.a{transform:translateZ(calc(0% + 1px))}}
+```

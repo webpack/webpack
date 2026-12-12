@@ -52,3 +52,9 @@ function f(){a();(void 0).x();return b}
 ```
 function f(){a();(void 0).x();return b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){a();(function(){})().x();return b}
+```

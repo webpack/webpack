@@ -17,3 +17,10 @@ Program[0,21] sourceType="module"
 ```
 9223372036854775807n;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+9223372036854775807n
+
+```

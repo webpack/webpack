@@ -26,3 +26,10 @@ export { type as as } from "./mod.js";
 ```
 export{type as as}from"./mod.js";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { type as as } from "./mod.js";
+
+```

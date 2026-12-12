@@ -9,3 +9,9 @@ cdo[0,4] end=4
 ```
 Stylesheet[0,4]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--
+```

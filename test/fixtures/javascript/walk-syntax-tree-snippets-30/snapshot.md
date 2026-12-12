@@ -37,3 +37,9 @@ export { k } from "./k"with{ type: "x" };
 ```
 import j from"./j.json"with{type:"json"};export{k}from"./k"with{type:"x"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import j from "./j.json" with { type: "json" }; export { k } from "./k" with { type: "x" };
+```

@@ -28,3 +28,9 @@ const { a } = {};
 ```
 const{a}={};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const {a} = {};
+```

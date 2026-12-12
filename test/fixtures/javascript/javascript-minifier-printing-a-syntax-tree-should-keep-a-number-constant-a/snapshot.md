@@ -99,3 +99,9 @@ g(Number.NaN);
 ```
 [Number.POSITIVE_INFINITY]=[7],({v:Number.NEGATIVE_INFINITY}={v:1}),[...Number.POSITIVE_INFINITY]=[7];for([Number.POSITIVE_INFINITY]of[[7]]);Number.NaN++;let v;({[1/0]:v=-1/0}={}),g(NaN);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[Number.POSITIVE_INFINITY]=[7];({v:Number.NEGATIVE_INFINITY}={v:1});[...Number.POSITIVE_INFINITY]=[7];for([Number.POSITIVE_INFINITY] of [[7]]);Number.NaN++;let v;({[Number.POSITIVE_INFINITY]:v=Number.NEGATIVE_INFINITY}={});g(Number.NaN)
+```

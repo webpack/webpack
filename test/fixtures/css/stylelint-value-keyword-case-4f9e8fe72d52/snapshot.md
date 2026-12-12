@@ -28,3 +28,9 @@ a {
 ```
 a{text-rendering:geometricprecision}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-rendering: GEOMETRICPRECISION; }
+```

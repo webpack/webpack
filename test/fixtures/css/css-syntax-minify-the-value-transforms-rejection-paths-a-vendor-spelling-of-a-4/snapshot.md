@@ -31,3 +31,9 @@ a {
 ```
 a{-webkit-transition:background-color.25s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-transition:background-color .25s ease}
+```

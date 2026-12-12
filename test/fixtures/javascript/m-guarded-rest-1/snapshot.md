@@ -73,3 +73,21 @@ function a(){if(c)return;if(void g()){h()}}function b(){if(c)return;if(void func
 ```
 function a(){if(!c)g()}function b(){if(!c)(function(){c}())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() {
+	if (c) return;
+	if (void g()) {
+		h();
+	}
+}
+function b() {
+	if (c) return;
+	if (void function () { c; }()) {
+		h();
+	}
+}
+
+```

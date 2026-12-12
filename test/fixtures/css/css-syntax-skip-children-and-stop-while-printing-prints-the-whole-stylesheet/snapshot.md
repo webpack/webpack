@@ -66,3 +66,12 @@ a{b:1}.c0>d0:hover{color:red;margin:1px}.c1>d1:hover{color:red;margin:2px}.c2>d2
 …
 d535:hover{color:red;margin:536px}.c536>d536:hover{color:red;margin:537px}.c537>d537:hover{color:red;margin:538px}.c538>d538:hover{color:red;margin:539px}.c539>d539:hover{color:red;margin:540px}c{d:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 23444, sha256 209518b0fe0fb4d2
+a{b:1}.c0>d0:hover{color:#ff0000;margin:1px}.c1>d1:hover{color:#ff0000;margin:2px}.c2>d2:hover{color:#ff0000;margin:3px}.c3>d3:hover{color:#ff0000;margin:4px}.c4>d4:hover{color:#ff0000;margin:5px}.c5>
+…
+0000;margin:536px}.c536>d536:hover{color:#ff0000;margin:537px}.c537>d537:hover{color:#ff0000;margin:538px}.c538>d538:hover{color:#ff0000;margin:539px}.c539>d539:hover{color:#ff0000;margin:540px}c{d:2}
+```

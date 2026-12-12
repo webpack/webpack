@@ -59,3 +59,9 @@ function f(a){return[!a?b:c,!(a||b)?c:d,!--a?b:c,!!a?b:c]}
 ```
 function f(a){return[a?c:b,a||b?d:c,--a?c:b,a?b:c]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){return[!a?b:c,!(a||b)?c:d,! --a?b:c,!!a?b:c]}
+```

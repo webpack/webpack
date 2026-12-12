@@ -123,3 +123,29 @@ console.log("undefined"),console.log("undefined","undefined",typeof void functio
 ```
 function kind(value){return typeof value}console.log(kind(void 0));function unsetKind(){return"undefined"}function calledKind(){return"undefined"}function effect(){console.log("effect")}function voidedKind(){return typeof void effect()}console.log(unsetKind(),calledKind(),voidedKind());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function kind(value) {
+	return typeof value;
+}
+console.log(kind(void 0));
+function unsetKind() {
+	var unset = void 0;
+	return typeof unset;
+}
+function calledKind() {
+	var called = (function () {})();
+	return typeof called;
+}
+function effect() {
+	console.log("effect");
+}
+function voidedKind() {
+	var voided = void effect();
+	return typeof voided;
+}
+console.log(unsetKind(), calledKind(), voidedKind());
+
+```

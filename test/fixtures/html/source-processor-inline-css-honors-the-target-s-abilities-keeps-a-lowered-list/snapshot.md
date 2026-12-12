@@ -39,3 +39,9 @@ warning[0,38]:expected-doctype-but-got-start-tag
 ```
 <p style="background:#00c3ff;background:hwb(194 0% 0%)">x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="background: hwb(194 0% 0%)">x
+```

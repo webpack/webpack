@@ -36,3 +36,9 @@ a {
 ```
 a{font:italic small-caps 700 12px fangsong}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: italic small-caps bold 12px fangsong; }
+```

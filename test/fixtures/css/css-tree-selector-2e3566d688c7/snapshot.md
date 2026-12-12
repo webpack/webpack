@@ -29,3 +29,9 @@ ns|E {
 ```
 ns|E{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ns|E{color:red}
+```

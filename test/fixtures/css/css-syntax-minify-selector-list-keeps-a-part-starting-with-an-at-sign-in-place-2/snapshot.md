@@ -33,3 +33,9 @@ z,@import "x";a {
 ```
 z,@import "x";a{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+z,@import "x";a{b:c}
+```

@@ -50,3 +50,9 @@ a{-webkit-animation:x.6s linear;animation:x.6s linear;-webkit-animation-iteratio
 ```
 a{animation:x.6s linear infinite}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-animation:x .6s linear;animation:x .6s linear;-webkit-animation-iteration-count:infinite;animation-iteration-count:infinite}
+```

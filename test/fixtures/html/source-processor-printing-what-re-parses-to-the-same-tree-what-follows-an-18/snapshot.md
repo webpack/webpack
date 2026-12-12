@@ -28,3 +28,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[30,30]:expected-closing-
 ```
 <svg><plaintext>a</plaintext>b</svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><plaintext>a</plaintext>b
+```

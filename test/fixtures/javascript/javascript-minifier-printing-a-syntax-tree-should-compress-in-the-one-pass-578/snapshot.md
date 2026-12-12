@@ -90,3 +90,9 @@ function k(a){x=null===a||a===void 0?b:a;x=a!==undefined&&a!==null?a:b;x=void 0!
 ```
 function k(a){x=a??b,x=a??b,x=a?.b,x=a==null}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function k(a){x=null===a||a===void 0?b:a;x=a!==undefined&&a!==null?a:b;x=void 0!==a&&null!==a?a.b:void 0;x=null===a||undefined===a}
+```

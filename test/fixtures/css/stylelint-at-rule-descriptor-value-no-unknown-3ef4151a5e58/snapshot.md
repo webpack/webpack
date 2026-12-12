@@ -28,3 +28,9 @@ Stylesheet[0,39]
 ```
 @font-face{font-weight:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-weight: var(--foo); }
+```

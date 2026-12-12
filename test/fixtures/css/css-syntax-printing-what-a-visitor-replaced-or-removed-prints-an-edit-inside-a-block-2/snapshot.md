@@ -44,3 +44,14 @@ Stylesheet[0,60]
 ```
 @media (width>=1px) and [x]{a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width: 1px /* k */) and [x] {
+	a {
+		b: c;
+	}
+}
+
+```

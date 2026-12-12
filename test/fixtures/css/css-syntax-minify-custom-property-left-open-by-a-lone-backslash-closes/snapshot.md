@@ -36,3 +36,9 @@ a {
 ```
 a{--v:(x y�)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--v:(x y\
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{font-size:100%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: 100%; }
+```

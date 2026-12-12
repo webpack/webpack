@@ -28,3 +28,11 @@ const kochabCooieGameOnOboleUnweave =
 ```
 const kochabCooieGameOnOboleUnweave=rhubarbRhubarb(annularCooeedSplicesWalksWayWay);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const kochabCooieGameOnOboleUnweave = // ???
+      rhubarbRhubarb(annularCooeedSplicesWalksWayWay);
+
+```

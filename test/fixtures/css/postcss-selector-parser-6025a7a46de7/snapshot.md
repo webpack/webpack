@@ -34,3 +34,9 @@ Whitespace[12,14] value="\r\n"
 ```
 #one,#three,#two{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"#one,\r\n#two,\r\n#three{color:red}"
+```

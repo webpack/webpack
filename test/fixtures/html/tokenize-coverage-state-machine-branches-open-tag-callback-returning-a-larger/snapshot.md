@@ -45,3 +45,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[71,72]:missing-attribute
 ```
 <script>x</script><a foo>y</a><b foo=bar>z</b><c foo=bar>w</c><d foo>v</d><e></e>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script>x</script><a foo>y</a><b foo=bar>z</b><c foo="bar">w</c><d foo=>v</d><e/>
+```

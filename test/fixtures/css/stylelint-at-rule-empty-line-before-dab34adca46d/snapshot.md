@@ -27,3 +27,11 @@ Stylesheet[0,28]
 ```
 @keyframes foo{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@kEyFrAmEs foo {}
+
+@MeDia {}
+```

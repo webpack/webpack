@@ -29,3 +29,9 @@ function f() {
 ```
 function f(){return()=>arguments}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return () => arguments; }
+```

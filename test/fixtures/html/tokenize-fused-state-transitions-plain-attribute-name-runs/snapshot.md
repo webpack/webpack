@@ -27,3 +27,9 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[9,9]:expected-closing-ta
 ```
 <a bc de></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a bc de>
+```

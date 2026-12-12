@@ -105,3 +105,23 @@ var x=3,a=0;if(!1===x)console.log("false");if(!0===x)console.log("true");if(!a==
 ```
 var x=3,a=0;if(!1===x)console.log("false");if(!0===x)console.log("true");if(!a===x)console.log("not a");console.log(function(){if(!1===(x&0))return"returned"}());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 3;
+var a = 0;
+if (!(false === x));
+else console.log("false");
+if (!(true === x));
+else console.log("true");
+if (!(!a === x));
+else console.log("not a");
+console.log(
+	(function () {
+		if (!(false === (x & 0))) {
+		} else return "returned";
+	})()
+);
+
+```

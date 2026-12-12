@@ -51,3 +51,10 @@ try{true}catch(e){var foo;bar()}finally{baz()}
 ```
 var foo;baz();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try { true } catch (e) { var foo; bar() } finally { baz() }
+
+```

@@ -31,3 +31,9 @@ class A {
 ```
 class A{get;set}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { get; set; }
+```

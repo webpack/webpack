@@ -41,3 +41,13 @@ const pendingIndicatorz =
 ```
 const pendingIndicators=shield.alarmGeneratorConfiguration.getPendingVersionColumnValues;const pendingIndicatorz=shield.alarmGeneratorConfiguration.getPendingVersionColumnValues();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const pendingIndicators = shield.alarmGeneratorConfiguration.getPendingVersionColumnValues;
+
+const pendingIndicatorz =
+  shield.alarmGeneratorConfiguration.getPendingVersionColumnValues();
+
+```

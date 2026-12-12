@@ -85,14 +85,22 @@ Program[0,282] sourceType="module"
 
 ```
 var log = [];
-var value = {valueOf: function() {
-log.push("convert");
-return 5;
-}};
+var value =
+  {
+    valueOf: function() {
+      log.push("convert");
+      return 5;
+    }
+  };
 function step(name) {
-log.push(name);
+  log.push(name);
 }
-var results = [ (step("left"), 0) - +value, (step("times"), 2) * +value, +value - (step("right"), 1) ];
+var results =
+  [
+    (step("left"), 0) - +value,
+    (step("times"), 2) * +value,
+    +value - (step("right"), 1)
+  ];
 console.log(results.join(), log.join());
 ```
 
@@ -112,4 +120,26 @@ var log=[],value={valueOf:function(){return log.push("convert"),5}};function ste
 
 ```
 var log=[],value={valueOf:function(){return log.push(`convert`),5}};function step(name){log.push(name)}var results=[(step(`left`),0)-value,(step(`times`),2)*value,+value-(step(`right`),1)];console.log(results.join(),log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+var value = {
+	valueOf: function () {
+		log.push("convert");
+		return 5;
+	}
+};
+function step(name) {
+	log.push(name);
+}
+var results = [
+	(step("left"), 0) - +value,
+	(step("times"), 2) * +value,
+	+value - (step("right"), 1)
+];
+console.log(results.join(), log.join());
+
 ```

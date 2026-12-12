@@ -34,3 +34,9 @@ Stylesheet[0,41]
 ```
 @container(width>10em){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container (width > 10em) { color: red; }
+```

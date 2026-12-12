@@ -44,3 +44,9 @@ Stylesheet[0,45]
 ```
 @media print{a{width:3px}}/*! banner */a{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{a{width:3px}}/*! banner */a{b:c}
+```

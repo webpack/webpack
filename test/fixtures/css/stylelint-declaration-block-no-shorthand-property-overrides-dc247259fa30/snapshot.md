@@ -31,3 +31,9 @@ a {
 ```
 a{font-size-adjust:.545;font:Verdana}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size-adjust: 0.545; font: Verdana; }
+```

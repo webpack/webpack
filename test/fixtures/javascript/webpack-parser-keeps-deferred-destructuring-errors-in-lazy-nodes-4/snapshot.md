@@ -29,3 +29,9 @@ Program[0,25] sourceType="module"
 ```
 [...items].length=0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+([...items,].length = 0);
+```

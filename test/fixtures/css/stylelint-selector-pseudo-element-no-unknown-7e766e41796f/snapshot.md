@@ -21,3 +21,9 @@ Stylesheet[0,17]
 ```
 a::FOO-pseudo {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::FOO-pseudo { }
+```

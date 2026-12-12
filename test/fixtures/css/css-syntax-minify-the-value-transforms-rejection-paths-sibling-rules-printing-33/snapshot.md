@@ -45,3 +45,9 @@ a {
 ```
 a,b{top:0}i{q:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{top:0}i{q:1}b{top:0}i{q:1}
+```

@@ -79,3 +79,23 @@ Document[0,666]
 ```
 <svg viewBox="-5 -5 300 300" xmlns="http://www.w3.org/2000/svg"><style>path.lg{filter:url(#blurMe)}</style><filter id="blurMe" x=".1"><feGaussianBlur stdDeviation="5"/></filter><path d="M0 0h100v80H0z" fill="red" filter="url(#blurMe)"/><path d="M200 0h100v80h-100z" fill="red" filter="url(#blurMe)"/><path d="M0 100h100v80H0z" fill="red" style="filter:url(#blurMe)"/><path d="M200 100h100v80h-100z" fill="red" style="filter:url(#blurMe)"/><path d="M0 200h100v80H0z" fill="red" class="lg"/><path d="M200 200h100v80h-100z" fill="red" class="lg"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 300 300">
+    <style>
+        path.lg{filter:url(#blurMe);}
+    </style>
+    <filter id="blurMe" x=".1">
+        <feGaussianBlur stdDeviation="5"/>
+    </filter>
+    <path filter="url(#blurMe)" fill="red" d="M 0 0 H 100 V 80 H 0 z"/>
+    <path filter="url(#blurMe)" fill="red" d="M 200 0 H 300 V 80 H 200 z"/>
+    <path style="filter:url(#blurMe)" fill="red" d="M 0 100 h 100 v 80 H 0 z"/>
+    <path style="filter:url(#blurMe)" fill="red" d="M 200 100 H 300 v 80 H 200 z"/>
+    <path class="lg" fill="red" d="M 0 200 h 100 v 80 H 0 z"/>
+    <path class="lg" fill="red" d="M 200 200 H 300 v 80 H 200 z"/>
+</svg>
+
+```

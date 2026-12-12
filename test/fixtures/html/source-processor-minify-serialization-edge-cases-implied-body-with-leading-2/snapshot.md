@@ -25,3 +25,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[0,10]:unexpected-start-
 ```
 <body> foo</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<colgroup> foo
+```

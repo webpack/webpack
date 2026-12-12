@@ -33,3 +33,9 @@ a{text-combine-upright:all}
 ```
 a{-ms-text-combine-horizontal:all;text-combine-upright:all}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-combine-upright:all}
+```

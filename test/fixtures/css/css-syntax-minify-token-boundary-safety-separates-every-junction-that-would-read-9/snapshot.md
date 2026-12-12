@@ -29,3 +29,9 @@ a {
 ```
 a{b:x- >y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:x-/**/>y}
+```

@@ -45,3 +45,11 @@ function f() {
 ```
 function f(){return/re/;return;/re/;return{}/2;return;{}/re/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return /re/; return
+/re/; return {} / 2; return
+{} /re/ }
+```

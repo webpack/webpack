@@ -39,3 +39,9 @@ warning[31,42]:unexpected-inhead-noscript-tag warning[42,53]:unexpected-end-tag 
 ```
 <!doctype html><head><noscript><img src=x></noscript> <title>t</title></head><p>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><noscript><img src=x></noscript> <title>t</title></head><p>x
+```

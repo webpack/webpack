@@ -48,3 +48,9 @@ function c(){return 1}console.log(c());
 ```
 function c(){return 1}console.log(c());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function c(){return 1}console.log(c())
+```

@@ -30,3 +30,9 @@ import "./a";
 ```
 import.meta.url;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.meta.url; import "./a";
+```

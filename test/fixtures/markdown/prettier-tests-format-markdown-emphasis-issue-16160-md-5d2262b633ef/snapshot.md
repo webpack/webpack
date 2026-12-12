@@ -37,3 +37,12 @@ Root[0,68]
 - style\_name = _dplr_
 - style_name = _dplr_
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- style\_name = *dplr*
+- style\_name = _dplr_
+- style_name = _dplr_
+
+```

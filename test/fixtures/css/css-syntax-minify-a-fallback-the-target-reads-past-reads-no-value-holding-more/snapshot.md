@@ -40,3 +40,9 @@ a{filter:none;filter:blur(1px)invert()}
 ```
 a{filter:none;filter:blur(1px)invert()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:none;filter:blur(1px) invert(1)}
+```

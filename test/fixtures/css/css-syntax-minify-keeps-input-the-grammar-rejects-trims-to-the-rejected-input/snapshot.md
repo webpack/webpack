@@ -34,3 +34,9 @@ a {
 ```
 a{*zoom:1;color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{   *zoom:1   ;color:red}
+```

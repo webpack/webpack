@@ -27,3 +27,9 @@ a {
 ```
 a{x:url(#gradient)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:url(#gradient)}
+```

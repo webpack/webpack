@@ -42,3 +42,17 @@ one: 1; a {
 ```
 one: 1;a{two:2;b{three:3}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+one: 1;
+
+a {
+    two: 2;
+    b {
+        three: 3;
+    }
+}
+
+```

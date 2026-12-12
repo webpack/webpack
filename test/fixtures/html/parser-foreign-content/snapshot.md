@@ -66,3 +66,18 @@ warning[129,133]:unexpected-html-element-in-foreign-content warning[129,133]:une
 	<svg>unterminated
 </svg></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+<body>
+	<svg><![CDATA[a]b]]></svg>
+	<svg><![CDATA[c]]]></svg>
+	<svg><![CDATA[d]]e]]></svg>
+	<svg><circle/></p>after-p
+	<div><svg><g></span>after-end-tag</svg></div>
+	<svg><![CDATA[unterminated
+
+```

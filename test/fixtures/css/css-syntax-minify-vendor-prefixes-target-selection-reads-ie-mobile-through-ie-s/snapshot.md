@@ -36,3 +36,9 @@ a{-ms-user-select:none;user-select:none}
 ```
 a{-ms-user-select:none;user-select:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-ms-user-select:none;user-select:none}
+```

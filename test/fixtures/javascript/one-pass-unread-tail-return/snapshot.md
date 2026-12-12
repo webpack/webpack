@@ -400,3 +400,91 @@ var log=[],keep=function(callback){log.push(callback());return{value:1}};functio
 ```
 var n=[],u=function(u){n.push(u());return{value:1}};function r(){return n.push("run"),2}var e=1;u(function(){return e++});r();!function(){var n=1;u(function(){return n++}),r()}(),!function(){var r=1;u(function(){return r++}),n.push("inner")}(),function(){var n=1;u(function(){return n++}),r()}(),n.push("after");var t=function(){var n=1;return u(function(){return n++}),r()}();n.push(t),!function n(){var t=1;return u(function(){return t++}),n.length+r()}(),!function(){var n=1;return u(function(){return n++}),arguments.length+r()}(1),!async function(){var n=1;return u(function(){return n++}),r()}(),!function(){var n=1;return u(function(){return n++}),n?r():u(r)}(),console.log(n.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// A function called where nothing reads its call ends with what its value
+// runs, the `return` gone, where it stays a function.
+var log = [];
+var keep = function (callback) {
+	log.push(callback());
+	return { value: 1 };
+};
+function run() {
+	log.push("run");
+	return 2;
+}
+!(function () {
+	var count = 1;
+	keep(function () {
+		return count++;
+	});
+	return run();
+})();
+!(function () {
+	var count = 1;
+	keep(function () {
+		return count++;
+	});
+	return { value: run() }.value;
+})();
+!(function () {
+	var count = 1;
+	keep(function () {
+		return count++;
+	});
+	return (function () {
+		log.push("inner");
+	})();
+})();
+(function () {
+	var count = 1;
+	keep(function () {
+		return count++;
+	});
+	return run();
+})(),
+	log.push("after");
+// Kept: the call is read, the function reads its own name or `arguments`,
+// is async, or the `return` is not its last statement.
+var read = (function () {
+	var count = 1;
+	keep(function () {
+		return count++;
+	});
+	return run();
+})();
+log.push(read);
+!(function self() {
+	var count = 1;
+	keep(function () {
+		return count++;
+	});
+	return self.length + run();
+})();
+!(function () {
+	var count = 1;
+	keep(function () {
+		return count++;
+	});
+	return arguments.length + run();
+})(1);
+!(async function () {
+	var count = 1;
+	keep(function () {
+		return count++;
+	});
+	return run();
+})();
+!(function () {
+	var count = 1;
+	keep(function () {
+		return count++;
+	});
+	if (count) return run();
+	return keep(run);
+})();
+console.log(log.join());
+
+```

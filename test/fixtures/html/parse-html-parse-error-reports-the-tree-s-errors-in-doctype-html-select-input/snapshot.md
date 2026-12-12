@@ -33,3 +33,9 @@ warning[23,30]:unexpected-input-in-select
 ```
 <!doctype html><select></select><input>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><select><input>
+```

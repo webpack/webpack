@@ -33,3 +33,9 @@ class A {
 ```
 class A{static{new.target}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static { new.target } }
+```

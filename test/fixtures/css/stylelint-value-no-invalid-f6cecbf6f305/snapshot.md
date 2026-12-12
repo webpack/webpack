@@ -37,3 +37,9 @@ a {
 ```
 a{top:calc(random(10,50) + 1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(random(10, 50) + 1px); }
+```

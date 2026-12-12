@@ -39,3 +39,9 @@ function f(b,c){return[1n+1]}
 ```
 function f(b,c){return[1n+1]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[1n+1]}
+```

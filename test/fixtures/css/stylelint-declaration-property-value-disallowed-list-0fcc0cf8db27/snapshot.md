@@ -28,3 +28,9 @@ a {
 ```
 a{text-transform:uppercase}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-transform: uppercase; }
+```

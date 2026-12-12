@@ -43,3 +43,15 @@ Program[0,55] sourceType="module"
 ```
 (function(){g(h);function h(o){o()}})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	g(h);
+	function h(o) {
+		o();
+	}
+})();
+
+```

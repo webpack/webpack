@@ -42,3 +42,15 @@ class C {
 ```
 class C{static foo(){}static{this.bar=this.foo}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  static foo() {}
+  static {
+    this.bar = this.foo;
+  }
+}
+
+```

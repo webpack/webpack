@@ -36,3 +36,9 @@ a {
 ```
 a{width:calc(1em + (var(--w)*2))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:calc(1em + calc(var(--w)*2))}
+```

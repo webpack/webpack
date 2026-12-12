@@ -42,3 +42,9 @@ g(a*(1?b:c),(1?x:y).z);
 ```
 g(a*b,x.z);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+g(a * (1 ? b : c), (1 ? x : y).z)
+```

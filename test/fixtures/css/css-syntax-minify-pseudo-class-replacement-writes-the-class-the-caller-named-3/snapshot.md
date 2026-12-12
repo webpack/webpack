@@ -37,3 +37,9 @@ a:hover:focus-visible{color:red}
 ```
 a.hovered.focus-visible{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover:focus-visible{color:red}
+```

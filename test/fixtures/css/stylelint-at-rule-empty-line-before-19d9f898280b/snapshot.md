@@ -29,3 +29,9 @@ error[35,35]:eof-in-qualified-rule
 ```
 @keyframes{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes {}; @an-element-mixin();
+```

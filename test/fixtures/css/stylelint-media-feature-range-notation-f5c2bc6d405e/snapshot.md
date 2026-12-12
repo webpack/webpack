@@ -39,3 +39,11 @@ Stylesheet[0,66]
 ```
 @media (min-width: 1px) and (max-width: 2px) and (width: 3px) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width: 1px)
+	and (max-width: 2px)
+	and (width: 3px) {}
+```

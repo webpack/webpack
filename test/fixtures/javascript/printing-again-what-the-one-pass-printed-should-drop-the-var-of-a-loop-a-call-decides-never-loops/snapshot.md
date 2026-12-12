@@ -44,3 +44,14 @@ for (var i = 0; m();) x(i);
 ```
 function m(){g();return 0}for(var i=0;m();)x(i);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m() {
+	g();
+	return 0;
+}
+for (var i = 0; m(); ) x(i);
+
+```

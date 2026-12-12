@@ -24,3 +24,9 @@ Stylesheet[0,30]
 ```
 input:not([type='submit']) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input:not([type='submit']) { }
+```

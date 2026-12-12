@@ -35,3 +35,9 @@ Stylesheet[0,46]
 ```
 .a:where(.b) :-ms-input-placeholder{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:where(.b) :-ms-input-placeholder{color:red}
+```

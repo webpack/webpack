@@ -50,3 +50,21 @@ Preserve     all spaces and line breaks.
 
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<![CDATA[<app-alert>
+  Preserve     all spaces and line breaks.
+  {{ untouched }}
+</app-alert>]]>
+
+<![CDATA[
+
+
+     Preserve     all spaces and line breaks.
+
+
+]]>
+
+```

@@ -41,3 +41,10 @@ a {
 a{content:"x
 }b{color:#00f}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"x
+}b{color:#00f}
+```

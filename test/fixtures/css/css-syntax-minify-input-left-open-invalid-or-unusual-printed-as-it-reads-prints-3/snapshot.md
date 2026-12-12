@@ -35,3 +35,9 @@ Stylesheet[0,24]
 ```
 .p{@-webk-keyframes k{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{@-webk-keyframes k{}}
+```

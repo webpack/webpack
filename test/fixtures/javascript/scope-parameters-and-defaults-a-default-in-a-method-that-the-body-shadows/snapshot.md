@@ -38,3 +38,9 @@ class C {
 ```
 class C{m(a=x){let x}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { m(a = x) { let x; } }
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{clip-path:rect()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:rect()}
+```

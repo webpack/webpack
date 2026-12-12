@@ -28,3 +28,9 @@ x = { set: 43 };
 ```
 x={set:43};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { set: 43 }
+```

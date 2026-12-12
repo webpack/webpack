@@ -28,3 +28,9 @@ a {
 ```
 a{font:foo-font}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: foo-font }
+```

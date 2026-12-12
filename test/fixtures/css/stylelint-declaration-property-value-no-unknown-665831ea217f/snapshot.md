@@ -32,3 +32,9 @@ a {
 ```
 a{--bar:auto;padding:var(--bar)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --bar: auto; padding: var(--bar); }
+```

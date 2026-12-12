@@ -28,3 +28,9 @@ a {
 ```
 a{p:-webkit-func(n)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:-webkit-func(n)}
+```

@@ -42,3 +42,9 @@ Stylesheet[0,39]
 ```
 @container(width>=480px){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container (width>=480px){a{color:red}}
+```

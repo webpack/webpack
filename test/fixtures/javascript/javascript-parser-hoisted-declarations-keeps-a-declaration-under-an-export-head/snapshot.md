@@ -36,3 +36,9 @@ var plain = 1;
 ```
 export var exported=1;export function exportedFunction(){}var plain=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export var exported = 1; export function exportedFunction() {} var plain = 1;
+```

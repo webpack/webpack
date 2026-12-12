@@ -31,3 +31,10 @@ for (a(b in c)[0] in d) ;
 ```
 for(a(b in c)[0]in d);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (a(b in c)[0] in d);
+
+```

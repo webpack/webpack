@@ -48,3 +48,9 @@ a{&:hover{top:0}&.mix{top:0}}
 ```
 a.mix,a:hover{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{&:hover{top:0}&.mix{top:0}}
+```

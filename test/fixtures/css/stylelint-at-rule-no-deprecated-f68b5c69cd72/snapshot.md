@@ -29,3 +29,9 @@ a {
 ```
 a{@apply --foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @apply --foo; }
+```

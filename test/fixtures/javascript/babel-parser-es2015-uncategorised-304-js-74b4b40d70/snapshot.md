@@ -30,3 +30,9 @@ var { propName: localVar = defaultValue } = obj;
 ```
 var{propName:localVar=defaultValue}=obj;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var {propName: localVar = defaultValue} = obj
+```

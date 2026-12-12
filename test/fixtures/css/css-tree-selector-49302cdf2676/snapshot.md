@@ -28,3 +28,9 @@ Stylesheet[0,24]
 ```
 :first-letter{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:first-letter{color:red}
+```

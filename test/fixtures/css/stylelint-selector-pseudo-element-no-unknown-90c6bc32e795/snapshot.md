@@ -21,3 +21,9 @@ Stylesheet[0,13]
 ```
 a::Before {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::Before { }
+```

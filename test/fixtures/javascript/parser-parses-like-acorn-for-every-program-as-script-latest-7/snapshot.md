@@ -29,3 +29,9 @@ while (x) do {
 ```
 while(x)do{y}while(z);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (x) do y; while (z)
+```

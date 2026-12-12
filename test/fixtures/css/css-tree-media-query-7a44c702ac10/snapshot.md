@@ -27,3 +27,9 @@ Stylesheet[0,20]
 ```
 @media (1 < 2 < 3) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (1 < 2 < 3){}
+```

@@ -33,3 +33,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[8,16]:unexpected-end-tag
 ```
 text[0,8] close[8,16|10,15] text[16,21] end=21
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<b>x</b></style>after
+```

@@ -36,3 +36,9 @@ a{--x:paint(w,#ffffff)}
 ```
 a{--x:paint(w,#ffffff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:paint(w,#ffffff)}
+```

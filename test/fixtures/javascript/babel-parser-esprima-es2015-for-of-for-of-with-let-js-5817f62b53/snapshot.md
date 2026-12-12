@@ -27,3 +27,10 @@ for (let z of list) ;
 ```
 for(let z of list);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let z of list);
+
+```

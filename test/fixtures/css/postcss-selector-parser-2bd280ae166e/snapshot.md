@@ -31,3 +31,9 @@ Stylesheet[0,23]
 ```
 :global.foo]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:global.foo]{color:red}
+```

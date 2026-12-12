@@ -102,3 +102,9 @@ function f(){var x;x=s();g(x);let g=()=>{}}function h(){var x;x=s();new C(x);cla
 ```
 function f(){s(),x();let x=()=>{}}function h(){s(),new x;class x{}}function i(){x(s());var x=()=>{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var x; x = s(); g(x); let g = () => {}; } function h(){ var x; x = s(); new C(x); class C {} } function i(){ var x; x = s(); k(x); var k = () => {} }
+```

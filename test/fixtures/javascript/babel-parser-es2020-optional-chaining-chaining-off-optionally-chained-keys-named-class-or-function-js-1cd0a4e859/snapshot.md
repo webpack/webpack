@@ -54,3 +54,13 @@ foo?.function?.bar;
 ```
 foo?.class.bar;foo?.function.bar;foo?.bar?.class.bar;foo?.function?.bar;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo?.class.bar
+foo?.function.bar
+foo?.bar?.class.bar
+foo?.function?.bar
+
+```

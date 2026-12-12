@@ -27,3 +27,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[10,11]:invalid-first-cha
 ```
 <p>a</p><?1x>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a</p><?1x
+```

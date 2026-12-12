@@ -41,3 +41,14 @@ f(m() ? a : b);
 ```
 function m(){g();return 1}f(m()?a:b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m() {
+	g();
+	return 1;
+}
+f(m() ? a : b);
+
+```

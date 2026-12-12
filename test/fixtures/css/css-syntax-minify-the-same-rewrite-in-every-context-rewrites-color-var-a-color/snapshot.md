@@ -39,3 +39,9 @@ Stylesheet[0,33]
 ```
 .a{color:var(--b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:var(--a);color:var(--b)}
+```

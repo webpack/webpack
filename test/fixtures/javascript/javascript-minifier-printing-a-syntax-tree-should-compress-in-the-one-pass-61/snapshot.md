@@ -35,3 +35,9 @@ Program[0,18] sourceType="module"
 ```
 {using a=b()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ using a = b(); }
+```

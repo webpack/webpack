@@ -36,3 +36,9 @@ a {
 ```
 a{color:color-mix(in hsl,red 150%,#00f)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hsl,red 150%,#00f)}
+```

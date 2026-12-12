@@ -32,3 +32,9 @@ a {
 ```
 a{color:three(3.333px)three-percentage(3.333%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: ThReE(3.333px) three-percentage(3.333%); }
+```

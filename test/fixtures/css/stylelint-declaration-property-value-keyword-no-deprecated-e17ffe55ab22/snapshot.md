@@ -34,3 +34,9 @@ a {
 ```
 a{border-color:green#ff0 windowframe blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-color: green yellow WindowFrame blue; }
+```

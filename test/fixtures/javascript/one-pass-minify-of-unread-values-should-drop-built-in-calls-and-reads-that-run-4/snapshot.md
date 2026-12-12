@@ -41,3 +41,9 @@ Object.create({});
 ```
 Object.getOwnPropertyDescriptor({},"x"),Object.getOwnPropertyNames({}),Object.create({});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.getOwnPropertyDescriptor({},"x"),Object.getOwnPropertyNames({}),Object.create({})
+```

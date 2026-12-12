@@ -30,3 +30,9 @@ a {
 ```
 a{--var:([)]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--var: ([)]}
+```

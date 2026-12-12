@@ -32,3 +32,9 @@ a {
 ```
 a{color:light-dark(#777,#000)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: light-dark(#777, #000); }
+```

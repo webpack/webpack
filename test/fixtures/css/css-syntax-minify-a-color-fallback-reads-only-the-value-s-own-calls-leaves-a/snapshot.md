@@ -42,3 +42,9 @@ Stylesheet[0,43]
 ```
 .a{color:hsl(from red calc(h*1turn) s l)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:hsl(from red calc(h * 1turn) s l)}
+```

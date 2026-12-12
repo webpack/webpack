@@ -37,3 +37,9 @@ a {
 ```
 a{@nest .foo{}@nest .bar{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @nest .foo {} @nest .bar {} }
+```

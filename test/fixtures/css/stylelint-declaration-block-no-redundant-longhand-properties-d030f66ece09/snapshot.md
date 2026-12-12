@@ -37,3 +37,9 @@ a {
 ```
 a{text-decoration:underline purple 1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-decoration-color: purple; text-decoration-thickness: 1px; text-decoration-style: solid; text-decoration-line: underline; }
+```

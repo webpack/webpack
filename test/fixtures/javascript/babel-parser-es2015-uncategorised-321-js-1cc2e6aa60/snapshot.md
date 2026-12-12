@@ -28,3 +28,9 @@ let { x } = y;
 ```
 let{x}=y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let {x} = y
+```

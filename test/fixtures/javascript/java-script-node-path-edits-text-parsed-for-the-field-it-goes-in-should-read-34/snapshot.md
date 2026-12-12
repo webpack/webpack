@@ -29,3 +29,9 @@ class A {
 ```
 class A{x=a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A{x=a}
+```

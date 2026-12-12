@@ -33,3 +33,9 @@ a{columns:2}
 ```
 a{-webkit-columns:2;columns:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{columns:2}
+```

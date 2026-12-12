@@ -28,3 +28,9 @@ div {
 ```
 div{whitespace:nowrap}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div { whitespace: nowrap; }
+```

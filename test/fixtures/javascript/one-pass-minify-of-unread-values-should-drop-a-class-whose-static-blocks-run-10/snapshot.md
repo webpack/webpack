@@ -42,3 +42,9 @@ Program[0,38] sourceType="module"
 ```
 (class{static{class D extends(f()){}}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{static{class D extends f(){}}})
+```

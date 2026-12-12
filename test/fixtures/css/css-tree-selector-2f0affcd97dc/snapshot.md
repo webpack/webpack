@@ -38,3 +38,9 @@ Stylesheet[0,39]
 ```
 :lang("en",de-DE,"es"){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:lang( 'en', de-DE ,  "es" ){color:red}
+```

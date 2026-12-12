@@ -36,3 +36,9 @@ a{background-color:#73859f;background-color:#73859f80}
 ```
 a{background-color:#73859f80}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-color:#73859f;background-color:#73859f80}
+```

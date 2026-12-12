@@ -53,3 +53,9 @@ warning[44,45]:unexpected-right-curly-bracket
 ```
 @media print{a{margin:0%1px 0;!x/* c */}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{a{margin:0% 1px 0px}a{!x/* c */}
+```

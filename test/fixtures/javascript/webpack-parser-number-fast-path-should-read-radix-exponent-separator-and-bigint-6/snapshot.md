@@ -25,3 +25,9 @@ var x = 0x462d53c8abac0;
 ```
 var x=0x462d53c8abac0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 1234567890123456
+```

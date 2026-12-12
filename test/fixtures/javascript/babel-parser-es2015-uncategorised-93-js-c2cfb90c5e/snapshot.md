@@ -29,3 +29,9 @@ import { encrypt, decrypt } from "crypto";
 ```
 import{encrypt,decrypt}from"crypto";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { encrypt, decrypt } from "crypto"
+```

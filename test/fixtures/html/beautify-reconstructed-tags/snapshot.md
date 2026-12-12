@@ -48,3 +48,10 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[115,118]:unexpected-end-
 <p><b class="first second third fourth fifth sixth seventh" title="first second third fourth fifth sixth seventh">a</b><p><b class="first second third fourth fifth sixth seventh" title="first second third fourth fifth sixth seventh">b
 </b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><b class="first second third fourth fifth sixth seventh" title="first second third fourth fifth sixth seventh">a<p>b
+
+```

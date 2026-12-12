@@ -34,3 +34,9 @@ x = { a: 1, a: 2 };
 ```
 "use strict";x={a:1,a:2};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'use strict'; x = { a: 1, a: 2 };
+```

@@ -43,3 +43,9 @@ Stylesheet[0,50]
 ```
 @media (width>=1px){:where(.a>.b){color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width:1px){:where(.a > .b){color:red}}
+```

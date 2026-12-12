@@ -43,3 +43,10 @@ Stylesheet[0,69]
 ```
 .a{--foo:3;--Foo:4;margin-top:1px;margin-bottom:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{--Foo:1;--foo:2;--foo:3;--Foo:4;margin-top:1px;margin-bottom:1px}
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{display:super-block}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: SUPER-BLOCK; }
+```

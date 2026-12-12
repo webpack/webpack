@@ -47,3 +47,9 @@ Stylesheet[0,53]
 ```
 .p{&:hover{grid-column:1/3}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{grid-column:span 2/3;grid-column-start:1}}
+```

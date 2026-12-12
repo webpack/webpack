@@ -41,3 +41,9 @@ a{max-height:var(--a);max-size:var(--b);display:block}
 ```
 a{max-height:var(--a);max-size:var(--b);display:block}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:block;max-height:var(--a);max-size:var(--b)}
+```

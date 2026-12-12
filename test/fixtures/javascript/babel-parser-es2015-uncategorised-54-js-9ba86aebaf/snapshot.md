@@ -29,3 +29,9 @@ x = { method() {} };
 ```
 x={method(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { 'method'() { } }
+```

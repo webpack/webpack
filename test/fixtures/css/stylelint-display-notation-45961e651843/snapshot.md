@@ -30,3 +30,9 @@ a {
 ```
 a{display:block list-item}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: block list-item; }
+```

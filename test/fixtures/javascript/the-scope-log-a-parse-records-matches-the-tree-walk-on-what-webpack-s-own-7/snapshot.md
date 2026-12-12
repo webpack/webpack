@@ -40,3 +40,9 @@ j;
 ```
 import j from"./a.json"with{type:"json"};export{k}from"./b.json"with{type:"json"};j;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import j from "./a.json" assert { type: "json" }; export { k } from "./b.json" assert { type: "json" }; j;
+```

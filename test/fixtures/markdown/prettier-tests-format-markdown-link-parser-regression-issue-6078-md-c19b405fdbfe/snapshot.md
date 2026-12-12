@@ -17,3 +17,10 @@ Root[0,44]
 ```
 [](http://example.com/path?a=1&amp;b=2&amp;c=3)
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[](http://example.com/path?a=1&amp;b=2&c=3)
+
+```

@@ -29,3 +29,9 @@ Stylesheet[0,24]
 ```
 :nth-child(3){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-child(3){color:red}
+```

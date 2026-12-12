@@ -47,3 +47,9 @@ a b :is(.foo) {
 ```
 a .bar,a b .foo{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a b :is(.foo) { color: red; } a :is(.bar) { color: red; }
+```

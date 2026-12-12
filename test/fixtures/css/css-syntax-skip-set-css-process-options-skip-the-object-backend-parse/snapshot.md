@@ -35,3 +35,9 @@ a{p:1 2px}
 ```
 Declaration[2,9]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1 2px}
+```

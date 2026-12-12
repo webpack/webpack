@@ -47,3 +47,9 @@ Stylesheet[0,115]
 ```
 @import url(a.css) layer(base) supports(display:grid);@import url(a.css) layer(base) supports(display:grid);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import url("a.css") layer(base) supports(display: grid); @import url("a.css") layer(base) supports(display: grid);
+```

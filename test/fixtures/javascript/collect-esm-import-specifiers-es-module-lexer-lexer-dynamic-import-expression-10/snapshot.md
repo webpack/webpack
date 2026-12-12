@@ -28,3 +28,9 @@ import(foo, { type: "json" });
 ```
 import(foo,{type:"json"});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(foo, { type: 'json' })
+```

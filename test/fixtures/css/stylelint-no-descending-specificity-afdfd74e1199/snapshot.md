@@ -48,3 +48,9 @@ Stylesheet[0,116]
 ```
 .buildResultsSummaryTable span,.buildResultsSummaryTable span:nth-child(2){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(.buildResultsSummaryTable) span { color: red; } :is(.buildResultsSummaryTable) span:nth-child(2) { color: red; }
+```

@@ -32,3 +32,15 @@ warning[0,59]:expected-doctype-but-got-start-tag
 <button onclick="[foo, bar].forEach((fn) => void fn()); alert(1)"></button>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<button
+  onclick="[foo, bar].forEach((fn) => void fn())"
+></button>
+<button
+  onclick="[foo, bar].forEach((fn) => void fn()); alert(1)"
+></button>
+
+```

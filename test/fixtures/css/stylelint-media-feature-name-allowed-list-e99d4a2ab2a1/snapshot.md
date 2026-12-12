@@ -20,3 +20,9 @@ Stylesheet[0,23]
 ```
 @media (monochrome) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (monochrome) { }
+```

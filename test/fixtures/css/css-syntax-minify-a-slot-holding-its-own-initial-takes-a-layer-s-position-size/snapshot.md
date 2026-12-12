@@ -43,3 +43,9 @@ a {
 ```
 a{background:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:0% 0% / auto repeat scroll padding-box border-box red}
+```

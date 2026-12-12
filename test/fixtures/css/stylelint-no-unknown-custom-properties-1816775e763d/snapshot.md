@@ -34,3 +34,9 @@ a {
 ```
 a{--foo:#f00;border:solid var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: #f00; border: solid var(--foo); }
+```

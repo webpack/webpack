@@ -39,3 +39,9 @@ b a, {
 ```
 ,b a{color:red},a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b a, { color: red; } a, { color: red; }
+```

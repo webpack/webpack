@@ -25,3 +25,9 @@ warning[0,8]:control-character-reference warning[0,8]:expected-doctype-but-got-c
 ```
 "\u0001"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&#x0001;
+```

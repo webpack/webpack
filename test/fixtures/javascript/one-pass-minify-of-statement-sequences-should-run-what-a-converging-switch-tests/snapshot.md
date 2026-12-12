@@ -40,3 +40,9 @@ switch(x()){case 1:default:y()}
 ```
 x(),y();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch((x())){case 1:default:y()}
+```

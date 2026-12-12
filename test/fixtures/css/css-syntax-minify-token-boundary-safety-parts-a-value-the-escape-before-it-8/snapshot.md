@@ -27,3 +27,9 @@ Stylesheet[0,12]
 ```
 a{b:A c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{b:\\41\r\n\tc}"
+```

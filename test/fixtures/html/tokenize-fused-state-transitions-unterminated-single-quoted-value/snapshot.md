@@ -18,3 +18,9 @@ Document[0,6]
 ```
 error[6,6]:eof-in-tag warning[6,6]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a b='
+```

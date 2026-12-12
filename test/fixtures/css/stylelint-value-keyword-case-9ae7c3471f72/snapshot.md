@@ -32,3 +32,9 @@ a {
 ```
 a{grid-area:auto/AUTO}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-area: auto / AUTO; }
+```

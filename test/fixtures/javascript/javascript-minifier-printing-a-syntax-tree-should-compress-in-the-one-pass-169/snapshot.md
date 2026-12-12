@@ -42,3 +42,9 @@ function f(a){var b=-a;return[b]}
 ```
 function f(a){return[-a]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var b=-a;return[b]}
+```

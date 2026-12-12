@@ -29,3 +29,10 @@ Program[0,70] sourceType="module"
 ```
 (class{static{}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class /* 1 */ { /* 2 */ static /* 3 */ {/* 4 */} /* 5 */ } /* 6 */);
+
+```

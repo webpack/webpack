@@ -48,3 +48,16 @@ warning[0,6]:expected-doctype-but-got-start-tag
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="code-guide.css">
+</head>
+<body></body>
+</html>
+
+```

@@ -31,3 +31,9 @@ warning[21,29]:unexpected-start-tag-ignored warning[21,29]:non-void-html-element
 ```
 <!doctype html><body></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><body><frame/>
+```

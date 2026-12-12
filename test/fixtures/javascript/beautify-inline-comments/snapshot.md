@@ -49,3 +49,10 @@ var react__WEBPACK_IMPORTED_MODULE_0__ =
 ```
 var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */"react");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+
+```

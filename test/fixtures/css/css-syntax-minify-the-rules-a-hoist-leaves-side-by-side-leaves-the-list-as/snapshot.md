@@ -46,3 +46,9 @@ a{.x,.y{top:0}}
 ```
 a .y,a .x{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{.y{top:0}.x{top:0}}
+```

@@ -29,3 +29,13 @@ Root[0,33]
 - 2\
   bar
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- 1
+        foo
+- 2\
+        bar
+
+```

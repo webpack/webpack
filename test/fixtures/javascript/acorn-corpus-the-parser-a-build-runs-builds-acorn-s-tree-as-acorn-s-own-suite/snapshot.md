@@ -51,3 +51,9 @@ warning[0,6]:import-meta-outside-module
 ```
 import.meta;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.meta
+```

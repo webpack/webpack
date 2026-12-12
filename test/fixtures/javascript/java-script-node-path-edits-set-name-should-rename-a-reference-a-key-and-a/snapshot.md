@@ -50,3 +50,9 @@ class A {
 ```
 a.b;({c:1});class A{#d;m(){this.#d}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.b;({c:1});class A{#d;m(){this.#d}}
+```

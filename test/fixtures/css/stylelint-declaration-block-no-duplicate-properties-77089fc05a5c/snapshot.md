@@ -43,3 +43,9 @@ a {
 ```
 a{border-color:red green blue#ff0;border-color:#000#fff gray silver}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-color: red green blue yellow; border-color: black white gray silver; }
+```

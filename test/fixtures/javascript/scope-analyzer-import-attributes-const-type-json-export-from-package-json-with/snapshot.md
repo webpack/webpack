@@ -33,3 +33,9 @@ export * from "./package.json"with{
 ```
 const type="json";export*from"./package.json"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const type = "json"; export * from "./package.json" with { type: "json" };
+```

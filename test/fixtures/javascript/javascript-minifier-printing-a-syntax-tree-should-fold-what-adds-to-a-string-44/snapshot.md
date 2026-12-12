@@ -56,3 +56,9 @@ function f(){g();var x="ab";function g(){a=x+"y"}}f();
 ```
 function f(){g();var x="ab";function g(){a=x+"y"}}f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){g();var x="ab";function g(){a=x+"y"}}f()
+```

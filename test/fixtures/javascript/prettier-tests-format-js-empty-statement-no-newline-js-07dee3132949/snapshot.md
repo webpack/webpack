@@ -29,3 +29,15 @@ if (a) {
 ```
 if(a){b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) {
+  b;
+
+
+  ;
+}
+
+```

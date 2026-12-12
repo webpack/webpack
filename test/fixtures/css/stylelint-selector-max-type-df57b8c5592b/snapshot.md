@@ -28,3 +28,9 @@ my-type {
 ```
 my-type{--custom-property-set:{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+my-type { --custom-property-set: {} }
+```

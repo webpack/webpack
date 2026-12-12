@@ -56,3 +56,18 @@ try {} catch ({ a, b, c, d }) {
 ```
 try{}catch({a,b,c,d}){let e=20;a;b;c;d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				try {
+				} catch ({ a, b, c, d }) {
+					let e = 20;
+					a;
+					b;
+					c;
+					d;
+				}
+			
+```

@@ -21,3 +21,9 @@ error[4,4]:eof-in-qualified-rule
 ```
 @a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+﻿@a;
+```

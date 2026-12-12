@@ -52,3 +52,9 @@ function f(a){if(0){a=function(){var z}}return a}
 ```
 function f(n){return n}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ if (0) { a = function(){ var z } } return a }
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{b:x \40y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:x/**/\40 y}
+```

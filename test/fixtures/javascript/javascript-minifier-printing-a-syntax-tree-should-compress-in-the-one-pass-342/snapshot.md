@@ -47,3 +47,9 @@ function f(){(function(o){g(arguments)})([1])}
 ```
 function f(){!function(n){g(arguments)}([1])}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){g(arguments)})([1])}
+```

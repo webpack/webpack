@@ -17,3 +17,11 @@ Program[0,93] sourceType="module"
 ```
 ;"use strict";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// Parentheses around expression statement should be preserved in this case.
+("use strict");
+
+```

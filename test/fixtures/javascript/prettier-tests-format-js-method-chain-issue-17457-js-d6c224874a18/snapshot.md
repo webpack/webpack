@@ -41,3 +41,10 @@ s.get(u)?.trigger(
 ```
 s.get(u)?.trigger({triggerKind:y.SignatureHelpTriggerKind.InvokeFooBarBaz123});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+s.get(u)?.trigger({ triggerKind:   y.SignatureHelpTriggerKind.InvokeFooBarBaz123 });
+
+```

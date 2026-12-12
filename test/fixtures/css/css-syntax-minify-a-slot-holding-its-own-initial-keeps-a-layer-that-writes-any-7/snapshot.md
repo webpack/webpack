@@ -31,3 +31,9 @@ a {
 ```
 a{background:red content-box padding-box}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:red content-box padding-box}
+```

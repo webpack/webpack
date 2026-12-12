@@ -66,3 +66,25 @@ Document[0,292]
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Sample styled page</title>
+    <script>alert('test');</script>
+    <script>
+      var message = "Alert!";
+
+      alert(message);
+    </script>
+  </head>
+  <body>
+    <h1>Sample styled page</h1>
+    <p>This page is just a demo.</p>
+  </body>
+</html>
+
+```

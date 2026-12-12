@@ -28,3 +28,9 @@ Stylesheet[6,23]
 ```
 /*!k*/.a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*!k*/.a{color:#ff0000}
+```

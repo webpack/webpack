@@ -26,3 +26,12 @@ Root[0,17]
 2. b
    c
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+1. a
+100. b
+   c
+
+```

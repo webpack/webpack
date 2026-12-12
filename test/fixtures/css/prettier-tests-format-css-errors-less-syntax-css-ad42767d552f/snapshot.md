@@ -32,3 +32,10 @@ a {
 ```
 a{.bordered()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {.bordered();}
+
+```

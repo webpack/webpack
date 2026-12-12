@@ -35,3 +35,9 @@ function f(){return-Infinity}
 ```
 function f(){return-1/0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return-Infinity}
+```

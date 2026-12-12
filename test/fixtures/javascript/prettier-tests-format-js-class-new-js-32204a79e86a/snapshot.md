@@ -31,3 +31,11 @@ new Ctor(class {});
 ```
 new class{};new Ctor(class{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new class {};
+new Ctor(class {});
+
+```

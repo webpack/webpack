@@ -47,3 +47,9 @@ class A {
 ```
 class A{static get foo(){}static set foo(v){}get foo(){}set foo(v){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { static get foo() {} static set foo(v) {} get foo() {} set foo(v) {}}
+```

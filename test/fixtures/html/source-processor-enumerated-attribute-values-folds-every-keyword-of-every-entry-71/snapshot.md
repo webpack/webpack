@@ -32,3 +32,9 @@ warning[0,20]:expected-doctype-but-got-start-tag warning[20,20]:expected-closing
 ```
 <div popover=auto></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div popover="auto">
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{background:url(data:image/svg+xml,<svg>x</svg>)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url("data:image/svg+xml,<svg>x</svg>")}
+```

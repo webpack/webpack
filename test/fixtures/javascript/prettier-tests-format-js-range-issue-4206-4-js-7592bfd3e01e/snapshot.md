@@ -24,3 +24,12 @@ class Foo {}
 ```
 class Foo{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* */ class Foo{
+/**/
+}
+
+```

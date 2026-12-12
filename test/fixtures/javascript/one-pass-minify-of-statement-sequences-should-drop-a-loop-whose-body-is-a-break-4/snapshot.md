@@ -46,3 +46,9 @@ function f(){var a=g();for(;;a())break;h()}
 ```
 function f(){g(),h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a=g();for(;;a())break;h()}
+```

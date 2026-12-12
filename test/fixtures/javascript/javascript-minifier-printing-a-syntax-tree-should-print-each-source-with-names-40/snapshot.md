@@ -78,3 +78,14 @@ f();/*! kept */g();
 ```
 f();/*! kept */g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+;// START
+f();
+;// END
+
+;/*! kept */
+g();
+```

@@ -32,3 +32,9 @@ Stylesheet[0,14]
 ```
 :is(a:) b{x:y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(a:) b{x:y}
+```

@@ -16,3 +16,9 @@ Stylesheet[0,14]
 ```
 @test;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@test/*test*/;
+```

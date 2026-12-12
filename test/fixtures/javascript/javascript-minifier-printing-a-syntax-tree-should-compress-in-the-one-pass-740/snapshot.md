@@ -100,3 +100,14 @@ console.log(void 0,void 0,97),x=(void 0).y+NaN,y=new(void 0),z=void 0?1:2;
 ```
 console.log("a".codePointAt(1),"".codePointAt(0),"ab".codePointAt(0)),x="a".codePointAt(2).y+-"a".codePointAt(1),y=new("a".codePointAt(1)),z="a".codePointAt(9)?1:2,"a".codePointAt(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log("a".codePointAt(1), "".codePointAt(0), "ab".codePointAt(0));
+x = "a".codePointAt(2).y + -"a".codePointAt(1);
+y = new ("a".codePointAt(1))();
+z = "a".codePointAt(9) ? 1 : 2;
+"a".codePointAt(1);
+
+```

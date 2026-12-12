@@ -34,3 +34,9 @@ switch (x) {
 ```
 switch(x){case 1:let a;a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (x) { case 1: let a; a; }
+```

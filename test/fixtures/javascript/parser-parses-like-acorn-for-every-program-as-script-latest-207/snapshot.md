@@ -38,3 +38,10 @@ x = 3;
 ```
 var using=1;using=2;using;x=3;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var using = 1; using = 2; using
+x = 3;
+```

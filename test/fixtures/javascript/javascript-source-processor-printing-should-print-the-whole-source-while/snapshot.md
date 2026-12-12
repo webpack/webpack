@@ -48,3 +48,9 @@ function h() {
 ```
 function f(a){return a+1}g(f);stop();function h(){b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a) { return a + 1 } g(f); stop(); function h() { b }
+```

@@ -40,3 +40,9 @@ function f(b,c){return[[1n]+""]}
 ```
 function f(b,c){return[[1n]+""]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[[1n]+""]}
+```

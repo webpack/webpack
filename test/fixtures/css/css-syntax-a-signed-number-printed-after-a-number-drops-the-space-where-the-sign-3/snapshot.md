@@ -22,3 +22,9 @@ error[5,5]:eof-in-qualified-rule
 Number[0,1] value=0 integer value[0,1]
 Dimension[1,5] name="px" value=-2 integer name[3,5] value[1,3]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+0-2px
+```

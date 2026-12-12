@@ -33,3 +33,9 @@ Stylesheet[0,35]
 ```
 @media print{}@\6e amespace url(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{}@\6e amespace url(x);
+```

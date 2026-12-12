@@ -25,3 +25,9 @@ var B = 1;
 ```
 var B=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var \u{42} = 1
+```

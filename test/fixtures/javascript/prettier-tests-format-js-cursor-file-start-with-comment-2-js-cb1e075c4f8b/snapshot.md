@@ -18,3 +18,11 @@ Program[0,17] sourceType="module"
 ```
 haha();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// hi lol
+haha()
+
+```

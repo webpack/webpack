@@ -29,3 +29,10 @@ import { bar as baz, xyz } from "foo";
 ```
 import{bar as baz,xyz}from"foo";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import {bar as baz, xyz} from "foo";
+
+```

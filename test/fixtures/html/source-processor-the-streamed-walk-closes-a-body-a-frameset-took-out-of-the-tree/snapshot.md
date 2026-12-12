@@ -167,3 +167,12 @@ length 300055, sha256 a0ffe33f8eee9523
 -frameset
 -html
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 350010, sha256 bdfa893dc104256c
+<p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p><
+…
+><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><p></p><frameset>
+```

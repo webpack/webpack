@@ -47,3 +47,10 @@ warning[0,16]:expected-doctype-but-got-start-tag
 <html lang=en><title>H</title><body><noscript>n</noscript><p>after</p>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html lang="en"><head><title>H</title></head><body><noscript>n</noscript><p>after</p></body></html>
+
+```

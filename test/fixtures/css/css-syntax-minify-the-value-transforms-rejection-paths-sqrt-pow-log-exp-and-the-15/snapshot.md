@@ -33,3 +33,9 @@ a {
 ```
 a{x:141.42135624px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(pow(2,.5)*100px)}
+```

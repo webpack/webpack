@@ -27,3 +27,10 @@ import a, * as b from "a";
 ```
 import a,*as b from"a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a, * as b from 'a';
+
+```

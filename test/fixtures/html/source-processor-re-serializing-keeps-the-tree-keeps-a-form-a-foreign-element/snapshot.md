@@ -27,3 +27,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[17,17]:expected-closing-
 ```
 <form><svg><form></form></svg></form>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form><svg><form>
+```

@@ -66,3 +66,10 @@ console.log(a?.b.c,a.b?.c,a?.b?.c,a?.b,x?.y.toFixed(),a.b.c);
 ```
 console.log(a?.b.c,a.b?.c,a?.b?.c,a?.b,x?.y.toFixed(),a.b.c);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(a?.b.c, a.b?.c, a?.b?.c, a?.b, x?.y.toFixed(), a.b.c);
+
+```

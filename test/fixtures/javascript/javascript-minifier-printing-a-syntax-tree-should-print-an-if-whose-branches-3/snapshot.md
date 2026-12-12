@@ -52,3 +52,9 @@ function f(y){var x;if(y)x=1+1;else x=2;return x}
 ```
 function f(y){return 2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(y){var x;if(y)x=1+1;else x=2;return x}
+```

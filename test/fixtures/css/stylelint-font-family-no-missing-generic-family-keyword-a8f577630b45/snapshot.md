@@ -29,3 +29,9 @@ Stylesheet[0,48]
 ```
 @font-palette-values --foo{font-family:bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-palette-values --foo { font-family: bar; }
+```

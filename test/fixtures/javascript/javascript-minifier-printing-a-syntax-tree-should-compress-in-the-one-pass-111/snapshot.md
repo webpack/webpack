@@ -90,3 +90,9 @@ function f(o){const T=1,N=null;g(T&&o.f,T||o,N??o,T??o);delete(T&&o.x);(T&&o.f)(
 ```
 function f(o){g(o.f,1,o,1),o.x,(0,o.f)(),g(1||h(/*! c */2))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o){ const T = 1, N = null; g(T && o.f, T || o, N ?? o, T ?? o); delete (T && o.x); (T && o.f)(); T && function(){}(); g(T || h(/*! c */ 2)) }
+```

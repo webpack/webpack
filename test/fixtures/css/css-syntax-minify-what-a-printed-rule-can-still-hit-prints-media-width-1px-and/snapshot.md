@@ -44,3 +44,9 @@ Stylesheet[0,45]
 ```
 @media (width>=1px) and (height<=2px){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>=1px) and (height<=2px){a{b:c}}
+```

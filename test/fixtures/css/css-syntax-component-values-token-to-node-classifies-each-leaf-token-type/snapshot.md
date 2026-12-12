@@ -27,3 +27,9 @@ Number[0,3] value=123 integer value[0,3]
 ```
 undefined
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+123
+```

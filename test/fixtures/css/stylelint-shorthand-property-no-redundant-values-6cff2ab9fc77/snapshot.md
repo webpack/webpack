@@ -30,3 +30,9 @@ a {
 ```
 a{list-style:square}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: square outside; }
+```

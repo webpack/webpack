@@ -59,3 +59,9 @@ Stylesheet[0,51]
 ```
 @layer u{@layer a{.y{c:2}.x{c:1}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer u{@layer a{.x{c:1}.y{c:2}}@layer a{.x{c:1}}}
+```

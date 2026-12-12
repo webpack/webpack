@@ -36,3 +36,9 @@ a {
 ```
 a,b{color:red}/*! c */@import "x.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}b{color:red}/*! c */@import "x.css";
+```

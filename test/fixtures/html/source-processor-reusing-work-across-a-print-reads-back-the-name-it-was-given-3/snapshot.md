@@ -31,3 +31,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[17,17]:expected-closing-
 ```
 <body><my-widget></my-widget></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><MY-WIDGET>
+```

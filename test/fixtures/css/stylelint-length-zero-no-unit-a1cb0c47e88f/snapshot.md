@@ -32,3 +32,9 @@ a {
 ```
 a{top:var(--foo,0px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: var(--foo, 0px); }
+```

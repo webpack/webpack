@@ -47,3 +47,9 @@ h1{color:red}h2:hover{color:blue}h2{color:red}
 ```
 h1{color:red}h2:hover{color:blue}h2{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1{color:red}h2:hover{color:blue}h2{color:red}
+```

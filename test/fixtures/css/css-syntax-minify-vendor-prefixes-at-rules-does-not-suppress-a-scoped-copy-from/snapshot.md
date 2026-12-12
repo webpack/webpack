@@ -54,3 +54,9 @@ Stylesheet[0,78]
 ```
 @-webkit-keyframes s{to{opacity:1}}@media screen{@-webkit-keyframes s{to{opacity:.3}}@keyframes s{to{opacity:.3}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@-webkit-keyframes s{to{opacity:1}}@media screen{@keyframes s{to{opacity:.3}}}
+```

@@ -75,3 +75,15 @@ function run(flag){return console.log("start",flag),flag}console.log(run(1),run(
 ```
 function run(flag){return console.log("start",flag),flag}console.log(run(1),run(2));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function run(flag) {
+	console.log("start", flag);
+	for (var unused, other; 0; ) console.log("never");
+	return flag;
+}
+console.log(run(1), run(2));
+
+```

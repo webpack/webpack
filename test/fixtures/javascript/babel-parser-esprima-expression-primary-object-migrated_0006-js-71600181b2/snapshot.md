@@ -28,3 +28,9 @@ x = { null: 42 };
 ```
 x={null:42};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { null: 42 }
+```

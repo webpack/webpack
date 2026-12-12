@@ -37,3 +37,9 @@ var Object;Object(f)(1);
 ```
 var Object;Object(f)(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var Object;Object(f)(1)
+```

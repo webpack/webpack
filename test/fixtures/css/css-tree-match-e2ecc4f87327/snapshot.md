@@ -28,3 +28,9 @@ a {
 ```
 a{p:exp(1turn)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:exp(1turn)}
+```

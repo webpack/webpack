@@ -31,3 +31,9 @@ x
 ```
 <tr><td>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<tbody><tr><td>x
+```

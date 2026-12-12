@@ -17,3 +17,9 @@ Document[0,13]
 ```
 <r>x</r>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<r>x<?pi data
+```

@@ -38,3 +38,11 @@ var Symbol=f;x=Symbol("a");
 ```
 var Symbol=f;x=Symbol("a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var Symbol = f;
+x = Symbol("a");
+
+```

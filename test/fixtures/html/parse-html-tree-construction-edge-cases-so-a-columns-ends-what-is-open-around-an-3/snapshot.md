@@ -34,3 +34,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[18,18]:expected-closing-
 ```
 <div><option>o<hr></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><option>o<hr>
+```

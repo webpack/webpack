@@ -29,3 +29,12 @@ Document[0,71]
     test
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" class="mySvg">
+    test
+</svg>
+
+```

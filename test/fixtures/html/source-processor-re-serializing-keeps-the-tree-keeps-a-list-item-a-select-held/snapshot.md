@@ -34,3 +34,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[19,19]:expected-closing-
 ```
 <dt><p><select><dd></select></dt>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<dt><p><select><dd>
+```

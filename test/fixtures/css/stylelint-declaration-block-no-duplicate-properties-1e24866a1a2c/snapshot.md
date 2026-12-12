@@ -35,3 +35,9 @@ a {
 ```
 a{scrollbar-color:red blue;scrollbar-color:green#ff0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scrollbar-color: red blue; scrollbar-color: green yellow; }
+```

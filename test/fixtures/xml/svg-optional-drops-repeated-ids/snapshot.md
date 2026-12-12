@@ -43,3 +43,14 @@ Document[0,238]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><linearGradient id="a"><stop stop-color="red"/></linearGradient><linearGradient><stop stop-color="blue"/></linearGradient><rect width="1" height="1" fill="url(#a)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<linearGradient id="paint"><stop stop-color="red"/></linearGradient>
+	<linearGradient id="paint"><stop stop-color="blue"/></linearGradient>
+	<rect width="1" height="1" fill="url(#paint)"/>
+</svg>
+
+```

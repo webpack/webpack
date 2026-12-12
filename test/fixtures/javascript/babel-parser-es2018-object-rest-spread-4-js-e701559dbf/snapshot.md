@@ -27,3 +27,9 @@ let z = { ...x };
 ```
 let z={...x};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let z = {...x}
+```

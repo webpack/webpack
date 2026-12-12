@@ -28,3 +28,9 @@ async function* f() {
 ```
 async function*f(){a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function*f(){a}
+```

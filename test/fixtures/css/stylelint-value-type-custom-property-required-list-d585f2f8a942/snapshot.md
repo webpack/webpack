@@ -35,3 +35,9 @@ a {
 ```
 a{--foo:red;color:var(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 1px; --foo: red; color: var(--foo); }
+```

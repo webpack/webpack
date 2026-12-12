@@ -51,3 +51,9 @@ function f(a){if(a)x();else y();Math.PI;a-1}
 ```
 function f(a){a?x():y()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ if (a) x(); else y(); Math.PI; a - 1 }
+```

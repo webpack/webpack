@@ -34,3 +34,10 @@ a::-moz-placeholder, b {
 ```
 a::-moz-placeholder,b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::-moz-placeholder,
+b { color: red; }
+```

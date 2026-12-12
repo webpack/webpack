@@ -15,3 +15,9 @@ Stylesheet[0,30]
 ```
 error[30,30]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[name="james"][href{color:red}
+```

@@ -39,3 +39,9 @@ Document[0,15]
 ```
 warning[0,10]:unexpected-end-tag warning[15,15]:expected-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</caption><div>
+```

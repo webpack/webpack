@@ -25,3 +25,10 @@ abcdefghijklmnopaq = 1;
 ```
 abcdefghijklmnopaq=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+abcdefghijklmnop\u0061q = 1;
+
+```

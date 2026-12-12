@@ -30,3 +30,9 @@ a {
 ```
 a{transition:top}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: top 0s; }
+```

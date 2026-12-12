@@ -19,3 +19,9 @@ Stylesheet[0,13]
 ```
 div#thing {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div#thing { }
+```

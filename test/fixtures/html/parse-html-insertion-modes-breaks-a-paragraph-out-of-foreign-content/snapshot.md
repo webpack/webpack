@@ -28,3 +28,9 @@ warning[24,28]:unexpected-html-element-in-foreign-content
 ```
 <!doctype html><p><math></math></p>a
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><p><math></p>a
+```

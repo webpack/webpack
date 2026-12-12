@@ -54,3 +54,9 @@ a{.x{top:0}.y{top:1px}.z{top:0}}
 ```
 a .x{top:0}a .y{top:1px}a .z{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{.x{top:0}.y{top:1px}.z{top:0}}
+```

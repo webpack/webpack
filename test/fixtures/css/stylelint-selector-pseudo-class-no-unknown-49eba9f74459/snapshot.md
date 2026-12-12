@@ -29,3 +29,9 @@ Stylesheet[0,56]
   &:horizontal:decrement {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::-webkit-scrollbar-button { &:horizontal:decrement {} }
+```

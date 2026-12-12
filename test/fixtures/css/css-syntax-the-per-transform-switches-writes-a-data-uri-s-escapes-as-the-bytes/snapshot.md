@@ -70,3 +70,9 @@ a{background:url("data:image/svg+xml,<svg id=r></svg>")}
 ```
 a{background:url(data:image/svg+xml,<svg></svg>)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url("data:image/svg+xml,%3Csvg%3E%3C/svg%3E")}
+```

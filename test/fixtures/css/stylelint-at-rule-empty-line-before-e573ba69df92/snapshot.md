@@ -27,3 +27,13 @@ Stylesheet[0,47]
 ```
 @if (true){}@else{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @if(true) {
+      } @else {
+      }
+    
+```

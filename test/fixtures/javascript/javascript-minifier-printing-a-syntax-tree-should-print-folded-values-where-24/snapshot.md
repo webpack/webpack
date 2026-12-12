@@ -35,3 +35,9 @@ export class C extends(true?A:B){}
 ```
 export class C extends A{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export class C extends (true ? A : B) {}
+```

@@ -53,3 +53,9 @@ a {
 ```
 a{color:blue;@media (orientation:landscape){color:red;@media (width>=1024px){color:green}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{ color: blue; @media (orientation: landscape) { color: red; @media (min-width: 1024px) { color: green; } } }
+```

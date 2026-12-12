@@ -47,3 +47,9 @@ a {
 ```
 a{width&:.5px;width:.5px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width&:.5px}a{width:.5px}a{width&:.5px}a{width:.5px}
+```

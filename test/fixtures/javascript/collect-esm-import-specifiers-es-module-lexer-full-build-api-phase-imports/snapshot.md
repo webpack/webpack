@@ -38,3 +38,12 @@ import.defer("./dd.js");
 ```
 import source s from"./s.js";import defer*as d from"./d.js";import.source("./ds.js");import.defer("./dd.js");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import source s from './s.js';
+import defer * as d from './d.js';
+import.source('./ds.js');
+import.defer('./dd.js');
+```

@@ -31,3 +31,9 @@ switch (answer) {
 ```
 switch(answer){case 42:bingo()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (answer) { case 42: /* perfect */ bingo() }
+```

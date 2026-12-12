@@ -44,3 +44,9 @@ a {
 a{content:"x
 ;color:blue}b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a{content:\"x\f;color:blue}b{color:red}"
+```

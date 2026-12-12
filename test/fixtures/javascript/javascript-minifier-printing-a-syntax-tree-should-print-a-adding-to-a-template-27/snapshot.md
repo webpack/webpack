@@ -49,3 +49,9 @@ function f(x,y,g){return[`${`a${x}$`}${`{b${x}}`}`]}
 ```
 function f(x,y,g){return[`a${x}$${`{b${x}}`}`]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[`${`a${x}$`}${`{b${x}}`}`]}
+```

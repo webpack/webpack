@@ -91,3 +91,9 @@ Program[0,162] sourceType="module"
 ```
 !function(){function*n(n=arguments[2],o=arguments[3],e){yield[n,o,e]}console.log(n(void 0,void 0,"third","fourth").next().value.join(),n().next().value.join())}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+!function(){function*g(x=arguments[2],y=arguments[3],z){yield[x,y,z]}console.log(g(void 0,void 0,'third','fourth').next().value.join(),g().next().value.join())}()
+```

@@ -42,3 +42,10 @@ warning[8,9]:invalid-escape
 @media a \
 {b{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media a\
+{b{color:red}}
+```

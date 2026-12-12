@@ -31,3 +31,9 @@ while(a){}
 ```
 for(;a;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while(a){;}
+```

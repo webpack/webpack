@@ -30,3 +30,9 @@ let { b: a = 0 } = {};
 ```
 let{b:a=0}={};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let {b: a = 0} = {};
+```

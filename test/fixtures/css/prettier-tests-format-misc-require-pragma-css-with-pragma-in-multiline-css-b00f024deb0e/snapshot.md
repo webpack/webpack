@@ -29,3 +29,18 @@ Stylesheet[55,89]
 ```
 .class{display:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+ * MIT LICENSE
+ * 
+ * bla bla bla
+ *
+ * @format
+ */
+
+.class {    display: none;    }
+
+```

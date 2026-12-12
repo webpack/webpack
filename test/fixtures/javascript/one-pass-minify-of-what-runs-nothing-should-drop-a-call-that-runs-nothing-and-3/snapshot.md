@@ -43,3 +43,9 @@ f=b=>{(function(){})();return b};
 ```
 f=n=>n;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f=b=>{(function(){})();return b}
+```

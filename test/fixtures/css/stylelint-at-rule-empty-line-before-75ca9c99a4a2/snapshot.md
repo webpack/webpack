@@ -32,3 +32,13 @@ error[46,46]:eof-in-qualified-rule
 ```
 @import "x.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @import 'x.css';
+
+      @media {};
+    
+```

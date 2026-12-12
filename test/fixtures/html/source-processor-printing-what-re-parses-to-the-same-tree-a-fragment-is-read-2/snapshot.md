@@ -58,3 +58,9 @@ Document[0,7]
 ```
 warning[7,7]:expected-named-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form><
+```

@@ -29,3 +29,9 @@ Stylesheet[0,34]
 ```
 @font-face{color:u 100-24f}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { color: U+0100-024F; }
+```

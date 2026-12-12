@@ -21,3 +21,9 @@ Stylesheet[0,19]
 ```
 @unknown [foo="bar"];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@unknown [foo="bar"
+```

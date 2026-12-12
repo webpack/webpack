@@ -42,3 +42,9 @@ Stylesheet[0,37]
 ```
 .p{.a{transform:translate(1px,-2vw)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{transform:translate(1px,-2vw)}}
+```

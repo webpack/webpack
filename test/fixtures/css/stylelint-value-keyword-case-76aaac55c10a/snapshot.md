@@ -28,3 +28,9 @@ a {
 ```
 a{color:currentcolor}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: CURRENTCOLOR; }
+```

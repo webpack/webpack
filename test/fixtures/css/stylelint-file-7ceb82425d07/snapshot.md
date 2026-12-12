@@ -9,3 +9,10 @@ comment[0,44|2,42|0,2]/* whitespace[44,45] end=45
 ```
 Stylesheet[44,45]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* This will not cause a CSS syntax error */
+
+```

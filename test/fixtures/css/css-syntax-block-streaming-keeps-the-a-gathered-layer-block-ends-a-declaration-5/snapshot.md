@@ -81,3 +81,12 @@ length 22051, sha256 b631323426c75b33
 …
 976,.f977,.f978,.f979,.f98,.f980,.f981,.f982,.f983,.f984,.f985,.f986,.f987,.f988,.f989,.f99,.f990,.f991,.f992,.f993,.f994,.f995,.f996,.f997,.f998,.f999{color:red}@layer a{x:i;.q{top:0}}.mid{margin:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 55050, sha256 0e17376b5221e681
+@layer outer{.f0{color:red}.f1{color:red}.f2{color:red}.f3{color:red}.f4{color:red}.f5{color:red}.f6{color:red}.f7{color:red}.f8{color:red}.f9{color:red}.f10{color:red}.f11{color:red}.f12{color:red}.f
+…
+.f3291{color:red}.f3292{color:red}.f3293{color:red}.f3294{color:red}.f3295{color:red}.f3296{color:red}.f3297{color:red}.f3298{color:red}.f3299{color:red}@layer a{x:i}.mid{margin:0}@layer a{.q{top:0}}}
+```

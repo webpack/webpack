@@ -37,3 +37,9 @@ a {
 ```
 a{height:calc(min(1px + 1,2px))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc(min(1px + 1, 2px)); }
+```

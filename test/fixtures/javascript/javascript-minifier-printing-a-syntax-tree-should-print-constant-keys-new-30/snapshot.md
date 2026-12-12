@@ -49,3 +49,9 @@ Program[0,37] sourceType="module"
 ```
 (()=>{if(x){function f(){}g(f,f)}})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{if(x){function f(){}g(f,f)}})()
+```

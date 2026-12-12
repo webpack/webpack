@@ -36,3 +36,17 @@ details[open] {}div {
 ```
 div{box-sizing:border-box;color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+details[open] {
+}
+
+div {
+  box-sizing: border-box;;
+  color: red;
+}
+
+```

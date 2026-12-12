@@ -31,3 +31,9 @@ for (let b in a) ;
 ```
 let a;for(let b in a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; for (let b in a);
+```

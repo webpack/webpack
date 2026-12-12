@@ -52,3 +52,9 @@ Stylesheet[0,73]
 ```
 :is(:is(h1,h2) .x){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-selector :--b :--a .x;@custom-selector :--a h1,h2;:--b{color:red}
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{x:100deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(100grad + 10deg)}
+```

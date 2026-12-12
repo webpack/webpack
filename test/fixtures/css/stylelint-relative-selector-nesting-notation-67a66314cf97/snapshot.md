@@ -33,3 +33,13 @@ a {
   + .bar {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	>  .foo {}
+	+
+	.bar {}
+}
+```

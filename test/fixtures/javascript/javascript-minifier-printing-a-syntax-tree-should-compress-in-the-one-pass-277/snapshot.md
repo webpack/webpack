@@ -53,3 +53,9 @@ function f(y){(function(x){if(x)return;if(g(x))return 3})(y)}
 ```
 function f(n){!function(n){if(!n&&g(n))return}(n)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(y){(function(x){if(x)return;if(g(x))return 3})(y)}
+```

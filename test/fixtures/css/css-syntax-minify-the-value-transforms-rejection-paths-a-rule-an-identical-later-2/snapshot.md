@@ -49,3 +49,9 @@ Stylesheet[0,44]
 ```
 .a{.x{color:teal}.b{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{.b{color:red}.x{color:teal}.b{color:red}}
+```

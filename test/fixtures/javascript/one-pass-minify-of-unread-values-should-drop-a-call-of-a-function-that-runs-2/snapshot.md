@@ -36,3 +36,9 @@ Program[0,19] sourceType="module"
 ```
 a,b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+((x,...r)=>{})(a,b)
+```

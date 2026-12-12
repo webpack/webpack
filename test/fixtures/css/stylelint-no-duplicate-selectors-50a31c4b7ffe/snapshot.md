@@ -24,3 +24,9 @@ Stylesheet[0,12]
 ```
 a, b {}a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a, b {} a {}
+```

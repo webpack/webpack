@@ -32,3 +32,9 @@ Stylesheet[0,35]
 ```
 @property --foo{bar:0;baz:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { bar: 0; baz: 0; }
+```

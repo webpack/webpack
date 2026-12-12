@@ -61,3 +61,9 @@ Stylesheet[0,88]
 ```
 @media print{@supports(a:b){.a{color:red}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{@supports (a:b){.a{color:red}}}@media print{@supports (a:b){.a{color:red}}}
+```

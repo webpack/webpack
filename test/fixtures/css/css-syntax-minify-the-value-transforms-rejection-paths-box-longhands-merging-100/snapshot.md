@@ -37,3 +37,9 @@ Stylesheet[0,48]
 ```
 .a:is([href="),::-ms-x"])::-ms-expand{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is([href="),::-ms-x"])::-ms-expand{color:red}
+```

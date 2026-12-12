@@ -33,3 +33,9 @@ function f(a) {
 ```
 function f(a){var a;return a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a) { var a; return a; }
+```

@@ -32,3 +32,9 @@ Stylesheet[0,47]
 ```
 @property --foo{syntax:bar;inherits:baz}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: bar; inherits: baz; }
+```

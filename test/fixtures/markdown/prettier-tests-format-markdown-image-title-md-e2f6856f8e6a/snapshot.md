@@ -18,3 +18,10 @@ Root[0,47]
 ```
 ![hello](http://example.com/image.png "title")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+![hello](http://example.com/image.png "title")
+
+```

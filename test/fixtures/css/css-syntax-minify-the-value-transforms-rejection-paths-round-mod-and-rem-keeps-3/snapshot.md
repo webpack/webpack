@@ -37,3 +37,9 @@ a {
 ```
 a{x:round(down,round(down,10cm,3cm),1cm)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:round(down,round(down,10cm,3cm),1cm)}
+```

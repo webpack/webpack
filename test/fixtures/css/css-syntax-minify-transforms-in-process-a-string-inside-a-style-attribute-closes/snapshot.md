@@ -21,3 +21,9 @@ error[15,15]:eof-in-string error[15,15]:eof-in-qualified-rule
 ```
 content:'it\'s"'
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+content:"it's\"
+```

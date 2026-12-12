@@ -30,3 +30,9 @@ a {
 ```
 a{--x:foo(bar(a b))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:foo(bar(a/*c*/b))}
+```

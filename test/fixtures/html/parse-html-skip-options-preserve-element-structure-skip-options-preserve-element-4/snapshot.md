@@ -32,3 +32,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[0,7]:non-void-html-eleme
 ```
 <rect>text</rect>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<rect/>text
+```

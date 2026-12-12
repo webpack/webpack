@@ -36,3 +36,10 @@ a {
 a{color:red \
 !important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red\
+!important}
+```

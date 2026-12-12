@@ -35,3 +35,9 @@ x=a|(b|c);
 ```
 x=a|(/*k*/b|c);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=a|/*k*/(b|c)
+```

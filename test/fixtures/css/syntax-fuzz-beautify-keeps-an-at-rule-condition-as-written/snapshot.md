@@ -41,3 +41,9 @@ Stylesheet[0,84]
 ```
 @media ((a )) {}@container (/**/) {}@supports ()or é( )or () {}@media (é( )) {}a(a/**/a) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media ((a )){}@container(/**/){}@supports()or é( )or (){}@media (é( )){}a(a/**/a){}
+```

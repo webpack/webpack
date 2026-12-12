@@ -27,3 +27,9 @@ Stylesheet[0,34]
 ```
 @font-face{font-family:foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-family: "foo"; }
+```

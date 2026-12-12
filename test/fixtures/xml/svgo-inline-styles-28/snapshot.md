@@ -39,3 +39,17 @@ Document[0,177]
 ```
 <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg"><style>path:not([fill=red]){stroke:purple}</style><path d="M5 5h5" fill="red"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 50 50">
+  <style>
+    path:not([fill=red]) {
+      stroke: purple;
+    }
+  </style>
+  <path fill="red" d="M5 5H10"/>
+</svg>
+
+```

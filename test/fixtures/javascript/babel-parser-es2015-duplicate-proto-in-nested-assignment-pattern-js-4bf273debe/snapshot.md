@@ -46,3 +46,11 @@ Program[0,77] sourceType="module"
 ```
 [{__proto__:a,__proto__:b}]=c;({x:{__proto__:a,__proto__:b}}=c);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[{__proto__: a, __proto__: b}] = c;
+({x: {__proto__: a, __proto__: b}} = c);
+
+```

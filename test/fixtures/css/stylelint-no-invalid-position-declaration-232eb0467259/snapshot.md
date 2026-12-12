@@ -24,3 +24,10 @@ error[29,29]:eof-in-qualified-rule
 ```
 @charset "UTF-8";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "UTF-8";
+color: red;
+```

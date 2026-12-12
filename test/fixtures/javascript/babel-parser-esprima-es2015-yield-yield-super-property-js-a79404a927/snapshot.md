@@ -37,3 +37,10 @@ class A extends B {
 ```
 class A extends B{X(){super.yield}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B { X() { super.yield } }
+
+```

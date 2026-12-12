@@ -52,3 +52,9 @@ console.log(f());
 ```
 function f(){var value=true;middle();return value.toString()}function middle(){}console.log(f());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var value=true;middle();return value.toString()}function middle(){}console.log(f())
+```

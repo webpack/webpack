@@ -56,3 +56,10 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <body><div> a b </div> <div> c </div><span> d </span></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><div>  a   b  </div>
+  <div> c </div><span> d </span>
+```

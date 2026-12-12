@@ -49,3 +49,9 @@ a {
 ```
 a{--custom-property:pink;@media{--custom-property:orange;&:before{--custom-property:white}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --custom-property: pink; @media { --custom-property: orange; &::before { --custom-property: black; --custom-property: white; } } }
+```

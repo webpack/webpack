@@ -66,3 +66,9 @@ function f({zKey,zOther=1},zLast){return{zKey:zKey,zOther:zOther,zLast:zLast}}si
 ```
 function f({K:zKey,L:zOther=1},z){return{K:zKey,L:zOther,i:z}}sink(f({K:1},2).i);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f({ zKey, zOther = 1 }, zLast) { return { zKey, zOther, zLast }; } sink(f({ zKey: 1 }, 2).zLast);
+```

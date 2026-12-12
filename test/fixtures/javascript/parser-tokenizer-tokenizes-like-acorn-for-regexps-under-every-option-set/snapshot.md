@@ -35,3 +35,9 @@ Program[0,32] sourceType="module"
 ```
 /a/g;/[/]/;/\//;/[\]/]/;/a/i;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/a/g; /[/]/; /\//; /[\]/]/; /a/i
+```

@@ -36,3 +36,18 @@ Program[0,102] sourceType="module"
 ```
 {inf_leave:for(;;){}}{inf_leave:for(;;){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  inf_leave: // goto emulation
+  for (;;) {}
+}
+{
+  inf_leave:
+  // goto emulation
+  for (; ;) { }
+}
+
+```

@@ -49,3 +49,9 @@ Stylesheet[0,78]
 ```
 .a{color:var(--webpack-light,#fff)var(--webpack-dark,#000)}.b{color-scheme:light dark;--webpack-light:red;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){.b{--webpack-light:;--webpack-dark:initial}}:where(:root){--webpack-light:initial;--webpack-dark:}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:light-dark(#fff,#000)}.b{color-scheme:light dark;--webpack-light:red}
+```

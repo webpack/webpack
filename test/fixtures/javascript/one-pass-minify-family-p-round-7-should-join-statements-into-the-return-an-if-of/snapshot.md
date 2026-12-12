@@ -38,3 +38,9 @@ function f(o) {
 ```
 function f(o){g(o);if(1)returnValue(o)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o){g(o);if(1)returnValue(o)}
+```

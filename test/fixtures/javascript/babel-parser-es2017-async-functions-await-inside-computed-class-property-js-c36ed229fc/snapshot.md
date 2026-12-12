@@ -32,3 +32,12 @@ async () => class {
 ```
 async()=>class{[await 42](){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async () => class {
+  [await 42]() { }
+}
+
+```

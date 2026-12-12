@@ -59,3 +59,15 @@ var holder={name:1};function key(){console.log("key");return"name"}console.log(h
 ```
 console.log({name:1}[console.log("key"),"name"]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var holder = { name: 1 };
+function key() {
+	console.log("key");
+	return "name";
+}
+console.log(holder[key()]);
+
+```

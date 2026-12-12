@@ -51,3 +51,9 @@ a {
 ```
 a{color:#00000080;background-color:#000000b3}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgba(0, 0, 0, 0.5); background-color: rgba(0, 0, 0, 0.7); }
+```

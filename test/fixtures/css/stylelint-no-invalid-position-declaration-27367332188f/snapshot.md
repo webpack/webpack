@@ -15,3 +15,11 @@ Stylesheet[13,47]
 ```
 error[47,47]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* Comment */
+--foo: red;
+/* Another comment */
+```

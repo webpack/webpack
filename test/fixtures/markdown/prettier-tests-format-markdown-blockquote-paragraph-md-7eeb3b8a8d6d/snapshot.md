@@ -21,3 +21,11 @@ Root[0,196]
 > This is a long long long long long long long long long long long long long long long paragraph.
 > This is a long long long long long long long long long long long long long long long paragraph.
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+> This is a long long long long long long long long long long long long long long long paragraph.
+> This is a long long long long long long long long long long long long long long long paragraph.
+
+```

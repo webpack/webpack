@@ -27,3 +27,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[12,20]:unexpected-select
 ```
 <em><select></select></em><x></x>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<em><select><select></select></em><x>
+```

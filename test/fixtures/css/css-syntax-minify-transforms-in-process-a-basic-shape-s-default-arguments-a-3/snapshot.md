@@ -30,3 +30,9 @@ a {
 ```
 a{shape-outside:circle()border-box}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{shape-outside:circle(closest-side) border-box}
+```

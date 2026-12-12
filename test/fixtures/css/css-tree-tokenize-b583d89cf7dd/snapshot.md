@@ -16,3 +16,9 @@ Stylesheet[0,6]
 ```
 @--foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@--foo
+```

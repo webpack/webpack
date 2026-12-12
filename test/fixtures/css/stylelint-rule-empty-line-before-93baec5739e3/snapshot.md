@@ -35,3 +35,13 @@ Stylesheet[0,63]
 ```
 @media screen{.foo{display:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen { /* comment */
+  .foo {
+    display: none;
+  }
+}
+```

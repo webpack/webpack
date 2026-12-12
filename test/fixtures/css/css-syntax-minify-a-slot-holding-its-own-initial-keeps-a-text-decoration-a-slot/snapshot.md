@@ -41,3 +41,9 @@ a{text-decoration:none;text-decoration-style:solid}
 ```
 a{text-decoration:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:none solid}
+```

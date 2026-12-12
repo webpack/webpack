@@ -35,3 +35,9 @@ a {
 ```
 a{b: f(){x:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b: f() {x:1}}
+```

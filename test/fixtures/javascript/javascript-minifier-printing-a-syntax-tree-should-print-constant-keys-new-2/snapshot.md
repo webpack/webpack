@@ -35,3 +35,9 @@ export const o={["a"]:1};
 ```
 export const o={["a"]:1};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const o={["a"]:1};
+```

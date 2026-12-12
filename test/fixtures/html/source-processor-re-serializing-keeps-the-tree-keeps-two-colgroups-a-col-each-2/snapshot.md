@@ -36,3 +36,9 @@ y<table><col><colgroup><col></colgroup></table>
 ```
 y<table><col><colgroup><col></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+y<table><col><colgroup><col></table>
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{counter-increment:cOuNtEr-NaMe}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { counter-increment: cOuNtEr-NaMe; }
+```

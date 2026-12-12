@@ -34,3 +34,9 @@ warning[22,26]:end-tag-too-early
 ```
 <!doctype html><li><b></b><li>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><li><b><li>
+```

@@ -39,3 +39,9 @@ x =
 ```
 x={set if(w){m_if=w}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { set if(w) { m_if = w } }
+```

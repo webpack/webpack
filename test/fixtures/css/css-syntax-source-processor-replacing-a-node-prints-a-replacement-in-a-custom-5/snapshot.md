@@ -46,3 +46,9 @@ a{--x:a b;--y:c blue}
 ```
 Hash[20,24] !replace
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x: a  b;--y: c  #f00}
+```

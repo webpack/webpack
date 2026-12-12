@@ -106,3 +106,9 @@ function f(a){function h(x){return x+a}function k(){return 1}function r(n){retur
 ```
 function f(n){function r(n){return n?r(n-1):0}for(var t=2+n;;);g(t,r);return[2]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ function h(x){ return x + a } function k(){ return 1 } function r(n){ return n ? r(n - 1) : 0 } var z = h(2); for (;;) k(); g(z, r); function late(){} late(); return [early()]; function early(){ return 2 } }
+```

@@ -34,3 +34,9 @@ warning[0,29]:expected-doctype-but-got-start-tag
 ```
 <section id=a class=b>x</section>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<section  id='a'   class="b">x</section>
+```

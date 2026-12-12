@@ -31,3 +31,9 @@ a, :--foobar {
 ```
 :--foobar,a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a, :--foobar{color:red}
+```

@@ -40,3 +40,9 @@ a{& .\31 23{color:red}}
 ```
 a .\31 23{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{& .\31 23{color:red}}
+```

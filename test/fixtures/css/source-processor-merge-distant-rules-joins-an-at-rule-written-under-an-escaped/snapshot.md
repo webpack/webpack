@@ -64,3 +64,9 @@ Stylesheet[0,93]
 ```
 @media (width>=1px){.a{color:red}.c{color:blue}}.b{margin:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@\6d edia (min-width:1px){.a{color:red}}.b{margin:0}@\6d edia (min-width:1px){.c{color:blue}}
+```

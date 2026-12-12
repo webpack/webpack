@@ -39,3 +39,10 @@ function f(){var b=(x(),2)}
 ```
 function f(){x()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { var b = (x(), 2) }
+
+```

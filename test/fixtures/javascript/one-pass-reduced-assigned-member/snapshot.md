@@ -151,3 +151,30 @@ var o={};o.x=10;(console.log("g"),o).y=20;({}).z=30;(function(){}).w=40;o.x+=1,c
 ```
 var o={};function g(){console.log("g")}o.x=10,(g(),o).y=20;({}).z=30;(function(){}).w=40;o.x+=1,console.log(o.x,o.y);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = {};
+function g() {
+	console.log("g");
+}
+(function () {
+	return o;
+})().x = 10;
+(function () {
+	g();
+	return o;
+})().y = 20;
+(function () {
+	return {};
+})().z = 30;
+(function () {
+	return function () {};
+})().w = 40;
+(function () {
+	return o;
+})().x += 1;
+console.log(o.x, o.y);
+
+```

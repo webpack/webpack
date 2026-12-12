@@ -28,3 +28,9 @@ Stylesheet[0,21]
 ```
 .\3Ahover{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.\3A hover{color:red}
+```

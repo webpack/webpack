@@ -31,3 +31,9 @@ Program[0,23] sourceType="module"
 ```
 {doThis();doThat()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ doThis(); doThat(); }
+```

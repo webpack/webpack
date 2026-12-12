@@ -41,3 +41,9 @@ a {
 ```
 a{border:1em solid#333c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border: 1em solid hsl(20deg 0% 20% / 80%); }
+```

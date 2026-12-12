@@ -19,3 +19,10 @@ Program[0,12] sourceType="module"
 ```
 universe.if;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+universe.if
+
+```

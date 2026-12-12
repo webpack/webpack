@@ -37,3 +37,9 @@ a=[1?null:null]+"";
 ```
 a=[/*! keep */null]+"";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a=[1?/*! keep */null:null]+""
+```

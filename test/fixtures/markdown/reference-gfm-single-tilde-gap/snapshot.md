@@ -17,3 +17,10 @@ Root[0,6]
 ```
 H~2~O
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+H~2~O
+
+```

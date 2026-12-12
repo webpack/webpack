@@ -40,3 +40,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[53,62]:unexpected-cell-e
 ```
 <body><table><tr><td><select><template>Foo</template></select></tbody><caption>A</table></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><table><tr><td><select><template>Foo</template><caption>A</table>
+```

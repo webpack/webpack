@@ -28,3 +28,9 @@ import x from "x"with{ type: "json" };
 ```
 import x from"x"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import x from "x" with { type: "json" };
+```

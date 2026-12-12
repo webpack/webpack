@@ -26,3 +26,9 @@ Stylesheet[0,35]
 ```
 a[href='place']:nth-child(2n+1) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[href='place']:nth-child(2n+1) { }
+```

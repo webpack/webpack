@@ -31,3 +31,9 @@ a {
 ```
 a{text-decoration:underline;text-decoration-color:foo(1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline;text-decoration-color:foo(1)}
+```

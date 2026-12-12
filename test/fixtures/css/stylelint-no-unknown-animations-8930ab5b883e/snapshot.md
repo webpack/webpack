@@ -40,3 +40,9 @@ Stylesheet[0,57]
 ```
 @keyframes foo{}a{animation:steps(12)2s foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo {} a { animation: steps(12, end) 2s foo; }
+```

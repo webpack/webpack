@@ -44,3 +44,9 @@ Stylesheet[0,31]
 ```
 .p{.a{color:red;grid-area:2/1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{color:red;grid-area:2/1}}
+```

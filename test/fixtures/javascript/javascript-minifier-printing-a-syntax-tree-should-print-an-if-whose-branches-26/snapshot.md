@@ -57,3 +57,9 @@ function f(c){if(c){({}).a(),h()}else{({}).a(),h()}}
 ```
 function f(c){({}.a(),h())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(c){if(c){({}).a(),h()}else{({}).a(),h()}}
+```

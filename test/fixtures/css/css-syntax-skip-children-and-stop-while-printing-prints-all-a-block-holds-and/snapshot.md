@@ -54,3 +54,9 @@ SimpleBlock[4,9] !skipChildren
 ```
 a{b:[c d]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:[c d]}
+```

@@ -28,3 +28,9 @@ x = { false: 42 };
 ```
 x={false:42};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { false: 42 }
+```

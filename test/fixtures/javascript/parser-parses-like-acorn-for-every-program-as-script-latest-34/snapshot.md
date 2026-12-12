@@ -35,3 +35,9 @@ Program[0,30] sourceType="module"
 ```
 (a=1,{b},[c],...d)=>0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(a = 1, { b }, [c], ...d) => 0
+```

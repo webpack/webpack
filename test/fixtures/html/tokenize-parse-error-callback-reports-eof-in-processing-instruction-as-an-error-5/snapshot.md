@@ -25,3 +25,9 @@ warning[2,5]:disallowed-processing-instruction-target warning[6,6]:expected-doct
 ```
 <?xml >
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml 
+```

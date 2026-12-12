@@ -45,3 +45,9 @@ a{color:red;color:oklch(from red l c h)}
 ```
 a{color:red;color:oklch(from red l c h)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;color:oklch(from red l c h)}
+```

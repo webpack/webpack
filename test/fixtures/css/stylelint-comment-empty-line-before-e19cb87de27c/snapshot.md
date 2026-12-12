@@ -31,3 +31,11 @@ a, b {
 ```
 a,b{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a,
+ b { /** shared-line comment */
+ color: pink; }
+```

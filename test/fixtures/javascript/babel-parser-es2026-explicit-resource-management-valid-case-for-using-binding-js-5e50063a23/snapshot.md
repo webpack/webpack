@@ -35,3 +35,12 @@ switch (1) {
 ```
 switch(1){case 1:for(using x=bar();;);}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch(1) {
+  case 1: for(using x = bar();;);
+}
+
+```

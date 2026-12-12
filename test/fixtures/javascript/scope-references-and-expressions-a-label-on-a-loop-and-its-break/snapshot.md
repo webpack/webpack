@@ -39,3 +39,9 @@ r: while (1) {
 ```
 q:for(;;){break q}r:while(1){continue r}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+q: for (;;) { break q; } r: while (1) { continue r; }
+```

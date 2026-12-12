@@ -41,3 +41,9 @@ x;typeof y<"u"&&y;let y;
 ```
 x,y!==void 0&&y;let y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x;typeof y<"u"&&y;let y
+```

@@ -39,3 +39,11 @@ Stylesheet[0,75]
 ```
 @import ur l(//fonts.googleapis.com/css?family=Open+Sans:400,400italic);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import ur
+  l(//fonts.googleapis.com/css?family=Open+Sans:400,400italic);
+
+```

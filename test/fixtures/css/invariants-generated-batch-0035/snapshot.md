@@ -54,3 +54,11 @@ Stylesheet[0,98]
 ```
 :root{--v-35:35}.x35{color:#2369f5;border-radius:8px;margin:9px;padding:2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root{--v-35:35;}
+.x35{margin:9px;padding:calc(1px * 2);border-radius:8px;color:rgb(35 105 245);}
+
+```

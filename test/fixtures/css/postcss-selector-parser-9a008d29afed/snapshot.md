@@ -47,3 +47,9 @@ Stylesheet[0,72]
 ```
 :not(:not(:not(:not(:not(:not(:not(:not(:not(:not(a)))))))))){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(a)))))))))){color:red}
+```

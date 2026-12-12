@@ -32,3 +32,9 @@ a {
 ```
 a{background:-webkit-linear-gradient(180deg,red,blue)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:-webkit-linear-gradient(180deg,red,blue)}
+```

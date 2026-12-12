@@ -54,3 +54,9 @@ Stylesheet[0,71]
 ```
 @layer base{.a{transform:translate3d(1px,0,calc(0% + 2px))}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer base{.a{transform:translate3d(calc(0% + 1px),0,calc(0% + 2px))}}
+```

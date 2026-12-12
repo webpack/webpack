@@ -149,3 +149,43 @@ function log(name){console.log(name)}function first(){switch(2){case log("a"),1:
 ```
 function log(name){console.log(name)}function first(){log(`a`),log(`two`)}function fallback(){log(`b`),log(`default`),log(`after`)}function none(){log(`c`),log(`d`)}first(),fallback(),none();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function log(name) {
+	console.log(name);
+}
+function first() {
+	switch (2) {
+		case (log("a"), 1):
+			log("one");
+			break;
+		case 2:
+			log("two");
+			break;
+	}
+}
+function fallback() {
+	switch (3) {
+		default:
+			log("default");
+		case (log("b"), 1):
+			log("after");
+	}
+}
+function none() {
+	switch (4) {
+		case (log("c"), 1):
+			log("x");
+			break;
+		case (log("d"), 2):
+			log("y");
+			break;
+	}
+}
+first();
+fallback();
+none();
+
+```

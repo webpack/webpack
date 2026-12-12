@@ -29,3 +29,9 @@ DIV linearGradient {
 ```
 DIV linearGradient{a:b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+DIV linearGradient{a:b}
+```

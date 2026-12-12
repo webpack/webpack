@@ -36,3 +36,10 @@ function* g() {
 ```
 function*g(){yield;{a:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() { yield
+{ a: 1 } }
+```

@@ -41,3 +41,17 @@ const BarImpl =
 ```
 foo=baz.bar;const BarImpl=function Bar(){throw new Error("Internal error: Illegal constructor")};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo = /** @type {!Foo} */ (/** @type {!Baz} */ (baz).bar );
+
+const BarImpl = /** @type {BarConstructor} */ (
+	/** @type {unknown} */
+	(function Bar() {
+		throw new Error("Internal error: Illegal constructor");
+	})
+);
+
+```

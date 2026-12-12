@@ -36,3 +36,9 @@ Stylesheet[0,47]
 ```
 @media (calc(1   +   2) < calc() < max(1, 2)) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (calc(1   +   2) < calc() < max(1, 2)){}
+```

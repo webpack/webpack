@@ -28,3 +28,9 @@ Document[0,64]
 ```
 <!doctype html><textarea></textarea><p title="</textarea><img>">
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><textarea></textarea><p title="</textarea><img>">
+```

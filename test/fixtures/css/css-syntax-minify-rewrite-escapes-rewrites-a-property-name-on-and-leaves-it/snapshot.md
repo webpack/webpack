@@ -39,3 +39,9 @@ a{col\6f r:red}
 ```
 a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{col\6f r:red}
+```

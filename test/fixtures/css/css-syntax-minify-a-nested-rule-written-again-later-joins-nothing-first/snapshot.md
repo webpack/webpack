@@ -113,3 +113,12 @@ Stylesheet[0,109]
 ```
 .p{a{width:.5px;b:c}}.q{x{y:z}a{width:.5px;b:c}}.r{a{d:e}@media x{a{b:c}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{a{b:c}a{width:.5px}a{b:c}}
+.q{x{y:z}a{b:c}a{width:.5px}a{b:c}}
+.r{@media x{a{b:c}}a{d:e}@media x{a{b:c}}}
+
+```

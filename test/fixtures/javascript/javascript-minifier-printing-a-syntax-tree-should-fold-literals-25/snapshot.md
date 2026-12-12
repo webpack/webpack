@@ -38,3 +38,10 @@ x="a".concat([1,2],b);
 ```
 x=`a1,2${b}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x="a".concat([1,2],b)
+
+```

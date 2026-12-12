@@ -30,3 +30,9 @@ error[4,4]:eof-in-string error[4,4]:eof-in-qualified-rule
 ```
 error[4,4]:eof-in-string
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a,"x
+```

@@ -40,3 +40,14 @@ Stylesheet[66,250]
 ```
 @page :unknown,@page :unknown,@page :unknown{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+@page :unknown, /* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+@page :unknown,
+/* stylelint-disable-next-line selector-pseudo-class-no-unknown */
+@page :unknown
+{}
+```

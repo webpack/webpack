@@ -77,3 +77,9 @@ x=[Math.abs(-(1+1)),`ab`.concat(`c`),`a${1}`.concat("b"),Math.max(1.5,2.5).x,Mat
 ```
 x=[2,"abc","a1".concat("b"),2.5.x,(-1)()];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[Math.abs(-(1+1)),`ab`.concat(`c`),`a${1}`.concat("b"),Math.max(1.5,2.5).x,Math.min(-1,2)()]
+```

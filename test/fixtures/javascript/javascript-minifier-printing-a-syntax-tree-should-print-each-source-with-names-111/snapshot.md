@@ -30,3 +30,9 @@ Program[0,19] sourceType="module"
 ```
 (function(exports){})(typeof lib=="undefined"?lib={}:lib);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#!/usr/bin/env node
+```

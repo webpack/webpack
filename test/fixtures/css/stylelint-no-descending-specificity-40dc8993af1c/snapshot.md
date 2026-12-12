@@ -55,3 +55,15 @@ b a, b aa, b aaa {
 ```
 a,aa,aaa,b a,b aa,b aaa{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b a, b aa, b aaa { color: red; }
+/* a comment */
+a, /* a comment */
+aa,
+/* a comment */
+aaa
+{ color: red; }
+```

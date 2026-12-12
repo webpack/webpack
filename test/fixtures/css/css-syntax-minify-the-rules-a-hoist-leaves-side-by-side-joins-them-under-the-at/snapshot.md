@@ -51,3 +51,9 @@ Stylesheet[0,35]
 ```
 @media print{a .x,a .y{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{a{.x{top:0}.y{top:0}}}
+```

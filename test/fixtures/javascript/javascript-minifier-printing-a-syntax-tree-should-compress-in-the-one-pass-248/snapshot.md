@@ -40,3 +40,9 @@ function f(){return[typeof function(){},typeof(()=>4)]}
 ```
 function f(){return["function","function"]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return[typeof function(){},typeof(()=>4)]}
+```

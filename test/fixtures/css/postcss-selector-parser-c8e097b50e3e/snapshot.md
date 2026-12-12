@@ -32,3 +32,9 @@ a:has(> img) {
 ```
 a:has(>img){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:has(> img){color:red}
+```

@@ -28,3 +28,9 @@ a;
 ```
 var a=1;a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 1; a;
+```

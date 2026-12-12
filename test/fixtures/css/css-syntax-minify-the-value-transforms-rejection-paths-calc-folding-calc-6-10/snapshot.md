@@ -37,3 +37,9 @@ a {
 ```
 a{x:.225em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc((6/10 - .375)*1em)}
+```

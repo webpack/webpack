@@ -73,3 +73,9 @@ Stylesheet[0,90]
 ```
 @layer w{.a{color:red}@media print{.b{margin:0}.d{padding:0}}.c{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer w{.a{color:red}@media print{.b{margin:0}}.c{color:blue}@media print{.d{padding:0}}}
+```

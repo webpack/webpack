@@ -35,3 +35,14 @@ class Hotel {
 ```
 class Hotel{#getBanned(){return violentPeople()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Hotel {
+  #getBanned() {
+    return violentPeople();
+  }
+}
+
+```

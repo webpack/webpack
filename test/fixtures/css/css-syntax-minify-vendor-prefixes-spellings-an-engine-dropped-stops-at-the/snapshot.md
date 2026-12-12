@@ -39,3 +39,9 @@ a{-moz-outline:none;outline:none}
 ```
 a{outline:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline:none}
+```

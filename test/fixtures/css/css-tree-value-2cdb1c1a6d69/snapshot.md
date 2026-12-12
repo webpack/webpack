@@ -28,3 +28,9 @@ a {
 ```
 a{p:U 0f00}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:U+0F00}
+```

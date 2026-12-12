@@ -49,3 +49,14 @@ Program[0,35] sourceType="script"
         right: CallExpression[28,31]
           callee: Identifier[28,29] name="h"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  await
+  using
+  using = h();
+}
+
+```

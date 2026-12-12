@@ -32,3 +32,9 @@ import "./a";
 ```
 const x=a/b/c;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = a / b / c; import "./a";
+```

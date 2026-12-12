@@ -43,3 +43,9 @@ Stylesheet[0,51]
 ```
 @media (width>=600px){.a{border-inline-start:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>=600px){.a{border-inline-start:none}}
+```

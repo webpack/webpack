@@ -50,3 +50,9 @@ var { e, f: g, h = 2, ...i } = j;
 ```
 var[a,,b=1,...c]=d;var{e,f:g,h=2,...i}=j;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var [a, , b = 1, ...c] = d; var { e, f: g, h = 2, ...i } = j;
+```

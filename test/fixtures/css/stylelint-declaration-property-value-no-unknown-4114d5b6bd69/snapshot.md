@@ -32,3 +32,9 @@ a {
 ```
 a{@starting-style{padding:auto}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @starting-style { padding: auto; } }
+```

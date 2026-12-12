@@ -28,3 +28,9 @@ a {
 ```
 a{width:1em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: /* BLOCK */ 1em; }
+```

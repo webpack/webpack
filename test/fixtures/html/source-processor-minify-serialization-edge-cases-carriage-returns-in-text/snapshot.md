@@ -34,3 +34,9 @@ b</p>
 <p>a
 b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<p>a\r\nb</p>"
+```

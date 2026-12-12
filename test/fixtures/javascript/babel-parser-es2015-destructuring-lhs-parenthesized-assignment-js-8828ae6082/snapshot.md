@@ -34,3 +34,10 @@ Program[0,29] sourceType="module"
 ```
 ({a:a.b=c.d}={});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ a: (a.b) = (c.d) } = {});
+
+```

@@ -61,3 +61,9 @@ Program[0,59] sourceType="module"
 ```
 {h(),h(),g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){class A{static{h()}} class B{[h()](){}} g()})()
+```

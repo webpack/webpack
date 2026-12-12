@@ -61,3 +61,9 @@ div {
 ```
 div{[x]&{color:red}}p{:not(.a)&{color:red}}a{b>[y]&{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div{[x]&{color:red}}p{:not(.a)&{color:red}}a{b>[y]&{color:red}}
+```

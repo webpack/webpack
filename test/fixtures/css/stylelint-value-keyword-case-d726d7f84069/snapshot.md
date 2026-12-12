@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:monospace}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: monospace; }
+```

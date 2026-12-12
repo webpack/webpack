@@ -28,3 +28,9 @@ a {
 ```
 a{height:99vmin}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: 99vmIn; }
+```

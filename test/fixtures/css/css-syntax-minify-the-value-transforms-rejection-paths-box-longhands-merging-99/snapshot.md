@@ -33,3 +33,9 @@ Stylesheet[0,30]
 ```
 ::-ms-expand:is(.b){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::-ms-expand:is(.b){color:red}
+```

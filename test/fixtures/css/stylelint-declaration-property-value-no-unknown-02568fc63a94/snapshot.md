@@ -28,3 +28,9 @@ Stylesheet[0,38]
 ```
 @font-face{src:url(font.woff2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { src: url("font.woff2"); }
+```

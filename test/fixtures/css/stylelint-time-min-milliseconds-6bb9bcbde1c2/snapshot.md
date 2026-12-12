@@ -32,3 +32,9 @@ a {
 ```
 a{-webkit-animation:foo 8ms linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation: foo 0.008s linear; }
+```

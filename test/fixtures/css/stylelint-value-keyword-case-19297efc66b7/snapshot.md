@@ -31,3 +31,9 @@ a::beforeblock {
 ```
 a::beforeblock{display:block}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::beforeblock { display: BLOCK; }
+```

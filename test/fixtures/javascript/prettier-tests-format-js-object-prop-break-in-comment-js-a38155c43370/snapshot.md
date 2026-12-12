@@ -34,3 +34,15 @@ function foo() {
 ```
 function foo(){return{bar:baz()+1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function foo() {
+  return {
+    // this comment causes the problem
+    bar: baz() + 1
+  };
+}
+
+```

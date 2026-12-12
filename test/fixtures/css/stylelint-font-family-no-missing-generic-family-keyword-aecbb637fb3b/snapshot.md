@@ -40,3 +40,9 @@ a {
 ```
 a{font-family:Helvetica Neue,sans-serif,Apple Color Emoji}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Helvetica Neue, sans-serif, Apple Color Emoji; }
+```

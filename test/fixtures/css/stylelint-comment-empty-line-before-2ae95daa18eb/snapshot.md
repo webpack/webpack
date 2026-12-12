@@ -18,3 +18,13 @@ Stylesheet[7,32]
 ```
 body {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a */
+/* b */
+/* c */
+body {
+}
+```

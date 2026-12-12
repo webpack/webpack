@@ -42,3 +42,9 @@ Stylesheet[0,47]
 ```
 @supports(display:grid){.a{border-block:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{border-block:none}}
+```

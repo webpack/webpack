@@ -42,3 +42,9 @@ a {
 ```
 a{--foo:10px;--bar:0;top:anchor(--bar calc(50% + --foo))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 10px; --bar: 0; top: anchor(--bar calc(50% + --foo)); }
+```

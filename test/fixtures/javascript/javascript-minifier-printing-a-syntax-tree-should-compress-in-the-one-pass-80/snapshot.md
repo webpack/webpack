@@ -37,3 +37,9 @@ const B=()=>"b"+v;export default B;
 ```
 export default()=>"b"+v;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const B=()=>"b"+v;export default B;
+```

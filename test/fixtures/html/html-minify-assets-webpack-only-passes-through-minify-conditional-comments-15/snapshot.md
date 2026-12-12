@@ -38,3 +38,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[61,64]:unexpected-start-
 ```
 <body><p>a<p><!--[if IE]><i class=y>2</i><![endif]--><p title=x>kept</body><!--[if IE]><b class=x>1</b><![endif]-->
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><p>a</p></body><!--[if IE]><b class=x>1</b><![endif]--><p><!--[if IE]><i class=y>2</i><![endif]--></p><p title="x">kept</p>
+```

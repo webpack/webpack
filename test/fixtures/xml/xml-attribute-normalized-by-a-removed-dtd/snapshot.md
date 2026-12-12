@@ -18,3 +18,10 @@ Document[0,63]
 ```
 <!DOCTYPE d [<!ATTLIST d a NMTOKENS #IMPLIED>]><d a=" 1  2 "/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE d [<!ATTLIST d a NMTOKENS #IMPLIED>]><d a=" 1  2 "/>
+
+```

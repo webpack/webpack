@@ -38,3 +38,9 @@ a {
 ```
 a{transform:scale(2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:matrix(2,0,0,2,0,0)}
+```

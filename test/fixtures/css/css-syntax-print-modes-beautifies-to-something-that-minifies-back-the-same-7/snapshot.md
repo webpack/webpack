@@ -42,3 +42,9 @@ Stylesheet[0,39]
 ```
 @supports(a:b){.a{&:hover{color:red}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (a:b){.a{&:hover{color:red}}}
+```

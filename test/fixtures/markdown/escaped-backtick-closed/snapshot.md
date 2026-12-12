@@ -19,3 +19,10 @@ Root[0,11]
 ```
 x \``code`
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x \``code`
+
+```

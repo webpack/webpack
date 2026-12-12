@@ -30,3 +30,9 @@ let { x, ...y } = z;
 ```
 let{x,...y}=z;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let {x, ...y} = z
+```

@@ -58,3 +58,9 @@ svg:"<svg>  <rect/></svg>"
 ```
 .a{background:url(data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url(data:image/svg+xml;base64,PHN2Zz4gIDxyZWN0Lz48L3N2Zz4=)}
+```

@@ -28,3 +28,12 @@ class A {
 ```
 class A{static declare}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  static declare
+}
+
+```

@@ -27,3 +27,13 @@ Program[0,27] sourceType="module"
 ```
 {a()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+    a();
+    //comment
+}
+
+```

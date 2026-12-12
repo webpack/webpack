@@ -51,3 +51,14 @@ div[class*="foo"], div[id*="foo"], div[data-foo*="foo"] {
 ```
 div[class*=foo],div[data-foo*=foo],div[id*=foo]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-attribute-name-disallowed-list */
+div[class*="foo"], /* stylelint-disable-next-line selector-attribute-name-disallowed-list */
+div[id*="foo"],
+/* stylelint-disable-next-line selector-attribute-name-disallowed-list */
+div[data-foo*="foo"]
+{ color: red; }
+```

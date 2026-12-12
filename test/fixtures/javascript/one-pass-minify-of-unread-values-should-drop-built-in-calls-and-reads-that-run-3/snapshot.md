@@ -38,3 +38,9 @@ Object.prototype.hasOwnProperty, Array.prototype.slice, String.prototype.trim;
 ```
 Object.prototype.hasOwnProperty,Array.prototype.slice,String.prototype.trim;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype.hasOwnProperty,Array.prototype.slice,String.prototype.trim
+```

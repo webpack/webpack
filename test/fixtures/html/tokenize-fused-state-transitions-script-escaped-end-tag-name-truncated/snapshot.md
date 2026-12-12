@@ -26,3 +26,9 @@ warning[0,8]:expected-doctype-but-got-start-tag error[18,18]:eof-in-script-html-
 ```
 <script><!--x</scr</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script><!--x</scr
+```

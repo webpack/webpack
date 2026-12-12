@@ -32,3 +32,9 @@ async function f() {
 ```
 async function f(){for await(let x of y){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() { for await (let x of y) {} }
+```

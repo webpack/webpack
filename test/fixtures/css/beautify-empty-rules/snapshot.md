@@ -60,3 +60,16 @@ Stylesheet[0,98]
     @supports (display: grid) {}
 }@layer example {}.\31  {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.first {}
+@media screen {
+  .second {}
+  @supports (display: grid) {}
+}
+@layer example {}
+.\31 {}
+
+```

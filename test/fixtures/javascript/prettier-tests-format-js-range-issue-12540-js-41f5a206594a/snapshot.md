@@ -25,3 +25,10 @@ let i = "format me!";
 ```
 let i="format me!";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let i    ="format me!"   ;
+
+```

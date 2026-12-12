@@ -35,3 +35,9 @@ do {
 ```
 do{x++;y--}while(x<10);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+do { x++; y--; } while (x < 10)
+```

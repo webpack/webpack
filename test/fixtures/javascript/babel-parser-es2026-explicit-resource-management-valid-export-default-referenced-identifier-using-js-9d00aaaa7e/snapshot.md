@@ -17,3 +17,10 @@ Program[0,22] sourceType="module"
 ```
 export default using;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default using;
+
+```

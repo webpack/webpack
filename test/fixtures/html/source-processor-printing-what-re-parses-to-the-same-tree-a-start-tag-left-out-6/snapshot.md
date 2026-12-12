@@ -34,3 +34,9 @@ warning[0,7]:expected-doctype-but-got-end-tag warning[8,18]:unexpected-start-tag
 ```
 <body><template>x</template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</body> <template>x
+```

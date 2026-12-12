@@ -30,3 +30,10 @@ a b {
 ```
 a b{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a	/*raw*/
+b{color:red}
+```

@@ -40,3 +40,9 @@ a, b, c;
 ```
 delete a.b;typeof c;void d;a,b,c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+delete a.b; typeof c; void d; (a, b, c);
+```

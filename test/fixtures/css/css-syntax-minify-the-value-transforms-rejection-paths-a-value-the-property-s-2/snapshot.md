@@ -38,3 +38,9 @@ Stylesheet[0,51]
 ```
 @container style(--a: /*! keep */ b){.a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container style(--a: /*! keep */ b){.a{color:red}}
+```

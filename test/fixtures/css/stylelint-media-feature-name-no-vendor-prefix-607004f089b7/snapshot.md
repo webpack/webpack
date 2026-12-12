@@ -23,3 +23,10 @@ Stylesheet[0,43]
 ```
 @media (min--moz-device-pixel-ratio: 1) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media
+	(min--moz-device-pixel-ratio: 1) {}
+```

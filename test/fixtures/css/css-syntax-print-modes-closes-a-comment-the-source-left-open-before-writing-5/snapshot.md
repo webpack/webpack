@@ -31,3 +31,9 @@ a {
 ```
 a{!x/* c */}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{!x/* c */
+```

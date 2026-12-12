@@ -19,3 +19,10 @@ Program[0,22] sourceType="module"
 ```
 (class extends(1){});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class extends 1 {});
+
+```

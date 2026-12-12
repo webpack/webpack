@@ -31,3 +31,9 @@ a {
 ```
 a{transform:translate(var(--x),0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:translate(var(--x),0)}
+```

@@ -40,3 +40,9 @@ a{text-decoration:underline;text-decoration:underline dotted 1cap}
 ```
 a{text-decoration:underline;text-decoration:underline dotted 1cap}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline;text-decoration:underline dotted 1cap}
+```

@@ -71,3 +71,9 @@ Document[0,40]
       childNodes: Element[0,40] name="svg" svg name[1,4] content[5,34] startTag[0,5] endTag[34,40]
         childNodes: Element[27,34] name="rect" svg name[28,32] content[34,34] startTag[27,34]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><![CDATA[cdata text]]><rect/></svg>
+```

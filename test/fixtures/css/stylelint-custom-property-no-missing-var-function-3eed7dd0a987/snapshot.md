@@ -32,3 +32,9 @@ Stylesheet[0,47]
 ```
 @property --qux{}a{container-name:--qux}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --qux {} a { container-name: --qux; }
+```

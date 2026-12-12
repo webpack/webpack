@@ -46,3 +46,9 @@ outer: for (const a of b) {
 ```
 outer:for(const a of b){inner:for(const c of d){continue outer;break inner}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+outer: for (const a of b) { inner: for (const c of d) { continue outer; break inner; } }
+```

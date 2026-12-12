@@ -16,3 +16,10 @@ Program[0,10] sourceType="module"
 ```
 debugger;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+debugger;
+
+```

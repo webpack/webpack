@@ -31,3 +31,9 @@ Stylesheet[0,28]
 ```
 [postcss|href]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ [  postcss|href]{color:red}
+```

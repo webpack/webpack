@@ -33,3 +33,9 @@ pre {
 ```
 pre{font:1em monospace,monospace}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+pre { font: 1em monospace, monospace}
+```

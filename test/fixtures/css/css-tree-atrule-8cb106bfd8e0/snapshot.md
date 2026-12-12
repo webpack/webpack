@@ -22,3 +22,9 @@ Stylesheet[0,34]
 ```
 @container STYLE(--cards: small) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container STYLE(--cards: small){}
+```

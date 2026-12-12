@@ -26,3 +26,10 @@ if (x) a();
 ```
 if(x)a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (x) a();
+
+```

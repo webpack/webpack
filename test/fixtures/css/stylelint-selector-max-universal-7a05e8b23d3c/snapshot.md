@@ -29,3 +29,9 @@ Stylesheet[0,27]
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+* { @media print { * {} } }
+```

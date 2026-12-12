@@ -48,3 +48,9 @@ async function h() {
 ```
 var g=function*(){yield*a};async function h(){await a;for await(const z of b);}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var g = function* () { yield* a; }; async function h() { await a; for await (const z of b); }
+```

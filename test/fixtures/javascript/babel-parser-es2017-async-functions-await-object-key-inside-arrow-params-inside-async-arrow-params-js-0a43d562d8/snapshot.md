@@ -32,3 +32,10 @@ async (a = ({ await: x }) => {}) => {};
 ```
 async(a=({await:x})=>{})=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async (a = ({ await: x }) => {}) => {};
+
+```

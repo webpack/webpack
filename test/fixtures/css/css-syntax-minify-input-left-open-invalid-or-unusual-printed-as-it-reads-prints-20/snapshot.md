@@ -45,3 +45,9 @@ warning[57,58]:unexpected-right-curly-bracket error[58,58]:eof-in-qualified-rule
 ```
 @layer x{-o-transition:all-webkit-.5s;transition:all-webkit-.5s}@import url(x.css);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer x{transition:all-webkit- 500ms}@import url(x.css);}
+```

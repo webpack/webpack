@@ -29,3 +29,9 @@ Stylesheet[0,41]
 ```
 @counter-style thumbs{system:cyclic}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@counter-style thumbs { system: cyclic; }
+```

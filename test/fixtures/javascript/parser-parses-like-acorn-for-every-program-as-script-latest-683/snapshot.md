@@ -25,3 +25,10 @@ for (x of {}) {}
 ```
 for(x of{}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (x of
+{}) {}
+```

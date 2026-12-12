@@ -35,3 +35,10 @@ Stylesheet[0,74]
 ```
 [type="text"], [type="number"][name="quality"][data-attribute="value"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"], 
+[type="number"][name="quality"][data-attribute="value"] {}
+```

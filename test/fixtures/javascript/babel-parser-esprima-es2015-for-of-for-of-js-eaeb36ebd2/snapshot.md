@@ -25,3 +25,10 @@ for (p of q) ;
 ```
 for(p of q);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (p of q);
+
+```

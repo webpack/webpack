@@ -37,3 +37,9 @@ a{background:red;background:paint(x)}
 ```
 a{background:red;background:paint(x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:red;background:paint(x)}
+```

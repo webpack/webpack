@@ -26,3 +26,9 @@ Stylesheet[0,26]
 ```
 @media (calc(1 + 2)<foo) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (calc(1 + 2)<foo){}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{font:message-box}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: message-box; }
+```

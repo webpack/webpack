@@ -44,3 +44,9 @@ a {
 ```
 a{color:hwb(110 20% 30%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hwb,hwb(200 10% 20%),hwb(20 30% 40%))}
+```

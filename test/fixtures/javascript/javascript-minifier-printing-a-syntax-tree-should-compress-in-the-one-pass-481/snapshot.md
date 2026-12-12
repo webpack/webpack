@@ -55,3 +55,9 @@ function g(){const a=[1,2];x=a[0];f({[a[1]]:1})}
 ```
 function g(){x=1,f({[2]:1})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(){const a=[1,2];x=a[0];f({[a[1]]:1})}
+```

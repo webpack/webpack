@@ -43,3 +43,9 @@ warning[12,13]:invalid-character-sequence-after-doctype-name warning[0,37]:unkno
 ```
 <!DOCTYPE d [<!ATTLIST d a CDATA "v">]><d c="2" b="1"/><e c="3"/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE d [<!ATTLIST d a CDATA "v">]><d c="2" b="1"/><e c="3"/>
+```

@@ -81,3 +81,9 @@ x=[[g()].concat(1).join(),[1].concat([g()]).join(),[1].concat((g(),2)).join(),[1
 ```
 x=[[g(),1].join(),[1,g()].join(),[1].concat((g(),2)).join(),"1,,"];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[[g()].concat(1).join(),[1].concat([g()]).join(),[1].concat((g(),2)).join(),[1].concat(void 0,null).join()]
+```

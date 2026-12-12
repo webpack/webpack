@@ -28,3 +28,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[7,13]:unexpected-start-t
 ```
 <nobr>1</nobr><nobr>2</nobr>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<nobr>1<nobr>2
+```

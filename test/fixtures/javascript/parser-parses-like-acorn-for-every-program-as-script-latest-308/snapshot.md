@@ -26,3 +26,9 @@ class A extends class {} {}
 ```
 class A extends class{}{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends (class {}) {}
+```

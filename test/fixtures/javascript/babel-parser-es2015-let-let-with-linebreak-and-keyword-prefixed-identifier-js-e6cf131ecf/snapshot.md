@@ -39,3 +39,17 @@ let instanceof_ = 3;
 ```
 let instanceofhello=1;let inhello;let in$=2;let instanceof_=3;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let
+instanceofhello = 1;
+let
+inhello;
+let
+in$ = 2;
+let
+instanceof_ = 3;
+
+```

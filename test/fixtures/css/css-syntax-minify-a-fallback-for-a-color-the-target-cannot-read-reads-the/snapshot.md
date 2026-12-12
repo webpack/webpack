@@ -50,3 +50,9 @@ a{color:oklch(.6 .25 320)}
 ```
 a{color:#bd33da;color:color-mix(in oklch,oklch(70% .3 30),oklch(50% .2 250))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in oklch,oklch(70% .3 30),oklch(50% .2 250))}
+```

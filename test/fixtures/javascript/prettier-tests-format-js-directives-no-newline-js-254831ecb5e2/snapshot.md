@@ -26,3 +26,11 @@ a;
 ```
 "use strict";a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict";
+a
+
+```

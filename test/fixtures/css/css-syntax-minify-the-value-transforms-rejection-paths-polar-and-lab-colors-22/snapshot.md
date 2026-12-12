@@ -30,3 +30,9 @@ a {
 ```
 a{x:hsl(0,100%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:hsl(0,100%)}
+```

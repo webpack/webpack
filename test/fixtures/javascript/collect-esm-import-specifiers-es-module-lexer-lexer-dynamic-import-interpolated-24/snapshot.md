@@ -21,3 +21,10 @@ Program[0,23] sourceType="module"
 ```
 import(`./a/${x}.js`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(	`./a/${x}.js`
+)
+```

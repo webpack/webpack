@@ -68,3 +68,17 @@ function read(source,show){var value=source.shift();if(false){console.log("never
 ```
 function read(source,show){return show(source.shift())}read([1,2],console.log);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function read(source, show) {
+	var value = source.shift();
+	if (false) {
+		console.log("never");
+	}
+	return show(value);
+}
+read([1, 2], console.log);
+
+```

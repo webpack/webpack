@@ -25,3 +25,9 @@ throw x * y;
 ```
 throw x*y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+throw x * y
+```

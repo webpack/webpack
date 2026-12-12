@@ -28,3 +28,9 @@ a {
 ```
 a{animation-duration:.15s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-duration: 0.15s; }
+```

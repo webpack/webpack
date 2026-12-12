@@ -28,3 +28,9 @@ a {
 ```
 a{color:green!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: green !ImPoRtAnT; }
+```

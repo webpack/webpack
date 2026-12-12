@@ -25,3 +25,9 @@ export function p() {}
 ```
 export function p(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function p () {}
+```

@@ -33,3 +33,9 @@ a{inset:revert-layer}
 ```
 a{top:revert-layer;right:revert-layer;bottom:revert-layer;left:revert-layer}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{inset:revert-layer}
+```

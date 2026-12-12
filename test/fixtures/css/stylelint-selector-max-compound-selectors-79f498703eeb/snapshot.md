@@ -33,3 +33,9 @@ Stylesheet[0,23]
   & > .de {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.ab, .cd { & > .de {} }
+```

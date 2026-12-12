@@ -45,3 +45,9 @@ a {
 ```
 a{b:"x";wih:3px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:"x"}a{wih:3px}a{b:"x"}a{wih:3px}
+```

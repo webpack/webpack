@@ -42,3 +42,10 @@ console.log(Math.abs(-1));
 ```
 (globalThis?.Math).abs=patched;console.log(Math.abs(-1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(globalThis?.Math).abs = patched; console.log(Math.abs(-1));
+
+```

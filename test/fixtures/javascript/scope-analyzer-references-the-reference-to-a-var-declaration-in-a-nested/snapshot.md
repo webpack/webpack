@@ -40,3 +40,16 @@ function foo() {
 ```
 function foo(){var a=0;function bar(){var b=a}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+					function foo() {
+						var a = 0;
+						function bar() {
+							var b = a;
+						}
+					}
+				
+```

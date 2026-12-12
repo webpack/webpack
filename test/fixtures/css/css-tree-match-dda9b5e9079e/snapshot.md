@@ -34,3 +34,9 @@ a {
 ```
 a{p:7}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:clamp(6, 7, 8)}
+```

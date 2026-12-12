@@ -30,3 +30,9 @@ a {
   &:nth-child(3n + 1) {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:nth-child(3n + 1) {} }
+```

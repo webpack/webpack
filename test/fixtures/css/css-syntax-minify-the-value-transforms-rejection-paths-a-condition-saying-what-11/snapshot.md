@@ -32,3 +32,9 @@ Stylesheet[0,24]
 ```
 @media all{a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{a{color:red}}
+```

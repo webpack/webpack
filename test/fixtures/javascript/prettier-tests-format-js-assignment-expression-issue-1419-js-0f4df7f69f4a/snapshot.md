@@ -37,3 +37,13 @@ someReallyLongThingStoredInAMapWithAReallyBigName[pageletID] =
 ```
 someReallyLongThingStoredInAMapWithAReallyBigName[pageletID]=_someVariableThatWeAreCheckingForFalsiness?Date.now()-_someVariableThatWeAreCheckingForFalsiness:0;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+someReallyLongThingStoredInAMapWithAReallyBigName[pageletID] =
+  _someVariableThatWeAreCheckingForFalsiness
+    ? Date.now() - _someVariableThatWeAreCheckingForFalsiness
+    : 0;
+
+```

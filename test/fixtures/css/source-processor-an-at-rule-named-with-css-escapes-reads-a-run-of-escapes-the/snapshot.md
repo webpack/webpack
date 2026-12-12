@@ -39,3 +39,9 @@ Stylesheet[0,80]
 ```
 @\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d (x){.a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d (x){.a{color:red}}
+```

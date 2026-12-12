@@ -45,3 +45,9 @@ a{display:block;color:red;& b{top:0}}
 ```
 a{display:block;color:red;& b{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:block;color:red;& b{top:0}}
+```

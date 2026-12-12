@@ -37,3 +37,9 @@ warning[23,24]:invalid-first-character-of-tag-name warning[22,44]:unexpected-cha
 ```
 <!doctype html>&lt;%= a %>&lt;%= b %>c&lt;%= d %><table><tr><td>x</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><table><%= a %>&lt;%= b %&gt;<tr><td>x</td></tr>c<%= d %></table>
+```

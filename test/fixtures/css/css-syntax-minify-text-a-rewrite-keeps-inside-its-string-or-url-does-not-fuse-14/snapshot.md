@@ -38,3 +38,9 @@ Stylesheet[0,49]
 ```
 *{/&{color:red}}.w{content:"*/}.x{color:red}.z{"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*{/&{color:red}}.w{content:"*/}.x{color:red}.z{"}
+```

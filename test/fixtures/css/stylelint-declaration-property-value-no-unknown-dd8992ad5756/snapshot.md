@@ -32,3 +32,9 @@ a {
 ```
 a{rotate:45deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { rotate: atan2(1, 1); }
+```

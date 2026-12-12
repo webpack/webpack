@@ -30,3 +30,9 @@ html textPath {
 ```
 html textPath{fill:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+html textPath { fill: red; }
+```

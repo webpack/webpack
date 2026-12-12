@@ -47,3 +47,9 @@ function f(o, t) {
 ```
 function f(o,t){var w=o;o=2;t.w=w;return t}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,t){var w=o;o=2;t.w=w;return t}
+```

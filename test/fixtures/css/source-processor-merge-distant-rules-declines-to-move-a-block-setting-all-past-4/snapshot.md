@@ -45,3 +45,9 @@ h1{margin:0}p{all:unset}p{margin:0}
 ```
 h1{margin:0}p{all:unset}p{margin:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1{margin:0}p{all:unset}p{margin:0}
+```

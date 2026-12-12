@@ -27,3 +27,9 @@ a {
 ```
 a{will-change:Xy}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{will-change:Xy}
+```

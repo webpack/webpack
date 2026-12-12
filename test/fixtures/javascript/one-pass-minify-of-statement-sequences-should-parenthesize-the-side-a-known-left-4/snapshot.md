@@ -49,3 +49,9 @@ if(function(){return 1}&&1);if({a:1}&&1);
 ```
 (function(){/*!keep*/return 1});({a:/*!k*/1});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (function(){return /*!keep*/ 1} && 1);if ({a:/*!k*/1} && 1);
+```

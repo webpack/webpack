@@ -47,3 +47,9 @@ json:"{\"a\":1}"
 ```
 .a{background:url('data:application/json,{"a":1}')}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url("data:application/json,{\"a\":1}")}
+```

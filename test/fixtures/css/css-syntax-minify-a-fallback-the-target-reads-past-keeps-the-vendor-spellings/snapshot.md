@@ -99,3 +99,9 @@ a{box-shadow:0 0 1px red}e::selection{color:red}
 ```
 a{-webkit-box-shadow:0 0 1px red;box-shadow:0 0 1px red}e::-moz-selection{color:red}e::selection{color:red}e::-ms-input-placeholder{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-box-shadow:0 0 1px red;box-shadow:0 0 1px red}e::-moz-selection{color:red}e::selection{color:red}e::-ms-input-placeholder{color:red}
+```

@@ -34,3 +34,9 @@ Stylesheet[0,17]
 ```
 :root{--a\:b:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root{--a\:b:red}
+```

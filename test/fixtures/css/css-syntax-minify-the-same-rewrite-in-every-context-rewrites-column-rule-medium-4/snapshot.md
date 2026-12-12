@@ -44,3 +44,9 @@ Stylesheet[0,53]
 ```
 @supports(display:grid){.a{column-rule:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{column-rule:medium none}}
+```

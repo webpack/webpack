@@ -37,3 +37,9 @@ a:before, a[data-before='before'] {
 ```
 a:before,a[data-before=before]{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:before, a[data-before='before'] { color: pink; }
+```

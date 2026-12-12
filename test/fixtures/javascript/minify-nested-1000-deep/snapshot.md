@@ -67,3 +67,12 @@ x=a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+
 …
 a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&a&&g(),g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 17914, sha256 1aa8745576190181
+x=a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+a+
+…
+:l961:l962:l963:l964:l965:l966:l967:l968:l969:l970:l971:l972:l973:l974:l975:l976:l977:l978:l979:l980:l981:l982:l983:l984:l985:l986:l987:l988:l989:l990:l991:l992:l993:l994:l995:l996:l997:l998:l999:g();
+```

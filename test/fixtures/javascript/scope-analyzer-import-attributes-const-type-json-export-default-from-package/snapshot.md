@@ -34,3 +34,9 @@ export { default } from "./package.json"with{ type: "json" };
 ```
 const type="json";export{default}from"./package.json"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const type = "json"; export { default } from "./package.json" with { type: "json" };
+```

@@ -26,3 +26,10 @@ await using x = bar();
 ```
 await using x=bar();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+await using x = bar();
+
+```

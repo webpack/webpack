@@ -45,3 +45,9 @@ a {
 ```
 a,b{x:1;y:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1}a{y:2}b{x:1}b{y:2}
+```

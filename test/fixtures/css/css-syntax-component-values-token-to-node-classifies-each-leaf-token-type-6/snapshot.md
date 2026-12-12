@@ -21,3 +21,9 @@ error[10,10]:eof-in-qualified-rule
 ```
 Url[0,10] value="a.png" value[4,9]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+url(a.png)
+```

@@ -32,3 +32,9 @@ warning[0,32]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing
 ```
 <button formmethod=ZzCustomZz></button>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<button formmethod="ZzCustomZz">
+```

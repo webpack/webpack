@@ -50,3 +50,23 @@ _=html`
   </div></div></div></div>
 `;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+_ = html`
+  <div>
+                      ${
+                        a + //
+                        b
+                      }
+  </div>
+  <div><div><div><div>
+                      ${
+                        a + //
+                        b
+                      }
+  </div></div></div></div>
+`
+
+```

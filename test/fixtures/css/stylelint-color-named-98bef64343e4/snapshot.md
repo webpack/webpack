@@ -32,3 +32,9 @@ a {
 ```
 a{background:url(red)no-repeat#639}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background: url(red) no-repeat rebeccapurple; }
+```

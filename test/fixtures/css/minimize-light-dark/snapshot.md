@@ -69,3 +69,19 @@ Stylesheet[109,460]
 ```
 /*! the rule that hands the choice to the user's own preference */html{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){html{--webpack-light:;--webpack-dark:initial}}/*! ...and the two that answer for themselves */html[data-theme=light]{color-scheme:light;--webpack-light:initial;--webpack-dark:}html[data-theme=dark]{color-scheme:dark;--webpack-light:;--webpack-dark:initial}/*! the call, written as the pair the scheme switches */button{background:var(--webpack-light,#aaa)var(--webpack-dark,#444)}:where(:root){--webpack-light:initial;--webpack-dark:}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* Chrome 100 reads `:where()` and no `light-dark()`, which is the window the
+   pair below is written in. */
+
+/*! the rule that hands the choice to the user's own preference */
+html { color-scheme: light dark }
+/*! ...and the two that answer for themselves */
+html[data-theme="light"] { color-scheme: light }
+html[data-theme="dark"] { color-scheme: dark }
+/*! the call, written as the pair the scheme switches */
+button { background: light-dark(#aaa, #444) }
+
+```

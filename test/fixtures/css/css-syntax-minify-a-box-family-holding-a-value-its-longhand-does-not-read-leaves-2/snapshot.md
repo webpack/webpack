@@ -35,3 +35,9 @@ a{inset:inherit 0}
 ```
 a{inset:inherit 0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{inset:inherit 0}
+```

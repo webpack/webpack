@@ -33,3 +33,11 @@ export { "default" as x } from "foo"with{ type: "json" };
 ```
 export{"default"as x}from"foo"with{type:"json"};[0];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { "default" as x } from "foo" with { type: "json" }
+[0]
+
+```

@@ -30,3 +30,9 @@ a {
 ```
 a{myprop:6.123px 3.1234px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { myprop: 6.123px 3.1234px; }
+```

@@ -26,3 +26,10 @@ const a = import("a");
 ```
 const a=import("a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = import("a");
+
+```

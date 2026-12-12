@@ -50,3 +50,18 @@ Stylesheet[0,85]
 ```
 .foo{.baz{.my-selector{opacity:.4}.bar{color:red}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+	.baz {
+		.my-selector {
+			opacity: 0.4;
+		}
+		.bar {
+			color: red;
+		}
+	}
+}
+```

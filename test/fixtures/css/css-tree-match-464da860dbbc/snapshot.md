@@ -32,3 +32,9 @@ a {
 ```
 a{p:1.9deg}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:CALC(1deg + 1grad)}
+```

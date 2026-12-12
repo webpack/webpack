@@ -33,3 +33,9 @@ a {
 ```
 a{list-style:lower-roman url(../img/dino.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: lower-roman url('../img/dino.png') OUTSIDE; }
+```

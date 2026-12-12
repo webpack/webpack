@@ -40,3 +40,9 @@ warning[0,26]:expected-doctype-but-got-start-tag warning[52,52]:expected-closing
 ```
 <p style=color:red><b style=color:red></b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p style="color: #ff0000"><b style="color: #ff0000">
+```

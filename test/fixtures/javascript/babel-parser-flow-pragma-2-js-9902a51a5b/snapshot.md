@@ -30,3 +30,11 @@ foo < x > y;
 ```
 "use strict";foo<x>y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+'use strict';
+// @flow
+foo<x>(y);
+```

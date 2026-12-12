@@ -29,3 +29,9 @@ a {
 ```
 a{display:block}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: /* foo */block/* bar */flow/* baz */; }
+```

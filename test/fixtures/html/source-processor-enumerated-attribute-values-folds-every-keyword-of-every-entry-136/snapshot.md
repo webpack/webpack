@@ -32,3 +32,9 @@ warning[0,37]:expected-doctype-but-got-start-tag warning[37,37]:expected-closing
 ```
 <button popovertargetaction=toggle></button>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<button popovertargetaction="toggle">
+```

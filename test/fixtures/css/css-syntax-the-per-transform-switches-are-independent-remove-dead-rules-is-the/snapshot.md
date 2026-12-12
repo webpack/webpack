@@ -97,3 +97,9 @@ Stylesheet[0,11]
 ```
 .b{y:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{}.b{y:1}
+```

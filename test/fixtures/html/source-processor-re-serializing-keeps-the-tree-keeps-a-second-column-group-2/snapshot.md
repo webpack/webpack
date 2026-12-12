@@ -37,3 +37,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[16,20]:unexpected-start-
 ```
 <dd><table><col><dd></dd><colgroup><col></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<dd><table><col><dd></dd><colgroup><col></table></dd>
+```

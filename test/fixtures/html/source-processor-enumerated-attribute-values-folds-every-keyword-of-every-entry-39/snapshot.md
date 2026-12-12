@@ -32,3 +32,9 @@ warning[0,25]:expected-doctype-but-got-start-tag warning[25,25]:expected-closing
 ```
 <div enterkeyhint=next></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div enterkeyhint="NEXT">
+```

@@ -38,3 +38,9 @@ Stylesheet[0,39]
 ```
 .a{grid-area:var(--a);grid-row-start:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{grid-area:var(--a);grid-row-start:1}
+```

@@ -55,3 +55,9 @@ Stylesheet[0,36]
 ```
 @scope(.x){}@scope(.x){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.x){b c{}}@scope (.x){b c{}}
+```

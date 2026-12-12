@@ -31,3 +31,9 @@ Document[0,192]
 ```
 <!DOCTYPE svg [<!ATTLIST g e:label CDATA #FIXED "kept">]><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><g e:label="kept" e:unused="drop"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE svg [<!ATTLIST g e:label CDATA #FIXED "kept">]><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><g e:label="kept" e:unused="drop"/></svg>
+```

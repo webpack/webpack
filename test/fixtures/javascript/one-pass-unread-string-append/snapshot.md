@@ -202,3 +202,48 @@ console.log("repeat",3);for(var i=0;i<3;i++);console.log("y1"),function(value){v
 ```
 function repeat(count){console.log("repeat",count);for(var i=0;i<count;i++);}repeat(3);function kept(count){return"y"+count}console.log(kept(1));function converted(value){var text=value;text+="z",console.log("converted")}converted({toString:function(){console.log("toString");return""}});function closure(){var text="";return text+="w",function(){return text}}console.log(closure()());var global="";global+="1",console.log("global");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function repeat(count) {
+	var text = "";
+	console.log("repeat", count);
+	for (var i = 0; i < count; i++) text += "x";
+	text += "-";
+}
+repeat(3);
+
+function kept(count) {
+	var text = "";
+	text += "y";
+	return text + count;
+}
+console.log(kept(1));
+
+function converted(value) {
+	var text = value;
+	text += "z";
+	console.log("converted");
+}
+converted({
+	toString: function () {
+		console.log("toString");
+		return "";
+	}
+});
+
+function closure() {
+	var text = "";
+	text += "w";
+	return function () {
+		return text;
+	};
+}
+console.log(closure()());
+
+var global = "";
+global += "1";
+console.log("global");
+
+```

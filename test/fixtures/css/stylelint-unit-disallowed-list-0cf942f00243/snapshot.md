@@ -29,3 +29,9 @@ Stylesheet[0,42]
 ```
 @media speech and (aspect-ratio: 11/5) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media speech and (aspect-ratio: 11/5) { }
+```

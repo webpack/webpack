@@ -21,3 +21,9 @@ Stylesheet[0,26]
 ```
 data-something='true'] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+data-something='true'] { }
+```

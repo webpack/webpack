@@ -29,3 +29,9 @@ a {
 ```
 a{transform:unknown(4)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: UNKNOWN(4); }
+```

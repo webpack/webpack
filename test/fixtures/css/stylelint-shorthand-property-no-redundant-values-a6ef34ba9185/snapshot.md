@@ -34,3 +34,9 @@ a {
 ```
 a{border-color:inherit inherit inherit inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-color: inherit inherit inherit inherit; }
+```

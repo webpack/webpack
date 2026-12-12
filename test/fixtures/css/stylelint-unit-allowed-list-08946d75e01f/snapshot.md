@@ -28,3 +28,9 @@ a {
 ```
 a{background-url:url(10vmin)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-url: URL(10vmin); }
+```

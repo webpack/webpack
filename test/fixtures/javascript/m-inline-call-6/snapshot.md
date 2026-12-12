@@ -89,3 +89,12 @@ x=function f(a){return g(a+1)}(2);y=function f(a){if(a)f(a-1);return g(a)}(2);z=
 ```
 x=g(3),y=function f(a){return a&&f(a-1),g(a)}(2),z=function f(a){return g(a,f)}(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = (function f(a) { return g(a + 1); })(2);
+y = (function f(a) { if (a) f(a - 1); return g(a); })(2);
+z = (function f(a) { return g(a, f); })(2);
+
+```

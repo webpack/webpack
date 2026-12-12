@@ -26,3 +26,18 @@ try {} catch {} finally {}
 ```
 try{}catch{}finally{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+
+}
+catch {
+
+}
+finally {
+
+}
+
+```

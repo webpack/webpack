@@ -27,3 +27,9 @@ class A extends(a, b){}
 ```
 class A extends(a,b){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends (a, b) {}
+```

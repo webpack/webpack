@@ -31,3 +31,9 @@ warning[9,10]:missing-semicolon-after-character-reference warning[14,15]:missing
 ```
 &&=&
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&amp;&amp=&amp
+```

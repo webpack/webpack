@@ -34,3 +34,9 @@ Stylesheet[0,37]
 ```
 .e{}@namespace url(x);.a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.e{}@name\73pace url(x);.a{color:red}
+```

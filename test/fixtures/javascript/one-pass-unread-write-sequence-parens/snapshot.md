@@ -255,3 +255,51 @@ function f(){return console.log("f"),1}function g(){return console.log("g"),2}va
 ```
 function f(){return console.log("f"),1}function g(){return console.log("g"),2}var o={m:function(){return this===o}};function back(n){return f(),g()}function thrown(n,c){if(c)throw f(),g();return 3}function picked(n,c){return c?(f(),g()):0}function added(n){return 5+(f(),g())}function called(n){return(f(),o.m)()}function stated(n){f(),g(),g(),f()}console.log(back(),back(),picked(0,1),picked(0,0),added(),called()),stated();try{thrown(0,1)}catch(e){console.log("caught",e)}console.log(thrown(0,0));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+	console.log("f");
+	return 1;
+}
+function g() {
+	console.log("g");
+	return 2;
+}
+var o = {
+	m: function () {
+		return this === o;
+	}
+};
+function back(n) {
+	return (n = (f(), g()));
+}
+function thrown(n, c) {
+	if (c) throw (n = (f(), g()));
+	return 3;
+}
+function picked(n, c) {
+	if (c) return (n = (f(), g()));
+	return 0;
+}
+function added(n) {
+	return 5 + (n = (f(), g()));
+}
+function called(n) {
+	return (n = (f(), o.m))();
+}
+function stated(n) {
+	n = (f(), g());
+	for (n = (g(), f()); 0; );
+}
+console.log(back(), back(), picked(0, 1), picked(0, 0), added(), called());
+stated();
+try {
+	thrown(0, 1);
+} catch (e) {
+	console.log("caught", e);
+}
+console.log(thrown(0, 0));
+
+```

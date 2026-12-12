@@ -32,3 +32,9 @@ a {
 ```
 a{color:hwb(-30 10% 10%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:hwb(-30 10% 10%)}
+```

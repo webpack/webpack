@@ -35,3 +35,12 @@ function f() {
 ```
 let a=0;function f(){return a+a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+					let a = 0;
+					function f() { return a + a; }
+				
+```

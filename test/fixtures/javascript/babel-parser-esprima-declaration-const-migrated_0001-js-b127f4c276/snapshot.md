@@ -28,3 +28,10 @@ Program[0,17] sourceType="module"
 ```
 {const x=42}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ const x = 42 }
+
+```

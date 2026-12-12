@@ -35,3 +35,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[10,15]:unexpected-start-
 ```
 <p><svg><desc>d</desc></svg><table></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><table><svg><desc>d</desc>
+```

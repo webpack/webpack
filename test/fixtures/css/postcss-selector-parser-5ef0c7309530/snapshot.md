@@ -29,3 +29,9 @@ Stylesheet[0,31]
 ```
 .bar{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.bar /* comment 3 */{color:red}
+```

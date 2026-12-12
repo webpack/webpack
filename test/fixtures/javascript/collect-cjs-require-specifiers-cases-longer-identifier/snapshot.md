@@ -30,3 +30,9 @@ require("./a");
 ```
 requireX("./nope");require("./a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+requireX("./nope"); require("./a");
+```

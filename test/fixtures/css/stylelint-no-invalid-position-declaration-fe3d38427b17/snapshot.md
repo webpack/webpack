@@ -29,3 +29,11 @@ Stylesheet[0,31]
 ```
 @mixin --foo(){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@mixin --foo() {
+	color: red;
+}
+```

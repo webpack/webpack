@@ -37,3 +37,12 @@ C;
 ```
 class C{m(){return C}}C;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+					class C { m() { return C; } }
+					C;
+				
+```

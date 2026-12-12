@@ -38,3 +38,10 @@ Program[0,39] sourceType="module"
 ```
 (function(){return;var a;x()})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { return; var a; x() })()
+
+```

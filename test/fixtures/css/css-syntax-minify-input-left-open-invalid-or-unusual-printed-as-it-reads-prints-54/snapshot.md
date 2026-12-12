@@ -48,3 +48,10 @@ a{margin:0em\ -0 .25rem 0;b:c}
 ```
 a{margin:0em\ -0 .25rem 0;b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}a{margin:0em\ -0.25rem 0rem}a{b
+:c}
+```

@@ -39,3 +39,9 @@ class A {
 ```
 class A{#p;m(){return this.#p}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { #p; m() { return this.#p; } }
+```

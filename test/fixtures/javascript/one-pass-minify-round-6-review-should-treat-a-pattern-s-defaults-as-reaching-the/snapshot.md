@@ -85,3 +85,9 @@ console.log(
 ```
 function run(o,c){var{cb=read}=o;c(cb);var v=1;function read(){return v}return read()}console.log(run({},function(f){console.log(f())}));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function run(o,c){var{cb=read}=o;c(cb);var v=1;function read(){return v}return read()}console.log(run({},function(f){console.log(f())}));
+```

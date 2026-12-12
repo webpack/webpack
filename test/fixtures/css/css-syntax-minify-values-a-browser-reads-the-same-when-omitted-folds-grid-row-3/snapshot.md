@@ -29,3 +29,9 @@ a {
 ```
 a{grid-area:--x/1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-area:--x/1}
+```

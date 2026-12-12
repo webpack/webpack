@@ -32,3 +32,9 @@ a {
 ```
 a{something:#000,#fff,#12345aa}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { something:#000,#fff,#12345aa; }
+```

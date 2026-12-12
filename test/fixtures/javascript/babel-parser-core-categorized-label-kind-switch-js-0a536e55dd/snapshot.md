@@ -28,3 +28,12 @@ Program[0,25] sourceType="module"
 ```
 {a:switch(i){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  a: switch (i) {
+  }
+}
+```

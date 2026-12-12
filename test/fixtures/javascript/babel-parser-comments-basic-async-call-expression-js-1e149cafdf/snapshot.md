@@ -18,3 +18,10 @@ Program[0,32] sourceType="module"
 ```
 async();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async /* 1 */ (/* 2 */) /* 3 */
+
+```

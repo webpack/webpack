@@ -40,3 +40,9 @@ Stylesheet[0,27]
 QualifiedRule[0,27] name="" value=""
 Declaration[17,26] name="color" value=""
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a .b url(p.png){color:red}
+```

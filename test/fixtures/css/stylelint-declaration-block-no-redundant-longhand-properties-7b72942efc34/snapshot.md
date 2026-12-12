@@ -31,3 +31,9 @@ a {
 ```
 a{scroll-margin-inline:1px 2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scroll-margin-inline-start: 1px; scroll-margin-inline-end: 2px; }
+```

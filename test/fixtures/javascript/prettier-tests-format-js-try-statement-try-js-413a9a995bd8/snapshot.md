@@ -25,3 +25,13 @@ try {} finally {}
 ```
 try{}finally{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try
+/* missing comment */
+{;}
+finally {}
+
+```

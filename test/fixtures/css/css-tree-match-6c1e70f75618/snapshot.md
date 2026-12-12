@@ -28,3 +28,9 @@ a {
 ```
 a{p:acos(2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:acos(2)}
+```

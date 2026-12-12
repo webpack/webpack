@@ -39,3 +39,14 @@ class A extends B {
 ```
 class A extends B{constructor(){super()?.b}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B {
+    constructor(){
+        super()?.b;
+    }
+}
+
+```

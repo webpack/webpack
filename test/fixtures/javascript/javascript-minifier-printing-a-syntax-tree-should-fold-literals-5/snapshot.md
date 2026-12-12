@@ -64,3 +64,10 @@ RegExp.prototype.toString=f;BigInt.prototype.toString=g;x=[/a/.toString(),1n.toS
 ```
 RegExp.prototype.toString=f,BigInt.prototype.toString=g,x=[/a/.toString(),1n.toString(),""+/b/,`${/c/}`];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+RegExp.prototype.toString=f;BigInt.prototype.toString=g;x=[/a/.toString(),1n.toString(),""+/b/,`${/c/}`]
+
+```

@@ -109,3 +109,9 @@ x=[[1,2].concat(1).concat(2,["a"]),[].concat([],[3],[]),[].concat(1,y),[].concat
 ```
 x=[[1,2,1,2,"a"],[3],[1].concat(y),[1].concat(...y),[],2,"1-2-3"];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[[1,2].concat(1).concat(2,["a"]),[].concat([],[3],[]),[].concat(1,y),[].concat(1,...y),[].concat(),[1].concat(2).length,[].concat(1).concat([2,3]).join("-")];[1].concat(2)
+```

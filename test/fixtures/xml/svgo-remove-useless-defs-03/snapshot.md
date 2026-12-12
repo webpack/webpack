@@ -86,3 +86,36 @@ Document[0,410]
     <path/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg>
+    <linearGradient>
+        <stop/>
+        <stop/>
+    </linearGradient>
+    <radialGradient>
+        <stop/>
+        <stop/>
+    </radialGradient>
+    <pattern>
+        <rect/>
+    </pattern>
+    <clipPath>
+        <path/>
+    </clipPath>
+    <mask>
+        <rect/>
+    </mask>
+    <marker>
+        <path/>
+    </marker>
+    <symbol>
+        <rect/>
+    </symbol>
+    <solidColor/>
+    <path/>
+</svg>
+
+```

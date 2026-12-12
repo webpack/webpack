@@ -47,3 +47,9 @@ a{color:lab(50% 100 -100)}
 ```
 a{color:red;color:lab(50% 100 -100)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;color:lab(50% 100 -100)}
+```

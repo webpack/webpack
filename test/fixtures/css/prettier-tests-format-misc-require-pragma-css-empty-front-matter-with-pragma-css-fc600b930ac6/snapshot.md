@@ -34,3 +34,15 @@ Stylesheet[0,59]
 ```
 --- --- .class{display:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+---
+
+/** @prettier */
+
+.class {    display: none;    }
+
+```

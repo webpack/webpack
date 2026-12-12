@@ -36,3 +36,9 @@ if({}?x.r():y){}
 ```
 x.r();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if({}?x.r():y){}
+```

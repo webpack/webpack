@@ -29,3 +29,10 @@ bc {
 ```
 .Abc{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.\41
+bc{color:red}
+```

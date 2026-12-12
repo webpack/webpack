@@ -47,3 +47,9 @@ a :where(a, b) {
 ```
 a :where(a,b){color:red}:where(c,d){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a :where(a, b) { color: red; } :where(c, d) { color: red; }
+```

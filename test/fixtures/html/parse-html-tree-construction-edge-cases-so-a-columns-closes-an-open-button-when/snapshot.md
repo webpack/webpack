@@ -28,3 +28,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[9,17]:unexpected-start-t
 ```
 <button>a</button><button>b</button>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<button>a<button>b
+```

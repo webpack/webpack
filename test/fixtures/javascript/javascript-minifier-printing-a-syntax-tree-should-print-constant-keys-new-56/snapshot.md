@@ -39,3 +39,9 @@ export function s(n){if(n)return n;else return}
 ```
 export function s(n){if(n)return n}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function s(n){if(n)return n;else return}
+```

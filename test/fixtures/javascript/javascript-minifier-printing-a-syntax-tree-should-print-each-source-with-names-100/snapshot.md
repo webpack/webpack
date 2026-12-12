@@ -105,3 +105,10 @@ var re=/[/]\//g,s=/x/dgimsuy,v=/[a]/v;t=`a${b}c\${x}A`+String.raw`\n${x}\t`,u=`l
 ```
 var re=/[/]\//g,s=/x/dgimsuy,v=/[a]/v;t=`a${b}c\${x}A`+String.raw`\n${x}\t`,u=`line\nbreak`,tag`\unicode`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var re = /[/]\//g, s = /x/dgimsuy, v = /[a]/v; t = `a${b}c` + `\${x}` + `\u{41}` + String.raw`\n${x}\t`; u = `line
+break`; tag`\unicode`;
+```

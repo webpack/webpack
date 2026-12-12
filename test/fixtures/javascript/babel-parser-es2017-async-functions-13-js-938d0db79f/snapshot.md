@@ -37,3 +37,9 @@ Program[0,52] sourceType="module"
 ```
 (function(x){async function inner(){await x}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(x) { async function inner() { await x } })
+```

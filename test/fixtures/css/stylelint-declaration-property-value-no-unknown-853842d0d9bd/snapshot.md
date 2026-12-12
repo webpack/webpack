@@ -33,3 +33,9 @@ a {
 ```
 a{font-size:calc(1em + 2px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-size: calc(1em + 2px); }
+```

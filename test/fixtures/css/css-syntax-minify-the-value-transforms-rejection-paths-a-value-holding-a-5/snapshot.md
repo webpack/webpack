@@ -30,3 +30,9 @@ a {
 ```
 a{background-repeat:var(--x)var(--x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-repeat:var(--x)var(--x)}
+```

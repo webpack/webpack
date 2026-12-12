@@ -27,3 +27,10 @@ Stylesheet[0,18]
 ```
 .ab.cd, .ef.gh {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.ab.cd, 
+.ef.gh {}
+```

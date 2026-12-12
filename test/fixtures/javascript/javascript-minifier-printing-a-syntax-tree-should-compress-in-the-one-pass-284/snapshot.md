@@ -46,3 +46,9 @@ function f(x){return[(g(),0,h()),(0,a).b]}
 ```
 function f(n){return[(g(),0,h()),(0,a).b]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){return[(g(),0,h()),(0,a).b]}
+```

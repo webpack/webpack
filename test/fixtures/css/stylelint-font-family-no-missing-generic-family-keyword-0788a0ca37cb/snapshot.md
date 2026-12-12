@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:"  Lucida Grande "}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { fOnT-fAmIlY: '  Lucida Grande '; }
+```

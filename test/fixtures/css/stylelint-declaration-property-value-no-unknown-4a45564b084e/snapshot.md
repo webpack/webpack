@@ -32,3 +32,9 @@ a {
 ```
 a{line-height:random(10,50)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { line-height: random(10, 50); }
+```

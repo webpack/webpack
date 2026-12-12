@@ -42,3 +42,9 @@ a{inset:1px 2px}
 ```
 a{top:1px;bottom:1px;left:2px;right:2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{top:1px;bottom:1px;left:2px;right:2px}
+```

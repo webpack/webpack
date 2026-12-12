@@ -33,3 +33,9 @@ a{color:pinK}
 ```
 a{color:pinK}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:pin\212A}
+```

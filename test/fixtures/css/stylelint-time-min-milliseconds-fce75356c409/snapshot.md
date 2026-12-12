@@ -28,3 +28,9 @@ a {
 ```
 a{animation-delay:-.15s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-delay: -150ms; }
+```

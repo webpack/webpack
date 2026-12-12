@@ -32,3 +32,9 @@ a&amp;b<i></i>
 ```
 a&b<i></i>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a&amp;b<i>
+```

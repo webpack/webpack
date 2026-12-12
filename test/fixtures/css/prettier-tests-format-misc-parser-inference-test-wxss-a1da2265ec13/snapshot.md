@@ -30,3 +30,11 @@ view.foo {
 ```
 view.foo{font-size:14rpx}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+view.foo {font-size: 14rpx;
+}
+
+```

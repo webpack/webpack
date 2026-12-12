@@ -51,3 +51,9 @@ Stylesheet[0,53]
 ```
 @media screen and not ((min-width:1px) and (max-width:2px)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen and not (1px<=width<=2px){a{color:red}}
+```

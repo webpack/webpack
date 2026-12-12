@@ -33,3 +33,9 @@ Document[0,28]
 ```
 <!doctype html><body><base>A
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><body><base>A
+```

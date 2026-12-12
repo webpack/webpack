@@ -46,3 +46,9 @@ Stylesheet[0,52]
 ```
 @supports(display:grid){.a{width:calc(var(--w)*2)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{width:calc(var(--w)*2)}}
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{font-family:"math",serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "math" /* foo */, serif; }
+```

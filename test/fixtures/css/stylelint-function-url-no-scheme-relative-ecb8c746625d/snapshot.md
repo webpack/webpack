@@ -29,3 +29,9 @@ a {
 ```
 a{background-image:url(data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs=)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: url('data:image/gif;base64,R0lGODlhAQABAIAAAAUEBAAAACwAAAAAAQABAAACAkQBADs='); }
+```

@@ -35,3 +35,10 @@ y);
 a{b:url(x\
 y)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:url(x\
+y)}
+```

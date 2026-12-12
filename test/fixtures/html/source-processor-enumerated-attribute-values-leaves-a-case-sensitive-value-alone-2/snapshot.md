@@ -33,3 +33,9 @@ warning[0,31]:expected-doctype-but-got-start-tag warning[31,31]:expected-closing
 ```
 <div id=MyId class=MyClass></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div id="MyId" class="MyClass">
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{p:revert-layer}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:revert-layer}
+```

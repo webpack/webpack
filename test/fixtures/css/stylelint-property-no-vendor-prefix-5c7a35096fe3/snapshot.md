@@ -28,3 +28,9 @@ a {
 ```
 a{-o-columns:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -o-columns: 2; }
+```

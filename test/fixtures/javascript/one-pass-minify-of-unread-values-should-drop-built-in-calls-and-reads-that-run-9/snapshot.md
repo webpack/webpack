@@ -42,3 +42,9 @@ Object.prototype.x=f;Object.prototype.x;
 ```
 Object.prototype.x=f,Object.prototype.x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype.x=f;Object.prototype.x
+```

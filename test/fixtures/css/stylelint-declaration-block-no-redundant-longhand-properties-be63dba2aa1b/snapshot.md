@@ -31,3 +31,9 @@ a {
 ```
 a{scroll-padding-inline:1px 2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scroll-padding-inline-start: 1px; scroll-padding-inline-end: 2px; }
+```

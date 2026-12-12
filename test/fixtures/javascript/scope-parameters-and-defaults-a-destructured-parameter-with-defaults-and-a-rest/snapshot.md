@@ -47,3 +47,9 @@ function f(a, b = a, [c, d = c] = a, ...rest) {
 ```
 function f(a,b=a,[c,d=c]=a,...rest){var a2;return a+c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a, b = a, [c, d = c] = a, ...rest) { var a2; return a + c; }
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{border-left:1rem solid#ccc}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-left: 1rem solid #ccc; }
+```

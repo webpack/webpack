@@ -30,3 +30,9 @@ a {
 ```
 a{gap:var(--a)var(--a)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{gap:var(--a)var(--a)}
+```

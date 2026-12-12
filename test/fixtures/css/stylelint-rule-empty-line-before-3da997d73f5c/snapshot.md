@@ -26,3 +26,12 @@ Stylesheet[0,39]
   a {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media { b {}
+
+/* comment here*/
+a {} }
+```

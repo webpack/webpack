@@ -53,3 +53,15 @@ k(h());
 ```
 function h(){if(g(),f(),null)return x();return a,b}k(h());k(h());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function h() {
+	if ((g(), f(), null)) return x();
+	return (a, b);
+}
+k(h());
+k(h());
+
+```

@@ -25,3 +25,15 @@ try {} catch {}
 ```
 try{}catch{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+
+}
+catch {
+  
+}
+
+```

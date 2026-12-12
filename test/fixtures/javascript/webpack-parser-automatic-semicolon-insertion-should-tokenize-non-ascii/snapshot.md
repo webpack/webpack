@@ -30,3 +30,9 @@ var café = 2;
 ```
 var π=1;var café=2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var π = 1; var café = 2;
+```

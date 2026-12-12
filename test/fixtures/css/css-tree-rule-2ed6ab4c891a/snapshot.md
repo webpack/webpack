@@ -27,3 +27,9 @@ yellow {
 ```
 yellow{p:yellow}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+yellow{p:yellow}
+```

@@ -29,3 +29,9 @@ a {
 ```
 a{border-color:currentcolor}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-color:currentcolor currentcolor}
+```

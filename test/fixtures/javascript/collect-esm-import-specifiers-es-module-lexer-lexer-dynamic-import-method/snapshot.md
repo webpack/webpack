@@ -30,3 +30,14 @@ class A {
 ```
 class A{import(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      class A {
+        import() {
+        }
+      }
+    
+```

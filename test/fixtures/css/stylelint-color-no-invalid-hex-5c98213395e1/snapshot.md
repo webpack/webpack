@@ -34,3 +34,9 @@ a {
 ```
 a{background-image:svg-load("x.svg",fill=url(#a))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: svg-load('x.svg', fill=url(#a)); }
+```

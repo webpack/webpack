@@ -28,3 +28,9 @@ a {
 ```
 a{property:!IE7}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{property:!IE7}
+```

@@ -17,3 +17,9 @@ Program[0,6] sourceType="module"
 ```
 "\x61";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"\x61"
+```

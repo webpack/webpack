@@ -31,3 +31,9 @@ a::before {
 ```
 a:before{content:"one\Atwo"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { content: 'one\Atwo'; }
+```

@@ -60,3 +60,9 @@ Stylesheet[0,79]
 ```
 @layer a{.y{color:blue}.z{color:red}}@layer b{.x{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a;@layer b{.x{color:red}}@layer a{.y{color:blue}}@layer a{.z{color:red}}
+```

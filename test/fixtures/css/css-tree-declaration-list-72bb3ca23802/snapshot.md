@@ -48,3 +48,9 @@ a {
 ```
 a{color:blue;&:hover{color:green}@nest :not(&){color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{ color: blue; &:hover { color: green; } @nest :not(&) { color: red; } }
+```

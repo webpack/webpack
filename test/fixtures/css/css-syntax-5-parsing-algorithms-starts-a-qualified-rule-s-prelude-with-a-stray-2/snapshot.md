@@ -26,3 +26,9 @@ Stylesheet[0,5]
 ```
 {x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{x:1}
+```

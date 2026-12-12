@@ -30,3 +30,9 @@ for (;a; f(g(), h())) ;
 ```
 for(;a;f(g(),h()));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;a;/*#__PURE__*/f(g(),h()));
+```

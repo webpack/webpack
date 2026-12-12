@@ -30,3 +30,11 @@ a();
 ```
 async(a());a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async(a());
+(a());
+
+```

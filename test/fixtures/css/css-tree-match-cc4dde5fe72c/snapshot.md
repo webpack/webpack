@@ -27,3 +27,9 @@ a {
 ```
 a{p:liear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:liear}
+```

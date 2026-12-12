@@ -147,3 +147,36 @@ function before(value){return value===void 0}function after(value){return value!
 ```
 function before(e){return e===void 0}function after(e){return e!==void 0}function spelled(e){return e!==void 0}function member(e){return e.key===void 0?"missing":"set"}function undeclared(){return typeof notDeclaredAnywhere>"u"}console.log(before(),before(0),after(),after(null),spelled(void 0),spelled(""),member({}),member({key:1}),undeclared());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function before(value) {
+	return !(typeof value < "u");
+}
+function after(value) {
+	return !(typeof value > "u");
+}
+function spelled(value) {
+	return !(typeof value == "undefined");
+}
+function member(value) {
+	if (!(typeof value.key < "u")) return "missing";
+	return "set";
+}
+function undeclared() {
+	return !(typeof notDeclaredAnywhere < "u");
+}
+console.log(
+	before(),
+	before(0),
+	after(),
+	after(null),
+	spelled(void 0),
+	spelled(""),
+	member({}),
+	member({ key: 1 }),
+	undeclared()
+);
+
+```

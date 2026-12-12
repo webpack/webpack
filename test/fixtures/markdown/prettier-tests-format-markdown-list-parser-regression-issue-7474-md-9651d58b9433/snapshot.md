@@ -30,3 +30,12 @@ Root[0,27]
      - XXX
 2. XXX
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+1. - XXX
+     - XXX
+2. XXX
+
+```

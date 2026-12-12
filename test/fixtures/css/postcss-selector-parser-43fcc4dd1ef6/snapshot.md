@@ -30,3 +30,9 @@ h1:not(".heading") {
 ```
 h1:not(".heading"){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1:not(".heading"){color:red}
+```

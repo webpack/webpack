@@ -82,3 +82,9 @@ result=function(){function t(){let t=1,e=()=>t;try{throw 2}catch(t){return e()}}
 ```
 result=function(){function t(){let t=1,e=()=>t;try{throw 2}catch(t){return e()}}return t()}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function () { function k() { let e = 1; const g = () => e; try { throw 2 } catch (e) { return g() } } return k() })();
+```

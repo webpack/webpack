@@ -40,3 +40,10 @@ function f() {
 ```
 function f(){return function(){}/2;return;function g(){}/re/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return function () {} / 2; return
+function g() {} /re/ }
+```

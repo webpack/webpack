@@ -27,3 +27,9 @@ Stylesheet[0,34]
 ```
 @font-face{font-display:AUTO}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@FONT-FACE { FONT-DISPLAY: AUTO; }
+```

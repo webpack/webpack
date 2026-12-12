@@ -65,3 +65,9 @@ it(()=>[g(1),g(2)]);
 ```
 it(()=>[g(1),g(2)]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{function f(){return [g(1),g(2)]} class K{} it(()=>f())})()
+```

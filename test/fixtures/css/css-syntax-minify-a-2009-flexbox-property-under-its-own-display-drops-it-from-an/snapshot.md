@@ -37,3 +37,9 @@ Stylesheet[0,43]
 ```
 .a{position:sticky}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{position:sticky;position:-webkit-sticky}
+```

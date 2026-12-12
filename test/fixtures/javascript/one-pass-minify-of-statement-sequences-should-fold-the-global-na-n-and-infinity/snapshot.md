@@ -34,3 +34,9 @@ f(!Infinity,typeof NaN);
 ```
 f(!1,"number");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(!\u0049nfinity,typeof \u004eaN)
+```

@@ -39,3 +39,9 @@ error[5,5]:eof-in-comment error[5,5]:eof-in-qualified-rule
 ```
 {{y/**/}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{{y/*
+```

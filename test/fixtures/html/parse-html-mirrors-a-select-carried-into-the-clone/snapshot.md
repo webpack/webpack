@@ -49,3 +49,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[33,42]:end-tag-too-early
 ```
 <select><button><selectedcontent></selectedcontent></button><option><template><select><button><selectedcontent></selectedcontent></button><option>n</select></template></select>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><button><selectedcontent></button><option><template><select><button><selectedcontent></button><option>n</select></template>
+```

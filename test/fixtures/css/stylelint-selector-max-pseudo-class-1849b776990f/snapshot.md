@@ -32,3 +32,14 @@ Stylesheet[59,226]
 ```
 a:first-child, a:first-child, a:first-child {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-max-pseudo-class */
+a:first-child, /* stylelint-disable-next-line selector-max-pseudo-class */
+a:first-child,
+/* stylelint-disable-next-line selector-max-pseudo-class */
+a:first-child
+{}
+```

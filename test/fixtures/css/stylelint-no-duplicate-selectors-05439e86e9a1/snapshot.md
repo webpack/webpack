@@ -28,3 +28,15 @@ Stylesheet[0,190]
 ```
 a {}a {}a {}a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+/* stylelint-disable-next-line no-duplicate-selectors */
+a {} /* stylelint-disable-next-line no-duplicate-selectors */
+a
+/* stylelint-disable-next-line no-duplicate-selectors */ {}
+a
+{}
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{top:--foo(calc(1px + 2))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: --foo(calc(1px + 2)); }
+```

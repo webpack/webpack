@@ -25,3 +25,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[10,20]:unexpected-start
 ```
 <frameset><frame></frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset><textarea><frame></textarea>
+```

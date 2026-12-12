@@ -21,3 +21,9 @@ Program[0,15] sourceType="module"
 ```
 Object(eval)(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object(eval)(x)
+```

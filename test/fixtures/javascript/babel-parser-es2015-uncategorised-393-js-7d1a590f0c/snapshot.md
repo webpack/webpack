@@ -30,3 +30,10 @@ Program[0,21] sourceType="module"
 ```
 ({set={}})=>set;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({set = {}}) => set;
+
+```

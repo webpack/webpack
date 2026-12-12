@@ -29,3 +29,9 @@ a {
 ```
 a{float:var(--left)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { float: var(--left); }
+```

@@ -38,3 +38,9 @@ a {
 ```
 a{color:lch(var(--lightness) 19.86 200 / 100%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: lch(var(--lightness) 19.86 200 / 100%) }
+```

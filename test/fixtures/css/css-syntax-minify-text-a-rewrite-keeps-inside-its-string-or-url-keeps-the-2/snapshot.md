@@ -34,3 +34,9 @@ Stylesheet[0,21]
 ```
 .s{&.t\ {color:gray}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.s{&.t\ {color:gray}}
+```

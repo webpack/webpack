@@ -21,3 +21,9 @@ a {
   margin: ;
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: ; }
+```

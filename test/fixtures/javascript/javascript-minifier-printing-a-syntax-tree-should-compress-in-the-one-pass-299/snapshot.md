@@ -56,3 +56,9 @@ function f(x,g){if(x){void function(){0}();g();g()}}
 ```
 function f(f,i){if(f)i(),i()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){if(x){void function(){0}();g();g()}}
+```

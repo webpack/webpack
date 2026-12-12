@@ -97,3 +97,9 @@ a{margin:.2em 2em .2em .4em}b{content:"(" counter(x) ")";--x:a)b;background:url(
 ```
 a{margin:.2em 2em.2em.4em}b{content:"("counter(x)")";--x:a)b;background:url(x.png)no-repeat;grid-area:h1-2;width:1.5px;margin:0-2px;padding:calc(1px + 1em)0;font:12px/1.5 a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin:.2em 0 .2em .4em;margin-right:2em}b{margin:0 -2px;padding:calc(1px + 1em) 0;background:url(x.png) no-repeat;content:"(" counter(x) ")";font:12px/1.5 a;grid-area:h1-2;width:1.5px;--x:a)b}
+```

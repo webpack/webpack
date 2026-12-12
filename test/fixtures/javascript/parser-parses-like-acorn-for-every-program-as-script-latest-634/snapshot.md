@@ -30,3 +30,9 @@ $x`;
 x=tag`\u{
 $x`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"x = tag`\\u{\r\n$x`;"
+```

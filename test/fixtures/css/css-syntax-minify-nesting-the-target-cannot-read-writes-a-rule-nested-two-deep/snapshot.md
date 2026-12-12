@@ -48,3 +48,9 @@ a{color:red;& b{& c{color:green}}}
 ```
 a{color:red}:is(a b) c{color:green}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;& b{& c{color:green}}}
+```

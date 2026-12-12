@@ -28,3 +28,9 @@ Stylesheet[0,48]
 ```
 .a{background:url(data:text/plain,%2541<)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url(data:text/plain,%25%34%31%3C)}
+```

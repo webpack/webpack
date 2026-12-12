@@ -32,3 +32,9 @@ warning[27,28]:unexpected-character-implies-table-voodoo warning[28,31]:unexpect
 ```
 <!doctype html>a<i>bc<b>de</b>f<table></table></i>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>a<i>b<table>c<b>d</i>e</b>f
+```

@@ -43,3 +43,9 @@ Stylesheet[0,58]
 ```
 @starting-style{.a{transform:translate(1rem)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{.a{transform:translateX(calc(1rem - 0%))}}
+```

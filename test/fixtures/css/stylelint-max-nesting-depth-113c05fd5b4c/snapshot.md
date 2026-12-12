@@ -39,3 +39,9 @@ a {
 ```
 a{b{.not-ignore-selector{color:#64ffda}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { b { .not-ignore-selector { color: #64FFDA; }}}
+```

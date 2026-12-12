@@ -40,3 +40,9 @@ function f([{ a: [b = c] = d }] = e) {
 ```
 function f([{a:[b=c]=d}]=e){return b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f([{ a: [b = c] = d }] = e) { return b; }
+```

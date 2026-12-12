@@ -33,3 +33,9 @@ s0 {
 ```
 s0{p0:v0}s1{p1:v1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+s0{p0:v0}s1{p1:v1}
+```

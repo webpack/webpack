@@ -27,3 +27,9 @@ import(foo, [1, 2]);
 ```
 import(foo,[1,2]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(foo, [1, 2])
+```

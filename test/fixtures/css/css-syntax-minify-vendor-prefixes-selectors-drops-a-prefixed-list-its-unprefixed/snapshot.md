@@ -55,3 +55,9 @@ input::-webkit-input-placeholder,textarea::-webkit-input-placeholder{color:red}i
 ```
 input::placeholder,textarea::placeholder{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::-webkit-input-placeholder,textarea::-webkit-input-placeholder{color:red}input::placeholder,textarea::placeholder{color:red}
+```

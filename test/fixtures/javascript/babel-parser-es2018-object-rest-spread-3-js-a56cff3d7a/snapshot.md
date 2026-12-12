@@ -30,3 +30,9 @@ Program[0,25] sourceType="module"
 ```
 (function({x,...y}){});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function({x, ...y}) { })
+```

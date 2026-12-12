@@ -26,3 +26,10 @@ var foo, foo;
 ```
 var foo,foo;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo, foo;
+
+```

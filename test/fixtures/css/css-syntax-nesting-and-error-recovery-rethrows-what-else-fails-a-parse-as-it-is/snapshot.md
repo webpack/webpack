@@ -56,3 +56,9 @@ Ident[4,5] startOf:block=-1 endOf:block=-1 startOf:name=-1 endOf:name=-1 startOf
 ```
 a{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}
+```

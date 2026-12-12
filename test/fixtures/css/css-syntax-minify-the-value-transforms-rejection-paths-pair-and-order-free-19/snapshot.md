@@ -33,3 +33,9 @@ a {
 ```
 a{list-style-type:square;list-style-image:url(a.png);list-style-position:inside}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{list-style-type:square;list-style-image:url(a.png);list-style-position:inside}
+```

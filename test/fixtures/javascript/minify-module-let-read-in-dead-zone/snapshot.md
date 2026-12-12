@@ -35,3 +35,12 @@ x;let x;export{};
 ```
 x;let x;export{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x;
+let x;
+export {};
+
+```

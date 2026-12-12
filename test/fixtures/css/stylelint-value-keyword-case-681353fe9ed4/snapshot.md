@@ -28,3 +28,9 @@ a {
 ```
 a{list-style:cUsToM-cOuNtEr-StYle}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: cUsToM-cOuNtEr-StYle; }
+```

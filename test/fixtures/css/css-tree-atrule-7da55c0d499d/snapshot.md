@@ -23,3 +23,9 @@ Stylesheet[0,12]
 ```
 @font-face{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face {
+```

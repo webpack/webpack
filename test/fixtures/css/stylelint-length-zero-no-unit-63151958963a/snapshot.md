@@ -34,3 +34,9 @@ a {
 ```
 a{right:calc(min(100vw,0rem)))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { right: calc(min(100vw, 0rem))); }
+```

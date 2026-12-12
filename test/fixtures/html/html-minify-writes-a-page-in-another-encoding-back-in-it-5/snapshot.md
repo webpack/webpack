@@ -37,3 +37,11 @@ warning[0,28]:expected-doctype-but-got-start-tag warning[45,50]:control-characte
 ```
 "<meta charset=iso-2022-jp><p title=a>\u001b$BF|K\\\u001b(B</p>\n"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<meta charset="iso-2022-jp">
+<p   title="a" >&#27;$BF|K\&#27;(B</p>
+
+```

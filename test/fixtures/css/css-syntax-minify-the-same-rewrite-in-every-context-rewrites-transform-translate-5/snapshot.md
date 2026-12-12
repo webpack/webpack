@@ -45,3 +45,9 @@ Stylesheet[0,59]
 ```
 @supports(display:grid){.a{transform:translate(1px,-2vw)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (display:grid){.a{transform:translate(1px,-2vw)}}
+```

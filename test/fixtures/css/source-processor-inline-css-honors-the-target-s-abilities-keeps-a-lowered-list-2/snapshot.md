@@ -15,3 +15,9 @@ Stylesheet[0,40]
 ```
 error[40,40]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+content:'\''; background: hwb(194 0% 0%)
+```

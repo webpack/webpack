@@ -55,3 +55,9 @@ console.log(
 ```
 console.log((()=>[{value:1}][0])().value,(()=>[{value:1}][0].missing)());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log((()=>{return[{value:1}][0]})().value,(()=>{return[{value:1}][0].missing})());
+```

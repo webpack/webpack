@@ -18,3 +18,9 @@ Stylesheet[0,14]
 ```
 .u-m\00002b  {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.u-m\00002b {}
+```

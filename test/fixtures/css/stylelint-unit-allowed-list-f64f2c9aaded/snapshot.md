@@ -33,3 +33,9 @@ a {
 ```
 a{top:7em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(10em - 3em); }
+```

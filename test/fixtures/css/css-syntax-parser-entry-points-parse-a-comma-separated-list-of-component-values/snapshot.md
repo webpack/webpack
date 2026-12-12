@@ -30,3 +30,9 @@ error[9,9]:eof-in-qualified-rule
   Whitespace[7,8] value=" "
   Ident[8,9] value="d"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a, b c, d
+```

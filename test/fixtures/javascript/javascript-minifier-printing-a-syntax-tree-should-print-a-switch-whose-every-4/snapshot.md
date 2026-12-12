@@ -45,3 +45,9 @@ function f(v){switch(v){case 1:default:g()}}
 ```
 function f(v){g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(v){switch(v){case 1:default:g()}}
+```

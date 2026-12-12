@@ -27,3 +27,9 @@ s {
 ```
 s{p:v}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+s/*test*/{/*test*/p/*test*/:/*test*/v/*test*/}
+```

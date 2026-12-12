@@ -38,3 +38,9 @@ a b{c:d}
 ```
 Ident[6,7]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a b{c:d}@media x{}
+```

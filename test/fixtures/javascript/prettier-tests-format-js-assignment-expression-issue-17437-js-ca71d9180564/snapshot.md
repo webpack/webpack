@@ -28,3 +28,12 @@ didScheduleRenderPhaseUpdateDuringThisPassFoo =
 ```
 didScheduleRenderPhaseUpdateDuringThisPassFoo=didScheduleRenderPhaseUpdate=true;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+didScheduleRenderPhaseUpdateDuringThisPassFoo =
+didScheduleRenderPhaseUpdate
+     = true
+
+```

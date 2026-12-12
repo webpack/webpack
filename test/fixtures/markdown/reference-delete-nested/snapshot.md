@@ -25,3 +25,14 @@ Root[0,32]
 
 H~2~O
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+~a ~~b~~ c~
+
+~~a ~b~ c~~
+
+H~2~O
+
+```

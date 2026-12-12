@@ -40,3 +40,9 @@ warning[35,36]:abrupt-closing-of-empty-comment warning[36,40]:char-in-head-noscr
 ```
 <!doctype html><head><noscript><!-->PASS<!-- --></noscript> <title>t</title></head><p>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><noscript><!-->PASS<!-- --></noscript> <title>t</title></head><p>x
+```

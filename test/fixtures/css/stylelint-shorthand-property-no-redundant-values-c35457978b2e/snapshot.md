@@ -30,3 +30,9 @@ a {
 ```
 a{gap:1rem}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { gap: 1rem 1rem; }
+```

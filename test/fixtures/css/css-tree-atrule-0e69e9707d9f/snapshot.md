@@ -31,3 +31,9 @@ Stylesheet[0,15]
 ```
 @test x y{p:v}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@test x y {p:v}
+```

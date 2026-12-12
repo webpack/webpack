@@ -30,3 +30,9 @@ export { local };
 ```
 const local=1;export{local};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const local = 1; export { local };
+```

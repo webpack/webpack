@@ -94,3 +94,9 @@ a {
 ```
 Hash[8,15] !replace
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#ff0000;margin-top:1px}b{color:red}
+```

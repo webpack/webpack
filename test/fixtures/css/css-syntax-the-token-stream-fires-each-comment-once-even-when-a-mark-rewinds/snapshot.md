@@ -15,3 +15,9 @@ Stylesheet[5,13]
 ```
 error[13,13]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*1*/a/*2*/ b
+```

@@ -178,16 +178,16 @@ Program[0,530] sourceType="module"
 ```
 var log = [];
 function swapped(flag) {
-if (!flag) {
-for (var i = 0; i < 2; i++) log.push("a" + i);
-for (var j = 0; j < 2; j++) log.push("b" + j);
-} else for (var k = 0; k < 2; k++) log.push("c" + k);
+  if (!flag) {
+    for (var i = 0; i < 2; i++) log.push("a" + i);
+    for (var j = 0; j < 2; j++) log.push("b" + j);
+  } else for (var k = 0; k < 2; k++) log.push("c" + k);
 }
 function kept(flag, inner) {
-if (!flag) {
-for (var i = 0; i < 2; i++) log.push("d" + i);
-for (var j = 0; j < 2; j++) log.push("e" + j);
-} else for (var k = 0; k < 2; k++) if (inner) log.push("f" + k);
+  if (!flag) {
+    for (var i = 0; i < 2; i++) log.push("d" + i);
+    for (var j = 0; j < 2; j++) log.push("e" + j);
+  } else for (var k = 0; k < 2; k++) if (inner) log.push("f" + k);
 }
 swapped(false);
 swapped(true);
@@ -213,4 +213,29 @@ var log=[];function swapped(flag){if(flag)for(var k=0;k<2;k++)log.push("c"+k);el
 
 ```
 var log=[];function swapped(flag){if(flag)for(var k=0;k<2;k++)log.push(`c`+k);else{for(var i=0;i<2;i++)log.push(`a`+i);for(var j=0;j<2;j++)log.push(`b`+j)}}function kept(flag,inner){if(!flag){for(var i=0;i<2;i++)log.push(`d`+i);for(var j=0;j<2;j++)log.push(`e`+j)}else for(var k=0;k<2;k++)if(inner)log.push(`f`+k)}swapped(!1),swapped(!0),kept(!1,!1),kept(!0,!0),kept(!0,!1),console.log(log.join());
+```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function swapped(flag) {
+	if (!flag) {
+		for (var i = 0; i < 2; i++) log.push("a" + i);
+		for (var j = 0; j < 2; j++) log.push("b" + j);
+	} else for (var k = 0; k < 2; k++) log.push("c" + k);
+}
+function kept(flag, inner) {
+	if (!flag) {
+		for (var i = 0; i < 2; i++) log.push("d" + i);
+		for (var j = 0; j < 2; j++) log.push("e" + j);
+	} else for (var k = 0; k < 2; k++) if (inner) log.push("f" + k);
+}
+swapped(false);
+swapped(true);
+kept(false, false);
+kept(true, true);
+kept(true, false);
+console.log(log.join());
+
 ```

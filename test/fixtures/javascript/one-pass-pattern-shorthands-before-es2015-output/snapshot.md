@@ -161,3 +161,21 @@ function declared(options){let{width,height:tall,depth=1}=options;return[width,t
 ```
 function declared(t){let{width:e,height:l,depth:i=1}=t;return[e,l,i]}function parameter({name:t,list:[e]}){return t+e}let left,right;({left,right}={left:1,right:2});for(let{key:t}of[{key:"a"}])console.log(t);const literal={left:left,right:right};console.log(declared({width:2,height:3}),parameter({name:"n",list:[1]}),literal);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function declared(options) {
+	const { width, height: tall, depth = 1 } = options;
+	return [width, tall, depth];
+}
+function parameter({ name, list: [first] }) {
+	return name + first;
+}
+let left, right;
+({ left, right } = { left: 1, right: 2 });
+for (const { key } of [{ key: "a" }]) console.log(key);
+const literal = { left, right };
+console.log(declared({ width: 2, height: 3 }), parameter({ name: "n", list: [1] }), literal);
+
+```

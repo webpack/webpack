@@ -39,3 +39,9 @@ Document[0,16]
 ```
 warning[16,16]:expected-named-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</script><!--<b>
+```

@@ -34,3 +34,17 @@ call(1, 2, 3);
 ```
 call(1,2,3);call(1,2,3);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// Unchanged
+call(
+  1, 2,3
+);
+
+
+call(
+  1, 2,3
+);
+```

@@ -46,3 +46,11 @@ if (!!(obj.y = foo())) use();
 ```
 while(!!(obj.x=foo()))use();if(!!(obj.y=foo()))use();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (/*! a */ !!(obj.x = foo())) use();
+if (/*! b */ !!(obj.y = foo())) use();
+
+```

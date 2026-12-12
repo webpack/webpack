@@ -190,3 +190,36 @@ function defined(e){return e??!1}function missing(e){return e??!0}function writt
 ```
 function defined(value){return value!=null&&value}function missing(value){return value==null||value}function written(value){return value!=null?value:!1}function strict(value){return value!=null&&value}function nested(value,other){return other||value!=null&&value}function tested(value){return value?"yes":"no"}var values=[null,void 0,0,"","set",2];console.log(values.map(defined),values.map(missing),values.map(written),values.map(strict),values.map(value=>nested(value,0)),values.map(tested));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function defined(value) {
+	return value != null && value;
+}
+function missing(value) {
+	return value == null || value;
+}
+function written(value) {
+	return value !== null && value !== undefined ? value : false;
+}
+function strict(value) {
+	return null !== value && undefined !== value && value;
+}
+function nested(value, other) {
+	return other || (value != null && value);
+}
+function tested(value) {
+	return (value != null && value) ? "yes" : "no";
+}
+var values = [null, undefined, 0, "", "set", 2];
+console.log(
+	values.map(defined),
+	values.map(missing),
+	values.map(written),
+	values.map(strict),
+	values.map((value) => nested(value, 0)),
+	values.map(tested)
+);
+
+```

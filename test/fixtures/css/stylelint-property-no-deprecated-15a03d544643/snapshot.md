@@ -28,3 +28,9 @@ a {
 ```
 a{grid-column-gap:1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-column-gap: 1px; }
+```

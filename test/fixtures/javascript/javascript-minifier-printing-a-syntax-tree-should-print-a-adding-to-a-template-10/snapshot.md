@@ -46,3 +46,9 @@ function f(x,y,g){return[`a${1}`+`b${x}`]}
 ```
 function f(x,y,g){return[`a1b${x}`]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[`a${1}`+`b${x}`]}
+```

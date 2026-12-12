@@ -35,3 +35,9 @@ Stylesheet[0,49]
 ```
 @supports font-tech(color-COLRv1){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports font-tech( color-COLRv1 ){a{color:red}}
+```

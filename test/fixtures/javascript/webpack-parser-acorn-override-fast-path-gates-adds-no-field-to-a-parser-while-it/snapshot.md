@@ -36,3 +36,9 @@ y = tag`\u`;
 ```
 x=`a${b}c`;y=tag`\u`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = `a${b}c`; y = tag`\u`;
+```

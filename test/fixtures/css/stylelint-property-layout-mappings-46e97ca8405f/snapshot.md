@@ -32,3 +32,9 @@ a {
 ```
 a{transition:padding-left 0 ease}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: padding-left 0 ease; }
+```

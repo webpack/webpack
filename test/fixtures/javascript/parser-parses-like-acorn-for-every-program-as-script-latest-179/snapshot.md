@@ -36,3 +36,9 @@ export * from "b"with{
 ```
 import a from"a"with{type:"json"};export*from"b"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import a from 'a' with { type: 'json' }; export * from 'b' with { type: 'json' };
+```

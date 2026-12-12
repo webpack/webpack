@@ -43,3 +43,9 @@ String.prototype.trim=f;a=[1]+"";
 ```
 String.prototype.trim=f,a="1";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+String.prototype.trim=f;a=[1]+""
+```

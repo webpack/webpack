@@ -26,3 +26,10 @@ if (x) var a;
 ```
 if(x)var a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (x) var a;
+
+```

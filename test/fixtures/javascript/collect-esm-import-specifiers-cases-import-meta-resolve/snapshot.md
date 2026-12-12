@@ -32,3 +32,9 @@ import "./a";
 ```
 import.meta.resolve("./nope");import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import.meta.resolve("./nope"); import "./a";
+```

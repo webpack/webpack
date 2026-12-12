@@ -27,3 +27,10 @@ for (using ofa = x; ;) ;
 ```
 for(using ofa=x;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (using of\u{61} = x;;);
+
+```

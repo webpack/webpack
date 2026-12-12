@@ -34,3 +34,9 @@ warning[28,28]:expected-closing-tag-but-got-eof
 ```
 <!doctype html><math a>x</math>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><math a a=/>x
+```

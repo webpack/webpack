@@ -41,3 +41,9 @@ var Array;x=[Array(1,2),Array()];
 ```
 var Array;x=[Array(1,2),Array()];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var Array;x=[Array(1,2),Array()]
+```

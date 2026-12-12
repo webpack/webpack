@@ -35,3 +35,9 @@ Stylesheet[0,45]
 ```
 @property --foo,--bar{}a{color:--bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo, --bar {} a { color: --bar; }
+```

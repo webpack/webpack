@@ -30,3 +30,15 @@ graphql(
 ```
 graphql(schema,`\nmutation     MarkReadNotificationMutation(\n    $input\n    : MarkReadNotificationData!\n  )\n{ markReadNotification(data: $input ) { notification {seenState} } }`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+graphql(schema, `
+mutation     MarkReadNotificationMutation(
+    $input
+    : MarkReadNotificationData!
+  )
+{ markReadNotification(data: $input ) { notification {seenState} } }`)
+
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{--l:2!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--l:2!important}
+```

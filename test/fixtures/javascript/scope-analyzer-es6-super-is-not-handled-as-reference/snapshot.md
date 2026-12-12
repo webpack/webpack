@@ -48,3 +48,19 @@ class Foo extends Bar {
 ```
 class Foo extends Bar{constructor(){super()}method(){super.method()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				class Foo extends Bar {
+					constructor() {
+						super();
+					}
+
+					method() {
+						super.method();
+					}
+				}
+			
+```

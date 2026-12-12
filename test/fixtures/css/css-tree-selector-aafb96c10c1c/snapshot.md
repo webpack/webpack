@@ -30,3 +30,9 @@ Stylesheet[0,48]
 ```
 [a=b]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[/*test*/a/*test*/=/*test*/b/*test*/]{color:red}
+```

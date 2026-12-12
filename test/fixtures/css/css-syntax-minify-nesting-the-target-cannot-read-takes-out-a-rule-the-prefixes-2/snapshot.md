@@ -51,3 +51,9 @@ a{color:red;&:autofill{color:blue}& b{color:teal}}
 ```
 a{color:red}a:-webkit-autofill{color:blue}a:autofill{color:blue}a b{color:teal}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;&:autofill{color:blue}& b{color:teal}}
+```

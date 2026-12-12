@@ -44,3 +44,9 @@ Stylesheet[0,25]
 ```
 @media print{a{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@m\65 dia print{a{top:0}}
+```

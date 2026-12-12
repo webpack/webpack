@@ -47,3 +47,13 @@ Document[0,160]
 	<path fill="blue" d="M10,10c10,10,30,30,40,40l40-40z"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+	<path fill="blue" d="M10,10c10,10,30,30,40,40l40-40z"/>
+</svg>
+
+```

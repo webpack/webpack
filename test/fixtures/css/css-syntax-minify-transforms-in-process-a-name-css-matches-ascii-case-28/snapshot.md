@@ -28,3 +28,9 @@ a {
 ```
 a{color:ENV(safe-area-inset-top)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:ENV(safe-area-inset-top)}
+```

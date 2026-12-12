@@ -58,3 +58,9 @@ function f(o){let{a}=o,[b,,c]=o;a=1;return a+b+c}
 ```
 function f(o){let{a}=o,[c,,n]=o;return(a=1)+c+n}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o){ let { a } = o, [b, , c] = o; a = 1; return a + b + c }
+```

@@ -58,3 +58,9 @@ t(function(){(new class C{m(){C=1}}).m()});
 ```
 t(function(){(new class n{m(){n=1}}).m()});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+t(function () { new (class C { m() { C = 1; } })().m(); });
+```

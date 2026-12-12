@@ -48,3 +48,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[17,25]:unexpected-select
 ```
 <select><option>A</select><option>B<select><option>C</select><option>D<select><option>E</select><option>F<select><option>G</select>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<select><option>A<select><option>B<select><option>C<select><option>D<select><option>E<select><option>F<select><option>G<select>
+```

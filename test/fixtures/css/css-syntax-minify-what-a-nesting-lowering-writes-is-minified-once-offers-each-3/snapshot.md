@@ -54,3 +54,9 @@ Stylesheet[0,47]
 ```
 .p,.q .r{color:blue}.q .s{color:green}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{color:blue}.q{.r{color:blue}.s{color:green}}
+```

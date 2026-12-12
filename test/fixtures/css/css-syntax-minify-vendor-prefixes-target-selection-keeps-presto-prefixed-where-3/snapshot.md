@@ -45,3 +45,9 @@ a{text-overflow:ellipsis}
 ```
 a{text-overflow:ellipsis}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-overflow:ellipsis}
+```

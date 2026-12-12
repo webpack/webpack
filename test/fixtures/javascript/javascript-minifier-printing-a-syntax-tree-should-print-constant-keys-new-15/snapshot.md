@@ -37,3 +37,9 @@ export class C{#a(){}}
 ```
 export class C{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export class C{#a(){}}
+```

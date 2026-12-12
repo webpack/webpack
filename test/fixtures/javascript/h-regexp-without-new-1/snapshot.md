@@ -56,3 +56,12 @@ var r=new RegExp("a"+"b"+`c${d}`,"g");var s=new RegExp("^"+t);f(r,s);
 ```
 var r=RegExp(`abc${d}`,`g`),s=RegExp(`^`+t);f(r,s);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var r = new RegExp("a" + "b" + `c${d}`, "g");
+var s = new RegExp("^" + t);
+f(r, s);
+
+```

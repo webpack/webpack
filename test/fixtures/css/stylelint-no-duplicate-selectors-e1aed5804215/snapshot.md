@@ -27,3 +27,10 @@ a {}@media print {
   a {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+@media print { a {} }
+```

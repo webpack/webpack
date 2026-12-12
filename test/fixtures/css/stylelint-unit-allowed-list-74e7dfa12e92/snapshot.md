@@ -31,3 +31,10 @@ Stylesheet[0,52]
 ```
 @media (min-width: 10em) and (max-width: 20rem) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width: 10em)
+  and (max-width: 20rem) {}
+```

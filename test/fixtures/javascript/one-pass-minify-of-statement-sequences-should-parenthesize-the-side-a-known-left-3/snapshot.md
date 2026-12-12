@@ -45,3 +45,9 @@ if(0||function(){console.log(3)}());
 ```
 (function(){console.log(3)})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(0||function(){console.log(3)}());
+```

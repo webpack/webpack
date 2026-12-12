@@ -28,3 +28,9 @@ a {
 ```
 a{transition-timing-function:steps(2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition-timing-function:steps(2)}
+```

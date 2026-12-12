@@ -43,3 +43,10 @@ a {
 ```
 a{.x{color:red}color:blue;.y{a:b}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{.x{color:red}color:blue;.y{a:b}}
+
+```

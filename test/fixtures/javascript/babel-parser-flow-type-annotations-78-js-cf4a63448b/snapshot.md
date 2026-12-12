@@ -28,3 +28,9 @@ var foo = bar ? foo : number;
 ```
 var foo=bar?foo:number;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo = bar ? (foo) : number;
+```

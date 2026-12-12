@@ -20,3 +20,11 @@ Root[0,14]
 
 text
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--c-->
+text
+
+```

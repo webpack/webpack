@@ -42,3 +42,9 @@ x =
 ```
 x=class{static#a;static m(){return this.#a}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = class { static #a; static m() { return this.#a } }
+```

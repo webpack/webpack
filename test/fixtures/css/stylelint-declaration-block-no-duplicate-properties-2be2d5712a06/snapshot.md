@@ -38,3 +38,9 @@ p {
 ```
 p{margin:10vw;padding:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { margin: 10vw 10vw; margin: 10vw 10vw; padding: 0; }
+```

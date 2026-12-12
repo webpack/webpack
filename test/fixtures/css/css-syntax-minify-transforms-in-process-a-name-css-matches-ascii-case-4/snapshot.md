@@ -31,3 +31,9 @@ a {
 ```
 a{font-family:Other Face,MyFont}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:Other Face,MyFont}
+```

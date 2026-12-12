@@ -33,3 +33,9 @@ a {
 ```
 a{color:oklch(56.29% .1 241)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklch(56.29% 0.1 241) }
+```

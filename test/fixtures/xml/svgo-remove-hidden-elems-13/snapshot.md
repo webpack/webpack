@@ -45,3 +45,16 @@ Document[0,177]
 ```
 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><defs><path d="M15.852 62.452" id="a"/></defs><use href="#a"/><use href="#a" opacity=".35"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <path d="M15.852 62.452" id="a"/>
+  </defs>
+  <use href="#a"/>
+  <use opacity=".35" href="#a"/>
+</svg>
+
+```

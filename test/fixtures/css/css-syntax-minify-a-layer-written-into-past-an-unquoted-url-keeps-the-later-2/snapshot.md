@@ -73,3 +73,9 @@ Stylesheet[0,75]
 ```
 .z{@layer x{a{b:c}}@media p{q{r:url(/*)}@layer x{d{e:f}}}@layer x{d{e:g}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.z{@layer x{a{b:c}}@media p{q{r:URL( /*)}@layer x{d{e:f}}}@layer x{d{e:g}}}
+```

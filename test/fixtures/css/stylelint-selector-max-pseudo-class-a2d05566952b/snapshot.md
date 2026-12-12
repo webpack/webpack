@@ -32,3 +32,14 @@ Stylesheet[15,94]
 ```
 a:first-child, a:first-child, a:first-child {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+a:first-child, /* a comment */
+a:first-child,
+/* a comment */
+a:first-child
+{}
+```

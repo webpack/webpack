@@ -61,3 +61,9 @@ fn(
 ```
 fn(`a${b}c`,String.raw`x${1}`,a?1:2,true?x:b,a||b,a&&1,a??2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fn(`a${b}c`, String.raw`x${1}`, a ? 1 : 2, true ? x : b, a || b, a && 1, a ?? 2);
+```

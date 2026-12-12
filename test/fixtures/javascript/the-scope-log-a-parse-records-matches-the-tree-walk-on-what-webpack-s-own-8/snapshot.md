@@ -27,3 +27,9 @@ x;
 ```
 do{}while(0);x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+do ; while (0) x;
+```

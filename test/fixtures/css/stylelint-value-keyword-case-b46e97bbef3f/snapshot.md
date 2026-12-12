@@ -28,3 +28,9 @@ a {
 ```
 a{displayblock:BLOCK}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { displayblock: BLOCK; }
+```

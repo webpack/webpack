@@ -30,3 +30,12 @@ function* a() {
 ```
 function*a(){yield import("http")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* a() {
+  yield import('http');
+}
+
+```

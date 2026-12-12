@@ -16,3 +16,9 @@ Stylesheet[0,17]
 ```
 @starting-style {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@starting-style{}
+```

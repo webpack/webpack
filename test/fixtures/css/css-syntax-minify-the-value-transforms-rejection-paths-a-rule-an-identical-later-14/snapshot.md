@@ -44,3 +44,9 @@ Stylesheet[0,59]
 ```
 @media all{@namespace x url(u);b{top:0}@namespace x url(u)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all{@namespace x url(u);b{top:0}@namespace x url(u)}
+```

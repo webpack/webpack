@@ -24,3 +24,10 @@ async function f() {}
 ```
 async function f(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* 1 */async/* 2 */function f () {}
+
+```

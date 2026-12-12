@@ -32,3 +32,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[17,23]:non-html-root
 ```
 <table><colgroup></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><colgroup><html></colgroup></table>
+```

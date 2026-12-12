@@ -34,3 +34,12 @@ warning[20,39]:expected-doctype-but-got-chars
 Hello        World
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- @prettier -->
+
+Hello        World
+
+```

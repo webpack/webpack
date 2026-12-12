@@ -76,3 +76,9 @@ e > f, b + e + a {
 ```
 a d,b+e+a,c,e>f,f+a,y,z{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+e > f, b + e + a { color: red; } c { color: red; } a d { color: red; } z, f + a, y { color: red; }
+```

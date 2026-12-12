@@ -36,3 +36,9 @@ a{place-content:1px 2px}
 ```
 a{align-content:1px;justify-content:2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{place-content:1px;justify-content:2px}
+```

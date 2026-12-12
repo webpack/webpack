@@ -31,3 +31,12 @@ Program[0,38] sourceType="module"
 ```
 {for(using basic=reader();;);}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{
+  for (using basic = reader();;);
+}
+
+```

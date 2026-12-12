@@ -45,3 +45,9 @@ window.Array=f;x=[Array(1,2),Array(0)];
 ```
 window.Array=f,x=[Array(1,2),Array(0)];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+window.Array=f;x=[Array(1,2),Array(0)]
+```

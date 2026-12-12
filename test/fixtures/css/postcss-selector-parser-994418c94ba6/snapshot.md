@@ -37,3 +37,9 @@ Stylesheet[0,34]
 ```
 .class{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*.class,*.class,*.class{color:red}
+```

@@ -43,3 +43,9 @@ Program[0,32] sourceType="module"
 ```
 g(this,()=>1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{g(this,()=>{return 1})})()
+```

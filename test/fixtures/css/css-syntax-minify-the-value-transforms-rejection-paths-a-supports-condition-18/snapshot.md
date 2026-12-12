@@ -36,3 +36,9 @@ Stylesheet[0,51]
 ```
 @supports selector(a:NTH-CHILD(even)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(a:NTH-CHILD(even)){a{color:red}}
+```

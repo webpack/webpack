@@ -33,3 +33,9 @@ a{content:"😀"}
 ```
 @charset "UTF-8";a{content:"😀"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"😀"}
+```

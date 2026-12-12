@@ -26,3 +26,9 @@ div a {
   &#id {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div a { &#id {} }
+```

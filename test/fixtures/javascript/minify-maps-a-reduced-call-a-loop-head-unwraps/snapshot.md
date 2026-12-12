@@ -39,3 +39,16 @@ while (
 ```
 while(function(){tick();return ready()}())work();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (
+	(function () {
+		tick();
+		return ready();
+	})()
+)
+	work();
+
+```

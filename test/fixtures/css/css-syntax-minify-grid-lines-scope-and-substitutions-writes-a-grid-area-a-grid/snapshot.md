@@ -37,3 +37,9 @@ Stylesheet[0,33]
 ```
 .a{grid-area:a/a/a/b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{grid-area:a;grid-column-end:b}
+```

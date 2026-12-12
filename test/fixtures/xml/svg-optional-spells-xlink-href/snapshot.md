@@ -52,3 +52,14 @@ Document[0,176]
 	<use href="#p" xlink:href="#q"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<path id="p" d="M0 0h1"/>
+	<use xlink:href="#p"/>
+	<use href="#p" xlink:href="#q"/>
+</svg>
+
+```

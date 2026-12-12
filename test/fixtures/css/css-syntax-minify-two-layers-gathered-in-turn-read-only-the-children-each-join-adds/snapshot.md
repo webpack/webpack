@@ -76,3 +76,12 @@ length 831, sha256 2992b030fe130657
 ```
 @layer a{.a0{z-index:0}.a2{z-index:2}.a3{z-index:3}.a1{z-index:1}@media print{.m0{top:0}.m1{top:1px}.m2{top:2px}}}@layer b{.b0{z-index:0}.b1{z-index:1}.b2{z-index:2}.b3{z-index:3}@media print{.n0{top:0}.n1{top:1px}.n2{top:2px}}}@layer c{.x,.y{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 480, sha256 3b478f214aefbb05
+@layer a{.a0{z-index:0}}@layer b{.b0{z-index:0}}@layer a{.a1{z-index:1}}@layer b{.b1{z-index:1}}@layer a{.a2{z-index:2}}@layer b{.b2{z-index:2}}@layer a{.a3{z-index:3}}@layer b{.b3{z-index:3}}@layer a
+…
+p:0px}}}@layer a{@media print{.m1{top:1px}}}@layer b{@media print{.n1{top:1px}}}@layer a{@media print{.m2{top:2px}}}@layer b{@media print{.n2{top:2px}}}@layer c{}@layer c{.x{top:0}}@layer c{.y{top:0}}
+```

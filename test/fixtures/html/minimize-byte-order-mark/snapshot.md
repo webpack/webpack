@@ -42,3 +42,14 @@ warning[0,1]:expected-doctype-but-got-chars warning[1,16]:unexpected-doctype war
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+﻿<!DOCTYPE html>
+<html>
+<head><title>byte order mark</title></head>
+<body><p>text</p></body>
+</html>
+
+```

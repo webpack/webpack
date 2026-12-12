@@ -25,3 +25,9 @@ warning[2,3]:invalid-first-character-of-tag-name warning[3,3]:expected-doctype-b
 ```
 </->
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</-
+```

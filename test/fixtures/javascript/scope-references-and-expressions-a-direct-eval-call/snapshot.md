@@ -38,3 +38,9 @@ function f() {
 ```
 const a=1;function f(){eval("a");return a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = 1; function f() { eval('a'); return a; }
+```

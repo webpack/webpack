@@ -32,3 +32,9 @@ Stylesheet[0,48]
 ```
 .a{margin:url(a\"b)";color:red}.b{x:1;y:";top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin:url(a\"b)";color:red}.b{x:1;y:";top:0}
+```

@@ -54,3 +54,16 @@ Document[0,303]
 ```
 <svg height="360" width="480" xmlns="http://www.w3.org/2000/svg"><clipPath id="opacityclip"><path d="M0 0h100v100H0z" opacity="0"/></clipPath><path d="M.5.5h99v99h-99" fill="red"/><path d="M0 0h100v100H0" fill="lime" clip-path="url(#opacityclip)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg width="480" height="360" xmlns="http://www.w3.org/2000/svg">
+  <clipPath id="opacityclip">
+    <rect width="100" height="100" opacity="0"/>
+  </clipPath>
+  <rect x="0.5" y="0.5" width="99" height="99" fill="red"/>
+  <rect width="100" height="100" fill="lime" clip-path="url(#opacityclip)"/>
+</svg>
+
+```

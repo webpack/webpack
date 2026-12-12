@@ -55,3 +55,28 @@ Root[0,128]
 
 [link]: <>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[link](<> "title")
+
+[link](<>)
+
+[link]()
+
+---
+
+![link](<> "title")
+
+![link](<>)
+
+![link]()
+
+---
+
+[link]: <> "title"
+
+[link]: <>
+
+```

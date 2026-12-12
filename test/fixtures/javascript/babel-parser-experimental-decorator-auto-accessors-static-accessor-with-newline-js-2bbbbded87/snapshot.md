@@ -31,3 +31,13 @@ class Foo {
 ```
 class Foo{static accessor;bar}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo {
+  static accessor
+  bar;
+}
+
+```

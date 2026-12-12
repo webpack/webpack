@@ -40,3 +40,10 @@ for(function(){};0;);for(a();0;)x();
 ```
 a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (function () {}; 0;); for (a(); 0;) x();
+
+```

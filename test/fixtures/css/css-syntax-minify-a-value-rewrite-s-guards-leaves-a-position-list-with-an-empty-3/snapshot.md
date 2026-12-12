@@ -32,3 +32,9 @@ a {
 ```
 a{background-position:left top,,right}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background-position:left top,,right}
+```

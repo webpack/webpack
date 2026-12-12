@@ -37,3 +37,9 @@ class A {
 ```
 class A{get=1;set(){}static get}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { get = 1; set() {} static get; }
+```

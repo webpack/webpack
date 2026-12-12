@@ -43,3 +43,9 @@ Program[0,40] sourceType="module"
 ```
 !function(a){g(a,a,a)}("a long string");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(a){g(a,a,a)})("a long string")
+```

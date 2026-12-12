@@ -60,3 +60,9 @@ AtRule[0,34] !skipChildren
 ```
 @media (x:3px){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (x:calc(1px + 2px)){a{b:c}}
+```

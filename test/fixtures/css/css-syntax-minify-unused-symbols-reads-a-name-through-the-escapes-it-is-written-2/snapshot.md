@@ -33,3 +33,9 @@ Stylesheet[0,16]
 ```
 \.esc{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+\.esc{color:red}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{animation:NONE}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: NONE; }
+```

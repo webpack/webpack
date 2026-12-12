@@ -29,3 +29,9 @@ a {
 ```
 a{p:1deg small}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:1deg small}
+```

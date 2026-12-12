@@ -50,3 +50,9 @@ Stylesheet[0,53]
 ```
 .a{line-height:2}.b{font:12px serif}.c{line-height:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{line-height:2}.b{font:12px serif}.c{line-height:2}
+```

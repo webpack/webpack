@@ -63,3 +63,9 @@ Stylesheet[7,125]
 ```
 .a .d{color:red!important;.b{x:y}}@media (x),(y){.c{d:e}}@font-face{}@import "x";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* c */ .a /* s */ .d { color : red /* v */ !important; .b{x:y;z:} } @media (x)/* m */,(y){.c{d:e}} @font-face{} @import "x";
+```

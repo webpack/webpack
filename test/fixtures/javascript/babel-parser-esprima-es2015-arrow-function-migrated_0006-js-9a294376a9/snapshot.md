@@ -31,3 +31,10 @@ e => {
 ```
 e=>{label:42};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+e => { label: 42 }
+
+```

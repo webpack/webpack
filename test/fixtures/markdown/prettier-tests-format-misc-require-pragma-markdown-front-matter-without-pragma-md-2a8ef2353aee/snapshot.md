@@ -45,3 +45,14 @@ something
 
 I     should      stay      as-is   !!
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+something
+---
+
+I     should      stay      as-is   !!
+
+```

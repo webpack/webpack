@@ -34,3 +34,9 @@ Stylesheet[0,46]
 ```
 @layer framework{h1{background:#fff}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer framework { h1 { background: white; } }
+```

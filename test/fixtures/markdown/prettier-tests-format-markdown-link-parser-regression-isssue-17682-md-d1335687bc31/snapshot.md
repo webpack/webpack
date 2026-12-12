@@ -22,3 +22,12 @@ Root[0,38]
 
 link 1{#link__1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[link__1](#link__1)
+
+link 1{#link__1}
+
+```

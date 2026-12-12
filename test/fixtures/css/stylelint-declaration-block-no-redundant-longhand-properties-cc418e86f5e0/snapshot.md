@@ -40,3 +40,11 @@ a {
 ```
 a{font-variant:foo1 foo2 foo3 foo4 foo5 foo6 foo7}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	font-variant: foo1 foo2 foo3 foo4 foo5 foo6 foo7;
+}
+```

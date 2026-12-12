@@ -38,3 +38,9 @@ a=typeof c+[1?null:null];
 ```
 a=typeof c+[/*! keep */null];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a=typeof c+[1?/*! keep */null:null]
+```

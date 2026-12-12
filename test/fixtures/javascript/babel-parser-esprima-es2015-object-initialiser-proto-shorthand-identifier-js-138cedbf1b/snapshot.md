@@ -29,3 +29,10 @@ Program[0,33] sourceType="module"
 ```
 ({["__proto__"]:__proto__,__proto__:null});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ __proto__, __proto__: null })
+
+```

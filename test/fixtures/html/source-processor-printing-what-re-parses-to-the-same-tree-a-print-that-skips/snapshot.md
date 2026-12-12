@@ -47,3 +47,9 @@ warning[0,5]:expected-doctype-but-got-start-tag
 ```
 -doc
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div><b>x</b></div><p>y
+```

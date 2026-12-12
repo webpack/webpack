@@ -29,3 +29,9 @@ a {
 ```
 a{display:var(--x)flow}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:var(--x)flow}
+```

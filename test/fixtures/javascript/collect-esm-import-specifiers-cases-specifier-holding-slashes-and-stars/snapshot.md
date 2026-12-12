@@ -26,3 +26,9 @@ import "./d//e";
 ```
 import"./a/*b*/c";import"./d//e";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import "./a/*b*/c"; import "./d//e";
+```

@@ -30,3 +30,9 @@ a {
 ```
 a{scrollbar-color:red background}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { scrollbar-color: red Background; }
+```

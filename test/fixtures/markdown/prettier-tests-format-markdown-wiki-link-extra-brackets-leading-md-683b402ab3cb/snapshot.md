@@ -17,3 +17,11 @@ Root[0,96]
 ```
 A very long line of markdown with additional brackets as it wraps over [[[the end like this]].
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+A very long line of markdown with additional brackets as it wraps over [[[the end like this]].
+
+
+```

@@ -41,3 +41,9 @@ function f(){;"x";g();return 1}
 ```
 function f(){;"x";return g(),1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){("x");g();return 1}
+```

@@ -164,3 +164,9 @@ x={a,if:if_,b:if_,Infinity:1/0,c:1/0,async,get,set,static:s},x={get(){},set(s){}
 ```
 x={a,if:if_,b:if_,Infinity:1/0,c:1/0,async,get,set,static:s},x={get(){},set(s){},async(){},*gen(){},async*ag(){},get[k](){},set[k](s){},async[k](){},q(){},1(){},[k]:1};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { a: a, if: if_, b: if_, Infinity: 1e999, c: 1e999, async: async, get: get, set: set, static: s }; x = { get() {}, set(v) {}, async() {}, *gen() {}, async *ag() {}, get [k]() {}, set [k](v) {}, async [k]() {}, 'q'() {}, 1() {}, [k]: 1 };
+```

@@ -24,3 +24,9 @@ Stylesheet[0,25]
 ```
 @media (50em < width) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (50em < width) { }
+```

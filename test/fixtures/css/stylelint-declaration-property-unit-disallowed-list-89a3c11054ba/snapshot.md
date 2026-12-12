@@ -30,3 +30,9 @@ a {
 ```
 a{-webkit-animation:foo 3s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation: foo 3s; }
+```

@@ -22,3 +22,9 @@ Stylesheet[0,15]
 ```
 [id~="bar"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[id~="bar"] { }
+```

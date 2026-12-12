@@ -25,3 +25,10 @@ import source x from "x";
 ```
 import source x from"x";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import source x from "x";
+
+```

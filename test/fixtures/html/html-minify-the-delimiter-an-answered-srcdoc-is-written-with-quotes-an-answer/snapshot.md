@@ -69,3 +69,9 @@ html/srcdoc:"<p>a"
 ```
 <p><iframe srcdoc="<p>b"></iframe>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><iframe srcdoc="&lt;p&gt;a"></iframe>
+```

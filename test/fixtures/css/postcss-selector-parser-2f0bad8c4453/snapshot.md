@@ -30,3 +30,9 @@ one#two.three {
 ```
 one#two.three{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+one#two.three{color:red}
+```

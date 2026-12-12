@@ -37,3 +37,9 @@ import "./a";
 ```
 a.if(b)/2;const s="/";import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.if(b) / 2; const s = "/"; import "./a";
+```

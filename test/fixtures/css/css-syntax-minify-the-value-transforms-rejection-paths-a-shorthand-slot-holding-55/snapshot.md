@@ -28,3 +28,9 @@ a {
 ```
 a{mask:url(a.svg)none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask:url(a.svg)none}
+```

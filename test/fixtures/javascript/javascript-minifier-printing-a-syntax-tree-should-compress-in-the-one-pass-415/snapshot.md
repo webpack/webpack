@@ -47,3 +47,9 @@ function f(){{"use "+"strict";g()}h()}
 ```
 function f(){;"use strict";g(),h()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){{"use "+"strict";g()}h()}
+```

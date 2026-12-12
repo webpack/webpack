@@ -34,3 +34,10 @@ a ? b ? async(x, x) : c => {} : e;
 ```
 a?b?async(x,x):c=>{}:e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b ? async(x, x) : c => {} : e;
+
+```

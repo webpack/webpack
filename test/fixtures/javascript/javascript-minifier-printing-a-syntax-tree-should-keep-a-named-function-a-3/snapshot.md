@@ -47,3 +47,9 @@ result=function f(){return function(){return eval("typeof f")}}()();
 ```
 result=function f(){return function(){return eval("typeof f")}}()();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function f() { return function () { return eval("typeof f") } })()();
+```

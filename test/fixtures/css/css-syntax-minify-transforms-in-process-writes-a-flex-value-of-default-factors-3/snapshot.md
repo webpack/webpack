@@ -31,3 +31,9 @@ a {
 ```
 a{flex:max-content}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex:1 1 max-content}
+```

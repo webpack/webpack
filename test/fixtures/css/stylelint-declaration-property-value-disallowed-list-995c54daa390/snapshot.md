@@ -35,3 +35,9 @@ a {
 ```
 a{-webkit-transform:scale3d(1,2,3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-transform: scale3d(1, 2, 3) }
+```

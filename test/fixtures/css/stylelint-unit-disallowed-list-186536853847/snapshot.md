@@ -34,3 +34,9 @@ Stylesheet[0,42]
 ```
 @media print{body{font-size:60dpi}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@MEDIA print { body { font-size: 60dpi } }
+```

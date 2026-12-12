@@ -28,3 +28,9 @@ a {
 ```
 a{list-style:CUSTOM-COUNTER-STYLE}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: CUSTOM-COUNTER-STYLE; }
+```

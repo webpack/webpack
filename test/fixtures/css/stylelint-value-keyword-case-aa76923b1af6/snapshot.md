@@ -36,3 +36,9 @@ a {
 ```
 a{grid-area:[linename1]100px[linename2 linename3]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-area: [linename1] 100px [linename2 linename3]; }
+```

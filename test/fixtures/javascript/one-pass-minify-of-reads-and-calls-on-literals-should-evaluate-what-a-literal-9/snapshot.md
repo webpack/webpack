@@ -66,3 +66,9 @@ Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].jo
 ```
 Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].join("")}console.log(f(1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Array.prototype.join=function(){return"patched"};function f(x){return[+x,"a"].join("")}console.log(f(1));
+```

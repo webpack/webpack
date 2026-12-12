@@ -31,3 +31,10 @@ const x = { async: async, bar: bar };
 ```
 const x={async:async,bar:bar};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = {async, bar};
+
+```

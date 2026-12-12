@@ -31,3 +31,9 @@ a {
 ```
 a{font-family:Apple Color Emoji,emoji}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: "Apple Color Emoji", emoji; }
+```

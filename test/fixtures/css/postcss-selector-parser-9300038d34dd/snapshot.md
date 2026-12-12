@@ -30,3 +30,9 @@ postcss|button {
 ```
 postcss|button{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+postcss|button     {color:red}
+```

@@ -35,3 +35,9 @@ import "./a";
 ```
 a.import("./nope");a.export;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.import("./nope"); a.export; import "./a";
+```

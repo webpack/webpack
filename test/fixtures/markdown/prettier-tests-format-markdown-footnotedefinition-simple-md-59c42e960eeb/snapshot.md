@@ -16,3 +16,10 @@ Root[0,16]
 ```
 [^hello]: world
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[^hello]: world
+
+```

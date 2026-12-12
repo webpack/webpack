@@ -78,3 +78,9 @@ Document[0,35]
         childNodes: Element[6,23] name="mtext" mathml name[7,12] content[13,23] startTag[6,13]
           childNodes: Element[14,23] name="mglyph" mathml name[15,21] content[22,23] startTag[14,22]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<math><mtext>t<mglyph>g</math>after
+```

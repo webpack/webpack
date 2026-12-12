@@ -105,3 +105,19 @@ Document[0,729]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g color="red"><rect fill="currentColor" width="1" height="1"/><circle fill="currentColor" r="1"/></g><g color="red"><rect width="1" height="1"/><unknown/></g><rect color="red" width="1" height="1"/><unknown/><g filter="drop-shadow(1px 1px)"><rect color="red" width="1" height="1"/><circle color="red" r="1"/></g><g text-decoration="underline"><text color="red">a</text><text color="red">b</text></g><rect color="currentColor" width="1" height="1"/><circle color="currentColor" r="1"/><rect color="red" width="1" height="1"/><circle color="blue" r="1"/><rect color="red" width="1" height="1"/><title color="red">t</title></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<g><rect color="red" fill="currentColor" width="1" height="1"/><circle color="red" fill="currentColor" r="1"/></g>
+<g><rect color="red" width="1" height="1"/><unknown color="red"/></g>
+<g><rect color="red" width="1" height="1"/><unknown/></g>
+<g filter="drop-shadow(1px 1px)"><rect color="red" width="1" height="1"/><circle color="red" r="1"/></g>
+<g text-decoration="underline"><text color="red">a</text><text color="red">b</text></g>
+<g><rect color="currentColor" width="1" height="1"/><circle color="currentColor" r="1"/></g>
+<g><rect color="red" width="1" height="1"/><circle color="blue" r="1"/></g>
+<g><rect color="red" width="1" height="1"/><title color="red">t</title></g>
+</svg>
+
+```

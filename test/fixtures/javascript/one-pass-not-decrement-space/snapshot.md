@@ -159,3 +159,23 @@ var b=3,x;!--b&&console.log("zero"),x=!--b,console.log(x,b),x=0< !--b,console.lo
 ```
 var a=0,b=3,x;!--b&&console.log("zero"),x=!--b,console.log(x,b),x=a< !--b,console.log(x,b),x=a<(++b?1:0),console.log(x,b),x=!!--b,console.log(x,b),x=[a< !--b,a<=!--b,- --b,+ ++b,!-b],console.log(x.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 0;
+var b = 3;
+var x;
+if (!--b) console.log("zero");
+x = !--b;
+console.log(x, b);
+x = a < !--b;
+console.log(x, b);
+x = a < (!++b ? 0 : 1);
+console.log(x, b);
+x = !(!--b);
+console.log(x, b);
+x = [a < !--b, a <= !--b, - --b, + ++b, !-b];
+console.log(x.join());
+
+```

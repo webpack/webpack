@@ -27,3 +27,12 @@ Root[0,23]
 6. def
 7. ghi
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+5. abc
+1. def
+999. ghi
+
+```

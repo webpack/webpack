@@ -35,3 +35,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[25,29]:unexpected-cell-i
 ```
 <body><template><tr></tr><td></template></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><template><tr></tr><td></td></template>
+```

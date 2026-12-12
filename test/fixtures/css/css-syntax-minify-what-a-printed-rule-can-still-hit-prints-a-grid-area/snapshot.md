@@ -30,3 +30,9 @@ a {
 ```
 a{grid-area:abcdefghijklm;grid-row-end:b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-area:abcdefghijklm;grid-row-end:b}
+```

@@ -45,3 +45,9 @@ async function() {}();
 ```
 ((...a)=>{})(),(async()=>{})(),function*(){f()}(),async function(){}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+((...a)=>{})(),(async()=>{})(),(function*(){f()})(),(async function(){})()
+```

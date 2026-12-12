@@ -77,3 +77,17 @@ Root[0,54]
       children[1]: TableCell[51,52]
         children: Text[51,52] value="2"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+~~gone~~
+
+- [x] done
+- [ ] todo
+
+|a|b|
+|:-|:-:|
+|1|2|
+
+```

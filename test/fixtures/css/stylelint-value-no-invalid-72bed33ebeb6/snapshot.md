@@ -34,3 +34,9 @@ a {
 ```
 a{top:calc(env(--foo) + 10px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(env(--foo) + 10px); }
+```

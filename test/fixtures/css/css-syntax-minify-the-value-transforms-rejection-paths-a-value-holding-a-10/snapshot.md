@@ -30,3 +30,9 @@ a {
 ```
 a{transform:var(--a)rotate(0deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:var(--a)rotate(0deg)}
+```

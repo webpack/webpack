@@ -30,3 +30,12 @@ function* test() {
 ```
 function*test(){yield new Foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* test() {
+  yield new Foo();
+}
+
+```

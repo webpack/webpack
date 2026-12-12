@@ -30,3 +30,10 @@ Program[0,23] sourceType="module"
 ```
 ({*foo(x,y,z){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ *foo(x, y, z) {} })
+
+```

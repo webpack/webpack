@@ -34,3 +34,9 @@ export { a, b as c };
 ```
 let a,b;export{a,b as c};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a, b; export { a, b as c };
+```

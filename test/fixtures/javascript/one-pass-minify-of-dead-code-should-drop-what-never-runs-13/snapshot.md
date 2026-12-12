@@ -40,3 +40,10 @@ switch(a()){default:{let y}}
 ```
 a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a()) { default: { let y; } }
+
+```

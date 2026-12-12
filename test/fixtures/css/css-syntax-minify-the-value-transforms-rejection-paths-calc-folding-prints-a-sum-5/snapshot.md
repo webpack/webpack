@@ -36,3 +36,9 @@ a {
 ```
 a{x:calc(-1em + 1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(1em - 2em + 1px)}
+```

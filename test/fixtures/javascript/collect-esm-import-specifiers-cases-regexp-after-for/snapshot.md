@@ -31,3 +31,9 @@ import "./a";
 ```
 for(;;)/"/.test(a);import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (;;) /"/.test(a); import "./a";
+```

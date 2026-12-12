@@ -29,3 +29,9 @@ function hello() {
 ```
 function hello(){sayHi()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function hello() { sayHi(); }
+```

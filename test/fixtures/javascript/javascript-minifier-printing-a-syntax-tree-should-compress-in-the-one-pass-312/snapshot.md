@@ -60,3 +60,9 @@ function f(z){var q=z.p;function g(a,b){return a}return[g(x,q),g(y,2)]}
 ```
 function f(n){n.p;return[x,y]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(z){var q=z.p;function g(a,b){return a}return[g(x,q),g(y,2)]}
+```

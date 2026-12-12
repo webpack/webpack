@@ -177,3 +177,9 @@ Program[0,272] sourceType="module"
 ```
 !function(){function a({zAlpha:a=3,zBeta:z}){return a+z}var z={zAlpha:1,zBeta:{zAlpha:2},zSum(){return this.zAlpha}};console.log(z.zAlpha,z.zBeta.zAlpha,z.zSum(),a({zAlpha:4,zBeta:5}),a({zBeta:6}))}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { var zAlpha = 1, zBeta = { zAlpha: 2 }; function h({ zAlpha = 3, zBeta: g }) { return zAlpha + g; } var o = { zAlpha, zBeta, zSum() { return this.zAlpha; } }; console.log(o.zAlpha, o.zBeta.zAlpha, o.zSum(), h({ zAlpha: 4, zBeta: 5 }), h({ zBeta: 6 })); })();
+```

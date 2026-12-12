@@ -39,3 +39,9 @@ a++ / 2;
 ```
 if(a)b;else/re/;a++/2;++/re/.lastIndex;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) b; else /re/; a++ / 2; ++/re/.lastIndex
+```

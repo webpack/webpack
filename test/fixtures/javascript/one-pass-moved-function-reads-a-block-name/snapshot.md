@@ -297,3 +297,59 @@ var mk=function(tag){return function(s){return tag+":"+s}};function inCallback(i
 ```
 var mk=function(t){return function(e){return t+":"+e}};function inCallback(t){if(t.length){let e=mk("escaped");e("warm"),t.forEach(function(t){let s=mk("raw");s("x"),console.log(e(t)+e(""),s(t))})}}function inCatch(t){if(t.length){let e=mk("escaped");e("warm");try{throw mk("raw")}catch(s){console.log(e(t[0])+e(""),s(t[0]))}}}function inBlock(t){if(t.length){let e=mk("escaped");e("warm");{let s=mk("raw");s("x"),console.log(e(t[0])+e(""),s(t[0]))}}}inCallback(["<b>"]),inCatch(["<b>"]),inBlock(["<b>"]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var mk = function (tag) {
+	return function (s) {
+		return tag + ":" + s;
+	};
+};
+function inCallback(items) {
+	if (items.length) {
+		const esc = mk("escaped");
+		esc("warm");
+		var fmt = function (s) {
+			return esc(s) + esc("");
+		};
+		items.forEach(function (item) {
+			const raw = mk("raw");
+			raw("x");
+			console.log(fmt(item), raw(item));
+		});
+	}
+}
+function inCatch(items) {
+	if (items.length) {
+		const esc = mk("escaped");
+		esc("warm");
+		var fmt = function (s) {
+			return esc(s) + esc("");
+		};
+		try {
+			throw mk("raw");
+		} catch (raw) {
+			console.log(fmt(items[0]), raw(items[0]));
+		}
+	}
+}
+function inBlock(items) {
+	if (items.length) {
+		const esc = mk("escaped");
+		esc("warm");
+		var fmt = function (s) {
+			return esc(s) + esc("");
+		};
+		{
+			const raw = mk("raw");
+			raw("x");
+			console.log(fmt(items[0]), raw(items[0]));
+		}
+	}
+}
+inCallback(["<b>"]);
+inCatch(["<b>"]);
+inBlock(["<b>"]);
+
+```

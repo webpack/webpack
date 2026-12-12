@@ -30,3 +30,10 @@ for (const { a } of /b/) {}
 ```
 for(const{a}of/b/){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (const {a} of /b/) {}
+
+```

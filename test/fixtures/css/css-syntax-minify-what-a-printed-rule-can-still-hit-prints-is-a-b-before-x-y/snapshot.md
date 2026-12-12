@@ -35,3 +35,9 @@ Stylesheet[0,22]
 ```
 a b:::before{x:y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(a) b:::before{x:y}
+```

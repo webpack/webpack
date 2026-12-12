@@ -34,3 +34,10 @@ Program[0,32] sourceType="module"
 ```
 {let x=14,y=3,z=1977}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ let x = 14, y = 3, z = 1977 }
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{-webkit-animation-timing-function:ease-in-out}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-animation-timing-function: ease-in-out; }
+```

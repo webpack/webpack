@@ -47,3 +47,13 @@ Program[0,113] sourceType="module"
 ```
 {{{{const[lastCommittedX,lastCommittedY]=multiElement?.lastCommittedPoint??[0,0]}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{{{{
+        const [lastCommittedX, lastCommittedY] =
+          multiElement?.lastCommittedPoint ?? [0, 0];
+}}}}
+
+```

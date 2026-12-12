@@ -52,3 +52,9 @@ Program[0,68] sourceType="module"
 ```
 (function(){var k=42;(class{[k](){}[k+40](){}})})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () { var k = 42; (class { [k]() {} [k + 40]() {} }); }());
+```

@@ -39,3 +39,9 @@ class A {
 ```
 class A{#a;m(){this.#a}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A{#a;m(){this.#a}}
+```

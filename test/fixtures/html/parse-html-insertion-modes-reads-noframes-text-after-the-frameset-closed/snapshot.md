@@ -27,3 +27,9 @@ warning[49,49]:expected-named-closing-tag-but-got-eof
 ```
 <!doctype html><frameset></frameset><noframes>abc</noframes>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><frameset></frameset><noframes>abc
+```

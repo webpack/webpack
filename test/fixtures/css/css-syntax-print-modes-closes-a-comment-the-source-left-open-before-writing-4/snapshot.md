@@ -30,3 +30,9 @@ error[8,8]:eof-in-qualified-rule
 ```
 {y/**/ z}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{y/**/ z
+```

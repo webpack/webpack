@@ -36,3 +36,9 @@ a {
 ```
 a{transition:var(--foo,left)0 ease}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition: var(--foo, left) 0 ease; }
+```

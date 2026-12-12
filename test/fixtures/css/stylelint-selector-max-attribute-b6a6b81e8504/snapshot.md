@@ -35,3 +35,9 @@ Stylesheet[0,54]
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type="text"] { @media print { [name="message"] {} } }
+```

@@ -176,3 +176,36 @@ var log=[];function effect(name){return log.push(name),2}function or(a){var b=ef
 ```
 var n=[];function a(a){return n.push(a),2}function r(n){var r=a("or");return n||=r}function e(n){var r=a("and");return n&&=r}function o(n){var r=a("nullish");return n??=r}function u(n){return n||=3}console.log(r(1),r(0),e(1),e(0),o(1),o(null)),console.log(u(0),u(1),n.join(","));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+function effect(name) {
+	log.push(name);
+	return 2;
+}
+function or(a) {
+	var b = effect("or");
+	a ||= b;
+	return a;
+}
+function and(a) {
+	var b = effect("and");
+	a &&= b;
+	return a;
+}
+function nullish(a) {
+	var b = effect("nullish");
+	a ??= b;
+	return a;
+}
+function pure(a) {
+	var b = 3;
+	a ||= b;
+	return a;
+}
+console.log(or(1), or(0), and(1), and(0), nullish(1), nullish(null));
+console.log(pure(0), pure(1), log.join(","));
+
+```

@@ -38,3 +38,16 @@ Root[0,71]
 __123__
 **456**
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---mycustomparser
+- hello:    world
+-         123
+---
+
+__123__
+**456**
+
+```

@@ -23,3 +23,11 @@ export * from "mod";
 ```
 export*from"mod";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * from "mod";
+
+
+```

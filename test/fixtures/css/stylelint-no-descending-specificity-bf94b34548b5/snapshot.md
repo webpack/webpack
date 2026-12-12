@@ -29,3 +29,9 @@ Stylesheet[0,20]
 ```
 :root{--foo:{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --foo: {}; }
+```

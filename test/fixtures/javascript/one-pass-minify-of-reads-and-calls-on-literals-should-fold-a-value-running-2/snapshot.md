@@ -47,3 +47,9 @@ w();
 ```
 var foo;function w(a){let x=foo;slot+=x;return a}w();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var foo;function w(a){let x=foo;slot+=x;return a}w();
+```

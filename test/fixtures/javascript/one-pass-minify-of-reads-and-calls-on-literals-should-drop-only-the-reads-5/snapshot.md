@@ -41,3 +41,10 @@ other.y;
 ```
 var value=null;value.x;var other=void 0;other.y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var value = null; value.x; var other = void 0; other.y;
+
+```

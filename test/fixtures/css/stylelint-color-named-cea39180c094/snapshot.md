@@ -28,3 +28,9 @@ a {
 ```
 a{not-my-property:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { not-my-property: red; }
+```

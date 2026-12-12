@@ -42,3 +42,22 @@ foo = [width, height, ...margins];
 ```
 foo={width:width,height:height,...margins};foo=[width,height,...margins];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo = /** @type A */ ({
+  // comment
+  width,
+  height,
+  ...margins,
+});
+
+foo = /** @type A */ ([
+  // comment
+  width,
+  height,
+  ...margins,
+]);
+
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{top:1.2%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: 1.2%; }
+```

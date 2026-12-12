@@ -28,3 +28,9 @@ a {
 ```
 a{letter-spacing:1.2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { letter-spacing: 1.2px; }
+```

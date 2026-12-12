@@ -24,3 +24,9 @@ Stylesheet[0,21]
 ```
 a[href='place'] a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[href='place'] a { }
+```

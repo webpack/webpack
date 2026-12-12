@@ -34,3 +34,9 @@ a {
 ```
 a{animation:x 2s linear infinite}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 2s linear;animation-iteration-count:infinite}
+```

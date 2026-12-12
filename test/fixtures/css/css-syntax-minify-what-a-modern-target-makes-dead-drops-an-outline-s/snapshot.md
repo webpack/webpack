@@ -35,3 +35,9 @@ a{outline:auto currentcolor}
 ```
 a{outline:auto currentcolor}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{outline:auto currentcolor}
+```

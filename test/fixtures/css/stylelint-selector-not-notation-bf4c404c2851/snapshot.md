@@ -22,3 +22,9 @@ Stylesheet[0,12]
 ```
 :not(a) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not( a ) {}
+```

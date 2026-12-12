@@ -27,3 +27,9 @@ a {
 ```
 a{--x:"a/*c*/b"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:"a/*c*/b"}
+```

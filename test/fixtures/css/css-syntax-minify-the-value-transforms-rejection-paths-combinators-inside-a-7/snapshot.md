@@ -39,3 +39,9 @@ Stylesheet[0,36]
 ```
 :nth-child(2n of .a>.b){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-child(2n of .a > .b){color:red}
+```

@@ -87,3 +87,9 @@ function f() {
 ```
 function f(){var a=arguments.length>0&&arguments[0]!==undefined?arguments[0]:g();var b=arguments.length>1?arguments[1]:undefined,c=arguments.length>2&&arguments[2]!==void 0?arguments[2]:b;return[a,b,c]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var a=arguments.length>0&&arguments[0]!==undefined?arguments[0]:g();var b=arguments.length>1?arguments[1]:undefined,c=arguments.length>2&&arguments[2]!==void 0?arguments[2]:b;return[a,b,c]}
+```

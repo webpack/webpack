@@ -35,3 +35,9 @@ function f(x = y) {
 ```
 function f(x=y){function y(){}return x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x = y) { function y() {} return x; }
+```

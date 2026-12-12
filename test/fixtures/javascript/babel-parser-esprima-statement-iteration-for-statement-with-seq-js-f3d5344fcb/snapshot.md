@@ -27,3 +27,10 @@ for (a, b, c; ;) ;
 ```
 for(a,b,c;;);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(a,b,c;;);
+
+```

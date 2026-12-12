@@ -42,3 +42,17 @@ Stylesheet[0,69]
 ```
 --- title: Title description: Description --- a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+title: Title
+description: Description
+---
+
+a {
+    color: red;
+}
+
+```

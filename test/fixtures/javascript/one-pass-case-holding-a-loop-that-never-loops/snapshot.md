@@ -87,3 +87,23 @@ var calls=0;function f(){calls++;return 1}function run(x){switch(x){case 1:{for(
 ```
 var calls=0;function f(){return calls++,1}function run(x){if(x===1){var b=5;f()}return[b,calls]}console.log(run(1),run(2));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var calls = 0;
+function f() {
+	calls++;
+	return 1;
+}
+function run(x) {
+	switch (x) {
+		case 1: {
+			for (var b = 5; f() && 0; );
+		}
+	}
+	return [b, calls];
+}
+console.log(run(1), run(2));
+
+```

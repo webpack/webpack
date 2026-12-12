@@ -47,3 +47,18 @@ class B {
 ```
 class A{async;foo(){}}class B{async=1;foo(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  async;
+  foo() {};
+}
+
+class B {
+  async = 1;
+  foo() {}
+}
+
+```

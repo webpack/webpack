@@ -189,3 +189,37 @@ function once(){var calls=0;return{test:function(){return calls++===0},c:1}}func
 ```
 function once(){var n=0;return{test:function(){return n++===0},c:1}}function negatedConditional(n,t){!(n.test(/'/)?n.test(/'/):n.c)&&t()}function orTest(n,t){if(n.test(/'/)||n.test(/'/))t()}function nullishTest(n,t){if(n.test(/'/)??n.test(/'/))t()}var runs=[];function run(n){return function(){runs.push(n)}}negatedConditional(once(),run("negated")),orTest(once(),run("or")),nullishTest(once(),run("nullish")),console.log(runs.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function once() {
+	var calls = 0;
+	return {
+		test: function () {
+			return calls++ === 0;
+		},
+		c: 1
+	};
+}
+function negatedConditional(s, d) {
+	if (!(s.test(/'/) ? s.test(/'/) : s.c)) d();
+}
+function orTest(s, d) {
+	if (s.test(/'/) || s.test(/'/)) d();
+}
+function nullishTest(s, d) {
+	if (s.test(/'/) ?? s.test(/'/)) d();
+}
+var runs = [];
+function run(name) {
+	return function () {
+		runs.push(name);
+	};
+}
+negatedConditional(once(), run("negated"));
+orTest(once(), run("or"));
+nullishTest(once(), run("nullish"));
+console.log(runs.join());
+
+```

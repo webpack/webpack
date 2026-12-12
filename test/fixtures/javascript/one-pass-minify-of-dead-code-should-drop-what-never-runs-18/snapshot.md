@@ -42,3 +42,10 @@ function f(){if(x){throw a}throw a}
 ```
 function f(){throw x,a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { if (x) { throw a } throw a; }
+
+```

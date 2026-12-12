@@ -29,3 +29,9 @@ Stylesheet[0,23]
 ```
 |button{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+|button     {color:red}
+```

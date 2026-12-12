@@ -55,3 +55,9 @@ x &&= y;
 ```
 a<b;a<<b;a<<=b;a===b;a===c;a>>>=b;x&&=y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a < b; a << b; a <<= b; a === b; a === c; a >>>= b; x &&= y;
+```

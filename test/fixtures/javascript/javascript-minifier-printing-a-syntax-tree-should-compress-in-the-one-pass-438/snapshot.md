@@ -45,3 +45,9 @@ function f(){switch(a){case b?1:2:c()}}
 ```
 function f(){a===(b?1:2)&&c()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(a){case b?1:2:c()}}
+```

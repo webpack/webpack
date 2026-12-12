@@ -32,3 +32,9 @@ warning[17,18]:unexpected-right-curly-bracket
 ```
 .f{&:is(a /* c*/)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.f{&:is(a /* c*/)}
+```

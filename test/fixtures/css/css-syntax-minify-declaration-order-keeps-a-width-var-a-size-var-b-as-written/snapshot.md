@@ -38,3 +38,9 @@ a{width:var(--a);size:var(--b)}
 ```
 a{width:var(--a);size:var(--b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:var(--a);size:var(--b)}
+```

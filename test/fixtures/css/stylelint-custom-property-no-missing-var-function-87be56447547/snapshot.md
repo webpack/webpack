@@ -40,3 +40,9 @@ a {
 ```
 a{--foo:10px;--bar:0;top:anchor(--bar bottom,--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 10px; --bar: 0; top: anchor(--bar bottom, --foo); }
+```

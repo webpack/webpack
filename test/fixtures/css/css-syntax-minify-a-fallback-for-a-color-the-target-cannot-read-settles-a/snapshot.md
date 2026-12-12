@@ -47,3 +47,9 @@ a{color:oklch(from red calc(l*.8) c h)}
 ```
 a{color:#d00000;color:oklch(from red calc(l*.8) c h)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:oklch(from red calc(l * 0.8) c h)}
+```

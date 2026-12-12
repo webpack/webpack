@@ -28,3 +28,9 @@ Stylesheet[0,23]
 ```
 @bar{baz:qux(5px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@bar { baz: qux(5px); }
+```

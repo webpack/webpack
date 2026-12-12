@@ -28,3 +28,9 @@ a {
 ```
 a{background-color:-apple-wireless-playback-target-active}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-color: -apple-wireless-playback-target-active; }
+```

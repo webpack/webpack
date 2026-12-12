@@ -39,3 +39,9 @@ a {
 ```
 a{font:normal normal normal normal normal 12px x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:normal normal normal normal normal 12px x}
+```

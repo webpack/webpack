@@ -36,3 +36,10 @@ Program[0,42] sourceType="module"
 ```
 {using x=y;using;z=y}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{ using /* a */ x = y; using // a
+z = y; }
+```

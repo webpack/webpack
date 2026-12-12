@@ -35,3 +35,14 @@ Stylesheet[15,82]
 ```
 a::before, a::before, a::before {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+a::before, /* a comment */
+a::before,
+/* a comment */
+a::before
+{}
+```

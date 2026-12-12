@@ -31,3 +31,10 @@ Program[0,10] sourceType="module"
 ```
 [({a=b}=0)];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[{a=b}=0]
+
+```

@@ -44,3 +44,16 @@ module=await import(`data:text/javascript,\n    console.log("RUN");\n`);module=a
     console.log("RUN");
 `);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+module   =   await import(`data:text/javascript,
+    console.log("RUN");
+`);
+
+module   =   await import(String.raw`data:text/javascript,
+    console.log("RUN");
+`);
+
+```

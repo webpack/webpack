@@ -40,3 +40,9 @@ Stylesheet[0,65]
 ```
 @property --x{syntax:"*";inherits:false;initial-value:#FFFFFF}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --x{syntax:"*";inherits:false;initial-v\61 lue:#FFFFFF}
+```

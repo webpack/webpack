@@ -32,3 +32,9 @@ warning[25,40]:unexpected-doctype warning[40,41]:unexpected-char-in-frameset war
 ```
 <!doctype html><frameset> </frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><frameset><!DOCTYPE html>x <b></b></frameset></frameset>
+```

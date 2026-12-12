@@ -48,3 +48,16 @@ Stylesheet[0,70]
 ```
 .class,.foo,div{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+color: red;
+}div {
+color: red;
+}.class {
+color: red;
+}.test {
+}
+```

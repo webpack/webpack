@@ -32,3 +32,9 @@ a {
 ```
 a{animation:blue 2s linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: blue 2s linear; }
+```

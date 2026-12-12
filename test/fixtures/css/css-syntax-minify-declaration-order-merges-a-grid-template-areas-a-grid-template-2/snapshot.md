@@ -39,3 +39,9 @@ a{grid-template:"a"1fr/1fr;grid-auto-flow:row}
 ```
 a{grid-template:"a"1fr/1fr;grid-auto-flow:row}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template:"a"1fr/1fr;grid-auto-flow:row}
+```

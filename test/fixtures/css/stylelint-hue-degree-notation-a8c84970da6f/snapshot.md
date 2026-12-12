@@ -37,3 +37,9 @@ a {
 ```
 a{color:hsl(170deg 60% 50% / 15%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: hsl(170deg 60% 50% / 15%) }
+```

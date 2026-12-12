@@ -43,3 +43,9 @@ Document[0,14]
 ```
 warning[0,3]:unexpected-start-tag-implies-table-voodoo warning[3,4]:unexpected-character-implies-table-voodoo warning[4,8]:unexpected-start-tag warning[8,9]:unexpected-character-implies-table-voodoo warning[9,13]:unexpected-end-tag-implies-table-voodoo warning[13,14]:unexpected-character-implies-table-voodoo
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<b>x<tr>y</b>z
+```

@@ -29,3 +29,9 @@ Object.create(...[{}]);
 ```
 Object.create({});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.create(...[{}])
+```

@@ -49,3 +49,9 @@ function f(){(function(o){g(o)})({h:h})}
 ```
 function f(){g({h:h})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o){g(o)})({h})}
+```

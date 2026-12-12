@@ -40,3 +40,9 @@ Stylesheet[0,65]
 ```
 .foo{text-align:center;.bar{font-style:italic}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+".foo {\r\n text-align: center;\r\n\r\n.bar {\r\nfont-style: italic;\r\n}\r\n}"
+```

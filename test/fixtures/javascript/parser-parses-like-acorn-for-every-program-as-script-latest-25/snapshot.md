@@ -42,3 +42,9 @@ class A {
 ```
 class A{constructor(){}static constructor(){}async*[Symbol.iterator](){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { 'constructor'() {} static constructor() {} async *[Symbol.iterator]() {} }
+```

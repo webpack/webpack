@@ -26,3 +26,9 @@ var [a] = [];
 ```
 var[a]=[];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var [a] = []
+```

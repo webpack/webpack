@@ -58,3 +58,9 @@ Stylesheet[0,87]
 ```
 @media screen{h1,h2{color:red;background:blue}h3{color:#00f}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{h1{color:red;background:blue}h3{color:#00f}h2{color:red;background:blue}}
+```

@@ -35,3 +35,20 @@ Root[0,64]
   </script>
   after
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+> <!--
+>
+> x
+> -->
+> after
+
+- <script>
+
+  x
+  </script>
+  after
+
+```

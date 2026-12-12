@@ -46,3 +46,9 @@ of / 2;
 ```
 a.if/2;a.in/2;a.of/2;of/2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.if / 2; a.in / 2; a.of / 2; of / 2
+```

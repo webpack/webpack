@@ -52,3 +52,9 @@ x = /re/g;
 ```
 f(...a);[a,b];({a:1});x/y;x/=y;x=/re/g;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(...a); [a, b]; ({ a: 1 }); x / y; x /= y; x = /re/g;
+```

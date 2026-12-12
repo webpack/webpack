@@ -34,3 +34,9 @@ a {
 ```
 a{color:#000}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color(rec2020 0 0 0)}
+```

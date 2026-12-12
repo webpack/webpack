@@ -34,3 +34,9 @@ doSmth(`${x} + ${y} = ${x + y}`);
 ```
 doSmth(`${x} + ${y} = ${x+y}`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+doSmth(`${x} + ${y} = ${x + y}`)
+```

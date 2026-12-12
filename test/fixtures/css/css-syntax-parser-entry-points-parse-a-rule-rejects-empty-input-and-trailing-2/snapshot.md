@@ -25,3 +25,9 @@ undefined
 ```
 a {}b {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{} b{}
+```

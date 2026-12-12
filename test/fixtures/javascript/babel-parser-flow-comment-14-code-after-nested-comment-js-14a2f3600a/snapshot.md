@@ -31,3 +31,12 @@ const c = data => {};
 ```
 let data;const c=data=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let data /*: /* comment *-/T */;
+
+const c = (data/*: /* this is an object *-/ Object */) => {};
+
+```

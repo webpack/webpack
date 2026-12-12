@@ -22,3 +22,10 @@ Stylesheet[0,11]
 ```
 a, .foo {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a,
+	.foo {}
+```

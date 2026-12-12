@@ -199,3 +199,9 @@ var l=[];function t(v){l.push(v);return v}function f(a,b){if(t(a)){if(t(b))l.pus
 ```
 var l=[];function t(v){return l.push(v),v}function f(a,b){t(a)&&t(b)?l.push("c"):l.push("d"),t(a)||t(b)?l.push("c"):l.push("d"),t(a)?t(b)?l.push("c"):l.push("d"):l.push("e"),t(a)&&t(b)?l.push("c"):l.push("d")}f(1,0),f(0,1),console.log(l.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var l=[];function t(v){l.push(v);return v}function f(a,b){if(t(a)){if(t(b))l.push("c");else l.push("d")}else l.push("d");if(t(a))l.push("c");else if(t(b))l.push("c");else l.push("d");if(t(a)){if(t(b))l.push("c");else l.push("d")}else l.push("e");var x;if(t(a)){if(x=t(b))l.push("c");else l.push("d")}else l.push("d")}f(1,0);f(0,1);console.log(l.join())
+```

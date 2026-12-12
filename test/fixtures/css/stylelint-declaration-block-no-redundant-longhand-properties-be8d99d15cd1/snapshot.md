@@ -34,3 +34,9 @@ a {
 ```
 a{border-inline-color:blue;border-inline-style:dashed;border-inline-width:medium}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-inline-color: blue; border-inline-style: dashed; border-inline-width: medium; }
+```

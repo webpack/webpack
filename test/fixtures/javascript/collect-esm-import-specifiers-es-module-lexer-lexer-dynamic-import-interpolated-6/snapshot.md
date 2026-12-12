@@ -24,3 +24,9 @@ Program[0,24] sourceType="module"
 ```
 import(`a${`n${z}`}b`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(`a${ `n${z}` }b`)
+```

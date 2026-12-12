@@ -24,3 +24,13 @@ Stylesheet[0,34]
 ```
 a b {}a/**/b {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+a/* { } */ b {}
+
+a/* test */b {}
+
+```

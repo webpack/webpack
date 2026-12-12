@@ -44,3 +44,9 @@ a {
 ```
 a{color:#493}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color-mix(in hsl,hsl(20 50% 40%),hsl(200 50% 40%))}
+```

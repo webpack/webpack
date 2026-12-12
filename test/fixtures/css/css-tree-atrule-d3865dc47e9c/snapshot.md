@@ -22,3 +22,9 @@ Stylesheet[0,25]
 ```
 @supports (--custom: 1) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (--custom: 1){}
+```

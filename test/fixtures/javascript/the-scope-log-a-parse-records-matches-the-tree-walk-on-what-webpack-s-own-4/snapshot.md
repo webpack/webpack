@@ -41,3 +41,9 @@ f(async x => x, async function named() {});
 ```
 (async function(){await x});f(async x=>x,async function named(){});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(async function () { await x; }); f(async (x) => x, async function named() {});
+```

@@ -32,3 +32,9 @@ Program[0,31] sourceType="module"
 ```
 ({get[x](){},set[x](v){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({get [x]() {}, set [x](v) {}})
+```

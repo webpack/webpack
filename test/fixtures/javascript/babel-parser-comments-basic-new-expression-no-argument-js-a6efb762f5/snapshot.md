@@ -18,3 +18,10 @@ Program[0,24] sourceType="module"
 ```
 new C;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new C /* 1 */ (/* 2 */)
+
+```

@@ -26,3 +26,10 @@ Program[0,27] sourceType="module"
 ```
 console.log(Math.abs(-1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(Math.abs(-1));
+
+```

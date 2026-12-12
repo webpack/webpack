@@ -27,3 +27,16 @@ old
 
 [x](url)
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+# old
+
+```
+old
+```
+
+[x](url)
+
+````

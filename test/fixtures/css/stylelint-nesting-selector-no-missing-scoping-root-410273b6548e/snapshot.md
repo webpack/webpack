@@ -32,3 +32,9 @@ a {
   :is(&.foo, &.bar) {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { :is(&.foo, &.bar) {} }
+```

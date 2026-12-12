@@ -144,3 +144,9 @@ function f(e,t,s){var i;i=e.indexOf("x",t);if(i===-1||i>s)return 1;let n=g(e);r(
 ```
 function f(i,e,n){var t=i.indexOf("x",e);if(t===-1||t>n)return 1;for(g(i),r(),t=2;t;)t--;var a=h();q+=a;var u=h();w(u),w=1;return[h(),2]}function r(){}var q,w;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(e, t, s){ var i; i = e.indexOf("x", t); if (i === -1 || i > s) return 1; let n = g(e); r(n); let o = {a: 1}; o.a; i = 2; while (i) i--; var p = h(); q += p; var u = h(); w(u); w = 1; let m = h(); return [m, 2] } function r(){} var q, w
+```

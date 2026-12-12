@@ -51,3 +51,13 @@ do{/x/}while(false);do{1}while(0);g();do{/x/}while(a);
 ```
 g();do{}while(a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+do /x/; while (false);
+do 1; while (0);
+g();
+do /x/; while (a);
+
+```

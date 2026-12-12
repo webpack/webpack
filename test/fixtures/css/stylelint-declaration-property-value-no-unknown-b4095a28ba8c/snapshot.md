@@ -51,3 +51,9 @@ a {
 ```
 a{transition-timing-function:linear(0 0%,.999 44.8%,.866 58.4%,.998 77.2%,1 100%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-timing-function: linear(0 0%, 0.999 44.8%, 0.866 58.4%, 0.998 77.2%, 1 100%) }
+```

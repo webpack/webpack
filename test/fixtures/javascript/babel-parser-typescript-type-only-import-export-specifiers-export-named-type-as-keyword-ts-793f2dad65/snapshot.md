@@ -30,3 +30,11 @@ export { type as if };
 ```
 const type={};export{type as if};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const type = {};
+export { type as if };
+
+```

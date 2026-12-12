@@ -28,3 +28,9 @@ a {
 ```
 a{background-color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-color: pink; }
+```

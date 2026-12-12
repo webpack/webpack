@@ -36,3 +36,9 @@ a {
 ```
 a{border-width:thin 1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-top-width:thin;border-right-width:1px;border-bottom-width:thin;border-left-width:1px}
+```

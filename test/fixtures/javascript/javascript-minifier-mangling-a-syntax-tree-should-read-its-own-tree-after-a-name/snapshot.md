@@ -59,3 +59,9 @@ console.log((new K).get());
 ```
 class K{#first=1;#second=2;get(){return this.#first+this.#second}}console.log((new K).get());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class K { #first = 1; #second = 2; get() { return this.#first + this.#second; } } console.log(new K().get());
+```

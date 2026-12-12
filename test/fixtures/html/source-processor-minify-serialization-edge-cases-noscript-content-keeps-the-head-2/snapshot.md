@@ -28,3 +28,10 @@ warning[31,35]:char-in-head-noscript warning[35,46]:unexpected-end-tag warning[4
 <!doctype html><head><noscript>PASS</noscript></head>
 <body>x</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><head><noscript>PASS</noscript></head>
+<body>x
+```

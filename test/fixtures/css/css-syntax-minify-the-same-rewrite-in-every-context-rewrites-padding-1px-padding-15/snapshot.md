@@ -40,3 +40,9 @@ Stylesheet[0,40]
 ```
 .p{.a{padding:env(safe-area-inset-top)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{padding:env(safe-area-inset-top)}}
+```

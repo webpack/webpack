@@ -32,3 +32,9 @@ Stylesheet[0,25]
 ```
 :matches(.a,,){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:matches(.a,,){color:red}
+```

@@ -54,3 +54,9 @@ function f(){"use strict";g()}function h(){x=g();k(x)}
 ```
 function f(){"use strict";g()}function h(){x=g(),k(x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ 'use strict'; g() } function h(){ x = g(); k(x) }
+```

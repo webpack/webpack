@@ -33,3 +33,9 @@ a{bacKground:red}
 ```
 a{bacKground:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{bac\212Aground:red}
+```

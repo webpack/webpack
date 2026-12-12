@@ -38,3 +38,10 @@ function* g() {
 ```
 function*g(){a?b?x=yield:c=>d:e}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* g() { a ? b ? (x = yield) : c => d : e }
+
+```

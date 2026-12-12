@@ -54,3 +54,10 @@ function f(n){if(n)return 2;return 2}function g(n){if(n)throw a;throw a}
 ```
 function f(n){return 2}function g(n){throw a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(n) { if (n) return 2; return 2 } function g(n) { if (n) throw a; throw a }
+
+```

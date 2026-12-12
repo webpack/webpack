@@ -34,3 +34,9 @@ class C extends class D {
 ```
 class C extends class D{static{E}}{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C extends (class D { static { E; } }) {}
+```

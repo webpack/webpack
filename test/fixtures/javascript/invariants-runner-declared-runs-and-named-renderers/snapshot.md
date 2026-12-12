@@ -123,3 +123,12 @@ Program[5,44] sourceType="script"
 ```
 x=function foo(bar){return bar};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// c
+x = function foo(bar) {
+	return bar;
+};
+```

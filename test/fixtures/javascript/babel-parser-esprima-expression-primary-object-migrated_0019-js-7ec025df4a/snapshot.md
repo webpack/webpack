@@ -39,3 +39,9 @@ x =
 ```
 x={set true(w){m_true=w}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { set true(w) { m_true = w } }
+```

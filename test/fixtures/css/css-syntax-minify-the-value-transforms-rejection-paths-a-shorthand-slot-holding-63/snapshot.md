@@ -36,3 +36,9 @@ a {
 ```
 a{animation:x 1s ease linear(0,1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{animation:x 1s ease linear(0,1)}
+```

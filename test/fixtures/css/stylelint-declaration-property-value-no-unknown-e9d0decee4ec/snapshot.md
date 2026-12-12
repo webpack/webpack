@@ -29,3 +29,9 @@ a {
 ```
 a{inset:anchor(center)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { inset: anchor(center) }
+```

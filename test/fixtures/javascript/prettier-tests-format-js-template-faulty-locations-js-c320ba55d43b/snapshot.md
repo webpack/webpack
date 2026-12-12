@@ -56,3 +56,23 @@ var o={[`key`]:()=>{}};var x={y:()=>Relay.QL`
     }
   `};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = {
+  [`key`]: () => {
+    // Comment
+  }
+};
+
+var x = {
+  y: () => Relay.QL`
+    query {
+      ${foo},
+      field,
+    }
+  `
+};
+
+```

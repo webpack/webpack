@@ -35,3 +35,9 @@ Stylesheet[0,75]
 ```
 @property --foo{syntax:"<integer>";inherits:false;initial-value:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo { syntax: "<integer>"; inherits: false; initial-value: 0; }
+```

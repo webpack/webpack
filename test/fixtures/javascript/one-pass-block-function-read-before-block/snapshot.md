@@ -412,3 +412,30 @@ var log=[];function a(){{function f(){return 1}}return f()}log.push(a());functio
 ```
 var n=[];n.push(function(){{function n(){return 1}}return n()}()),n.push(function(){for(var n=typeof f,o=0;o<2;o++){n+=typeof f;{function f(){}}}return n}()),n.push(function(){var n=o;{function o(){}}return typeof n+","+typeof o}()),n.push(function(){var n=typeof o;{function o(){}}return n+typeof o}()),n.push(function(){var n=typeof o;{function o(){}}return n+typeof o}());var o=typeof f;{function f(){}}n.push(o+typeof f),n.push(function(){function n(){return 2}var o=n();{function n(){return 3}}return o+n()}()),console.log(n.join("|")),console.log(function(){var n=typeof o;{function o(){}}return n+" "+typeof o}()),console.log(function(){var n=o;{function o(){}}return[n,typeof o].join()}());function t(n){var o=typeof f;if(n){function f(){}}return o+" "+typeof f}console.log(t(1),t(0));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log=[];
+function a(){{function f(){return 1}}return f()}
+log.push(a());
+function b(){var r=typeof f;for(var i=0;i<2;i++){r+=typeof f;{function f(){}}}return r}
+log.push(b());
+function c(){var x=f;try{function f(){}}finally{}return [typeof x,typeof f].join()}
+log.push(c());
+function d(){var x=typeof f;switch(1){case 1:function f(){}}return x+typeof f}
+log.push(d());
+function e(){var x=(function(){return typeof f})();{function f(){}}return x+typeof f}
+log.push(e());
+var top1=typeof tf;{function tf(){}}log.push(top1+typeof tf);
+function g(){function f(){return 2}var x=f();{function f(){return 3}}return x+f()}
+log.push(g());
+console.log(log.join("|"));
+function f(){var b=typeof inner;{function inner(){}}return b+" "+typeof inner}
+console.log(f());
+function k(){var b=inner;{function inner(){}}return [b,typeof inner].join()}
+console.log(k());
+function h(c){var b=typeof inner;if(c){function inner(){}}return b+" "+typeof inner}
+console.log(h(1),h(0));
+
+```

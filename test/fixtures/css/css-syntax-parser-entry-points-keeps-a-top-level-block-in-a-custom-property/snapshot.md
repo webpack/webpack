@@ -30,3 +30,9 @@ Declaration[0,13] name="--x" name[0,3] value[5,13]
 Declaration[15,25] name="color" name[15,20] value[22,25]
   value: Ident[22,25] value="red"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+--x: { a: b }; color: red
+```

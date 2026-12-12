@@ -37,3 +37,9 @@ a:not(.gone){color:red}
 ```
 a:not(.gone){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:not(.gone){color:red}
+```

@@ -35,3 +35,9 @@ warning[22,23]:unexpected-null-character warning[22,23]:invalid-codepoint warnin
 ```
 <!doctype html><body> x<table><tr></table></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<!DOCTYPE html><table>\u0000 x<tr>"
+```

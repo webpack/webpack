@@ -39,3 +39,9 @@ a {
 ```
 a{top:clamp(1rem,1vw + 1rem,3rem)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: clamp(1rem, 1vw + 1rem, 3rem); }
+```

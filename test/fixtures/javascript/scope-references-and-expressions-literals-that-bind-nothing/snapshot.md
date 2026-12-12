@@ -31,3 +31,9 @@ var re = /a/g;
 ```
 var re=/a/g;1n;.1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var re = /a/g; 1n; 0.1;
+```

@@ -40,3 +40,9 @@ a {
 ```
 a{border-radius:1px 2px/2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-radius: 1px 2px / 2px 2px 2px 2px; }
+```

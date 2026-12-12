@@ -32,3 +32,10 @@ Program[0,31] sourceType="module"
 ```
 (x=([f=[]]=[]))=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(x = ([(f) = []] = [])) => {};
+
+```

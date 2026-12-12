@@ -34,3 +34,9 @@ a {
 ```
 a{property:1px 1px 1px 1px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { property: 1px 1px 1px 1px; }
+```

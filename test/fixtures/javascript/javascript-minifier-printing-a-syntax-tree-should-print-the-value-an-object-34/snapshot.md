@@ -43,3 +43,9 @@ function f(x,g){return[delete{a:1}.a]}
 ```
 function f(x,g){return[!0]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[delete ({a:1}).a]}
+```

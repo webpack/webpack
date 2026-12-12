@@ -33,3 +33,9 @@ a {
 ```
 a{p:calc(1% + var(--foo))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(1% + var(--foo))}
+```

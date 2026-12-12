@@ -32,3 +32,9 @@ a {
 ```
 a{-webkit-transition:opacity.2s.1s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-transition:opacity .2s;-webkit-transition-delay:.1s}
+```

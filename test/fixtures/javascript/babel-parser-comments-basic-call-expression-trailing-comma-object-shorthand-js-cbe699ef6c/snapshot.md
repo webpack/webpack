@@ -29,3 +29,10 @@ fn(a, { b: b });
 ```
 fn(a,{b:b});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+fn(a, { b }, /* comment 1 */) /* comment 2 */;
+
+```

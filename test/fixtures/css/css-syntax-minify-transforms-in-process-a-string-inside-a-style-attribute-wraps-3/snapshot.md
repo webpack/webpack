@@ -21,3 +21,9 @@ error[25,25]:eof-in-qualified-rule
 ```
 content:'say "hi" it\'s'
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+content:"say \"hi\" it's"
+```

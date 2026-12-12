@@ -30,3 +30,9 @@ var [a, ...[b, c]] = d;
 ```
 var[a,...[b,c]]=d;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var [a, ...[b, c]] = d
+```

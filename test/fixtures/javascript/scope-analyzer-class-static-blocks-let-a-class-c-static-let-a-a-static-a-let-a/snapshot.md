@@ -49,3 +49,9 @@ class C {
 ```
 let a;class C{static{let a;a}static{a;let a}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; class C { static { let a; a; } static { a; let a; } }
+```

@@ -45,3 +45,9 @@ fn(d, m, ns.k);
 ```
 import d,{n as m}from"x";import*as ns from"y";export*from"z";fn(d,m,ns.k);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import d, { n as m } from "x"; import * as ns from "y"; export * from "z"; fn(d, m, ns.k);
+```

@@ -48,3 +48,20 @@ Document[0,146]
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script type="text/javascript">
+    hello( 'world'
+    )
+    </script>
+</head>
+<body></body>
+</html>
+
+
+```

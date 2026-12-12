@@ -27,3 +27,9 @@ a {
 ```
 a{font-family:Arial}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-family:"Arial"}
+```

@@ -31,3 +31,9 @@ Stylesheet[0,19]
 ```
 @scope(a){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (a) { & {} }
+```

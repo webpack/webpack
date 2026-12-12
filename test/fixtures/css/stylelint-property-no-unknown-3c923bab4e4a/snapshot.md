@@ -29,3 +29,9 @@ Stylesheet[0,27]
 ```
 :exprat{my-property:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:exprat { my-property: 1; }
+```

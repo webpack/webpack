@@ -21,3 +21,9 @@ Stylesheet[0,11]
 ```
 *:is(*) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+*:is(*) { }
+```

@@ -65,3 +65,9 @@ a {
 ```
 a{background:a,padding-box}b{background:none,padding-box}c{background:url(a)0 0,url(b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:PaDDING-BOX border-box a, padding-box}b{background:padding-box border-box,padding-box}c{background:url(a) 0 0 padding-box border-box, url(b) left top}
+```

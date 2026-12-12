@@ -28,3 +28,9 @@ a {
 ```
 a{-webkit-user-modify:read-only}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-user-modify: read-only; }
+```

@@ -37,3 +37,9 @@ console.log("Infinity",NaN,"number",!0);
 ```
 console.log("Infinity",NaN,"number",!0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log("Infinity",NaN,"number",!0);
+```

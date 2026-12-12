@@ -99,3 +99,9 @@ result=function(){var r=0;for(let s=0;s<3;s++)r+=s;for(let s of[1,2])r+=s;for(le
 ```
 result=function(){var r=0;for(let s=0;s<3;s++)r+=s;for(let s of[1,2])r+=s;for(let s in{x:1})r+=s;return r+10}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+result = (function (a) { var s = 0; for (let a = 0; a < 3; a++) s += a; for (const k of [1, 2]) s += k; for (let p in { x: 1 }) s += p; return s + a })(10);
+```

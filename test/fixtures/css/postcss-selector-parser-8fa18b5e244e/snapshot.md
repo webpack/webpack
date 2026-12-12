@@ -37,3 +37,9 @@ h1.class h2.class h3.class {
 ```
 h1.class h2.class h3.class{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1.class h2.class h3.class{color:red}
+```

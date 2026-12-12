@@ -28,3 +28,9 @@ Program[0,6] sourceType="module"
 ```
 {f()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+{;f()}
+```

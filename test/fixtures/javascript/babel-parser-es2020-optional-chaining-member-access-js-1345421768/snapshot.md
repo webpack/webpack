@@ -42,3 +42,13 @@ foo.bar?.baz;
 ```
 foo?.bar;foo?.bar?.baz;foo.bar?.baz;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo?.bar
+
+foo?.bar?.baz
+
+foo.bar?.baz
+```

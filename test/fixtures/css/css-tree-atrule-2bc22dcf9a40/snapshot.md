@@ -39,3 +39,9 @@ Stylesheet[0,28]
 ```
 @scope(.a.) to (.b.){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope ( .a. ) to ( .b. ) {}
+```

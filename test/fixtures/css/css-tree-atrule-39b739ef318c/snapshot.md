@@ -21,3 +21,9 @@ Stylesheet[0,20]
 ```
 @SuppOrts (flex:1) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@SuppOrts (flex:1){}
+```

@@ -34,3 +34,9 @@ a {
 ```
 a{something:black,white,gray}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { something: black, white, gray; }
+```

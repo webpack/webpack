@@ -58,3 +58,9 @@ Document[0,11]
 ```
 warning[0,10]:unexpected-start-tag
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset>X
+```

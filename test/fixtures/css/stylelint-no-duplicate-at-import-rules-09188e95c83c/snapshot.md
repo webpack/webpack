@@ -30,3 +30,9 @@ Stylesheet[0,53]
 ```
 @import "a.css";@import "b.css";@import url(a.css);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "a.css"; @import 'b.css'; @import url(a.css);
+```

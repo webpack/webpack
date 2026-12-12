@@ -30,3 +30,9 @@ Document[0,97]
 ```
 <r a="unquoted" b="" c="x" d="y">1 &lt; 2 &amp; &lt;3<u/></r>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<r a=unquoted b c="x" / d="y">1 < 2 &amp; <3<!ELEMENT e ANY><t x="1"<u/></r><![CDATA[never closed
+```

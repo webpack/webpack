@@ -33,3 +33,10 @@ Document[0,69]
 ```
 <svg a="" fill="" fill-opacity="" stroke="" stroke-opacity=""/>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg a="" fill-opacity="" stroke="" fill="" stroke-opacity=""></svg>
+
+```

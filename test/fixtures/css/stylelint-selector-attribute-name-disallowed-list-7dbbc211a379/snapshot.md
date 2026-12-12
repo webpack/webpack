@@ -22,3 +22,9 @@ Stylesheet[0,22]
 ```
 a[target="_blank"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[target="_blank"] { }
+```

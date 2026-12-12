@@ -28,3 +28,10 @@ Document[0,136]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h1" transform="translate(69 15) scale(.7)"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><g transform="translate(66)"><path d="M0 0h1" transform="translate(3 15) scale(.7)"/></g></svg>
+
+```

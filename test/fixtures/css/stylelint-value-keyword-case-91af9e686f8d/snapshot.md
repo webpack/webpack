@@ -28,3 +28,9 @@ ol {
 ```
 ol{list-style-type:upper-alpha}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ol { list-style-type: upper-alpha; }
+```

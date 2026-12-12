@@ -32,3 +32,9 @@ a {
 ```
 a{-webkit-transition:foo.8s linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -webkit-transition: foo 0.8s linear; }
+```

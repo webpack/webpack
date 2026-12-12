@@ -36,3 +36,11 @@ warning[0,13]:expected-doctype-but-got-start-tag warning[22,28]:unexpected-start
 ```
 <nobr></nobr><article><nobr></nobr><nobr></nobr></article>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<nobr
+class
+><article><nobr>
+```

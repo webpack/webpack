@@ -28,3 +28,9 @@ a {
 ```
 a{--color-of-mine:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --color-of-mine: 0; }
+```

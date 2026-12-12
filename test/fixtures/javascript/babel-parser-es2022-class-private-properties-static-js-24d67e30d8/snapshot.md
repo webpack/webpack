@@ -32,3 +32,13 @@ class A {
 ```
 class A{static#x;static#y=1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  static #x;
+  static #y = 1;
+}
+
+```

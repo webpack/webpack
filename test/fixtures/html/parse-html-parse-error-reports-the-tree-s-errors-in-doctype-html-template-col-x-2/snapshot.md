@@ -35,3 +35,9 @@ warning[31,32]:unexpected-char-in-column-group warning[32,35]:unexpected-start-t
 ```
 <!doctype html><template><col> </template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><template><col> x<b></colgroup>
+```

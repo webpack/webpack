@@ -29,3 +29,9 @@ a {
 ```
 a{transform-origin:50%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform-origin:center 50%}
+```

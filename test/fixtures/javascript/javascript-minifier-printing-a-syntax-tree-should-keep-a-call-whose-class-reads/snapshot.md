@@ -57,3 +57,9 @@ it(function(){g(function(){return class{[new.target](){}}}())});
 ```
 it(function(){g(function(){return class{[new.target](){}}}())});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+it(function () { g((function () { return class { [new.target]() {} }; })()); });
+```

@@ -26,3 +26,9 @@ error[18,18]:eof-in-qualified-rule
 ```
 @media (--bar) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (--bar) {};
+```

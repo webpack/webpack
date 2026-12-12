@@ -32,3 +32,9 @@ a {
 ```
 a{grid-template:1fr/repeat(3,1fr)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template:1fr/repeat(3,1fr)}
+```

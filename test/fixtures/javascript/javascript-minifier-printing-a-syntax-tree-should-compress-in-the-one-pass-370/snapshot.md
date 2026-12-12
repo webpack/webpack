@@ -44,3 +44,9 @@ function f(x){x=x&&1;h(x)}
 ```
 function f(x){h(x&&1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){x=x&&1;h(x)}
+```

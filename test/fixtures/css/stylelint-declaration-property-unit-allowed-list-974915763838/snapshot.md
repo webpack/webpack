@@ -33,3 +33,9 @@ a {
 ```
 a{margin:20em}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: calc(30em - 10em); }
+```

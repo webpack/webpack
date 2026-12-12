@@ -42,3 +42,9 @@ Stylesheet[0,55]
 ```
 @supports selector(a:nth-child(2n+1)){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(a:nth-child( 2n + 1 )){a{color:red}}
+```

@@ -30,3 +30,11 @@ run(2);
 ```
 call(1);run(2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+call(1);
+run(2);
+
+```

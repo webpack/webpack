@@ -50,3 +50,12 @@ const sel =
 ```
 const sel=this.connections.concat(this.activities.concat(this.operators)).filter(x=>x.selected);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const sel = this.connections
+  .concat(this.activities.concat(this.operators))
+  .filter(x => x.selected);
+
+```

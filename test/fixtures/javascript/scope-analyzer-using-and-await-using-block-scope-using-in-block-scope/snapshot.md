@@ -31,3 +31,14 @@ Program[0,43] sourceType="module"
 ```
 {using i=42;i}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				{
+					using i = 42;
+					i;
+				}
+			
+```

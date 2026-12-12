@@ -45,3 +45,9 @@ a{background:linear-gradient(#f008,#fff)}
 ```
 a{background:red;background:linear-gradient(#f008,#fff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:red;background:linear-gradient(#f008,#fff)}
+```

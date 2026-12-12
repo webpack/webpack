@@ -61,3 +61,15 @@ import{k}from"k";let first=1,second=2;export{first as one};console.log(first,sec
 ```
 export{k}from"k";let o=1,e=2;export{o as one,e as default};console.log(o,e);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { k } from "k";
+let first = 1,
+	second = 2;
+export { first as one };
+console.log(first, second);
+export { second as default, k };
+
+```

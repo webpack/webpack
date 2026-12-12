@@ -64,3 +64,17 @@ warning[259,259]:expected-closing-tag-but-got-eof
 <p>Optional end tag for <em>nested emphasis
 </em>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html>
+<meta charset=utf-8>
+<title>invariants &amp; entities</title>
+<div data-a=one data-b='two "quoted"' data-c="three 'quoted'">
+  A&amp;B &lt; C &#x3E; D
+  <input type=text value=plain disabled>
+</div>
+<p>Optional end tag for <em>nested emphasis
+
+```

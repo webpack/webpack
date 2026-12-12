@@ -37,3 +37,9 @@ Stylesheet[0,44]
 ```
 :-webkit-full-screen{color:red}:fullscreen{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:-webkit-full-screen{}:fullscreen{color:red}
+```

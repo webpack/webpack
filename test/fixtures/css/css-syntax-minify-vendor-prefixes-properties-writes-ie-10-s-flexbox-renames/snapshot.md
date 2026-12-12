@@ -42,3 +42,9 @@ a{order:1;flex-grow:2;flex-basis:4px;flex-wrap:nowrap}
 ```
 a{-ms-flex-order:1;order:1;-ms-flex-positive:2;flex-grow:2;-ms-flex-preferred-size:4px;flex-basis:4px;-ms-flex-wrap:nowrap;flex-wrap:nowrap}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{order:1;flex-grow:2;flex-basis:4px;flex-wrap:nowrap}
+```

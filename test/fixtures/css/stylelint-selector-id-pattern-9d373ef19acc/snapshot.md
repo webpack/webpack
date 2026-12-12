@@ -23,3 +23,9 @@ a {
   #bar {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { #bar {} }
+```

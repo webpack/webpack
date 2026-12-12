@@ -35,3 +35,9 @@ Stylesheet[0,34]
 ```
 .a.b\)::-ms-expand{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:is(.b\))::-ms-expand{color:red}
+```

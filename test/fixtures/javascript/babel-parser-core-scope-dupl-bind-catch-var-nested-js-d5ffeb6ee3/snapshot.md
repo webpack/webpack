@@ -38,3 +38,16 @@ try {} catch (foo) {
 ```
 try{}catch(foo){try{}catch(_){var foo}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try {
+} catch (foo) {
+  try {
+  } catch (_) {
+    var foo;
+  }
+}
+
+```

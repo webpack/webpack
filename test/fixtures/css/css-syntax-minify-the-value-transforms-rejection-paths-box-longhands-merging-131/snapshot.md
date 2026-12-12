@@ -36,3 +36,9 @@ a{overflow:hidden;overflow-x:clip}
 ```
 a{overflow:hidden;overflow-x:clip}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{overflow:hidden;overflow-x:clip}
+```

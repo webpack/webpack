@@ -26,3 +26,10 @@ Stylesheet[0,15]
 ```
 @page :first{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@page
+:first {}
+```

@@ -129,3 +129,9 @@ function f(){function m(){return[A,B.x,C]}g();var A=1,B=2,C=3;y=C;return m}funct
 ```
 function f(){return g(),y=3,function(){return[1,2..x,3]}}function h(){var n=r,r=4;return[n,function(){return r}]}function j(){x=1;var n=6;return function(){return[5,n.x,n]}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ function m(){ return [A, B.x, C] } g(); var A = 1, B = 2, C = 3; y = C; return m } function h(){ var r = D; var D = 4; function k(){ return D } return [r, k] } function j(){ x = 1; var E = 5, F = 6; function q(){ return [E, (F).x, F] } return q }
+```

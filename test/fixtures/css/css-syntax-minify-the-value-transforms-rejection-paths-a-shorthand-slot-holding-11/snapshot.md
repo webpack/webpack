@@ -31,3 +31,9 @@ a {
 ```
 a{border-image:url(a.png)30%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-image:url(a.png) 30% stretch}
+```

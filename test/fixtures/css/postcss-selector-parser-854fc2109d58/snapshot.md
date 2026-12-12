@@ -33,3 +33,9 @@ a:where(:not(:hover)) {
 ```
 a:where(:not(:hover)){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:where(:not(:hover)){color:red}
+```

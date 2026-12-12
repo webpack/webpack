@@ -15,3 +15,10 @@ Stylesheet[0,10]
 ```
 warning[6,7]:invalid-escape error[10,10]:eof-in-qualified-rule
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+url(ab\
+c)
+```

@@ -18,3 +18,9 @@ Stylesheet[0,5]
 ```
 p {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { }
+```

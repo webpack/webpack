@@ -28,3 +28,9 @@ a {
 ```
 a{resize:inline}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { resize: inline; }
+```

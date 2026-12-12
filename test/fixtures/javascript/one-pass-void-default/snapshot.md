@@ -180,3 +180,27 @@ console.log(void 0),console.log(void 0),console.log("body");var five=5;console.l
 ```
 console.log(void 0),console.log(void 0),console.log("body");var five=5;console.log(five);function g(a){return a}console.log(g(1),1),console.log(function(o=void console.log("default")){}()),console.log(function(o=void 0){return arguments.length}(1,2)),console.log(function(o=-1){}());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(function (o = void 0) {}());
+console.log(((o = void 0) => {})());
+(function (o = void 0) {
+	console.log("body");
+})();
+var five = (function (a, o = void 0) {
+	return a;
+})(5);
+console.log(five);
+function g(a, b = void 0) {
+	return a;
+}
+console.log(g(1), g.length);
+console.log(function (o = void console.log("default")) {}());
+console.log(function (o = void 0) {
+	return arguments.length;
+}(1, 2));
+console.log(function (o = -1) {}());
+
+```

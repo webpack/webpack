@@ -60,3 +60,14 @@ Program[0,88] sourceType="module"
 ```
 !function(){var o={NaN:1};o[7]=2,console.log(JSON.stringify(o))}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function () {
+	var o = { NaN: 1 };
+	o[NaN] = 2;
+	console.log(JSON.stringify(o));
+})();
+
+```

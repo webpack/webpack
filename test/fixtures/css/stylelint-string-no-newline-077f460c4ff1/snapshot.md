@@ -44,3 +44,12 @@ a:before{content:'foo
 bar';
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before {
+	content: 'foo
+	bar';
+}
+```

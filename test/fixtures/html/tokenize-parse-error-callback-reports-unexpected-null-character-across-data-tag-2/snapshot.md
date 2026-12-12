@@ -32,3 +32,9 @@ warning[7,8]:unexpected-null-character warning[0,11]:expected-doctype-but-got-st
 ```
 "<a b=x\u0000y></a>"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<a b=\"x\u0000y\">"
+```

@@ -31,3 +31,9 @@ a::other {
 ```
 a::other{display:block}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::other { display: block; }
+```

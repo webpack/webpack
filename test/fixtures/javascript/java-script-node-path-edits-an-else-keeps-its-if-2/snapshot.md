@@ -31,3 +31,10 @@ if (a) if (b) c; else d; else e;
 ```
 if(a)if(b)c;else d;else e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (a) if (b) c; else d; else e;
+
+```

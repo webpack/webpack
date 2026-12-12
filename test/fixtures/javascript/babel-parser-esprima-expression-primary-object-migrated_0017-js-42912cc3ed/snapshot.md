@@ -39,3 +39,9 @@ x =
 ```
 x={set width(w){m_width=w}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { set width(w) { m_width = w } }
+```

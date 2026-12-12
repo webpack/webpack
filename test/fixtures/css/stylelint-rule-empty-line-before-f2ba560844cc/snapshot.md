@@ -25,3 +25,9 @@ Stylesheet[0,30]
   b {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"@media {\r\n\r\n  a {}\r\n\r\n  b{}\r\n}"
+```

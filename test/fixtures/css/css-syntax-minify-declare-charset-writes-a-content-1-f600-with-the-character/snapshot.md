@@ -51,3 +51,9 @@ a{content:"\1F600"}
 ```
 a{content:"\1F600"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"\1F600"}
+```

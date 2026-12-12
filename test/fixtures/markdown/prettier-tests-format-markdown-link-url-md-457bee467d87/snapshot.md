@@ -17,3 +17,10 @@ Root[0,25]
 ```
 https://www.example.com/
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+https://www.example.com/
+
+```

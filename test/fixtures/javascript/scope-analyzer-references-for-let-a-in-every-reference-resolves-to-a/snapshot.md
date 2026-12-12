@@ -27,3 +27,9 @@ for (let a in []) ;
 ```
 for(let a in[]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (let a in []);
+```

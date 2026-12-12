@@ -29,3 +29,9 @@ a {
 ```
 a{top:calc(5--6px-7px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(5--6px-7px); }
+```

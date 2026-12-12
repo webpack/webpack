@@ -45,3 +45,17 @@ const x =
 ```
 const x=a.b??((c="abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef",d="abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef")=>e=>0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = a.b ?? (
+  (
+    c = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef",
+    d = "abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdef"
+  ) =>
+  (e) =>
+    0
+);
+
+```

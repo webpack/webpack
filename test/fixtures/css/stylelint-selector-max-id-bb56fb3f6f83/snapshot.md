@@ -29,3 +29,9 @@ Stylesheet[0,26]
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+#foo { #baz { .quux {} } }
+```

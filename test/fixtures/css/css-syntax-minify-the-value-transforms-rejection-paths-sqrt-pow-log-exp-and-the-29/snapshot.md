@@ -33,3 +33,9 @@ a {
 ```
 a{x:calc(log(8,1)*1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(log(8,1)*1px)}
+```

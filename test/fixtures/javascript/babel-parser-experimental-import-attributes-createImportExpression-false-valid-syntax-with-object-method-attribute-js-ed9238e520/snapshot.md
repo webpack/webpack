@@ -31,3 +31,10 @@ import foo from "foo.json"with{ type: "json", hasOwnProperty: "true" };
 ```
 import foo from"foo.json"with{type:"json",hasOwnProperty:"true"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import foo from "foo.json" with { type: "json", hasOwnProperty: "true" };
+
+```

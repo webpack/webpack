@@ -32,3 +32,9 @@ a {
 ```
 a{@starting-style{opacity:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { @starting-style { opacity: 0; } }
+```

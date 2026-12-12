@@ -29,3 +29,9 @@ a {
 ```
 a{content:counters(cOuNtEr-NaMe)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: counters(cOuNtEr-NaMe); }
+```

@@ -32,3 +32,9 @@ a[HREF^="HTTP x"] {
 ```
 a[HREF^="HTTP x"]{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[HREF^="HTTP x"]{b:c}
+```

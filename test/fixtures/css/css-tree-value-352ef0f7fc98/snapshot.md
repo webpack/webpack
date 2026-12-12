@@ -42,3 +42,9 @@ a {
 ```
 a{p:calc(1% + 1.5em)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:calc(1% + (2 * (3em / 4)))}
+```

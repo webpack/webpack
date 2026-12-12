@@ -28,3 +28,9 @@ a {
 ```
 a{position:running()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { position: running(); }
+```

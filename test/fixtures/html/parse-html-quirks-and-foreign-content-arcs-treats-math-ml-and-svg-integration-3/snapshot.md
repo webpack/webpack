@@ -34,3 +34,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[8,11]:unexpected-html-el
 ```
 <svg><g></g></svg><p>b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><g><p>b</p></g></svg>
+```

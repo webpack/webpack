@@ -41,3 +41,9 @@ a{@media s{b:1}}
 ["AtRule",["name",[],"media"]]
 ["Declaration",["name",[],"b"]]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{@media s{b:1}}
+```

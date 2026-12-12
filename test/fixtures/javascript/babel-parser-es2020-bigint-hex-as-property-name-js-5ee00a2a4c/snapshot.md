@@ -26,3 +26,10 @@ Program[0,20] sourceType="module"
 ```
 ({12513210:0});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ 0xbeefban: 0 });
+
+```

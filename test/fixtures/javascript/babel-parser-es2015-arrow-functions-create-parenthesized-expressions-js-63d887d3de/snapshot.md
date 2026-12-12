@@ -25,3 +25,10 @@ foo => {};
 ```
 foo=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(foo) => {}
+
+```

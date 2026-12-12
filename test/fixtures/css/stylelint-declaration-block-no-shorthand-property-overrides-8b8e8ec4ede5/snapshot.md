@@ -33,3 +33,9 @@ a {
 ```
 a{contain-intrinsic-width:100px;contain-intrinsic-size:auto 200px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { contain-intrinsic-width: 100px; contain-intrinsic-size: auto 200px; }
+```

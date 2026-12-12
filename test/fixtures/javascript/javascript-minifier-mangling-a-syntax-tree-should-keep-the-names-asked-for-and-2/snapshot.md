@@ -48,3 +48,9 @@ function outer(){var a=1,b=2;return a+b}outer();
 ```
 function outer(){var r=1,u=2;return r+u}outer();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function outer(){ var a = 1, b = 2; return a + b } outer()
+```

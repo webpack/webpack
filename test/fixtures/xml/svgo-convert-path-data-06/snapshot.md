@@ -77,3 +77,24 @@ Document[0,560]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50"/><path d="M10 50"/><path d="M10 50"/><path d="M10 50l10-20h-10"/><path d="M10 50l10-20v-10"/><path d="M10 50l10-20h-10l30 20"/><path d="M10 50l10-20v-10l20 30"/><path d="M10 50"/><path d="M10 50"/><path d="M10 50"/><path d="M10 50"/><path d="M10 50"/><path d="M10 50"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <path d="M 10,50 L 10,50"/>
+    <path d="M 10,50 L 20,50"/>
+    <path d="M 10,50 L 10,60"/>
+    <path d="M 10,50 L 20,30 10,30"/>
+    <path d="M 10,50 L 20,30 20,20"/>
+    <path d="M 10,50 L 20,30 10,30 40,50"/>
+    <path d="M 10,50 L 20,30 20,20 40,50"/>
+    <path d="M 10,50 L 20,50 L 30,50"/>
+    <path d="M 10,50 L 20,50 30,50"/>
+    <path d="M 10,50 L 20,50 L 30,50 L 40,50"/>
+    <path d="M 10,50 L 10,60 L 10,70"/>
+    <path d="M 10,50 L 10,60 10,70"/>
+    <path d="M 10,50 L 10,60 L 10,70 L 10,80"/>
+</svg>
+
+```

@@ -47,3 +47,13 @@ Document[0,147]
 	<polyline fill="blue" points="10000,50"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+	<polyline fill="blue" points="10000,50" />
+</svg>
+
+```

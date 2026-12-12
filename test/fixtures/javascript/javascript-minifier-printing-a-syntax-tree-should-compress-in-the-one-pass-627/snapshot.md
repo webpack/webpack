@@ -249,3 +249,9 @@ function f(){let a=0;for(;a<9;a++)use(a);use(a)}function h(){var a=1;for(a in b)
 ```
 function f(){let a=0;for(;a<9;a++)use(a);use(a)}function h(){var a=1;for(a in b)use(a)}function k(){var a,u;for(u in c)use(a,u)}function m(){for(var a=use(a);;a++)use(a)}function n(){for(x(),y();;)use()}function p(){"use strict";for(;;)use()}function r(){let a;for(a=use();a<9;a++)use(a)}function u(){var a=use();for(x.y=a;;)use()}function v(){var a=use(),u;for(u in b)use(u,a)}function w(a){for(;a;)a(2)}function z(a){for(;a;)a()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){let a=0;for(;a<9;a++)use(a);use(a)}function h(){var a=1;for(a in b)use(a)}function k(){var a,b;for(b in c)use(a,b)}function m(){var a;for(a=use(a);;a++)use(a)}function n(){x();for(y();;)use()}function p(){"use strict";for(;;)use()}function r(){let a;for(a=use();a<9;a++)use(a)}function u(){var a=use();x.y=a;for(;;)use()}function v(){var c=use();var a;for(a in b)use(a,c)}function w(c){var a=2;for(;c;)c(a)}function z(c){var a;for(a=1;c;)c()}
+```

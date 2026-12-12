@@ -23,3 +23,9 @@ Stylesheet[0,16]
 ```
 a:has(> img) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:has(> img) { }
+```

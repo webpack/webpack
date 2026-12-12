@@ -37,3 +37,9 @@ if(y)f(1);else f(1);
 ```
 y?f(/*! c */1):f(/*! c */1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(y)f(/*! c */1);else f(/*! c */1)
+```

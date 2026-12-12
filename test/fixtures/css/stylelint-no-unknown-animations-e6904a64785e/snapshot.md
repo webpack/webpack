@@ -36,3 +36,9 @@ Stylesheet[0,49]
 ```
 @keyframes foo{}a{animation:foo 2s linear}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@kEyFrAmEs foo {} a { animation: foo 2s linear; }
+```

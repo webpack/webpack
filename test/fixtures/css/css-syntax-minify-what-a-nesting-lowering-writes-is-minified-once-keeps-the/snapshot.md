@@ -67,3 +67,9 @@ a{.b{x:y}.c{z:w}}@namespace url(x);a .b{x:y}a .c{z:w}
 ```
 a{}@namespace url(x);a .b{x:y}a .c{z:w}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{.b{x:y}.c{z:w}}@namespace url(x);a .b{x:y}a .c{z:w}
+```

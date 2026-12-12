@@ -25,3 +25,9 @@ warning[6,7]:unexpected-solidus-in-tag warning[0,10]:expected-doctype-but-got-st
 ```
 <html/dir></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html/dir>
+```

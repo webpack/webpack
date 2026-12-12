@@ -31,3 +31,9 @@ a {
 ```
 a{overflow:auto;overflow-inline:hidden}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow: auto; overflow-inline: hidden; }
+```

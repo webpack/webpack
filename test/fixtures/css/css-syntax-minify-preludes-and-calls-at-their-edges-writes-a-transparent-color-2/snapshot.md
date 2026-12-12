@@ -34,3 +34,9 @@ a {
 ```
 a{-webkit-tap-highlight-color:rgba(0,0,0,0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{-webkit-tap-highlight-color:rgba(0,0,0,0)}
+```

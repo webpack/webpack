@@ -36,3 +36,9 @@ a {
 ```
 a{flex:1 calc(1px + 1em)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex:1 1 calc(1px + 1em)}
+```

@@ -158,3 +158,14 @@ export function a(){(function(){if(p)q();return r(),s})();x()}export function b(
 ```
 export function a(){p&&q();r(),s;x()}export function b(){p&&q(),x()}export function c(){return function(){return p&&q(),r()}()}export function d(){p&&q();r();x()}var v=f();v&&g(v),x();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function a() { (function () { if (p) q(); return r(), s; })(); x(); }
+export function b() { (function () { if (p) q(); return; })(); x(); }
+export function c() { return function () { if (p) q(); return r(); }(); }
+export function d() { var k = function () { if (p) q(); return r(); }(); x(); }
+(function () { var v = f(); if (v) g(v); })(); x();
+
+```

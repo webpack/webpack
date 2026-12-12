@@ -46,3 +46,9 @@ function f(){switch(d){case 1:function q(){}q()}}
 ```
 function f(){switch(d){case 1:function c(){}c()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(d){case 1:function q(){}q()}}
+```

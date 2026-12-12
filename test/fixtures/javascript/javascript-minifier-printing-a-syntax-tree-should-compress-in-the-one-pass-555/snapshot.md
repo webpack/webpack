@@ -85,3 +85,9 @@ var a;(!0?a:0)(),(!1?0:a)``,new(!0?a:0),x=new(!0?a.b:0)(1),x=new(!0?a():0),(!0?e
 ```
 var a;a(),a``,new a,x=new a.b(1),x=new(a()),(0,eval)("x");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a;(!0?a:0)(),(!1?0:a)``,new(!0?a:0),x=new(!0?a.b:0)(1),x=new(!0?a():0),(!0?eval:0)("x")
+```

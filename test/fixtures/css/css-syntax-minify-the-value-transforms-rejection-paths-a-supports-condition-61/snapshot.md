@@ -37,3 +37,9 @@ Stylesheet[0,54]
 ```
 @supports(display:grid){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports /* c */ (display:grid) /* d */{a{color:red}}
+```

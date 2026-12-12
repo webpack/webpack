@@ -33,3 +33,9 @@ warning[19,20]:invalid-first-character-of-tag-name warning[46,47]:missing-semico
 ```
 <!doctype html><p><%= a %> &lt;%= b %&gt; &amp;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><p><%= a %> &lt;%= b %&gt; &amp</p>
+```

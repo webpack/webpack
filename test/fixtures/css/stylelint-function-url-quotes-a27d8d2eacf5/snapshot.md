@@ -31,3 +31,9 @@ a {
 ```
 a{background-image:url('data:image/svg+xml,<svg\ viewBox="0\ 0\ 10\ 10"></svg>')}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-image: url( "data:image/svg+xml,<svg\ viewBox=\"0\ 0\ 10\ 10\"></svg>" ); }
+```

@@ -26,3 +26,10 @@ using x = bar();
 ```
 using x=bar();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+using x = bar();
+
+```

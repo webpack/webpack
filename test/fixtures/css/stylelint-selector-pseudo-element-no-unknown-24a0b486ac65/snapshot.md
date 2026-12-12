@@ -21,3 +21,9 @@ Stylesheet[0,12]
 ```
 a::after {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::after { }
+```

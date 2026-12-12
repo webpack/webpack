@@ -45,3 +45,9 @@ export async function f(){const r=await g(1);return r.x}
 ```
 export async function f(){return(await g(1)).x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export async function f(){ const r = await g(1); return r.x }
+```

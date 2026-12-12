@@ -41,3 +41,9 @@ a {
 ```
 a{color:#00000080}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgb(from blue 0 0 0 / 0.5) }
+```

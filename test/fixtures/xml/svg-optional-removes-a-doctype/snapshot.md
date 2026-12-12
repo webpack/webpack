@@ -32,3 +32,12 @@ Document[0,170]
 ```
 <svg xmlns="http://www.w3.org/2000/svg">&amp;&amp;</svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- kept -->
+<svg xmlns="http://www.w3.org/2000/svg">&amp;&#38;</svg>
+
+```

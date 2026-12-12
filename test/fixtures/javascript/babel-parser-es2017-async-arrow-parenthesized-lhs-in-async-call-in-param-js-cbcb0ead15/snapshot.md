@@ -32,3 +32,10 @@ async (x = async([f = []])) => {};
 ```
 async(x=async([f=[]]))=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async (x = async([(f) = []])) => {};
+
+```

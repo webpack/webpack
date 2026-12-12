@@ -43,3 +43,9 @@ function f(){g();"a"+"b";return h}
 ```
 function f(){g();"ab";return h}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){g();"a"+"b";return h}
+```

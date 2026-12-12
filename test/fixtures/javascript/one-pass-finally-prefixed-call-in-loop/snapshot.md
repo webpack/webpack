@@ -89,3 +89,21 @@ var calls=[];function finallyNotify(m){calls.push(m)}(function(m){for(var i=0;i<
 ```
 var calls=[];function finallyNotify(l){calls.push(l)}!function(l){for(var i=0;i<2&&l.length>i;i++)finallyNotify(l)}("note {calls.push('block')} end"),console.log(calls);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var calls = [];
+function finallyNotify(m) {
+	calls.push(m);
+}
+(function (m) {
+	for (var i = 0; i < 2; i++) {
+		if (m.length > i) {
+			finallyNotify(m);
+		} else break;
+	}
+})("note {calls.push('block')} end");
+console.log(calls);
+
+```

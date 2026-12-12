@@ -37,3 +37,9 @@ Stylesheet[0,55]
 ```
 .a:after{content:"\1F903\\"}.b{content:".x{color:red}"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:after{content:"\1F903\\"}.b{content:".x{color:red}"}
+```

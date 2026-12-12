@@ -52,3 +52,9 @@ a {
 ```
 a{&>b{&>c{@media print{color:pink}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { & > b { & > c { @media print { color: pink; }}}}
+```

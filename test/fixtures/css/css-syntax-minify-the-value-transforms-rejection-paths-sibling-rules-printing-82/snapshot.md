@@ -35,3 +35,9 @@ a {
 ```
 a{top:0}::-moz-placeholder{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{top:0}::-moz-placeholder{top:0}
+```

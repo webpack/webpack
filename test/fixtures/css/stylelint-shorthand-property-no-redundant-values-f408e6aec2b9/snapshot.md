@@ -34,3 +34,9 @@ a {
 ```
 a{margin:1px 1em 1pt 1pc}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: 1px 1em 1pt 1pc; }
+```

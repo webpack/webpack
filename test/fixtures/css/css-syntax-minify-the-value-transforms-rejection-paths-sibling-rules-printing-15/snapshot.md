@@ -37,3 +37,9 @@ Stylesheet[0,28]
 ```
 .b,[href="a:b"]{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[href="a:b"]{top:0}.b{top:0}
+```

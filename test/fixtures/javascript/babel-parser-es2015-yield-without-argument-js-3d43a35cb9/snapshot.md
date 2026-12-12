@@ -53,3 +53,17 @@ function* f() {
 ```
 function*f(){yield;[yield];{yield}yield;true?yield:1;yield,1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* f() {
+  (yield);
+  [yield];
+  { yield };
+  yield;
+  true ? yield : 1;
+  yield, 1;
+}
+
+```

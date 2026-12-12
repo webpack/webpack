@@ -47,3 +47,9 @@ a{text-decoration:underline;text-decoration-thickness:2px}
 ```
 a{text-decoration:underline 2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:underline 2px}
+```

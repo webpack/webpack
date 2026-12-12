@@ -32,3 +32,9 @@ warning[0,24]:expected-doctype-but-got-start-tag warning[24,24]:expected-closing
 ```
 <dialog closedby=none></dialog>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<dialog closedby="NONE">
+```

@@ -52,3 +52,9 @@ function f(){var r=function(){var v;return v}();return[r,r]}
 ```
 function f(){var r=void 0;return[r,r]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){var r=function(){var v;return v}();return[r,r]}
+```

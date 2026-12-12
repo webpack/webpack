@@ -40,3 +40,9 @@ function f(y){typeof x===y&&x}
 ```
 function f(y){typeof x===y&&x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(y){typeof x===y&&x}
+```

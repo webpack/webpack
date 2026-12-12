@@ -37,3 +37,9 @@ a {
 ```
 a{box-shadow:0 0 0 0 0 red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{box-shadow:0 0 0 0 0 red}
+```

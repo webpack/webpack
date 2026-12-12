@@ -77,3 +77,9 @@ var o =
 ```
 var o={a:a,b:1,[c]:2,d(){},get e(){},set e(v){},async f(){},*g(){},async*h(){},...spread,__proto__:null};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var o = { a, b: 1, [c]: 2, d() {}, get e() {}, set e(v) {}, async f() {}, *g() {}, async *h() {}, ...spread, __proto__: null };
+```

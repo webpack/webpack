@@ -30,3 +30,9 @@ a {
 ```
 a{x:calc(nan*1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(nan*1px)}
+```

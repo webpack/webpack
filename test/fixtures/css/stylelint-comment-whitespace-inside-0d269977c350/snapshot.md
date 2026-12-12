@@ -9,3 +9,9 @@ comment[0,16|2,14|0,2]/* end=16
 ```
 Stylesheet[16,16]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*# sourcemap */
+```

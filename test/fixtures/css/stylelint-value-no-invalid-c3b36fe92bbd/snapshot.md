@@ -41,3 +41,9 @@ a {
 ```
 a{height:calc(13px + 2)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc(max(10px, 5px) + 2 + 3px); }
+```

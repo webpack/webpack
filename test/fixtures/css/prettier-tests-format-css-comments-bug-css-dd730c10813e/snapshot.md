@@ -19,3 +19,12 @@ Stylesheet[24,40]
 ```
 .glyphicon {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* Catchall baseclass */
+.glyphicon {
+}
+
+```

@@ -27,3 +27,9 @@ Stylesheet[0,43]
 ```
 @media print and (min-resolution: 0dPi) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print and (min-resolution: 0dPi) { }
+```

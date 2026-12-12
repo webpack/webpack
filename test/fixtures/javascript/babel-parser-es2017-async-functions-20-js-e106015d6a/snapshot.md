@@ -27,3 +27,9 @@ var ok = async(x);
 ```
 var ok=async(x);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var ok = async(x)
+```

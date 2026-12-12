@@ -34,3 +34,15 @@ test(
 ```
 test(function(){var a=1});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+test(function() {
+  var a = 1;
+  // one
+}
+// two
+);
+
+```

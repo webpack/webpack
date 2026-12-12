@@ -29,3 +29,9 @@ a {
 ```
 a{mask:url(a.svg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask:url(a.svg) border-box}
+```

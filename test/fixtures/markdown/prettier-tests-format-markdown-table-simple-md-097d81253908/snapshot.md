@@ -39,3 +39,12 @@ Root[0,84]
 | --- | --- | --- |
 | content A | content B | content C |
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+| Title A | Title B | Title C |
+|---|---|---|
+| content A | content B | content C |
+
+```

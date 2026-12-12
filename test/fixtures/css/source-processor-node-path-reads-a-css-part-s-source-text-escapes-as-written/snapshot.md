@@ -32,3 +32,9 @@ a {
 ```
 a{color:#010203!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{c\6flor:rgb(1 2 3) !important}
+```

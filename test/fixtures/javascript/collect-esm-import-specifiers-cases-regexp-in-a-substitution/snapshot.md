@@ -33,3 +33,9 @@ import "./a";
 ```
 const s=`${/"/.source}`;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const s = `${/"/.source}`; import "./a";
+```

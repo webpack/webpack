@@ -38,3 +38,9 @@ Stylesheet[0,71]
 ```
 @media handheld and (max-width: 20em), screen and (min-width: 20em) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media handheld and (max-width: 20em), screen and (min-width: 20em) { }
+```

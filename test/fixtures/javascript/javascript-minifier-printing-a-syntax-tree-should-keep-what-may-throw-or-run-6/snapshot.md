@@ -57,3 +57,9 @@ t(function(k){o[1],o.a});
 ```
 t(function(k){(0)[k],o[1],o.a});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+t(function (k) { (0)[k]; o[1]; o["a"]; });
+```

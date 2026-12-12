@@ -44,3 +44,9 @@ function m(){const e=2;e=1;return 3}
 ```
 function m(){const n=2;return n=1,3}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(){const e=2;e=1;return 3}
+```

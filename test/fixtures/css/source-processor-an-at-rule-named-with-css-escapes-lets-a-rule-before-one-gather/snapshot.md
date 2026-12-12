@@ -60,3 +60,9 @@ Stylesheet[0,69]
 ```
 .a,.c{color:red}.b{margin:0}@\6d edia print{.z{color:blue}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{color:red}.b{margin:0}.c{color:red}@\6d edia print{.z{color:blue}}
+```

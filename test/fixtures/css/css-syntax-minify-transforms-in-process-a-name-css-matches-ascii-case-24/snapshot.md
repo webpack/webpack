@@ -29,3 +29,9 @@ a {
 ```
 a{transform:TRANSLATEY(var(--x))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:TRANSLATEY(var(--x))}
+```

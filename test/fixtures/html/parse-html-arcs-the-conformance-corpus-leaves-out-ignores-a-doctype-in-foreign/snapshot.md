@@ -26,3 +26,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[5,20]:unexpected-doctype
 ```
 <svg><g/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><!DOCTYPE html><g/></svg>
+```

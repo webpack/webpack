@@ -92,3 +92,9 @@ function f(x){if(x){a();b()}else c();while(x){a();var y;b()}if(x){a();(function(
 ```
 function f(f){for(f?(a(),b()):c();f;)a(),b();if(f)a(),f&&b(),c()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x){if(x){a();b()}else c();while(x){a();var y;b()}if(x){a();(function(){if(x)b();c()})()}}
+```

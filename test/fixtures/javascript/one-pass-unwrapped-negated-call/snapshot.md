@@ -64,3 +64,16 @@ try{console.log(missing)}catch(error){console.log("caught",error.name)}
 ```
 try{console.log(missing)}catch(error){console.log("caught",error.name)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+!function () {
+	try {
+		console.log(missing);
+	} catch (error) {
+		console.log("caught", error.name);
+	}
+}();
+
+```

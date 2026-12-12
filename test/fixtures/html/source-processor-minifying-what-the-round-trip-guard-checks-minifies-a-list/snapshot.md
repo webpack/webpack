@@ -54,3 +54,13 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[37,37]:expected-closing-
 ```
 <ul><li>a<ul><li>b</ul></ul>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<ul>
+<li>a<ul>
+<li>b</li>
+</ul>
+</li>
+```

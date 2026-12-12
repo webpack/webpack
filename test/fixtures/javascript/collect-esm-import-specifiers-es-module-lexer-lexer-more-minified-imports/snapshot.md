@@ -23,3 +23,9 @@ import "some/import.js";
 ```
 import"some/import.js";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import"some/import.js";
+```

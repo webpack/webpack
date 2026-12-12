@@ -33,3 +33,9 @@ a {
 ```
 a{color:oklch(.1234 .1234 .1234)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklch(0.1234 0.1234 0.1234); }
+```

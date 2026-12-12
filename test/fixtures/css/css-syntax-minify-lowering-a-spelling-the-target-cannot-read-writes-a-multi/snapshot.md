@@ -53,3 +53,9 @@ a{display:inline flex}
 ```
 a{display:inline flex}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{display:inline flex}
+```

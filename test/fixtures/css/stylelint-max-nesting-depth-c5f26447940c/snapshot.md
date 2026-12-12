@@ -45,3 +45,9 @@ a {
 ```
 a{&:--custom-pseudo,&:hover{b{top:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &:hover, &:--custom-pseudo { b { top: 0; } } }
+```

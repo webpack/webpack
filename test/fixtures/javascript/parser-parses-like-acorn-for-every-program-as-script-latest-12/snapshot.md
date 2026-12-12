@@ -19,3 +19,9 @@ Program[0,20] sourceType="module"
 ```
 throw new Error("x");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+throw new Error('x')
+```

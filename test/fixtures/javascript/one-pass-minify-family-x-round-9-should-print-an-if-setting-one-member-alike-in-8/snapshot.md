@@ -37,3 +37,9 @@ function f(t, o) {
 ```
 function f(t,o){return(o.a=t)?1:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t,o){return(o.a=t)?1:2}
+```

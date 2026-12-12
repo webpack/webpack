@@ -19,3 +19,9 @@ Stylesheet[0,24]
 ```
 @CONTAINER foo-bar {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ @CONTAINER foo-bar   {}
+```

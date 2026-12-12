@@ -28,3 +28,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[41,41]:expected-named-cl
 ```
 <style>{a:light-dark(a,a</style><style>{a</style>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<style>{a:light-dark(a,a</style><style>{a
+```

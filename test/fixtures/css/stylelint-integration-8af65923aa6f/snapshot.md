@@ -19,3 +19,12 @@ Stylesheet[0,50]
 ```
 .qux {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+						/* stylelint-disable */
+						.qux {}
+					
+```

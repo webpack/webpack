@@ -37,3 +37,9 @@ Stylesheet[0,48]
 ```
 @font-face{unicode-range:U+0//**/*x}.next{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face{unicode-range:U+0//**/*x}.next{top:0}
+```

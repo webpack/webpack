@@ -31,3 +31,9 @@ a {
 ```
 a{x:calc(tan(90deg)*1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(tan(90deg)*1px)}
+```

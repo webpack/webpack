@@ -41,3 +41,9 @@ Stylesheet[0,72]
 ```
 .tip{margin:a\(url(x ")" ";color:red}body{display:none;x:");top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.tip{margin:a\(url(x ")" ";color:red}body{display:none;x:" )}.tip{top:0}
+```

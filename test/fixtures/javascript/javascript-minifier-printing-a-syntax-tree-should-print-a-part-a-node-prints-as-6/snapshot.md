@@ -36,3 +36,9 @@ void function(){}(g(),h());
 ```
 g(),h();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+void /*@__PURE__*/(function(){})(g(),h())
+```

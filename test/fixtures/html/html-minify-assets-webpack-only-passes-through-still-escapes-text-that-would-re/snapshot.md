@@ -32,3 +32,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>a &lt;b>c
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a &lt;b&gt;c
+```

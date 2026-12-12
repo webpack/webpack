@@ -82,3 +82,42 @@ Root[0,441]
   - dolor
 </details>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+- Some text in an unordered list
+
+  <details>
+    <summary>Summary title</summary>
+
+    - Lorem
+    - ipsum
+    - dolor
+  </details>
+
+- Some text in an unordered list
+
+  <details>
+    <summary>Summary title</summary>
+    - Lorem
+    - ipsum
+    - dolor
+  </details>
+
+<details>
+  <summary>Summary title</summary>
+
+  - Lorem
+  - ipsum
+  - dolor
+</details>
+
+<details>
+  <summary>Summary title</summary>
+  - Lorem
+  - ipsum
+  - dolor
+</details>
+
+```

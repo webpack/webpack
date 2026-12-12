@@ -92,3 +92,9 @@ if(x){if(true){b();c()}}else d();if(x){if(false){b()}else{c();e()}}else d();whil
 ```
 if(x){b(),c()}else d();if(x){c(),e()}else d();for(;x;){b(),c()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (x) { if (true) { b(); c() } } else d(); if (x) { if (false) { b() } else { c(); e() } } else d(); while (x) { if (1) { b(); c() } }
+```

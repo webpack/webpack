@@ -33,3 +33,9 @@ p {
 ```
 p{width:env(--foo);width:env(bar)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: env(--foo); width: env(bar); }
+```

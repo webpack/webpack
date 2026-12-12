@@ -51,3 +51,16 @@ a {
 ```
 a{--foo:10px 10vh}@property --foo{syntax:"<length>+";inherits:false;initial-value:10px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 10px; }
+a { --foo: 10px 10vh; }
+
+@property --foo {
+	syntax: "<length>+";
+	inherits: false;
+	initial-value: 10px;
+}
+```

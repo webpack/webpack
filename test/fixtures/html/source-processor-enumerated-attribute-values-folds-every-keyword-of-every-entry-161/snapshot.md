@@ -32,3 +32,9 @@ warning[0,50]:expected-doctype-but-got-start-tag warning[50,50]:expected-closing
 ```
 <form enctype=application/x-www-form-urlencoded></form>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<form enctype="APPLICATION/X-WWW-FORM-URLENCODED">
+```

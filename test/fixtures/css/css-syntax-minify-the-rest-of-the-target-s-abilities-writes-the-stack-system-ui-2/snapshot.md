@@ -33,3 +33,9 @@ a{--x:system-ui}
 ```
 a{--x:system-ui}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:system-ui}
+```

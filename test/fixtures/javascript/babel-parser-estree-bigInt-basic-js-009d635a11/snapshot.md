@@ -25,3 +25,10 @@ const a = 1n;
 ```
 const a=1n;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = 1n;
+
+```

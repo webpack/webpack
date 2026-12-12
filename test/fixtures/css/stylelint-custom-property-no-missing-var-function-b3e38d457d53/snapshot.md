@@ -39,3 +39,14 @@ a {
 ```
 a{--foo:qux;--bar:baz;position:running(var(--foo,--bar))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	--foo: qux;
+	--bar: baz;
+
+	position: running(var(--foo, --bar));
+}
+```

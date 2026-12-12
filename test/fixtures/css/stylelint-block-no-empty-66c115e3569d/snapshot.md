@@ -18,3 +18,9 @@ Stylesheet[0,15]
 ```
 a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { /* foo */ }
+```

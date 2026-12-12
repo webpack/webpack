@@ -51,3 +51,9 @@ function f(t) {
 ```
 function f(t){function h(t){g();return!!t.x}if(h(t))k()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t){function h(t){g();return !!t.x}if(h(t))k()}
+```

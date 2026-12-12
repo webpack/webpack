@@ -30,3 +30,9 @@ a {
 ```
 a{-moz-transition:3s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -moz-transition: all 3s; }
+```

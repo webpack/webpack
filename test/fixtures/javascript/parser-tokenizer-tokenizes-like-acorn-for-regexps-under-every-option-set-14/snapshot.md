@@ -17,3 +17,9 @@ Program[0,7] sourceType="module"
 ```
 /\k<n>/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/\k<n>/
+```

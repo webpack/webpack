@@ -105,3 +105,20 @@ Document[0,439]
   </g>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="4" height="4" fill="red" stroke="blue"/>
+  <g stroke="blue">
+    <rect x="8" y="0" width="4" height="4" fill="red"/>
+    <rect x="16" y="0" width="4" height="4" fill="red" stroke="none"/>
+  </g>
+  <rect x="24" y="0" width="4" height="4" fill="red"/>
+  <g style="--color: blue; stroke: var(--color)">
+    <rect x="32" y="0" width="4" height="4" fill="red"/>
+  </g>
+</svg>
+
+```

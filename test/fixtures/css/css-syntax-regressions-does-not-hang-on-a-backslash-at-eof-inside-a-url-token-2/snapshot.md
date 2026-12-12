@@ -27,3 +27,9 @@ Url[0,5] value="�" value[4,5]
 ```
 error[4,5]:eof-in-escape error[5,5]:eof-in-url
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+url(\
+```

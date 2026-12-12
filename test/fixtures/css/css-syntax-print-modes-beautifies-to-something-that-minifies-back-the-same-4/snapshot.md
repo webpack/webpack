@@ -50,3 +50,16 @@ Stylesheet[0,68]
 ```
 @media screen{.a{margin:1px 2px}.b{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen {
+.a {
+margin: 1px 2px 1px 2px;
+}
+.b {
+color: red;
+}
+}
+```

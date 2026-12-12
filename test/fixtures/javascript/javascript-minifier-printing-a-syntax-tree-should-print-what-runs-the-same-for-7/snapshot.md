@@ -61,3 +61,9 @@ var o={h(){var e=eval;return e("this")===o}};console.log(o.h());
 ```
 var o={h(){return(0,eval)("this")===o}};console.log(o.h());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var o={h(){var e=eval;return e('this')===o}};console.log(o.h())
+```

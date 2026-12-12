@@ -25,3 +25,13 @@ Stylesheet[0,54]
 ```
 @keyframes{}@someelement-mixin ();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @keyframes {}
+
+      @someelement-mixin();
+    
+```

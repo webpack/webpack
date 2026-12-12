@@ -28,3 +28,9 @@ a {
 ```
 a{ime-mode:active}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { ime-mode: active; }
+```

@@ -40,3 +40,14 @@ function f() {
 ```
 function f(){const g=true?foo=>{}:null;const foo="foo"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+  const g = true ? foo => {}: null;
+
+  const foo = 'foo'
+}
+
+```

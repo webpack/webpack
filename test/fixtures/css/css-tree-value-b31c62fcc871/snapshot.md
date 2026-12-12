@@ -27,3 +27,9 @@ a {
 ```
 a{p:#id}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:#id}
+```

@@ -48,3 +48,9 @@ a {
 ```
 a{background-repeat:repeat;background-attachment:scroll;background-position:0%0%;background-color:#0000;background-image:none;background-origin:border-box;background-clip:text}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-repeat: repeat; background-attachment: scroll; background-position: 0% 0%; background-color: transparent; background-image: none; background-origin: border-box; background-clip: text; }
+```

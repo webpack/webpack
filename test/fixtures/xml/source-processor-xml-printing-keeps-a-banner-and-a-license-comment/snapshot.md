@@ -57,3 +57,20 @@ Document[0,249]
 
 </svg><!--!trailing banner-->
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--! Icons v1 - MIT License -->
+<svg xmlns="http://www.w3.org/2000/svg">
+<!-- @license MIT -->
+<g>
+<!--@preserve kept-->
+<!-- ! a space first, so inert -->
+<rect width="1" height="1"/>
+</g>
+<!-- inert, so dropped -->
+</svg>
+<!--!trailing banner-->
+
+```

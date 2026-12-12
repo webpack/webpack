@@ -111,3 +111,9 @@ a,b,x=2,f((a,b)),a,b,b,c,a[b,c],(a,b).c,a,b;
 ```
 a,b,x=2,f((a,b)),a,b,b,c,a[b,c],(a,b).c,a,b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(a, b); x = (1, 2); f((a, b)); [(a, b)]; ({a: (b, c)}); a[(b, c)]; (a, b).c; void (a, b)
+```

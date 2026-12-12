@@ -30,3 +30,9 @@ a {
 ```
 a{transition-timing-function:step-end}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition-timing-function:steps(1,end)}
+```

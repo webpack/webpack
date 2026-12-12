@@ -35,3 +35,9 @@ a {
 ```
 a{font:10px/14px Brown,sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: 10px/14px Brown, sans-serif; }
+```

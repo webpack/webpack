@@ -29,3 +29,12 @@ const a = () => () => (a, b);
 ```
 const a=()=>()=>(a,b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const a = ()=>()=>
+// prettier-ignore
+(a,b)
+
+```

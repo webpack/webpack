@@ -27,3 +27,9 @@ Declaration[0,8] name="p" source="p: a } b" childCount=5
 ```
 Declaration[0,8] name="p" source="p: a } b" childCount=4
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p: a } b
+```

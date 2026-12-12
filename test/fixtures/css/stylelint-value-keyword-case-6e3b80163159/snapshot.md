@@ -38,3 +38,9 @@ a {
 ```
 a{grid-row:5 SOOMEGRIDAREA span/2 span}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-row: 5 SOOMEGRIDAREA span / 2 span; }
+```

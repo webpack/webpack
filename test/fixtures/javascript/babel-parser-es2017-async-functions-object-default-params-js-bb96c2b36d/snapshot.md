@@ -32,3 +32,10 @@ const b = async ({ bar = "bar" }) => {};
 ```
 const b=async({bar="bar"})=>{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const b = async ({bar = "bar"}) => {}
+
+```

@@ -26,3 +26,21 @@ Program[0,86] sourceType="module"
 ```
 +(first,last);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
++
+  // prettier-ignore
+  (
+    (
+      first
+    )
+    ,
+    (
+      last
+    )
+  )
+;
+
+```

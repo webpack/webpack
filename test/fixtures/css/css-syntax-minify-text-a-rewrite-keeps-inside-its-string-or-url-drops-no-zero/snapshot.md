@@ -29,3 +29,9 @@ Stylesheet[0,34]
 ```
 .b{transform:translate("a 0px b")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.b{transform:translate("a 0px b")}
+```

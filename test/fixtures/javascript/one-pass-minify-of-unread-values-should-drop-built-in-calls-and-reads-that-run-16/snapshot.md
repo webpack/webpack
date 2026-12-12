@@ -21,3 +21,9 @@ Program[0,24] sourceType="module"
 ```
 Object.getPrototypeOf(a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.getPrototypeOf(a)
+```

@@ -31,3 +31,9 @@ Document[0,15]
 ```
 warning[0,5]:unexpected-start-tag warning[5,15]:unexpected-end-tag
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<col></caption>
+```

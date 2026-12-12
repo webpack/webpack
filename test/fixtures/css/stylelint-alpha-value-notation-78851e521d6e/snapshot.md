@@ -31,3 +31,9 @@ a {
 ```
 a{color:red;opacity:.3}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: red; opacity: 30%; }
+```

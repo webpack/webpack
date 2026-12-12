@@ -44,3 +44,10 @@ console.log(
 ```
 console.log(`${globalThis.name} has $${"{x}"} and ${`a$`}{y} and ${`b$`}${"{z}"}`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(`${globalThis.name} has $${"{x}"} and ${`a$`}{y} and ${`b$`}${"{z}"}`);
+
+```

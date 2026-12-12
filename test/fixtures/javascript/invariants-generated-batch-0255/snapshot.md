@@ -37,3 +37,12 @@ export default m255 + 23;
 ```
 const n255=255;const m255=n255*3;export default m255+23;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n255 = 255;
+const m255 = n255 * 3;
+export default m255 + 23;
+
+```

@@ -42,3 +42,9 @@ function f(a){if(!a)b();else c()}
 ```
 function f(f){f?c():b()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(!a)b();else c()}
+```

@@ -30,3 +30,9 @@ function f() {
 ```
 function f(){return/(?<a>x)|(?<a>y)/.source}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return/(?<a>x)|(?<a>y)/.source}
+```

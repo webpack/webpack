@@ -28,3 +28,9 @@ a {
 ```
 a{filter:blur()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{filter:blur(0px)}
+```

@@ -27,3 +27,10 @@ foo = baz.bar;
 ```
 foo=baz.bar;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo = (/** @type {!Baz} */ (baz).bar);
+
+```

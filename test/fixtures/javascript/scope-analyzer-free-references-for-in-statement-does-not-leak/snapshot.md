@@ -39,3 +39,16 @@ function outer() {
 ```
 function outer(){function inner(){for(x in y){}}var x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				function outer() {
+					function inner() {
+						for (x in y) { }
+					}
+					var x;
+				}
+			
+```

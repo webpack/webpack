@@ -28,3 +28,9 @@ a {
 ```
 a{font:math}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font: math; }
+```

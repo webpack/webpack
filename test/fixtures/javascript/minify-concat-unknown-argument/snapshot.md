@@ -45,3 +45,10 @@ function f(x,y){return[1].concat(x).concat(y)}
 ```
 function f(x,y){return[1].concat(x).concat(y)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x, y){return [1].concat(x).concat(y)}
+
+```

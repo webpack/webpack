@@ -27,3 +27,9 @@ a {
 ```
 a{background:url(A.PNG)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:URL(A.PNG)}
+```

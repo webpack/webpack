@@ -28,3 +28,9 @@ a {
 ```
 a{counter-increment:inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { counter-increment: inherit; }
+```

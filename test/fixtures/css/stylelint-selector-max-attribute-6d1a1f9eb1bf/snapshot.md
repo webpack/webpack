@@ -31,3 +31,9 @@ Stylesheet[0,49]
   [type="text"][name="message"] {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print { [type="text"][name="message"] {} }
+```

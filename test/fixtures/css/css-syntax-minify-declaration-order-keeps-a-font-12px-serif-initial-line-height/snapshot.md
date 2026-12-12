@@ -40,3 +40,9 @@ a{font:12px serif,initial;line-height:2}
 ```
 a{font:12px serif,initial;line-height:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:12px serif,initial;line-height:2}
+```

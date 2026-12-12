@@ -34,3 +34,9 @@ Stylesheet[0,24]
 ```
 @media print{a,z{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media print{z,a{top:0}}
+```

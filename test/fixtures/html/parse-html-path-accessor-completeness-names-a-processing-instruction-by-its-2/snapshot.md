@@ -40,3 +40,9 @@ Document[0,10]
   childNodes[0]: ProcessingInstruction[0,6] value="y"
   childNodes[1]: Element[6,10] name="r" selfClosing name[7,8] content[10,10] startTag[6,10]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<? y?><r/>
+```

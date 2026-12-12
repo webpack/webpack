@@ -45,3 +45,9 @@ function f(x,g){return[{b:1,c:2}["b"]]}
 ```
 function f(x,g){return[1]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({b:1,c:2})["b"]]}
+```

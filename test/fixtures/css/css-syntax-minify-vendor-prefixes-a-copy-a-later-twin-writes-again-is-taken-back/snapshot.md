@@ -88,3 +88,12 @@ a:fullscreen{color:red}a:-webkit-full-screen{color:red}b:fullscreen{color:red}b:
 ```
 a:fullscreen{color:red}a:-webkit-full-screen{color:red}b:fullscreen{color:red}b:-webkit-full-screen{color:blue}c:fullscreen{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){c:fullscreen{--webpack-light:;--webpack-dark:initial}}c:-webkit-full-screen{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){c:-webkit-full-screen{--webpack-light:;--webpack-dark:initial}}d{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:fullscreen{color:red}a:-webkit-full-screen{color:red}
+b:fullscreen{color:red}b:-webkit-full-screen{color:blue}
+c:fullscreen{color-scheme:light dark}c:-webkit-full-screen{color-scheme:light dark}d{color:light-dark(red,blue)}
+
+```

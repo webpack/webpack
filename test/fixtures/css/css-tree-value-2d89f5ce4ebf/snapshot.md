@@ -32,3 +32,9 @@ a {
 ```
 a{p:element(#foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:element(  /*1*/  #foo  /*2*/  )}
+```

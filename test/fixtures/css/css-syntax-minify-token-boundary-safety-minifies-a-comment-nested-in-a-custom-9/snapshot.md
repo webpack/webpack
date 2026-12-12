@@ -29,3 +29,9 @@ a {
 ```
 a{--x:foo(a/*!k*/b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:foo(a/*!k*/b)}
+```

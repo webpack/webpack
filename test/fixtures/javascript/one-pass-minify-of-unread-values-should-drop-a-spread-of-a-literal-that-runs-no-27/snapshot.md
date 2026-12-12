@@ -42,3 +42,9 @@ String.prototype[Symbol.iterator]=f;[..."s"];
 ```
 String.prototype[Symbol.iterator]=f,[..."s"];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+String.prototype[Symbol.iterator]=f;[..."s"]
+```

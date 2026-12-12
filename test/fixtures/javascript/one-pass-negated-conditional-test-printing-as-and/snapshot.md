@@ -81,3 +81,15 @@ var a=100,b=10;function g(v){return[v,b]}console.log(g(!(~a&&--b)&&0),g(!(~a&&--
 ```
 var a=100,b=10;function g(a){return[a,b]}console.log(g(!(~a&&--b)&&0),g(!(~a&&--b)&&1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a = 100;
+var b = 10;
+function g(v) {
+	return [v, b];
+}
+console.log(g((~a ? --b : 0) ? false : 0), g((~a ? --b : 0) ? false : 1));
+
+```

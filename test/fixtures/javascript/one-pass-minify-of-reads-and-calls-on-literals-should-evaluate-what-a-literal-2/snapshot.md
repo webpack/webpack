@@ -72,3 +72,9 @@ var x;function f(){}console.log(!0,!0,!1,!0,!1,!0),console.log(!0,"undefined",Na
 ```
 var x;function f(){}console.log(!0,!0,!1,!0,!1,!0),console.log(!0,"undefined",NaN,void f()===void 0,x===void 0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x;function f(){}console.log(!0,!0,!1,!0,!1,!0),console.log(!0,"undefined",NaN,void f()===void 0,x===void 0);
+```

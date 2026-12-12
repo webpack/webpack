@@ -20,3 +20,11 @@ Root[0,17]
 5 * 10
 a * b * c
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+5 * 10
+a * b * c
+
+```

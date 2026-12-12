@@ -32,3 +32,9 @@ a:nth-child(+ odd) {
 ```
 a:nth-child(+ odd){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(+ odd){b:c}
+```

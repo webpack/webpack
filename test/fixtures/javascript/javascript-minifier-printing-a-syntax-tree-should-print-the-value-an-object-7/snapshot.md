@@ -73,3 +73,9 @@ class C{#x;static t(){try{return{x:1}.#x}catch(e){return e.constructor.name}}}co
 ```
 class C{#x;static t(){try{return{x:1}.#x}catch(e){return e.constructor.name}}}console.log(C.t());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C{#x;static t(){try{return({x:1}).#x}catch(e){return e.constructor.name}}}console.log(C.t())
+```

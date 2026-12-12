@@ -21,3 +21,10 @@ Document[0,118]
 ```
 <?xml-stylesheet href="a.css"?><svg xmlns="http://www.w3.org/2000/svg"><path d="M010 0L010 10" fill="#ff0000"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml-stylesheet href="a.css"?><svg xmlns="http://www.w3.org/2000/svg"><path d="M010 0L010 10" fill="#ff0000"/></svg>
+
+```

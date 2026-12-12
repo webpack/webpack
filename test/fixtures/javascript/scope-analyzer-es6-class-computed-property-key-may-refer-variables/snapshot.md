@@ -52,3 +52,20 @@ Program[0,147] sourceType="module"
 ```
 (function(){var yuyushiki=42;(class{[yuyushiki](){}[yuyushiki+40](){}})})();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				(function () {
+					var yuyushiki = 42;
+					(class {
+						[yuyushiki]() {
+						}
+
+						[yuyushiki + 40]() {
+						}
+					});
+				}());
+			
+```

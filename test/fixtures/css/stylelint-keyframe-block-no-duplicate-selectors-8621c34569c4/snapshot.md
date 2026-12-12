@@ -38,3 +38,9 @@ Stylesheet[0,43]
 ```
 @-moz-keyframes foo{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@-moz-keyframes foo { 0% {} 0% {} 100% {} }
+```

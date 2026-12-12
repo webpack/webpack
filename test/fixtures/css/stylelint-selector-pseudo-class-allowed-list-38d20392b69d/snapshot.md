@@ -22,3 +22,10 @@ Stylesheet[0,13]
 ```
 a, :global {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a,
+:global {}
+```

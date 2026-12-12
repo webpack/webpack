@@ -28,3 +28,12 @@ a();
 ```
 function a(){}a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+				function a() {}
+				a();
+			
+```

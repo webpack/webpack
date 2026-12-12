@@ -32,3 +32,9 @@ warning[0,41]:expected-doctype-but-got-start-tag warning[41,41]:expected-closing
 ```
 <button popovertargetaction=ZzCustomZz></button>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<button popovertargetaction="ZzCustomZz">
+```

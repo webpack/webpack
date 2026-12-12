@@ -36,3 +36,14 @@ class Hotel {
 ```
 class Hotel{async#evil(){await notReally()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Hotel {
+  async #evil() {
+    await notReally();
+  }
+}
+
+```

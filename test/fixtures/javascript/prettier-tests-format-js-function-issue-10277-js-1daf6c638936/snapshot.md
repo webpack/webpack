@@ -46,3 +46,10 @@ Program[0,88] sourceType="module"
 ```
 (fold=>fold)(fmap=>algebra=>function doFold(v){return algebra(fmap(doFold)(v))});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(fold => fold)(fmap => algebra => function doFold(v) {return algebra(fmap(doFold)(v))})
+
+```

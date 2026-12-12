@@ -28,3 +28,9 @@ a {
 ```
 a{text-align:right}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { text-align: right; }
+```

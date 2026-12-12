@@ -34,3 +34,11 @@ Program[0,29] sourceType="module"
 ```
 [...a,...b];[...a,...b];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[...a, ...b,];
+[...a, ...b];
+
+```

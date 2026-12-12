@@ -35,3 +35,19 @@ hello:     world
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+hello:     world
+---
+
+
+
+
+
+
+<html><head></head><body></body></html>
+
+```

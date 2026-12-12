@@ -29,3 +29,9 @@ a {
 ```
 a{--foo:var(--bar)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: var(--bar); }
+```

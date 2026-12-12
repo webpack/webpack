@@ -28,3 +28,10 @@ new f(...x, y, z);
 ```
 new f(...x,y,z);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new f(...x, y, z);
+
+```

@@ -42,3 +42,9 @@ new WeakMap;Object.keys(1);x=1;
 ```
 new WeakMap,Object.keys(1),x=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new WeakMap;Object.keys(1);x=1
+```

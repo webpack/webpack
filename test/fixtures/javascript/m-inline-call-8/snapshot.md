@@ -114,3 +114,12 @@ function a(){(function f(){if(p)x();y()})();z()}function b(){(function f(){if(p)
 ```
 function a(){p&&x(),y(),z()}function b(){!function f(){p&&f(),y()}(),z()}function c(){p&&x(),y(),z()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function a() { (function f() { if (p) x(); y(); })(); z(); }
+function b() { (function f() { if (p) f(); y(); })(); z(); }
+function c() { var h = function f() { if (p) x(); y(); }; h(); z(); }
+
+```

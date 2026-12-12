@@ -69,3 +69,9 @@ function c(){return 1}function p(){console.log(c())}p();function u(){return 2}co
 ```
 console.log(1),console.log(2,2);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function c(){return 1}function p(){console.log(c())}p();function u(){return 2}console.log(u(),u())
+```

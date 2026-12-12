@@ -19,3 +19,13 @@ Root[0,65]
     Awesome</test-this></this-is-invalid>
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```lwc
+<test-this>
+    Awesome</test-this></this-is-invalid>
+```
+
+````

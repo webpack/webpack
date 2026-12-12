@@ -44,3 +44,12 @@ warning[12,15]:expected-doctype-but-got-start-tag
 	<p>b</p> 
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!--! a -->
+<p>a</p>
+	<!-- b --><p>b</p> <!-- c -->
+
+```

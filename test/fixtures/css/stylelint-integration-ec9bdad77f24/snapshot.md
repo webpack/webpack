@@ -35,3 +35,9 @@ Stylesheet[0,36]
 ```
 @media (--qux){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (--qux) { a { color: red; } }
+```

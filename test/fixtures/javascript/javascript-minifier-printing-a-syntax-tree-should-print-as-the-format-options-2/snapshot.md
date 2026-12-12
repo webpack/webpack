@@ -39,3 +39,10 @@ a();b();c();
 /*! lic */a();// @license x
 b();c();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! lic */ a(); // @license x
+b(); /* no */ c()
+```

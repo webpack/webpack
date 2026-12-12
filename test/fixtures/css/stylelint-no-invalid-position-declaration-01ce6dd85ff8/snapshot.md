@@ -34,3 +34,14 @@ Stylesheet[0,57]
 ```
 @page{size:11in;@top-right{content:"foo"}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@page {
+	size: 11in;
+	@top-right {
+		content: "foo";
+	}
+}
+```

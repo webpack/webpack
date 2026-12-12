@@ -27,3 +27,9 @@ while (true) {
 ```
 while(true){break}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+while (true) { break }
+```

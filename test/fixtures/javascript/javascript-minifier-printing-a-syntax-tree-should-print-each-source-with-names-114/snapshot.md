@@ -224,3 +224,9 @@ class P{#i;m(i){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in i,#i in i,(#i in i).y,(
 ```
 class P{#i;m(i){#i in(a=b),#i in(a?b:c),#i in(a,b),#i in i,#i in i,(#i in i).y,(#i in i)(),a<(#i in i),#i in i<a,#i in i||a,a in(#i in i),#i in i in a,#i in i,#i in(#i in i),#i in a+b,#i in(a in b),#i in(a||b),#i in i,(#i in i)`t`}*g(){#i in(yield)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class P { #x; m(o) { #x in (a = b); #x in (a ? b : c); #x in (a, b); #x in (() => 1); (#x in o) + 1; !(#x in o); (#x in o).y; (#x in o)(); a < (#x in o); (#x in o) < a; (#x in o) || a; a in (#x in o); (#x in o) in a; (#x in o) ** 2; #x in (#x in o); #x in a + b; #x in (a in b); #x in (a || b); (#x in o) ? 1 : 2; (#x in o)`t`; } *g() { #x in (yield); } }
+```

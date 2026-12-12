@@ -43,3 +43,9 @@ a{color:oklch(from var(--x) l c h)}
 ```
 a{color:oklch(from var(--x) l c h)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:oklch(from var(--x) l c h)}
+```

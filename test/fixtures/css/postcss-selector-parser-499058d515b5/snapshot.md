@@ -29,3 +29,9 @@ Stylesheet[0,19]
 ```
 :not(){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:not(  ){color:red}
+```

@@ -39,3 +39,9 @@ Document[0,8]
 ```
 warning[0,7]:unexpected-end-tag
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+</path>X
+```

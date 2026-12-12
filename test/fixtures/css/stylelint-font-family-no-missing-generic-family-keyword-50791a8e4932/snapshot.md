@@ -29,3 +29,9 @@ a {
 ```
 a{font-family:var(--font)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: var(--font); }
+```

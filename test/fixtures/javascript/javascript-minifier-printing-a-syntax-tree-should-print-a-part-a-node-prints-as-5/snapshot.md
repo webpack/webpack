@@ -36,3 +36,9 @@ Program[0,37] sourceType="module"
 ```
 g(),h();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+!/*@__PURE__*/(function(){})(g(),h())
+```

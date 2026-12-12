@@ -62,3 +62,9 @@ class C {
 ```
 let a;class C{[a];static{let a}[a];static{function a(){}}[a];static{var a}[a]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a; class C { [a]; static { let a; } [a]; static { function a(){} } [a]; static { var a; } [a]; }
+```

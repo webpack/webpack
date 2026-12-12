@@ -45,3 +45,9 @@ function f(){a();return!b}
 ```
 function f(){a();return!b}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){a();return!b}
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{p:#abz}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:#abz}
+```

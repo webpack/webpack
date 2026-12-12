@@ -56,3 +56,16 @@ Document[0,222]
     </g>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/" xmlns:test2="http://trololololololololololo.com/">
+    <g>
+        <test:elem>
+            test
+        </test:elem>
+    </g>
+</svg>
+
+```

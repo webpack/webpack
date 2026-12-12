@@ -29,3 +29,9 @@ a {
 ```
 a{p:var(-!)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:var(-!)}
+```

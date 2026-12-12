@@ -74,3 +74,9 @@ Stylesheet[0,94]
 ```
 @media x{.a{color:red}@layer y{}}.b{top:0}@media x{@layer y{.c{top:1px}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media x{.a{color:red}}@media x{@layer y{.c{top:1px}}}.b{top:0}@media x{@layer y{.c{top:1px}}}
+```

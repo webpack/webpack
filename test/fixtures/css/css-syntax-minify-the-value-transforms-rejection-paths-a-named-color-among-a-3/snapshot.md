@@ -32,3 +32,9 @@ a {
 ```
 a{mask-image:radial-gradient(circle,#000,#0000)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{mask-image:radial-gradient(circle,black,transparent)}
+```

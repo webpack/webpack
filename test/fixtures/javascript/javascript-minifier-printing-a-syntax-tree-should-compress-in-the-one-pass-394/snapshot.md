@@ -40,3 +40,9 @@ function f(n){return n?-1:-1}
 ```
 function f(n){return-1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(n){return n?-1:-1}
+```

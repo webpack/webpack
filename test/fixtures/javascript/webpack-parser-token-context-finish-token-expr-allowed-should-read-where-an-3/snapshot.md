@@ -28,3 +28,9 @@ function f() {
 ```
 function f(){return/re/}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return /re/; }
+```

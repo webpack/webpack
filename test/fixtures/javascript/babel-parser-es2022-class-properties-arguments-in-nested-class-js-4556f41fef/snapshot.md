@@ -46,3 +46,14 @@ function fn() {
 ```
 function fn(){class A{foo=class B{bar(){arguments}}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function fn() {
+  class A {
+    foo = class B { bar() { arguments } };
+  }
+}
+
+```

@@ -60,3 +60,13 @@ g(z()),h(y());
 ```
 let a=z();g(a);var b=y();h(b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a = z();
+g(a);
+var b = y();
+h(b);
+
+```

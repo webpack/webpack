@@ -30,3 +30,9 @@ for ({ x = 0 } in arr) ;
 ```
 for({x=0}in arr);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for ({x = 0} in arr);
+```

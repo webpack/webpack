@@ -65,3 +65,12 @@ a{pppppp:x0;pppppp:x1;pppppp:x2;pppppp:x3;pppppp:x4;pppppp:x5;pppppp:x6;pppppp:x
 …
 985;pppppp:x19986;pppppp:x19987;pppppp:x19988;pppppp:x19989;pppppp:x19990;pppppp:x19991;pppppp:x19992;pppppp:x19993;pppppp:x19994;pppppp:x19995;pppppp:x19996;pppppp:x19997;pppppp:x19998;pppppp:x19999}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 268893, sha256 db86e6241bbf0fb0
+a{pppppp:x0;pppppp:x1;pppppp:x2;pppppp:x3;pppppp:x4;pppppp:x5;pppppp:x6;pppppp:x7;pppppp:x8;pppppp:x9;pppppp:x10;pppppp:x11;pppppp:x12;pppppp:x13;pppppp:x14;pppppp:x15;pppppp:x16;pppppp:x17;pppppp:x18
+…
+85;pppppp:x19986;pppppp:x19987;pppppp:x19988;pppppp:x19989;pppppp:x19990;pppppp:x19991;pppppp:x19992;pppppp:x19993;pppppp:x19994;pppppp:x19995;pppppp:x19996;pppppp:x19997;pppppp:x19998;pppppp:x19999;}
+```

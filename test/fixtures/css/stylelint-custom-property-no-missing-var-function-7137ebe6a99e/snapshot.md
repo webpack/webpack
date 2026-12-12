@@ -34,3 +34,9 @@ Stylesheet[0,56]
 ```
 @property --foo{}a{position-try:most-width --foo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo {} a { position-try: most-width --foo; }
+```

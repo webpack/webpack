@@ -28,3 +28,9 @@ a {
 ```
 a{float:inline-start}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { float: inline-start; }
+```

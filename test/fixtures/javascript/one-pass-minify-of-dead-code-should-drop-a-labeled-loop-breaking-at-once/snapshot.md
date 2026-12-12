@@ -38,3 +38,13 @@ outer: inner: for (;;) break inner;
 ```
 done:while(true){break done}outer:inner:for(;;)break inner;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+done: while (true) {
+	break done;
+}
+outer: inner: for (;;) break inner;
+
+```

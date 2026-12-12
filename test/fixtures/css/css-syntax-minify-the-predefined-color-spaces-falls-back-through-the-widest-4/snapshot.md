@@ -40,3 +40,9 @@ a{color:oklch(.6322 .2577 29.23/.999)}
 ```
 a{color:#ff0704;color:color(display-p3 .923508 .207882 .145098);color:oklch(.6322 .2577 29.23/.999)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:oklch(0.6322 0.2577 29.23/.999)}
+```

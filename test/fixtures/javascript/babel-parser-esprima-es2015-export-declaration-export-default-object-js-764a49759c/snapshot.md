@@ -26,3 +26,10 @@ export default { foo: 1 };
 ```
 export default{foo:1};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default { foo: 1 };
+
+```

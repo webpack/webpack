@@ -32,3 +32,9 @@ a {
 ```
 a{color:three(zero(0) 3.333)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: three(zero(0) 3.333); }
+```

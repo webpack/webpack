@@ -32,3 +32,9 @@ a(a,b);
 ```
 a(a,b);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ( a, b )
+```

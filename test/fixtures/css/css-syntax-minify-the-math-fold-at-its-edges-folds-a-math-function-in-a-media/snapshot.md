@@ -40,3 +40,9 @@ Stylesheet[0,39]
 ```
 @media (width:15px){a{b:c}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width:calc(10px + 5px)){a{b:c}}
+```

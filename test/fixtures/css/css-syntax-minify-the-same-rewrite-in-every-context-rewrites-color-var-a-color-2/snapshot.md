@@ -48,3 +48,9 @@ Stylesheet[0,56]
 ```
 @media (width>=600px){.a{color:var(--b)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (width>=600px){.a{color:var(--a);color:var(--b)}}
+```

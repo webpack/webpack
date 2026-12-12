@@ -33,3 +33,9 @@ a {
 ```
 a{list-style:custom-counter-style url(../img/dino.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: custom-counter-style url('../img/dino.png') outside; }
+```

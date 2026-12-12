@@ -33,3 +33,11 @@ a{color:red}
 ```
 Declaration[5,16] loc=[2,2,3,0]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{
+  color: red
+}
+```

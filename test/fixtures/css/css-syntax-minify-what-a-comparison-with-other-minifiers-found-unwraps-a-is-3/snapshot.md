@@ -32,3 +32,9 @@ Stylesheet[0,20]
 ```
 .a:hover:before{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a:hover:before{x:1}
+```

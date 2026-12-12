@@ -28,3 +28,9 @@ a {
 ```
 a{background-size:cover}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { background-size: cover; }
+```

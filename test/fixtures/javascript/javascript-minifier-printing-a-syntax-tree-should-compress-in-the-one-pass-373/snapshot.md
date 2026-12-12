@@ -48,3 +48,9 @@ function f(){try{g()}catch(r){eval("h(r)")}}
 ```
 function f(){try{g()}catch(r){eval(`h(r)`)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){try{g()}catch(r){eval("h(r)")}}
+```

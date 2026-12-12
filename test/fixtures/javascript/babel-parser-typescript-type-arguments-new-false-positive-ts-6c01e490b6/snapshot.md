@@ -26,3 +26,10 @@ new A < T;
 ```
 new A<T;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new A < T;
+
+```

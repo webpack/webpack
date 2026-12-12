@@ -41,3 +41,9 @@ a{background:linear-gradient(oklch(.7 .1 20),#fff)}
 ```
 a{background:linear-gradient(#d68585,#fff);background:linear-gradient(oklch(.7 .1 20),#fff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:linear-gradient(oklch(0.7 0.1 20),#fff)}
+```

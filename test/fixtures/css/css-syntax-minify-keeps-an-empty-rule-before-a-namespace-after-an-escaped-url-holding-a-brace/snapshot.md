@@ -36,3 +36,10 @@ Stylesheet[0,58]
 ```
 .a{}@import u\72 l(a{b);@namespace "urn:x";div{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{}@import u\72 l(a{b);@namespace "urn:x";div{color:red}
+
+```

@@ -49,3 +49,15 @@ a {
 ```
 a{background-image:linear-gradient(90deg,lab(.292345 39.3825 20.0664);lch(.5629 19.86 236.62))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	background-image: linear-gradient(
+		to right,
+		lab(0.292345 39.3825 20.0664);
+		lch(0.5629 19.86 236.62)
+	);
+}
+```

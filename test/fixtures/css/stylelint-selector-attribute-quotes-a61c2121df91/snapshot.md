@@ -21,3 +21,9 @@ Stylesheet[0,18]
 ```
 [href="te'st"] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[href="te'st"] { }
+```

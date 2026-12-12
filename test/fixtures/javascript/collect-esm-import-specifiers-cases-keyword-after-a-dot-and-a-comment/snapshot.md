@@ -30,3 +30,9 @@ import "./a";
 ```
 a.import("./nope");import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a./* c */import("./nope"); import "./a";
+```

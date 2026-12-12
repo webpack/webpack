@@ -50,3 +50,9 @@ g = h, i += 2;
 ```
 "use strict";let{a,b:[c=1,...d],...e}=f;g=h,i+=2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict"; let { a, b: [c = 1, ...d], ...e } = f; (g) = h, i += 2;
+```

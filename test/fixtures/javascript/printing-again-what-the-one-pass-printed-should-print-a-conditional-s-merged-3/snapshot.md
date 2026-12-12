@@ -47,3 +47,9 @@ function f(e, t, g) {
 ```
 function f(e,t,g){x=new(e?g("aaaa",e,t,1):g("bbbb",e,t,1))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(e,t,g){x=new (e?g("aaaa",e,t,1):g("bbbb",e,t,1))}
+```

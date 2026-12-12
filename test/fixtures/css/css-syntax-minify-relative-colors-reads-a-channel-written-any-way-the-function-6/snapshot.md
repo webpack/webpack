@@ -38,3 +38,9 @@ a {
 ```
 a{color:#00f}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color(from red srgb b g r)}
+```

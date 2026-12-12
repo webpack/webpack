@@ -35,3 +35,9 @@ a {
 ```
 a{animation-name:bar}b{animation-name:baz}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation-name: bar; } b { animation-name: baz; }
+```

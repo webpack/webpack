@@ -44,3 +44,9 @@ function f(y) {
 ```
 function f(y){var x;y?x=function(){}:x=2;return x}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(y){var x;y?x=function(){}:x=2;return x}
+```

@@ -111,3 +111,19 @@ var split=1,character=1,nested="b",picked=2;function kept(e){return e.name.lengt
 ```
 var split=1,character=1,nested="b",picked=2;function kept(object){return object.name.length}console.log(split,character,nested,picked,kept({name:"xyz"}));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// A read off a member folding to a string reads that string.
+var split = "a,b".split(",")[1].length;
+var character = "abc"[0].length;
+var nested = "abc"[1][0];
+var picked = [["ab"]][0][0].length;
+// A member not known stays.
+function kept(object) {
+	return object.name.length;
+}
+console.log(split, character, nested, picked, kept({ name: "xyz" }));
+
+```

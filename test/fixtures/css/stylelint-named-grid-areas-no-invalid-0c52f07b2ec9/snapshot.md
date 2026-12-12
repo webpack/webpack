@@ -28,3 +28,9 @@ a {
 ```
 a{grid-template-areas:NONE}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-template-areas: /*comment*/ NONE /* comment */; }
+```

@@ -27,3 +27,9 @@ a {
 ```
 a{content:"has 'both' and \"q\""}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{content:"has 'both' and \"q\""}
+```

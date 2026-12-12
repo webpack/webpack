@@ -46,3 +46,9 @@ Stylesheet[0,50]
 ```
 @container card (width>=400px){.a{color:var(--c)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{color:var(--c)}}
+```

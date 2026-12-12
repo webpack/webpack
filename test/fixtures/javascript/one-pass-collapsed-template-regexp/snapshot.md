@@ -195,3 +195,51 @@ console.log(3,"b",!0,3,"abc",!0,!1,!0);
 ```
 function templateLength(){return 3}function templateChar(){return"b"}function templateCompare(){return!0}function templateInterpolation(x){return`a${x}c`.length}function regexpSource(){return"abc"}function regexpIgnoreCase(){return!0}function regexpGlobal(){return!1}function regexpCompare(){return!0}console.log(templateLength(),templateChar(),templateCompare(),templateInterpolation("b"),regexpSource(),regexpIgnoreCase(),regexpGlobal(),regexpCompare());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function templateLength() {
+	const s = `abc`;
+	return s.length;
+}
+function templateChar() {
+	const s = `abc`;
+	return s[1];
+}
+function templateCompare() {
+	const s = `abc`;
+	return s[1] === "b";
+}
+function templateInterpolation(x) {
+	const s = `a${x}c`;
+	return s.length;
+}
+function regexpSource() {
+	const r = /abc/i;
+	return r.source;
+}
+function regexpIgnoreCase() {
+	const r = /abc/i;
+	return r.ignoreCase;
+}
+function regexpGlobal() {
+	const r = /abc/i;
+	return r.global;
+}
+function regexpCompare() {
+	const r = /abc/i;
+	return r.source === "abc";
+}
+console.log(
+	templateLength(),
+	templateChar(),
+	templateCompare(),
+	templateInterpolation("b"),
+	regexpSource(),
+	regexpIgnoreCase(),
+	regexpGlobal(),
+	regexpCompare()
+);
+
+```

@@ -34,3 +34,16 @@ Stylesheet[0,89]
 ```
 ---mycustomparser title: Title description: Description --- .something {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---mycustomparser
+title: Title
+description: Description
+---
+/* comment */
+.something 
+{}
+
+```

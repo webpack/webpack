@@ -55,3 +55,9 @@ if (/x/) fn();
 ```
 if(`${a}`==="a")fn();if(1>2||a)fn();if(a,1)fn();if(/x/)fn();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if (`${a}` === 'a') fn(); if (1 > 2 || a) fn(); if ((a, 1)) fn(); if (/x/) fn();
+```

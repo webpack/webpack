@@ -72,3 +72,9 @@ f(
 ```
 function f(report){class C{static{report(value)}}var value=1;report(C)}f(function(v){console.log(typeof v==="function"?"fn":v)});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(report){class C{static{report(value)}}var value=1;report(C)}f(function(v){console.log(typeof v==="function"?"fn":v)})
+```

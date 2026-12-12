@@ -30,3 +30,9 @@ class A {
 ```
 class A{constructor(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A{constructor(){}}
+```

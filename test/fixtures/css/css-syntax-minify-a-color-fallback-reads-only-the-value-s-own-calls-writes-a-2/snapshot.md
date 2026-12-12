@@ -31,3 +31,9 @@ Stylesheet[0,42]
 ```
 .a{background:url( x oklch(.5 .1 20)"a")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{background:url( x oklch(.5 .1 20) "a")}
+```

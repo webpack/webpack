@@ -29,3 +29,9 @@ a {
 ```
 a{content:attr(vAlUe-StRiNg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { content: attr(vAlUe-StRiNg); }
+```

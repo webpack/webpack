@@ -154,3 +154,30 @@ Document[0,837]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><defs id="defs_one"><linearGradient id="testgradient"><stop offset="0" style="stop-color:#e4ff01"/><stop offset=".36267" style="stop-color:#befb00"/><stop offset=".78168" style="stop-color:#216908"/><stop offset="1" style="stop-color:#0a2002"/></linearGradient><filter id="CDS" height="1.4" width="1.4" x="-.2" y=".2"><feGaussianBlur stdDeviation="8"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 .6 0"/></filter><pattern id="testpattern"><path d="M0 0H10V10H0z" fill="#f00"/></pattern><symbol id="testsymbol"><path d="M0 0H10V10H0z" fill="#0f0"/></symbol></defs></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs id="defs_one">
+    <linearGradient id="testgradient">
+      <stop style="stop-color:#e4ff01" offset="0"/>
+      <stop style="stop-color:#befb00" offset=".36267"/>
+      <stop style="stop-color:#216908" offset=".78168"/>
+      <stop style="stop-color:#0a2002" offset="1"/>
+    </linearGradient>
+    <filter id="CDS" x="-0.2" y="0.2" width="1.4" height="1.4">
+      <feGaussianBlur stdDeviation="8"/>
+      <feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 0.6 0"/>
+    </filter>
+    <pattern id="testpattern">
+        <rect x="0" y="0" width="10" height="10" style="fill:#f00;"/>
+    </pattern>
+    <symbol id="testsymbol">
+        <rect x="0" y="0" width="10" height="10" style="fill:#0f0;"/>
+    </symbol>
+  </defs>
+</svg>
+
+```

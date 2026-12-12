@@ -26,3 +26,9 @@ for (async of => 1; ;) break;
 ```
 for(async of=>1;;)break;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (async of => 1;;) break;
+```

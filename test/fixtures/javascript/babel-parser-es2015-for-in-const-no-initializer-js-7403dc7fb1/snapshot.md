@@ -27,3 +27,10 @@ for (const x in y) ;
 ```
 for(const x in y);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (const x in y);
+
+```

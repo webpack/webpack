@@ -69,3 +69,14 @@ g()(y);
 ```
 y,z,a(),y(),z,y,g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* @__PURE__ */ (() => x)(y, z);
+a();
+/* @__PURE__ */ (function () { return x; })(y(), z);
+/* @__PURE__ */ g()(y);
+(function () { g(); })();
+
+```

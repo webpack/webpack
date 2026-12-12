@@ -39,3 +39,9 @@ Document[0,7]
 ```
 warning[0,6]:unexpected-start-tag
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body>X
+```

@@ -113,3 +113,9 @@ Document[0,47]
 ```
 warning[0,4]:expected-doctype-but-got-chars warning[22,26]:unexpected-character-implies-table-voodoo
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+text<table><tbody><tr>cell<td>real</table>after
+```

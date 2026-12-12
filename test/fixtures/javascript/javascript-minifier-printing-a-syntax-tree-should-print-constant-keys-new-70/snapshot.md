@@ -49,3 +49,9 @@ export function f(r){var h;h=r();g(h,h)}
 ```
 export function f(h){var r;g(r=h(),r)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export function f(r){var h;h=r();g(h,h)}
+```

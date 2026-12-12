@@ -29,3 +29,9 @@ Stylesheet[0,26]
 ```
 :nth-child(odd){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:nth-child(OdD){color:red}
+```

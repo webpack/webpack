@@ -43,3 +43,9 @@ function f(x,y,g){return[x instanceof g===!y]}
 ```
 function f(x,y,g){return[x instanceof g==!y]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,y,g){return[x instanceof g===!y]}
+```

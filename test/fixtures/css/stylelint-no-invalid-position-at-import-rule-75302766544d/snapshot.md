@@ -30,3 +30,11 @@ Stylesheet[0,50]
 ```
 @bar "bar.css";@baz "bar.css";@import "foo.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@bar 'bar.css';
+@baz 'bar.css';
+@import 'foo.css';
+```

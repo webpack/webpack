@@ -105,3 +105,12 @@ a {
 ```
 a{color:red;@media (forced-colors:active){outline:2px solid#0000;outline-offset:-2px}}b{@media (x){c:2!important;c:3}}d{@media (x){c:2;e{f:1}c:3}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;@media (forced-colors:active){outline:2px solid transparent;outline-offset:2px}@media (forced-colors:active){outline-offset:-2px}}
+b{@media (x){c:2!important}@media (x){c:3}}
+d{@media (x){c:2;e{f:1}}@media (x){c:3}}
+
+```

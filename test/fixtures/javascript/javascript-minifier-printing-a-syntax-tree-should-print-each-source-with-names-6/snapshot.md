@@ -66,3 +66,9 @@ function f(){}
 ```
 function f(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ ; /**/ 'x' }
+```

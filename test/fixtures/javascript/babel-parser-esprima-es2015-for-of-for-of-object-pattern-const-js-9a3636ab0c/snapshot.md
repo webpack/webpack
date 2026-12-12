@@ -33,3 +33,10 @@ for (const { x, y } of z) ;
 ```
 for(const{x,y}of z);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (const {x, y} of z);
+
+```

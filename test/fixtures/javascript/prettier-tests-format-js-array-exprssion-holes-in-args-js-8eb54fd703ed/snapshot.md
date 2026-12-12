@@ -36,3 +36,13 @@ Program[0,47] sourceType="module"
 ```
 (new Test).test().test([,0]).test();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new Test()
+  .test()
+  .test([, 0])
+  .test();
+
+```

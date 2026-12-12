@@ -31,3 +31,10 @@ function* g() {
 ```
 function*g(){obj.yield()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function *g() { obj.yield(); }
+
+```

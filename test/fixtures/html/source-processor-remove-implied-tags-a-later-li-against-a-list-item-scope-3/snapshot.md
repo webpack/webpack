@@ -45,3 +45,9 @@ warning[0,4]:expected-doctype-but-got-start-tag
 ```
 <ul><li>a<ul><li>b</li><script></script></ul><li>c</ul>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<ul><li>a<ul><li>b</li><script></script></ul><li>c</li></ul>
+```

@@ -28,3 +28,9 @@ const A = class A extends A {};
 ```
 const A=class A extends A{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const A = class A extends A {}
+```

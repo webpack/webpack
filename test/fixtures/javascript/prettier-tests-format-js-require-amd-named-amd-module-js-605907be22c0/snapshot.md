@@ -32,3 +32,15 @@ define("foo/title", ["my/cart", "my/inventory"], function(cart, inventory) {});
 ```
 define("foo/title",["my/cart","my/inventory"],function(cart,inventory){});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+define("foo/title",
+    ["my/cart", "my/inventory"],
+    function(cart, inventory) {
+        //Define foo/title object in here.
+   }
+)
+
+```

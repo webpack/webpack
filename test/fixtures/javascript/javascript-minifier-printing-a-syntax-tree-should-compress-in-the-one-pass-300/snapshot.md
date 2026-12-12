@@ -52,3 +52,9 @@ f=b=>{void function(){0}();g();return b};
 ```
 f=n=>(g(),n);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f=b=>{void function(){0}();g();return b}
+```

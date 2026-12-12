@@ -29,3 +29,9 @@ export default function() {
 ```
 export default function(){return import("./a")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default function () { return import("./a"); }
+```

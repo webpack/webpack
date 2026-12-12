@@ -32,3 +32,12 @@ console.log(test);
 ```
 import test from"test";console.log(test);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      import test from "test";
+      console.log(test);
+    
+```

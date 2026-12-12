@@ -29,3 +29,9 @@ Stylesheet[0,20]
 ```
 :dir(ltr){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:DiR(ltr){color:red}
+```

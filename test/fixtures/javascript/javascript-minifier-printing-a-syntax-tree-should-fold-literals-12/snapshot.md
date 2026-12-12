@@ -107,3 +107,10 @@ x=[{a:a,...{b(){}},c:c},{...{[b](){}}},{...{d:d,__proto__(){}}},{...{e(){return 
 ```
 x=[{a:a,b(){},c:c},{[b](){}},{d:d,__proto__(){}},{...{e(){return super.x}}},{...{get f(){return 1}}},{...{__proto__:p}}];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[{a,...{b(){}},c},{...{[b](){}}},{...{d,__proto__(){}}},{...{e(){return super.x}}},{...{get f(){return 1}}},{...{__proto__:p}}]
+
+```

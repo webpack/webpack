@@ -44,3 +44,13 @@ Stylesheet[0,63]
 ```
 @media all{@supports(color:red){a{color:red}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all {
+	@supports (color: red) {
+		a { color: red; }
+	}
+}
+```

@@ -38,3 +38,9 @@ x,void{a:g()}.b;
 ```
 x,void g();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x,void{a:g()}.b
+```

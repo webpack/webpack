@@ -24,3 +24,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[6,21]:unexpected-doctype
 ```
 <html></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html><!DOCTYPE html>
+```

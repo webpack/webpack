@@ -47,3 +47,9 @@ Boolean=f;Number=g;a=[Boolean(b),Number(1)];
 ```
 Boolean=f,Number=g,a=[Boolean(b),Number(1)];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Boolean=f;Number=g;a=[Boolean(b),Number(1)]
+```

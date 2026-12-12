@@ -29,3 +29,9 @@ a {
 ```
 a{--x:DISPLAY GRID}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:DISPLAY GRID}
+```

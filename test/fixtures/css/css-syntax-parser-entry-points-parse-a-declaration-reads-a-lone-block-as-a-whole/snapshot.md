@@ -42,3 +42,9 @@ Declaration[0,15] name="color" name[0,5] value[7,15]
     value[4]: Ident[12,13] value="b"
     value[5]: Whitespace[13,14] value=" "
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+color: { a: b }
+```

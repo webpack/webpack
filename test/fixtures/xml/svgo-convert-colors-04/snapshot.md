@@ -53,3 +53,18 @@ Document[0,268]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><g color="#000"/><g color="#000"/><g color="none"/><path fill="#404040"/><path fill="#dcddde"/><path fill="#0064ff"/><path fill="none"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <g color="black"/>
+    <g color="BLACK"/>
+    <g color="none"/>
+    <path fill="rgb(64, 64, 64)"/>
+    <path fill="rgb(86.27451%,86.666667%,87.058824%)"/>
+    <path fill="rgb(-255,100,500)"/>
+    <path fill="none"/>
+</svg>
+
+```

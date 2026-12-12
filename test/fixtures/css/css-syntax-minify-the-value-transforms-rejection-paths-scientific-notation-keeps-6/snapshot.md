@@ -30,3 +30,9 @@ a {
 ```
 a{width:round(1.5E1px,1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:round(1.5E1px,1px)}
+```

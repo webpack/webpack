@@ -31,3 +31,9 @@ a {
 ```
 a{--x:f((b)[c
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:f((b)[c
+```

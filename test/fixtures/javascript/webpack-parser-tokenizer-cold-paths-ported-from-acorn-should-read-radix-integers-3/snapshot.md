@@ -25,3 +25,9 @@ var x = 0x1Fn;
 ```
 var x=0x1Fn;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 0x1Fn
+```

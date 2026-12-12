@@ -28,3 +28,9 @@ a {
 ```
 a{list-style:INHERIT}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: INHERIT; }
+```

@@ -42,3 +42,9 @@ Stylesheet[0,42]
 ```
 @supports(x:y){.a,.b{left:1px;right:1px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports (x:y){.a,.b{left:1px;right:1px}}
+```

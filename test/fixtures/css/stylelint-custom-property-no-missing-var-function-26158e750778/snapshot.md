@@ -49,3 +49,9 @@ a {
 ```
 a{--foo:1;--bar:2;color:if(style(--foo: --bar): red;else: green;)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { --foo: 1; --bar: 2; color: if(style(--foo: --bar): red; else: green;); }
+```

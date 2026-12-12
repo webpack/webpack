@@ -31,3 +31,11 @@ f < T > x < U > y;
 ```
 f<T>x<U>y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// @flow
+f<T>(x)<U>(y);
+
+```

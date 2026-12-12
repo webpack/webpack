@@ -17,3 +17,10 @@ Root[0,64]
 ```
 $$ \textrm{p-value} = 1 - \sum_{x \leq a} H(x | N, r_1, m_1) $$
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+$$ \textrm{p-value} = 1 - \sum_{x \leq a} H(x | N, r_1, m_1) $$
+
+```

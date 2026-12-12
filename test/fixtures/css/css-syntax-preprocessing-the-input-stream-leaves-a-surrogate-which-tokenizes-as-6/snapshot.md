@@ -21,3 +21,9 @@ error[4,4]:eof-in-qualified-rule
 ```
 Hash[0,4] value="a\ud800b" id name[1,4]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"#a\ud800b"
+```

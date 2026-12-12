@@ -30,3 +30,12 @@ y = 2;
 ```
 x=1;y=2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* block */ x = 1; // line
+/** doc */ y = 2; /*
+multi
+*/
+```

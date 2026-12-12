@@ -38,3 +38,9 @@ if(DEBUG)x();g(VERSION,O);
 ```
 g("1.2",O);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(DEBUG)x();g(VERSION,O);
+```

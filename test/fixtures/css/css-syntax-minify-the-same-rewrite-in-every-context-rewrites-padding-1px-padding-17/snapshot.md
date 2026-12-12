@@ -41,3 +41,9 @@ Stylesheet[0,45]
 ```
 .p{&:hover{padding:env(safe-area-inset-top)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{&:hover{padding:env(safe-area-inset-top)}}
+```

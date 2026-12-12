@@ -33,3 +33,9 @@ Stylesheet[0,43]
 ```
 .a{transition:.5s}@import url(x.css);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{transition:all 500ms}@import url(x.css);
+```

@@ -55,3 +55,17 @@ a.func?.();
 ```
 func?.();func?.(a,b);a?.func?.();a?.func?.(a,b);a.func?.();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+func?.()
+
+func?.(a, b)
+
+a?.func?.()
+
+a?.func?.(a, b)
+
+a.func?.()
+```

@@ -30,3 +30,9 @@ Stylesheet[0,25]
 ```
 @keyframes spin{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes spin { 0% {} }
+```

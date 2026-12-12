@@ -47,3 +47,10 @@ function f(){return new Error("x")}console.log(f().message);
 function f(){//c
 return Error("x")}console.log(f().message);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){return new //c
+Error('x')}console.log(f().message)
+```

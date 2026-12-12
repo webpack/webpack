@@ -160,3 +160,34 @@ function consequent(flag,item){if(flag){let value=item.value;console.log(value,v
 ```
 function consequent(e,l){if(e){let e=l.value;console.log(e,e)}else console.log("other")}consequent(!0,{value:1}),consequent(!1,{value:2});function alternate(e,l){if(e)console.log("other");else{let e=l.value;console.log(e,e)}}alternate(!0,{value:3}),alternate(!1,{value:4});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function consequent(flag, item) {
+	if (flag) {
+		label: {
+			(function () {
+				let value = item.value;
+				console.log(value, value);
+			})();
+		}
+	} else console.log("other");
+}
+consequent(true, { value: 1 });
+consequent(false, { value: 2 });
+function alternate(flag, item) {
+	if (flag) console.log("other");
+	else {
+		label: {
+			(function () {
+				let value = item.value;
+				console.log(value, value);
+			})();
+		}
+	}
+}
+alternate(true, { value: 3 });
+alternate(false, { value: 4 });
+
+```

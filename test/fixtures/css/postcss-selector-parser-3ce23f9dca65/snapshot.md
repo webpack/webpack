@@ -30,3 +30,9 @@ em@il.com {
 ```
 em@il.com{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+em@il.com{color:red}
+```

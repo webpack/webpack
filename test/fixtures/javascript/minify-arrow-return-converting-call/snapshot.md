@@ -80,3 +80,19 @@ const truthy=value=>Boolean(value);const compared=value=>Boolean(value>1);const 
 ```
 const truthy=value=>!!value,compared=value=>value>1,object=()=>!0;console.log(truthy(0),truthy("a"),compared(2),compared(0),object());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const truthy = (value) => {
+	return Boolean(value);
+};
+const compared = (value) => {
+	return Boolean(value > 1);
+};
+const object = () => {
+	return Boolean({});
+};
+console.log(truthy(0), truthy("a"), compared(2), compared(0), object());
+
+```

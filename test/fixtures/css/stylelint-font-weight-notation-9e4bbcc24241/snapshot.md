@@ -28,3 +28,9 @@ a {
 ```
 a{font-weight:lighter}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-weight: lighter; }
+```

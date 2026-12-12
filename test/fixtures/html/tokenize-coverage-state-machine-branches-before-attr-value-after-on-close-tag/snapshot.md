@@ -25,3 +25,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[11,12]:missing-attribute
 ```
 <a></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a></a foo=>
+```

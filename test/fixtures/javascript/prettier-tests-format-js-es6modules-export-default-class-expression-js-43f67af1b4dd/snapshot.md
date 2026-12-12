@@ -25,3 +25,10 @@ export default (class foobar {});
 ```
 export default(class foobar{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (class foobar {})
+
+```

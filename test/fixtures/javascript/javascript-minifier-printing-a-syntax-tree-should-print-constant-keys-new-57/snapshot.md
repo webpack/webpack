@@ -43,3 +43,9 @@ export const q=["a",'b"'];g("d'");import("x");
 ```
 export const q=[`a`,`b"`];g(`d'`),import("x");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const q=["a",'b"'];g("d'");import("x")
+```

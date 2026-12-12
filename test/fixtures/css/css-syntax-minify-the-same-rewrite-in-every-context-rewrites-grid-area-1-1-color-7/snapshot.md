@@ -50,3 +50,9 @@ Stylesheet[0,59]
 ```
 @container card (width>=400px){.a{color:red;grid-area:2/1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{color:red;grid-area:2/1}}
+```

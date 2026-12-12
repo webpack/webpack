@@ -44,3 +44,17 @@ class A {
 ```
 class A{a=b;in;c;a=b;instanceof(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A {
+  a = b;
+  in
+  c
+
+  a = b;
+  instanceof(){}
+}
+
+```

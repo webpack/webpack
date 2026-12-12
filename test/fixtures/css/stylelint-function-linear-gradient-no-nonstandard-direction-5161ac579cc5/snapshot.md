@@ -44,3 +44,9 @@ Stylesheet[0,96]
 ```
 .foo{background:url(foo.png),-webkit-linear-gradient(to bottom,#fff,#000),url(bar.png)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { background: url(foo.png), -webkit-linear-gradient(to bottom, #fff, #000), url(bar.png); }
+```

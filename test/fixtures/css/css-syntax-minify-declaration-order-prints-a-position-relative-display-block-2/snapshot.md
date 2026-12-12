@@ -42,3 +42,9 @@ a{cursor:pointer;line-height:0;display:block;position:relative}
 ```
 a{cursor:pointer;line-height:0;display:block;position:relative}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{cursor:pointer;line-height:0;display:block;position:relative}
+```

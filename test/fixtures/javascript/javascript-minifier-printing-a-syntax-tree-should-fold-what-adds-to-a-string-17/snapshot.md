@@ -39,3 +39,9 @@ function f(b,c){return[""+123n]}
 ```
 function f(b,c){return["123"]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[""+123n]}
+```

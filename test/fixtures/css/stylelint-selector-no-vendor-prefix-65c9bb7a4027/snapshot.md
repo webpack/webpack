@@ -37,3 +37,9 @@ input::-moz-placeholder, input::placeholder {
 ```
 input::-moz-placeholder,input::placeholder{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::-moz-placeholder, input::placeholder { color: pink; }
+```

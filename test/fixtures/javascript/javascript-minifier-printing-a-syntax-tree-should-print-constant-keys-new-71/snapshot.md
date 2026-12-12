@@ -56,3 +56,9 @@ Program[0,60] sourceType="module"
 ```
 g(()=>function spread(a){return h(a),a}([]));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(()=>{function spread(a){h(a);return a}g(()=>spread([]))})()
+```

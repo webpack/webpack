@@ -95,3 +95,19 @@ Document[0,533]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h1" transform="translate(66) translate(3 15) scale(.7)"/><rect width="1" height="1" transform="rotate(45)"/><g transform="scale(2)"><svg width="1" height="1"/></g><g transform="scale(2)"><rect width="1" height="1" style="transform:none"/></g><g transform="scale(2)"><rect width="1" height="1"/><rect width="1" height="1"/></g><g transform="scale(2)"><path id="p" d="M0 0h1"/></g><g transform="scale(2)"/><use href="#p"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<g transform="translate(66)"><path d="M0 0h1" transform="translate(3 15) scale(.7)"/></g>
+	<g transform="rotate(45)"><!-- c --><rect width="1" height="1"/></g>
+	<g transform="scale(2)"><svg width="1" height="1"/></g>
+	<g transform="scale(2)"><rect width="1" height="1" style="transform:none"/></g>
+	<g transform="scale(2)"><rect width="1" height="1"/><rect width="1" height="1"/></g>
+	<g transform="scale(2)"><path id="p" d="M0 0h1"/></g>
+	<g transform="scale(2)"/>
+	<use href="#p"/>
+</svg>
+
+```

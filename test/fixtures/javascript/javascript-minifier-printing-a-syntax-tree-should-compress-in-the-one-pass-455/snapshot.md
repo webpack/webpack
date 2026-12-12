@@ -42,3 +42,9 @@ function f(){switch(1){case 1:x()}}
 ```
 function f(){x()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(1){case 1:x()}}
+```

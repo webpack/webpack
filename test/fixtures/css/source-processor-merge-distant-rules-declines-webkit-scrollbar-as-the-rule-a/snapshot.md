@@ -49,3 +49,9 @@ Stylesheet[0,55]
 ```
 ::-webkit-scrollbar{color:red}.b{margin:0}.c{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::-webkit-scrollbar{color:red}.b{margin:0}.c{color:red}
+```

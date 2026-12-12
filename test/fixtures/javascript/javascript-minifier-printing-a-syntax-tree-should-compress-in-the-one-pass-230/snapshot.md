@@ -89,3 +89,9 @@ function f(){if(0){var a=1}else{var b=2}return[a,b]}function g(){if(1)h();else{v
 ```
 function f(){var e=2;return[void 0,e]}function g(){h();return[void 0,void 0,void 0]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if(0){var a=1}else{var b=2}return[a,b]}function g(){if(1)h();else{var c=h(),[d,{e:k=1}]=[2]}return[c,d,k]}
+```

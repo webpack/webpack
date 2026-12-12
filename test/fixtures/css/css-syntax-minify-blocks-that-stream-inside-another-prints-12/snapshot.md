@@ -80,3 +80,12 @@ length 70729, sha256 616a93243b8c28d2
 …
 >d1995{color:red;margin:1996px}.c1996>d1996{color:red;margin:1997px}.c1997>d1997{color:red;margin:1998px}.c1998>d1998{color:red;margin:1999px}.c1999>d1999{color:red;margin:2000px}b,;a,b{c:1}b,;b{c:1}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 70729, sha256 616a93243b8c28d2
+@layer x{.p{@-webkit-keyframes k{}}.c0>d0{color:red;margin:1px}.c1>d1{color:red;margin:2px}.c2>d2{color:red;margin:3px}.c3>d3{color:red;margin:4px}.c4>d4{color:red;margin:5px}.c5>d5{color:red;margin:6
+…
+>d1995{color:red;margin:1996px}.c1996>d1996{color:red;margin:1997px}.c1997>d1997{color:red;margin:1998px}.c1998>d1998{color:red;margin:1999px}.c1999>d1999{color:red;margin:2000px}b,;a,b{c:1}b,;b{c:1}}
+```

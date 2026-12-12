@@ -28,3 +28,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[19,27]:unexpected-end-t
 ```
 <template><caption></caption><script></script></template>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<template><caption></table><script>
+```

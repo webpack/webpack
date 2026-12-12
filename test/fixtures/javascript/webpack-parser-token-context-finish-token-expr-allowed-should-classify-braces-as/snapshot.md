@@ -56,3 +56,9 @@ y =
 ```
 foo:{bar()}x={a:{b:1}};{{}}y=function(){return 1};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo: { bar(); } x = { a: { b: 1 } }; { { } } y = function () { return 1; };
+```

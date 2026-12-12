@@ -41,3 +41,12 @@ this is a long long long long long long long long long long long long long parag
 [^world]: this is a long long long long long long long long long long long long long paragraph.
     this is a long long long long long long long long long long long long long paragraph.
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[^hello]: this is a long long long long long long long long long long long long long paragraph.
+[^world]: this is a long long long long long long long long long long long long long paragraph.
+          this is a long long long long long long long long long long long long long paragraph.
+
+```

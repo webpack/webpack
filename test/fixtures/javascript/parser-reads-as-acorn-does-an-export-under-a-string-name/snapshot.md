@@ -29,3 +29,9 @@ let a;
 ```
 export{a as"b"};let a;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export { a as "b" }; let a;
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{transition-delay:.1s}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-delay: 100ms; }
+```

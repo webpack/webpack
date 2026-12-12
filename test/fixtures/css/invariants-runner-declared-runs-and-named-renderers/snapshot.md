@@ -132,3 +132,9 @@ warning[65,66]:unexpected-right-curly-bracket
 ```
 a{background:url("data:image/svg+xml,<svg ><g ></g></svg>")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url("data:image/svg+xml,<svg ><g ></g></svg>")/*k1*/}
+```

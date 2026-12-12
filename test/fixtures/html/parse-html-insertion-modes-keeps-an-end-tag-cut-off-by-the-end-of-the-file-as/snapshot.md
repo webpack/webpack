@@ -26,3 +26,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[11,11]:expected-named-cl
 ```
 <script></S</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<script></S
+```

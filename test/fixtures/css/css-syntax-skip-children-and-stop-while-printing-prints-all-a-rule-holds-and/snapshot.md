@@ -57,3 +57,9 @@ QualifiedRule[16,22] !skipChildren
 ```
 a{color:red}b{c:d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#ff0000}b{c:d}
+```

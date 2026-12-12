@@ -372,3 +372,51 @@ Stylesheet[0,1302]
 ```
 $myVar: translateX(0);$myVar2: #fff;$myVar3: MAROON;$myVar4: #00ff004d;$myVar5: #00000080;$myVar6: #0f0;$myVar7: linear-gradient(to right,#00000080,#fff);.class-1{color:#000;background:#0f0;background:linear-gradient(90deg,$myVar2,#fff);animation:textAnimation.1s;animation:tAnimation.1s;transform:translate(0)translate(0)translateY(0)translateZ(0)translateZ(0)matrix(1,1,1,1);transform:translate(0);transform:translateY(0);transform:translateZ(0);transform:matrix(1,1,1,1);transform:translateY(0)$myvar}.class-2{color:#00000080;background-color:indigo;background:#00ff004d;transform:rotate(1deg)rotateX(1deg)rotateY(1deg)rotate(1deg)rotate(1deg)skew(1deg)skew(1deg)skewY(1deg)scale(1)scaleX(1)scaleY(1);transform:rotateX(1deg);transform:rotateY(1deg);transform:rotate(1deg);transform:skew(1deg);transform:skewY(1deg);transform:scale(1);transform:scaleX(1);transform:scaleY(1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@charset "UTF-8";
+
+$myVar: TRANSLATEX(0);
+$myVar2: RGB(255,255,255);
+$myVar3: MAROON;
+$myVar4: HSLA(120,100%,50%,0.3);
+$myVar5: RGBA(0,0,0,0.5);
+$myVar6: HSL(120,100%,50%);
+$myVar7: linear-gradient(to right, RGBA(0,0,0,0.5), RGB(255,255,255));
+
+.class-1 {
+  BACKGROUND: HSL(120, 100%, 50%);
+  BACKGROUND: linear-gradient(to right, $myVar2, RGB(255,255,255));
+  COLOR: RGB(0, 0, 0);
+  TRANSFORM: TRANSLATE(0,0) TRANSLATEX(0) TRANSLATEY(0) TRANSLATEZ(0) TRANSLATE3D(0,0,0) MATRIX(1,1,1,1);
+  TRANSFORM: TRANSLATE(0,0);
+  TRANSFORM: TRANSLATEX(0);
+  TRANSFORM: TRANSLATEY(0);
+  TRANSFORM: TRANSLATE3D(0,0,0);
+  TRANSFORM: MATRIX(1,1,1,1);
+  transform: translateY(0) $myVar;
+  animation: textAnimation 0.1s;
+  animation: tAnimation 0.1s;
+}
+
+.class-2 {
+  BACKGROUND-COLOR: INDIGO;
+  BACKGROUND: HSLA(120, 100%, 50%, 0.3);
+  COLOR: RGBA(0, 0, 0, 0.5);
+  TRANSFORM: ROTATE(1deg) ROTATEX(1deg) ROTATEY(1deg) ROTATEZ(1deg) ROTATE3D(0,0,1,1deg) SKEW(1deg) SKEWX(1deg) SKEWY(1deg) SCALE(1, 1) SCALEX(1) SCALEY(1);
+  TRANSFORM: ROTATE(1deg);
+  TRANSFORM: ROTATEX(1deg);
+  TRANSFORM: ROTATEY(1deg);
+  TRANSFORM: ROTATEZ(1deg);
+  TRANSFORM: ROTATE3D(0,0,1,1deg);
+  TRANSFORM: SKEW(1deg);
+  TRANSFORM: SKEWX(1deg);
+  TRANSFORM: SKEWY(1deg);
+  TRANSFORM: SCALE(1, 1);
+  TRANSFORM: SCALEX(1);
+  TRANSFORM: SCALEY(1);
+}
+
+```

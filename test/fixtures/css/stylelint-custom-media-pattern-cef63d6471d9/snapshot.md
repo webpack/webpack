@@ -18,3 +18,9 @@ Stylesheet[0,27]
 ```
 @custom-media --Ape-ageLess;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --Ape-ageLess
+```

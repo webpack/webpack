@@ -33,3 +33,9 @@ import pkg from "./package.json"with{ type: "json" };
 ```
 const type="json";import pkg from"./package.json"with{type:"json"};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const type = "json"; import pkg from "./package.json" with { type: "json" };
+```

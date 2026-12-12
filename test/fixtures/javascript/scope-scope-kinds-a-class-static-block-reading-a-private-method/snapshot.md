@@ -39,3 +39,9 @@ class C {
 ```
 class C{static#m(){}static{C.#m()}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { static #m() {} static { C.#m(); } }
+```

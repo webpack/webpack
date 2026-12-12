@@ -32,3 +32,9 @@ warning[21,25]:end-tag-after-implied-root
 ```
 <!doctype html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html></p><!--foo-->
+```

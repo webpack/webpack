@@ -36,3 +36,9 @@ QualifiedRule[0,5] block[1,5]
   declarations: Declaration[2,5] name="x" name[2,3] value[4,5]
     value: Number[4,5] value=1 integer value[4,5]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:1
+```

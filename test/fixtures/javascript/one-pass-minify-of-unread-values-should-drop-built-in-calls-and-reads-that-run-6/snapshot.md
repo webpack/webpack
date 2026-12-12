@@ -26,3 +26,9 @@ Object(f());
 ```
 f();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object(f())
+```

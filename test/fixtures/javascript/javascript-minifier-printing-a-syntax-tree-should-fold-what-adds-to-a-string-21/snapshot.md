@@ -40,3 +40,9 @@ function f(b,c){return[[{}]+""]}
 ```
 function f(b,c){return[[{}]+""]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[[{}]+""]}
+```

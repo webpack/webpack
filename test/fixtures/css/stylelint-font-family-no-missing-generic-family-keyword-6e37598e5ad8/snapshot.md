@@ -28,3 +28,9 @@ b {
 ```
 b{font-family:sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+b { font-family: sans-serif; }
+```

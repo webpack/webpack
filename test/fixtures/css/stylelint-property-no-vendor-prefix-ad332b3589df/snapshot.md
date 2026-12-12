@@ -28,3 +28,9 @@ a {
 ```
 a{-webkit-touch-callout:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { -WEBKIT-TOUCH-CALLOUT: none; }
+```

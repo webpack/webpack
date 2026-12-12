@@ -25,3 +25,9 @@ warning[1,11]:character-reference-outside-unicode-range warning[0,12]:expected-d
 ```
 a�b
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a&#x110000;b
+```

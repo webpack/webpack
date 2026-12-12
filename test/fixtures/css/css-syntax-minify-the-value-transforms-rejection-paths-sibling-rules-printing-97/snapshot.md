@@ -37,3 +37,9 @@ a:future {
 ```
 a:future{top:0}b:future{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:future{top:0}b:future{top:0}
+```

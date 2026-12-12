@@ -32,3 +32,9 @@ Stylesheet[0,25]
 ```
 button,[type=button]{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[type=button],button{x:1}
+```

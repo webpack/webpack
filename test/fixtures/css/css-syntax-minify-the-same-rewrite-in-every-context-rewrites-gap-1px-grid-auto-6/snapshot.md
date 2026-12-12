@@ -46,3 +46,9 @@ Stylesheet[0,42]
 ```
 @scope(.card){.a{gap:1px;grid:auto/auto}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (.card){.a{gap:1px;grid:auto/auto}}
+```

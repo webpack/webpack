@@ -37,3 +37,9 @@ a {
 ```
 a{transition-timing-function:cubic-bezier(calc(.5),0,1,1)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transition-timing-function:cubic-bezier(calc(1/2),0,1,1)}
+```

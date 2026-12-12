@@ -26,3 +26,9 @@ warning[0,6]:expected-doctype-but-got-start-tag warning[16,27]:unexpected-end-ta
 ```
 <body><basefont>A</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><basefont></basefont>A
+```

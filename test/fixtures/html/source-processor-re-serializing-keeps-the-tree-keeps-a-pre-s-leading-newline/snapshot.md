@@ -26,3 +26,10 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[7,7]:expected-closing-ta
 ```
 <pre>y</pre>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<pre>
+y
+```

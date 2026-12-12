@@ -30,3 +30,9 @@ a {
 ```
 a{x:314.1592654px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(pi*100px)}
+```

@@ -38,3 +38,10 @@ Program[0,12] sourceType="script"
   body[1]: ExpressionStatement[10,12]
     expression: Literal[10,11] value=1 raw="1"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = await
+1;
+```

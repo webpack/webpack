@@ -31,3 +31,9 @@ Stylesheet[0,23]
 ```
 :--foobar,a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:--foobar, a{color:red}
+```

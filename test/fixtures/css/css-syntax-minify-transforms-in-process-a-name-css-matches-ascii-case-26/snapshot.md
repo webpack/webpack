@@ -33,3 +33,9 @@ a {
 ```
 a{width:CALC(1PX + var(--x))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{width:CALC(1PX + var(--x))}
+```

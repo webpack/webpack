@@ -57,3 +57,14 @@ Document[0,245]
   </a>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 50 50">
+  <a xlink:href="https://duckduckgo.com" xlink:show="new" xlink:title="DuckDuckGo Homepage">
+    <text x="0" y="10">uwu</text>
+  </a>
+</svg>
+
+```

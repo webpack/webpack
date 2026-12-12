@@ -34,3 +34,9 @@ a.b(
 ```
 a.b(function(){return"c"});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a.b(function () { return "c"; });
+```

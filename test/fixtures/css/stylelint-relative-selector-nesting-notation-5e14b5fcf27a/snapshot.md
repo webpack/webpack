@@ -36,3 +36,13 @@ Stylesheet[0,33]
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a {
+	& .foo {
+		& > #bar {}
+	}
+}
+```

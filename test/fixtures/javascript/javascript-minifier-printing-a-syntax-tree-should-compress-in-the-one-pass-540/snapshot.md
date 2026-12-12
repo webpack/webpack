@@ -68,3 +68,9 @@ for(;;)if(1)a();while(x)if(0)a();else b();if(x)if(0)a();for(;;)if(0)var v=1;labe
 ```
 for(;;)a();for(;x;)b();for(x;;)var v;a();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for(;;)if(1)a();while(x)if(0)a();else b();if(x)if(0)a();for(;;)if(0)var v=1;label:if(1)a()
+```

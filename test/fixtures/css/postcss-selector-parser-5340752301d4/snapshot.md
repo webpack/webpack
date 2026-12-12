@@ -30,3 +30,9 @@ Stylesheet[0,25]
 ```
 [data-foo=bar]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[data-foo=bar]{color:red}
+```

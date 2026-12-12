@@ -27,3 +27,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[11,12]:invalid-processin
 ```
 <p>a</p><?x$y>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>a</p><?x$y
+```

@@ -24,3 +24,9 @@ if (a) ;
 ```
 if(a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if(a);
+```

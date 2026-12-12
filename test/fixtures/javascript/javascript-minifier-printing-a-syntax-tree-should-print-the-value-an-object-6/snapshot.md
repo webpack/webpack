@@ -50,3 +50,9 @@ function g(){return 7}console.log({a:g(),b:1}.a);
 ```
 function g(){return 7}console.log(g());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function g(){return 7}console.log(({a:(g()),b:1}).a)
+```

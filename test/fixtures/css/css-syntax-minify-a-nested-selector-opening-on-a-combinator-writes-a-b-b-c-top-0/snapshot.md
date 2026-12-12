@@ -45,3 +45,9 @@ a{.b ,~b{c{top:0}}}
 ```
 :is(a .b ,a~b) c{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{.b ,~b{c{top:0}}}
+```

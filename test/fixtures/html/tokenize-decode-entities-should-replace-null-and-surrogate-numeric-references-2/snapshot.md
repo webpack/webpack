@@ -25,3 +25,9 @@ warning[0,5]:null-character-reference warning[0,5]:expected-doctype-but-got-char
 ```
 �
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+&#x0;
+```

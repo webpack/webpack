@@ -33,3 +33,9 @@ warning[21,25]:unexpected-end-tag warning[25,29]:adoption-agency-1.2
 ```
 <!doctype html><p><b></b>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><p><b></p></b>
+```

@@ -96,3 +96,9 @@ a===1&&b(),c(),x;try{a}catch{b}finally{c}
 ```
 a===1&&b(),c(),x;try{a}catch{b}finally{c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (a) { case 1: b(); default: c() } switch (x) {} try { a } catch { b } finally { c }
+```

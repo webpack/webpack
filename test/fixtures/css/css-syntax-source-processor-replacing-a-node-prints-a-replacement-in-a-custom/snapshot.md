@@ -49,3 +49,9 @@ Hash[12,16] !replace
 Hash[21,25] !replace
 Hash[34,38] !replace
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x: foo  #f00 bar(#f00) ;color:#f00}
+```

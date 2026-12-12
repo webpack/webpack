@@ -57,3 +57,9 @@ Document[0,49]
 ```
 warning[43,48]:non-void-html-element-start-tag-with-trailing-solidus warning[49,49]:expected-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<b></b><mglyph/><i></i><malignmark/><u></u><ms/>X
+```

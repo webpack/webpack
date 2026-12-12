@@ -42,3 +42,10 @@ warning[0,6]:expected-doctype-but-got-start-tag
 <title>L</title><body> leading space
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<html><head><title>L</title></head><body> leading space</body></html>
+
+```

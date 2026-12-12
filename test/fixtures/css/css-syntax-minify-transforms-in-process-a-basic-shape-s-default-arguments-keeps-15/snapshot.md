@@ -27,3 +27,9 @@ a {
 ```
 a{clip-path:inset()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{clip-path:inset()}
+```

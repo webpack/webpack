@@ -43,3 +43,9 @@ Document[0,7]
 ```
 warning[7,7]:expected-closing-tag-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x<div>y
+```

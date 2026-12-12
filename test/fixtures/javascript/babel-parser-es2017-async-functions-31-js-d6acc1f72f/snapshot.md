@@ -36,3 +36,12 @@ const foo =
 ```
 const foo=async({async:bar})=>{await baz};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = async ({ async: bar }) => {
+  await baz;
+};
+
+```

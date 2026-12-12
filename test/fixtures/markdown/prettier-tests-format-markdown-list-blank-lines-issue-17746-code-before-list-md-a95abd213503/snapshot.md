@@ -31,3 +31,13 @@ Root[0,22]
 - c
 - d
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+-     a
+  - b
+- c
+- d
+
+```

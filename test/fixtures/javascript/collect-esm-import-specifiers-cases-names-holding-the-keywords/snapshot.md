@@ -34,3 +34,9 @@ import "./a";
 ```
 const reimport=1,exported=2,importer=3;import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const reimport = 1, exported = 2, importer = 3; import "./a";
+```

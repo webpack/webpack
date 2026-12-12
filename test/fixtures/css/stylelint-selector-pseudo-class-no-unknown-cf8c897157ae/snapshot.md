@@ -19,3 +19,9 @@ Stylesheet[0,10]
 ```
 :first {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:first { }
+```

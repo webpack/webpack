@@ -99,3 +99,9 @@ Program[0,105] sourceType="module"
 ```
 a(),b+c,a(),b,c+d,a(),b||c,a(),b.c&&d,a(),b+c+d,(a(),b||c)&&d,a(),b*c+d,a(),b instanceof c;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(a(),b)+c;(a(),b,c)+d;(a(),b)||c;(a(),b.c)&&d;(a(),b)+c+d;((a(),b)||c)&&d;(a(),b)*c+d;(a(),b)instanceof c
+```

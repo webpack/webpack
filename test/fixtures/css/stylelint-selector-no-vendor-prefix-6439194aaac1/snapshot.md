@@ -29,3 +29,14 @@ Stylesheet[59,232]
 ```
 :-ms-fullscreen, :-ms-fullscreen, :-ms-fullscreen {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* stylelint-disable-next-line selector-no-vendor-prefix */
+:-ms-fullscreen, /* stylelint-disable-next-line selector-no-vendor-prefix */
+:-ms-fullscreen,
+/* stylelint-disable-next-line selector-no-vendor-prefix */
+:-ms-fullscreen
+{}
+```

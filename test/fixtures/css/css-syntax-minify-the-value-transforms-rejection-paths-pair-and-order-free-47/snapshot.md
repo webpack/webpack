@@ -30,3 +30,9 @@ a {
 ```
 a{text-wrap:nowrap balance}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-wrap-mode:nowrap;text-wrap-style:balance}
+```

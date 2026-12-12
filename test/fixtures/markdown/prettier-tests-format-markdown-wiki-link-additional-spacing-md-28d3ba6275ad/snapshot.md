@@ -17,3 +17,10 @@ Root[0,62]
 ```
 [[Additional spacing    within the link should be preserved]]
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[[Additional spacing    within the link should be preserved]]
+
+```

@@ -30,3 +30,9 @@ Stylesheet[0,55]
 ```
 @font-face{font-display:auto;font-family:Arvo}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-display: auto; font-family: 'Arvo'; }
+```

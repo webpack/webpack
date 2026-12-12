@@ -43,3 +43,9 @@ Stylesheet[0,103]
 ```
 .a{justify-content:center;display:flex!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{display:-webkit-box!important;display:flex!important;-webkit-box-pack:center;justify-content:center}
+```

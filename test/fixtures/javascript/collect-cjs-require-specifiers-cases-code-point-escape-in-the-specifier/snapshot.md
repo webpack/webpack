@@ -19,3 +19,9 @@ Program[0,20] sourceType="module"
 ```
 require("./a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+require("\u{2e}/a");
+```

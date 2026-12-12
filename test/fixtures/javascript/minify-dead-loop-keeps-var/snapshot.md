@@ -48,3 +48,10 @@ function f(){for(;0;)try{}catch(e){var e=1}return e}
 ```
 function f(){var e;return e}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){for(;0;)try{}catch(e){var e=1}return e}
+
+```

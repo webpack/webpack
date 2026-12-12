@@ -28,3 +28,10 @@ do {
 ```
 do{that()}while(true);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+do that();while (true)
+
+```

@@ -29,3 +29,10 @@ x = { get a() {} };
 ```
 x={get a(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get
+a() {} }
+```

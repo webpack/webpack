@@ -32,3 +32,9 @@ warning[15,20]:unexpected-end-tag-treated-as
 ```
 <!doctype html><br>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html></br>
+```

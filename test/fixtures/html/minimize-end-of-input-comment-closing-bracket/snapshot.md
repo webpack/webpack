@@ -34,3 +34,9 @@ error[109,109]:eof-in-comment warning[109,109]:expected-closing-tag-but-got-eof
 ```
 <!doctype html><body><div>a conditional comment the input ends inside, on a > of its own<!--[if IE]>--></div></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html><body><div>a conditional comment the input ends inside, on a &gt; of its own<!--[if IE]>
+```

@@ -29,3 +29,9 @@ a div {
 ```
 a div{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a div{x:1}
+```

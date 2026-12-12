@@ -39,3 +39,9 @@ $ {
 ```
 ${Step}:nth-child(odd){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+${Step}:nth-child(odd){color:red}
+```

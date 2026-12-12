@@ -28,3 +28,9 @@ a {
 ```
 a{x:asin(.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:asin(.5)}
+```

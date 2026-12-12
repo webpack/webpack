@@ -33,3 +33,9 @@ warning[31,36]:unexpected-inhead-noscript-tag warning[31,36]:unexpected-end-tag-
 ```
 <!doctype html><head><noscript></br></noscript></head>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><head><noscript></br>
+```

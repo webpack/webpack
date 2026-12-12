@@ -47,3 +47,14 @@ Document[0,127]
     </g>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/">
+    <g>
+        test
+    </g>
+</svg>
+
+```

@@ -40,3 +40,14 @@ const [width = nextWidth, height = nextHeight, baseline = nextBaseline] =
 ```
 const[width=nextWidth,height=nextHeight,baseline=nextBaseline]=measureText(nextText,getFontString(element));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const [
+  width= nextWidth,
+  height= nextHeight,
+  baseline= nextBaseline,
+] = measureText(nextText, getFontString(element));
+
+```

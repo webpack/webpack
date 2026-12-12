@@ -28,3 +28,9 @@ div {
 ```
 div{whitespace:pre}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+div { whitespace: pre; }
+```

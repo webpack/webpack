@@ -52,3 +52,9 @@ Stylesheet[0,81]
 ```
 @media (width>400px),(orientation:portrait){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m (width>400px),(orientation:portrait);@media (--m){a{color:red}}
+```

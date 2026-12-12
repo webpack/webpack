@@ -28,3 +28,9 @@ let { b: a } = {};
 ```
 let{b:a}={};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let {b: a} = {};
+```

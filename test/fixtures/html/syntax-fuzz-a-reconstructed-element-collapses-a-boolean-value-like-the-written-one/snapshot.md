@@ -35,3 +35,9 @@ warning[0,17]:expected-doctype-but-got-start-tag warning[20,24]:adoption-agency-
 ```
 <u inert></u><p><u inert></u>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<u inert="INERT"><p></u>
+```

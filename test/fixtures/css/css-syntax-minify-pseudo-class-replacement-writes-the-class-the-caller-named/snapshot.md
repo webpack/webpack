@@ -35,3 +35,9 @@ a:focus-visible{color:red}
 ```
 a.focus-visible{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:focus-visible{color:red}
+```

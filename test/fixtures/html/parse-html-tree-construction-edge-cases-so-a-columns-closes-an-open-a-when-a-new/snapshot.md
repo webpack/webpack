@@ -36,3 +36,9 @@ warning[0,12]:expected-doctype-but-got-start-tag warning[13,25]:unexpected-start
 ```
 <a href=1>x</a><a href=2>y</a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<a href="1">x<a href="2">y
+```

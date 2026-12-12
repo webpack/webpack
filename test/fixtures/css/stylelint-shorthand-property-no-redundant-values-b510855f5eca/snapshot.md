@@ -34,3 +34,9 @@ a {
 ```
 a{inset:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { inset: 0 0 0 0; }
+```

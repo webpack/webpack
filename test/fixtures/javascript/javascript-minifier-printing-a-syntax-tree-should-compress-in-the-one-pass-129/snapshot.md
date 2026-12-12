@@ -60,3 +60,9 @@ function f(s,e){(()=>({a:1}))();return[((x,y)=>x+y)(s,e),(x=>(x,1))(s)]}
 ```
 function f(x,e){return[x+e,1]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(s, e) { (() => ({ a: 1 }))(); return [((x, y) => x + y)(s, e), ((x) => (x, 1))(s)] }
+```

@@ -26,3 +26,9 @@ import { encrypt as enc } from "crypto";
 ```
 import{encrypt as enc}from"crypto";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { encrypt as enc } from "crypto"
+```

@@ -28,3 +28,9 @@ Stylesheet[0,27]
 ```
 .foo.class > .foo.class {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo.class > .foo.class { }
+```

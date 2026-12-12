@@ -73,3 +73,9 @@ function f(){var m=function(){};h(m)}function i(){function k(){}h(k)}function j(
 ```
 function f(){var n=/*! lic */function(){};h(n)}function i(){h(function(){})}function j(){for(var n=function(){};;)h(n)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var m = /*! lic */ function(){}; h(m) } function i(){ function k(){} h(k) } function j(){ var n = function(){}; for (;;) h(n) }
+```

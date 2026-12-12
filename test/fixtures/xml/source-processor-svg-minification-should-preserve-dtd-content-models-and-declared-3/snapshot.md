@@ -31,3 +31,9 @@ Document[0,233]
 ```
 <!DOCTYPE svg [<!ELEMENT svg (metadata,e:view)><!ELEMENT metadata ANY><!ELEMENT e:view EMPTY>]><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><metadata>required</metadata><e:view/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE svg [<!ELEMENT svg (metadata,e:view)><!ELEMENT metadata ANY><!ELEMENT e:view EMPTY>]><svg xmlns="http://www.w3.org/2000/svg" xmlns:e="http://www.inkscape.org/namespaces/inkscape"><metadata>required</metadata><e:view/></svg>
+```

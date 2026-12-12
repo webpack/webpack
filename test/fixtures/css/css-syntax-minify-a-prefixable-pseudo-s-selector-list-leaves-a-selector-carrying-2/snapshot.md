@@ -39,3 +39,9 @@ input::placeholder::selection{color:red}
 ```
 input::placeholder::selection{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+input::placeholder::selection{color:red}
+```

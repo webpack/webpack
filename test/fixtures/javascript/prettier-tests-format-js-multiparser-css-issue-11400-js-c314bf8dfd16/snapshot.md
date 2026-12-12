@@ -52,3 +52,13 @@ css`foo:bar { color: ${baz} }`;
 ```
 css`foo:bar {}`;css`foo:${bar} {}`;css`foo:${bar}:${baz} {}`;css`foo:bar { color: ${baz} }`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+css`foo:bar {}`;
+css`foo:${bar} {}`;
+css`foo:${bar}:${baz} {}`;
+css`foo:bar { color: ${baz} }`;
+
+```

@@ -35,3 +35,9 @@ Stylesheet[0,60]
 ```
 @media all and (min-width: 500px) and (max-width: 200px) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media all and (min-width: 500px) and (max-width: 200px) { }
+```

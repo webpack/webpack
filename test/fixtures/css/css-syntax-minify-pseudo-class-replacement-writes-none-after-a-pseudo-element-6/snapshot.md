@@ -39,3 +39,9 @@ a::part(label):hover{color:red}
 ```
 a::part(label):hover{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::part(label):hover{color:red}
+```

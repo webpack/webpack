@@ -18,3 +18,10 @@ Root[0,21]
 ```
 [x](url "a\\*b")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[x](url "a&bsol;*b")
+
+```

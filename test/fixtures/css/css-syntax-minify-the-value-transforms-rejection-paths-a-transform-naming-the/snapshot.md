@@ -58,3 +58,9 @@ a {
 ```
 a{transform:matrix(20,20,40,40,80,80)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:matrix3d(20,20,0,0,40,40,0,0,0,0,1,0,80,80,0,1)}
+```

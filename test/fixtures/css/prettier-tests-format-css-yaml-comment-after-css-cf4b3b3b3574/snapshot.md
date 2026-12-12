@@ -34,3 +34,16 @@ Stylesheet[0,75]
 ```
 --- title: Title description: Description --- .something {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+title: Title
+description: Description
+---
+/* comment */
+.something {
+}
+
+```

@@ -29,3 +29,15 @@ Document[0,68]
 <!doctype html><body>
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+
+<!-- @not-a-pragma -->
+<!doctype html>
+<html>
+            </html>
+
+```

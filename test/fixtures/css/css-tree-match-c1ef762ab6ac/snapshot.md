@@ -29,3 +29,9 @@ a {
 ```
 a{p:paused forwards}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:paused forwards}
+```

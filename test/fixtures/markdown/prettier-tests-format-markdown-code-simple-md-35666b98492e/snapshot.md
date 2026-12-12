@@ -18,3 +18,12 @@ Root[0,20]
 hello world
 ```
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```
+hello world
+```
+
+````

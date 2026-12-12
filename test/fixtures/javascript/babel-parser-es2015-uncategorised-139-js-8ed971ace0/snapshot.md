@@ -35,3 +35,9 @@ class A {
 ```
 class A{foo(){}get foo(){}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { foo() {} get foo() {} }
+```

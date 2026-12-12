@@ -37,3 +37,9 @@ a {
 ```
 a{color:#0005}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:rgb(0 0 0/calc(1/3))}
+```

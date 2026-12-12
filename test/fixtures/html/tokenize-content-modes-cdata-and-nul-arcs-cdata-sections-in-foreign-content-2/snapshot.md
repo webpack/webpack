@@ -38,3 +38,9 @@ open[0,5|1,4] comment[5,19|14,16|5,14]<![CDATA[ text[19,20] close[20,26|22,25] e
 ```
 isForeign=true
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><![CDATA[a]]]>t</svg>
+```

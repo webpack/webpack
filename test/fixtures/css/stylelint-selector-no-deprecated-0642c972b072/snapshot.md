@@ -23,3 +23,10 @@ Stylesheet[0,32]
 ```
 :-webkit-any() {}:-moz-any() {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:-webkit-any() {}
+:-moz-any() {}
+```

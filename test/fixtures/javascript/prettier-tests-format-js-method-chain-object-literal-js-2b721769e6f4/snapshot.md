@@ -76,3 +76,24 @@ of("test").pipe(throwIfEmpty()).subscribe(
 ```
 of("test").pipe(throwIfEmpty()).subscribe({error(err){thrown=err}});of("test").pipe(throwIfEmpty()).subscribe({get foo(){bar()}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+of("test")
+  .pipe(throwIfEmpty())
+  .subscribe({
+    error(err) {
+      thrown = err;
+    }
+  });
+
+of("test")
+  .pipe(throwIfEmpty())
+  .subscribe({
+    get foo() {
+      bar();
+    }
+  });
+
+```

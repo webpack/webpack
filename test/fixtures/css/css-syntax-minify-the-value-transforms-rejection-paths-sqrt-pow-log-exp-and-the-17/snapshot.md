@@ -31,3 +31,9 @@ a {
 ```
 a{x:50px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(sin(30deg)*100px)}
+```

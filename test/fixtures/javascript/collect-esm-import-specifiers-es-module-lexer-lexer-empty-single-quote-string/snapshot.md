@@ -23,3 +23,9 @@ import "";
 ```
 import"";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import ''
+```

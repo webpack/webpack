@@ -88,3 +88,20 @@ Stylesheet[0,135]
 ```
 -Option/root .public/section ~ .public/section:before {}.x .y {}.x > .y {}.x ~ .y {}.x + .y {}.x.y {}.x .y {}.x .y {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+-Option/root .public/section ~ .public/section:before {
+}
+
+.x .y {}
+.x > .y {}
+.x ~ .y {}
+.x + .y {}
+.x.y {}
+.x     .y {}
+.x
+    .y {}
+
+```

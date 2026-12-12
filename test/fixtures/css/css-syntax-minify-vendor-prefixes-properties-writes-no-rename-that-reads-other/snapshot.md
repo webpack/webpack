@@ -33,3 +33,9 @@ a{font-smooth:always}
 ```
 a{font-smooth:always}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font-smooth:always}
+```

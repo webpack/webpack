@@ -44,3 +44,9 @@ Stylesheet[0,54]
 ```
 @keyframes k{0%{transform:translateZ(calc(0% + 1px))}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes k{0%{transform:translateZ(calc(0% + 1px))}}
+```

@@ -29,3 +29,9 @@ await x;
 ```
 import x from"y";await x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import x from "y"; await x
+```

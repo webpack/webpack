@@ -31,3 +31,9 @@ a :is(div) {
 ```
 a div{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a :is(div){x:1}
+```

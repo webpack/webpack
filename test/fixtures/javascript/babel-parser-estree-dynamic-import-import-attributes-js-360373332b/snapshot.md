@@ -31,3 +31,10 @@ import("module", { with: { type: "json" } });
 ```
 import("module",{with:{type:"json"}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import("module", { with: { type: "json" } });
+
+```

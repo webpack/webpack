@@ -26,3 +26,9 @@ Stylesheet[0,17]
   &.bar {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { &.bar {} }
+```

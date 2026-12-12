@@ -182,3 +182,47 @@ var log=[],sink={get push(){return log.push("getter"),function(value){log.push(v
 ```
 var log=[],sink={get push(){return log.push(`getter`),function(value){log.push(value)}}};function caught(run){try{run()}catch(error){sink.push(error)}}caught(function(){throw`boom`});function closed(run){var e;try{run()}catch(error){e=error,sink.push(e)}return function(){return e}}console.log(closed(function(){throw`late`})(),log.join());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var log = [];
+var sink = {
+	get push() {
+		log.push("getter");
+		return function (value) {
+			log.push(value);
+		};
+	}
+};
+// The getter sees neither the caught value nor the local set to it.
+function caught(run) {
+	var e;
+	try {
+		run();
+	} catch (error) {
+		e = error;
+		sink.push(e);
+	}
+}
+caught(function () {
+	throw "boom";
+});
+// A closure reading the name keeps its write where it is.
+function closed(run) {
+	var e;
+	try {
+		run();
+	} catch (error) {
+		e = error;
+		sink.push(e);
+	}
+	return function () {
+		return e;
+	};
+}
+console.log(closed(function () {
+	throw "late";
+})(), log.join());
+
+```

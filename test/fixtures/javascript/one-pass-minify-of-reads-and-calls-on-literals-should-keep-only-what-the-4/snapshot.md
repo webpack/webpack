@@ -38,3 +38,9 @@ Program[0,34] sourceType="module"
 ```
 (class C{[r(()=>eval("C"))](){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class C{[r(()=>eval("C"))](){}});
+```

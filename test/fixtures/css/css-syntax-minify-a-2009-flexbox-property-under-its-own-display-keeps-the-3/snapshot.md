@@ -40,3 +40,9 @@ Stylesheet[0,43]
 ```
 .a{-moz-box-flex:1;flex:1;display:-moz-box}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{-moz-box-flex:1;flex:1;display:-moz-box}
+```

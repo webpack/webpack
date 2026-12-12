@@ -42,3 +42,9 @@ Stylesheet[0,55]
 ```
 @media screen{.a{color:red;margin:1px 2px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{.a{color:#ff0000;margin:1px 2px 1px 2px}}
+```

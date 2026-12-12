@@ -25,3 +25,9 @@ var x = 123n;
 ```
 var x=123n;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = 123n
+```

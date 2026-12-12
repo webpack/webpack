@@ -25,3 +25,9 @@ import * as ns from "./a";
 ```
 import*as ns from"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import*as ns from"./a";
+```

@@ -18,3 +18,9 @@ Program[0,15] sourceType="module"
 ```
 `aABb`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+`a\x41\u{42}b`;
+```

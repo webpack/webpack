@@ -51,3 +51,10 @@ x=[BigInt(0n),BigInt(-1n),BigInt(1),Boolean({}),Boolean({a:f()})];
 ```
 x=[0n,BigInt(-1n),BigInt(1),!0,!!{a:f()}];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=[BigInt(0n),BigInt(-1n),BigInt(1),Boolean({}),Boolean({a:f()})]
+
+```

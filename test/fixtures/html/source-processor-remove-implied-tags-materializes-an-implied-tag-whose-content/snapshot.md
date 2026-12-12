@@ -32,3 +32,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[0,4]:unexpected-start-ta
 ```
 <body><style>a{color:red}</style>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<tr><style>a{color:red}</style>
+```

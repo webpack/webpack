@@ -39,3 +39,9 @@ p {
 ```
 p{width:11px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { width: min(10px, 11px); width: max(10px, 11px); }
+```

@@ -54,3 +54,9 @@ Document[0,9]
     childNodes[1]: Element[1,9] name="b" name[2,3] content[4,5] startTag[1,4] endTag[5,9]
       childNodes: Text[4,5] value="x"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+ <b>x</b>
+```

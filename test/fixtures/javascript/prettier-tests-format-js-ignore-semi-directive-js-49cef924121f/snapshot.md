@@ -43,3 +43,18 @@ function foo() {
 ```
 "use strict";[].forEach();function foo(){"use strict";[].forEach()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+// prettier-ignore
+'use strict';
+[].forEach();
+
+function foo() {
+// prettier-ignore
+'use strict';
+[].forEach();
+}
+
+```

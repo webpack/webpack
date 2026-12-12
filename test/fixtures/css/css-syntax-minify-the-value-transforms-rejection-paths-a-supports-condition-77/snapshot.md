@@ -38,3 +38,9 @@ Stylesheet[0,47]
 ```
 @supports selector(.a>.b){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(.a >/* c */.b){a{color:red}}
+```

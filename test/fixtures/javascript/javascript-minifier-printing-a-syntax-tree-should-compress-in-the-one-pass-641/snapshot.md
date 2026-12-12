@@ -61,3 +61,9 @@ async function*g(){return void 0}async function*h(){x();return void 0}function k
 ```
 async function*g(){return void 0}async function*h(){return x(),void 0}function k(){x()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function*g(){return void 0}async function*h(){x();return void 0}function k(){x();return void 0}
+```

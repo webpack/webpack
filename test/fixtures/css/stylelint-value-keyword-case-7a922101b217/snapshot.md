@@ -30,3 +30,9 @@ a {
 ```
 a{grid-column-start:SPAN camelCaseArea}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { GRID-COLUMN-START: SPAN camelCaseArea; }
+```

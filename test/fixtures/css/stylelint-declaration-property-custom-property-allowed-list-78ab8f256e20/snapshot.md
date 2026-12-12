@@ -29,3 +29,9 @@ a {
 ```
 a{top:var(--baz)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: var(--baz); }
+```

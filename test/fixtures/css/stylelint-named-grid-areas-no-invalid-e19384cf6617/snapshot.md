@@ -32,3 +32,13 @@ a {
 ```
 a{grid-template-areas:"header header header header""main main . sidebar""footer footer footer header"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+	grid-template-areas: "header header header header"
+		"main main . sidebar"
+		"footer footer footer header";
+}
+```

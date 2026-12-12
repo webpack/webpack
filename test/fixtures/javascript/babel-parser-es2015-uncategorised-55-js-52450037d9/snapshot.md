@@ -29,3 +29,9 @@ x = { get() {} };
 ```
 x={get(){}};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { get() { } }
+```

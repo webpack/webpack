@@ -158,3 +158,98 @@ Stylesheet[0,1105]
 ```
 @font-face{font-family:Open Sans;src:url(/fonts/OpenSans-Regular-webfont.woff2)format("woff2"),url(/fonts/OpenSans-Regular-webfont.woff)format("woff")}@font-face{font-family:Open Sans;src:url(/fonts/OpenSans-Regular-webfont.woff2)format("woff2"),url(/fonts/OpenSans-Regular-webfont.woff)format("woff")}@font-face{font-family:Open Sans;src:url(/fonts/OpenSans-Regular-webfont.woff2)format("woff2"),url(/fonts/OpenSans-Regular-webfont.woff)format("woff")}@font-face{font-family:Open Sans;src:url(/fonts/OpenSans-Regular-webfont.woff2)format("woff2"),url(/fonts/OpenSans-Regular-webfont.woff)format("woff")}@font-face{font-family:Open Sans;src:url(/fonts/OpenSans-Regular-webfont.woff2)format("woff2"),url(/fonts/OpenSans-Regular-webfont.woff)format("woff")}@font-face{font-family:Open Sans;src:url(/fonts/OpenSans-Regular-webfont.woff2)format("woff2"),url(/fonts/OpenSans-Regular-webfont.woff)format("woff")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face {
+    font-family: "Open Sans";
+    src: url("/fonts/OpenSans-Regular-webfont.woff2") format("woff2"),
+        url("/fonts/OpenSans-Regular-webfont.woff") format("woff");
+}
+@font-face {
+font-family: "Open Sans";
+src: url("/fonts/OpenSans-Regular-webfont.woff2") format("woff2"),
+url("/fonts/OpenSans-Regular-webfont.woff") format("woff");
+}
+@font-face{
+    font-family: "Open Sans";
+    src: url("/fonts/OpenSans-Regular-webfont.woff2") format("woff2"),
+        url("/fonts/OpenSans-Regular-webfont.woff") format("woff");
+}
+@font-face  {
+    font-family: "Open Sans";
+    src: url("/fonts/OpenSans-Regular-webfont.woff2") format("woff2"),
+        url("/fonts/OpenSans-Regular-webfont.woff") format("woff");
+}
+@font-face
+{
+font-family
+:
+"Open Sans"
+;
+src
+:
+url(
+"/fonts/OpenSans-Regular-webfont.woff2"
+)
+format(
+"woff2"
+)
+,
+url(
+"/fonts/OpenSans-Regular-webfont.woff"
+)
+format(
+"woff"
+)
+;
+}
+@font-face
+
+{
+
+font-family
+
+:
+
+"Open Sans"
+
+;
+
+src
+
+:
+
+url(
+
+"/fonts/OpenSans-Regular-webfont.woff2"
+
+)
+
+format(
+
+"woff2"
+
+)
+
+,
+
+url(
+
+"/fonts/OpenSans-Regular-webfont.woff"
+
+)
+
+format(
+
+
+"woff"
+
+)
+
+;
+
+}
+
+```

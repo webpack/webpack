@@ -28,3 +28,9 @@ a {
 ```
 a{list-style:NONE}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { list-style: NONE; }
+```

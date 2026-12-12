@@ -84,3 +84,31 @@ for (const foo of []) {
 ```
 for(const foo of bar){console.log(foo)}for(const foo in bar){console.log(foo)}for(const foo of bar){}for(const foo of bar)console.log(foo);for(const foo of[]){console.log(foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (const foo //comment
+  of bar) {
+  console.log(foo)
+}
+
+for (const foo //comment
+  in bar) {
+  console.log(foo)
+}
+
+for (const foo //comment
+  of bar) {}
+
+for (const foo //comment
+  of bar) console.log(foo);
+
+for (const foo //comment
+  of [
+// bar
+  ]) {
+  console.log(foo)
+}
+
+```

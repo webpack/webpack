@@ -52,3 +52,9 @@ function f(){switch(d){case 1:{let x=g();h(x)}}}
 ```
 function f(){if(d===1)h(g())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(d){case 1:{let x=g();h(x)}}}
+```

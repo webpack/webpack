@@ -62,3 +62,9 @@ Stylesheet[0,64]
 ```
 .a,.b,.z{color:red}.m{margin:0}.n{padding:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.z{color:red}.m{margin:0}.a{color:red}.n{padding:0}.b{color:red}
+```

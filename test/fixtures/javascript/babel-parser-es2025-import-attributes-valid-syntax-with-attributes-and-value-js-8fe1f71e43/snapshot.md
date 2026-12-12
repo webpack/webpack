@@ -30,3 +30,11 @@ import "x"with{ type: "json" };
 ```
 import"x"with{type:"json"};[0];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import "x" with { type: "json" }
+[0]
+
+```

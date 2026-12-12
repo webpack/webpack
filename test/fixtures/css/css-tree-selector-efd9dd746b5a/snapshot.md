@@ -31,3 +31,9 @@ Stylesheet[0,23]
 ```
 {color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+[ng:cloak]{}{color:red}
+```

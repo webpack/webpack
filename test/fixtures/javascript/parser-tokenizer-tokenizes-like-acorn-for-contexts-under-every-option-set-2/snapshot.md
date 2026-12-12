@@ -51,3 +51,9 @@ a ? {} : /re/;
 ```
 x={}/1;{}/re/;x={a:/re/};a:/re/;a?{}:/re/;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = {} / 1; {} /re/; x = { a: /re/ }; a: /re/; a ? {} : /re/
+```

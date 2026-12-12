@@ -29,3 +29,30 @@ console.log((first, last));
 ```
 console.log((first,last));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(
+  /* 1 */
+  (
+    /* 2 */
+    (
+      /* 3 */
+      first
+      /* 4 */
+    )
+    /* 5 */
+    ,
+    /* 6 */
+    (
+      /* 7 */
+      last
+      /* 8 */
+    )
+    /* 9 */
+  )
+  /* 10 */
+);
+
+```

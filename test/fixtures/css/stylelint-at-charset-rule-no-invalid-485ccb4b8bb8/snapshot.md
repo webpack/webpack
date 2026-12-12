@@ -31,3 +31,10 @@ a {
 ```
 a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: red; }
+@charset "utf-8";
+```

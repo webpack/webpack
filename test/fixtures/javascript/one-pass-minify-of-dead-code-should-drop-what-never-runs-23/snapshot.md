@@ -36,3 +36,10 @@ for(var se=[1,2];false;);
 ```
 var se=[1,2];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var se = [1, 2]; false;);
+
+```

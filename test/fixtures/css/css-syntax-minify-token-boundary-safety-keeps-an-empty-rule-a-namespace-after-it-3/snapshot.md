@@ -39,3 +39,9 @@ Stylesheet[0,63]
 ```
 @totally-unknown;@supports(color:red){}@namespace y "u";a{b:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@totally-unknown;@supports (color:red){}@namespace y "u";a{b:1}
+```

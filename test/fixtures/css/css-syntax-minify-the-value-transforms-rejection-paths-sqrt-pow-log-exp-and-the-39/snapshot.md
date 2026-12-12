@@ -33,3 +33,9 @@ a {
 ```
 a{x:2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:min(sqrt(4)*1px,3px)}
+```

@@ -29,3 +29,9 @@ h1:first-child {
 ```
 h1:first-child{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1:first-child{color:red}
+```

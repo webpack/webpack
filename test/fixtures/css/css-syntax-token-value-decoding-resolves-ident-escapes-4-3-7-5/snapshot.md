@@ -21,3 +21,9 @@ error[7,7]:eof-in-qualified-rule
 ```
 Ident[0,7] value="�a"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+\d800 a
+```

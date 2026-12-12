@@ -100,3 +100,9 @@ x == void 0;
 ```
 x,x(),x,a(),b,a,b(),f(a===b,c()),g(),a(),b(),h(),x,b(),b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+!(x===undefined);!(typeof x()==="undefined");x===void 0;a()===b;a===b();f(a===b,c());g(),a()!==b(),h();x==void 0;({}).a===b();({}).a===b
+```

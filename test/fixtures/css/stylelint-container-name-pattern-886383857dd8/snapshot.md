@@ -30,3 +30,9 @@ a {
 ```
 a{container-name:bar baz}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container-name: bar baz; }
+```

@@ -35,3 +35,9 @@ Stylesheet[0,32]
 ```
 @scope(a){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@scope (a) { a { color: red; } }
+```

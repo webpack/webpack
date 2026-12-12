@@ -26,3 +26,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[12,13]:unexpected-null-c
 ```
 <script><!--�</script>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<script><!--\u0000</script>"
+```

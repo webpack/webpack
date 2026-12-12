@@ -39,3 +39,9 @@ Object.prototype.valueOf=f;+{};
 ```
 Object.prototype.valueOf=f,+{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype.valueOf=f;+{}
+```

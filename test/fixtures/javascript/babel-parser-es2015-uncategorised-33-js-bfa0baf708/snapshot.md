@@ -28,3 +28,9 @@ e => ({ property: 42 });
 ```
 e=>({property:42});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+e => ({ property: 42 })
+```

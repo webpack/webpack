@@ -40,3 +40,9 @@ Stylesheet[0,42]
 ```
 @supports selector(.a || .b){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@supports selector(.a || .b){a{color:red}}
+```

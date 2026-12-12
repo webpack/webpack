@@ -32,3 +32,9 @@ Stylesheet[0,48]
   a[href='place'] {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (min-width: 700px) { a[href='place'] {} }
+```

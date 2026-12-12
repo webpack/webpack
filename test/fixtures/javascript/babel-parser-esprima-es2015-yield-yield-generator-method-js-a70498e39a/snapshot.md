@@ -27,3 +27,10 @@ Program[0,18] sourceType="module"
 ```
 ({*yield(){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({ *yield() {} })
+
+```

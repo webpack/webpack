@@ -31,3 +31,9 @@ a {
 ```
 a{transform:scale(calc(-1/3))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:scale(calc(-1/3))}
+```

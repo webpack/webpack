@@ -28,3 +28,10 @@ x;
 ```
 x;{}/a/g;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x
+{} /a/g
+```

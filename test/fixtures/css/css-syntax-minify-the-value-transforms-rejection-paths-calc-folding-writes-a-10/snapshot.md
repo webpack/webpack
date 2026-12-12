@@ -31,3 +31,9 @@ a {
 ```
 a{transform:perspective(calc(-1px/3))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:perspective(calc(-1px/3))}
+```

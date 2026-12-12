@@ -30,3 +30,9 @@ a {
 ```
 a{grid-template:"a"2fr/1fr}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{grid-template:"a"2fr/1fr}
+```

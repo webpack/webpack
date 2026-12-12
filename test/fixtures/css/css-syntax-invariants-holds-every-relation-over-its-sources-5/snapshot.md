@@ -43,3 +43,9 @@ a {
 ```
 a{&:fullscreen{top:0;& .c{left:0}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{&:fullscreen{top:0;& .c{left:0}}}
+```

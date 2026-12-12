@@ -18,3 +18,10 @@ Program[0,41] sourceType="module"
 ```
 let ɵResourceLoaderImpl_BaseFactory;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let \u0275ResourceLoaderImpl_BaseFactory
+
+```

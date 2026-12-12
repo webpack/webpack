@@ -40,3 +40,12 @@ export const value =
 ```
 export const value=function(r){return-r}(1&&globalThis.a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export const value = (function (r) {
+	return -r;
+})(1 && globalThis.a);
+
+```

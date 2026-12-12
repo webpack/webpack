@@ -65,3 +65,9 @@ function m(o){function add(a){o.x(a)}function stop(){o.y()}return{add:add,stop:s
 ```
 function m(o){return{add:function(n){o.x(n)},stop:function(){o.y()}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m(o) { function add(a) { o.x(a) } function stop() { o.y() } return { add, stop } }
+```

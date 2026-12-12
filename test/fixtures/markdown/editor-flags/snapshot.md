@@ -22,3 +22,12 @@ Root[0,13]
 
 *x*
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+# title
+
+*x*
+
+```

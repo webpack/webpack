@@ -37,3 +37,9 @@ a[data-x=".gone"]{color:red}
 ```
 a[data-x=".gone"]{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[data-x=".gone"]{color:red}
+```

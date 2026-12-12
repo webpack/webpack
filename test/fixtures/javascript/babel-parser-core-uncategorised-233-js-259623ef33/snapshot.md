@@ -28,3 +28,9 @@ do {
 ```
 do{keep()}while(true);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+do keep(); while (true);
+```

@@ -94,3 +94,9 @@ Stylesheet[0,15]
 ```
 .a{content:"x"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{content:'x'}
+```

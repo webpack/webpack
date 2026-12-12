@@ -58,3 +58,25 @@ Document[0,298]
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    </head>
+    <body>
+        <script>
+            function foo() {
+                return `
+                    <div>
+                        <p>Text</p>
+                    </div>
+                `;
+            }
+        </script>
+    </body>
+</html>
+
+```

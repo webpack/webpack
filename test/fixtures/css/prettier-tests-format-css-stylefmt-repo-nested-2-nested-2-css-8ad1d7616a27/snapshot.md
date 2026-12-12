@@ -109,3 +109,23 @@ Stylesheet[0,227]
 ```
 .btn{&:hover{color:red}&:active{color:blue}&:nth-child(5n+1){color:blue}&:nth-child(-n+3){color:green}>li>a{color:red}>li>li{color:blue}>p+p{color:green}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.btn {&:hover {
+    color: red;
+  }&:active {
+color:blue;}  &:nth-child(5n+1) {
+    color:blue;
+  }
+  &:nth-child(-n+3) { color: green;}
+> li > a {   color: red}  >li>li {
+  color: blue;
+  }
+> p + p {
+    color: green;
+  }
+  }
+
+```

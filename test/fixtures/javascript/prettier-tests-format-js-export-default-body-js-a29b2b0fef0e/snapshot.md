@@ -28,3 +28,10 @@ export default (class {})[1] = 1;
 ```
 export default(class{})[1]=1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default (class {}[1] = 1);
+
+```

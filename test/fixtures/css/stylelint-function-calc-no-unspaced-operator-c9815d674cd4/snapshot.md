@@ -32,3 +32,9 @@ a {
 ```
 a{top:calc(10px*var(--foo))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: calc(10px*var(--foo)); }
+```

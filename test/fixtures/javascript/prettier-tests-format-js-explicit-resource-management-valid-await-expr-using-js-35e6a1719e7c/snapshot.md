@@ -53,3 +53,13 @@ async function f() {
 ```
 async function f(){await using[x];await using.x+await using(x)?await(using?.x):await(using`x`)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function f() {
+  await using[x];
+  await using.x + await using(x) ? await using?.x : await using`x`;
+}
+
+```

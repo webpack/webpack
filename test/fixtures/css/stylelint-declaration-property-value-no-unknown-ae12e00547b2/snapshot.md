@@ -32,3 +32,9 @@ a {
 ```
 a{color:min(1px,2%)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: min(1px, 2%); }
+```

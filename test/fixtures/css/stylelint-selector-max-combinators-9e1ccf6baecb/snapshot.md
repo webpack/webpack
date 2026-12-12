@@ -28,3 +28,9 @@ foo {
   }
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo { bar { baz {} } }
+```

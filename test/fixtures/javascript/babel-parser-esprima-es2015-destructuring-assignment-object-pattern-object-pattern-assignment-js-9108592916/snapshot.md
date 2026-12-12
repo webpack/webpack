@@ -53,3 +53,17 @@ Program[0,86] sourceType="module"
 ```
 ({a,a,a=a,[a]:{a},a:some_call()[a],a:this.a}=0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({
+    a,
+    a:a,
+    a:a=a,
+    [a]:{a},
+    a:some_call()[a],
+    a:this.a
+} = 0);
+
+```

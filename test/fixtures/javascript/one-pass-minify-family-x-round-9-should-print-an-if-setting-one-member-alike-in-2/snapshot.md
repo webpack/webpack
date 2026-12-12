@@ -45,3 +45,9 @@ function f(t, o) {
 ```
 function f(t,o){if(t())o.a=x();else o.a=y()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(t,o){if(t())o.a=x();else o.a=y()}
+```

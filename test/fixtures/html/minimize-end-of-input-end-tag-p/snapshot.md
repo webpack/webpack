@@ -33,3 +33,9 @@ error[67,67]:eof-in-tag warning[67,67]:expected-closing-tag-but-got-eof
 ```
 <!doctype html><body><div>an end tag the input ends inside</div></body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!doctype html><html><body><div>an end tag the input ends inside</p
+```

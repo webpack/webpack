@@ -37,3 +37,9 @@ a {
 ```
 a{color:#3a33}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: rgb(51 170 51 / 20%) }
+```

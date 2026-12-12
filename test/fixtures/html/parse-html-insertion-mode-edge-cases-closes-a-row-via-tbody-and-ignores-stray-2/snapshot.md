@@ -35,3 +35,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[11,16]:unexpected-end-ta
 ```
 <table><tr><td>b</table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><tr></td><td>b</td></tr></table>
+```

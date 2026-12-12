@@ -47,3 +47,18 @@ Stylesheet[0,163]
 ```
 .foo{-o-color:#fabcd3;-webkit-color:#873;-moz-color:#6bcdef;-ms-color:#abc;color:#f09}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo {
+    color: #AAA;
+    -o-color: #fabcd3;
+    -webkit-color: #873;
+    -moz-color: #6bcdef;
+    -ms-color: #AAbbCC;
+    color: #F09F;
+    color: #FF0099FF;
+}
+
+```

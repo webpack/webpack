@@ -30,3 +30,9 @@ a {
 ```
 a{min-width:var(--x,initial)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{min-width:var(--x,initial)}
+```

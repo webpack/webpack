@@ -37,3 +37,9 @@ p {
 ```
 p{color:red;font-size:16px;font-weight:400;font-size:1rem}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p { font-size: 16px; font-weight: 400; font-size: 1rem; color: red; }
+```

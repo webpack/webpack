@@ -31,3 +31,9 @@ a {
 ```
 a{background-size:cover;overflow:hidden}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { overflow: hidden; background-size: cover; }
+```

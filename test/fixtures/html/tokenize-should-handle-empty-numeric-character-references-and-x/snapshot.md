@@ -32,3 +32,9 @@ warning[0,3]:expected-doctype-but-got-start-tag warning[5,6]:absence-of-digits-i
 ```
 <p>&#;&amp;#x;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p>&#;&#x;</p>
+```

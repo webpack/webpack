@@ -60,3 +60,13 @@ Document[0,267]
     test
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg foo="bar" xmlns="http://www.w3.org/2000/svg" height="10" baz="quux" width="10" hello="world">
+    <rect x="0" y="0" width="100" height="100" stroke-width="1" stroke-linejoin="round" fill="red" stroke="orange" xmlns="http://www.w3.org/2000/svg"/>
+    test
+</svg>
+
+```

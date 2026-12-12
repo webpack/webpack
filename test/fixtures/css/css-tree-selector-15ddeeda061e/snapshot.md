@@ -40,3 +40,9 @@ Stylesheet[0,46]
 ```
 :unknown(1 + 2 + 3){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:unknown( 1 + 2 /* comment */ + 3 ){color:red}
+```

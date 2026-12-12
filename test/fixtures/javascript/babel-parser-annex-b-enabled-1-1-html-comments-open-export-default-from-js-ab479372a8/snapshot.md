@@ -30,3 +30,11 @@ export default from < !--c;
 ```
 export default from< !--c;"x";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default from <!-- c
+"x";
+
+```

@@ -19,3 +19,10 @@ Document[0,64]
 ```
 <g xmlns="http://www.w3.org/2000/svg"><path d="M-90 10h1"/></g>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<g xmlns="http://www.w3.org/2000/svg"><path d="M-90 10h1"/></g>
+
+```

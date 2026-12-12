@@ -33,3 +33,17 @@ this is INVALID yaml
 
 </body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+---
+[
+    ! should NOT format !
+because: 
+this is INVALID yaml
+---
+
+<html><head></head><body></body></html>
+
+```

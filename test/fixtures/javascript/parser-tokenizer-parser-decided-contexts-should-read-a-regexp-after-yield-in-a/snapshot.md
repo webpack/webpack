@@ -35,3 +35,9 @@ class A {
 ```
 class A{*g(){yield/re/g}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A { *g() { yield /re/g; } }
+```

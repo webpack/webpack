@@ -34,3 +34,9 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p><svg><iframe srcdoc="<!-- k -->"></iframe></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p><svg><iframe srcdoc="&lt;!-- k --&gt;"></iframe></svg>
+```

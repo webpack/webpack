@@ -54,3 +54,9 @@ a {
 ```
 a{color:red}.b,.c{margin:0 auto}@media (width>=1px){.d{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red}.b,.c{margin:0 auto}@media (min-width:1px){.d{top:0}}
+```

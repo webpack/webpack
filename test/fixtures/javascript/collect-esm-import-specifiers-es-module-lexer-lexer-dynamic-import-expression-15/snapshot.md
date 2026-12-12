@@ -26,3 +26,9 @@ import(x, `tmpl`);
 ```
 import(x,`tmpl`);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import(x, `tmpl`)
+```

@@ -26,3 +26,9 @@ Stylesheet[0,31]
 ```
 @import "test"{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import 'test' /* comment */ {}
+```

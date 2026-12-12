@@ -29,3 +29,16 @@ export default {};
 ```
 import{foo}from"bar";export default{};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import { foo } from "bar"
+
+/**
+ * lost comment
+ */
+export default {
+}
+
+```

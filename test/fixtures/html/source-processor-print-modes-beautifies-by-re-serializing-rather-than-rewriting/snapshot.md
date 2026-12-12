@@ -38,3 +38,9 @@ Document[0,96]
 ```
 <!doctype html><div id=a class=x><p>hi <b>there</b><ul><li>one<li>two</ul></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><div id=a class="x"><!-- c --><p>hi <b>there</b></p><ul><li>one<li>two</ul></div>
+```

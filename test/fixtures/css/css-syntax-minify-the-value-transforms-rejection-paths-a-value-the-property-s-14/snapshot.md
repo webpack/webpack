@@ -29,3 +29,9 @@ a {
 ```
 a{gap:inherit inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{gap:inherit inherit}
+```

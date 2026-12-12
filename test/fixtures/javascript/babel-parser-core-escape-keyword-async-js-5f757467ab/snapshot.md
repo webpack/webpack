@@ -18,3 +18,10 @@ Program[0,16] sourceType="module"
 ```
 async();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(\u0061sync ())
+
+```

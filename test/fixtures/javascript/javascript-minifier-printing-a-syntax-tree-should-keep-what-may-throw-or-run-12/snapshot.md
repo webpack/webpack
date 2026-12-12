@@ -49,3 +49,9 @@ class C{constructor(){t(()=>{this})}}
 ```
 class C{constructor(){t(()=>{})}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { constructor() { t(() => { this; }); } }
+```

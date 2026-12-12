@@ -33,3 +33,9 @@ a{align-items:normal}
 ```
 a{align-items:normal}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{align-items:normal}
+```

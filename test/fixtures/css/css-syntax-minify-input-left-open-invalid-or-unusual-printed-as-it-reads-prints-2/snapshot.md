@@ -51,3 +51,9 @@ Stylesheet[0,54]
 ```
 @starting-style{y:2}.a{x:1}@starting-style{y:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{x:1}@starting-style{y:2}.a{x:1}@starting-style{y:2}
+```

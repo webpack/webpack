@@ -41,3 +41,9 @@ function f(a){if(a)x();else y()}
 ```
 function f(f){if(f)x();else y()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){ if (a) x(); else y() }
+```

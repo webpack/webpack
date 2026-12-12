@@ -27,3 +27,11 @@ function bar() {}
 ```
 export default async;function bar(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export default async
+function bar() {}
+
+```

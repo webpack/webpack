@@ -19,3 +19,10 @@ Program[0,7] sourceType="module"
 ```
 x in y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x in y
+
+```

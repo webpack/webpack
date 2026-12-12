@@ -25,3 +25,9 @@ label {
   &:enabled {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+label { &:enabled {} }
+```

@@ -25,3 +25,9 @@ var x = "A\r\b\f\v\n\t";
 ```
 var x="A\r\b\f\v\n\t";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = "\x41\r\b\f\v\n\t"
+```

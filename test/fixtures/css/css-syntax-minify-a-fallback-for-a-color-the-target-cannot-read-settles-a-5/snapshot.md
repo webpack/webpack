@@ -48,3 +48,9 @@ a{color:#ed5d5a;color:color-mix(in oklch,oklch(.7 .1 20),red)}
 ```
 a{color:#ed5d5a;color:color-mix(in oklch,oklch(.7 .1 20),red)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#ed5d5a;color:color-mix(in oklch,oklch(.7 .1 20),red)}
+```

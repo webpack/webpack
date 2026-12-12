@@ -31,3 +31,9 @@ a {
 ```
 a{display:inline -webkit-flex}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { display: inline /* comment */ -webkit-flex; }
+```

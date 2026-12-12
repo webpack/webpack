@@ -48,3 +48,12 @@ a {
 ```
 a{filter:progid:DXImageTransform.Microsoft.Blur(pixelradius=2)progid:DXImageTransform.Microsoft.Wheel(duration=3)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+    filter: progid:DXImageTransform.Microsoft.Blur(pixelradius=2) progid:DXImageTransform.Microsoft.Wheel(duration=3);
+}
+
+```

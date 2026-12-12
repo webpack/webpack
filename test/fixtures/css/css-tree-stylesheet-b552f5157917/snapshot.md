@@ -33,3 +33,13 @@ Stylesheet[0,47]
 ```
 @media test{@page{p:v}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media test {
+    @page {
+        p: v;
+    }
+}
+```

@@ -40,3 +40,9 @@ a{color:red;b{color:blue}}
 ```
 a{color:red}a b{color:blue}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:red;b{color:blue}}
+```

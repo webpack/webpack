@@ -31,3 +31,9 @@ a[x] {}c {
 ```
 c{color:#00f}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[x]{}c{color:#00f}
+```

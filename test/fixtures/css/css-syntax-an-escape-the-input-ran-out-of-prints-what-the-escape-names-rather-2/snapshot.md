@@ -28,3 +28,9 @@ error[10,11]:eof-in-escape
 ```
 @\30media�;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@\30 media\
+```

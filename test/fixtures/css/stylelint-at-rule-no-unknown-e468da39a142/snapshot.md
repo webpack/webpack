@@ -24,3 +24,9 @@ Stylesheet[0,20]
 ```
 @import "custom.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import 'custom.css'
+```

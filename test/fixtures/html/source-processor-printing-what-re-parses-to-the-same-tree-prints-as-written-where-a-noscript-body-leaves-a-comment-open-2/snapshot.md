@@ -37,3 +37,9 @@ warning[0,6]:expected-doctype-but-got-start-tag
 ```
 <body><noscript><iframe src="a.html" height="0"></iframe></noscript> <p>x</body>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<body><noscript><iframe src="a.html" height="0"></iframe></noscript> <p>x</p>
+```

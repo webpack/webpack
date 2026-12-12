@@ -27,3 +27,9 @@ a {
 ```
 a{--u:url(x�)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--u:url(x�)}
+```

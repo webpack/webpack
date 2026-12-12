@@ -35,3 +35,9 @@ Stylesheet[0,41]
 ```
 @media (  foo  :  calc( 3  /  4 + 2)  ) {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media (  foo  :  calc( 3  /  4 + 2)  ){}
+```

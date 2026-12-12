@@ -28,3 +28,9 @@ a {
 ```
 a{p:log(1grad)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:log(1grad)}
+```

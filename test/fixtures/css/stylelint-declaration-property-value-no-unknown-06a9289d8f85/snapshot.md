@@ -36,3 +36,9 @@ a {
 ```
 a{height:calc-size(foo,15px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc-size(foo, 10px * 1.5); }
+```

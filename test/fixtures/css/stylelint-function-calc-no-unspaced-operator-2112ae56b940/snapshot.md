@@ -31,3 +31,9 @@ a {
 ```
 a{transform:rotate(acos(2 1))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: rotate(acos(2+1)); }
+```

@@ -41,3 +41,9 @@ color:{a:b}
 ```
 undefined
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+color: { a: b } c
+```

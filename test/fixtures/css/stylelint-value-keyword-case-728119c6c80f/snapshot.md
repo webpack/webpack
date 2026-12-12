@@ -28,3 +28,9 @@ a {
 ```
 a{animation:INHERIT}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: INHERIT; }
+```

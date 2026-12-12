@@ -206,3 +206,47 @@ Document[0,1494]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="m10 50"/><path d="m10 50"/><path d="m0 0h10v10H0"/><path d="m0 0h10v10H0M20 0h10v10"/><path d="M0 0h10v10zl5 5 5-5"/><path d="m0 0h10v10M0 0l5 5 5-5"/><path d="m0 0h10v10"/><path d="m20 15"/><path d="m0 0h10v10M20 0h5v5"/><path d="M0 0h10v10H0z" stroke="red"/><path d="M0 0h10v10H0z" stroke="red" stroke-width="2"/><path d="M0 0h10v10h0" stroke="red"/><path d="m10 10h5" stroke="red"/><g stroke="red"><path d="M0 0h10v10H0z"/></g><path d="m0 0h10v10H0" stroke="none"/><path d="M0 0h10v10H0z" pointer-events="stroke"/><path d="m0 0h10v10H0" pointer-events="visiblePainted"/><path d="M0 0m10 10h5" fill="url(#paint)"/><g stroke="red"><path d="M10 10h20v20z" stroke=""/></g><g id="icon"><path d="M0 0h10v10H0z"/></g><path d="m16777216 0h1 1v10m-2-10"/><path d="M0 0h10v10H0z" id="named"/><path d="M0 0h10v10H0z" pathLength="10"/><path d="M0 0h10v10H0z" marker-start="url(#m)"/><path d="M0 0h10v10H0z" style="stroke:red"/><path d="M0 0h10v10H0z" style="stroke:var(--s)"/><path d="M0 0h10v10H0 x"/><path d="m.1.2h.3v.3H.1"/><path d="m6 6"/><path d="m8 8 1 1v1"/><path d="M6 6h.5" stroke="red"/><path d="M6 6h.5z" stroke="red"/><g filter="url(#f)"><path d="M6 6h.5"/></g><g mask="url(#m)"><path d="M6 6h.5"/></g><g clip-path="url(#c)"><path d="M6 6h.5"/></g><g style="opacity:.5"><path d="M6 6h.5"/></g></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<path d="M10 50h30-30"/>
+<path d="M10 50v-30 30"/>
+<path d="M0 0h10v10H0z"/>
+<path d="M0 0h10v10H0zm20 0h10v10z"/>
+<path d="M0 0h10v10zl5 5 5-5"/>
+<path d="M0 0h10v10L0 0zl5 5 5-5"/>
+<path d="M0 0h10l0 0v10q0 0 0 0c0 0 0 0 0 0a5 5 0 0 1 0 0z"/>
+<path d="M0 0m10 10h5m5 5"/>
+<path d="M0 0h10v10L0 0M20 0h5v5"/>
+<path d="M0 0h10v10H0z" stroke="red"/>
+<path d="M0 0h10v10H0z" stroke="red" stroke-width="2"/>
+<path d="M0 0h10v10l0 0" stroke="red"/>
+<path d="M0 0m10 10h5" stroke="red"/>
+<g stroke="red"><path d="M0 0h10v10H0z"/></g>
+<path d="M0 0h10v10H0z" stroke="none"/>
+<path d="M0 0h10v10H0z" pointer-events="stroke"/>
+<path d="M0 0h10v10H0z" pointer-events="visiblePainted"/>
+<path d="M0 0m10 10h5" fill="url(#paint)"/>
+<g stroke="red"><path d="M10 10H30V30Z" stroke=""/></g>
+<g id="icon"><path d="M0 0h10v10H0z"/></g>
+<path d="M16777216 0h1 1v10zm0 0m0 0m0 0m0 0m0 0"/>
+<path d="M0 0h10v10H0z" id="named"/>
+<path d="M0 0h10v10H0z" pathLength="10"/>
+<path d="M0 0h10v10H0z" marker-start="url(#m)"/>
+<path d="M0 0h10v10H0z" style="stroke:red"/>
+<path d="M0 0h10v10H0z" style="stroke:var(--s)"/>
+<path d="M0 0h10v10H0 x"/>
+<path d="M.1.2h.3v.3H.1z"/>
+<path d="M6 6h.5"/>
+<path d="M6 6h.5M8 8l1 1v1"/>
+<path d="M6 6h.5" stroke="red"/>
+<path d="M6 6h.5z" stroke="red"/>
+<g filter="url(#f)"><path d="M6 6h.5"/></g>
+<g mask="url(#m)"><path d="M6 6h.5"/></g>
+<g clip-path="url(#c)"><path d="M6 6h.5"/></g>
+<g style="opacity:.5"><path d="M6 6h.5"/></g>
+</svg>
+
+```

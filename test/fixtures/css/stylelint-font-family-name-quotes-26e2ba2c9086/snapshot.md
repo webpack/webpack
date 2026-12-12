@@ -37,3 +37,9 @@ a {
 ```
 a{font-family:Hawaii 5 0,Arial,sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Hawaii 5-0, Arial, sans-serif; }
+```

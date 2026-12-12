@@ -100,3 +100,12 @@ a {
 ```
 a,last{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 240003, sha256 66509f1ce9f4698a
+a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{
+…
+{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}a{b:c}last{b:c}
+```

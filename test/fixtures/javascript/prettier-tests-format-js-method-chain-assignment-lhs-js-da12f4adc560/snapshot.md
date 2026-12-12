@@ -52,3 +52,12 @@ document.querySelector("p").textContent =
 ```
 document.querySelector("#output-abcdef").textContent=`metaKey pressed? ${e.metaKey}`;document.querySelector("p").textContent=`Shader program did not link successfully. Error log: ${linkErrLog}`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+document.querySelector("#output-abcdef").textContent = `metaKey pressed? ${e.metaKey}`;
+
+document.querySelector("p").textContent = `Shader program did not link successfully. Error log: ${linkErrLog}`;
+
+```

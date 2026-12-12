@@ -36,3 +36,10 @@ function fn(
 ```
 function fn(x=async function(){await 1}){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function fn(x = async function () { await 1 }) {}
+
+```

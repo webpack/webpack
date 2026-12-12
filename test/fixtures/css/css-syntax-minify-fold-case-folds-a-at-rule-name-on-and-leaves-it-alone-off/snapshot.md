@@ -44,3 +44,9 @@ Stylesheet[0,27]
 ```
 @media screen{a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@MEDIA screen{a{color:red}}
+```

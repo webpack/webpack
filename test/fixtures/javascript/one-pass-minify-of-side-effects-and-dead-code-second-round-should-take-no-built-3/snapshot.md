@@ -48,3 +48,9 @@ this.isFinite=function(){return"f"};console.log(isFinite(1));
 ```
 this.isFinite=function(){return"f"},console.log(isFinite(1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+this.isFinite=function(){return"f"};console.log(isFinite(1))
+```

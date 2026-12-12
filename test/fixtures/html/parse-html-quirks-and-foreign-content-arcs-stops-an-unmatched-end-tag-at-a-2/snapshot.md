@@ -28,3 +28,9 @@ warning[0,5]:expected-doctype-but-got-start-tag warning[15,21]:unexpected-end-ta
 ```
 <svg><desc><b>xy</b></desc></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><desc><b>x</foo>y</b></desc></svg>
+```

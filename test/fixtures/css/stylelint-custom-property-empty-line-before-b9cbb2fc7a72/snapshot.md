@@ -33,3 +33,12 @@ a {
 ```
 a{--foo:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {
+
+ @media all {} 
+ --foo: red;}
+```

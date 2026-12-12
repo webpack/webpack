@@ -28,3 +28,9 @@ a {
 ```
 a{container-name:REVERT}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { container-name: REVERT; }
+```

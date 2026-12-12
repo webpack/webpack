@@ -47,3 +47,14 @@ if (m()) x();
 ```
 function m(){({a:g()}).b.c();return 1}if(m())x();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function m() {
+	({ a: g() }).b.c();
+	return 1;
+}
+if (m()) x();
+
+```

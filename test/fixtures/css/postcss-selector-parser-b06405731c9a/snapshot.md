@@ -37,3 +37,12 @@ h1:not(.one, .two) {
 ```
 h1:not(.one,.two){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1:not(
+	.one,
+	.two
+){color:red}
+```

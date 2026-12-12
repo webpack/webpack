@@ -71,3 +71,17 @@ Document[0,419]
 <g transform="matrix(1 0 0 1-5-6)"/>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+<g transform="translate(10 20) rotate(45) translate(-10-20)"/>
+<g transform="scale(2) translate(10 20) rotate(45) translate(-10 -20) scale(3)"/>
+<g transform="translate(10) rotate(45) translate(-10)"/>
+<g transform="translate(10 20) rotate(45) translate(-10 -21)"/>
+<g transform="translate(10 20) rotate(45 1 1) translate(-10 -20)"/>
+<g transform="matrix(1 0 0 1-5-6)"/>
+</svg>
+
+```

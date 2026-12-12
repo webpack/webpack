@@ -28,3 +28,9 @@ a {
 ```
 a{background:url(data:t,a%5Cb)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{background:url("data:t,a%5Cb")}
+```

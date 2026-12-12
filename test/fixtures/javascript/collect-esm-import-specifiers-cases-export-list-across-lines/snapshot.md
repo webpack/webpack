@@ -29,3 +29,12 @@ export { a, b as c } from "./a";
 ```
 export{a,b as c}from"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export {
+	a,
+	b as c
+} from "./a";
+```

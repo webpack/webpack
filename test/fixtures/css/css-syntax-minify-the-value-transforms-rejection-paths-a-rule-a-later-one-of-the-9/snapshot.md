@@ -43,3 +43,9 @@ a {
 ```
 a{border-color:red}b{x:1}a{border-color:var(--x);border:revert}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{border-color:red}b{x:1}a{border-color:var(--x);border:revert}
+```

@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:inherit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: inherit; }
+```

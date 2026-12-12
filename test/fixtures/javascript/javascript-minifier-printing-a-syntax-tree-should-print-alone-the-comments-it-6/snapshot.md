@@ -32,3 +32,9 @@ h();
 ```
 f();g();h();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* keep */ f(); /* drop */ g(); /* keep2 */ h();
+```

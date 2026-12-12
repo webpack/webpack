@@ -36,3 +36,9 @@ import "./a";
 ```
 const x=`1`/2;const y="/";import"./a";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const x = `1` / 2; const y = "/"; import "./a";
+```

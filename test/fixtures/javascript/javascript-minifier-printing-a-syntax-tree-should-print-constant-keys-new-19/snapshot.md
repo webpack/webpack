@@ -95,3 +95,9 @@ z = function() {}(a());
 ```
 a(),b(),x(),[...a],y(),c?[...a]:d(),z=void a(),function({a:n}){}(b),function(n=g()){}(b),b;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){})(a(),b());x(),(()=>{})(...a),y();if(c)(function(a){})(...a);else d();z=(function(){})(a());(function({a}){})(b);(function(a=g()){})(b);(async function(){})(b)
+```

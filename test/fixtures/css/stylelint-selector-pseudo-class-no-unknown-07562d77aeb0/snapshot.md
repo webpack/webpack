@@ -20,3 +20,9 @@ Stylesheet[0,11]
 ```
 a:hover {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:hover { }
+```

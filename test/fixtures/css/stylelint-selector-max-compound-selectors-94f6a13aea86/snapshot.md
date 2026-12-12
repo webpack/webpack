@@ -50,3 +50,9 @@ Stylesheet[0,49]
 ```
 .a{@nest .b:not(:hover,:focus) &{}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a { @nest .b:not(:hover, :focus) & { & .c {} } }
+```

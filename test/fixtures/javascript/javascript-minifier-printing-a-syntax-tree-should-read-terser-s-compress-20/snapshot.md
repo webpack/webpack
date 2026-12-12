@@ -33,3 +33,9 @@ g(a/V);
 ```
 g(a/0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+g(a/V);
+```

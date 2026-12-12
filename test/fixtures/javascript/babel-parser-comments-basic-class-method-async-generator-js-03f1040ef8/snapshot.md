@@ -43,3 +43,11 @@ class C {
 ```
 class C{async*f(a){}}(class{async*f(){}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { /* 1 */ async /* 2 */ * /* 3 */ f /* 4 */ (/* 5 */ a /* 6 */, /* 7 */) /* 8 */ {} }
+(class { async /* 1 */ *f () {} });
+
+```

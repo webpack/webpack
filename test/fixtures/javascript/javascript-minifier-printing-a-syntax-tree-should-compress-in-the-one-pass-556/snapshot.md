@@ -100,3 +100,9 @@ try{f()}catch(e){g()}finally{}try{f()}catch(e){}finally{}a();try{f();b()}finally
 ```
 try{f()}catch(e){g()}try{f()}catch(e){}finally{/*c*/}a();f(),b();if(x){y()}else z();function k(){return g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+try{f()}catch(e){g()}finally{}try{f()}catch(e){}finally{/*c*/}a();try{f();b()}finally{}if(x)try{y()}finally{}else z();function k(){try{return g()}finally{}}
+```

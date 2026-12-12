@@ -29,3 +29,9 @@ a {
 ```
 a{top:anchor(bottom)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { top: anchor(bottom); }
+```

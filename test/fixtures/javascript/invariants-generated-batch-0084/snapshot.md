@@ -37,3 +37,12 @@ export default m84 + 26;
 ```
 const n84=84;const m84=n84*8;export default m84+26;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n84 = 84;
+const m84 = n84 * 8;
+export default m84 + 26;
+
+```

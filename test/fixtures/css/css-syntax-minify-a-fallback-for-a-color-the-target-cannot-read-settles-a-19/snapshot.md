@@ -50,3 +50,9 @@ a{color:#00747a;color:rgb(from oklch(.5 .1 200) r g b)}
 ```
 a{color:#00747a;color:rgb(from oklch(.5 .1 200) r g b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#00747a;color:rgb(from oklch(.5 .1 200) r g b)}
+```

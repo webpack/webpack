@@ -59,3 +59,9 @@ f(
 ```
 f(async x=>x,async y=>{await y});(class{});(class K{m(){K}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+f(async x => x, async y => { await y; }); (class {}); (class K { m() { K; } });
+```

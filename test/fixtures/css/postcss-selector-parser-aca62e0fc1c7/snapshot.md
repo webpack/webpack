@@ -40,3 +40,9 @@ h1:not(.heading > .title) > h1 {
 ```
 h1:not(.heading>.title)>h1{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+h1:not(.heading > .title) > h1{color:red}
+```

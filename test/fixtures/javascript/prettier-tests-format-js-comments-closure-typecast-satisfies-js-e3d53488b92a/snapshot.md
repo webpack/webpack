@@ -30,3 +30,12 @@ module.exports = { hello: 1337 };
 ```
 module.exports={hello:1337};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+module.exports = /** @satisfies {Record<string, string>} */ ({
+  hello: 1337,
+});
+
+```

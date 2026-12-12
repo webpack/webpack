@@ -25,3 +25,9 @@ var x = /=([^=\s])+/g;
 ```
 var x=/=([^=\s])+/g;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var x = /=([^=\s])+/g
+```

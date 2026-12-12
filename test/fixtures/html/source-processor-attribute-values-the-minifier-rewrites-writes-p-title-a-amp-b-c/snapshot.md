@@ -33,3 +33,9 @@ warning[16,17]:unexpected-character-in-unquoted-attribute-value warning[0,19]:ex
 ```
 <p title="a&b=c">t
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<p title=a&amp;b=c>t
+```

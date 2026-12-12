@@ -39,3 +39,12 @@ const { imStore, showChat, customerServiceAccount } =
 ```
 const{imStore,showChat,customerServiceAccount}=store[config.reduxStoreName];
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const {
+  imStore, showChat, customerServiceAccount
+} = store[config.reduxStoreName]
+
+```

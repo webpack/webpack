@@ -30,3 +30,11 @@ Stylesheet[0,40]
 ```
 .toolbar{@apply --toolbar-theme}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.toolbar{@apply   --toolbar-theme   ;
+}
+
+```

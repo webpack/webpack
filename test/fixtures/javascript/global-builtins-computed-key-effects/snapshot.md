@@ -53,3 +53,10 @@ console.log(Math.abs(-1));
 ```
 globalThis.Math[console.log("key"),"abs"]=function(){return 99};console.log(Math.abs(-1));
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+globalThis.Math[(console.log('key'), 'abs')] = function () { return 99; }; console.log(Math.abs(-1));
+
+```

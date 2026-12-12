@@ -81,3 +81,9 @@ function k(){return!function(){x()}()}function f(t){if(t)return 1;return functio
 ```
 function k(){return!function(){x()}()}function f(n){return n?1:function(){for(;;)g()}()}function m(){for(;;)x()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function k(){return!function(){x()}()}function f(t){if(t)return 1;return function(){for(;;)g()}()}function m(){return void function(){for(;;)x()}()}
+```

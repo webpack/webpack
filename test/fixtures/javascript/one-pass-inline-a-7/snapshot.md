@@ -45,3 +45,12 @@ Program[0,46] sourceType="module"
 ```
 console.log(9);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function (a, b) {
+	console.log(b);
+})(3, 9);
+
+```

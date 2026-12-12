@@ -80,3 +80,9 @@ Program[0,84] sourceType="module"
 ```
 (class{#s;static{#s in 1}});(class{#c;static{#c in o}});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class{#x;static{#x in 1}});(class{#y;static{#y in {}}});(class{#z;static{#z in o}})
+```

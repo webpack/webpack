@@ -28,3 +28,9 @@ a {
 ```
 a{margin:10--your-unit}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: 10--your-unit; }
+```

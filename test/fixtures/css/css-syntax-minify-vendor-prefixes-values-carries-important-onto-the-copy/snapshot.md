@@ -33,3 +33,9 @@ a{position:sticky!important}
 ```
 a{position:-webkit-sticky!important;position:sticky!important}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{position:sticky!important}
+```

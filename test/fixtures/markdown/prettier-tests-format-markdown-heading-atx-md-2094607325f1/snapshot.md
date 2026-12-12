@@ -21,3 +21,12 @@ Root[0,12]
 
 ## h2
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+# h1
+
+## h2
+
+```

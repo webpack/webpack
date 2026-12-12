@@ -38,3 +38,9 @@ function f(){switch(d){case 1:}}
 ```
 function f(){d}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){switch(d){case 1:}}
+```

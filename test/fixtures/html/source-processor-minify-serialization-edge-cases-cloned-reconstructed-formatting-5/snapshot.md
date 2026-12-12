@@ -37,3 +37,9 @@ warning[47,50]:unexpected-end-tag warning[51,58]:expected-one-end-tag-but-got-an
 ```
 <!doctype html><head></head><body><p><b>a</b><p><b>b</b></body></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><html><head></head><body><p><b>a<p>b</body></html>
+```

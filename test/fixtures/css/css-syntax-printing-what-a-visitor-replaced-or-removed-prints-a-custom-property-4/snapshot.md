@@ -35,3 +35,9 @@ a {
 ```
 a{--x:#f00 "open
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:#f00 "open
+```

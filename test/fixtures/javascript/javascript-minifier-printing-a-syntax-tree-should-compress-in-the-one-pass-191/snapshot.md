@@ -37,3 +37,9 @@ function f(){if(0)g()}
 ```
 function f(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){if((0))g()}
+```

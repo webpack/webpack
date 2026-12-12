@@ -40,3 +40,14 @@ Stylesheet[15,98]
 ```
 a[title=flower], a[class^=top], a[title~=text] {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/* a comment */
+a[title=flower], /* a comment */
+a[class^=top],
+/* a comment */
+a[title~=text]
+{ }
+```

@@ -32,3 +32,12 @@ function f() {
 ```
 function f(){console.log("testing line endings")}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() {
+  console.log("testing line endings");
+}
+
+```

@@ -49,3 +49,9 @@ function f(x,g){return[{a:{b:2}}.a.b*3]}
 ```
 function f(x,g){return[6]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({a:{b:2}}).a.b*3]}
+```

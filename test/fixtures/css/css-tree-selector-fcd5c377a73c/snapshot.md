@@ -29,3 +29,9 @@ Stylesheet[0,20]
 ```
 test{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(test){color:red}
+```

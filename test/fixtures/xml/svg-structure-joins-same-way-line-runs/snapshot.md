@@ -57,3 +57,19 @@ Document[0,339]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M10 50"/><path d="M15 70"/><path d="M10 50h30-30v3"/><path d="M10 50h.1.2"/><path d="M.1 0h1 1"/><path d="M0 0c1 1 2 2 3.5 3h2zh4"/><path d="M0 0h600000 600000"/><path d="M0 0a1 1 0 012 0h2"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<path d="M10 50 L20 50 L30 50 L40 50"/>
+	<path d="M10 50 V60 V70 m5 0 v-2.5 -2.5"/>
+	<path d="M10 50 h30 -30 v1.5 1.5"/>
+	<path d="M10 50 h0.1 0.2"/>
+	<path d="M0.1 0 h1 1"/>
+	<path d="M0 0 c1 1 2 2 3.5 3 h1 1 z h2 2"/>
+	<path d="M0 0 h600000 600000"/>
+	<path d="M0 0 a1 1 0 01 2 0 h1 1"/>
+</svg>
+
+```

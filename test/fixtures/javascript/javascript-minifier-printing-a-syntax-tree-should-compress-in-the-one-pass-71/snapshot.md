@@ -78,3 +78,9 @@ let a;function f(){a="1";g(a)}f();function h(){g(this)}h();function k(){g()}x=k(
 ```
 let a;g(a="1"),function(){g(this)}(),x=function(){g()}();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+let a;function f(){a="1";g(a)}f();function h(){g(this)}h();function k(){g()}x=k()
+```

@@ -37,3 +37,12 @@ export default m264 + 3;
 ```
 const n264=264;const m264=n264*1;export default m264+3;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n264 = 264;
+const m264 = n264 * 1;
+export default m264 + 3;
+
+```

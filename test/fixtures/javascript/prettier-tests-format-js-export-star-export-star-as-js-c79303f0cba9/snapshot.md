@@ -24,3 +24,11 @@ export * as ns from "mod";
 ```
 export*as ns from"mod";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+export * as ns from "mod";
+
+
+```

@@ -42,3 +42,9 @@ function f(a){var b=(a,1);throw b}
 ```
 function f(a){throw 1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){var b=(a,1);throw b}
+```

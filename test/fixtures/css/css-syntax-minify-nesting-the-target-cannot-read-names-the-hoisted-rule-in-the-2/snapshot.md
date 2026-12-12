@@ -61,3 +61,9 @@ a{&:hover{color-scheme:light dark}& i{color-scheme:light dark}}b{color:light-dar
 ```
 a i,a:hover{color-scheme:light dark;--webpack-light:initial;--webpack-dark:}@media (prefers-color-scheme:dark){a i,a:hover{--webpack-light:;--webpack-dark:initial}}b{color:var(--webpack-light,red)var(--webpack-dark,blue)}:where(:root){--webpack-light:initial;--webpack-dark:}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{&:hover{color-scheme:light dark}& i{color-scheme:light dark}}b{color:light-dark(red,blue)}
+```

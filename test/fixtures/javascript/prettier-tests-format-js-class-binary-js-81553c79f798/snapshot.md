@@ -48,3 +48,13 @@ Program[0,88] sourceType="module"
 ```
 (class{})+1;(class a{})+1;(class extends b{})+1;(class a extends b{})+1;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(class {}) + 1;
+(class a {}) + 1;
+(class extends b {}) + 1;
+(class a extends b {}) + 1;
+
+```

@@ -250,3 +250,46 @@ var count=0;function step(){count++}function plain(flag){return step(),flag?"yes
 ```
 var count=0;function step(){count++}function plain(flag){return step(),flag?"yes"+count:"no"+count}function negated(flag){return step(),flag?"no"+count:"yes"+count}function thrown(flag){throw step(),flag.on?"no"+count:"yes"+count}function statement(flag){count=(step(),!flag)?10:20,console.log(count)}console.log(plain(0),plain(1),negated(0),negated(1)),[{on:0},{on:1}].forEach(function(flag){try{thrown(flag)}catch(error){console.log(error)}}),statement(0),statement(1);function both(flag){step(),flag?console.info("no"+count):console.log("yes"+count)}both(0),both(1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var count = 0;
+function step() {
+	count++;
+}
+function plain(flag) {
+	if ((step(), flag)) return "yes" + count;
+	return "no" + count;
+}
+function negated(flag) {
+	if ((step(), !flag)) return "yes" + count;
+	return "no" + count;
+}
+function thrown(flag) {
+	if ((step(), !flag.on)) throw "yes" + count;
+	throw "no" + count;
+}
+function statement(flag) {
+	if ((step(), !flag)) count = 10;
+	else count = 20;
+	console.log(count);
+}
+console.log(plain(0), plain(1), negated(0), negated(1));
+[{ on: 0 }, { on: 1 }].forEach(function (flag) {
+	try {
+		thrown(flag);
+	} catch (error) {
+		console.log(error);
+	}
+});
+statement(0);
+statement(1);
+function both(flag) {
+	if ((step(), !flag)) console.log("yes" + count);
+	else console.info("no" + count);
+}
+both(0);
+both(1);
+
+```

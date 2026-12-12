@@ -41,3 +41,10 @@ a ? b ? async < T > (x = 1) : U => {
 ```
 a?b?async<T>(x=1):U=>{"use strict"}:e;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a ? b ? async<T>(x = 1): U => { "use strict"; } : e;
+
+```

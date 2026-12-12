@@ -33,3 +33,9 @@ Program[0,8] sourceType="module"
 ```
 +{[k]:1};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
++{[k]:1}
+```

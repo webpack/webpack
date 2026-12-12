@@ -39,3 +39,9 @@ a{font:12px serif;line-height:var(--x)}
 ```
 a{font:12px serif;line-height:var(--x)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{font:12px serif;line-height:var(--x)}
+```

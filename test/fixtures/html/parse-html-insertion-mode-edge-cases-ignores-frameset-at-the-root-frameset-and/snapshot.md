@@ -31,3 +31,9 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[21,32]:unexpected-end-t
 ```
 <html lang=x><frameset></frameset></html>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset></frameset></frameset><html lang='x'>
+```

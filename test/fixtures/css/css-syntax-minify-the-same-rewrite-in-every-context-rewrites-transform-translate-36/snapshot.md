@@ -40,3 +40,9 @@ Stylesheet[0,33]
 ```
 .p{.a{transform:translate(1rem)}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.p{.a{transform:translate(1rem)}}
+```

@@ -24,3 +24,10 @@ Program[0,67] sourceType="module"
 ```
 styled.div`color:red;background: url(http://example.com?q=${foo})`;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+styled.div`color:red;background: url(http://example.com?q=${foo})`
+
+```

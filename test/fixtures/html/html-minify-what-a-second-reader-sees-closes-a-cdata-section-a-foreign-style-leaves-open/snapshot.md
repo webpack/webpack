@@ -27,3 +27,9 @@ warning[0,5]:expected-doctype-but-got-start-tag error[60,60]:eof-in-cdata warnin
 ```
 <svg><style><![CDATA[{{live]]>&#123;{literal<![CDATA[ rect{}]]></style></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg><style><![CDATA[{{live]]>&#123;{literal<![CDATA[ rect{}
+```

@@ -27,3 +27,9 @@ warning[0,8]:expected-doctype-but-got-start-tag warning[17,21]:unexpected-end-ta
 ```
 <applet><marquee>x</marquee></applet>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<applet><marquee></b>x
+```

@@ -20,3 +20,11 @@ Root[0,11]
 
 text
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?x?>
+text
+
+```

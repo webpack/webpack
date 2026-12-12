@@ -20,3 +20,9 @@ Stylesheet[0,12]
 ```
 a:bEfOrE {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:bEfOrE { }
+```

@@ -41,3 +41,9 @@ a{inset:calc(1px + 1%)anchor(top)}
 ```
 a{top:calc(1px + 1%);right:anchor(top);bottom:calc(1px + 1%);left:anchor(top)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{inset:calc(1px + 1%) anchor(top)}
+```

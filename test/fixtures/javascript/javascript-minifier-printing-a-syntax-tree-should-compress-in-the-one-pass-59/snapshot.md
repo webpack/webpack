@@ -41,3 +41,9 @@ function f(){var a=1;g(a)}
 ```
 function f(){g(1)/* keep */}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){ var a = 1; g(a) /* keep */ }
+```

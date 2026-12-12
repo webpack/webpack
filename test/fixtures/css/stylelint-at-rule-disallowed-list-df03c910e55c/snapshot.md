@@ -42,3 +42,14 @@ Stylesheet[0,99]
 ```
 @-webkit-keyframes name{0%{top:10px}to{top:20px}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+      @-WEBKIT-KEYFRAMES name {
+        from { top: 10px; }
+        to { top: 20px; }
+      }
+    
+```

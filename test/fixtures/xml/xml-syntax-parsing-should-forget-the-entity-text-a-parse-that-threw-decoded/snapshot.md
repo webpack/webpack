@@ -31,3 +31,9 @@ error[50,50]:eof-in-tag
 ```
 <!DOCTYPE r [<!ENTITY e "OLD">]><r a="OLD">OLD</r>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE r [<!ENTITY e "OLD">]><r a="&e;">&e;<a b
+```

@@ -30,3 +30,9 @@ a:nth-child(even) {
 ```
 a:nth-child(2n){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(even){b:c}
+```

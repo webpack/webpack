@@ -30,3 +30,9 @@ Stylesheet[0,33]
 ```
 @import "foo.css" layer(Foo,Bar);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@import "foo.css" layer(Foo, Bar)
+```

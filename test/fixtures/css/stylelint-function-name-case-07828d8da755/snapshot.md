@@ -33,3 +33,10 @@ a::before {
 ```
 a:before{content:ATTR(data-foo )}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::before { content: ATTR(data-foo
+); }
+```

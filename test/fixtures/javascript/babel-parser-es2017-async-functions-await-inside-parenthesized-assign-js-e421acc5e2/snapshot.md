@@ -31,3 +31,11 @@ async function fn() {
 ```
 async function fn(){x=await 2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async function fn() {
+  (x = await 2);
+}
+```

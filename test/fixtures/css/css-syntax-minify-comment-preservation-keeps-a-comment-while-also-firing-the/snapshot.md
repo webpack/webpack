@@ -39,3 +39,9 @@ Comment[0,8] source="/*! k */"
 ```
 /*! k */a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/*! k */a{color:red}
+```

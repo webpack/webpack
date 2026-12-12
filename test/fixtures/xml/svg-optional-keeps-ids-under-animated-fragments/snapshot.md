@@ -49,3 +49,16 @@ Document[0,228]
 		<animate attributeName="fill" values="url(#red);url(#blue)" dur="1s"/>
 	</rect></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<linearGradient id="red"/>
+	<linearGradient id="blue"/>
+	<rect id="unused" width="1" height="1">
+		<animate attributeName="fill" values="url(#red);url(#blue)" dur="1s"/>
+	</rect>
+</svg>
+
+```

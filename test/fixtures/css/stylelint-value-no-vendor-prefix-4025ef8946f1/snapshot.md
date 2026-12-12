@@ -29,3 +29,9 @@ Stylesheet[0,31]
 ```
 .foo{display:-webkit-flex}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { display: -webkit-flex; }
+```

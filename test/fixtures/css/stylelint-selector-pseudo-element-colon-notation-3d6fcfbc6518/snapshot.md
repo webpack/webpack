@@ -31,3 +31,9 @@ a::spelling-error {
 ```
 a::spelling-error{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::spelling-error { color: pink; }
+```

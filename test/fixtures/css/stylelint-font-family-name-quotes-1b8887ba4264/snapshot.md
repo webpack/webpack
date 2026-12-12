@@ -34,3 +34,9 @@ a {
 ```
 a{font-family:Arial,"Ahem!",sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Arial, 'Ahem!', sans-serif; }
+```

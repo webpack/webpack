@@ -38,3 +38,9 @@ Stylesheet[0,60]
 ```
 @keyframes foo{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@keyframes foo { exit-crossing 0% {} exit-crossing 100% {} }
+```

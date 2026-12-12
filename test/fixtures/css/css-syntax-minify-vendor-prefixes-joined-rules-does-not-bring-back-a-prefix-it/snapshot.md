@@ -52,3 +52,9 @@ Stylesheet[0,88]
 ```
 @media screen{a{border-radius:5px}b{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@media screen{a{-webkit-border-radius:5px;border-radius:5px}}@media screen{b{color:red}}
+```

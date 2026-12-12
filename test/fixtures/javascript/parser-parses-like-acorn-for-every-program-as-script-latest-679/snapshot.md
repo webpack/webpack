@@ -33,3 +33,10 @@ function f() {
 ```
 function f(){return;{a}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f() { return
+{ a } }
+```

@@ -75,3 +75,9 @@ for(var i=(/*! a */a in b);;)break;x=!/*! b */--y;
 ```
 for(var i=(/*! a */a in b);;)break;x=!/*! b */--y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+for (var i = /*! a */ (a in b);;) break; x = !/*! b */--y
+```

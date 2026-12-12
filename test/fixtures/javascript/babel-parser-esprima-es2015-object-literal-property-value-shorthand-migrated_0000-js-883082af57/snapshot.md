@@ -31,3 +31,10 @@ x = { y: y, z: z };
 ```
 x={y:y,z:z};
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = { y, z }
+
+```

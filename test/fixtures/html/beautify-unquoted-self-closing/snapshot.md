@@ -69,3 +69,11 @@ warning[0,24]:expected-doctype-but-got-start-tag
 /></svg>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<input data-value=one /><img src=two /><br data-value=three/><input data-value="four" /><input hidden />
+<svg><rect style=color:red /></svg>
+
+```

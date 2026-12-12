@@ -40,3 +40,10 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ```
 <frameset><frame src=a></frameset>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<frameset><frame src=a></frameset></html>
+
+```

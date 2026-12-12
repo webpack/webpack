@@ -101,3 +101,22 @@ function Made(){this.value=1}function pick(label){return console.log("pick",labe
 ```
 function Made(){this.value=1}function pick(label){return console.log("pick",label),Made}function make(skip){return new(pick("make"))}console.log(make(pick).value,pick("again")===Made);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function Made() {
+	this.value = 1;
+}
+function pick(label) {
+	console.log("pick", label);
+	return Made;
+}
+function make(skip) {
+	return new ((function (value) {
+		return value;
+	})((skip, pick("make"))))();
+}
+console.log(make(pick).value, pick("again") === Made);
+
+```

@@ -29,3 +29,9 @@ a {
 ```
 a{perspective-origin:0%0%}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{perspective-origin:left top}
+```

@@ -36,3 +36,9 @@ a {
 ```
 a{height:calc-size(max-content,size + 2rem)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { height: calc-size(max-content, size + 2rem); }
+```

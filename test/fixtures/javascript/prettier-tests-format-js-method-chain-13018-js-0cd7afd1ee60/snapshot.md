@@ -115,3 +115,17 @@ foo(a--).bar().leet();
 ```
 foo(_a).bar().leet();foo(-a).bar().leet();foo(+a).bar().leet();foo(~a).bar().leet();foo(++a).bar().leet();foo(--a).bar().leet();foo(a++).bar().leet();foo(a--).bar().leet();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+foo(_a).bar().leet();
+foo(-a).bar().leet();
+foo(+a).bar().leet();
+foo(~a).bar().leet();
+foo(++a).bar().leet();
+foo(--a).bar().leet();
+foo(a++).bar().leet();
+foo(a--).bar().leet();
+
+```

@@ -21,3 +21,9 @@ error[1,1]:eof-in-qualified-rule
 ```
 Colon[0,1] value=":"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:
+```

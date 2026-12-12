@@ -32,3 +32,9 @@ a {
 ```
 a{color:color(#000 a(50%))}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: color(#000 a(50%)) }
+```

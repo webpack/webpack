@@ -33,3 +33,9 @@ warning[7,8]:invalid-first-character-of-tag-name warning[4,5]:expected-doctype-b
 ```
 <?a>x
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?a>x</1
+```

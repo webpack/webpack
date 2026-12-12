@@ -24,3 +24,9 @@ a {
   &#id {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { &#id {} }
+```

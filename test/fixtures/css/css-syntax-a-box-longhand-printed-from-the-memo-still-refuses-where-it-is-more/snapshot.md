@@ -46,3 +46,9 @@ a {
 ```
 a{margin-top:1px 2px}b{margin-top:1px 2px;margin-right:2px;margin-bottom:3px;margin-left:4px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{margin-top:1px 2px}b{margin-top:1px 2px;margin-right:2px;margin-bottom:3px;margin-left:4px}
+```

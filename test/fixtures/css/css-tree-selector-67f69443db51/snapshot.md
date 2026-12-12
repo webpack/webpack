@@ -29,3 +29,9 @@ Stylesheet[0,22]
 ```
 ::slotted(){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+::slotted(){color:red}
+```

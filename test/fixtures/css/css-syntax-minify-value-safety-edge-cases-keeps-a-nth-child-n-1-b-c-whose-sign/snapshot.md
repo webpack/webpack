@@ -33,3 +33,9 @@ a:nth-child(- n+1) {
 ```
 a:nth-child(- n+1){b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:nth-child(- n+1){b:c}
+```

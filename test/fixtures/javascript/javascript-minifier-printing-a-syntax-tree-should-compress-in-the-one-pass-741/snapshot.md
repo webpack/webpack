@@ -117,3 +117,12 @@ console.log("function","object",typeof{}.valueOf(),"function"),console.log(typeo
 ```
 console.log(typeof function(){}.valueOf(),typeof[].valueOf(),typeof{}.valueOf(),typeof(()=>1).valueOf()),console.log(typeof[f()].valueOf(),typeof a.valueOf(),typeof[].valueOf(f()),"string"),console.log(typeof[].toString(),typeof function(){}.toString());
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(typeof function () {}.valueOf(), typeof [].valueOf(), typeof {}.valueOf(), typeof (() => 1).valueOf());
+console.log(typeof [f()].valueOf(), typeof a.valueOf(), typeof [].valueOf(f()), typeof "a".valueOf());
+console.log(typeof [].toString(), typeof function () {}.toString());
+
+```

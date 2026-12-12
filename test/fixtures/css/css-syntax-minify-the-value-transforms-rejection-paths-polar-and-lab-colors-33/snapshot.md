@@ -30,3 +30,9 @@ a {
 ```
 a{x:var(--a,#fff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:var(--a,#ffffff)}
+```

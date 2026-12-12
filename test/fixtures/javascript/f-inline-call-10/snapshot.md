@@ -59,3 +59,14 @@ x();
 ```
 y=-1,z=-1,w=~void f(),x();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+~function () {}();
+y = ~void 0;
+z = ~(() => {})();
+w = ~void f();
+x();
+
+```

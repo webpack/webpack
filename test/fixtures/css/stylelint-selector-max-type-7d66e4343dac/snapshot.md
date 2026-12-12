@@ -27,3 +27,9 @@ Stylesheet[0,21]
   div:is(&) {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo { div:is(&) {} }
+```

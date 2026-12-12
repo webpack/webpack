@@ -42,3 +42,9 @@ function f(x,g){return[{x:x}.x]}
 ```
 function f(x,g){return[x]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(x,g){return[({x}).x]}
+```

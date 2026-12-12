@@ -50,3 +50,9 @@ function f(){(function(o,p){g(o,p)})([1],h)}
 ```
 function f(){!function(o){g([1],o)}(h)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(){(function(o,p){g(o,p)})([1],h)}
+```

@@ -31,3 +31,9 @@ svg:not(:root) {
 ```
 svg:not(:root){color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+svg:not(:root){color:red}
+```

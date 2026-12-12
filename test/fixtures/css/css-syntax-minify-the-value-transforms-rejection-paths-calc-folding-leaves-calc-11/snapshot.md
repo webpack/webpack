@@ -33,3 +33,9 @@ a {
 ```
 a{x:calc(var(--x) + 1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(var(--x) + 1px)}
+```

@@ -32,3 +32,9 @@ warning[0,32]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing
 ```
 <video crossorigin=ZzCustomZz></video>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<video crossorigin="ZzCustomZz">
+```

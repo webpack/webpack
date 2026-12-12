@@ -50,3 +50,9 @@ Stylesheet[0,37]
 ```
 .a{color:red;grid-area:a\;b;top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{grid-area:a\;b;color:red}.a{top:0}
+```

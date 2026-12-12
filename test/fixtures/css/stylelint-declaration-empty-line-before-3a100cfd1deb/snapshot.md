@@ -35,3 +35,9 @@ a {
 ```
 a{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"a {\r\n @media all {} \r\n color: red;}"
+```

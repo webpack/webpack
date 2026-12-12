@@ -34,3 +34,9 @@ a {
 ```
 a{animation:3s linear 1s animation-name}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { animation: 3s linear 1s animation-name; }
+```

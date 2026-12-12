@@ -32,3 +32,9 @@ a {
 ```
 a{flex-line-count:2}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex-line-count:calc(1 + 1)}
+```

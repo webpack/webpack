@@ -55,3 +55,9 @@ Stylesheet[0,72]
 ```
 .a:-webkit-autofill,.b:-webkit-autofill{x:1}.a:autofill,.b:autofill{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.b:-webkit-autofill,.a:-webkit-autofill{x:1}.a:autofill,.b:autofill{x:1}
+```

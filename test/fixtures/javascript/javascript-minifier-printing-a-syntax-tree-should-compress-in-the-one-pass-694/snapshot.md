@@ -49,3 +49,9 @@ Object.prototype[Symbol.isConcatSpreadable]=!1;x=[1].concat([2]);
 ```
 Object.prototype[Symbol.isConcatSpreadable]=!1,x=[1].concat([2]);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.prototype[Symbol.isConcatSpreadable]=!1;x=[1].concat([2])
+```

@@ -32,3 +32,9 @@ a {
 ```
 a{transform:var(--a)translate(0,10px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{transform:var(--a)translate(0,10px)}
+```

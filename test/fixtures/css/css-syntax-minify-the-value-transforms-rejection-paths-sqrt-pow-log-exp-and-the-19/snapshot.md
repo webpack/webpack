@@ -31,3 +31,9 @@ a {
 ```
 a{x:141.42135624px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:calc(sqrt(2)*100px)}
+```

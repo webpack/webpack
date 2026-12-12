@@ -60,3 +60,9 @@ Stylesheet[0,78]
 ```
 @layer a{.a,.b{color:red}}@supports(color:red){.q{top:0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@layer a{.b{color:red}}@supports (color:red){.q{top:0}}@layer a{.a{color:red}}
+```

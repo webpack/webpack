@@ -61,3 +61,41 @@ Stylesheet[18,255]
 ```
 .class{padding:10px}.foo{color:red}@media only screen{.foo{display:none}.bar{color:#ff0}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+/**
+ * comment
+ */
+
+.class
+{
+  padding:10px; }
+/*comment*/
+
+
+.foo{color:red
+}
+
+
+/*
+  at rule
+ */
+
+
+@media only screen {
+  /* inner at rule comment */
+  .foo { display: none; }
+
+  /*
+   * another comment
+   */
+   /* in a row */
+
+.bar {
+  color:yellow;
+}
+}
+
+```

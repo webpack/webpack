@@ -31,3 +31,9 @@ a[href="1x"] {
 ```
 a[href="1x"]{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a[href="1x"]{b:c}
+```

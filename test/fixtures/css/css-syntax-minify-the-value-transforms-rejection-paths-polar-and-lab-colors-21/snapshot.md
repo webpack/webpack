@@ -32,3 +32,9 @@ a {
 ```
 a{x:hsl(0,1,.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{x:hsl(0,1,.5)}
+```

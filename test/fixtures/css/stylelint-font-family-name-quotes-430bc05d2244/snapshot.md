@@ -42,3 +42,9 @@ a {
 ```
 a{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: -apple-system, 'BlinkMacSystemFont', Segoe UI, Roboto, sans-serif; }
+```

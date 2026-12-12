@@ -47,3 +47,9 @@ a{text-decoration:overline;& b{top:0}text-decoration:underline dotted}
 ```
 a{& b{top:0}text-decoration:underline;text-decoration-style:dotted}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{text-decoration:overline;& b{top:0}text-decoration:underline dotted}
+```

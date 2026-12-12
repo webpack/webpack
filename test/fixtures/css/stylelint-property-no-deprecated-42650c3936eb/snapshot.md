@@ -38,3 +38,9 @@ a {
 ```
 a{clip:rect(0,0,0,0)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { /* comment */ clip: rect(0, 0, 0, 0); }
+```

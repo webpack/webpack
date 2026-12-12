@@ -29,3 +29,9 @@ a {
 ```
 a{opacity:var(--alpha)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { opacity: var(--alpha) }
+```

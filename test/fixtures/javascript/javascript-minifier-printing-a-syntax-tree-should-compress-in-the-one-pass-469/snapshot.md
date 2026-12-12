@@ -43,3 +43,9 @@ x=n?true:true;y=a()?false:false;
 ```
 x=(n,!0),y=(a(),!1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x=n?true:true;y=a()?false:false
+```

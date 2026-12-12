@@ -37,3 +37,12 @@ export default m384 + 7;
 ```
 const n384=384;const m384=n384*11;export default m384+7;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const n384 = 384;
+const m384 = n384 * 11;
+export default m384 + 7;
+
+```

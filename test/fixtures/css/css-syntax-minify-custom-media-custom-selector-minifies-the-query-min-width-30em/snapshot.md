@@ -54,3 +54,9 @@ Stylesheet[0,82]
 ```
 @media (30em<=width<=60em){a{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@custom-media --m (min-width:30em) and (max-width:60em);@media (--m){a{color:red}}
+```

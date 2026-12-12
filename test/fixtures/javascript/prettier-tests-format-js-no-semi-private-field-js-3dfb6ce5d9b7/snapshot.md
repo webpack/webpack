@@ -55,3 +55,20 @@ class PrivateKeywordFields {
 ```
 class C{#field="value";["method"](){}}class PrivateKeywordFields{a={};#in={};b={};#instanceof={}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C {
+  #field = 'value';
+  ["method"]() {}
+}
+
+class PrivateKeywordFields {
+  a = {};
+  #in = {};
+  b = {};
+  #instanceof = {};
+}
+
+```

@@ -70,3 +70,9 @@ var a=Boolean({}),b=Boolean([]),c=Boolean(function(){}),d=Boolean(typeof x),e=Bo
 ```
 var a=!0,b=!0,c=!0,d=!0,e=!!{a:f()};g(!0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var a=Boolean({}),b=Boolean([]),c=Boolean(function(){}),d=Boolean(typeof x),e=Boolean({a:f()});g(Boolean(/a/))
+```

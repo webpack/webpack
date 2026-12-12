@@ -25,3 +25,9 @@ a {
   :not(&) {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { :not(&) {} }
+```

@@ -31,3 +31,9 @@ import({ x: x, y: y }, attributes);
 ```
 import({x:x,y:y},attributes);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+import({ x, y }, attributes)
+```

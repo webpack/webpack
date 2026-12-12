@@ -30,3 +30,10 @@ async < T > (x = await 1);
 ```
 async<T>(x=await 1);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+async<T>(x = await 1);
+
+```

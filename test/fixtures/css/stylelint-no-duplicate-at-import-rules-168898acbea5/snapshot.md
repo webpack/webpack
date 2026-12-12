@@ -27,3 +27,9 @@ Stylesheet[0,33]
 ```
 @import "a.css";@import "b.css";
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@IMPORT "a.css"; @ImPoRt "b.css";
+```

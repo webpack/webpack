@@ -26,3 +26,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[8,20]:end-tag-with-attri
 ```
 <title>a</title>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<title>a</title foo>
+```

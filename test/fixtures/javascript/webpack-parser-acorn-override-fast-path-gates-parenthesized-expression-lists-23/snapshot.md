@@ -33,3 +33,9 @@ fourth, fifth;
 ```
 first;second=>third;fourth,fifth;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(first); (second) => (third); (fourth, fifth);
+```

@@ -45,3 +45,9 @@ function f(a){return[a?x:!0,a?x:!1]}
 ```
 function f(a){return[!a||x,a?x:!1]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){return[a?x:!0,a?x:!1]}
+```

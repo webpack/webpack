@@ -35,3 +35,11 @@ p[href^="https://"]:before {
 ```
 p[href^="https://"]:before{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+p[href^="https://"]:before {
+	top: 0;
+}
+```

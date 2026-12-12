@@ -58,3 +58,15 @@ Document[0,319]
   <metadata>This is a metadata element with only text node children</metadata>
 </svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg">
+  <title>This is a title element with only text node children</title>
+  <desc>This is a desc element with only text node children</desc>
+  <metadata>This is a metadata element with only text node children</metadata>
+</svg>
+
+```

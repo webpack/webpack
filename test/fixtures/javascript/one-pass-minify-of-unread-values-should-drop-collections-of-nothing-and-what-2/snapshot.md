@@ -35,3 +35,9 @@ new Set([foo(),bar()]);
 ```
 foo(),bar();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+new Set([foo(),bar()])
+```

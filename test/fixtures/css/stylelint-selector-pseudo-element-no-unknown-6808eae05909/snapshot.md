@@ -21,3 +21,9 @@ Stylesheet[0,20]
 ```
 a::grammar-error {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a::grammar-error { }
+```

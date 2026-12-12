@@ -71,3 +71,22 @@ group(
 ```
 group(concat(["(",indent(options.tabWidth,concat([line,join(concat([",",line]),printed)])),options.trailingComma?",":"",line,")"]),{shouldBreak:true});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+group(
+  concat([
+    "(",
+    indent(
+      options.tabWidth,
+      concat([line, join(concat([",", line]), printed)])
+    ),
+    options.trailingComma ? "," : "",
+    line,
+    ")"
+  ]),
+  {shouldBreak: true}
+)
+
+```

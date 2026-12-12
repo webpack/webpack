@@ -33,3 +33,9 @@ Stylesheet[0,50]
 ```
 @property --foo{}a{position:running(--foo)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@property --foo {} a { position: running(--foo); }
+```

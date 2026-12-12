@@ -37,3 +37,13 @@ warning[20,38]:expected-doctype-but-got-start-tag
 <div>  666             </div>
 
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!-- @prettier -->
+
+<div
+            >  666             </div>
+
+```

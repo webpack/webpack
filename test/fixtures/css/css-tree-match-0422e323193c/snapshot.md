@@ -34,3 +34,9 @@ a {
 ```
 a{p:2px}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:round(nearest, 1px, 2px)}
+```

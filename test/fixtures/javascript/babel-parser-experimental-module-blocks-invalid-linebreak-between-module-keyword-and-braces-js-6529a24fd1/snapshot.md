@@ -27,3 +27,11 @@ const m = module;
 ```
 const m=module;{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const m = module
+{}
+
+```

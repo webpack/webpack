@@ -34,3 +34,9 @@ switch (answer) {
 ```
 switch(answer){case 42:let t=42;break}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+switch (answer) { case 42: let t = 42; break; }
+```

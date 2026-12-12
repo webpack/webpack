@@ -44,3 +44,9 @@ class C {
 ```
 class C{static{if(this.x){var a;a=1}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { static { if (this.x) { var a; a = 1; } } }
+```

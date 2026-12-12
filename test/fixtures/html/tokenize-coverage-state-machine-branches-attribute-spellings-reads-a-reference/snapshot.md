@@ -33,3 +33,9 @@ warning[0,29]:expected-doctype-but-got-start-tag warning[29,29]:expected-closing
 ```
 <div a=x&y b=x&y></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div a="x&amp;y" b='x&amp;y'>
+```

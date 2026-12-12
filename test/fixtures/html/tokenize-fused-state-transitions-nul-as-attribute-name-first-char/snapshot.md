@@ -32,3 +32,9 @@ warning[3,4]:unexpected-null-character warning[0,6]:expected-doctype-but-got-sta
 ```
 <a �x></a>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"<a \u0000x>"
+```

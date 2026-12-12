@@ -29,3 +29,9 @@ class Foo {
 ```
 class Foo{foo="bar"}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo { foo = "bar"; }
+```

@@ -45,3 +45,9 @@ function f(o,p){var x=p;new o.F(x)}
 ```
 function f(n,o){new n.F(o)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(o,p){var x=p;new o.F(x)}
+```

@@ -37,3 +37,9 @@ a {
 ```
 a{color:oklch(from red 1 1 1deg)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { color: oklch(from red 1 1 1deg) }
+```

@@ -62,3 +62,11 @@ Stylesheet[0,115]
 ```
 .a,.b{color:red;margin:0 auto}@media print{.c{color:red;margin:0 auto}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{margin:0px auto;color:#ff0000}
+.b{margin:0px auto;color:#ff0000}
+@media print{.c{margin:0px auto;color:#ff0000}}
+```

@@ -31,3 +31,9 @@ Stylesheet[0,15]
 ```
 div.a{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:is(div).a{x:1}
+```

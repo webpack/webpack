@@ -54,3 +54,9 @@ Stylesheet[0,97]
 ```
 @container card (width>=400px){.a{color:red;margin-left:0;margin-inline-start:8px;display:block}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{color:red;margin-left:0;margin-inline-start:8px;display:block}}
+```

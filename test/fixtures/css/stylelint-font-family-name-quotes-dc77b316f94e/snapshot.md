@@ -28,3 +28,9 @@ a {
 ```
 a{font-family:Something6}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { font-family: Something6; }
+```

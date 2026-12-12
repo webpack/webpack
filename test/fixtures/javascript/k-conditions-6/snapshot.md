@@ -83,3 +83,24 @@ function f(y){if(y)return;var y}function g(x,y){while(x){if(y)continue;var y=x()
 ```
 function f(y){}function g(x,y){for(;x;)if(!y)y=x()}function h(y){y||use(y())}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(y) {
+	if (y) return;
+	var y;
+}
+function g(x, y) {
+	while (x) {
+		if (y) continue;
+		var y = x();
+	}
+}
+function h(y) {
+	if (y) return;
+	let z = y();
+	use(z);
+}
+
+```

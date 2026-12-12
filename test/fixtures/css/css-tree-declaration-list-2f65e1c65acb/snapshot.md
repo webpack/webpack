@@ -45,3 +45,9 @@ a {
 ```
 a{.bar &{color:green}div:hover{color:red}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{.bar & { color: green; }; div:hover { color: red; }}
+```

@@ -51,3 +51,9 @@ Stylesheet[0,85]
 ```
 :root{--theme:dark}a{color:if(style(--theme: light): black;else: white;)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+:root { --theme: dark; } a { color: if(style(--theme: light): black; else: white;); }
+```

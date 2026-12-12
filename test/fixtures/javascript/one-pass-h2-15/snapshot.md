@@ -49,3 +49,10 @@ console.log([1,,2][1],[1,2][-2],[1,2][1.5]);
 ```
 console.log(void 0,void 0,void 0);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log([1, , 2][1], [1, 2][-2], [1, 2][1.5]);
+
+```

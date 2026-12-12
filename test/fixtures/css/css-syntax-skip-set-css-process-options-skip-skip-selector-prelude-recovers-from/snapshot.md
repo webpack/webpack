@@ -43,3 +43,9 @@ warning[0,1]:unexpected-right-curly-bracket warning[1,2]:unexpected-right-curly-
 Declaration[5,14] name="color" value=""
 Ident[11,14] name="" value="red"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+}} a{color:red}
+```

@@ -45,3 +45,9 @@ var g=globalThis;g.parseInt=f;x=parseInt("12");
 ```
 var g=globalThis;g.parseInt=f,x=parseInt("12");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+var g=globalThis;g.parseInt=f;x=parseInt("12")
+```

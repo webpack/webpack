@@ -22,3 +22,9 @@ Program[0,23] sourceType="module"
 ```
 class A extends(B?.C){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class A extends B?.C {}
+```

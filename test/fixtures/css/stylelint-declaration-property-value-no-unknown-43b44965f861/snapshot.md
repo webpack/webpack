@@ -35,3 +35,9 @@ a {
 ```
 a{width:round(nearest,10px,1px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { width: round(nearest, 10px, 1px); }
+```

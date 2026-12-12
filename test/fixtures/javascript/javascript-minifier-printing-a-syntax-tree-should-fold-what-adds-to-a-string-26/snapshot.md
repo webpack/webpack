@@ -42,3 +42,9 @@ function f(b,c){return[typeof b+"x"+""]}
 ```
 function f(b,c){return[typeof b+"x"]}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(b,c){return[(typeof b+"x")+""]}
+```

@@ -36,3 +36,9 @@ class Foo {
 ```
 class Foo{async bar(promise){await promise}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class Foo { async bar(promise) { await promise } }
+```

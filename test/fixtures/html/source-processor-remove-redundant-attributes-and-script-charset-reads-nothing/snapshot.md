@@ -18,3 +18,9 @@ Document[0,32]
 ```
 error[32,32]:eof-in-tag warning[32,32]:expected-doctype-but-got-eof
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div title="<meta charset=utf-8>
+```

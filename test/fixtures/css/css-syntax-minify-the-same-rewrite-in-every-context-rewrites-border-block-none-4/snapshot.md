@@ -45,3 +45,9 @@ Stylesheet[0,53]
 ```
 @container card (width>=400px){.a{border-block:none}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@container card (width>=400px){.a{border-block:none}}
+```

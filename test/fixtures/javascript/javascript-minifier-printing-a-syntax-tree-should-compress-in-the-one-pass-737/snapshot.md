@@ -86,3 +86,12 @@ Object.defineProperty(Array.prototype,Symbol.iterator,{value:g});function a(){co
 ```
 Object.defineProperty(Array.prototype,Symbol.iterator,{value:g});function a(){let[{x:e,y:u}]=[{x:0,y:1}];return u}function b(){let[e,u]=[1,2];return u}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+Object.defineProperty(Array.prototype, Symbol.iterator, { value: g });
+function a() { const [{ x: unused, y: used }] = [{ x: 0, y: 1 }]; return used; }
+function b() { const [unused, used] = [1, 2]; return used; }
+
+```

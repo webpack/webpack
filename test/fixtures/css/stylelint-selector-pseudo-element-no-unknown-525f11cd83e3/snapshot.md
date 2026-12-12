@@ -20,3 +20,9 @@ Stylesheet[0,12]
 ```
 a:Before {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:Before { }
+```

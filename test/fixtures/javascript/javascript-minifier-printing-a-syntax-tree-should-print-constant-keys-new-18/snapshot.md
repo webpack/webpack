@@ -53,3 +53,9 @@ for(var i;;)g(i);h();
 ```
 for(var i;;)g(i);h();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+(function(){for(var i;;)g(i)})();h()
+```

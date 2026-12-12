@@ -43,3 +43,9 @@ if({m(){}}?.m())a();else b();
 ```
 ({m(){}}).m()?a():b();
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if({m(){}}?.m())a();else b()
+```

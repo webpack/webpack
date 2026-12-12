@@ -27,3 +27,14 @@ a=1
 
 text
 ```
+
+## prints {"mode":"copy"}: code
+
+```
++++ 	
+a=1
++++ 	
+
+text
+
+```

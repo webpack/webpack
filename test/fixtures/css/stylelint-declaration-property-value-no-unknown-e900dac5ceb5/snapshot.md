@@ -40,3 +40,9 @@ a {
 ```
 a{box-shadow:0 4px 8px rgba(#ff611d,.5)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { box-shadow: 0 4px 8px 0 rgba(#ff611d, 0.5); }
+```

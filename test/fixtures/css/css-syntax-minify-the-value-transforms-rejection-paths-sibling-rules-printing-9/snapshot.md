@@ -56,3 +56,9 @@ Stylesheet[0,35]
 ```
 .a,.b,.c{x:1}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.a{x:1}.b{x:9}.c{x:9}.c{x:1}.b{x:1}
+```

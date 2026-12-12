@@ -40,3 +40,28 @@ Root[0,105]
 
 -       	foo
 ````
+
+## prints {"mode":"copy"}: code
+
+````
+```
+-	item
+1.	item
+		foo
+```
+
+<script>
+-	item
+</script>
+
+<div>
+-	item
+</div>
+
+  ```
+		foo
+  ```
+
+-			foo
+
+````

@@ -27,3 +27,12 @@ Root[0,47]
 
 \*not em\* and _em_
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+![alt](./img.png "Title")
+
+\*not em\* and _em_
+
+```

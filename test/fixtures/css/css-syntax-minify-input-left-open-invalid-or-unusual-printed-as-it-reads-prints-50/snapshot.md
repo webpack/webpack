@@ -47,3 +47,9 @@ a {
 ```
 a{!x/* c */}a{b:c}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{b:c}a{!x/* c */}a{!x/* c */}a{b:c}
+```

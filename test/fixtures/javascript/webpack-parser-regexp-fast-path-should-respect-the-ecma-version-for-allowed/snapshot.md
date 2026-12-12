@@ -37,3 +37,9 @@ throws: Invalid regular expression flag (1:5)
 ```
 Program[0,8](body=[ExpressionStatement[0,8](expression=AssignmentExpression[0,8](operator="=" left=Identifier[0,1](name="x") right=Literal[4,8](raw="/a/s" regex={"pattern":"a","flags":"s"})))] sourceType="script")
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x = /a/s
+```

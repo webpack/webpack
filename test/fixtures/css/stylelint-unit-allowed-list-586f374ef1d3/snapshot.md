@@ -28,3 +28,9 @@ a {
 ```
 a{border-bottom-width:6rem}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { border-bottom-width: 6rem; }
+```

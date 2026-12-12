@@ -28,3 +28,9 @@ a {
 ```
 a{transition-property:margin-left}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transition-property: margin-left; }
+```

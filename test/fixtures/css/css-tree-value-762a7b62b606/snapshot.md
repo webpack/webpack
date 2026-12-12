@@ -33,3 +33,9 @@ a {
 ```
 a{p:url(/*test*/'http://test.com'/*test*/)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:url(/*test*/'http://test.com'/*test*/)}
+```

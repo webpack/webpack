@@ -36,3 +36,9 @@ a {
 ```
 a{top:0}b:nth-child(n2){top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{top:0}b:nth-child(n2){top:0}
+```

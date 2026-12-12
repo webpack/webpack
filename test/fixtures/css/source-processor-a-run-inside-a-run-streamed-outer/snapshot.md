@@ -65,3 +65,12 @@ a {
 ```
 a{color:red}b{top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+length 168021, sha256 12a109439de7f747
+a { color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; 
+…
+ color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; color : red ; } b { top : 0px }
+```

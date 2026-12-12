@@ -41,3 +41,11 @@ new C;
 ```
 class C{m(){return C}}C;new C;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+class C { m() { return C; } }
+C;
+new C();
+```

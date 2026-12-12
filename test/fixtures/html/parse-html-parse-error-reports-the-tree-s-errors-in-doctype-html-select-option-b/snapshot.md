@@ -35,3 +35,9 @@ warning[34,38]:unexpected-start-tag warning[38,38]:expected-closing-tag-but-got-
 ```
 <!doctype html><select><option><b><hr></b></select>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><select><option><b><hr>
+```

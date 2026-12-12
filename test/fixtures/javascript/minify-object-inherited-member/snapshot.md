@@ -35,3 +35,10 @@ Program[0,20] sourceType="module"
 ```
 ({a:f()}).toString;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+({a:f()}).toString;
+
+```

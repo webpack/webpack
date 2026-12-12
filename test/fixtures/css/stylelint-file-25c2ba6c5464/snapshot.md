@@ -38,3 +38,12 @@ a {}a {
 ```
 a{color:#zzzzzz;top:0}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a {}
+a { color: #zzzzzz; }
+a { top: 0px; }
+
+```

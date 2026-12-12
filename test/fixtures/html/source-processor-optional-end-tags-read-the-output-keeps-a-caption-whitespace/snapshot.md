@@ -28,3 +28,9 @@ warning[0,7]:expected-doctype-but-got-start-tag warning[28,28]:expected-closing-
 ```
 <table><caption>x</caption> </table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<table><caption>x</caption> 
+```

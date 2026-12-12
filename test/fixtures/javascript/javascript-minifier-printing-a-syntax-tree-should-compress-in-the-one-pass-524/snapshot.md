@@ -33,3 +33,9 @@ x==null&&y;
 ```
 x==null&&y;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x==null&&y
+```

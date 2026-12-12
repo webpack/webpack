@@ -26,3 +26,10 @@ warning[0,10]:expected-doctype-but-got-start-tag warning[12,12]:expected-named-c
 ```
 <textarea>y</textarea>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<textarea>
+y
+```

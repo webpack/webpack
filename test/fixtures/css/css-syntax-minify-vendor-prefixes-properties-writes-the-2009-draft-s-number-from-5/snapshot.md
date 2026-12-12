@@ -33,3 +33,9 @@ a{flex:none}
 ```
 a{-webkit-box-flex:0;flex:none}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{flex:none}
+```

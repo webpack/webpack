@@ -31,3 +31,9 @@ a b:"wow" {
 ```
 a b:"wow"{color:red}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a b:"wow"{color:red}
+```

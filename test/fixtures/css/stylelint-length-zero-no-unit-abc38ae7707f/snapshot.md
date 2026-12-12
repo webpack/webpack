@@ -38,3 +38,9 @@ a {
 ```
 a{grid-template-columns:0 0fr 1fr}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { grid-template-colUMns: 0px  0fr 1fr };
+```

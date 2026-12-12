@@ -33,3 +33,9 @@ Stylesheet[0,27]
   &:hover > .ef.gh {}
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.ab { &:hover > .ef.gh {} }
+```

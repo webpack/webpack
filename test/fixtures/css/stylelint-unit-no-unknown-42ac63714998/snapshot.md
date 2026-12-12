@@ -31,3 +31,9 @@ a {
 ```
 a{margin:20pix}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { margin: calc(10pix*2); }
+```

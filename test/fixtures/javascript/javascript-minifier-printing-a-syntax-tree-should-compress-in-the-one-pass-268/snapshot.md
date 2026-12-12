@@ -41,3 +41,9 @@ function f(a){if(a)return;for(;;)g()}
 ```
 function f(f){if(!f)for(;;)g()}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){if(a)return;for(;;)g()}
+```

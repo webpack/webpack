@@ -82,3 +82,9 @@ console.log(Object.keys({...{a:1}}).join(),Object.keys({get a(){return 1}}).join
 ```
 console.log(Object.keys({a:1}).join(),"a","a");
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+console.log(Object.keys({...{a:1}}).join(), Object.keys({get a(){return 1}}).join(), Object.keys({a(){}}).join())
+```

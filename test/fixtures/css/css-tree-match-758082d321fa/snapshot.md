@@ -37,3 +37,10 @@ a {
 a{p:foo'asd
 }
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{p:foo 'asd
+}
+```

@@ -36,3 +36,9 @@ a{--x:var(--y,#ffffff)}
 ```
 a{--x:var(--y,#fff)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{--x:var(--y,#ffffff)}
+```

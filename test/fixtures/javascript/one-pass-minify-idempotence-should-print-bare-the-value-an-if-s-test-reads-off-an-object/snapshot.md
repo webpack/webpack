@@ -30,3 +30,9 @@ if ({ a: f() }.a) ;
 ```
 if({a:f()}.a);
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+if({a:f()}.a);
+```

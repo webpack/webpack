@@ -29,3 +29,9 @@ a {
 ```
 a{transform:translate(100px)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a { transform: translateX(100px) }
+```

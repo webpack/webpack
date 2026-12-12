@@ -55,3 +55,14 @@ async () => ({ ...await foo });
 ```
 const foo={...a||b};const foo2={...a||b};const foo3={...a?b:c};async()=>({...await foo});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const foo = { ...(a || b) };
+const foo2 = { ...a || b };
+const foo3 = { ...(a ? b : c) };
+
+async () => ({ ...(await foo) });
+
+```

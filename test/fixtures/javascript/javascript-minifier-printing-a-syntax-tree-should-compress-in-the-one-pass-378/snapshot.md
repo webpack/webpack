@@ -38,3 +38,9 @@ function f(a){return a?a:a}
 ```
 function f(a){return a}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function f(a){return a?a:a}
+```

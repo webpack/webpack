@@ -37,3 +37,14 @@ Document[0,113]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style>.a</style><style>{fill:red}</style><rect class="a"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<style>.a</style>
+	<style>{fill:red}</style>
+	<rect class="a"/>
+</svg>
+
+```

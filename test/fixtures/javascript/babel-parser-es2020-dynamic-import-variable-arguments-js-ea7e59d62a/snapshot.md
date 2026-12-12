@@ -34,3 +34,11 @@ import(testVariable).then(() => {});
 ```
 const testVariable="test.js";import(testVariable).then(()=>{});
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+const testVariable = 'test.js';
+import(testVariable).then(() => {});
+
+```

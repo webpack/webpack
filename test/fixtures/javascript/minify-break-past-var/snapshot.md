@@ -44,3 +44,10 @@ a:{break a;var x=1}x=2;
 ```
 var x;x=2;
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a:{break a;var x=1}x=2
+
+```

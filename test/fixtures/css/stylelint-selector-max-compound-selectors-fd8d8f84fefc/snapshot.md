@@ -30,3 +30,10 @@ Stylesheet[0,32]
 ```
 .thing div, .burgers .bacon a {}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.thing div,
+.burgers .bacon a {}
+```

@@ -53,3 +53,9 @@ Declaration[13,18] name="top"
 Declaration[21,27] name="x"
 Hash[23,27] name="" !replace
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:#f00;top:0}b{x:#f00}
+```

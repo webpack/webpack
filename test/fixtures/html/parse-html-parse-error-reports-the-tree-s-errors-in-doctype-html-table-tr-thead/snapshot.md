@@ -34,3 +34,9 @@ warning[26,34]:unexpected-end-tag warning[34,39]:unexpected-end-tag-in-table-row
 ```
 <!doctype html><table><tr></table>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<!DOCTYPE html><table><tr></thead></td>
+```

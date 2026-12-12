@@ -31,3 +31,14 @@ a, b {
 ```
 a,b{color:pink}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+
+			/* comment */ a,
+			b {
+				color: pink;
+			}
+		
+```

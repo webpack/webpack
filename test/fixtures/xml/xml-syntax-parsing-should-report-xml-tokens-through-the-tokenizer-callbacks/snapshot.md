@@ -26,3 +26,9 @@ Document[0,76]
 ```
 <!DOCTYPE d PUBLIC "p" 's' [<!ENTITY e "]">]><a k="v"/><?p d?>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+x<!DOCTYPE d PUBLIC "p" 's' [<!ENTITY e "]">]><a k="v"/><!--c--><?p d?></a>y
+```

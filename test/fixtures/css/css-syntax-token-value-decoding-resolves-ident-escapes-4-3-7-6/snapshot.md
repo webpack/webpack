@@ -21,3 +21,9 @@ error[9,9]:eof-in-qualified-rule
 ```
 Ident[0,9] value="�a"
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+\110000 a
+```

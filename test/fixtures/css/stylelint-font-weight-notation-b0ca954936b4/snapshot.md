@@ -29,3 +29,9 @@ Stylesheet[0,49]
 ```
 @font-face{font-weight:normal 700}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+@font-face { font-weight: /* 400 */ normal 700; }
+```

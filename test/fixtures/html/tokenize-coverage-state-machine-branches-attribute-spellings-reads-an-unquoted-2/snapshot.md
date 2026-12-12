@@ -26,3 +26,9 @@ warning[0,9]:expected-doctype-but-got-start-tag warning[9,9]:expected-closing-ta
 ```
 <div a=1></div>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<div a=1>
+```

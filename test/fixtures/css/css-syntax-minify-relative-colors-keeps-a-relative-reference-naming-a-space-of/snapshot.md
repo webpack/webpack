@@ -38,3 +38,9 @@ a {
 ```
 a{color:color(from red --my r g b)}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{color:color(from red --my r g b)}
+```

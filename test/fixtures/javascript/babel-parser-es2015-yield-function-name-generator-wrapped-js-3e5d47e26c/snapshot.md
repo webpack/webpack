@@ -32,3 +32,12 @@ function* wrap() {
 ```
 function*wrap(){({*yield(){}})}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+function* wrap() {
+    ({*yield() {}})
+}
+
+```

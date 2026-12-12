@@ -42,3 +42,9 @@ a{height:0;width:0;transition-delay:1s;transition-property:opacity}
 ```
 a{height:0;width:0;transition-delay:1s;transition-property:opacity}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+a{height:0;width:0;transition-delay:1s;transition-property:opacity}
+```

@@ -34,3 +34,9 @@ warning[0,4]:expected-doctype-but-got-start-tag warning[32,32]:expected-closing-
 ```
 <li><svg><html><script></script></html></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<li><svg><html><script></script>
+```

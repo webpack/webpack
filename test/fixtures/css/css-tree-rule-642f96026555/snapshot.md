@@ -54,3 +54,9 @@ Stylesheet[0,104]
 ```
 .foo{color:blue;@supports(prop:value){color:red;@supports(prop2:value2){color:green}}}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+.foo{ color: blue; @supports (prop: value) { color: red; @supports (prop2: value2) { color: green; } } }
+```

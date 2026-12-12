@@ -27,3 +27,11 @@ class B {}
 ```
 abstract;class B{}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+abstract
+class B {}
+
+```

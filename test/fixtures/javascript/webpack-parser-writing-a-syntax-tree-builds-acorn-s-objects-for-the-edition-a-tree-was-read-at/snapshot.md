@@ -40,3 +40,10 @@ function e() {}
 ```
 "use strict";a.b(c);({d:1});function e(){}
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+"use strict"; a.b(c); ({ d: 1 }); function e() {}
+
+```

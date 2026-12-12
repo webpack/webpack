@@ -22,3 +22,10 @@ Document[0,99]
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h5"/><path d="M100 0h5" onclick="f()"/></svg>
 ```
+
+## prints {"mode":"copy"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h5"/><path d="M100 0h5" onclick="f()"/></svg>
+
+```
