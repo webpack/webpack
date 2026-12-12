@@ -6892,6 +6892,16 @@ describe("output.environment.uint8ArrayFromBase64", () => {
 			).toBe(expected);
 		}
 	);
+	it.each([
+		["es2025", false],
+		["es2026", true]
+	])("should infer the capability for %s as %s", (target, expected) => {
+		const config = getDefaultConfig({
+			target,
+			output: { chunkFormat: "array-push" }
+		});
+		expect(config.output.environment.uint8ArrayFromBase64).toBe(expected);
+	});
 	it.each([true, false])(
 		"should preserve an explicit %s through normalization",
 		(value) => {
