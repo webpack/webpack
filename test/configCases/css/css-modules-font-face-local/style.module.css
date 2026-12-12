@@ -1,0 +1,37 @@
+@font-face {
+	font-family: system-ui;
+	src: local(".AppleSystemUIFont"), local("Segoe UI"), local(Roboto);
+}
+
+@font-face {
+	font-family: "My Font";
+	src:
+		local("My Font Regular"),
+		local(MyFont-Regular),
+		url("./font.woff2") format("woff2");
+}
+
+@media screen {
+	@font-face {
+		font-family: "In Media";
+		src: local("In Media Regular");
+	}
+}
+
+.text {
+	font-family: system-ui, "My Font";
+}
+
+.jump {
+	animation-name: local(bounce);
+}
+
+.spin {
+	animation: rotate 1s, global(spin) 3s, local(fly) 6s;
+}
+
+@keyframes bounce {
+	to {
+		transform: scale(2);
+	}
+}
