@@ -63,4 +63,53 @@ function destructured() {
 	return total;
 }
 
-module.exports = { destructured, largeChunks, untyped, withArray };
+/** @typedef {{ size: i32 }} Sized */
+
+/**
+ * @param {i32} item an item
+ * @param {i32} at its index
+ * @param {i32} extra one more than a callback is given
+ * @returns {boolean} whether the three add up
+ */
+function threeParameters(item, at, extra) {
+	return item + at === extra;
+}
+
+/**
+ * @param {Sized} entry an entry, taken by move
+ * @returns {boolean} whether it is empty
+ */
+function takesEntry(entry) {
+	return entry.size === 0;
+}
+
+/**
+ * @param {i32} item an item
+ * @returns {i32} not a boolean
+ */
+function notTested(item) {
+	return item;
+}
+
+/**
+ * @returns {boolean} named callbacks that do not fit
+ */
+function namedCallbacks() {
+	/** @type {i32[]} */
+	const items = [1, 2];
+	/** @type {Sized[]} */
+	const entries = [{ size: 1 }];
+	return (
+		items.some(threeParameters) ||
+		entries.some(takesEntry) ||
+		items.every(notTested)
+	);
+}
+
+module.exports = {
+	destructured,
+	largeChunks,
+	namedCallbacks,
+	untyped,
+	withArray
+};

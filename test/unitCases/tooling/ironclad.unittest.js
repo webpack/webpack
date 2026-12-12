@@ -1704,7 +1704,10 @@ describe("ironclad/compiled programs", () => {
 				"refused-array-callbacks.js:26:16: `filter` over arrays or instances would own each kept one twice",
 				"refused-array-callbacks.js:37:27: a parameter needs a name and a number type",
 				"refused-array-callbacks.js:49:8: a variable needs a number type and an initial value",
-				"refused-array-callbacks.js:60:17: a parameter needs a name and a number type"
+				"refused-array-callbacks.js:60:17: a parameter needs a name and a number type",
+				"refused-array-callbacks.js:103:14: `threeParameters` takes 2 arguments at most here (mismatched-types)",
+				"refused-array-callbacks.js:104:16: `takesEntry` is given items lent: it needs `@borrow` on its parameter (mismatched-types)",
+				"refused-array-callbacks.js:105:15: expected `bool`, found `i32` (mismatched-types)"
 			].join("\n")
 		);
 	});
@@ -2491,7 +2494,8 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("tokens", [
 					["a <b </b c", 0],
 					["<p", 1],
-					["", 1]
+					["", 1],
+					["a !", 0]
 				])
 			])
 		).toEqual([]);
@@ -2513,6 +2517,30 @@ describe("ironclad/compiled programs", () => {
 				"refused-layouts.js:65:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns"
 			].join("\n")
 		);
+	});
+
+	it("matches Node.js on the arrays' and strings' library the HTML parser reaches for", async () => {
+		expect(
+			await differences("library", [
+				...callsOf("arrays", [
+					[3, 4],
+					[0, 1],
+					[5, 13],
+					[2, 7]
+				]),
+				...callsOf("strings", [
+					["a\u{1f600}b", 1],
+					["a\u{1f600}b", 2],
+					["ab", 5],
+					["", 0]
+				]),
+				...callsOf("grow", [[0], [1]])
+			])
+		).toEqual([]);
+		// A longer length leaves holes in JavaScript; compiled, it stops the program.
+		expect(await differences("library", [["grow", [3]]])).toEqual([
+			"grow(3): JavaScript 3, compiled threw 'unreachable'"
+		]);
 	});
 
 	it("matches Node.js on records: object literals written in place or named by a `@typedef`", async () => {
@@ -4074,6 +4102,39 @@ describe("ironclad/strings", () => {
 		expect(heap.liveBlocks()).toBe(live + 1);
 	});
 
+	it("runs on Node.js: fromCharCode, fromCodePoint and codePointAt as String's", () => {
+		const live = heap.liveBlocks();
+		/**
+		 * @param {number} address a new string
+		 * @returns {string} it, read then released
+		 */
+		const taken = (address) => {
+			const text = read(address);
+			strings.stringRelease(address);
+			return text;
+		};
+		const codes = [0x41, 0xe9, 0x2192, 0x1_0041];
+		expect(
+			codes.map((code) => taken(strings.stringFromCharCode(code)))
+		).toEqual(codes.map((code) => String.fromCharCode(code)));
+		const points = [0x41, 0x2192, 0x1f600, 0x10ffff];
+		expect(
+			points.map((point) => taken(strings.stringFromCodePoint(point)))
+		).toEqual(points.map((point) => String.fromCodePoint(point)));
+		expect(() => strings.stringFromCodePoint(0x11_0000)).toThrow("unreachable");
+		const source = "a\u{1f600}\ud800b\udc00";
+		const text = make(source);
+		const positions = [-1, 0, 1, 2, 3, 4, 5, 6];
+		expect(positions.map((at) => strings.stringCodePointAt(text, at))).toEqual(
+			positions.map((at) => {
+				const point = source.codePointAt(at);
+				return point === undefined ? -1 : point;
+			})
+		);
+		strings.stringRelease(text);
+		expect(heap.liveBlocks()).toBe(live);
+	});
+
 	it("runs on Node.js: measures each code point as for…of steps over it", () => {
 		const live = heap.liveBlocks();
 		const text = make("a\u{1f600}\ud800x\udc00\ud800");
@@ -4147,6 +4208,38 @@ describe("ironclad/arrays", () => {
 		arrays.arrayFree(list);
 		arrays.arrayFree(empty);
 		arrays.arrayFree(0);
+		expect(heap.liveBlocks()).toBe(live);
+	});
+
+	it("runs on Node.js: removes items as splice does, start and count clamped", () => {
+		const live = heap.liveBlocks();
+		/** @type {[number, number][]} */
+		const cases = [
+			[1, 2],
+			[-2, 1],
+			[-9, 2],
+			[4, 9],
+			[9, 1],
+			[2, -1]
+		];
+		for (const slot of [4, 8]) {
+			for (const [start, count] of cases) {
+				const list = arrays.arrayNew(slot);
+				const expected = [10, 11, 12, 13, 14, 15];
+				for (const item of expected) {
+					memory.store32(arrays.arrayPush(list), item);
+				}
+				expected.splice(start, count);
+				arrays.arrayRemove(list, start, count);
+				/** @type {number[]} */
+				const actual = [];
+				for (let i = 0; i < arrays.arrayLength(list); i++) {
+					actual.push(memory.load32(arrays.arraySlot(list, i)));
+				}
+				expect(actual).toEqual(expected);
+				arrays.arrayFree(list);
+			}
+		}
 		expect(heap.liveBlocks()).toBe(live);
 	});
 });
@@ -4868,7 +4961,7 @@ describe("ironclad/runtime linking", () => {
 		await expect(
 			compile(readFileSync(LISTS, "utf8"), "lists.js", LISTS)
 		).rejects.toThrow(
-			"arrays.js:118:1: ExpressionStatement is not supported yet"
+			"arrays.js:146:1: ExpressionStatement is not supported yet"
 		);
 	});
 

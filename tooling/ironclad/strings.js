@@ -290,6 +290,47 @@ function stringToLowerCase(text) {
 }
 
 /**
+ * @param {i32} code a UTF-16 unit, wrapped to 16 bits as `String.fromCharCode` does
+ * @returns {i32} a new string of that one unit
+ */
+function stringFromCharCode(code) {
+	const unit = code & 0xffff;
+	const single = stringNew(1, unit > 0xff ? 2 : 1);
+	if (unit > 0xff) {
+		store16(single + CHARACTERS, unit);
+	} else {
+		store8(single + CHARACTERS, unit);
+	}
+	return single;
+}
+
+/**
+ * @param {i32} point a code point; past `0x10ffff` or below zero stops the program, where JavaScript throws a `RangeError`
+ * @returns {i32} a new string of it: one unit, or a surrogate pair
+ */
+function stringFromCodePoint(point) {
+	if (point >>> 0 > 0x10ffff) trap();
+	if (point < 0x10000) return stringFromCharCode(point);
+	const text = stringNew(2, 2);
+	const offset = point - 0x10000;
+	store16(text + CHARACTERS, 0xd800 + (offset >> 10));
+	store16(text + CHARACTERS + 2, 0xdc00 + (offset & 0x3ff));
+	return text;
+}
+
+/**
+ * @param {i32} text a string
+ * @param {i32} index a position
+ * @returns {i32} the code point there, a pair read whole; `-1` out of range, where JavaScript gives `undefined`
+ */
+function stringCodePointAt(text, index) {
+	if (index >>> 0 >= load32(text + LENGTH) >>> 0) return -1;
+	const unit = unitAt(text, index);
+	if (stringPointLength(text, index) === 1) return unit;
+	return ((unit - 0xd800) << 10) + (unitAt(text, index + 1) - 0xdc00) + 0x10000;
+}
+
+/**
  * Uppercases ASCII letters; a unit past ASCII stops the program, where
  * `String.prototype.toUpperCase` would map it by Unicode's tables.
  * @param {i32} text a string
@@ -456,9 +497,12 @@ module.exports = {
 	TO_END,
 	stringCharAt,
 	stringCharCodeAt,
+	stringCodePointAt,
 	stringConcat,
 	stringEndsWith,
 	stringEquals,
+	stringFromCharCode,
+	stringFromCodePoint,
 	stringHash,
 	stringIndexOf,
 	stringLastIndexOf,
