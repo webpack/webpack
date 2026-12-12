@@ -20,6 +20,13 @@ const END = 3;
 /** @typedef {{ type: number, text: string, span: Span, closing: boolean }} MutableToken */
 
 /**
+ * @param {WordToken | MarkToken} token a word or a mark: one of the layout's members
+ * @returns {string} its text
+ * @borrow token
+ */
+const textOf = (token) => token.text;
+
+/**
  * @param {Token} token a token
  * @returns {token is MarkToken} whether it is a mark
  * @borrow token
@@ -90,6 +97,7 @@ function tokens(text, spaced) {
 		reused.span.count = part.length;
 		if (marked) markClosing(/** @type {Token} */ (reused));
 		out += describe(/** @type {Token} */ (reused));
+		out += String(textOf(/** @type {Token} */ (reused)).length);
 		if (spaced === 1) out += " ";
 		if (kept.length === 0) {
 			// A fresh member: the other members' fields are left out.

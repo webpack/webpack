@@ -22,7 +22,14 @@ TypeScript, so `types.d.ts` does not change. A local variable may leave its type
 out: it takes its initializer's, as `let` does in Rust. A union of string
 literals is a `string` until such unions are enums. A union of number literals,
 `0 | 1`, and `typeof LIMIT` are `number`, as TypeScript reads them where a
-`number` goes.
+`number` goes. A `@typedef` naming another type, `@typedef {SyntaxPath} HtmlPath`,
+is that type; `ReturnType<typeof f>` is what `f` returns, `Options["key"]` a
+property's type, and `NonNullable<T>` is `T` without its `undefined`.
+`Array.from({ length: n })` is `n` items of `undefined` for a declared
+`(T | undefined)[]`, and `Array.from({ length: n }, () => value)` is Rust's
+`vec![value; n]`. V8's `Error.stackTraceLimit` reads and writes a number:
+compiled errors capture no stack, as Rust's do not. A class field no code can
+read, as it has no type, drops a write of a name or a literal.
 
 An object type, `{ a: T, b?: U }` written in place or named by a `@typedef`,
 is a record: a class of those fields, one for each shape, as a Rust `struct`;

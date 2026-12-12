@@ -106,8 +106,37 @@ function namedCallbacks() {
 	);
 }
 
+/**
+ * @returns {i32} a sized array keyed other than `length`
+ */
+function keyedSize() {
+	/** @type {i32[]} */
+	const keyed = Array.from({ size: 2 });
+	return keyed.length;
+}
+
+/**
+ * @returns {i32} a sized array whose fill takes a parameter
+ */
+function indexedFill() {
+	/** @type {i32[]} */
+	const indexed = Array.from({ length: 2 }, (unused) => 1);
+	return indexed.length;
+}
+
+/**
+ * @returns {i32} a sized array whose fill has no type
+ */
+function untypedFill() {
+	const unknown = Array.from({ length: 2 }, () => missing);
+	return unknown.length;
+}
+
 module.exports = {
 	destructured,
+	indexedFill,
+	keyedSize,
+	untypedFill,
 	largeChunks,
 	namedCallbacks,
 	untyped,

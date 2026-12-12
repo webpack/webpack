@@ -1707,7 +1707,10 @@ describe("ironclad/compiled programs", () => {
 				"refused-array-callbacks.js:60:17: a parameter needs a name and a number type",
 				"refused-array-callbacks.js:103:14: `threeParameters` takes 2 arguments at most here (mismatched-types)",
 				"refused-array-callbacks.js:104:16: `takesEntry` is given items lent: it needs `@borrow` on its parameter (mismatched-types)",
-				"refused-array-callbacks.js:105:15: expected `bool`, found `i32` (mismatched-types)"
+				"refused-array-callbacks.js:105:15: expected `bool`, found `i32` (mismatched-types)",
+				"refused-array-callbacks.js:114:16: CallExpression is not supported yet",
+				"refused-array-callbacks.js:123:29: an expression needs a number type",
+				"refused-array-callbacks.js:131:8: a variable needs a number type and an initial value"
 			].join("\n")
 		);
 	});
@@ -2513,10 +2516,11 @@ describe("ironclad/compiled programs", () => {
 			compile(fs.readFileSync(filename, "utf8"), "refused-layouts.js", filename)
 		).rejects.toThrow(
 			[
-				"refused-layouts.js:23:2: error[E0594]: cannot assign to `holder.inner`, which is behind a `&` reference",
-				"refused-layouts.js:58:2: error[E0506]: cannot assign to `box.value` because it is borrowed",
-				"refused-layouts.js:70:9: `kindOf` is left out: it needs a type for each parameter and for what it returns",
-				"refused-layouts.js:79:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns"
+				"refused-layouts.js:34:2: error[E0594]: cannot assign to `holder.inner`, which is behind a `&` reference",
+				"refused-layouts.js:69:2: error[E0506]: cannot assign to `box.value` because it is borrowed",
+				"refused-layouts.js:81:9: `kindOf` is left out: it needs a type for each parameter and for what it returns",
+				"refused-layouts.js:90:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns",
+				"refused-layouts.js:107:9: `unknowable` is left out: it needs a type for each parameter and for what it returns"
 			].join("\n")
 		);
 	});
@@ -2543,6 +2547,12 @@ describe("ironclad/compiled programs", () => {
 		expect(await differences("library", [["grow", [3]]])).toEqual([
 			"grow(3): JavaScript 3, compiled threw 'unreachable'"
 		]);
+	});
+
+	it("matches Node.js on the type forms the HTML parser writes, sized arrays and Error.stackTraceLimit", async () => {
+		expect(
+			await differences("type-forms", callsOf("tables", [[0], [1], [3]]))
+		).toEqual([]);
 	});
 
 	it("matches Node.js on records: object literals written in place or named by a `@typedef`", async () => {

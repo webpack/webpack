@@ -469,6 +469,18 @@ const CALLBACK_METHODS = new Map([
 ]);
 
 /**
+ * @param {JavascriptPath} site the path
+ * @param {number} node an expression
+ * @returns {boolean} whether it is V8's `Error.stackTraceLimit`
+ */
+const isStackTraceLimit = (site, node) =>
+	site.type(node) === NodeType.MemberExpression &&
+	!site.flag(Flag.computed, node) &&
+	site.type(site.field(0, Field.object, node)) === NodeType.Identifier &&
+	site.name(site.field(0, Field.object, node)) === "Error" &&
+	site.name(site.field(0, Field.property, node)) === "stackTraceLimit";
+
+/**
  * @param {string} type a type
  * @returns {boolean} whether a value of it is copied, not owned: a number, a boolean or a string, which may be `undefined`
  */
@@ -1429,6 +1441,35 @@ const checkNumbers = (code, filename, facts) => {
 		if (trimmed.startsWith("readonly ")) return typeIn(trimmed.slice(9));
 		// `(T)`: the type in parentheses, as `(string | undefined)[]` writes one.
 		if (wrapped(trimmed)) return typeIn(trimmed.slice(1, -1));
+		// `NonNullable<T>`: `T` without its `undefined` or `null`.
+		const nonNull = /^NonNullable<(.+)>$/.exec(trimmed);
+		if (nonNull !== null) {
+			const type = typeIn(nonNull[1]);
+			return optionalBase(type) || type;
+		}
+		// `Options["key"]`: the type of that property.
+		const indexed = /^([A-Za-z_$][\w$]*)\[\s*(["'])([^"']+)\2\s*\]$/.exec(
+			trimmed
+		);
+		if (indexed !== null) {
+			return typeIn(types.propertyType(indexed[1], indexed[3], filename));
+		}
+		// `ReturnType<typeof f>`: what a function of the file returns.
+		const returned = /^ReturnType<typeof\s+([A-Za-z_$][\w$]*)>$/.exec(trimmed);
+		if (returned !== null) {
+			const called = signatures.get(returned[1]);
+			return called === undefined ? null : called.returns;
+		}
+		// `A | B` of one layout's members: that layout.
+		if (/^[A-Za-z_$][\w$]*(?:\s*\|\s*[A-Za-z_$][\w$]*)+$/.test(trimmed)) {
+			const owners = new Set(
+				trimmed
+					.split("|")
+					.map((member) => types.layoutOwner(member.trim(), filename))
+			);
+			const [owner] = owners;
+			if (owners.size === 1 && owner !== null) return typeIn(owner);
+		}
 		// `{ a: T, b?: U }`: a record, compiled as a class of those fields.
 		if (trimmed.startsWith("{") && trimmed.endsWith("}")) {
 			/** @type {[string, string][]} */
@@ -1506,6 +1547,16 @@ const checkNumbers = (code, filename, facts) => {
 		}
 		const value = valueType(written, filename);
 		if (value !== null || resolving.has(trimmed)) return value;
+		// `@typedef {SyntaxPath} HtmlPath`: the type it names.
+		const alias = types.aliasOf(trimmed, filename);
+		if (alias !== null && types.layoutUnion(trimmed, filename) === null) {
+			resolving.add(trimmed);
+			try {
+				return typeIn(alias.type);
+			} finally {
+				resolving.delete(trimmed);
+			}
+		}
 		// A member of a union of object types compiles as the union's layout.
 		const owner = types.layoutOwner(trimmed, filename);
 		if (owner !== null) return typeIn(owner);
@@ -3210,6 +3261,8 @@ const checkNumbers = (code, filename, facts) => {
 								)
 							: undefined;
 					if (member !== undefined) return of(member);
+					// V8's `Error.stackTraceLimit`, a number a program may set.
+					if (isStackTraceLimit(site, node)) return of("f64");
 					// `Math.PI`, `Number.NaN` and the other constants of `Math` and `Number`.
 					if (
 						site.type(object) === NodeType.Identifier &&
@@ -3500,6 +3553,44 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * `Array.from({ length: n })`, of `undefined`s for a declared `(T | undefined)[]`,
+		 * or `Array.from({ length: n }, () => value)`: Rust's `vec![value; n]`.
+		 * @param {number} node a call
+		 * @param {number} callee its callee
+		 * @returns {Typed | null} what it gives, `null` when it is not one
+		 */
+		const arrayOfLength = (node, callee) => {
+			const object = site.field(0, Field.object, callee);
+			const count = site.fieldCount(Field.arguments, node);
+			const sizes = count > 0 ? site.field(0, Field.arguments, node) : 0;
+			if (
+				site.type(object) !== NodeType.Identifier ||
+				site.name(object) !== "Array" ||
+				site.name(site.field(0, Field.property, callee)) !== "from" ||
+				sizes === 0 ||
+				site.type(sizes) !== NodeType.ObjectExpression ||
+				site.fieldCount(Field.properties, sizes) !== 1
+			) {
+				return null;
+			}
+			const length = site.field(0, Field.properties, sizes);
+			if (site.name(site.field(0, Field.key, length)) !== "length") return null;
+			const value = site.field(0, Field.value, length);
+			store("i32", typeOf(value), value);
+			const fill = count === 2 ? site.field(1, Field.arguments, node) : 0;
+			if (fill === 0) return UNKNOWN;
+			if (
+				site.type(fill) !== NodeType.ArrowFunctionExpression ||
+				site.fieldCount(Field.params, fill) !== 0 ||
+				site.type(site.field(0, Field.body, fill)) === NodeType.BlockStatement
+			) {
+				return UNKNOWN;
+			}
+			const item = typeOf(site.field(0, Field.body, fill)).type;
+			return item === null ? UNKNOWN : of(`Array<${item}>`);
+		};
+
+		/**
 		 * An array's method taking a callback written in place, as `items.map((item) => …)`:
 		 * the callback typed by the array's items, its return inferred for `map`.
 		 * @param {number} node the call
@@ -3515,6 +3606,8 @@ const checkNumbers = (code, filename, facts) => {
 				return null;
 			}
 			const object = site.field(0, Field.object, callee);
+			const sized = arrayOfLength(node, callee);
+			if (sized !== null) return sized;
 			// `Array.from(items, fn)` maps the items, as `items.map(fn)` does.
 			const from =
 				count === 2 &&
@@ -4115,6 +4208,7 @@ module.exports = {
 	exportsOf,
 	functionOf,
 	importOf,
+	isStackTraceLimit,
 	listElement,
 	mapTypes,
 	optionalBase,

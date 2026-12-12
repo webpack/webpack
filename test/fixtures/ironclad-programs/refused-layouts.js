@@ -8,6 +8,17 @@
 /** @typedef {{ later: Promise<number> }} Later */
 /** @typedef {{ kind: string, other: number }} Plain */
 /** @typedef {Plain | Later} Pending */
+/** @typedef {ReturnType<typeof notAFunction>} Unknown */
+/** @typedef {Plain["absent"]} Absent */
+
+/**
+ * @param {Unknown} value a value
+ * @param {Absent} other another
+ * @returns {i32} rejected: neither type names anything
+ */
+function unknowable(value, other) {
+	return value === other ? 1 : 0;
+}
 
 /**
  * @typedef {{ size: i32, inner: { label: string } }} Holder
@@ -89,4 +100,11 @@ function replaced() {
 	return holder.size;
 }
 
-module.exports = { both, plainly, replaced };
+/**
+ * @returns {i32} a call to a function whose types name nothing
+ */
+function unknown() {
+	return unknowable(1, 2);
+}
+
+module.exports = { both, plainly, replaced, unknown };
