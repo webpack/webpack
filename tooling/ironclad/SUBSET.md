@@ -436,6 +436,7 @@ graph, with rustc's codes:
 | `@mut x` on a parameter           | `mut x: T`  | taken by move, writable                        |
 | `@mut this` on a method           | `&mut self` | the method writes `this`; else `&self`         |
 | `/** @mut */ const x = …`         | `let mut x` | what `x` owns can be written                   |
+| `/** @bm */ const x = a.field`    | `&mut`      | the field is lent writable while `x` is used   |
 | `const b = a`, `f(a)`, `return a` | a move      | `a` cannot be used after, on any path          |
 
 | Code  | Found when                                                                                                        |
@@ -449,7 +450,8 @@ graph, with rustc's codes:
 | E0507 | moving out of a borrow                                                                                            |
 
 A value moved on one path only is released at its scope's end by a drop flag,
-as Rust does: the moved-from local is set to `0`. `test/fixtures/ironclad-borrows/`
+as Rust does: the moved-from local is set to `0`. A marker may sit in its own comment beside
+the declaration's JSDoc, `/** @mut */ /** @type {T[]} */ const x = [];`. `test/fixtures/ironclad-borrows/`
 holds twins of ironclad's cases with a `main.rs` rustc rejects with the same 15
 errors, in the same order. A move inside one arm of `?:`, `&&` or `||` counts
 as made on every path, so it can be reported where Rust would not.
