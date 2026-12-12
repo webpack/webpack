@@ -290,30 +290,36 @@ function groupedInField(text) {
 	return seen;
 }
 
+class Book {
+	constructor() {
+		/** @type {((string | undefined)[] | undefined)[]} */
+		this.pages = [];
+	}
+}
+
 /**
  * @param {i32[]} ids ids to store a value for
  * @returns {string} what four ids read back, as the HTML parser pages its XML attribute values
  */
 function paged(ids) {
 	/** @mut */
-	/** @type {((string | undefined)[] | undefined)[]} */
-	const pages = [];
+	const book = new Book();
 	for (const id of ids) {
 		const page = id >> 2;
-		while (pages.length <= page) pages.push(undefined);
+		while (book.pages.length <= page) book.pages.push(undefined);
 		// Rust's `pages[page].get_or_insert_with(|| vec![None; 4])`.
 		/** @bm */
-		let values = pages[page];
+		let values = book.pages[page];
 		if (values === undefined) {
 			// eslint-disable-next-line unicorn/no-new-array
-			values = /** @type {(string | undefined)[]} */ (new Array(4));
-			pages[page] = values;
+			values = /** @type {(string | undefined)[]} */ (new Array(1 << 2));
+			book.pages[page] = values;
 		}
 		values[id & 3] = `v${id}`;
 	}
 	let out = "";
 	for (const id of [0, 1, 5, 9]) {
-		const values = id >> 2 < pages.length ? pages[id >> 2] : undefined;
+		const values = id >> 2 < book.pages.length ? book.pages[id >> 2] : undefined;
 		const known = values === undefined ? undefined : values[id & 3];
 		out += known === undefined ? "-" : known;
 	}
