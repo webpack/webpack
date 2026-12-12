@@ -99,7 +99,7 @@ Every schema is derived from the module declaring its options by `generate-schem
   - `MemoryLimitTestCases.test.js` generates JSON modules in a temporary project and checks build heap growth against 250 MiB.
   - `fixtures/` — language inputs and shared upstream license metadata. API-specific inputs sit beside their suites in `unitCases/`; shared compiler, watch, build-dependency and CLI projects live in `helpers/`. Generated projects and emitted output go under `test/js/`.
   - `RoundTripConfigCases` re-bundles the output of `configCases` that have a `roundTrip.js`.
-  - `external/` — what webpack doesn't maintain: every git submodule (today the five spec corpora below and terser's, swc's and oxc's own tests) — upstream's to change, ours only to pin. `external/wpt/` (web-platform-tests), checked out one commit deep by `spec` and `syntax-equivalence`, holds the HTML tree-construction corpus since html5lib-tests dropped it.
+  - `external/` — what webpack doesn't maintain: every git submodule (today the five spec corpora below and terser's, swc's, oxc's and Prettier's own tests) — upstream's to change, ours only to pin. `external/wpt/` (web-platform-tests), checked out one commit deep by `spec` and `syntax-equivalence`, holds the HTML tree-construction corpus since html5lib-tests dropped it.
   - `fixtures/javascript/_shared/acorn-corpus.json` — acorn's test suite, vendored rather than pinned as a submodule ([details](../TESTING_DOCS.md#external-test-corpora)).
 
 **Git submodules and other external corpora** — what each is, which CI job fetches it and how to update the pins: [TESTING_DOCS.md](../TESTING_DOCS.md#external-test-corpora).

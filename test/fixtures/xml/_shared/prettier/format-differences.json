@@ -1,0 +1,10 @@
+{
+  "prettier-tests-format-html-svg-embeded-svg-svg-b9c4c7457963/width-80-tab-2": {
+    "sha256": "bae0658963056c102744b941848673e3eb7eb8fa6ebff28bb2d99dea061dbff8",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  },
+  "prettier-xml-plugin-test-fixture-xml-7e001120d04a/width-80-tab-2": {
+    "sha256": "267aa816c37b9be7a6d7fca14d00c0b930e5af64f5ae476378391ce7df77bbad",
+    "why": "Existing printed bytes differ; review the paired output snapshot."
+  }
+}

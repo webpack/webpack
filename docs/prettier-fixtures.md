@@ -48,6 +48,31 @@ Imports update source files and generated metadata without deleting snapshots or
 When updating an upstream revision, review removed paths in the manifest and remove their old fixture directories explicitly.
 Run the language invariant tests with `-t 'prettier-'` to generate and verify only this corpus's snapshots.
 
+## Printer comparison
+
+Initialize `git submodule update --init --depth 1 test/external/prettier`, then run `yarn test:prettier`.
+The `spec` CI job fetches this submodule and runs the comparison.
+The checkout revision and installed Prettier version must match the imported manifests.
+XML uses the exact `@prettier/plugin-xml` version recorded by its separate manifest.
+Upstream test configuration and fixture code are never executed.
+
+Both printers receive the same input independently, with `printWidth: 80` and `tabWidth: 2`.
+JavaScript uses Prettier's Babel parser, CSS its CSS parser, HTML its HTML parser, Markdown its Markdown parser, and XML its XML plugin.
+Webpack reads CommonJS/module extensions explicitly and Markdown with GFM and frontmatter, as the imported fixtures do.
+The comparison preserves every output byte, including final line breaks; it never formats webpack's output through Prettier.
+Both refusing an input counts as verdict agreement. One-sided refusals remain explicit differences.
+Internal formatter failures always fail the test, including during baseline updates.
+
+Each language's `_shared/prettier/format-differences.json` records existing gaps with an explanation and a digest of the input, settings and both complete outcomes.
+Paired output snapshots live with the comparison suite, separately from the native fixture snapshots.
+New differences, changed outcomes, resolved differences with stale records, and records for removed cases fail CI.
+These records describe the existing baseline; they do not establish formatting parity or semantic correctness.
+The syntax invariants continue to check meaning independently.
+
+After reviewing a deliberate change, record the complete baseline with `WEBPACK_UPDATE_PRETTIER_BASELINE=1 yarn test:prettier --runInBand -u`.
+This command refuses name filters and multiple parts, so a partial run cannot replace the baseline.
+Review both the output snapshots and difference records before committing them.
+
 ## Initial verification
 
 | Language   | Inputs | Document trees | Refusals |
