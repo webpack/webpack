@@ -19,13 +19,14 @@ const LocConverter = require("../../lib/util/LocConverter");
 const { HEAP_START } = require("./heap");
 const { BITS, LOW, STRING, VALUE } = require("./maps");
 const { MAXIMUM_PAGES } = require("./memory");
-const { constantRegExps, regexpProgram } = require("./regexp-program");
+const { foldConstants, regexpProgram } = require("./regexp-program");
 const { CHARACTERS, LITERAL, TO_END } = require("./strings");
 const {
 	ARRAY_ELEMENTS,
 	CALLBACK_METHODS,
 	CELL_FIELDS,
 	CLOSURE,
+	DOUBLES,
 	ERRORS_FILE,
 	GLOBAL_CONSTANTS,
 	LAYOUTS,
@@ -34,6 +35,7 @@ const {
 	checkSubset,
 	emptyFacts,
 	exportsOf,
+	foldedTableType,
 	functionOf,
 	importOf,
 	isStackTraceLimit,
@@ -969,13 +971,20 @@ const checkFile = (code, filename, runtime) => {
 
 /**
  * @param {string} source a file's source
+ * @returns {boolean} whether it may hold a constant folded when compiling: most files hold none
+ */
+const mayFold = (source) =>
+	source.includes("new RegExp") ||
+	source.includes("new Map(") ||
+	source.includes("new Set(");
+
+/**
+ * @param {string} source a file's source
  * @param {string} at its absolute path
- * @returns {Set<string>} each module-level constant, function and import only a `new RegExp` folded when compiling reads
+ * @returns {Set<string>} each module-level constant, function and import only a constant folded when compiling reads
  */
 const compileTimeOnlyOf = (source, at) =>
-	source.includes("new RegExp")
-		? constantRegExps(source, at).compileTimeOnly
-		: new Set();
+	mayFold(source) ? foldConstants(source, at).compileTimeOnly : new Set();
 
 /**
  * @param {JavascriptPath} site the path
@@ -1264,9 +1273,19 @@ const compile = async (
 		 */
 		const placeFileLiterals = (source, at) => {
 			const compileTimeOnly = compileTimeOnlyOf(source, at);
-			if (source.includes("new RegExp")) {
-				for (const made of constantRegExps(source, at).regexps.values()) {
+			if (mayFold(source)) {
+				const folded = foldConstants(source, at);
+				for (const made of folded.regexps.values()) {
 					if (made instanceof RegExp) placeRegExp(made);
+				}
+				// A folded table's strings are literals of the program.
+				for (const table of folded.tables.values()) {
+					if (typeof table === "string") continue;
+					for (const entry of table.entries) {
+						for (const part of entry) {
+							if (typeof part === "string") literalAddress(part);
+						}
+					}
 				}
 			}
 			new JavascriptSourceProcessor()
@@ -2217,7 +2236,7 @@ const compile = async (
 						site.name(callee) === "RegExp"
 					) {
 						const made = /** @type {RegExp | string} */ (
-							constantRegExps(code, filename).regexps.get(site.name(id))
+							foldConstants(code, filename).regexps.get(site.name(id))
 						);
 						if (typeof made === "string") {
 							throw new Refusal(
@@ -2227,6 +2246,25 @@ const compile = async (
 						}
 						addRegExp(site.name(id), made, site.start(init));
 						continue;
+					}
+					// A table built from others is folded when compiling, or refused here.
+					const table =
+						site.type(id) === NodeType.Identifier && mayFold(code)
+							? foldConstants(code, filename).tables.get(site.name(id))
+							: undefined;
+					if (table !== undefined) {
+						const why =
+							typeof table === "string"
+								? table
+								: foldedTableType(table) === null
+									? "its keys, or its values, are not all strings, all numbers or all booleans, or it is empty"
+									: null;
+						if (why !== null) {
+							throw new Refusal(
+								`\`${site.name(id)}\` is a table folded when the program compiles: ${why}`,
+								site.start(init)
+							);
+						}
 					}
 					const type =
 						site.type(id) === NodeType.Identifier
@@ -8481,15 +8519,66 @@ const compile = async (
 				};
 
 				/**
+				 * A table folded when the program compiles, built from its entries.
+				 * @param {import("./regexp-program").FoldedTable} table its entries
+				 * @param {string} type its type
+				 * @returns {ExpressionRef} the new table
+				 */
+				const foldedTableValue = (table, type) => {
+					usesTables = true;
+					const keyType = /** @type {string} */ (keyOf(type));
+					const valueType = tableValueOf(type);
+					const local = addLocal(binaryen.i32);
+					const get = () => module.local.get(local, binaryen.i32);
+					/**
+					 * @param {string | number | boolean | undefined} value a key or value
+					 * @param {string} as its type
+					 * @returns {ExpressionRef} it, a string its literal
+					 */
+					const valueOf = (value, as) =>
+						typeof value === "string"
+							? module.i32.const(literalAddress(value))
+							: constant(as, Number(value));
+					/** @type {ExpressionRef[]} */
+					const code = [
+						module.local.set(
+							local,
+							module.call(
+								`${MAPS_PREFIX}mapNew`,
+								[
+									module.i32.const(valueType === null ? 0 : slotOf(valueType)),
+									module.i32.const(keyType === "string" ? STRING : BITS)
+								],
+								binaryen.i32
+							)
+						)
+					];
+					for (const [key, value] of table.entries) {
+						code.push(
+							insertEntry(
+								get,
+								type,
+								valueOf(key, keyType),
+								0,
+								valueType === null ? undefined : valueOf(value, valueType)
+							)
+						);
+					}
+					code.push(get());
+					return module.block(null, code, binaryen.i32);
+				};
+
+				/**
 				 * Puts a key, and for a map its value, into a table: a new key is added;
 				 * for one it has, the new key is released and the value replaced.
 				 * @param {() => ExpressionRef} table the table
 				 * @param {string} type its type
 				 * @param {ExpressionRef} owned the key, owned
 				 * @param {number} valueNode the value, `0` for a set
+				 * @param {ExpressionRef=} given the value already lowered, in place of `valueNode`
 				 * @returns {ExpressionRef} the insertion
 				 */
-				const insertEntry = (table, type, owned, valueNode) => {
+				const insertEntry = (table, type, owned, valueNode, given) => {
 					const keyType = /** @type {string} */ (keyOf(type));
 					const valueType = tableValueOf(type);
 					const key = keyWords(owned, keyType);
@@ -8500,7 +8589,12 @@ const compile = async (
 					if (valueType !== null) {
 						const wasm = wasmType(valueType, binaryen);
 						const local = addLocal(wasm);
-						code.push(module.local.set(local, ownedItem(valueNode, valueType)));
+						code.push(
+							module.local.set(
+								local,
+								given === undefined ? ownedItem(valueNode, valueType) : given
+							)
+						);
 						value = () => module.local.get(local, wasm);
 					}
 					const entry = addLocal(binaryen.i32);
@@ -8639,6 +8733,46 @@ const compile = async (
 						return {
 							expression: module.block(null, code, binaryen.i32),
 							type: `${valueType} | undefined`
+						};
+					}
+					if (
+						property === "get" &&
+						valueType !== null &&
+						optionalBase(valueType) === null &&
+						(valueType === "string" ||
+							valueType === "bool" ||
+							DOUBLES.has(valueType))
+					) {
+						// A missing key gives `undefined`, as Rust's `get` gives `None`.
+						const optional = `${valueType} | undefined`;
+						const entry = addLocal(binaryen.i32);
+						code.push(
+							module.local.set(
+								entry,
+								module.call(`${MAPS_PREFIX}mapFind`, words(), binaryen.i32)
+							)
+						);
+						const present = loadAt(
+							valueType,
+							module.i32.add(
+								module.local.get(entry, binaryen.i32),
+								module.i32.const(VALUE)
+							)
+						);
+						code.push(
+							module.if(
+								module.i32.eqz(module.local.get(entry, binaryen.i32)),
+								absentValue(optional),
+								convert(present, valueType, optional, node)
+							)
+						);
+						return {
+							expression: module.block(
+								null,
+								code,
+								wasmType(optional, binaryen)
+							),
+							type: optional
 						};
 					}
 					if (property === "get" && valueType !== null) {
@@ -12458,7 +12592,30 @@ const compile = async (
 							statics.has(site.name(id))
 								? site.name(id)
 								: null;
+						const folded =
+							table === null || !mayFold(code)
+								? undefined
+								: foldConstants(code, filename).tables.get(table);
 						try {
+							if (folded !== undefined && typeof folded !== "string") {
+								const name = /** @type {string} */ (table);
+								const type = /** @type {string} */ (globals.get(name));
+								const index = addLocal(binaryen.i32);
+								current.code.push(
+									module.local.set(index, foldedTableValue(folded, type))
+								);
+								declare(scopes[0], name, {
+									index,
+									type,
+									global: null,
+									owned: true,
+									mode: "own",
+									mutable: true,
+									name,
+									start: site.start(statement)
+								});
+								continue;
+							}
 							lowerStatement(statement);
 						} catch (err) {
 							if (!(err instanceof Refusal) || table === null) throw err;
@@ -12740,8 +12897,11 @@ const compile = async (
 								({ parameters, returns }) =>
 									isText(returns) || parameters.some(isText)
 							);
+						const compileTimeOnly = compileTimeOnlyOf(code, filename);
 						for (const statement of statementsOf(site)) {
 							const type = site.type(statement);
+							// What only folding reads is never compiled, as `placeFileLiterals` skips it.
+							if (isCompileTimeOnly(site, statement, compileTimeOnly)) continue;
 							if (type !== NodeType.VariableDeclaration) {
 								placeLiterals(site, statement);
 							} else {
@@ -12803,7 +12963,6 @@ const compile = async (
 								addFieldSwaps(site, statement);
 							}
 						}
-						const compileTimeOnly = compileTimeOnlyOf(code, filename);
 						for (const statement of statementsOf(site)) {
 							// What only a folded `new RegExp` read is not part of the program.
 							if (isCompileTimeOnly(site, statement, compileTimeOnly)) continue;

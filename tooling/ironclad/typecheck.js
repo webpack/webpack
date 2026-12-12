@@ -1103,6 +1103,35 @@ const returnsThis = (site, node) => {
 };
 
 /**
+ * @param {(string | number | boolean | undefined)[]} values a table's keys or values
+ * @returns {string | null} their one type: `string`, `bool`, `i32` for integers that fit, else `f64`; `null` when they differ or there are none
+ */
+const foldedValueType = (values) => {
+	if (values.length === 0) return null;
+	if (values.every((value) => typeof value === "string")) return "string";
+	if (values.every((value) => typeof value === "boolean")) return "bool";
+	if (values.some((value) => typeof value !== "number")) return null;
+	return values.every((value) => {
+		const number = /** @type {number} */ (value);
+		return number === (number | 0);
+	})
+		? "i32"
+		: "f64";
+};
+
+/**
+ * @param {import("./regexp-program").FoldedTable} table a table folded when the program compiles
+ * @returns {string | null} its type, `null` when its entries have no one type
+ */
+const foldedTableType = (table) => {
+	const key = foldedValueType(table.entries.map(([entry]) => entry));
+	if (key === null) return null;
+	if (table.kind === "set") return `Set<${key}>`;
+	const value = foldedValueType(table.entries.map(([, entry]) => entry));
+	return value === null ? null : `Map<${key}, ${value}>`;
+};
+
+/**
  * `NonNullable<T>` and `Options["key"]` written for a function type, read as
  * the function type they name.
  * @param {string} written a type
@@ -1286,10 +1315,21 @@ const checkNumbers = (code, filename, facts) => {
 	/** @type {Map<string, string>} */
 	const regexpFlags = new Map();
 	// Before any walk, which folding one parses the file for: most files have none.
-	/** @type {Map<string, RegExp | string>} */
-	const foldedRegExps = code.includes("new RegExp")
-		? require("./regexp-program").constantRegExps(code, filename).regexps
-		: new Map();
+	/** @type {import("./regexp-program").FoldedConstants | null} */
+	const folded =
+		code.includes("new RegExp") ||
+		code.includes("new Map(") ||
+		code.includes("new Set(")
+			? require("./regexp-program").foldConstants(code, filename)
+			: null;
+	const foldedRegExps = folded === null ? new Map() : folded.regexps;
+	// Each table folded when the program compiles, typed by what it holds.
+	/** @type {Map<string, string>} */
+	const foldedTables = new Map();
+	for (const [name, table] of folded === null ? [] : folded.tables) {
+		const type = typeof table === "string" ? null : foldedTableType(table);
+		if (type !== null) foldedTables.set(name, type);
+	}
 	// Each `@typedef {object}` with a function among its properties, as written:
 	// an object a host passes in. One holding data alone is a record.
 	/** @type {Map<string, Map<string, string>>} */
@@ -2353,7 +2393,10 @@ const checkNumbers = (code, filename, facts) => {
 									: null;
 						if (regexp !== null) regexpFlags.set(site.name(id), regexp.flags);
 						const table =
-							regexp !== null ? "RegExp" : tableType(site, init, declared);
+							regexp !== null
+								? "RegExp"
+								: foldedTables.get(site.name(id)) ||
+									tableType(site, init, declared);
 						if (table === null && addEnum(site, site.name(id), init)) {
 							constants.set(site.name(id), null);
 							continue;
@@ -3110,8 +3153,17 @@ const checkNumbers = (code, filename, facts) => {
 				) {
 					return of("bool");
 				}
+				// A missing key gives `undefined`, as Rust's `get` gives `None`; an owned
+				// value is lent, read as present where it is used.
 				if (mapped !== null && property === "get" && args.length === 1) {
-					return of(mapped.value);
+					return of(
+						optionalBase(mapped.value) === null &&
+							(DOUBLES.has(mapped.value) ||
+								mapped.value === "string" ||
+								mapped.value === "bool")
+							? `${mapped.value} | undefined`
+							: mapped.value
+					);
 				}
 				if (mapped !== null && property === "set" && args.length === 2) {
 					store(mapped.value, args[1], site.field(1, Field.arguments, node));
@@ -4533,6 +4585,7 @@ module.exports = {
 	CALLBACK_METHODS,
 	CELL_FIELDS,
 	CLOSURE,
+	DOUBLES,
 	ERRORS_FILE,
 	GLOBAL_CONSTANTS,
 	LAYOUTS,
@@ -4546,6 +4599,7 @@ module.exports = {
 	declarationTypes,
 	emptyFacts,
 	exportsOf,
+	foldedTableType,
 	functionOf,
 	importOf,
 	isStackTraceLimit,

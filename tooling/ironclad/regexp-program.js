@@ -560,26 +560,67 @@ const childrenOf = (node) => {
 const { Field, NodeType, Part } = syntax.parser;
 
 /**
- * What folding a file's `new RegExp(…)` constants gives.
- * @typedef {object} FoldedRegExps
- * @property {Map<string, RegExp | string>} regexps each one's value, or why it is not known when the program compiles
+ * A module-level `new Map(…)` or `new Set(…)` built from other tables, its
+ * entries known when the program compiles, as Rust's `build.rs` writes one.
+ * @typedef {object} FoldedTable
+ * @property {"map" | "set"} kind which
+ * @property {[string | number | boolean, string | number | boolean | undefined][]} entries each key, with its value for a map
+ */
+
+/**
+ * What folding a file's `new RegExp(…)`, `new Map(…)` and `new Set(…)` constants gives.
+ * @typedef {object} FoldedConstants
+ * @property {Map<string, RegExp | string>} regexps each regular expression's value, or why it is not known when the program compiles
+ * @property {Map<string, FoldedTable | string>} tables each table's entries, or why they are not known when the program compiles
  * @property {Set<string>} compileTimeOnly each module-level constant, function or import only they read, which the program need not hold
  */
 
-// Each file's module-level `new RegExp(…)` constants, by its source.
-/** @type {Map<string, FoldedRegExps>} */
+// Each file's folded module-level constants, by its source.
+/** @type {Map<string, FoldedConstants>} */
 const folded = new Map();
 
 /**
- * Evaluates each module-level `const x = new RegExp(…)` when the program
- * compiles, as Node.js does when it loads the file: in a sandbox holding only
- * the module-level constants and functions it reads, each evaluated the same
- * way, and what it imports, loaded by Node.js's `require`.
+ * @param {unknown} value a `Map` or `Set`, of the sandbox's realm
+ * @returns {FoldedTable} its entries
+ */
+const foldedTable = (value) => {
+	/** @type {FoldedTable["entries"]} */
+	const entries = [];
+	const kind =
+		Object.prototype.toString.call(value) === "[object Map]" ? "map" : "set";
+	for (const entry of /** @type {Iterable<unknown>} */ (value)) {
+		const [key, item] =
+			kind === "map"
+				? /** @type {[unknown, unknown]} */ (entry)
+				: [entry, undefined];
+		for (const part of kind === "map" ? [key, item] : [key]) {
+			if (
+				typeof part !== "string" &&
+				typeof part !== "number" &&
+				typeof part !== "boolean"
+			) {
+				throw new Error("it holds what is no string, number or boolean");
+			}
+		}
+		entries.push([
+			/** @type {string | number | boolean} */ (key),
+			/** @type {string | number | boolean | undefined} */ (item)
+		]);
+	}
+	return { kind, entries };
+};
+
+/**
+ * Evaluates each module-level `const x = new RegExp(…)`, and each `new Map(…)`
+ * or `new Set(…)` built from what is not a list written in place, when the
+ * program compiles, as Node.js does when it loads the file: in a sandbox
+ * holding only the module-level constants and functions it reads, each
+ * evaluated the same way, and what it imports, loaded by Node.js's `require`.
  * @param {string} code a file's source
  * @param {string} filename its absolute path, which its `require`s resolve from
- * @returns {FoldedRegExps} each one's value, and what only they read
+ * @returns {FoldedConstants} each one's value, and what only they read
  */
-const constantRegExps = (code, filename) => {
+const foldConstants = (code, filename) => {
 	const known = folded.get(code);
 	if (known !== undefined) return known;
 	/** @type {Map<string, RegExp | string>} */
@@ -591,6 +632,8 @@ const constantRegExps = (code, filename) => {
 	const imported = new Map();
 	/** @type {string[]} */
 	const made = [];
+	/** @type {Map<string, FoldedTable | string>} */
+	const tables = new Map();
 	// Every name the rest of the file reads: its other statements, a property's name included.
 	/** @type {Set<string>} */
 	const elsewhere = new Set();
@@ -664,6 +707,20 @@ const constantRegExps = (code, filename) => {
 						) {
 							made.push(site.name(id));
 						}
+						// A table built from others; one from a list written in place is compiled.
+						const built =
+							callee !== 0 && site.fieldCount(Field.arguments, init) === 1
+								? site.field(0, Field.arguments, init)
+								: 0;
+						if (
+							built !== 0 &&
+							site.type(built) !== NodeType.ArrayExpression &&
+							site.type(callee) === NodeType.Identifier &&
+							(site.name(callee) === "Map" || site.name(callee) === "Set")
+						) {
+							made.push(site.name(id));
+							tables.set(site.name(id), "");
+						}
 					}
 				}
 			}
@@ -717,11 +774,18 @@ const constantRegExps = (code, filename) => {
 	};
 	for (const name of made) {
 		try {
+			if (tables.has(name)) {
+				tables.set(name, foldedTable(evaluate(name)));
+				continue;
+			}
 			const value = /** @type {RegExp} */ (evaluate(name));
 			// The sandbox's `RegExp` is another realm's: this one is made here.
 			regexps.set(name, new RegExp(value.source, value.flags));
 		} catch (err) {
-			regexps.set(name, /** @type {Error} */ (err).message);
+			(tables.has(name) ? tables : regexps).set(
+				name,
+				/** @type {Error} */ (err).message
+			);
 		}
 	}
 	// What runs reads: the rest of the file, and each constant or function it keeps.
@@ -749,6 +813,7 @@ const constantRegExps = (code, filename) => {
 	}
 	const result = {
 		regexps,
+		tables,
 		compileTimeOnly: new Set(
 			[...reached].filter((name) => !needed.has(name) && !made.includes(name))
 		)
@@ -757,4 +822,4 @@ const constantRegExps = (code, filename) => {
 	return result;
 };
 
-module.exports = { RegExpRefusal, constantRegExps, regexpProgram };
+module.exports = { RegExpRefusal, foldConstants, regexpProgram };
