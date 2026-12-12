@@ -163,7 +163,14 @@ function expression is a function.
 A top-level `const` holding `new Class(…)` is an instance the module owns,
 built when the program starts, as Rust's `static`: functions borrow it and
 cannot write it. Declared `/** @mut */`, it is Rust's `static mut`: functions
-write its fields and lend it mutably. A `const` naming one,
+write its fields and lend it mutably. A top-level `let` of a class type,
+`T | null`, is Rust's `static mut X: Option<*mut T>`, unchecked as in
+`unsafe`: it holds a pointer no one frees, a read lends what it points at
+without a borrow check, a borrow stored there copies its pointer, and an
+owned value stored there moves in and is never freed, as `Box::leak`. A loop
+over a list of a module instance's fields, `Object.keys(S)` perhaps filtered
+by `key !== "name"`, calling a function whose body swaps `S[key]` with
+`other[key]`, is Rust's `mem::swap` of those fields. A `const` naming one,
 `const tree = T`, borrows it. A field its class's constructor sets to one,
 `this.tree = T`, is Rust's `&'static`: no drop frees it, and only a static may
 be stored in it. A typed array of no items, `new Int32Array(0)`, is Rust's
@@ -531,6 +538,19 @@ overridden and dispatched as methods are. `static` accessors, and accessors in
 an object literal, stay refused (`no-accessor`). A top-level function declared
 `@this {C}` takes a `C` as `this`, lent first: `fn.call(instance, …)` calls
 it, as Rust calls a method by its path, `C::fn(&instance, …)`.
+
+A host's function may be kept as a value, in a field typed by the host's
+property, `Options["parseError"]`: it calls the host's with the object it came
+from, as `Box<dyn Fn>` holds what it calls, and one the host left out stops
+the program when called, where JavaScript throws. A `T | null | undefined`
+holds both kinds of nothing alike, so comparing one to `null` or `undefined`
+is refused; test it as a condition. `c ? a : b` where each side lends, a
+static, a borrow or a field, borrows, as Rust's `if c { &a } else { &b }`. A
+new array or object lent, `["a", "b"].includes(x)`, is Rust's temporary,
+released when the statement ends. A `for…of` over a `T | null` iterates what
+it holds, `null` stopping the program. A top-level constant cast,
+`/** @type {T} */ (Object.freeze({…}))`, takes the cast's type, and an
+optional string parameter takes an `undefined` as if left out.
 
 A function returning `T | null` of an owned `T` returns `null`, or a
 `cond ? new T() : null`, as Rust's `None` and `Some`. A namespace's function
