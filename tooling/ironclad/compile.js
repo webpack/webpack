@@ -28,6 +28,7 @@ const {
 	CLOSURE,
 	ERRORS_FILE,
 	GLOBAL_CONSTANTS,
+	LAYOUTS,
 	MATCH,
 	MODULE_EXPORT,
 	checkSubset,
@@ -40,6 +41,7 @@ const {
 	mapTypes,
 	optionalBase,
 	preludeOf,
+	recordShape,
 	setElement,
 	unwrapped
 } = require("./typecheck");
@@ -3022,6 +3024,48 @@ const compile = async (
 					return shift + parameterCount + localTypes.length - 1;
 				};
 
+				/**
+				 * @param {number} node a node
+				 * @param {string} bindingName a name
+				 * @returns {boolean} whether `bindingName = …` is somewhere under it
+				 */
+				const assignsTo = (node, bindingName) => {
+					for (const child of site.children(node)) {
+						if (
+							site.type(child) === NodeType.AssignmentExpression &&
+							site.type(site.field(0, Field.left, child)) ===
+								NodeType.Identifier &&
+							site.name(site.field(0, Field.left, child)) === bindingName
+						) {
+							return true;
+						}
+						if (assignsTo(child, bindingName)) return true;
+					}
+					return false;
+				};
+
+				// A borrowed parameter given an owned value keeps it in a hidden owner, as
+				// Rust's `let held; t = { held = r; &held }`, released when the function returns.
+				/** @type {Map<Binding, Binding>} */
+				const holders = new Map();
+				for (const binding of scopes[0].values()) {
+					if (binding.mode !== "borrow" || !assignsTo(fn, binding.name)) {
+						continue;
+					}
+					const holder = {
+						index: addLocal(binaryen.i32),
+						type: binding.type,
+						global: null,
+						owned: true,
+						mode: /** @type {"value"} */ ("value"),
+						mutable: false,
+						name: "",
+						start: binding.start
+					};
+					declare(scopes[0], `held ${binding.name}`, holder);
+					holders.set(binding, holder);
+				}
+
 				// A function defining closures has a frame, freed when it returns; a
 				// closure gets its definer's, and keeps it first in its own, so each
 				// frame out is a load away.
@@ -5274,6 +5318,29 @@ const compile = async (
 						rawGlobals.has(site.name(left))
 					) {
 						return { expression: storeRaw(written, right), type: "void" };
+					}
+					const holder = holders.get(written);
+					if (holder !== undefined && operator === "=") {
+						// The new value is taken before the old one, which it may read, is let go.
+						const next = addLocal(binaryen.i32);
+						return {
+							expression: module.block(null, [
+								module.local.set(next, ownedValue(right, type)),
+								releaseValue(
+									type,
+									module.local.get(holder.index, binaryen.i32)
+								),
+								module.local.set(
+									holder.index,
+									module.local.get(next, binaryen.i32)
+								),
+								module.local.set(
+									written.index,
+									module.local.get(next, binaryen.i32)
+								)
+							]),
+							type: "void"
+						};
 					}
 					if (isOwned(type)) {
 						throw new Refusal(
@@ -7659,14 +7726,17 @@ const compile = async (
 							? site.field(0, Field.object, node)
 							: tableReceiver(node);
 					const binding = bindingOf(holder);
-					// A new array or object lent, `[…].includes(x)`: Rust's temporary,
-					// released when the statement ends.
+					// A new array or object lent, `[…].includes(x)`, or one a function
+					// returns: Rust's temporary, released when the statement ends.
 					if (
 						binding === null &&
 						holder === node &&
 						(site.type(node) === NodeType.ArrayExpression ||
 							site.type(node) === NodeType.ObjectExpression ||
-							site.type(node) === NodeType.NewExpression)
+							site.type(node) === NodeType.NewExpression ||
+							(site.type(node) === NodeType.CallExpression &&
+								site.type(site.field(0, Field.callee, node)) ===
+									NodeType.Identifier))
 					) {
 						const temporary = addLocal(binaryen.i32);
 						pendingOwned.push([temporary, type]);
@@ -8957,6 +9027,59 @@ const compile = async (
 				};
 
 				/**
+				 * A field a spread fills, copied as Rust's `..r.clone()` copies it.
+				 * @param {string} type the field's type
+				 * @param {number} source the local holding the record spread
+				 * @param {number} offset the field's offset
+				 * @param {ExpressionRef} record the new record
+				 * @param {number} spread the spread's argument, where a refusal points
+				 * @returns {ExpressionRef} the copy
+				 */
+				const copiedField = (type, source, offset, record, spread) => {
+					const at = () =>
+						module.i32.add(
+							module.local.get(source, binaryen.i32),
+							module.i32.const(offset)
+						);
+					if (isOwned(type)) {
+						if (!LAYOUTS.has(typeAt(spread))) {
+							throw new Refusal(
+								`a spread copies numbers and strings only: its field of \`${recordShape(type)}\` would need a clone`,
+								site.start(spread)
+							);
+						}
+						// A union's layout: another member's field, empty, or the program stops.
+						return module.if(
+							loadAt(type, at()),
+							module.unreachable(),
+							storeAt(
+								type,
+								module.i32.add(record, module.i32.const(offset)),
+								constant(type, 0)
+							)
+						);
+					}
+					if (!isText(type)) {
+						return storeAt(
+							type,
+							module.i32.add(record, module.i32.const(offset)),
+							loadAt(type, at())
+						);
+					}
+					const text = addLocal(binaryen.i32);
+					const get = () => module.local.get(text, binaryen.i32);
+					return module.block(null, [
+						module.local.set(text, loadAt(type, at())),
+						module.if(get(), stringCall("stringRetain", [get()])),
+						storeAt(
+							type,
+							module.i32.add(record, module.i32.const(offset)),
+							get()
+						)
+					]);
+				};
+
+				/**
 				 * @param {number} node what an owning binding is initialized with, or a function returns
 				 * @param {string} type a typed array or class
 				 * @returns {ExpressionRef} a new array or instance, or one a call moves out
@@ -8984,6 +9107,14 @@ const compile = async (
 					if (site.type(node) === NodeType.Identifier) {
 						return moveValue(node, []);
 					}
+					if (site.type(node) === NodeType.LogicalExpression) {
+						const left = site.field(0, Field.left, node);
+						return module.if(
+							truthOf(left),
+							ownedValue(left, typeAt(left)),
+							ownedValue(site.field(0, Field.right, node), type)
+						);
+					}
 					const thawed = frozenValue(node);
 					if (thawed !== 0) return ownedValue(thawed, type);
 					// An object literal of a record: each field written, `undefined` where left out.
@@ -9008,6 +9139,7 @@ const compile = async (
 							const count = site.fieldCount(Field.properties, node);
 							for (let i = 0; i < count; i++) {
 								const property = site.field(i, Field.properties, node);
+								if (site.type(property) === NodeType.SpreadElement) continue;
 								written.set(
 									site.name(site.field(0, Field.key, property)),
 									site.field(0, Field.value, property)
@@ -9017,8 +9149,21 @@ const compile = async (
 						usesHeap = true;
 						const record = addLocal(binaryen.i32);
 						const get = () => module.local.get(record, binaryen.i32);
+						const first =
+							site.type(node) === NodeType.ObjectExpression &&
+							site.fieldCount(Field.properties, node) > 0
+								? site.field(0, Field.properties, node)
+								: 0;
+						const spread =
+							first !== 0 && site.type(first) === NodeType.SpreadElement
+								? site.field(0, Field.argument, first)
+								: 0;
+						const source = spread === 0 ? -1 : addLocal(binaryen.i32);
 						/** @type {ExpressionRef[]} */
 						const code = [
+							...(spread === 0
+								? []
+								: [module.local.set(source, valueAs(spread, type))]),
 							module.local.set(
 								record,
 								module.call(
@@ -9032,6 +9177,12 @@ const compile = async (
 						for (const [name, { offset, type: field }] of fields) {
 							const fieldType = /** @type {string} */ (field);
 							const item = written.get(name);
+							if (item === undefined && spread !== 0) {
+								code.push(
+									copiedField(fieldType, source, offset, get(), spread)
+								);
+								continue;
+							}
 							code.push(
 								storeAt(
 									fieldType,
@@ -9282,7 +9433,9 @@ const compile = async (
 					if (sized !== null) return sized;
 					if (site.type(node) === NodeType.CallExpression) {
 						const result = lowerCall(node);
-						if (result.type === type) return result.expression;
+						if (result.type === type || result.type === optionalBase(type)) {
+							return result.expression;
+						}
 					}
 					const callee =
 						site.type(node) === NodeType.NewExpression

@@ -1753,6 +1753,14 @@ const checkNumbers = (code, filename, facts) => {
 			if (mode === "borrow" || mode === "borrowMut") return mode;
 			return mode === "mut" ? "moveMut" : "move";
 		});
+		const required = rest ? names.length - 1 : requiredCount(doc, names);
+		// A record that may be left out is Rust's `Option<T>`, `None` when it is.
+		for (let i = required; i < parameters.length; i++) {
+			const type = parameters[i];
+			if (type !== null && RECORD_SHAPES.has(type)) {
+				parameters[i] = `${type} | undefined`;
+			}
+		}
 		const drops = /(?:^|[\s*])@drop\b/.test(doc);
 		const body = site.field(0, Field.body, fn);
 		const lendsThis =
@@ -1766,7 +1774,7 @@ const checkNumbers = (code, filename, facts) => {
 				modes,
 				mutatesThis: marked.get("this") === "mut",
 				drops,
-				required: rest ? names.length - 1 : requiredCount(doc, names),
+				required,
 				...(rest && { rest }),
 				...(lendsThis && { lendsThis })
 			}
@@ -2539,6 +2547,11 @@ const checkNumbers = (code, filename, facts) => {
 				store(target, { ...value, type: held }, node);
 				return;
 			}
+			// `null` and `undefined` are one `None` of a record's pointer.
+			if (base !== null && held !== null && RECORD_SHAPES.has(base)) {
+				store(base, { ...value, type: held }, node);
+				return;
+			}
 			// A host's function, `options.parseError`, is kept as a function value.
 			if (value.type === "Function" && functionOf(target) !== null) return;
 			// A closure is passed as its signature's function type.
@@ -3258,6 +3271,14 @@ const checkNumbers = (code, filename, facts) => {
 					// `a || b` of a number or a string gives the first that is true, as
 					// Rust's `if truthy(a) { a } else { b }`; an absent `a` gives `b`.
 					const base = optionalBase(left.type) || left.type;
+					// An owned record that may be absent, or another: Rust's `a.unwrap_or_else(|| b)`.
+					if (
+						site.textOf(Part.operator, node) === "||" &&
+						RECORD_SHAPES.has(/** @type {string} */ (base)) &&
+						right.type === base
+					) {
+						return right;
+					}
 					return site.textOf(Part.operator, node) === "||" &&
 						right.type !== null &&
 						(base === "string" || DOUBLES.has(/** @type {string} */ (base)))
@@ -3503,7 +3524,17 @@ const checkNumbers = (code, filename, facts) => {
 					const count = site.fieldCount(Field.properties, node);
 					/** @type {[string, number, Typed][]} */
 					const items = [];
-					for (let i = 0; i < count; i++) {
+					// `{ ...r, k: v }` is Rust's `R { k: v, ..r.clone() }`: a record of `r`'s type.
+					const first = count > 0 ? site.field(0, Field.properties, node) : 0;
+					const spread =
+						first !== 0 && site.type(first) === NodeType.SpreadElement
+							? typeOf(site.field(0, Field.argument, first)).type
+							: null;
+					const updated =
+						spread !== null && RECORD_SHAPES.has(spread)
+							? classes.get(spread)
+							: undefined;
+					for (let i = updated === undefined ? 0 : 1; i < count; i++) {
 						const property = site.field(i, Field.properties, node);
 						const key = site.field(0, Field.key, property);
 						const value = site.field(0, Field.value, property);
@@ -3520,6 +3551,21 @@ const checkNumbers = (code, filename, facts) => {
 							return UNKNOWN;
 						}
 						items.push([named, value, typeOf(value)]);
+					}
+					if (updated !== undefined) {
+						for (const [name, item, typed] of items) {
+							const field = updated.get(name);
+							if (field === undefined) {
+								report(
+									"mismatched-types",
+									site.start(item),
+									`\`${recordShape(/** @type {string} */ (spread))}\` has no field \`${name}\``
+								);
+							} else {
+								store(field, typed, item);
+							}
+						}
+						return of(/** @type {string} */ (spread));
 					}
 					objectItems.set(node, items);
 					if (items.some(([, , typed]) => typed.type === null)) return UNKNOWN;
@@ -4310,6 +4356,7 @@ module.exports = {
 	mapTypes,
 	optionalBase,
 	preludeOf,
+	recordShape,
 	setElement,
 	unwrapped
 };

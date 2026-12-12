@@ -17,7 +17,7 @@ const END = 3;
  */
 /** @typedef {{ type: i32 }} EndToken */
 /** @typedef {WordToken | MarkToken | EndToken} Token */
-/** @typedef {{ type: number, text: string, span: Span, closing: boolean }} MutableToken */
+/** @typedef {{ type: number, text: string, span: Span, closing: boolean}} MutableToken */
 
 /**
  * @param {WordToken | MarkToken} token a word or a mark: one of the layout's members
@@ -110,4 +110,80 @@ function tokens(text, spaced) {
 	return `${out}|${describe(/** @type {Token} */ (reused))}|${kept.length === 0 ? "" : kept[0]}`;
 }
 
-module.exports = { tokens };
+/**
+ * @param {MarkToken} mark a mark
+ * @returns {MarkToken | null} the mark without its leading `/`, `null` when nothing is left
+ * @borrow mark
+ */
+const unslashed = (mark) => {
+	if (mark.text === "/") return null;
+	return { ...mark, text: mark.text.slice(1) };
+};
+
+/**
+ * @param {MarkToken} mark a mark, given a new one in its place as the HTML parser's modes do
+ * @returns {string} what it reads as
+ * @borrow mark
+ */
+const shown = (mark) => {
+	if (mark.text.startsWith("/")) {
+		const rest = unslashed(mark);
+		if (!rest) return "none";
+		mark = rest;
+	}
+	if (mark.text.startsWith("/")) mark = { ...mark, text: mark.text.slice(1) };
+	if (mark.text === "") return "empty";
+	if (mark.text === "br") mark = { ...mark, closing: true };
+	return describe(mark);
+};
+
+/**
+ * @param {string} text a mark's text
+ * @returns {string} what it reads as without its leading slashes
+ */
+function marks(text) {
+	/** @type {MarkToken} */
+	const mark = { type: MARK, text };
+	return shown(mark);
+}
+
+/** @typedef {{ parent: i32, before: i32 }} Place */
+
+/**
+ * @param {i32} parent a parent
+ * @returns {Place} a new place in it
+ */
+const freshPlace = (parent) => ({ parent, before: 0 });
+
+/**
+ * @param {Place | null | undefined} place a place, absent for none
+ * @returns {i32} its parent, `-1` for none
+ * @borrow place
+ */
+const parentOf = (place) => (place ? place.parent : -1);
+
+/**
+ * @param {Place | null} place a place, `null` for none
+ * @returns {i32} its parent, read where `undefined` is taken too
+ * @borrow place
+ */
+const passed = (place) => parentOf(place);
+
+/**
+ * @param {Place=} place a place moved in, a new one when left out
+ * @returns {i32} its parent and a new place's, read through a temporary
+ */
+const placed = (place) => {
+	const chosen = place || freshPlace(7);
+	return chosen.parent * 100 + passed(chosen) * 10 + parentOf(freshPlace(3));
+};
+
+/**
+ * @param {i32} given a parent, `0` to leave the place out
+ * @returns {i32} what the place reads as
+ */
+function places(given) {
+	return given === 0 ? placed() : placed({ parent: given, before: 0 });
+}
+
+module.exports = { marks, places, tokens };
