@@ -9,6 +9,20 @@
 /** @typedef {{ kind: string, other: number }} Plain */
 /** @typedef {Plain | Later} Pending */
 
+/**
+ * @typedef {{ size: i32, inner: { label: string } }} Holder
+ * @cell inner an owned field, which `@cell` leaves as it is
+ */
+
+/**
+ * @param {Holder} holder a holder
+ * @returns {void} rejected: E0594, only a number or boolean is a `Cell`
+ * @borrow holder
+ */
+function replaceInner(holder) {
+	holder.inner = { label: "b" };
+}
+
 class Box {
 	constructor() {
 		/** @type {i32} */
@@ -65,4 +79,14 @@ function plainly() {
 	return pendingOf(plain);
 }
 
-module.exports = { both, plainly };
+/**
+ * @returns {i32} a holder's inner record replaced through a shared borrow
+ */
+function replaced() {
+	/** @type {Holder} */
+	const holder = { size: 1, inner: { label: "a" } };
+	replaceInner(holder);
+	return holder.size;
+}
+
+module.exports = { both, plainly, replaced };

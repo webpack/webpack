@@ -2495,7 +2495,8 @@ describe("ironclad/compiled programs", () => {
 					["a <b </b c", 0],
 					["<p", 1],
 					["", 1],
-					["a !", 0]
+					["a !", 0],
+					["<br <p", 1]
 				])
 			])
 		).toEqual([]);
@@ -2512,9 +2513,10 @@ describe("ironclad/compiled programs", () => {
 			compile(fs.readFileSync(filename, "utf8"), "refused-layouts.js", filename)
 		).rejects.toThrow(
 			[
-				"refused-layouts.js:44:2: error[E0506]: cannot assign to `box.value` because it is borrowed",
-				"refused-layouts.js:56:9: `kindOf` is left out: it needs a type for each parameter and for what it returns",
-				"refused-layouts.js:65:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns"
+				"refused-layouts.js:23:2: error[E0594]: cannot assign to `holder.inner`, which is behind a `&` reference",
+				"refused-layouts.js:58:2: error[E0506]: cannot assign to `box.value` because it is borrowed",
+				"refused-layouts.js:70:9: `kindOf` is left out: it needs a type for each parameter and for what it returns",
+				"refused-layouts.js:79:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns"
 			].join("\n")
 		);
 	});

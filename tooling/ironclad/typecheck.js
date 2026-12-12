@@ -640,6 +640,10 @@ const RECORD_SHAPES = new Map();
 // leaves out the others' fields, which code reads only after testing the member.
 /** @type {Set<string>} */
 const LAYOUTS = new Set();
+// Each record's field its `@typedef` marks `@cell`, `record#3.done`: Rust's
+// `Cell`, a number or boolean written through a shared borrow.
+/** @type {Set<string>} */
+const CELL_FIELDS = new Set();
 
 /**
  * @param {[string, string][]} fields a record's fields and their types
@@ -1512,9 +1516,30 @@ const checkNumbers = (code, filename, facts) => {
 		if (record === null) return null;
 		resolving.add(trimmed);
 		try {
-			return typeIn(record);
+			const made = typeIn(record);
+			if (made !== null) {
+				markCells(made, types.cellFields(trimmed, filename));
+			}
+			return made;
 		} finally {
 			resolving.delete(trimmed);
+		}
+	};
+
+	/**
+	 * @param {string} record a record's class
+	 * @param {Set<string>} cells the fields a `@typedef` marks `@cell`
+	 */
+	const markCells = (record, cells) => {
+		const fields = /** @type {Map<string, string | null>} */ (
+			classes.get(record)
+		);
+		for (const cell of cells) {
+			const type = fields.get(cell);
+			// Only a copied value: a `Cell` of something owned would lend it out.
+			if (type !== undefined && type !== null && isValueType(type)) {
+				CELL_FIELDS.add(`${record}.${cell}`);
+			}
 		}
 	};
 	// Each `@typedef` being read as a record: one naming itself is no record.
@@ -1554,6 +1579,9 @@ const checkNumbers = (code, filename, facts) => {
 		}
 		const layout = addRecord([...fields]);
 		LAYOUTS.add(layout);
+		for (const member of members) {
+			markCells(layout, types.cellFields(member, where));
+		}
 		return layout;
 	};
 
@@ -4070,6 +4098,7 @@ const checkSubset = (code, filename, facts) => {
 module.exports = {
 	ARRAY_ELEMENTS,
 	CALLBACK_METHODS,
+	CELL_FIELDS,
 	CLOSURE,
 	ERRORS_FILE,
 	GLOBAL_CONSTANTS,
