@@ -49,3 +49,17 @@ exports[`ConfigTestCases asset-modules bytes-native exported tests should emit t
 /******/ 			return toImmutableBytes(bytes)
 /******/ 		}"
 `;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 8`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 9`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 10`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 11`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 12`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 13`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 14`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
