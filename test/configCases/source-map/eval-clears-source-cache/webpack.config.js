@@ -40,6 +40,11 @@ const observeSourceCacheClearing = {
 			});
 
 			compilation.hooks.afterSeal.tap("Observe", () => {
+				// The cache hands these sources to the next build: unwrap them, or
+				// the wrapper keeps this compilation alive.
+				for (const source of textBefore.keys()) {
+					Reflect.deleteProperty(source, "clearCache");
+				}
 				// A run restoring its assets from the persistent cache renders
 				// nothing, so there is nothing to assert; the uncached run asserts it.
 				if (textBefore.size === 0) return;

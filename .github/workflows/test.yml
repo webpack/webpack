@@ -258,11 +258,19 @@ jobs:
         env:
           TEST_CROSS_CHUNK_IMPORTS: 1
 
-  # every config case built twice and closed, checking nothing outlives it
+  # every case built twice and closed, checking nothing outlives it
   leak:
     needs: [lint, basic, unit]
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        suite:
+          - LeakConfigCases
+          - LeakConfigCacheCases
+          - LeakTestCases
+          - (LeakWatchCases|LeakHotCases)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -278,7 +286,7 @@ jobs:
 
       - run: yarn link webpack --frozen-lockfile
 
-      - run: yarn test:leak --ci
+      - run: yarn test:leak --ci --testPathPatterns "${{ matrix.suite }}\\.leaktest"
         env:
           LEAK_SNAPSHOTS: ${{ runner.temp }}/leak-snapshots
 
@@ -288,7 +296,7 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: leak-snapshots
+          name: leak-snapshots-${{ strategy.job-index }}
           path: ${{ runner.temp }}/leak-snapshots
           if-no-files-found: ignore
           retention-days: 7

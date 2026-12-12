@@ -100,6 +100,168 @@ const createLogger = (appendTarget, appendErrors) => ({
 });
 
 /**
+ * The options a `cases/` case builds with under one suite.
+ * @param {SuiteConfig} config the suite
+ * @param {string} categoryName the case's category
+ * @param {string} testName the case
+ * @param {string} outputDirectory where it emits
+ * @param {string} cacheDirectory where a suite with a filesystem cache keeps it
+ * @param {Console=} cacheLogger where that cache logs, when the suite has one
+ * @returns {Configuration} the options
+ */
+const createOptions = (
+	config,
+	categoryName,
+	testName,
+	outputDirectory,
+	cacheDirectory,
+	cacheLogger
+) => {
+	const MinimizerPlugin = require("minimizer-webpack-plugin");
+
+	const minimizerForTesting = new MinimizerPlugin({
+		minify: require("../../lib/javascript/jsMinify"),
+		parallel: false
+	});
+	return /** @type {Configuration} */ ({
+		context: casesPath,
+		entry: `./${categoryName}/${testName}/`,
+		target: config.target || "async-node",
+		devtool: config.devtool,
+		mode: config.mode || "none",
+		optimization: config.mode
+			? {
+					emitOnErrors: true,
+					minimizer: [minimizerForTesting],
+					...config.optimization
+				}
+			: {
+					removeAvailableModules: true,
+					removeEmptyChunks: true,
+					mergeDuplicateChunks: true,
+					flagIncludedChunks: true,
+					sideEffects: true,
+					providedExports: true,
+					usedExports: true,
+					mangleExports: true,
+					emitOnErrors: true,
+					concatenateModules: false,
+					moduleIds: "size",
+					chunkIds: "size",
+					minimizer: [minimizerForTesting],
+					...config.optimization
+				},
+		performance: {
+			hints: false
+		},
+		node: {
+			__dirname: "mock",
+			__filename: "mock"
+		},
+		cache: config.cache && {
+			cacheDirectory,
+			...config.cache
+		},
+		output: {
+			pathinfo: "verbose",
+			path: outputDirectory,
+			module: Boolean(config.module),
+			filename: config.module ? "bundle.mjs" : "bundle.js",
+			// generated runtime runs in this Node.js process; avoid `?.` on
+			// Node < 14 and `Object.hasOwn` on Node < 16.9
+			...(!(supportsOptionalChaining() && supportsObjectHasOwn()) && {
+						environment: {
+							...(!supportsOptionalChaining() && { optionalChaining: false }),
+							...(!supportsObjectHasOwn() && { hasOwn: false })
+						}
+					})
+		},
+		resolve: {
+			modules: ["web_modules", "node_modules"],
+			mainFields: [
+				"webpack",
+				"browser",
+				"web",
+				"browserify",
+				["jam", "main"],
+				"main"
+			],
+			aliasFields: ["browser"],
+			extensions: [".webpack.js", ".web.js", ".js", ".json"]
+		},
+		resolveLoader: {
+			modules: [
+				"web_loaders",
+				"web_modules",
+				"node_loaders",
+				"node_modules"
+			],
+			mainFields: ["webpackLoader", "webLoader", "loader", "main"],
+			extensions: [
+				".webpack-loader.js",
+				".web-loader.js",
+				".loader.js",
+				".js"
+			]
+		},
+		module: {
+			rules: [
+				{
+					test: /\.coffee$/,
+					loader: "coffee-loader"
+				},
+				{
+					test: /\.pug/,
+					loader: "@webdiscus/pug-loader"
+				},
+				{
+					test: /\.wat$/i,
+					loader: "wast-loader",
+					type: "webassembly/async"
+				}
+			]
+		},
+		plugins: [
+			...(config.plugins || []),
+			/** @this {Compiler} */
+			function testCasesTest() {
+				this.hooks.compilation.tap(
+					"TestCasesTest", (compilation) => {
+						for (const hook of /** @type {const} */ ([
+							"optimize",
+							"optimizeModules",
+							"optimizeChunks",
+							"afterOptimizeTree",
+							"afterOptimizeAssets"
+						])) {
+							compilation.hooks[hook].tap("TestCasesTest", () =>
+								compilation.checkConstraints()
+							);
+						}
+					}
+				);
+			}
+		],
+		experiments: {
+			asyncWebAssembly: true,
+			topLevelAwait: true,
+			backCompat: false,
+			// These cases use inline `!css-loader!`/loaders, not the built-in
+			// css/html types; pin them off so the "auto" defaults don't apply.
+			css: false,
+			html: false,
+			// Keep the default resolver behavior these cases assert (no `.ts`
+			// extensionAlias) by pinning the "auto" typescript default off too.
+			typescript: false
+		},
+		infrastructureLogging: config.cache && {
+			debug: true,
+			console: /** @type {Console} */ (cacheLogger)
+		}
+	});
+};
+
+/**
  * @param {SuiteConfig} config suite config
  */
 const describeCases = (config) => {
@@ -178,151 +340,19 @@ const describeCases = (config) => {
 							testConfig = { ...testConfig, ...require(testConfigPath) };
 						}
 
-						const MinimizerPlugin = require("minimizer-webpack-plugin");
-
-						const minimizerForTesting = new MinimizerPlugin({
-							minify: require("../../lib/javascript/jsMinify"),
-							parallel: false
-						});
 						/** @type {Configuration} */
-						let options = /** @type {Configuration} */ ({
-							context: casesPath,
-							entry: `./${category.name}/${testName}/`,
-							target: config.target || "async-node",
-							devtool: config.devtool,
-							mode: config.mode || "none",
-							optimization: config.mode
-								? {
-										emitOnErrors: true,
-										minimizer: [minimizerForTesting],
-										...config.optimization
-									}
-								: {
-										removeAvailableModules: true,
-										removeEmptyChunks: true,
-										mergeDuplicateChunks: true,
-										flagIncludedChunks: true,
-										sideEffects: true,
-										providedExports: true,
-										usedExports: true,
-										mangleExports: true,
-										emitOnErrors: true,
-										concatenateModules: false,
-										moduleIds: "size",
-										chunkIds: "size",
-										minimizer: [minimizerForTesting],
-										...config.optimization
-									},
-							performance: {
-								hints: false
-							},
-							node: {
-								__dirname: "mock",
-								__filename: "mock"
-							},
-							cache: config.cache && {
-								cacheDirectory,
-								...config.cache
-							},
-							output: {
-								pathinfo: "verbose",
-								path: outputDirectory,
-								module: Boolean(config.module),
-								filename: config.module ? "bundle.mjs" : "bundle.js",
-								// generated runtime runs in this Node.js process; avoid `?.` on
-								// Node < 14 and `Object.hasOwn` on Node < 16.9
-								...(!(supportsOptionalChaining() && supportsObjectHasOwn()) && {
-											environment: {
-												...(!supportsOptionalChaining() && { optionalChaining: false }),
-												...(!supportsObjectHasOwn() && { hasOwn: false })
-											}
-										})
-							},
-							resolve: {
-								modules: ["web_modules", "node_modules"],
-								mainFields: [
-									"webpack",
-									"browser",
-									"web",
-									"browserify",
-									["jam", "main"],
-									"main"
-								],
-								aliasFields: ["browser"],
-								extensions: [".webpack.js", ".web.js", ".js", ".json"]
-							},
-							resolveLoader: {
-								modules: [
-									"web_loaders",
-									"web_modules",
-									"node_loaders",
-									"node_modules"
-								],
-								mainFields: ["webpackLoader", "webLoader", "loader", "main"],
-								extensions: [
-									".webpack-loader.js",
-									".web-loader.js",
-									".loader.js",
-									".js"
-								]
-							},
-							module: {
-								rules: [
-									{
-										test: /\.coffee$/,
-										loader: "coffee-loader"
-									},
-									{
-										test: /\.pug/,
-										loader: "@webdiscus/pug-loader"
-									},
-									{
-										test: /\.wat$/i,
-										loader: "wast-loader",
-										type: "webassembly/async"
-									}
-								]
-							},
-							plugins: [
-								...(config.plugins || []),
-								/** @this {Compiler} */
-								function testCasesTest() {
-									this.hooks.compilation.tap(
-										"TestCasesTest", (compilation) => {
-											for (const hook of /** @type {const} */ ([
-												"optimize",
-												"optimizeModules",
-												"optimizeChunks",
-												"afterOptimizeTree",
-												"afterOptimizeAssets"
-											])) {
-												compilation.hooks[hook].tap("TestCasesTest", () =>
-													compilation.checkConstraints()
-												);
-											}
-										}
-									);
-								}
-							],
-							experiments: {
-								asyncWebAssembly: true,
-								topLevelAwait: true,
-								backCompat: false,
-								// These cases use inline `!css-loader!`/loaders, not the built-in
-								// css/html types; pin them off so the "auto" defaults don't apply.
-								css: false,
-								html: false,
-								// Keep the default resolver behavior these cases assert (no `.ts`
-								// extensionAlias) by pinning the "auto" typescript default off too.
-								typescript: false
-							},
-							infrastructureLogging: config.cache && {
-								debug: true,
-								console: /** @type {Console} */ (
-									createLogger(infraStructureLog, infraStructureErrors)
-								)
-							}
-						});
+						let options = createOptions(
+							config,
+							category.name,
+							testName,
+							outputDirectory,
+							cacheDirectory,
+							config.cache
+								? /** @type {Console} */ (
+										createLogger(infraStructureLog, infraStructureErrors)
+									)
+								: undefined
+						);
 
 						beforeAll((done) => {
 							rimraf(cacheDirectory, done);
@@ -605,6 +635,8 @@ const describeCases = (config) => {
 	});
 };
 
+// eslint-disable-next-line jest/no-export
+module.exports.createOptions = createOptions;
 // eslint-disable-next-line jest/no-export
 module.exports.describeCases = describeCases;
 // eslint-disable-next-line jest/no-export
