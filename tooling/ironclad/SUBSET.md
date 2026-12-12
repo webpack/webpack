@@ -551,8 +551,9 @@ an assignment is refused as E0381 (`used binding is possibly-uninitialized`),
 as rustc's flow check does: an `if` assigns it when both branches do, a
 `switch` when every case that ends it does and it has a `default`, a loop
 only where its test fails or it breaks, and a closure needs it assigned where
-it is made. One typed `T | undefined` starts as `undefined`, as JavaScript's
-does, and is read freely. An array or object needs its value where it is
+it is made. One typed `T | undefined`, or one with no type that its function compares
+with `undefined`, is Rust's `Option`: it starts as `undefined`, as
+JavaScript's does, and is read freely. An array or object needs its value where it is
 declared. A `finally` runs on a `return`, after the
 return's value is computed, when the block falls through and when an error
 passes through it; leaving it by `break` or `continue` is refused for now.
