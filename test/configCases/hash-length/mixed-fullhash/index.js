@@ -7,6 +7,6 @@ it("loads an async stylesheet whose filename mixes a runtime and an inlined [ful
 	if (typeof document === "undefined") return;
 	await import("./async.css");
 	expect(getComputedStyle(document.body).getPropertyValue("color")).toBe(
-		" green"
+		"green"
 	);
 });
