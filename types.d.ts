@@ -23050,6 +23050,11 @@ declare abstract class LocConverter {
 	pos: number;
 
 	/**
+	 * The length of the text it reads positions in.
+	 */
+	get inputLength(): number;
+
+	/**
 	 * Sets `line` and `column` to those of a position: a `\n` is the last column
 	 * of its own line. The `\n`s are found once, a lookup is a binary search.
 	 */
