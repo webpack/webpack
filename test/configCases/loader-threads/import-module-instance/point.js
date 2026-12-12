@@ -8,4 +8,4 @@ class Point {
 	}
 }
 
-module.exports = { value: new Point(1), read: (value) => value.read() };
+module.exports = new Point(1);
