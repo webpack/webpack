@@ -5,7 +5,7 @@
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
 
-/** @typedef {{ memo: string[], noted: Int32Array, size: i32, name: string }} Table */
+/** @typedef {{ memo: string[], noted: Int32Array, size: i32, name: string, pending: i32[] }} Table */
 /** @typedef {[i32, i32]} Pair */
 
 /**
@@ -21,10 +21,14 @@ const pairOf = (a, b) => [a + b, a - b];
  * @borrowMut table
  */
 const clear = (table) => {
+	// Another field lent beside the pattern's: Rust splits the borrow by field.
+	/** @bm */
+	const pending = table.pending;
 	/** @bm */
 	const { memo, noted } = table;
 	memo.fill("");
 	noted.fill(0);
+	pending.length = 0;
 };
 
 /**
@@ -59,16 +63,19 @@ function patterns(a, b) {
 		memo: ["x", "y"],
 		noted: new Int32Array(2),
 		size: 2,
-		name: "t"
+		name: "t",
+		pending: [a, b]
 	};
 	table.noted[0] = a;
-	const before = `${describe(table)}${table.noted[0]}`;
+	table.memo[0] += table.memo[1];
+	table.name += String(b);
+	const before = `${describe(table)}${table.noted[0]}${table.pending.length}`;
 	clear(table);
 	let [sum, difference] = pairOf(a, b);
 	sum += 1;
 	/** @type {Pair} */
 	const [, second] = pairOf(b, a);
-	return `${before}|${describe(table)}${table.noted[0]}|${sum},${difference},${second}|${determinant([a, b, 1, 2])}`;
+	return `${before}|${describe(table)}${table.noted[0]}${table.pending.length}|${sum},${difference},${second}|${determinant([a, b, 1, 2])}`;
 }
 
 module.exports = { patterns };

@@ -575,7 +575,9 @@ statement ends.
 `let (a, b) = f();` and `let R { a, b: c, .. } = &record;`: a new value is
 held until the scope ends, another is lent, and each name binds a field or an
 item, an owned one lent (mutably under `@bm`), a string with a reference of
-its own. Defaults, rest elements and nested patterns are refused. A function
+its own; an object pattern lends only the fields it names, as Rust splits a
+borrow by field. Defaults, rest elements and nested patterns are refused. A
+string field or item takes `+=`. A function
 whose every `return` gives a static's field, `S.place`, or what such a
 function returns, lends it back as Rust's `&'static mut T`: its result is
 borrowed unchecked, never moved.
