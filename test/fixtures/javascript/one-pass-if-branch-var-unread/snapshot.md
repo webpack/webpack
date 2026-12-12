@@ -214,7 +214,7 @@ var log=[];function step(name){log.push(name);return name}function runtime(data)
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function step(name){return log.push(name),name}function runtime(data){var callback=data[2];if(callback)callback("required")}function branches(test){if(test)step("then");else step("else")}function constants(test){if(!test)step("else")}function nested(outer,inner){if(outer)if(inner)step("inner");else step("dangling")}function read(test){if(test)var value=step("read");return value}function kept(test){if(test){step("gone");var value=2}return value}runtime([0,0,step]),branches(1),branches(0),constants(0),nested(1,0),console.log(read(1),read(0),kept(1),kept(0),log);
+var log=[];function step(name){return log.push(name),name}function runtime(data){var callback=data[2];callback&&callback("required")}function branches(test){if(test)step("then");else step("else")}function constants(test){test||step("else")}function nested(outer,inner){if(outer)if(inner)step("inner");else step("dangling")}function read(test){if(test)var value=step("read");return value}function kept(test){if(test){step("gone");var value=2}return value}runtime([0,0,step]),branches(1),branches(0),constants(0),nested(1,0),console.log(read(1),read(0),kept(1),kept(0),log);
 ```
 
 ## prints {"mode":"minify","compress":{"toplevel":true,"passes":2},"mangle":true}: code

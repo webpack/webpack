@@ -42,14 +42,11 @@ const SWC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/23/input.js",
 			"swc minifier: fixture/projects/mootools/10/input.js",
 			"swc minifier: fixture/projects/next/archive-2/pages/hmr/.style-dynamic-component-9a264c0c3df661f65dda/input.js",
-			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/chunkfilename-b114cf1d23876beaa712/input.js",
 			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/function-7fe8439c89afccb77983/input.js",
-			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/multiple-modules-d02ebebcfa5282e50b34/input.js",
 			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/nested-05a7ce04b1f7eb6da341/input.js",
 			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/no-ssr-9ced90e71a0d75a11cdd/input.js",
 			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/no-ssr-custom-loading-7f61b2e27708ca1854e0/input.js",
 			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/ssr-994266264fb6ff57d32c/input.js",
-			"swc minifier: fixture/projects/next/archive-3/pages/dynamic/ssr-true-6d4aa8fc503b9d073aef/input.js",
 			"swc minifier: full/size/39ee86af2a2157bccd42915ff69b6d3abff2b725/input.js",
 			"swc minifier: pass-1/joda/2/input.js",
 			"terser compress: collapse_vars/collapse_vars_lvalues_drop_assign",
@@ -468,6 +465,7 @@ const SWC_SMALLER_BY_REASON = [
 		[
 			"swc minifier: fixture/issues/8643/input.js",
 			"swc minifier: fixture/issues/react-countup/1/input.js",
+			"swc minifier: fixture/projects/backbone/19/input.js",
 			"terser compress: blocks/keep_some_blocks",
 			"terser compress: dead-code/throw_assignment"
 		]

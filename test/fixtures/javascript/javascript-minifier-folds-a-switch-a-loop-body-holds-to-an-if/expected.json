@@ -1,15 +1,7 @@
 [
 	{
-		"relation": "idempotence",
-		"contains": "rename-only",
-		"presets": [
-			"default"
-		],
-		"why": "known bug: the mangler ranks the characters it names from by how often the source holds them, counted before the one pass prints, so the `switch`, `case` and `continue` the folds drop still count: its output ranks them otherwise and a second pass renames the label"
-	},
-	{
 		"relation": "second pass",
-		"contains": ";c()}",
+		"contains": "{for(;;)if(x===1)a();else y&&b()}else c();if(q){for(;;)x===1&&a(",
 		"presets": [
 			"default"
 		],
