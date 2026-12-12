@@ -2910,6 +2910,39 @@ const checkNumbers = (code, filename, facts) => {
 			}
 			const receiver = unwrapped(typeOf(object).type);
 			const listed = listElement(receiver);
+			// `a.set(b, at)` of a typed array of one class, and `fill` of copied items.
+			const typed = ARRAY_ELEMENTS.get(/** @type {string} */ (receiver));
+			if (
+				typed !== undefined &&
+				property === "set" &&
+				(args.length === 1 || args.length === 2) &&
+				args[0].type === receiver
+			) {
+				if (args.length === 2) {
+					store("i32", args[1], site.field(1, Field.arguments, node));
+				}
+				return of("void");
+			}
+			const filled =
+				typed !== undefined
+					? typed
+					: listed !== null &&
+						  isValueType(listed) &&
+						  optionalBase(listed) === null
+						? listed
+						: null;
+			if (
+				filled !== null &&
+				property === "fill" &&
+				args.length > 0 &&
+				args.length < 4
+			) {
+				store(filled, args[0], site.field(0, Field.arguments, node));
+				for (let i = 1; i < args.length; i++) {
+					store("i32", args[i], site.field(i, Field.arguments, node));
+				}
+				return of("void");
+			}
 			if (listed !== null) {
 				if (property === "push" && args.length > 0) {
 					for (const [i, arg] of args.entries()) {

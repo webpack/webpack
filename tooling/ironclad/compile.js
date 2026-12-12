@@ -6115,6 +6115,15 @@ const compile = async (
 						);
 					}
 					if (
+						receiver !== undefined &&
+						receiver !== null &&
+						(ARRAY_ELEMENTS.has(receiver) || listed !== null) &&
+						(property === "fill" ||
+							(property === "set" && ARRAY_ELEMENTS.has(receiver)))
+					) {
+						return lowerFillOrSet(node, object, receiver, property, args);
+					}
+					if (
 						listed !== null &&
 						(property === "includes" ||
 							property === "indexOf" ||
@@ -7806,14 +7815,14 @@ const compile = async (
 					return (
 						count <= parameters.length &&
 						count >= called.required &&
-						parameters
-							.slice(count)
-							.every(
-								(type) =>
-									type === "string" ||
-									isOwned(type) ||
-									(type !== null && facts.hosts.has(type))
-							)
+						parameters.slice(count).every(
+							// A boolean left out is `false`, as `undefined` reads in a condition.
+							(type) =>
+								type === "string" ||
+								type === "bool" ||
+								isOwned(type) ||
+								(type !== null && facts.hosts.has(type))
+						)
 					);
 				};
 
@@ -8360,6 +8369,161 @@ const compile = async (
 						]),
 						type: "void"
 					};
+				};
+
+				/**
+				 * @param {ExpressionRef} index an index as `fill` takes it, negative from the end
+				 * @param {() => ExpressionRef} length the length, read as often as needed
+				 * @returns {ExpressionRef} the index, within `0` to the length
+				 */
+				const relativeIndex = (index, length) => {
+					const at = addLocal(binaryen.i32);
+					const read = () => module.local.get(at, binaryen.i32);
+					return module.block(
+						null,
+						[
+							module.local.set(at, index),
+							module.if(
+								module.i32.lt_s(read(), module.i32.const(0)),
+								module.local.set(at, module.i32.add(read(), length()))
+							),
+							module.select(
+								module.i32.lt_s(read(), module.i32.const(0)),
+								module.i32.const(0),
+								module.select(
+									module.i32.gt_s(read(), length()),
+									length(),
+									read()
+								)
+							)
+						],
+						binaryen.i32
+					);
+				};
+
+				/**
+				 * `a.fill(value, start, end)` of a typed array or an array of copied items,
+				 * a string one released as it is replaced; `a.set(b, at)` of two typed
+				 * arrays of one class, a copy, past `a`'s end stopping the program as
+				 * JavaScript throws a `RangeError`.
+				 * @param {number} node the call
+				 * @param {number} object the array
+				 * @param {string} type its type
+				 * @param {string} property `fill` or `set`
+				 * @param {number[]} args what the call passes
+				 * @returns {Lowered} the call
+				 */
+				const lowerFillOrSet = (node, object, type, property, args) => {
+					const typed = ARRAY_ELEMENTS.get(type);
+					const element =
+						typed === undefined
+							? /** @type {string} */ (listElement(type))
+							: typed;
+					const array = addLocal(binaryen.i32);
+					const get = (/** @type {number} */ local) =>
+						module.local.get(local, binaryen.i32);
+					const length = () =>
+						typed === undefined
+							? module.call(
+									`${ARRAYS_PREFIX}arrayLength`,
+									[get(array)],
+									binaryen.i32
+								)
+							: module.i32.load(0, 4, get(array));
+					if (typed === undefined) usesLists = true;
+					/** @type {ExpressionRef[]} */
+					const code = [
+						module.local.set(array, lendValue(object, type, "borrowMut", []))
+					];
+					if (property === "set") {
+						const source = addLocal(binaryen.i32);
+						const at = addLocal(binaryen.i32);
+						const shift = shiftOf(type);
+						code.push(
+							module.local.set(source, lendValue(args[0], type, "borrow", [])),
+							module.local.set(
+								at,
+								args.length === 2
+									? valueAs(args[1], "i32")
+									: module.i32.const(0)
+							),
+							module.if(
+								module.i32.gt_u(
+									module.i32.add(get(at), module.i32.load(0, 4, get(source))),
+									length()
+								),
+								module.unreachable()
+							),
+							module.memory.copy(
+								module.i32.add(
+									module.i32.add(get(array), module.i32.const(4)),
+									module.i32.shl(get(at), module.i32.const(shift))
+								),
+								module.i32.add(get(source), module.i32.const(4)),
+								module.i32.shl(
+									module.i32.load(0, 4, get(source)),
+									module.i32.const(shift)
+								)
+							)
+						);
+						return { expression: module.block(null, code), type: "void" };
+					}
+					const wasm = wasmType(element, binaryen);
+					const value = addLocal(wasm);
+					const index = addLocal(binaryen.i32);
+					const end = addLocal(binaryen.i32);
+					const label = `#fill${site.start(node)}`;
+					const address = () =>
+						typed === undefined
+							? module.call(
+									`${ARRAYS_PREFIX}arraySlot`,
+									[get(array), get(index)],
+									binaryen.i32
+								)
+							: module.i32.add(
+									module.i32.add(get(array), module.i32.const(4)),
+									module.i32.shl(get(index), module.i32.const(shiftOf(type)))
+								);
+					code.push(
+						module.local.set(value, valueAs(args[0], element)),
+						module.local.set(
+							index,
+							args.length > 1
+								? relativeIndex(valueAs(args[1], "i32"), length)
+								: module.i32.const(0)
+						),
+						module.local.set(
+							end,
+							args.length > 2
+								? relativeIndex(valueAs(args[2], "i32"), length)
+								: length()
+						),
+						module.loop(
+							label,
+							module.if(
+								module.i32.lt_s(get(index), get(end)),
+								module.block(null, [
+									...(isText(element)
+										? [
+												stringCall("stringRelease", [
+													loadAt(element, address())
+												]),
+												stringCall("stringRetain", [
+													module.local.get(value, wasm)
+												])
+											]
+										: []),
+									storeAt(element, address(), module.local.get(value, wasm)),
+									module.local.set(
+										index,
+										module.i32.add(get(index), module.i32.const(1))
+									),
+									module.br(label)
+								])
+							)
+						)
+					);
+					return { expression: module.block(null, code), type: "void" };
 				};
 
 				/**
