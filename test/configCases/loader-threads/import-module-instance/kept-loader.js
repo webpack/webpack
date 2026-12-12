@@ -11,7 +11,9 @@ module.exports = async function () {
 		await this.importModule("./esm.js")
 	);
 	// an ordinary import error stays the loader's to handle on the thread
-	const thrown = await this.importModule("./throwing.js").then(
+	const thrown = await /** @type {Promise<never>} */ (
+		this.importModule("./throwing.js")
+	).then(
 		() => false,
 		() => true
 	);

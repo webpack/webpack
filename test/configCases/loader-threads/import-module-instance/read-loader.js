@@ -34,9 +34,11 @@ const READ = {
  */
 module.exports = (name) =>
 	async function readLoader() {
-		const value = await this.importModule(`./${name}.js`);
+		const value = /** @type {never} */ (
+			await this.importModule(`./${name}.js`)
+		);
 		return `module.exports = ${JSON.stringify({
 			thread: onPoolThread(),
-			read: READ[name](/** @type {never} */ (value))
+			read: READ[name](value)
 		})};`;
 	};
