@@ -1,0 +1,74 @@
+"use strict";
+
+// Declarations taking a record, a tuple or an array apart, as the HTML parser's
+// `const { memo, noted } = table` and `const [parent, beforeNode] = fosterPlace()`.
+
+/** @import { i32 } from "../../../tooling/ironclad/numbers" */
+
+/** @typedef {{ memo: string[], noted: Int32Array, size: i32, name: string }} Table */
+/** @typedef {[i32, i32]} Pair */
+
+/**
+ * @param {i32} a a number
+ * @param {i32} b another
+ * @returns {Pair} their sum and difference
+ */
+const pairOf = (a, b) => [a + b, a - b];
+
+/**
+ * @param {Table} table a table whose columns are cleared
+ * @returns {void}
+ * @borrowMut table
+ */
+const clear = (table) => {
+	/** @bm */
+	const { memo, noted } = table;
+	memo.fill("");
+	noted.fill(0);
+};
+
+/**
+ * @param {Table} table a table
+ * @returns {string} its name, size and first entry
+ * @borrow table
+ */
+const describe = (table) => {
+	const { name: label, size, memo } = table;
+	return `${label}:${size}:${memo[0]}`;
+};
+
+/**
+ * @param {number[]} matrix a 2×2 matrix, row by row
+ * @returns {number} its determinant
+ * @borrow matrix
+ */
+const determinant = (matrix) => {
+	const [a, b, c, d] = matrix;
+	return a * d - b * c;
+};
+
+/**
+ * @param {i32} a a number
+ * @param {i32} b another
+ * @returns {string} what each pattern took apart
+ */
+function patterns(a, b) {
+	/** @mut */
+	/** @type {Table} */
+	const table = {
+		memo: ["x", "y"],
+		noted: new Int32Array(2),
+		size: 2,
+		name: "t"
+	};
+	table.noted[0] = a;
+	const before = `${describe(table)}${table.noted[0]}`;
+	clear(table);
+	let [sum, difference] = pairOf(a, b);
+	sum += 1;
+	/** @type {Pair} */
+	const [, second] = pairOf(b, a);
+	return `${before}|${describe(table)}${table.noted[0]}|${sum},${difference},${second}|${determinant([a, b, 1, 2])}`;
+}
+
+module.exports = { patterns };

@@ -3139,6 +3139,52 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * `const [a, b] = pair` names a tuple's fields or an array's items;
+		 * `const { a, b: c } = record`, a record's fields.
+		 * @param {number} pattern an array or object pattern
+		 * @param {string | null} type what it takes apart
+		 * @returns {[number, string | null][]} each name it binds, with its type, `null` where it is not known
+		 */
+		const patternTypes = (pattern, type) => {
+			const record =
+				type === null
+					? undefined
+					: classes.get(/** @type {string} */ (unwrapped(type)));
+			const element = listElement(type);
+			/** @type {[number, string | null][]} */
+			const names = [];
+			if (site.type(pattern) === NodeType.ArrayPattern) {
+				const count = site.fieldCount(Field.elements, pattern);
+				for (let i = 0; i < count; i++) {
+					const name = site.field(i, Field.elements, pattern);
+					if (name === 0 || site.type(name) !== NodeType.Identifier) continue;
+					const field =
+						record === undefined ? undefined : record.get(String(i));
+					names.push([name, field === undefined ? element : field]);
+				}
+				return names;
+			}
+			const count = site.fieldCount(Field.properties, pattern);
+			for (let i = 0; i < count; i++) {
+				const property = site.field(i, Field.properties, pattern);
+				if (site.type(property) !== NodeType.Property) continue;
+				const key = site.field(0, Field.key, property);
+				const name = site.field(0, Field.value, property);
+				if (
+					site.flag(Flag.computed, property) ||
+					site.type(key) !== NodeType.Identifier ||
+					site.type(name) !== NodeType.Identifier
+				) {
+					continue;
+				}
+				const field =
+					record === undefined ? undefined : record.get(site.name(key));
+				names.push([name, field === undefined ? null : field]);
+			}
+			return names;
+		};
+
+		/**
 		 * @param {number} node an expression
 		 * @returns {Typed} its type, recorded in the facts
 		 */
@@ -4004,6 +4050,28 @@ const checkNumbers = (code, filename, facts) => {
 										? collectionLiteral(init, declared)
 										: typeOf(init);
 						if (declared !== null) store(declared, value, init);
+						if (
+							site.type(id) === NodeType.ObjectPattern ||
+							site.type(id) === NodeType.ArrayPattern
+						) {
+							const lentMutably = markedMut(
+								code,
+								comments,
+								site.start(node),
+								"borrowMut"
+							);
+							for (const [name, type] of patternTypes(
+								id,
+								declared === null ? value.type : declared
+							)) {
+								scopes[scopes.length - 1].set(site.name(name), type);
+								if (facts) {
+									facts.types.set(rangeKey(site, name), type);
+									if (lentMutably) facts.lentMutably.add(rangeKey(site, name));
+								}
+							}
+							continue;
+						}
 						if (site.type(id) === NodeType.Identifier) {
 							const type = declared === null ? value.type : declared;
 							scopes[scopes.length - 1].set(site.name(id), type);

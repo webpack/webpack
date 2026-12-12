@@ -2502,7 +2502,20 @@ describe("ironclad/compiled programs", () => {
 					["<br <p", 1]
 				]),
 				...callsOf("marks", [["p"], ["/p"], ["//p"], ["/"], ["//"], ["/br"]]),
-				...callsOf("places", [[0], [2]])
+				...callsOf("places", [[0], [2]]),
+				...callsOf("shared", [[1], [3]])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on declarations taking a record, a tuple or an array apart", async () => {
+		expect(
+			await differences("patterns", [
+				...callsOf("patterns", [
+					[3, 5],
+					[0, 0],
+					[-2, 7]
+				])
 			])
 		).toEqual([]);
 	});
@@ -2525,7 +2538,14 @@ describe("ironclad/compiled programs", () => {
 				"refused-layouts.js:107:9: `unknowable` is left out: it needs a type for each parameter and for what it returns",
 				"refused-layouts.js:117:20: a spread copies numbers and strings only: its field of `{ label: string }` would need a clone",
 				"refused-layouts.js:127:34: `{ kind: string }` has no field `extra` (mismatched-types)",
-				"refused-layouts.js:140:20: a spread copies numbers and strings only: its field of `{ label: string } | undefined` would need a clone"
+				"refused-layouts.js:140:20: a spread copies numbers and strings only: its field of `{ label: string } | undefined` would need a clone",
+				"refused-layouts.js:148:21: a pattern takes apart a record, a tuple or an array",
+				"refused-layouts.js:158:10: Property is not supported yet",
+				"refused-layouts.js:168:9: ArrayPattern is not supported yet",
+				"refused-layouts.js:178:10: a variable needs a number type and an initial value",
+				"refused-layouts.js:205:9: error[E0507]: cannot move out of a static's field, which its function lends back",
+				"refused-layouts.js:214:10: RestElement is not supported yet",
+				"refused-layouts.js:222:18: a pattern takes apart a record, a tuple or an array"
 			].join("\n")
 		);
 	});
