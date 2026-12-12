@@ -222,6 +222,20 @@ function lent(count, probe) {
 	return found[0] + lists.size;
 }
 
+/**
+ * @returns {Set<i32>} a new set, moved out
+ */
+function made() {
+	return new Set([1]);
+}
+
+/**
+ * @returns {boolean} a lookup in a temporary set, released when the statement ends
+ */
+function temporary() {
+	return made().has(1);
+}
+
 module.exports = {
 	chunk,
 	churn,
@@ -233,6 +247,7 @@ module.exports = {
 	modifierCount,
 	narrow,
 	nested,
+	temporary,
 	wide,
 	zeros
 };
