@@ -309,8 +309,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what oxc's `peephole/minimize_conditional_expression.rs` tests cover",
 		[
-			"oxc minifier: peephole/minimize_conditional_expression.rs:minimize_conditional_exprs:d22ba215",
-			"oxc minifier: peephole/minimize_conditional_expression.rs:test_minimize_conditional_numeric:ffb5af88"
+			"oxc minifier: peephole/minimize_conditional_expression.rs:minimize_conditional_exprs:d22ba215"
 		]
 	],
 	[
