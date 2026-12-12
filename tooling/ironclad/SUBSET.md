@@ -522,6 +522,11 @@ an object literal, stay refused (`no-accessor`). A top-level function declared
 `@this {C}` takes a `C` as `this`, lent first: `fn.call(instance, …)` calls
 it, as Rust calls a method by its path, `C::fn(&instance, …)`.
 
+A function returning `T | null` of an owned `T` returns `null`, or a
+`cond ? new T() : null`, as Rust's `None` and `Some`. A namespace's function
+typed by its `F` alone, `modes.inBody = (t) => …`, borrows what it is given,
+as a callback written in place does.
+
 A field typed `T | undefined`, for an owned `T`, is Rust's `Option<Box<T>>`: a
 pointer that is null for `undefined`. `=== undefined` and `!== undefined` test
 it; writing `undefined` releases what it held. Using it as its `T`, as
