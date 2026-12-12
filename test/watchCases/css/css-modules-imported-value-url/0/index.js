@@ -13,10 +13,13 @@ it("should write the current asset URL of an imported url() value", () => {
 	);
 	expect(asset).toBeDefined();
 	const css = fs.readFileSync(path.join(__dirname, "main.css"), "utf-8");
-	const url = `background-image: url(${asset.name});`;
-	expect(css.split(url)).toHaveLength(3);
+	const url = new RegExp(
+		`background-image:\\s*url\\(${asset.name.replace(/\./g, "\\.")}\\)`,
+		"g"
+	);
+	expect(css.match(url)).toHaveLength(2);
 	const tone = WATCH_STEP === "2" || WATCH_STEP === "3" ? "blue" : "red";
-	expect(css).toContain(`color: ${tone};`);
+	expect(css).toMatch(new RegExp(`color:\\s*${tone}[;}]`));
 	expect(style.tone).toBe(tone);
 	expect(reexport.tone).toBe(tone);
 });

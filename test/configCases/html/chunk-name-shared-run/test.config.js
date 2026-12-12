@@ -2,6 +2,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const quoteAttributes = require("../_helpers/quoteAttributes");
 
 module.exports = {
 	findBundle() {
@@ -12,10 +13,10 @@ module.exports = {
 		const read = (file) => fs.readFileSync(path.join(dir, file), "utf8");
 		// Only `main.js` runs here, so read what the pages would load.
 		const pair = read("pair.js");
-		expect(pair).toContain(".pairFirst = ");
-		expect(pair).toContain(".pairSecond = ");
+		expect(pair).toMatch(/\.pairFirst\s*=/);
+		expect(pair).toMatch(/\.pairSecond\s*=/);
 		for (const page of ["a.html", "b.html"]) {
-			expect(read(page)).toMatch(/<script[^>]*src="pair\.js"/);
+			expect(quoteAttributes(read(page))).toMatch(/<script[^>]*src="pair\.js"/);
 		}
 	}
 };

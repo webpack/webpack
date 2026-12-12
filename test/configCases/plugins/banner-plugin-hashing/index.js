@@ -9,10 +9,16 @@ const parseBanner = banner => {
 		}, {});
 };
 
-var source = require("fs")
-	.readFileSync(__filename, "utf-8")
-	.split("\n")
-	.slice(0, 1)[0];
+// a minimizer moves the banner into a license file beside the bundle
+var source = process.env.WEBPACK_TEST_MINIMIZE
+	? require("fs")
+			.readFileSync(`${__filename}.LICENSE.txt`, "utf-8")
+			.split("\n")
+			.find(line => line.startsWith("/*! fullhash:"))
+	: require("fs")
+			.readFileSync(__filename, "utf-8")
+			.split("\n")
+			.slice(0, 1)[0];
 
 const banner = parseBanner(source);
 const REGEXP_HASH = /^[A-Za-z0-9]{20}$/;

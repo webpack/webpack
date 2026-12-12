@@ -1,5 +1,7 @@
 "use strict";
 
+const exportNames = require("../_helpers/exportNames");
+
 /** @import { Compilation, Configuration } from "../../../../" */
 
 /** @type {Configuration} */
@@ -51,6 +53,12 @@ module.exports = {
 			const handler = (compilation) => {
 				compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
 					const source = assets["bundle0.mjs"].source();
+					const names = exportNames(String(source));
+					expect(names).toEqual(expect.arrayContaining(["logo", "value"]));
+					expect(names).not.toEqual(expect.arrayContaining(["T"]));
+					expect(names).not.toEqual(expect.arrayContaining(["NamedT"]));
+					// a minimizer renames the local bindings
+					if (process.env.WEBPACK_TEST_MINIMIZE) return;
 					expect(source).toContain(
 						"export { file_namespaceObject as logo, value };"
 					);

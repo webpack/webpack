@@ -76,6 +76,8 @@ module.exports = {
 							additionalAssets: true
 						},
 						(assets) => {
+							// called again for each later batch, such as a minimizer's license files
+							if (!assets[newName]) return;
 							compilation.updateAsset(newName, assets[newName], {
 								additionalAgain: true
 							});

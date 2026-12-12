@@ -8,10 +8,10 @@ const css = () =>
 
 it("should keep a stylesheet imported with an invalid media query inside its wrappers", () => {
 	expect(css()).toMatch(
-		/@layer y \{\n\t@supports \(display: grid\) \{\n\t\t@media not all \{\n\t\t\t\.c \{\n\t\t\t\tcolor: green;\n\t\t\t\}\n\t\t\}\n\t\}\n\}/
+		/@layer y\s*\{\s*@supports\s*\(display:\s*grid\)\s*\{\s*@media not all\s*\{\s*\.c\s*\{\s*color:\s*green;?\s*\}\s*\}\s*\}\s*\}/
 	);
 });
 
 it("should only drop the invalid query of a media query list", () => {
-	expect(css()).toMatch(/@media screen, not all \{\n\t\.d \{/);
+	expect(css()).toMatch(/@media screen,\s*not all\s*\{\s*\.d\s*\{/);
 });

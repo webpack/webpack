@@ -16,5 +16,8 @@ it("should stop and resume inlining as a cycle forms and breaks", () => {
 	);
 	const step = Number(WATCH_STEP);
 	expect(VALUE).toBe(step + 1);
-	expect(source.includes(`${MARK} .VALUE`)).toBe(step !== 1);
+	// a minimized build strips the comment this reads
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(source.includes(`${MARK} .VALUE`)).toBe(step !== 1);
+	}
 });

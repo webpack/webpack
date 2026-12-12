@@ -16,13 +16,13 @@ it("should bake each depth's specifier whatever names the chunk", () => {
 	const read = (dir, prefix) => {
 		const found = fs
 			.readdirSync(path.join(outputPath, dir))
-			.find((name) => name.startsWith(prefix));
+			.find((name) => name.startsWith(prefix) && name.endsWith(".mjs"));
 		return fs.readFileSync(path.join(outputPath, dir, found), "utf8");
 	};
-	expect(read(".", `flat-${__INDEX__}`)).toContain(
-		'"./asset.txt", import.meta.url'
+	expect(read(".", `flat-${__INDEX__}`)).toMatch(
+		/["'`]\.\/asset\.txt["'`],\s*import\.meta\.url/
 	);
-	expect(read("nested", `deep-${__INDEX__}`)).toContain(
-		'"../asset.txt", import.meta.url'
+	expect(read("nested", `deep-${__INDEX__}`)).toMatch(
+		/["'`]\.\.\/asset\.txt["'`],\s*import\.meta\.url/
 	);
 });

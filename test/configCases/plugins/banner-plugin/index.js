@@ -1,8 +1,15 @@
 const fs = require("fs");
 const path = require("path");
 
+// a minimizer moves the banners into a license file beside the bundle
+const read = (file) =>
+	fs.readFileSync(file, "utf-8") +
+	(process.env.WEBPACK_TEST_MINIMIZE
+		? `\n${fs.readFileSync(`${file}.LICENSE.txt`, "utf-8")}`
+		: "");
+
 it("should contain banner in bundle0 chunk", () => {
-	const source = fs.readFileSync(__filename, "utf-8");
+	const source = read(__filename);
 	expect(source).toMatch("A test value");
 	expect(source).toMatch("banner is a string");
 	expect(source).toMatch("banner is a function");
@@ -19,7 +26,7 @@ it("should contain banner in bundle0 chunk", () => {
 });
 
 it("should not contain banner in vendors chunk", () => {
-	const source = fs.readFileSync(path.join(__dirname, "vendors.js"), "utf-8");
+	const source = read(path.join(__dirname, "vendors.js"));
 	expect(source).not.toMatch("/*! A test value */");
 	expect(source).toMatch("/*! A test value in single file */");
 	expect(source).toMatch("/*! Match test file */");

@@ -1,5 +1,8 @@
 import "./style.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -41,5 +44,8 @@ it("should close the media wrapper of a stylesheet ending in a backslash", () =>
 		path.join(__dirname, `bundle${__STATS_I__}.css`),
 		"utf-8"
 	);
-	expect(topLevelPreludes(css)).toEqual(["@media print", ".after"]);
+	// The minifier drops the `@media print` wrapper, which holds no valid rule.
+	expect(topLevelPreludes(css)).toEqual(
+		MINIMIZE ? [".after"] : ["@media print", ".after"]
+	);
 });

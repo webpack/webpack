@@ -20,12 +20,19 @@ it("should load a chunk from inside an ESM worker", async () => {
 it("should emit the analyzable literal inside the worker chunk", () => {
 	const workerChunk = fs
 		.readdirSync(__STATS__.outputPath)
-		.find((f) => f.startsWith("worker_js"));
+		.find((f) => !f.endsWith(".LICENSE.txt") && f.startsWith("worker_js"));
 	const source = fs.readFileSync(
 		path.join(__STATS__.outputPath, workerChunk),
 		"utf8"
 	);
 
+	if (__MINIFIED__) {
+		// the chunk-imports map is renamed, its literal `import()` stays
+		expect(source).toMatch(
+			/\{[^{}]*:\s*\(\)\s*=>\s*import\(["']\.\/lazy_js\.mjs["']\)/
+		);
+		return;
+	}
 	expect(source).toContain(`${"chunkImports"} = {`);
 	expect(source).toContain('"./lazy_js.mjs")');
 });

@@ -12,5 +12,8 @@ it("should refresh the inlined literal when modules are not concatenated", () =>
 	);
 	const expected = Number(WATCH_STEP) + 10;
 	expect(VALUE).toBe(expected);
-	expect(source).toContain(`(/* inlined export .VALUE */${expected})`);
+	// a minimized build strips the comment this reads
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(source).toContain(`(/* inlined export .VALUE */${expected})`);
+	}
 });

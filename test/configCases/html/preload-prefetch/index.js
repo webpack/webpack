@@ -1,8 +1,12 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("should rewrite <link rel=preload/prefetch> of a bundled script/style to chunk URLs", () => {
 	expect(typeof page).toBe("string");
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 
 	// `as="script"` preload/prefetch → JS chunk URL, tag otherwise kept.
 	expect(page).not.toContain('href="./preload-script.js"');

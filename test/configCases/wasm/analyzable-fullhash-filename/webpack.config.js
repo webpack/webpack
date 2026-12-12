@@ -4,6 +4,7 @@
 // analyzable call site reserves a stand-in that the deferred pass fills in.
 
 const webpack = require("../../../../");
+const { needle } = require("../_helpers/minifiedNeedle");
 
 /** @import { Configuration } from "../../../../" */
 
@@ -48,7 +49,8 @@ const base = (
 			__INDEX__: JSON.stringify(index),
 			__CHUNK_DIR__: JSON.stringify(`${name}-chunks`),
 			__BAKED__: JSON.stringify(baked),
-			__RUNS__: JSON.stringify(runs)
+			__RUNS__: JSON.stringify(runs),
+			__BY_ID_AND_HASH__: needle('__webpack_require__.v(exports, module.id, "')
 		})
 	]
 });

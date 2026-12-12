@@ -1,7 +1,9 @@
 const fs = require("fs");
 const path = require("path");
 
-const page = require("./page.html");
+const pageSource = require("./page.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const page = quoteAttributes(pageSource);
 
 const pageContent = typeof page === "string" ? page : "";
 

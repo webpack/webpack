@@ -5,14 +5,23 @@ import sheet from "./sheet.css" with { type: "css" };
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
+/**
+ * The minifier drops the quotes of a `url()`; put them back to match either way.
+ * @param {string} css CSS text
+ * @returns {string} CSS text with every `url()` quoted
+ */
+const quoteUrls = (css) => css.replace(/url\(([^"')\s]+)\)/g, 'url("$1")');
+
 const readCss = () =>
-	fs
-		.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8")
-		.replace(/\/\*[^]*?\*\//g, "");
+	quoteUrls(
+		fs
+			.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8")
+			.replace(/\/\*[^]*?\*\//g, "")
+	);
 
 it("should give an external @import the conditions of the stylesheets importing it", () => {
-	expect(readCss()).toContain(
-		'@import url("https://test.cases/nested.css") layer(base) supports(display: grid) screen;'
+	expect(readCss()).toMatch(
+		/@import url\("https:\/\/test\.cases\/nested\.css"\) layer\(base\) supports\(display:\s*grid\) screen;/
 	);
 });
 
@@ -36,8 +45,10 @@ it("should merge media types containing comments and escapes", () => {
 });
 
 it("should keep an external @import of a text stylesheet in its text", () => {
-	expect(text).toContain('@import url("https://test.cases/in-text.css");');
-	expect(text).toContain(".text { color: green; }");
+	expect(quoteUrls(text)).toContain(
+		'@import url("https://test.cases/in-text.css");'
+	);
+	expect(text).toMatch(/\.text\s*\{\s*color:\s*green;?\s*\}/);
 	expect(readCss()).not.toContain("in-text.css");
 });
 

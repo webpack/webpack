@@ -1,19 +1,24 @@
 import root from "./text-root.text.css";
 import leaf from "./text-leaf.text.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const STATS = __STATS__.children[__STATS_I__];
+// The minimizer declares `@charset` only where the text needs one, and this is ASCII.
+const CHARSET = MINIMIZE ? null : ["@charset"];
 
 it("should concatenate text-export css modules", () => {
 	expect(typeof root).toBe("string");
 	expect(typeof leaf).toBe("string");
 
 	// Single @charset at byte 0 even after concatenating a chain.
-	expect(root.match(/@charset/g)).toEqual(["@charset"]);
-	expect(root.startsWith('@charset "UTF-8";\n')).toBe(true);
+	expect(root.match(/@charset/g)).toEqual(CHARSET);
+	if (CHARSET) expect(root.startsWith('@charset "UTF-8";\n')).toBe(true);
 	expect(root).toContain(".text-leaf");
 	expect(root).toContain(".text-root");
 
-	expect(leaf.match(/@charset/g)).toEqual(["@charset"]);
+	expect(leaf.match(/@charset/g)).toEqual(CHARSET);
 });
 
 it("should fold every text module into a single concatenated module", () => {
@@ -32,8 +37,7 @@ it("should not include the require runtime in the text-export bundle", () => {
 	);
 
 	// The webpack require runtime template defines a private cache variable, so that
-	// name detects whether the runtime was pulled in. Assembled at runtime so this
-	// file's own source does not match itself once inlined.
-	const marker = `__webpack_${"module"}_cache__`;
-	expect(source).not.toContain(marker);
+	// name detects whether the runtime was pulled in. The class keeps the pattern from
+	// matching this file's own source once inlined.
+	expect(source).not.toMatch(/__webpack_module_[c]ache__/);
 });

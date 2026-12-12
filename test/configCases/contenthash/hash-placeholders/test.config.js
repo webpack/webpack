@@ -86,9 +86,12 @@ module.exports = {
 			// resolve to a file that exists, or the browser 404s on it.
 			const htmlContent = fs.readFileSync(path.join(dir, html), "utf8");
 
-			const imgMatch = htmlContent.match(/<img src="([^"]+)"/);
+			// a minimizer drops the attribute quotes
+			const imgMatch = htmlContent.match(/<img src="?([^"\s>]+)/);
 			expect(imgMatch).not.toBeNull();
-			const linkMatch = htmlContent.match(/<link rel="icon" href="([^"]+)"/);
+			const linkMatch = htmlContent.match(
+				/<link rel="?icon"? href="?([^"\s>]+)/
+			);
 			expect(linkMatch).not.toBeNull();
 
 			// Resolve each URL against the HTML's own location. `htmlFilename` /
@@ -117,6 +120,13 @@ module.exports = {
 			// The other half of html-webpack-plugin#1814: the runtime holds the
 			// chunkId-to-hash mapping each chunk's URL is built from, and a drift 404s.
 			const bundleContent = fs.readFileSync(path.join(dir, bundle), "utf8");
+			// every async chunk's hash sits in the runtime that builds its URL
+			for (const f of files) {
+				const chunk = /^async\.\w+\.([a-f0-9]+)\.(?:js|css)$/.exec(f);
+				if (chunk) expect(bundleContent).toContain(chunk[1]);
+			}
+			// a minimizer renames the runtime the URL helpers are parsed from below
+			if (process.env.WEBPACK_TEST_MINIMIZE) continue;
 
 			// Locate a chunk-URL helper (`u` / `k`), anchored on `chunkId` and the `".<ext>"`
 			// tail so arrow, `return` and `function` forms all match. `<expr>` is a per-chunk

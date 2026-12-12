@@ -14,8 +14,8 @@ it("should scope a custom property declaration named through a @value", () => {
 		"\\.value-dashed-decl-style_module_css-declares-through-value\\s*\\{([^}]*)\\}"
 	).exec(css);
 	expect(rule).not.toBe(null);
-	expect(rule[1]).toContain(`${scoped}: blue`);
+	expect(rule[1]).toMatch(new RegExp(`${scoped}:\\s*blue`));
 	// the unscoped name must not survive anywhere in the output
 	expect(css).not.toMatch(/--theme-color:/);
-	expect(css).toMatch(new RegExp(`color: var\\(${scoped}\\)`));
+	expect(css).toMatch(new RegExp(`color:\\s*var\\(${scoped}\\)`));
 });

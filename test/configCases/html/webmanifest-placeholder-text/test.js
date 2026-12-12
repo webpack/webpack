@@ -1,5 +1,9 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
 /**
  * @param {string} name emitted file
@@ -10,7 +14,7 @@ const read = (name) =>
 
 const [, manifestFile] =
 	/** @type {RegExpMatchArray} */
-	(read("page.html").match(/<link rel="manifest" href="([^"]+)">/));
+	(quoteAttributes(read("page.html")).match(/<link rel="manifest" href="([^"]+)">/));
 const manifest = JSON.parse(read(manifestFile));
 
 it("should keep placeholder-like text in a manifest value and key", () => {

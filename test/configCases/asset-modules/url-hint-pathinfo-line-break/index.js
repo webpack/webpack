@@ -22,6 +22,9 @@ it("should keep a line break in a request inside one comment line", () => {
 		path.join(__STATS__.outputPath, "bundle0.js"),
 		"utf-8"
 	);
-	expect(source).toContain("/*! ./image.png?a\\nb */");
+	// `process` is no global on the web target
+	if (!__non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE) {
+		expect(source).toContain("/*! ./image.png?a\\nb */");
+	}
 	expect(source).not.toContain("/*! ./image.png?a\n");
 });

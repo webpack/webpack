@@ -1,5 +1,7 @@
 "use strict";
 
+const minifiedFlag = require("../_helpers/minifiedFlag");
+
 /** @import { Configuration } from "../../../../" */
 
 // A worker loading its own chunks through something other than `import` keeps that
@@ -7,6 +9,7 @@
 
 /** @type {Configuration} */
 module.exports = {
+	plugins: [minifiedFlag()],
 	target: "node14",
 	mode: "development",
 	devtool: false,

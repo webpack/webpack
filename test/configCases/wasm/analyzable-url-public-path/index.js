@@ -14,10 +14,10 @@ const chunk = () =>
 	);
 
 it("should bake the binary's url in the expected form", () => {
-	expect(chunk()).toContain(__WASM_REF__);
+	expect(chunk()).toMatch(__WASM_REF__);
 });
 
 it("should not assemble the binary's url at runtime", () => {
 	// Needle built at runtime so it is not a source string literal here.
-	expect(chunk()).not.toContain(`new URL(${"__webpack_require__"}.p + `);
+	expect(chunk()).not.toMatch(/new URL\([\w$]+\.p\s*\+/);
 });

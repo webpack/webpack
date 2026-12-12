@@ -13,6 +13,6 @@ it("should ship the global polyfill when a css chunk is loaded", async () => {
 		path.join(outputPath, "loading/main.mjs"),
 		"utf-8"
 	);
-	expect(source).toContain(GLOBAL_MODULE);
-	expect(source).toContain(GLOBAL_HELPER);
+	expect(source).toMatch(GLOBAL_MODULE);
+	expect(source).toMatch(GLOBAL_HELPER);
 });

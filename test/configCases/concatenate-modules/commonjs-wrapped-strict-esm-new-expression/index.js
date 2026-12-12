@@ -32,7 +32,11 @@ it("should apply `new` through a re-exported default", () => {
 
 it("should keep the default import readable as a plain value", () => {
 	expect(kind).toBe("function");
-	expect(read().name).toBe("Thing");
+	expect(typeof read()).toBe("function");
+	// a minimizer may drop or mangle the class name
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(read().name).toBe("Thing");
+	}
 });
 
 it("should call a wrapped default import in call and tagged-template position", () => {

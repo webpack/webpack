@@ -1,0 +1,11 @@
+const worker = new Worker(new URL("./worker.js", import.meta.url));
+const shared = new SharedWorker(new URL("./shared.js", import.meta.url));
+navigator.serviceWorker.register(new URL("./service-worker.js", import.meta.url));
+importScripts("./classic.js");
+const lazy = import("./lazy.js");
+const resolved = import.meta.resolve("./resolved.js");
+const required = require("./required.js");
+const path = require.resolve("./path.js");
+const label = "label";
+console.log(worker, shared, lazy, resolved, required, path, label);
+export { reexported } from "./reexported.js";

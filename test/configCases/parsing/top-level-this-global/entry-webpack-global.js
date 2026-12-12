@@ -2,18 +2,30 @@ require("./common");
 
 const realGlobal = require("./real-global");
 
-// built rather than written out, so the needle is not in the bundle it reads
-const globalThisAccess = ["globalThis", "fromEntry"].join(".");
-const runtimeGlobalAccess = ["__webpack_require__", "g", "fromEntry"].join(".");
-const runtimeGlobalDefinition = ["__webpack_require__", "g = "].join(".");
+// built rather than written out, so the needle is not in the bundle it reads;
+// a local function, so a minimizer can't fold the needle into one literal
+const join = (...parts) => parts.join(".");
+const globalThisAccess = join("globalThis", "fromEntry");
+const runtimeGlobalAccess = join("__webpack_require__", "g", "fromEntry");
+const runtimeGlobalDefinition = join("__webpack_require__", "g = ");
+
+// a minimizer renames the runtime, so there match its shape
+const MINIMIZE = process.env.WEBPACK_TEST_MINIMIZE;
+const minified = {
+	[globalThisAccess]: /\bglobalThis\.fromEntry\b/,
+	[runtimeGlobalAccess]: /[\w$]\.g\.fromEntry\b/,
+	[runtimeGlobalDefinition]: /[\w$]\.g\s*=/
+};
+const has = (source, needle) =>
+	MINIMIZE ? minified[needle].test(source) : source.includes(needle);
 
 it("should spell the global object as __webpack_require__.g", () => {
 	const source = require("fs").readFileSync(__filename, "utf8");
 
-	expect(source).toContain(runtimeGlobalAccess);
-	expect(source).not.toContain(globalThisAccess);
+	expect(has(source, runtimeGlobalAccess)).toBe(true);
+	expect(has(source, globalThisAccess)).toBe(false);
 	// and a target without the binding carries the polyfill
-	expect(source).toContain(runtimeGlobalDefinition);
+	expect(has(source, runtimeGlobalDefinition)).toBe(true);
 });
 
 this.fromEntry = "entry";

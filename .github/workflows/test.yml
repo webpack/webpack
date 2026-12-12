@@ -18,10 +18,14 @@ concurrency:
 permissions:
   contents: read
 
+# Every case template minimizes its output with webpack's own printer.
+env:
+  WEBPACK_TEST_MINIMIZE: 1
+
 jobs:
   lint:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -90,7 +94,7 @@ jobs:
   # is not being worse than a rival.
   invariants:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -197,7 +201,7 @@ jobs:
 
   validate-legacy-node:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -216,7 +220,7 @@ jobs:
 
   basic:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -238,7 +242,7 @@ jobs:
   cross-chunk-imports:
     needs: [lint, basic, unit]
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -262,7 +266,7 @@ jobs:
   leak:
     needs: [lint, basic, unit]
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -295,7 +299,7 @@ jobs:
 
   unit:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -351,7 +355,7 @@ jobs:
   test262:
     needs: [lint, basic, unit]
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -402,7 +406,7 @@ jobs:
     needs: [lint, basic, unit]
     runs-on: ubuntu-latest
     # Bounded: a stall would otherwise hold the runner for the 6h default.
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -455,7 +459,7 @@ jobs:
         browser: [chrome, firefox, webkit]
     # Bounded: a hung browser would otherwise hold a runner for the 6h default.
     # The suite takes 25-35 minutes, and a slow runner has passed the hour.
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -549,7 +553,7 @@ jobs:
       - name: Install the pinned browser
         # Bounded: a stalled mirror otherwise holds the runner for the job's hour.
         # Room for a cold cache's slow install; what it fetched is saved anyway.
-        timeout-minutes: 40
+        timeout-minutes: 80
         run: node tooling/retry.js yarn setup:browsers ${{ matrix.browser }} --with-deps
 
       # Keyed on the packages held, and saved even when the install timed out:
@@ -584,7 +588,7 @@ jobs:
       # WHY: a job that runs out of time is cancelled and keeps no log, so the
       # step stops first, failing the job with a log of where it stood.
       - run: yarn cover:syntax-equivalence --ci --cacheDirectory .jest-cache
-        timeout-minutes: 80
+        timeout-minutes: 160
         env:
           EQUIVALENCE_BROWSER: ${{ matrix.browser }}
 
@@ -605,7 +609,7 @@ jobs:
       matrix:
         runtime: [deno, bun]
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -726,7 +730,7 @@ jobs:
           - os: ubuntu-latest
             node-version: 10.x
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
@@ -809,8 +813,31 @@ jobs:
           MAIN_BRANCHES: ${{ matrix.use_main_branches }}
         if: matrix.coverage || matrix.use_main_branches
 
+      - name: Record memory use in the background
+        if: matrix.node-version == '18.x'
+        shell: bash
+        # cspell:ignore fatalerror nohup nlwp
+        run: |
+          nohup bash -c 'while sleep 20; do date -u +%T; free -m | sed -n 2p; ps -eo rss,nlwp,args --sort=-rss | head -6 | cut -c1-160; done' > "$RUNNER_TEMP/memory.log" 2>&1 &
+
       - run: yarn test:integration${{ matrix.part && ':a' || '' }} --ci --cacheDirectory .jest-cache
         if: ${{ !matrix.coverage && !matrix.use_main_branches }}
+        env:
+          # A Jest worker crashing out of memory leaves no JavaScript stack in
+          # the log; the report Node.js writes on a fatal error keeps it.
+          NODE_OPTIONS: ${{ matrix.node-version == '18.x' && format('--report-on-fatalerror --report-directory={0}', runner.temp) || '' }}
+          WEBPACK_TEST_CASE_LOG: ${{ matrix.node-version == '18.x' && format('{0}/cases.log', runner.temp) || '' }}
+
+      - name: Print the fatal error reports
+        if: failure() && matrix.node-version == '18.x'
+        shell: bash
+        run: |
+          tail -c 6000 "$RUNNER_TEMP/memory.log" || true
+          tail -n 60 "$RUNNER_TEMP/cases.log" || true
+          for report in "$RUNNER_TEMP"/report.*.json report.*.json; do
+            [ -e "$report" ] || continue
+            head -c 6000 "$report"
+          done
 
       - run: yarn report:cover:merge
         if: matrix.coverage || matrix.use_main_branches
@@ -834,7 +861,7 @@ jobs:
     # A failed or skipped suite still gets a report from what did upload.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

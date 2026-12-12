@@ -21,13 +21,14 @@ const read = (file) => fs.readFileSync(path.join(__dirname, file), "utf-8");
 /**
  * @param {string} css emitted CSS
  * @param {string} className local class name
- * @returns {string | null} the first declaration of that class
+ * @returns {string | null} the first declaration of that class, spaced as
+ * unminified CSS prints it, with a minifier's unitless zero read back as `0px`
  */
 const declarationOf = (css, className) => {
-	const match = new RegExp(`\\.[^\\s{]*${className} \\{\\s*([^;]+);`).exec(
-		css
-	);
-	return match && match[1];
+	const match = new RegExp(
+		`\\.[^\\s{]*${className}\\s*\\{\\s*([^:;}]+?)\\s*:\\s*([^;}]+?)\\s*[;}]`
+	).exec(css);
+	return match && `${match[1]}: ${match[2] === "0" ? "0px" : match[2]}`;
 };
 
 it("should generate modules that read a cycle after the cycle", () => {

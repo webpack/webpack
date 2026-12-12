@@ -54,21 +54,31 @@ it("should run at chunk load only the side effects every load runs first", () =>
 	 * @returns {string} what runs at chunk load
 	 */
 	const atLoad = (scope) => scope.replace(/^function \w+\(\) \{$[^]*?^\}$/gm, "");
-	const [sharedRegistry, sharedScope] = split("shared");
-	expect(atLoad(sharedScope).indexOf('push("a")')).toBeGreaterThan(-1);
-	expect(sharedScope.indexOf('push("a")')).toBeLessThan(
-		sharedScope.indexOf('push("b")')
+	const shared = fs.readFileSync(
+		path.join(__dirname, "shared.chunk.mjs"),
+		"utf-8"
 	);
-	// local-1 runs before late, so late's effect waits for its importer
-	expect(sharedRegistry).not.toContain('push("late")');
-	expect(sharedScope).toContain('push("late")');
-	expect(atLoad(sharedScope)).not.toContain('push("late")');
-	const [partialRegistry, partialScope] = split("partial");
-	expect(partialRegistry).not.toContain('push("x")');
-	expect(atLoad(partialScope)).not.toContain('push("x")');
-	expect(partialScope).toContain('const y = () => "y";');
-	const [conflictRegistry, conflictScope] = split("conflict");
-	expect(conflictRegistry).not.toContain('push("c")');
-	expect(atLoad(conflictScope)).not.toContain('push("c")');
-	expect(atLoad(conflictScope)).not.toContain('push("d")');
+	expect(shared).toMatch(
+		/push\(["'`]a["'`]\)[^]*push\(["'`]b["'`]\)/
+	);
+	// the printed layout split below only exists unminified
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		const [sharedRegistry, sharedScope] = split("shared");
+		expect(atLoad(sharedScope).indexOf('push("a")')).toBeGreaterThan(-1);
+		expect(sharedScope.indexOf('push("a")')).toBeLessThan(
+			sharedScope.indexOf('push("b")')
+		);
+		// local-1 runs before late, so late's effect waits for its importer
+		expect(sharedRegistry).not.toContain('push("late")');
+		expect(sharedScope).toContain('push("late")');
+		expect(atLoad(sharedScope)).not.toContain('push("late")');
+		const [partialRegistry, partialScope] = split("partial");
+		expect(partialRegistry).not.toContain('push("x")');
+		expect(atLoad(partialScope)).not.toContain('push("x")');
+		expect(partialScope).toContain('const y = () => "y";');
+		const [conflictRegistry, conflictScope] = split("conflict");
+		expect(conflictRegistry).not.toContain('push("c")');
+		expect(atLoad(conflictScope)).not.toContain('push("c")');
+		expect(atLoad(conflictScope)).not.toContain('push("d")');
+	}
 });

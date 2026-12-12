@@ -14,5 +14,5 @@ it("should inline the hash rather than read it back at runtime", () => {
 	);
 
 	expect(bundle).toContain(".compile.wasm");
-	expect(bundle).not.toContain(`${"__webpack_require__"}.h()`);
+	expect(bundle).not.toMatch(/[\w$]+\.h\(\)/);
 });

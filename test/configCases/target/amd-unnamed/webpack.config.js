@@ -16,7 +16,8 @@ module.exports = {
 	plugins: [
 		new webpack.BannerPlugin({
 			raw: true,
-			banner: "function define(deps, fn) { fn(); }\n"
+			// reads `deps` as a loader would, so a minimizer keeps the array
+			banner: "function define(deps, fn) { fn.apply(null, deps); }\n"
 		})
 	]
 };

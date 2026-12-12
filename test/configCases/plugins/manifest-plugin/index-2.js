@@ -89,7 +89,11 @@ it("should emit manifest with expected entries and paths with function publicPat
 				"/nested/foo.js"
 			],
 	]);
-	expect(Object.keys(assets).sort()).toEqual(
+	// a minimizer moves the pathinfo comments into license files
+	const keys = Object.keys(assets).filter(
+		(key) => !__non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE || !key.endsWith(".LICENSE.txt")
+	);
+	expect(keys.sort()).toEqual(
 		[
 			"commons-dependency_js.js",
 			"commons-dependency_js.js.map",

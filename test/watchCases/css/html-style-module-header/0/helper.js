@@ -2,7 +2,8 @@ const fs = require("fs");
 const path = require("path");
 
 // The header `output.pathinfo` writes above a sheet, and the module it names.
-const HEADER_REGEXP = /^\/\*!\*+!\*\\\n {2}!\*\*\* (.*) \*\*\*!\n {2}\\\*+\/\n/;
+// A minimized build drops the newline under it.
+const HEADER_REGEXP = /^\/\*!\*+!\*\\\n {2}!\*\*\* (.*) \*\*\*!\n {2}\\\*+\/\n?/;
 
 // The emitted page's one `<style>`, split into the header a build wrote and
 // what it heads.

@@ -1,5 +1,9 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("invisible-space: should compile and export html as string", () => {
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 });

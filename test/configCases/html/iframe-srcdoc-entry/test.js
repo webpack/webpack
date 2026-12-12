@@ -1,5 +1,9 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
 it("emits the entry .html (extract default) but not the inline srcdoc module", () => {
 	const files = fs.readdirSync(__dirname);
@@ -13,9 +17,9 @@ it("emits the entry .html (extract default) but not the inline srcdoc module", (
 	expect(htmlFiles).toEqual(["page.html"]);
 
 	// The srcdoc asset is still rewritten in place inside the emitted page.
-	const page = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
-	expect(page).toContain(
-		'srcdoc="<img src=&quot;handled-image.png&quot;>"'
+	const page = quoteAttributes(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8"));
+	expect(page).toMatch(
+		/srcdoc="<img src=(&quot;)?handled-image\.png(&quot;)?>"/
 	);
 	expect(page).not.toContain("./image.png");
 });

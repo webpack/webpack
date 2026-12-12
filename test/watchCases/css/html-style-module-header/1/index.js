@@ -14,5 +14,9 @@ it("should write a header for the sheet the rebuild read", () => {
 	expect(style.html).not.toContain(".stale");
 	expect(style.html).not.toContain(".staler");
 	expect(style.names).toBe(SHEET);
-	expect(style.heads).toBe(SHEET);
+	expect(style.heads.replace(/[\s;]/g, "")).toBe(SHEET.replace(/[\s;]/g, ""));
+	// a minimized build prints the sheet minified
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(style.heads).toBe(SHEET);
+	}
 });

@@ -7,6 +7,7 @@ it("should build a namespace object without Symbol where the environment has non
 	const fs = __non_webpack_require__("fs");
 	const path = __non_webpack_require__("path");
 	const shared = fs.readFileSync(path.join(__dirname, "shared-2-2.mjs"), "utf-8");
-	expect(shared).toContain("__esModule: { value: true }");
+	// a minimizer prints `true` as `!0`
+	expect(shared).toMatch(/__esModule:\s*\{\s*value:\s*(?:true|!0)\s*\}/);
 	expect(shared).not.toContain("Symbol");
 });

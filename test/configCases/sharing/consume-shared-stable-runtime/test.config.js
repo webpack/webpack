@@ -14,16 +14,22 @@ module.exports = {
 			"utf8"
 		);
 
-		const block =
-			/(?:var|let|const) moduleToHandlerMapping = \{([\s\S]*?)^[^\n]*?\};/m.exec(
-				src
-			);
+		// a minimizer renames the mapping and joins its lines, so there read
+		// every handler the runtime keys by module id
+		const block = process.env.WEBPACK_TEST_MINIMIZE
+			? [src, src]
+			: /(?:var|let|const) moduleToHandlerMapping = \{([\s\S]*?)^[^\n]*?\};/m.exec(
+					src
+				);
 		expect(block).not.toBeNull();
 
 		const ids = [];
 		let match;
+		const idRegex = process.env.WEBPACK_TEST_MINIMIZE
+			? /\b(\d+):\s*\(\)\s*=>/g
+			: regex;
 
-		while ((match = regex.exec(block[1])) !== null) {
+		while ((match = idRegex.exec(block[1])) !== null) {
 			ids.push(Number(match[1]));
 		}
 

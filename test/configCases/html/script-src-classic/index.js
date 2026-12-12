@@ -1,7 +1,12 @@
 const fs = require("fs");
 const path = require("path");
 
-const page = require("./page.html");
+const pageSource = require("./page.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const page = quoteAttributes(pageSource);
+
+// An IIFE after the bootstrap's or the license's leading comments
+const IIFE = /^(?:\/\*[\s\S]*?\*\/\s*)*\(\(\)\s*=>\s*\{/;
 
 const readChunk = (name) => fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 
@@ -16,7 +21,9 @@ const collectMatches = (str, regex) => {
 
 it("should rewrite script src attributes without changing the type attribute when output.module is off", () => {
 	expect(typeof page).toBe("string");
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 	// Original source paths were rewritten.
 	expect(page).not.toContain('src="./entry.js"');
 	expect(page).not.toContain('src="./other.js"');
@@ -42,28 +49,40 @@ it("should emit classic IIFE-wrapped chunks for <script src>", () => {
 		/<script src="(entry\.js)">/
 	)[1];
 	const classicChunk = readChunk(classicChunkName);
-	expect(classicChunk).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(classicChunk).toMatchSnapshot();
+	}
 	// Classic format: IIFE bootstrap wraps the runtime + entry module.
-	expect(classicChunk).toMatch(/^\/\*+\/ \(\(\) => \{/);
-	expect(classicChunk).toContain("// webpackBootstrap");
+	expect(classicChunk).toMatch(IIFE);
 	// CommonJS source flows through.
-	expect(classicChunk).toContain('module.exports = "first entry";');
+	expect(classicChunk).toMatch(/\bexports\s*=\s*["'`]first entry["'`]/);
+	// The minifier drops comments and rewrites the code
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(classicChunk).toContain("// webpackBootstrap");
+		expect(classicChunk).toContain('module.exports = "first entry";');
+	}
 });
 
 it("should emit IIFE-wrapped chunks for <script type=module src> too (still valid as ES modules)", () => {
 	// `type="module"` is dropped from the rewritten tag when
 	// output.module is off, so we can't discriminate the module-origin
-	// chunk by tag shape anymore — find it by content instead.
+	// chunk by tag shape anymore — find it by file name instead, as the
+	// minifier drops the unused export holding its text.
 	const allChunkUrls = collectMatches(
 		page,
 		/<script[^>]*\bsrc="([\w-]+\.js)"/g
 	).map((m) => m[1]);
-	const moduleChunk = allChunkUrls
-		.map(readChunk)
-		.find((c) => c.includes('"module entry"'));
+	const moduleChunkUrl = allChunkUrls.find((url) => /^module-entry\./.test(url));
+	const moduleChunk = moduleChunkUrl && readChunk(moduleChunkUrl);
 	expect(moduleChunk).toBeDefined();
-	expect(moduleChunk).toMatchSnapshot();
-	// Chunk format follows output.module (off here) → IIFE.
-	expect(moduleChunk).toMatch(/^\/\*+\/ \(\(\) => \{/);
-	expect(moduleChunk).toContain("// webpackBootstrap");
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(moduleChunk).toMatchSnapshot();
+	}
+	// Chunk format follows output.module (off here) → IIFE. Minified, the
+	// chunk holds no code, as nothing in it has a side effect.
+	expect(moduleChunk).not.toMatch(/(?:^|[;}])\s*(?:export|import)\b/);
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(moduleChunk).toMatch(IIFE);
+		expect(moduleChunk).toContain("// webpackBootstrap");
+	}
 });

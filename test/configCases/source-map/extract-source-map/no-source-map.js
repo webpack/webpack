@@ -1,2 +1,2 @@
-const a = 1;
+module.exports = 1;
 //#sourceMappingURL=no-source-map.map

@@ -31,12 +31,14 @@ const rimraf = require("rimraf");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
 const assertModuleGraph = require("../helpers/assertModuleGraph");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const compareWatchCompilation = require("../helpers/compareWatchCompilation");
 const copyDiff = require("../helpers/copyDiff");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
 const deprecationTracking = require("../helpers/deprecationTracking");
 const loadWatchConfig = require("../helpers/loadWatchConfig");
+const minimizeInline = require("../helpers/minimizeInline");
 const prepareOptions = require("../helpers/prepareOptions");
 const { remove } = require("../helpers/remove");
 
@@ -228,6 +230,14 @@ const describeCases = (config) => {
 								/** @type {number} */ idx
 							) => {
 								if (!options.mode) options.mode = "development";
+								if (process.env.WEBPACK_TEST_MINIMIZE) {
+									if (!options.optimization) options.optimization = {};
+									if (!options.optimization.minimize) {
+										options.optimization.minimize = true;
+									}
+									capMinimizeEcma(options);
+									minimizeInline(options);
+								}
 								if (!options.context) options.context = tempDirectory;
 								if (!options.entry) options.entry = "./index.js";
 								if (!options.target) options.target = "async-node";

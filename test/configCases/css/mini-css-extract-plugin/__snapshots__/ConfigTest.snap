@@ -97,25 +97,6 @@ body {
 `;
 
 exports[`ConfigTestCases css mini-css-extract-plugin exported tests should work with css modules 1`] = `
-"/*!******************************!*\\\\
-  !*** css ./style.module.css ***!
-  \\\\******************************/
-.E3ncvS {
-	background: red;
-}
-
-.bHJbOX {
-	color: green;
-}
-
-.PPFDk2 {
-	color: blue;
-}
-
-"
-`;
-
-exports[`ConfigTestCases css mini-css-extract-plugin exported tests should work with css modules 2`] = `
 Object {
   "a-class": "E3ncvS",
   "b__class": "bHJbOX",
@@ -124,6 +105,14 @@ Object {
 `;
 
 exports[`ConfigTestCases css mini-css-extract-plugin exported tests should work with css modules when named export false 1`] = `
+Object {
+  "a-class": "E3ncvS",
+  "b__class": "bHJbOX",
+  "cClass": "PPFDk2",
+}
+`;
+
+exports[`ConfigTestCases css mini-css-extract-plugin exported tests should work with css modules when named export false: css 1`] = `
 "/*!******************************!*\\\\
   !*** css ./style.module.css ***!
   \\\\******************************/
@@ -142,12 +131,23 @@ exports[`ConfigTestCases css mini-css-extract-plugin exported tests should work 
 "
 `;
 
-exports[`ConfigTestCases css mini-css-extract-plugin exported tests should work with css modules when named export false 2`] = `
-Object {
-  "a-class": "E3ncvS",
-  "b__class": "bHJbOX",
-  "cClass": "PPFDk2",
+exports[`ConfigTestCases css mini-css-extract-plugin exported tests should work with css modules: css 1`] = `
+"/*!******************************!*\\\\
+  !*** css ./style.module.css ***!
+  \\\\******************************/
+.E3ncvS {
+	background: red;
 }
+
+.bHJbOX {
+	color: green;
+}
+
+.PPFDk2 {
+	color: blue;
+}
+
+"
 `;
 
 exports[`ConfigTestCases css mini-css-extract-plugin exported tests should work with deeply chained local \`@import\` 1`] = `

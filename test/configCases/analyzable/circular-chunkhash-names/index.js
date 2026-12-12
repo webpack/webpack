@@ -13,7 +13,7 @@ it("should name a mutually importing pair without repairing either", () => {
 	const dir = __STATS__.outputPath;
 	const names = fs.readdirSync(dir).filter((n) => n.endsWith(".mjs"));
 	const emitted = (prefix) =>
-		/** @type {string} */ (names.find((n) => n.startsWith(prefix)));
+		/** @type {string} */ (names.find((n) => !n.endsWith(".LICENSE.txt") && n.startsWith(prefix)));
 	const read = (prefix) =>
 		fs.readFileSync(path.join(dir, emitted(prefix)), "utf8");
 

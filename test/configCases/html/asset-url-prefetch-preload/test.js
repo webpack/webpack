@@ -1,7 +1,13 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
-const page = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
+const page = quoteAttributes(
+	fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8")
+);
 
 it("should emit URL asset hints as <link> in the HTML head", () => {
 	// `webpackPreload` on the woff2 becomes a `<link rel="preload" as="font">`.

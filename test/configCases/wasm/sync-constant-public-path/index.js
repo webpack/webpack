@@ -11,7 +11,7 @@ it("should inline a public path that never changes", () => {
 		"utf8"
 	);
 
-	expect(bundle).toContain('fetch("https://cdn.test/" + ');
+	expect(bundle).toMatch(/fetch\(["'`]https:\/\/cdn\.test\/[^"'`]*["'`]\s*\+/);
 	// Nothing reads the global for a value that is already known.
-	expect(bundle).not.toContain(`${"__webpack_require__"}.p`);
+	expect(bundle).not.toMatch(/[\w$]\.p\b/);
 });

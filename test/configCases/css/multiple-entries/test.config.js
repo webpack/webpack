@@ -11,11 +11,14 @@ module.exports = {
 		// Sort: readdirSync order is filesystem-dependent (differs on Bun).
 		const files = fs
 			.readdirSync(options.output.path)
-			.filter((item) => !/stats/.test(item))
+			// The minimizer adds a license file beside each asset it extracts comments from.
+			.filter((item) => !/stats/.test(item) && !item.endsWith(".LICENSE.txt"))
 			.sort();
 
 		expect(files).toMatchSnapshot();
 
+		// The snapshots are of unminified output.
+		if (process.env.WEBPACK_TEST_MINIMIZE) return;
 		for (const file of files) {
 			if (!/\.css/.test(file)) continue;
 

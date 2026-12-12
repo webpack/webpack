@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
-exports[`ConfigCacheTestCases css reexport exported tests should work with asset modules 1`] = `
+exports[`ConfigCacheTestCases css reexport exported tests should work with asset modules: css 1`] = `
 "/*!************************************!*\\\\
   !*** css ./colors-more.module.css ***!
   \\\\************************************/
@@ -453,7 +453,7 @@ exports[`ConfigCacheTestCases css reexport exported tests should work with asset
 "
 `;
 
-exports[`ConfigCacheTestCases css reexport exported tests should work with asset modules 2`] = `
+exports[`ConfigCacheTestCases css reexport exported tests should work with asset modules 1`] = `
 Object {
   "--my-custom-property-1": "--color",
   "alias-other-selector": "other-selector-value",
@@ -532,7 +532,7 @@ Object {
 }
 `;
 
-exports[`ConfigCacheTestCases css reexport exported tests should work with asset modules 3`] = `
+exports[`ConfigCacheTestCases css reexport exported tests should work with asset modules: css 2`] = `
 "/*!************************************!*\\\\
   !*** css ./colors-more.module.css ***!
   \\\\************************************/
@@ -985,7 +985,7 @@ exports[`ConfigCacheTestCases css reexport exported tests should work with asset
 "
 `;
 
-exports[`ConfigCacheTestCases css reexport exported tests should work with asset modules 4`] = `
+exports[`ConfigCacheTestCases css reexport exported tests should work with asset modules 2`] = `
 Object {
   "--my-custom-property-1": "--color",
   "alias-other-selector": "other-selector-value",

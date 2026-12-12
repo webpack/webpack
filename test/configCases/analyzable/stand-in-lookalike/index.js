@@ -2,8 +2,12 @@ import fs from "fs";
 import path from "path";
 import { lookalikes } from "./lookalikes";
 
-// How source text spelling a reserved name reaches an ESM bundle.
-const escaped = (text) => text.replace("@@webpack", "@\\u0040webpack");
+// How source text spelling a reserved name reaches an ESM bundle; the minimizer
+// prints the escape back as the character it stands for.
+const escaped = (text) =>
+	process.env.WEBPACK_TEST_MINIMIZE
+		? text
+		: text.replace("@@webpack", "@\\u0040webpack");
 
 // A real reference next to them, so the pass definitely ran over this asset.
 const load = () => import(/* webpackChunkName: "lazy" */ "./lazy");
@@ -16,7 +20,9 @@ it("should leave a stand-in it cannot read as written, escaped", () => {
 
 	expect(typeof load).toBe("function");
 	// The pass ran: the real reference next to these was filled in.
-	expect(bundle).toContain(`${"chunkImports"} = {`);
+	expect(bundle).toMatch(
+		process.env.WEBPACK_TEST_MINIMIZE ? /[\w$]=\{(?:"[^"]*"|[\w$]+):\(\)=>import\(/ : /\bchunkImports = \{/
+	);
 	for (const [name, text] of Object.entries(lookalikes)) {
 		expect([name, bundle.includes(escaped(text))]).toEqual([name, true]);
 	}

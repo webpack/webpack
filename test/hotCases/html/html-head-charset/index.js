@@ -4,8 +4,10 @@ const headOf = (text) => /<head[^>]*>([\s\S]*?)<\/head>/i.exec(text)[1];
 
 it("should patch the head of a page that marks only some scripts", (done) => {
 	// The served page drops the mark of an ASCII chunk the string keeps.
-	expect(headOf(html)).toContain(' charset="utf-8"');
-	document.head.innerHTML = headOf(html).replace(' charset="utf-8"', "");
+	// a start tag's attribute only, quoted or not: the note's body holds the same text
+	const mark = /(<script\b[^>]*?) charset=("?)utf-8\2(?=[\s>])/;
+	expect(headOf(html)).toMatch(mark);
+	document.head.innerHTML = headOf(html).replace(mark, "$1");
 
 	NEXT(
 		require("../../update")(done, true, () => {

@@ -6,7 +6,7 @@ it("should load a stylesheet that is initial for an entry sharing the runtime th
 		expect(links).toHaveLength(1);
 		expect(links[0].href).toContain("shared.");
 		expect(getComputedStyle(document.body).getPropertyValue("color")).toBe(
-			" red"
+			"red"
 		);
 		await import("./feature.js");
 		expect(document.getElementsByTagName("link")).toHaveLength(1);

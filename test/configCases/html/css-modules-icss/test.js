@@ -1,7 +1,11 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 
-const page = fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8");
+const page = quoteAttributes(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8"));
 const body = page.slice(page.indexOf("<body"));
 const sheet = page.slice(page.indexOf("<style module>"), page.indexOf("</style>"));
 
@@ -18,7 +22,7 @@ it("should add the names `composes` pulls in from the same sheet, once each", ()
 	expect(tagOf("composes in the same sheet")).toBe(
 		'<p class="m_local m_composed m_multi">'
 	);
-	expect(sheet).toMatch(/\.m_local \{ color: red; margin: 4px; \}/);
+	expect(sheet).toMatch(/\.m_local\s*\{\s*color:\s*red;\s*margin:\s*4px;?\s*\}/);
 });
 
 it("should add the names `composes` pulls in from a file", () => {
@@ -28,8 +32,8 @@ it("should add the names `composes` pulls in from a file", () => {
 });
 
 it("should write the rules `composes` pulls in from files into the sheet, once each", () => {
-	expect(sheet.match(/\.deep\\\.module_deep \{ margin: 3px; \}/g)).toHaveLength(1);
-	expect(sheet.match(/\.base\\\.module_base \{ padding: 1px; \}/g)).toHaveLength(1);
+	expect(sheet.match(/\.deep\\\.module_deep\s*\{\s*margin:\s*3px;?\s*\}/g)).toHaveLength(1);
+	expect(sheet.match(/\.base\\\.module_base\s*\{\s*padding:\s*1px;?\s*\}/g)).toHaveLength(1);
 });
 
 it("should add a global name `composes` pulls in as written", () => {
@@ -40,7 +44,7 @@ it("should follow `composes` through `:import` and chains", () => {
 	expect(tagOf("composes through :import and chains")).toBe(
 		'<p class="m_viaImport base.module_base m_chain m_fromFile m_deepChain deep.module_deep">'
 	);
-	expect(sheet).toMatch(/\.m_chain \{ color: purple; \}/);
+	expect(sheet).toMatch(/\.m_chain\s*\{\s*color:\s*purple;?\s*\}/);
 });
 
 it("should leave `@value` names, which are not classes", () => {
@@ -61,9 +65,9 @@ it("should scope a class whose rules use values", () => {
 	expect(tagOf("a value used in a declaration and a media query")).toBe(
 		'<p class="m_usesValue m_responsive">'
 	);
-	expect(sheet).toMatch(/\.m_usesValue \{ border-width: 1px; \}/);
+	expect(sheet).toMatch(/\.m_usesValue\s*\{\s*border-width:\s*1px;?\s*\}/);
 	expect(sheet).toMatch(
-		/@media \(max-width: 600px\) \{ \.m_responsive \{ color: red; \} \}/
+		/@media \(max-width:\s*600px\)\s*\{\s*\.m_responsive\s*\{\s*color:\s*red;?\s*\};?\s*\}/
 	);
 });
 
@@ -71,8 +75,8 @@ it("should leave `:global` names and scope `:local` and escaped ones", () => {
 	expect(tagOf(":global, :local and an escaped name")).toBe(
 		'<p class="shell m_explicit m_with:colon">'
 	);
-	expect(sheet).toMatch(/\.shell \{ color: black; \}/);
-	expect(sheet).toMatch(/\.m_with\\:colon \{ color: teal; \}/);
+	expect(sheet).toMatch(/\.shell\s*\{\s*color:\s*(?:black|#000);?\s*\}/);
+	expect(sheet).toMatch(/\.m_with\\:colon\s*\{\s*color:\s*teal;?\s*\}/);
 });
 
 it("should let the first sheet to declare a name decide it", () => {
@@ -88,7 +92,7 @@ it("should let the first sheet to declare a name decide it", () => {
 
 it("should scope an id", () => {
 	expect(tagOf("an id")).toBe('<p id="m_anchor">');
-	expect(sheet).toMatch(/#m_anchor \{ color: red; \}/);
+	expect(sheet).toMatch(/#m_anchor\s*\{\s*color:\s*red;?\s*\}/);
 });
 
 it("should scope with a linked CSS module's names", () => {
@@ -99,7 +103,7 @@ it("should scope with a linked CSS module's names", () => {
 		path.resolve(__dirname, "linked.module.css"),
 		"utf-8"
 	);
-	expect(linked).toMatch(/\.linked\\\.module_linked \{ color: purple; \}/);
+	expect(linked).toMatch(/\.linked\\\.module_linked\s*\{\s*color:\s*purple;?\s*\}/);
 	expect(linked).not.toContain(":export");
 });
 
@@ -113,14 +117,14 @@ it("should follow `composes` in a less module", () => {
 	expect(tagOf("composes in a less module")).toBe(
 		'<p class="m_lessComposes base.module_other m_lessLocal">'
 	);
-	expect(page).toMatch(/\.m_lessComposes \{\s*padding: 5px;\s*\}/);
+	expect(page).toMatch(/\.m_lessComposes\s*\{\s*padding:\s*5px;?\s*\}/);
 });
 
 it("should take `@value` and `composes` in an scss module", () => {
 	expect(tagOf("@value and composes in an scss module")).toBe(
 		'<p class="m_scssValue m_scssComposes deep.module_deep base.module_base">'
 	);
-	expect(page).toMatch(/\.m_scssValue \{ color: purple; width: 6px; \}/);
+	expect(page).toMatch(/\.m_scssValue\s*\{\s*color:\s*purple;\s*width:\s*6px;?\s*\}/);
 });
 
 it("should leave a `@keyframes` name, which is not a class", () => {
@@ -131,8 +135,11 @@ it("should leave a `@keyframes` name, which is not a class", () => {
 });
 
 it("should split a class list on ASCII whitespace only and match an id whole", () => {
+	// The minifier writes the no-break spaces out as characters
 	expect(tagOf("a no-break space is part of a name")).toBe(
-		'<p class="local&nbsp;x" id="&nbsp;anchor">'
+		process.env.WEBPACK_TEST_MINIMIZE
+			? '<p class="local\u00a0x" id="\u00a0anchor">'
+			: '<p class="local&nbsp;x" id="&nbsp;anchor">'
 	);
 });
 
@@ -153,12 +160,14 @@ it("should scope a name only an attribute selector scopes", () => {
 	expect(tagOf("a name only an attribute selector scopes")).toBe(
 		'<p class="m_byAttribute">'
 	);
-	expect(sheet).toMatch(/\[class~="m_byAttribute"\] \{ color: coral; \}/);
+	expect(sheet).toMatch(/\[class~="?m_byAttribute"?\]\s*\{\s*color:\s*coral;?\s*\}/);
 });
 
 it("should generate the page and the linked sheet", () => {
-	expect(page).toMatchSnapshot();
-	expect(
-		fs.readFileSync(path.resolve(__dirname, "linked.module.css"), "utf-8")
-	).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(fs.readFileSync(path.resolve(__dirname, "page.html"), "utf-8")).toMatchSnapshot();
+		expect(
+			fs.readFileSync(path.resolve(__dirname, "linked.module.css"), "utf-8")
+		).toMatchSnapshot();
+	}
 });

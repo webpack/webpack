@@ -37,6 +37,7 @@ const fs = require("graceful-fs");
 const rimraf = require("rimraf");
 const { parseResource } = require("../../lib/util/identifier");
 const { TestRunner } = require("../harness/runner");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const captureStdio = require("../helpers/captureStdio");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
@@ -123,7 +124,14 @@ const describeCases = (config) => {
 				const tests = category.tests.filter((test) => {
 					const testDirectory = path.join(casesPath, category.name, test);
 					const filterPath = path.join(testDirectory, "test.filter.js");
-					if (fs.existsSync(filterPath) && !require(filterPath)(config)) {
+					if (
+						fs.existsSync(filterPath) &&
+						!require(filterPath)(
+							process.env.WEBPACK_TEST_MINIMIZE
+								? { ...config, minimize: true }
+								: config
+						)
+					) {
 						// eslint-disable-next-line jest/no-disabled-tests
 						describe.skip(test, () => {
 							it("filtered", () => {});
@@ -180,8 +188,18 @@ const describeCases = (config) => {
 
 						const MinimizerPlugin = require("minimizer-webpack-plugin");
 
+						// cases read `Function#name`, which only a production build may change
+						// cspell:ignore fnames, classnames
+						/** @type {{ compress: { keep_fnames: boolean, keep_classnames: boolean }, mangle: { keep_fnames: boolean, keep_classnames: boolean }, ecma?: number } | undefined} */
+						const minimizerOptions = process.env.WEBPACK_TEST_MINIMIZE
+							? {
+									compress: { keep_fnames: true, keep_classnames: true },
+									mangle: { keep_fnames: true, keep_classnames: true }
+								}
+							: undefined;
 						const minimizerForTesting = new MinimizerPlugin({
 							minify: require("../../lib/javascript/jsMinify"),
+							...(minimizerOptions && { minimizerOptions }),
 							parallel: false
 						});
 						/** @type {Configuration} */
@@ -195,7 +213,8 @@ const describeCases = (config) => {
 								? {
 										emitOnErrors: true,
 										minimizer: [minimizerForTesting],
-										...config.optimization
+										...config.optimization,
+										...(process.env.WEBPACK_TEST_MINIMIZE && { minimize: true })
 									}
 								: {
 										removeAvailableModules: true,
@@ -211,7 +230,8 @@ const describeCases = (config) => {
 										moduleIds: "size",
 										chunkIds: "size",
 										minimizer: [minimizerForTesting],
-										...config.optimization
+										...config.optimization,
+										...(process.env.WEBPACK_TEST_MINIMIZE && { minimize: true })
 									},
 							performance: {
 								hints: false
@@ -323,6 +343,7 @@ const describeCases = (config) => {
 								)
 							}
 						});
+						if (minimizerOptions) capMinimizeEcma(options, minimizerOptions);
 
 						beforeAll((done) => {
 							rimraf(cacheDirectory, done);
@@ -446,6 +467,14 @@ const describeCases = (config) => {
 							`${testName} should compile`,
 							(done) => {
 								infraStructureLog.length = 0;
+								// WHY: a worker that dies out of memory names no case, so CI
+								// sets this to learn which compile was running in which process.
+								if (process.env.WEBPACK_TEST_CASE_LOG) {
+									fs.appendFileSync(
+										process.env.WEBPACK_TEST_CASE_LOG,
+										`${process.pid} ${config.name} ${category.name}/${testName}\n`
+									);
+								}
 
 								const webpack = require("../..");
 

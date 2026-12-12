@@ -11,10 +11,12 @@ module.exports = {
 		document.head.appendChild(link);
 	},
 	findBundle(i, options) {
-		const source = fs.readFileSync(
-			path.resolve(options.output.path, "bundle0.css"),
-			"utf8"
-		);
+		const file = path.resolve(options.output.path, "bundle0.css");
+		// A minified build moves the `/*!` path comments into the license file.
+		const license = `${file}.LICENSE.txt`;
+		const source =
+			fs.readFileSync(file, "utf8") +
+			(fs.existsSync(license) ? fs.readFileSync(license, "utf8") : "");
 
 		if (
 			!source.includes(`/*!********************************!*\\

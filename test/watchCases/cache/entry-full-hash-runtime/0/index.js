@@ -10,7 +10,7 @@ it("should reference the current file name of a runtime chunk", () => {
 	const references = [];
 	for (const name of assets) {
 		const source = fs.readFileSync(path.join(stats.outputPath, name), "utf8");
-		const referencePattern = /(?:from |require\()"\.\/([^"]+)"/g;
+		const referencePattern = /(?:from\s*|require\()"\.\/([^"]+)"/g;
 		let match;
 		while ((match = referencePattern.exec(source)) !== null) {
 			references.push(match[1]);

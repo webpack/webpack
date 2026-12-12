@@ -1,5 +1,7 @@
 "use strict";
 
+const exportNames = require("../_helpers/exportNames");
+
 /** @import { Compilation, Compiler } from "../../../../" */
 /** @import { Configuration } from "../../../../types.d.ts" */
 
@@ -29,12 +31,20 @@ function expectExportNames() {
 	const handler = (compilation) => {
 		compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
 			for (const [assetName, asset] of Object.entries(assets)) {
+				if (!assetName.endsWith(".mjs")) continue;
 				const entry =
 					/** @type {keyof EXPECTED_EXPORTS} */
 					(assetName.replace(/(-no-concat)?\.mjs$/, ""));
 				const source = asset.source().toString();
+				const names = exportNames(source);
+				if (/export\s+default\b/.test(source)) names.push("default");
 				for (const exportName of EXPECTED_EXPORTS[entry]) {
-					expect(source).toContain(exportName);
+					// a minimizer renames the local bindings, so only exported names stay
+					if (process.env.WEBPACK_TEST_MINIMIZE) {
+						expect(names).toContain(exportName.split(" ").pop());
+					} else {
+						expect(source).toContain(exportName);
+					}
 				}
 			}
 		});

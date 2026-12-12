@@ -8,7 +8,7 @@ module.exports = {
 		// `output.clean` leaves one per step, so more than one means it stopped doing so.
 		const found = fs
 			.readdirSync(dir)
-			.filter((name) => name.startsWith("bundle."));
+			.filter((name) => /^bundle\..*\.m?js$/.test(name));
 		if (found.length !== 1) {
 			throw new Error(`expected one bundle, found ${JSON.stringify(found)}`);
 		}

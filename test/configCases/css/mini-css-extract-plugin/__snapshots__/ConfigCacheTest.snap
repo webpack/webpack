@@ -96,7 +96,7 @@ body {
 "
 `;
 
-exports[`ConfigCacheTestCases css mini-css-extract-plugin exported tests should work with css modules 1`] = `
+exports[`ConfigCacheTestCases css mini-css-extract-plugin exported tests should work with css modules: css 1`] = `
 "/*!******************************!*\\\\
   !*** css ./style.module.css ***!
   \\\\******************************/
@@ -115,7 +115,7 @@ exports[`ConfigCacheTestCases css mini-css-extract-plugin exported tests should 
 "
 `;
 
-exports[`ConfigCacheTestCases css mini-css-extract-plugin exported tests should work with css modules 2`] = `
+exports[`ConfigCacheTestCases css mini-css-extract-plugin exported tests should work with css modules 1`] = `
 Object {
   "a-class": "E3ncvS",
   "b__class": "bHJbOX",
@@ -123,7 +123,7 @@ Object {
 }
 `;
 
-exports[`ConfigCacheTestCases css mini-css-extract-plugin exported tests should work with css modules when named export false 1`] = `
+exports[`ConfigCacheTestCases css mini-css-extract-plugin exported tests should work with css modules when named export false: css 1`] = `
 "/*!******************************!*\\\\
   !*** css ./style.module.css ***!
   \\\\******************************/
@@ -142,7 +142,7 @@ exports[`ConfigCacheTestCases css mini-css-extract-plugin exported tests should 
 "
 `;
 
-exports[`ConfigCacheTestCases css mini-css-extract-plugin exported tests should work with css modules when named export false 2`] = `
+exports[`ConfigCacheTestCases css mini-css-extract-plugin exported tests should work with css modules when named export false 1`] = `
 Object {
   "a-class": "E3ncvS",
   "b__class": "bHJbOX",

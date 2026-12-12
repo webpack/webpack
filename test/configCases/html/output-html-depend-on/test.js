@@ -1,5 +1,9 @@
 const fs = require("fs");
 const path = require("path");
+// `test.js` runs from the output directory, so load the helper from source
+const quoteAttributes = require(
+	path.resolve(__dirname, "../../../../configCases/html/_helpers/quoteAttributes.js")
+);
 const vm = require("vm");
 
 const read = (file) => fs.readFileSync(path.resolve(__dirname, file), "utf-8");
@@ -15,13 +19,13 @@ const scriptSrcs = (html) => {
 };
 
 it("injects the dependOn ancestor's script before the entry's own", () => {
-	const srcs = scriptSrcs(read("app.html"));
+	const srcs = scriptSrcs(quoteAttributes(read("app.html")));
 	// shared (the dependOn target) first, then app
 	expect(srcs).toHaveLength(2);
 });
 
 it("does not duplicate the shared module into the dependant chunk", () => {
-	const contents = scriptSrcs(read("app.html")).map(read);
+	const contents = scriptSrcs(quoteAttributes(read("app.html"))).map(read);
 	const sharedFiles = contents.filter((c) => c.includes("SHARED_MARKER"));
 	const appFiles = contents.filter((c) => c.includes("APP_MARKER"));
 	// dependOn keeps shared in its own chunk instead of inlining it into app
@@ -31,7 +35,7 @@ it("does not duplicate the shared module into the dependant chunk", () => {
 });
 
 it("executes the page in order with a single shared runtime", () => {
-	const contents = scriptSrcs(read("app.html")).map(read);
+	const contents = scriptSrcs(quoteAttributes(read("app.html"))).map(read);
 	const sandbox = {};
 	sandbox.self = sandbox;
 	vm.createContext(sandbox);
@@ -40,6 +44,6 @@ it("executes the page in order with a single shared runtime", () => {
 });
 
 it("emits a standalone HTML file for the dependOn target", () => {
-	const srcs = scriptSrcs(read("shared.html"));
+	const srcs = scriptSrcs(quoteAttributes(read("shared.html")));
 	expect(srcs).toHaveLength(1);
 });

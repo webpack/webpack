@@ -13,7 +13,11 @@ module.exports = {
 			"utf8"
 		);
 
-		if (!/require\(\) chunk loading for javascript/.test(workerCode)) {
+		// minified, the runtime module's banner comment is gone: match its code
+		const loader = process.env.WEBPACK_TEST_MINIMIZE
+			? /\.f\.require\s*=[^;]*require\(["'`]\.\/["'`]\s*\+/
+			: /require\(\) chunk loading for javascript/;
+		if (!loader.test(workerCode)) {
 			throw new Error(
 				"require was not found in the worker code for loading async chunks"
 			);

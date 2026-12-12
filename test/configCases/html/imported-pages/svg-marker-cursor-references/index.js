@@ -1,4 +1,6 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("svg-marker-cursor-references: should resolve url() references in SVG marker and cursor presentation attributes", () => {
 	expect(page).not.toContain("./marker.svg");
@@ -10,5 +12,7 @@ it("svg-marker-cursor-references: should resolve url() references in SVG marker 
 	expect(page).toMatch(/\bcursor="url\([0-9a-f]+\.svg\)"/);
 	// Internal FuncIRI references stay untouched
 	expect(page).toContain('marker-start="url(#arrow)"');
-	expect(page).toMatchSnapshot();
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		expect(pageSource).toMatchSnapshot();
+	}
 });

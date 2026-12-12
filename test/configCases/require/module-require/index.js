@@ -6,26 +6,24 @@ let topLetRequire = _createRequireForVar(import.meta.url);
 var topVarRequire = _createRequireForVar(import.meta.url);
 import { createRequire as _createRequireForVar } from "node:module";
 
+// a minimizer reprints a function, so there check what it does and that
+// webpack left no `typeof` to evaluate at runtime
+const expectEvaluated = (fn, text) => {
+	if (!process.env.WEBPACK_TEST_MINIMIZE) {
+		return expect(fn.toString()).toBe(text);
+	}
+	expect(fn.toString()).not.toMatch(/\btypeof\b/);
+	expect(fn()).toBe(new Function(`return (${text})`)()());
+};
+
 it("should evaluate require/createRequire", () => {
-	expect(
-		(function() { return typeof _createRequire; }).toString()
-	).toBe('function() { return "function"; }');
-	expect(
-		(function() { if (typeof _createRequire); }).toString()
-	).toBe('function() { if (true); }');
+	expectEvaluated((function() { return typeof _createRequire; }), 'function() { return "function"; }');
+	expectEvaluated((function() { if (typeof _createRequire); }), 'function() { if (true); }');
 	const require = __createRequire(import.meta.url);
-	expect(
-		(function() { return typeof require; }).toString()
-	).toBe('function() { return "function"; }');
-	expect(
-		(function() { if (typeof require); }).toString()
-	).toBe('function() { if (true); }');
-	expect(
-		(function() { return typeof ___createRequire; }).toString()
-	).toBe('function() { return "function"; }');
-	expect(
-		(function() { if (typeof ___createRequire); }).toString()
-	).toBe('function() { if (true); }');
+	expectEvaluated((function() { return typeof require; }), 'function() { return "function"; }');
+	expectEvaluated((function() { if (typeof require); }), 'function() { if (true); }');
+	expectEvaluated((function() { return typeof ___createRequire; }), 'function() { return "function"; }');
+	expectEvaluated((function() { if (typeof ___createRequire); }), 'function() { if (true); }');
 });
 
 it("should create require", () => {

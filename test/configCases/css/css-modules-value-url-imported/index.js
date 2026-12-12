@@ -2,6 +2,9 @@ import * as style from "./style.module.css";
 import * as reexport from "./reexport.module.css";
 import * as cycle from "./cycle-b.module.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
@@ -10,7 +13,7 @@ const read = () =>
 
 const backgroundOf = (css, className) => {
 	const match = new RegExp(
-		`\\.[^\\s{]*${className} \\{\\s*background(?:-image)?: ([^;]+);`
+		`\\.[^\\s{]*${className}(?:,[^{}]*)?\\s*\\{(?:[^}]*?;)?\\s*background(?:-image)?:\\s*([^;}]+)`
 	).exec(css);
 	return match && match[1];
 };
@@ -36,13 +39,16 @@ it("should resolve an imported url() value in the module that defines it", () =>
 		expect(backgroundOf(css, "cycle-b")).toBe(url);
 	} else {
 		expect(backgroundOf(css, "uses-bg")).toBe("url(./img/shape.png)");
-		expect(backgroundOf(css, "uses-quoted-bg")).toBe('url("./img/shape.png")');
+		// The minimizer drops quotes a url() does not need.
+		expect(backgroundOf(css, "uses-quoted-bg")).toBe(
+			MINIMIZE ? "url(./img/shape.png)" : 'url("./img/shape.png")'
+		);
 		expect(backgroundOf(css, "uses-reexported-bg")).toBe(
 			"url(./img/shape.png)"
 		);
 	}
-	expect(css).toMatch(/color: red;/);
-	expect(css).toMatch(/color: blue;/);
+	expect(css).toMatch(/color:\s*red\s*[;}]/);
+	expect(css).toMatch(/color:\s*blue\s*[;}]/);
 });
 
 it("should keep the exported values as written", () => {

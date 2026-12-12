@@ -10,6 +10,6 @@ const css = fs
 
 it("should hoist past a stylesheet whose layer statements moved out", () => {
 	expect(css).toMatch(
-		/^@layer base;\s*@layer base2;\s*@import url\("https:\/\/example\.com\/barrier\.css"\);/
+		/^@layer base;\s*@layer base2;\s*@import url\("?https:\/\/example\.com\/barrier\.css"?\);/
 	);
 });

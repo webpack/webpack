@@ -1,6 +1,6 @@
 "use strict";
 
-module.exports = [
+const expected = [
 	[/Asset "\.\.\/routes-out\/img\.png" is written outside of output\.path/],
 	[/Asset "\.\.\/routes-out\/bundle0\.css" is written outside of output\.path/],
 	[
@@ -38,3 +38,29 @@ module.exports = [
 		/Asset "\.\.\/routes-out\/(?:\.\.\/routes-out\/)?worker-[^"]+\.js\.map" is written outside of output\.path/
 	]
 ];
+
+// A minimizer moves the pathinfo comments into a license file beside each
+// script or style sheet and emits no source map for a script it empties.
+module.exports = process.env.WEBPACK_TEST_MINIMIZE
+	? [
+			// the entries export a value nothing reads, so their scripts end up empty
+			...expected.filter(
+				([pattern]) =>
+					!/(?:named-entry\\\.m\?js|\/\)\?entry\\\.js)\\\.map/.test(
+						String(pattern)
+					)
+			),
+			...[
+				"bundle0\\.css",
+				'css-[^"]+\\.css',
+				"entry\\.js",
+				"lazy\\.js",
+				"named-entry\\.m?js",
+				'worker-[^"]+\\.js'
+			].map((name) => [
+				new RegExp(
+					`Asset "\\.\\.\\/routes-out\\/${name}\\.LICENSE\\.txt" is written outside of output\\.path`
+				)
+			])
+		]
+	: expected;

@@ -1,8 +1,11 @@
 const fs = require("fs");
 const path = require("path");
 
-const page = require("./page.html");
-const fragment = require("./fragment.html");
+const pageSource = require("./page.html");
+const fragmentSource = require("./fragment.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const page = quoteAttributes(pageSource);
+const fragment = quoteAttributes(fragmentSource);
 
 const PLACEHOLDER = ["__WEBPACK", "CSS_PUBLIC_PATH_AUTO__"].join("_");
 
@@ -10,7 +13,7 @@ const readFile = (name) =>
 	fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 
 it("should keep placeholder text written in an emitted page", () => {
-	const extracted = readFile("page.html");
+	const extracted = quoteAttributes(readFile("page.html"));
 	expect(extracted).toContain(`<title>a${PLACEHOLDER}b</title>`);
 	expect(extracted).toContain(
 		`<a href="c${PLACEHOLDER}d">e${PLACEHOLDER}f</a>`

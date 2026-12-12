@@ -10,12 +10,13 @@ export const spawn = () =>
 it("should keep the runtime ensureChunk form inside such a worker", () => {
 	const workerChunk = fs
 		.readdirSync(__STATS__.outputPath)
-		.find((f) => f.startsWith("worker_js"));
+		.find((f) => !f.endsWith(".LICENSE.txt") && f.startsWith("worker_js"));
 	const source = fs.readFileSync(
 		path.join(__STATS__.outputPath, workerChunk),
 		"utf8"
 	);
 
-	expect(source).toContain(`${"__webpack_require__"}.e(`);
-	expect(source).not.toContain(`${"__webpack_require__"}.ei(`);
+	// a minimizer renames `__webpack_require__`
+	expect(source).toMatch(/[\w$]\.e\(/);
+	expect(source).not.toMatch(/[\w$]\.ei\(/);
 });

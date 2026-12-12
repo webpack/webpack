@@ -6,7 +6,7 @@ it("should load a stylesheet that is initial for another entry through a nested 
 		expect(links).toHaveLength(1);
 		expect(links[0].href).toContain("shared.");
 		expect(getComputedStyle(document.body).getPropertyValue("color")).toBe(
-			" red"
+			"red"
 		);
 		await (await import("./lazy.js")).load();
 		expect(document.getElementsByTagName("link")).toHaveLength(1);

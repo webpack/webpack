@@ -1,5 +1,8 @@
 import { fooBar, usedVar } from "./style.module.css";
 
+// `process` is no global for a web target; the runner's `require` still has it.
+const MINIMIZE = __non_webpack_require__("process").env.WEBPACK_TEST_MINIMIZE;
+
 /**
  * @param {string} js bundle source
  * @returns {string} module.exports assignment for the CSS module
@@ -40,6 +43,20 @@ it("should emit used exports but omit unused exports and unused aliases in the J
 		path.join(__dirname, `bundle${__STATS_I__}.js`),
 		"utf-8"
 	);
+
+	if (MINIMIZE) {
+		// Minified, the module comments are gone and the keys lose their quotes;
+		// concatenation inlines the bindings, so the unused values must be absent.
+		const css = fs.readFileSync(path.join(__dirname, "bundle0.css"), "utf-8");
+		expect(js).not.toContain(/\.([\w-]+)\{color:blue\}/.exec(css)[1]);
+		expect(js).not.toMatch(/good[b]ye/);
+		if (__STATS_I__ === 0) {
+			expect(js).toMatch(
+				/"\.\/style\.module\.css"\([^)]*\)\{[^{]*?exports=\{fooBar:"[^"]+",usedVar:"hello"\}/
+			);
+		}
+		return;
+	}
 
 	const unusedClass = "un" + "usedClass";
 	const unusedExport = "un" + "usedVar";

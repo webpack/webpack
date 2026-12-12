@@ -1,4 +1,6 @@
-import page from "./page.html";
+import pageSource from "./page.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const page = quoteAttributes(pageSource);
 
 it("should leave URL attributes untouched when module.parser.html.sources is false", () => {
 	// None of the referenced files exist here: disabling `sources` means the parser

@@ -7,7 +7,12 @@ it("should externalize electron built-ins as node-commonjs when ESM is unsupport
 		"utf-8"
 	);
 	// electron 10 has no ESM, so built-ins must be required, not imported
-	expect(content).not.toContain(`from "electron"`);
-	expect(content).toContain(`__WEBPACK_EXTERNAL_createRequire_require("electron")`);
-	expect(content).toContain(`__WEBPACK_EXTERNAL_createRequire_require("app")`);
+	expect(content).not.toMatch(/from\s*["'`]electron["'`]/);
+	// a minimizer renames the created require and may change the quotes
+	const required = (name) =>
+		process.env.WEBPACK_TEST_MINIMIZE
+			? new RegExp(`\\b[\\w$]+\\(\\s*["'\`]${name}["'\`]\\s*\\)`)
+			: `__WEBPACK_EXTERNAL_createRequire_require("${name}")`;
+	expect(content).toMatch(required("electron"));
+	expect(content).toMatch(required("app"));
 });

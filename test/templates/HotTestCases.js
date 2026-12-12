@@ -23,9 +23,11 @@ const fs = require("graceful-fs");
 /** @type {{ sync: (p: string) => void }} */
 const rimraf = require("rimraf");
 const { TestRunner } = require("../harness/runner");
+const capMinimizeEcma = require("../helpers/capMinimizeEcma");
 const checkArrayExpectation = require("../helpers/checkArrayExpectation");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
 const deprecationTracking = require("../helpers/deprecationTracking");
+const minimizeInline = require("../helpers/minimizeInline");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
 const testTimeout = require("../helpers/testTimeout");
@@ -169,6 +171,14 @@ const describeCases = (config) => {
 							if (!options.optimization) options.optimization = {};
 							if (!options.optimization.moduleIds) {
 								options.optimization.moduleIds = "named";
+							}
+							if (
+								process.env.WEBPACK_TEST_MINIMIZE &&
+								!options.optimization.minimize
+							) {
+								options.optimization.minimize = true;
+								capMinimizeEcma(options);
+								minimizeInline(options);
 							}
 							if (!options.module) options.module = {};
 							if (!options.module.rules) options.module.rules = [];

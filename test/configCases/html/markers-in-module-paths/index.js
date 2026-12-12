@@ -1,6 +1,10 @@
-import fragment from "./fragment.html";
-import page from "./page.html";
-import prefix from "./prefix.html";
+import fragmentSource from "./fragment.html";
+import pageSource from "./page.html";
+import prefixSource from "./prefix.html";
+import quoteAttributes from "../_helpers/quoteAttributes";
+const fragment = quoteAttributes(fragmentSource);
+const page = quoteAttributes(pageSource);
+const prefix = quoteAttributes(prefixSource);
 
 const fs = __non_webpack_require__("fs");
 

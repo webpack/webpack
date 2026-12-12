@@ -1,4 +1,6 @@
-const fragment = require("./fragment.html");
+const fragmentSource = require("./fragment.html");
+const quoteAttributes = require("../_helpers/quoteAttributes");
+const fragment = quoteAttributes(fragmentSource);
 
 it("should keep absolute remote URLs as written", () => {
 	// On a `web` target, `externalsPresets.web` turns these into externals; the
@@ -15,6 +17,8 @@ it("should re-encode character references in remote URLs", () => {
 	// `&amp;copy;` is decoded to `&copy;` when the page is parsed; written back
 	// bare, the browser would read `©`. A decoded `&quot;` would end the value.
 	expect(fragment).toContain('src="https://example.com/q.png?a=1&amp;copy;=2"');
+	// WORKAROUND(minimizer-webpack-plugin): a fragment stays as written; once it
+	// is minified, a value holding `"` is quoted with `'` instead.
 	expect(fragment).toContain(
 		'src="https://example.com/quote.png?q=&quot;x&quot;"'
 	);
@@ -22,5 +26,5 @@ it("should re-encode character references in remote URLs", () => {
 
 it("should still bundle local URLs next to remote ones", () => {
 	expect(fragment).toMatch(/<img src="image\.png" alt="local">/);
-	expect(fragment).toMatch(/remote-1x\.png 1x, image\.png 2x/);
+	expect(fragment).toMatch(/remote-1x\.png 1x,\s*image\.png 2x/);
 });

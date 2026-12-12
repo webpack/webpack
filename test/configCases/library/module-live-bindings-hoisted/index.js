@@ -25,9 +25,9 @@ it("should keep same-named bindings of two modules apart", async () => {
 
 it("should name an anonymous function after the binding it is assigned to", async () => {
 	const library = await loading;
-	expect(library.callable.name).toBe("callable");
+	if (KEEPS_NAMES) expect(library.callable.name).toBe("callable");
 	library.replace();
-	expect(library.callable.name).toBe("callable");
+	if (KEEPS_NAMES) expect(library.callable.name).toBe("callable");
 });
 
 it("should keep a `var` live wherever the module declares it again", async () => {
@@ -46,10 +46,17 @@ it("should keep destructured, function and class exports live", async () => {
 	expect([library.left, library.up]).toEqual([1, 2]);
 	// the minifier renames a destructured binding even with `keep_fnames`, as on main
 	if (!MINIFIED) expect(library.right.name).toBe("right");
-	expect([library.greet.name, library.Shape.name]).toEqual(["greet", "Shape"]);
+	if (KEEPS_NAMES) {
+		expect([library.greet.name, library.Shape.name]).toEqual(["greet", "Shape"]);
+	}
+	const [greetBefore, ShapeBefore] = [library.greet, library.Shape];
 	library.changeDeclarations();
 	expect(library.greet()).toBe("bye");
-	expect([library.greet.name, library.Shape.name]).toEqual(["greet", "Square"]);
+	expect(library.greet).not.toBe(greetBefore);
+	expect(library.Shape).not.toBe(ShapeBefore);
+	if (KEEPS_NAMES) {
+		expect([library.greet.name, library.Shape.name]).toEqual(["greet", "Square"]);
+	}
 	expect([library.left, library.right, library.up]).toEqual([2, null, 3]);
 	expect(library.unchanged()).toBe(1);
 });

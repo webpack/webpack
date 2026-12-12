@@ -14,5 +14,9 @@ it("should emit the analyzable fetch(new URL(..., import.meta.url)) form without
 
 	expect(bundle).toMatch(/fetch\(new URL\([^;]*import\.meta\.url\)\)/);
 	// The wasm URL is relative to `import.meta.url`, so no runtime publicPath global.
-	expect(bundle).not.toContain(publicPath);
+	if (__MINIFIED__) {
+		expect(bundle).not.toMatch(/[\w$]\.p\s*=(?!=)/);
+	} else {
+		expect(bundle).not.toContain(publicPath);
+	}
 });

@@ -11,5 +11,8 @@ it("should write a run's chunk into the page under an `output.html.inline` patte
 	expect(html).toContain("classic-option-body");
 	expect(html).not.toContain("__WEBPACK_HTML_INLINE__");
 	expect(html).not.toMatch(/<script[^>]*\bsrc=/);
-	expect(fs.existsSync(path.resolve(__dirname, "page.mjs"))).toBe(false);
+	// Minified, this file is an asset naming the chunk by url, which would keep it
+	expect(fs.readdirSync(__dirname).filter((file) => /^page\.mjs$/.test(file))).toEqual(
+		[]
+	);
 });

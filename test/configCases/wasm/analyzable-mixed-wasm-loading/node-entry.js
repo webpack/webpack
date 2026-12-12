@@ -16,5 +16,5 @@ it("should reach the binary through the loader its own runtime asked for", async
 });
 
 it("should reference the binary in the form its runtime allows", () => {
-	expect(read("node-lazy.mjs")).toContain(__NODE_REF__);
+	expect(read("node-lazy.mjs")).toMatch(__NODE_REF__);
 });

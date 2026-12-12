@@ -35,6 +35,17 @@ module.exports = {
 		// both segments of the first line point at the columns the rule occupies.
 		const consumer = new SourceMapConsumer(map);
 
+		// a minimizer maps a rule as a whole, so there map its start back
+		if (process.env.WEBPACK_TEST_MINIMIZE) {
+			expect(
+				consumer.originalPositionFor({
+					line,
+					column: lines[line - 1].indexOf(".token")
+				})
+			).toMatchObject({ source, line: 1, column: 0 });
+			return;
+		}
+
 		expect(
 			consumer.generatedPositionFor({ source, line: 1, column: 0 })
 		).toMatchObject({ line, column: lines[line - 1].indexOf(".token") });

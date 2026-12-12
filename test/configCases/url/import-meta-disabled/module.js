@@ -20,14 +20,21 @@ it("should emit assets and workers referenced with import.meta.url and keep bare
 		"utf8"
 	);
 	// Needles built at runtime so the assertions don't self-match the source.
+	// a local function, so a minimizer can't fold the needle into one literal
+	const join = (...parts) => parts.join("");
+	// a minimizer drops the comments and may change the quotes
 	expect(bundle).toMatch(
-		/new URL\(\/\* asset import \*\/ "\.\/[0-9a-f]+\.txt", import\.meta\.url\)/
+		/new URL\((?:\/\* asset import \*\/ )?["'`]\.\/[0-9a-f]+\.txt["'`],\s*import\.meta\.url\)/
 	);
 	expect(bundle).toMatch(
-		/new URL\(\/\* worker import \*\/ "\.\/[^"]+\.mjs", import\.meta\.url\)/
+		/new URL\((?:\/\* worker import \*\/ )?["'`]\.\/[^"'`]+\.mjs["'`],\s*import\.meta\.url\)/
 	);
-	expect(bundle).toContain(`const moduleUrl = ${"import.meta"}.url;`);
-	expect(bundle).not.toContain(`${"file"}://`);
+	expect(bundle).toMatch(
+		process.env.WEBPACK_TEST_MINIMIZE
+			? /=\s*import\.meta\.url\b/
+			: join("const moduleUrl = ", "import.meta", ".url;")
+	);
+	expect(bundle).not.toContain(join("file", "://"));
 });
 
 export const dataUrl = new URL("./data.txt", import.meta.url);

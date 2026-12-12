@@ -1,5 +1,7 @@
 "use strict";
 
+const exportNames = require("../_helpers/exportNames");
+
 /** @import { Compiler, Configuration } from "../../../../" */
 
 /**
@@ -16,9 +18,15 @@ const assertLiveBindings = (assetName, runtimeAsset) =>
 		this.hooks.compilation.tap("testcase", (compilation) => {
 			compilation.hooks.afterProcessAssets.tap("testcase", (assets) => {
 				const source = assets[assetName].source();
+				expect(exportNames(String(source))).toContain("mutLet");
+				const runtime = assets[runtimeAsset].source();
+				// a minimizer renames the runtime and moves its comments out
+				if (process.env.WEBPACK_TEST_MINIMIZE) {
+					expect(runtime).not.toMatch(/[\w$]\.[dr]\s*=/);
+					return;
+				}
 				expect(source).not.toMatch(/const __webpack_exports__\w+ =/);
 				expect(source).toMatch(/export \{[^}]*\bmutLet\b/);
-				const runtime = assets[runtimeAsset].source();
 				expect(runtime).not.toMatch(
 					/webpack\/runtime\/(define property getters|make namespace object)/
 				);

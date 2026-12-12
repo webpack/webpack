@@ -35,7 +35,8 @@ module.exports = function readDir(from) {
 			for (let i = 0; i < items.length; i++) {
 				stack.push(path.join(cursor, items[i]));
 			}
-		} else {
+		} else if (!cursor.endsWith(".LICENSE.txt")) {
+			// a minimizer extracts comments into `*.LICENSE.txt` beside a bundle
 			const relative = path.relative(from, cursor);
 			collectedFiles.push(handlePath(relative));
 		}

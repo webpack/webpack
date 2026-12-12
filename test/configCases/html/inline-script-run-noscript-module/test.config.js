@@ -9,7 +9,8 @@ module.exports = {
 		const page = fs.readFileSync(path.join(dir, "bundle0.mjs"), "utf8");
 		/** @type {string[]} */
 		const modules = [];
-		const SRC = /src=\\"([^"\\]+\.mjs)\\" type=\\"module\\"/g;
+		// A minified page may leave the values unquoted
+		const SRC = /src=(?:\\")?([^"\\\s>]+\.mjs)(?:\\")? type=(?:\\")?module\b/g;
 		let match;
 		while ((match = SRC.exec(page)) !== null) modules.push(match[1]);
 		// The scripts around the `noscript` are bundled apart, in page order, and
