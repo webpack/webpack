@@ -3097,6 +3097,9 @@ const compile = async (
 					for (const region of tries) region.owned.push(binding);
 				};
 				const parameterCount = startup ? 0 : site.fieldCount(Field.params, fn);
+				// Each parameter written as a pattern, with its hidden binding's name.
+				/** @type {[number, string][]} */
+				const patternParameters = [];
 				for (let i = 0; i < parameterCount; i++) {
 					const written = site.field(i, Field.params, fn);
 					// A default is the host's to give, at the boundary; a rest parameter owns its array.
@@ -3107,12 +3110,23 @@ const compile = async (
 								? site.field(0, Field.argument, written)
 								: written;
 					const type = signature.parameters[i];
-					if (site.type(parameter) !== NodeType.Identifier || type === null) {
+					// `([tag, name]) => …`: a hidden parameter, taken apart where the body starts.
+					const pattern =
+						site.type(parameter) === NodeType.ArrayPattern ||
+						site.type(parameter) === NodeType.ObjectPattern;
+					if (
+						(site.type(parameter) !== NodeType.Identifier && !pattern) ||
+						type === null
+					) {
 						throw new Refusal(
 							"a parameter needs a name and a number type",
 							site.start(parameter)
 						);
 					}
+					const parameterName = pattern
+						? `#pattern ${site.start(parameter)}`
+						: site.name(parameter);
+					if (pattern) patternParameters.push([parameter, parameterName]);
 					const why = leftOutClasses.get(
 						/** @type {string} */ (unwrapped(type))
 					);
@@ -3124,7 +3138,7 @@ const compile = async (
 					}
 					const mode = signature.modes[i];
 					const owning = isOwned(type);
-					declare(scopes[0], site.name(parameter), {
+					declare(scopes[0], parameterName, {
 						index: i + shift,
 						type,
 						global: null,
@@ -3135,7 +3149,7 @@ const compile = async (
 								? mode
 								: "own",
 						mutable: mode === "moveMut" || mode === "borrowMut",
-						name: site.name(parameter),
+						name: parameterName,
 						start: site.start(parameter)
 					});
 					parameterTypes.push(wasmType(type, binaryen));
@@ -9284,19 +9298,23 @@ const compile = async (
 				 * apart is held once, owned when new, else lent; each name binds a field
 				 * or an item, an owned one lent, a string with a reference of its own.
 				 * @param {number} pattern an array or object pattern
-				 * @param {number} init what it takes apart
+				 * @param {number} init what it takes apart, `0` for a parameter
 				 * @param {number} declared where the declaration ends, after which its names are used
 				 * @param {boolean} isLet whether it is a `let`
+				 * @param {Binding=} given the parameter it takes apart, in place of `init`
 				 */
-				const lowerPattern = (pattern, init, declared, isLet) => {
-					const written = facts.types.get(rangeKey(site, init));
+				const lowerPattern = (pattern, init, declared, isLet, given) => {
+					const written =
+						given === undefined
+							? facts.types.get(rangeKey(site, init))
+							: given.type;
 					const type = typeof written === "string" ? written : "";
 					const shape = layouts.get(type);
 					const listed = listElement(type);
 					if (shape === undefined && listed === null) {
 						throw new Refusal(
 							"a pattern takes apart a record, a tuple or an array",
-							site.start(init)
+							site.start(given === undefined ? init : pattern)
 						);
 					}
 					/** @type {[number, string][]} */
@@ -9337,13 +9355,18 @@ const compile = async (
 						: "borrow";
 					const holder = addLocal(binaryen.i32);
 					const fresh =
-						site.type(init) === NodeType.ArrayExpression ||
-						site.type(init) === NodeType.ObjectExpression ||
-						site.type(init) === NodeType.NewExpression ||
-						(site.type(init) === NodeType.CallExpression &&
-							tableReceiver(init) === init &&
-							!isStaticCall(init));
-					if (fresh) {
+						given === undefined &&
+						(site.type(init) === NodeType.ArrayExpression ||
+							site.type(init) === NodeType.ObjectExpression ||
+							site.type(init) === NodeType.NewExpression ||
+							(site.type(init) === NodeType.CallExpression &&
+								tableReceiver(init) === init &&
+								!isStaticCall(init)));
+					if (given !== undefined) {
+						current.code.push(
+							module.local.set(holder, readBinding(given, binaryen.i32))
+						);
+					} else if (fresh) {
 						current.code.push(module.local.set(holder, ownedValue(init, type)));
 						declare(
 							scopes[scopes.length - 1],
@@ -12198,10 +12221,21 @@ const compile = async (
 						);
 						table.owned = false;
 					}
-				} else if (site.type(body) === NodeType.BlockStatement) {
-					lowerList(body, Field.body);
 				} else {
-					lowerReturn(body);
+					for (const [pattern, hidden] of patternParameters) {
+						lowerPattern(
+							pattern,
+							0,
+							site.start(body),
+							false,
+							/** @type {Binding} */ (scopes[0].get(hidden))
+						);
+					}
+					if (site.type(body) === NodeType.BlockStatement) {
+						lowerList(body, Field.body);
+					} else {
+						lowerReturn(body);
+					}
 				}
 				if (current.terminator === null) releaseDownTo(0);
 				if (current.terminator === null) {

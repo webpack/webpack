@@ -52,6 +52,22 @@ const determinant = (matrix) => {
 };
 
 /**
+ * @param {[string, i32][]} entries names and counts
+ * @returns {i32} the count of the first name longer than one character, its entry taken apart in the callback
+ */
+const counted = (entries) => {
+	const index = entries.findIndex(([name]) => name.length > 1);
+	return index === -1 ? -1 : entries[index][1];
+};
+
+/**
+ * @param {Table[]} tables tables
+ * @returns {boolean} whether a table's size is its name's length, each taken apart in the callback
+ */
+const sized = (tables) =>
+	tables.some(({ size, name }) => size === name.length);
+
+/**
  * @param {i32} a a number
  * @param {i32} b another
  * @returns {string} what each pattern took apart
@@ -75,7 +91,18 @@ function patterns(a, b) {
 	sum += 1;
 	/** @type {Pair} */
 	const [, second] = pairOf(b, a);
-	return `${before}|${describe(table)}${table.noted[0]}${table.pending.length}|${sum},${difference},${second}|${determinant([a, b, 1, 2])}`;
+	/** @type {[string, i32][]} */
+	const entries = [
+		["ab", a],
+		["c", b],
+		["de", b]
+	];
+	/** @type {Table[]} */
+	const tables = [
+		{ memo: [], noted: new Int32Array(0), size: a, name: "ab", pending: [] }
+	];
+	const pairs = `${counted(entries)},${sized(tables)}`;
+	return `${pairs}|${before}|${describe(table)}${table.noted[0]}${table.pending.length}|${sum},${difference},${second}|${determinant([a, b, 1, 2])}`;
 }
 
 module.exports = { patterns };

@@ -51,7 +51,7 @@ function untyped() {
 }
 
 /**
- * @returns {i32} a callback taking its item apart
+ * @returns {i32} a callback taking apart an item that is a number
  */
 function destructured() {
 	/** @type {i32[]} */
