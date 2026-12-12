@@ -533,6 +533,13 @@ const valueType = (written, filename) => {
 	if (type !== null) return type;
 	const trimmed = written.trim();
 	if (ARRAY_ELEMENTS.has(trimmed) || trimmed === "string") return trimmed;
+	// `typeof LIMIT` and `0 | 1` are numbers, as TypeScript reads them where `number` goes.
+	if (
+		/^typeof\s+[A-Za-z_$][\w$]*$/.test(trimmed) ||
+		/^-?\d+(?:\s*\|\s*-?\d+)+$/.test(trimmed)
+	) {
+		return "f64";
+	}
 	// A string literal, or a union of them, is a string, until such unions are enums.
 	if (
 		/^(["'])[^"']*\1$/.test(trimmed) ||
@@ -602,6 +609,10 @@ const RECORDS = new Map();
 // Each record's shape, by its class.
 /** @type {Map<string, string>} */
 const RECORD_SHAPES = new Map();
+// Each record that lays out a union of object types: a literal of one member
+// leaves out the others' fields, which code reads only after testing the member.
+/** @type {Set<string>} */
+const LAYOUTS = new Set();
 
 /**
  * @param {[string, string][]} fields a record's fields and their types
@@ -1464,6 +1475,11 @@ const checkNumbers = (code, filename, facts) => {
 		}
 		const value = valueType(written, filename);
 		if (value !== null || resolving.has(trimmed)) return value;
+		// A member of a union of object types compiles as the union's layout.
+		const owner = types.layoutOwner(trimmed, filename);
+		if (owner !== null) return typeIn(owner);
+		const union = types.layoutUnion(trimmed, filename);
+		if (union !== null) return layoutOf(union.members, union.filename);
 		// A `@typedef` of an object type: the record it is, unless it names itself.
 		const record = types.recordType(trimmed, filename);
 		if (record === null) return null;
@@ -1477,6 +1493,42 @@ const checkNumbers = (code, filename, facts) => {
 	// Each `@typedef` being read as a record: one naming itself is no record.
 	/** @type {Set<string>} */
 	const resolving = new Set();
+
+	/**
+	 * A union of object types as one layout of every member's fields, as the one
+	 * object a program passes for any of them holds them all: two numbers meet
+	 * as `number`, and one a member may leave out is there all the same.
+	 * @param {string[]} members the union's object types, by name
+	 * @param {string} where the file declaring them
+	 * @returns {string | null} the record it compiles as
+	 */
+	const layoutOf = (members, where) => {
+		/** @type {Map<string, string>} */
+		const fields = new Map();
+		for (const member of members) {
+			const record = /** @type {string} */ (types.recordType(member, where));
+			for (const written of recordMembers(record.slice(1, -1))) {
+				// Always a match: a member it cannot read gives no type, so no layout.
+				const [, named, fieldType] = /** @type {RegExpExecArray} */ (
+					/^(?:readonly\s+)?([^:?]*)\??\s*:?\s*([^]*)$/.exec(written)
+				);
+				const name = named.trim();
+				const type = typeIn(fieldType);
+				if (type === null) return null;
+				const known = fields.get(name);
+				if (known === undefined || known === type) {
+					fields.set(name, type);
+				} else if (NUMBER_TYPES.has(known) && NUMBER_TYPES.has(type)) {
+					fields.set(name, "f64");
+				} else {
+					return null;
+				}
+			}
+		}
+		const layout = addRecord([...fields]);
+		LAYOUTS.add(layout);
+		return layout;
+	};
 
 	/**
 	 * @param {string} typeName an object type a host passes in
@@ -2297,6 +2349,7 @@ const checkNumbers = (code, filename, facts) => {
 				for (const [name, field] of record) {
 					if (
 						optionalBase(field) === null &&
+						!LAYOUTS.has(target) &&
 						fields.every(([written]) => written !== name)
 					) {
 						report(
@@ -3895,6 +3948,7 @@ module.exports = {
 	CALLBACK_METHODS,
 	CLOSURE,
 	ERRORS_FILE,
+	LAYOUTS,
 	MATCH,
 	MATH_CONSTANTS,
 	MODULE_EXPORT,

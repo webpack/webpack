@@ -2485,6 +2485,36 @@ describe("ironclad/compiled programs", () => {
 		);
 	});
 
+	it("matches Node.js on a union of object types laid out as one, as the HTML parser's tokens", async () => {
+		expect(
+			await differences("layouts", [
+				...callsOf("tokens", [
+					["a <b </b c", 0],
+					["<p", 1],
+					["", 1]
+				])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses a union whose members disagree on a field, and a write while a reborrow is used", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-layouts.js"
+		);
+		await expect(
+			compile(fs.readFileSync(filename, "utf8"), "refused-layouts.js", filename)
+		).rejects.toThrow(
+			[
+				"refused-layouts.js:44:2: error[E0506]: cannot assign to `box.value` because it is borrowed",
+				"refused-layouts.js:56:9: `kindOf` is left out: it needs a type for each parameter and for what it returns",
+				"refused-layouts.js:65:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns"
+			].join("\n")
+		);
+	});
+
 	it("matches Node.js on records: object literals written in place or named by a `@typedef`", async () => {
 		expect(
 			await differences("records", [

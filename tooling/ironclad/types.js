@@ -367,8 +367,53 @@ const recordType = (name, filename) => {
 		.join(", ")} }`;
 };
 
+/**
+ * @param {string} name a type name
+ * @param {string} filename the file it is written in
+ * @returns {{ members: string[], filename: string } | null} its members' names and where they are declared, when it is a `@typedef` of a union of two or more object types
+ */
+const layoutUnion = (name, filename) => {
+	const declared = lookup(name, filename);
+	if (declared === null) return null;
+	const members = splitTopLevel(declared.type, "|").map((part) => part.trim());
+	return members.length > 1 &&
+		members.every(
+			(member) =>
+				/^[A-Za-z_$][\w$]*$/.test(member) &&
+				recordType(member, declared.filename) !== null
+		)
+		? { members, filename: declared.filename }
+		: null;
+};
+
+// Each file's object types that a union of them in the same file holds, with that union.
+/** @type {Map<string, Map<string, string>>} */
+const layoutOwners = new Map();
+
+/**
+ * @param {string} name a type name
+ * @param {string} filename the file it is written in
+ * @returns {string | null} the union of object types in the same file it is a member of, which it compiles as
+ */
+const layoutOwner = (name, filename) => {
+	let owners = layoutOwners.get(filename);
+	if (owners === undefined) {
+		owners = new Map();
+		const types = fileTypes(filename);
+		for (const union of types === null ? [] : types.aliases.keys()) {
+			const found = layoutUnion(union, filename);
+			if (found === null || found.filename !== filename) continue;
+			for (const member of found.members) owners.set(member, union);
+		}
+		layoutOwners.set(filename, owners);
+	}
+	return owners.get(name) || null;
+};
+
 module.exports = {
 	allowsUndefined,
+	layoutOwner,
+	layoutUnion,
 	literalUnion,
 	members,
 	numberType,
