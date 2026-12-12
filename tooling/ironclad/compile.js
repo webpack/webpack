@@ -52,7 +52,7 @@ const { Field, Flag, NodeType, Part } = syntax.parser;
 const JavascriptSourceProcessor = syntax.SourceProcessor;
 
 /** @import { JavascriptPath } from "../../lib/javascript/syntax-parser.js" */
-/** @import { Facts, ParameterMode, Problem, Signature } from "./typecheck.js" */
+/** @import { Facts, ParameterMode, Problem, Signature, Specialization } from "./typecheck.js" */
 /** @typedef {typeof import("binaryen").default} Binaryen */
 /** @typedef {import("binaryen").default.Module} BinaryenModule */
 /** @typedef {number} ExpressionRef */
@@ -2952,6 +2952,17 @@ const compile = async (
 				}
 			};
 
+			/**
+			 * @param {string} name a function's name in the module
+			 * @returns {Specialization | undefined} the `@overload` copy it names, if it is one
+			 */
+			const copyNamed = (name) => {
+				for (const copies of facts.specializations.values()) {
+					for (const copy of copies) if (copy.name === name) return copy;
+				}
+				return undefined;
+			};
+
 			// Each file's functions returning only a static's field, by their map of functions.
 			/** @type {WeakMap<Map<string, number>, Set<string>>} */
 			const staticReturnersByFile = new WeakMap();
@@ -3153,12 +3164,23 @@ const compile = async (
 					ownedLocals.push(binding);
 					for (const region of tries) region.owned.push(binding);
 				};
-				const parameterCount = startup ? 0 : site.fieldCount(Field.params, fn);
+				// An `@overload` copy takes only the parameters it does not decide.
+				const copy = copyNamed(name);
+				const places =
+					copy !== undefined
+						? copy.positions
+						: Array.from(
+								{ length: startup ? 0 : site.fieldCount(Field.params, fn) },
+								(_, i) => i
+							);
+				const parameterCount = places.length;
+				// The conditions the copy decides, by range.
+				const folded = copy === undefined ? null : copy.folded;
 				// Each parameter written as a pattern, with its hidden binding's name.
 				/** @type {[number, string][]} */
 				const patternParameters = [];
-				for (let i = 0; i < parameterCount; i++) {
-					const written = site.field(i, Field.params, fn);
+				for (const [i, place] of places.entries()) {
+					const written = site.field(place, Field.params, fn);
 					// A default is the host's to give, at the boundary; a rest parameter owns its array.
 					const parameter =
 						site.type(written) === NodeType.AssignmentPattern
@@ -3889,10 +3911,15 @@ const compile = async (
 				/**
 				 * A condition's truth, as JavaScript reads it: `undefined`, `null`, `0`,
 				 * `NaN` and `""` are false.
-				 * @param {number} node a condition
+				 * @param {number} given a condition
 				 * @returns {ExpressionRef} whether it holds
 				 */
-				const truthOf = (node) => {
+				const truthOf = (given) => {
+					const node = liveOf(given);
+					// A condition, or part of one, the copy decides.
+					const decided =
+						folded === null ? undefined : folded.get(rangeKey(site, node));
+					if (decided !== undefined) return module.i32.const(decided ? 1 : 0);
 					const kind = site.type(node);
 					const operator =
 						kind === NodeType.LogicalExpression ||
@@ -4003,11 +4030,39 @@ const compile = async (
 				};
 
 				/**
-				 * @param {number} node an expression
+				 * @param {number} given an expression
 				 * @param {string=} hint the type a literal is written as
 				 * @returns {Lowered} its code and type
 				 */
-				const lower = (node, hint) => {
+				const lower = (given, hint) => {
+					const node = liveOf(given);
+					// A copy's boolean constant, the parameter its `@overload` types `{true}`.
+					const fixed =
+						copy !== undefined &&
+						site.type(node) === NodeType.Identifier &&
+						!lookupLocal(site.name(node))
+							? copy.constants.get(site.name(node))
+							: undefined;
+					if (fixed !== undefined) {
+						return {
+							expression: module.i32.const(fixed ? 1 : 0),
+							type: "bool"
+						};
+					}
+					// A comparison, `!`, `&&` or `||` the copy decides: a boolean constant.
+					const decided =
+						folded === null ||
+						(site.type(node) !== NodeType.BinaryExpression &&
+							site.type(node) !== NodeType.UnaryExpression &&
+							site.type(node) !== NodeType.LogicalExpression)
+							? undefined
+							: folded.get(rangeKey(site, node));
+					if (decided !== undefined) {
+						return {
+							expression: module.i32.const(decided ? 1 : 0),
+							type: "bool"
+						};
+					}
 					// `undefined` or `null` where a `T | undefined` goes.
 					if (
 						hint !== undefined &&
@@ -5058,6 +5113,36 @@ const compile = async (
 							return { expression: module.f64.const(value), type: "f64" };
 						}
 					}
+					// `text[i]`: its character, `undefined` past either end.
+					if (site.flag(Flag.computed, node) && typeAt(owner) === "string") {
+						const text = addLocal(binaryen.i32);
+						const at = addLocal(binaryen.i32);
+						const get = (/** @type {number} */ local) =>
+							module.local.get(local, binaryen.i32);
+						return {
+							expression: module.block(
+								null,
+								[
+									module.local.set(text, valueAs(owner, "string")),
+									module.local.set(
+										at,
+										valueAs(site.field(0, Field.property, node), "i32")
+									),
+									module.if(
+										module.i32.ge_u(
+											get(at),
+											stringCall("stringLength", [get(text)])
+										),
+										module.i32.const(0),
+										stringCall("stringCharAt", [get(text), get(at)])
+									)
+								],
+								binaryen.i32
+							),
+							type: "string | undefined",
+							fresh: true
+						};
+					}
 					const getter = accessorOf(node, "get");
 					if (getter !== null) return callAccessor(node, getter, []);
 					const object = site.field(0, Field.object, node);
@@ -5608,6 +5693,42 @@ const compile = async (
 									holder.index,
 									module.local.get(next, binaryen.i32)
 								),
+								module.local.set(
+									written.index,
+									module.local.get(next, binaryen.i32)
+								)
+							]),
+							type: "void"
+						};
+					}
+					// An owner given a new value drops its old one, as Rust's assignment
+					// does; one the new value moved out of is empty, so nothing is freed twice.
+					if (
+						isOwned(type) &&
+						operator === "=" &&
+						written.global === null &&
+						written.mode === "own"
+					) {
+						if (isLent(written.name, site.start(node))) {
+							borrowError(
+								"E0506",
+								`cannot assign to \`${written.name}\` because it is borrowed`,
+								node
+							);
+						}
+						const next = addLocal(binaryen.i32);
+						const read = () => module.local.get(written.index, binaryen.i32);
+						const value = module.local.set(next, ownedValue(right, type));
+						current.events.push({
+							kind: "init",
+							index: written.index,
+							name: written.name,
+							start: site.start(node)
+						});
+						return {
+							expression: module.block(null, [
+								value,
+								releaseValue(type, read()),
 								module.local.set(
 									written.index,
 									module.local.get(next, binaryen.i32)
@@ -6221,17 +6342,46 @@ const compile = async (
 						namespaced === "Number.parseFloat"
 							? namespaced.slice(7)
 							: null;
+					// An `@overload` copy the checker chose: its constants are not passed.
+					const chosen = facts.calls.get(rangeKey(site, node));
+					if (chosen !== undefined) {
+						const copy = /** @type {Specialization} */ (copyNamed(chosen));
+						const copied = /** @type {Signature} */ (
+							facts.signatures.get(chosen)
+						);
+						const returnType = /** @type {string} */ (copied.returns);
+						return {
+							expression: module.call(
+								prefix + chosen,
+								argumentsOf(
+									copy.positions
+										.filter((place) => place < count)
+										.map((place) => args[place]),
+									copied,
+									[]
+								),
+								wasmType(returnType, binaryen)
+							),
+							type: returnType,
+							fresh: isText(returnType)
+						};
+					}
 					if (
 						site.type(callee) === NodeType.Identifier ||
 						global !== null ||
 						(namespaced !== null && functions.has(namespaced))
 					) {
-						const name =
+						const written =
 							global !== null
 								? global
 								: namespaced === null
 									? site.name(callee)
 									: namespaced;
+						// `decode(…)` of `const decode = decodeEntities` calls that function.
+						const name =
+							facts.aliases.has(written) && !lookupLocal(written)
+								? /** @type {string} */ (facts.aliases.get(written))
+								: written;
 						const named = lookupLocal(name) ? lookup(name, callee) : null;
 						if (named !== null && named.closure !== undefined) {
 							return lowerClosureCall(named, args, node);
@@ -7104,6 +7254,28 @@ const compile = async (
 					current.code.push(
 						type === "void" ? expression : module.drop(expression)
 					);
+				};
+
+				/**
+				 * In an `@overload` copy, a decided `c ? a : b` is its live side.
+				 * @param {number} node an expression
+				 * @returns {number} it, or the side the copy runs
+				 */
+				const liveOf = (node) => {
+					if (folded === null) return node;
+					let live = node;
+					for (;;) {
+						if (site.type(live) !== NodeType.ConditionalExpression) return live;
+						const truth = folded.get(
+							rangeKey(site, site.field(0, Field.test, live))
+						);
+						if (truth === undefined) return live;
+						live = site.field(
+							0,
+							truth ? Field.consequent : Field.alternate,
+							live
+						);
+					}
 				};
 
 				/**
@@ -8258,7 +8430,7 @@ const compile = async (
 				/**
 				 * Lends a binding to a call, checking the borrow against the binding
 				 * and against what the same call borrows already.
-				 * @param {number} node what is lent
+				 * @param {number} given what is lent
 				 * @param {string} type its type
 				 * @param {"borrow" | "borrowMut"} kind a shared or a mutable borrow
 				 * @param {{ index: number, name: string, kind: string }[]} lent what the call borrows so far
@@ -8266,7 +8438,8 @@ const compile = async (
 				 * @param {string[]=} fields the only fields lent, as a pattern's: Rust splits a borrow by field
 				 * @returns {ExpressionRef} the value lent
 				 */
-				const lendValue = (node, type, kind, lent, activates, fields) => {
+				const lendValue = (given, type, kind, lent, activates, fields) => {
+					const node = liveOf(given);
 					/**
 					 * @param {number} side an expression
 					 * @returns {boolean} whether it is `c ? { … } : undefined`, each side a new record or absent
@@ -8417,7 +8590,11 @@ const compile = async (
 						if (i >= args.length && given !== undefined) {
 							return constant(type, Number(given));
 						}
-						if (i >= args.length) return module.i32.const(0);
+						if (i >= args.length) {
+							return optionalBase(type) !== null && !isOwned(type)
+								? absentValue(type)
+								: module.i32.const(0);
+						}
 						const arg = args[i];
 						const mode = called.modes[i];
 						if (functionOf(type) !== null) return lowerFunctionValue(arg);
@@ -8483,8 +8660,9 @@ const compile = async (
 									called.defaults[count + i] !== undefined) ||
 								type === "string" ||
 								type === "bool" ||
+								(type !== null && optionalBase(type) !== null) ||
 								isOwned(type) ||
-								(type !== null && facts.hosts.has(type))
+								(type !== null && hostTypes.has(type))
 						)
 					);
 				};
@@ -9989,11 +10167,12 @@ const compile = async (
 				};
 
 				/**
-				 * @param {number} node what an owning binding is initialized with, or a function returns
+				 * @param {number} given what an owning binding is initialized with, or a function returns
 				 * @param {string} type a typed array or class
 				 * @returns {ExpressionRef} a new array or instance, or one a call moves out
 				 */
-				const ownedValue = (node, type) => {
+				const ownedValue = (given, type) => {
+					const node = liveOf(given);
 					// `T | null` of something owned is Rust's `Option<Box<T>>`: a pointer,
 					// null for `None`, the same one as a `T` for `Some`.
 					const held = optionalBase(type);
@@ -12113,9 +12292,10 @@ const compile = async (
 
 				/**
 				 * Returns a value, or nothing: a returned owned local moves out, and is not released.
-				 * @param {number} argument what is returned, `0` for nothing
+				 * @param {number} given what is returned, `0` for nothing
 				 */
-				const lowerReturn = (argument) => {
+				const lowerReturn = (given) => {
+					const argument = given === 0 ? 0 : liveOf(given);
 					// A method returning only `this` lends it back, as Rust's `&Self`.
 					const lendsBack =
 						argument !== 0 &&
@@ -12214,7 +12394,10 @@ const compile = async (
 									continue;
 								}
 								const id = site.field(0, Field.id, declarator);
-								const init = site.field(0, Field.init, declarator);
+								const given = site.field(0, Field.init, declarator);
+								const init = given === 0 ? 0 : liveOf(given);
+								// A copy's `const` decided absent is read only where it decides: none is kept.
+								if (init !== given && isUndefined(init)) continue;
 								if (
 									init !== 0 &&
 									(site.type(id) === NodeType.ObjectPattern ||
@@ -12251,11 +12434,29 @@ const compile = async (
 								}
 								// `let x;`: E0381 holds each read until a write, so its start is unread.
 								if (init === 0) {
-									if (isOwned(type)) {
+									if (isOwned(type) && optionalBase(type) === null) {
 										throw new Refusal(
 											"an array or object declared with no value is not supported yet: give it one",
 											site.start(id)
 										);
+									}
+									// One that may be absent starts so, Rust's `let mut x: Option<T> = None`.
+									if (isOwned(type)) {
+										const index = addLocal(binaryen.i32);
+										current.code.push(
+											module.local.set(index, module.i32.const(0))
+										);
+										declare(scopes[scopes.length - 1], site.name(id), {
+											index,
+											type,
+											global: null,
+											owned: true,
+											mode: "own",
+											mutable: true,
+											name: site.name(id),
+											start: site.start(id)
+										});
+										continue;
 									}
 									const index = addLocal(wasmType(type, binaryen));
 									current.code.push(
@@ -12517,6 +12718,20 @@ const compile = async (
 							lowerReturn(site.field(0, Field.argument, node));
 							break;
 						case NodeType.IfStatement: {
+							// A condition the copy decides runs one branch, the other never built.
+							const decided =
+								folded === null
+									? undefined
+									: folded.get(rangeKey(site, site.field(0, Field.test, node)));
+							if (decided !== undefined) {
+								const live = site.field(
+									0,
+									decided ? Field.consequent : Field.alternate,
+									node
+								);
+								if (live !== 0) lowerStatement(live);
+								break;
+							}
 							const condition = conditionOf(site.field(0, Field.test, node));
 							const alternate = site.field(0, Field.alternate, node);
 							const thenBlock = newBlock();
@@ -13268,16 +13483,30 @@ const compile = async (
 						if (outside.length > 0) {
 							throw new Error(outside.map(({ text }) => text).join("\n"));
 						}
+						// A function of `@overload`s is compiled as its copies, each with its own types.
+						/** @type {[string, number, string][]} */
+						const lowered = [];
 						for (const [name, fn] of functions) {
-							const thisType = thisTypes.get(name) || boundThis(name);
+							const copies = facts.specializations.get(name);
+							if (copies === undefined) {
+								lowered.push([name, fn, name]);
+							} else {
+								for (const copy of copies) lowered.push([copy.name, fn, name]);
+							}
+						}
+						for (const [name, fn, written] of lowered) {
+							const thisType = thisTypes.get(written) || boundThis(written);
 							const found = located.filter(({ start }) =>
-								within(name, fn, start)
+								within(written, fn, start)
 							);
 							if (found.length === 0) {
 								// A borrow error stops only the function it is in.
 								const before = refused.length;
 								/** @type {Refusal[]} */
 								const stopped = [];
+								const copy = copyNamed(name);
+								const shared = facts.types;
+								if (copy !== undefined) facts.types = copy.types;
 								try {
 									lowerFunction(site, fn, name, functions, thisType);
 									if (refused.length === before) continue;
@@ -13285,6 +13514,8 @@ const compile = async (
 								} catch (err) {
 									if (!(err instanceof Refusal)) throw err;
 									stopped.push(err);
+								} finally {
+									facts.types = shared;
 								}
 								for (const error of [...refused.splice(before), ...stopped]) {
 									const { line, column } = locations.get(error.start);

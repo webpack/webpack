@@ -77,6 +77,14 @@ const sized = (tables) =>
 const addStep = (total, step) => total + step;
 
 /**
+ * @param {i32} n a number
+ * @returns {i32} the next one
+ */
+const deeper = (n) => n + 1;
+
+const deepest = deeper;
+
+/**
  * @param {i32} n how deep to go
  * @param {i32=} depth how deep it is, `0` when left out
  * @param {boolean=} odd whether the depth is odd, `false` when left out
@@ -120,7 +128,9 @@ function patterns(a, b) {
 		{ memo: [], noted: new Int32Array(0), size: a, name: "ab", pending: [] }
 	];
 	const pairs = `${counted(entries)},${sized(tables)}`;
-	const truth = `${addStep(a, b)},${deepen(a)},${Boolean(a)},${Boolean(table.name === "t" && b > 0)}`;
+	const name = table.name;
+	const head = `${name[0]}${name[9] === undefined ? "-" : "+"}${deepest(a)}`;
+	const truth = `${head},${addStep(a, b)},${deepen(a)},${Boolean(a)},${Boolean(table.name === "t" && b > 0)}`;
 	return `${truth}|${pairs}|${before}|${describe(table)}${table.noted[0]}${table.pending.length}|${sum},${difference},${second}|${determinant([a, b, 1, 2])}`;
 }
 

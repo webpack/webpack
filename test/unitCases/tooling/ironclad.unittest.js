@@ -1218,7 +1218,6 @@ describe("ironclad/compiled programs", () => {
 			compile(fs.readFileSync(file, "utf8"), "refused-arrays.js", file)
 		).rejects.toThrow(
 			[
-				"refused-arrays.js:26:2: reassigning an owning binding is not supported yet: declare a new `const`",
 				"refused-arrays.js:51:2: CallExpression is not supported yet",
 				"refused-arrays.js:61:1: a class may extend only a class of the program",
 				"refused-arrays.js:71:3: `Counter` is left out: only constructors and methods are supported in a class yet",
@@ -2557,6 +2556,95 @@ describe("ironclad/compiled programs", () => {
 			).map(formatMismatch)
 		).toEqual([]);
 		expect(trapped).toEqual(["unsupported"]);
+	});
+
+	it("matches Node.js on functions written with `@overload`s, a copy compiled for each", async () => {
+		expect(
+			await differences("overloads", [
+				...callsOf("overloads", [["a"], ["hi!"], ["b!x"], ["zz"]])
+			])
+		).toEqual([]);
+	});
+
+	it("matches Node.js on what an `@overload` copy decides when the program compiles", async () => {
+		expect(
+			await differences("folding", [...callsOf("folding", [[3], [0], [-2]])])
+		).toEqual([]);
+	});
+
+	it("leaves undecided what a copy cannot decide: `??`, an optional's `typeof`, a side of no type", () => {
+		const {
+			checkSubset,
+			emptyFacts
+		} = require("../../../tooling/ironclad/typecheck");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/decided.js"
+		);
+		const source = [
+			'"use strict";',
+			'/** @import { i32 } from "../../../tooling/ironclad/numbers" */',
+			"/**",
+			" * @overload",
+			" * @param {i32 | undefined} value a value",
+			" * @param {true} flag a flag",
+			" * @returns {i32} it",
+			" */",
+			"/**",
+			" * @param {i32 | undefined} value a value",
+			" * @param {boolean} flag a flag",
+			" * @returns {i32} it",
+			" */",
+			"const pick = (value, flag) => {",
+			"	const nothing = flag ? undefined : missing();",
+			'	if ((flag ?? false) && typeof value === "number") return 1;',
+			"	return nothing === undefined ? 0 : 2;",
+			"};",
+			"module.exports = { pick };"
+		].join("\n");
+		const facts = emptyFacts();
+		checkSubset(source, filename, facts);
+		const [copy] =
+			/** @type {import("../../../tooling/ironclad/typecheck").Specialization[]} */ (
+				facts.specializations.get("pick")
+			);
+		/** @type {string[]} */
+		const decided = [];
+		for (const [range, truth] of copy.folded) {
+			const [start, end] = range.split(":").map(Number);
+			decided.push(`${source.slice(start, end)}: ${truth}`);
+		}
+		expect(decided).toEqual([
+			"flag: true",
+			"undefined: false",
+			"flag ? undefined : missing(): false",
+			"flag: true",
+			"nothing === undefined: true"
+		]);
+		expect(Array.isArray(checkSubset(source, filename))).toBe(true);
+	});
+
+	it("refuses a call no `@overload` fits, and an owner given a new value while lent", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-overloads.js"
+		);
+		await expect(
+			compile(
+				fs.readFileSync(filename, "utf8"),
+				"refused-overloads.js",
+				filename
+			)
+		).rejects.toThrow(
+			[
+				"refused-overloads.js:26:9: no `@overload` of `sized` takes these arguments (mismatched-types)",
+				"refused-overloads.js:33:9: no `@overload` of `sized` takes these arguments (mismatched-types)",
+				"refused-overloads.js:44:3: error[E0506]: cannot assign to `items` because it is borrowed",
+				"refused-overloads.js:67:9: no `@overload` of `strictly` takes these arguments (mismatched-types)"
+			].join("\n")
+		);
 	});
 
 	it("matches Node.js on tables built from other tables, folded when the program compiles", async () => {

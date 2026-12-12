@@ -51,6 +51,28 @@ const docBefore = (code, comments, position) => {
 };
 
 /**
+ * @param {string} code the source
+ * @param {{ type: string, start: number, end: number }[]} comments its comments, in order
+ * @param {number} position where a function's declaration starts
+ * @returns {string[]} each `@overload` block run up against it, in order
+ */
+const overloadsBefore = (code, comments, position) => {
+	/** @type {string[]} */
+	const found = [];
+	for (let index = comments.length - 1; index >= 0; index--) {
+		const comment = comments[index];
+		if (comment.end > position) continue;
+		if (!/^\s*$/.test(code.slice(comment.end, position))) break;
+		const text = code.slice(comment.start, comment.end);
+		if (comment.type === "Block" && /(?:^|[\s*])@overload\b/.test(text)) {
+			found.unshift(text);
+		}
+		position = comment.start;
+	}
+	return found;
+};
+
+/**
  * Every comment run up against a declaration counts, a marker's own beside
  * its JSDoc's, as `instrument.js` reads them.
  * @param {string} code the source
@@ -939,7 +961,10 @@ const emptyFacts = () => ({
 	mutable: new Set(),
 	lentMutably: new Set(),
 	constants: new Map(),
-	origins: new Map()
+	origins: new Map(),
+	specializations: new Map(),
+	calls: new Map(),
+	aliases: new Map()
 });
 
 /**
@@ -1008,6 +1033,22 @@ const moduleFactsOf = (filename) => {
  * @property {Set<string>} lentMutably each binding declared `@bm`, Rust's `let b = &mut x.field`, by its `start:end` range
  * @property {Map<string, string | null>} constants each top-level constant's type by name, an enum member's as `Enum.member`
  * @property {Map<string, { filename: string, name: string }>} origins each name another file declares, with that file and the name it has there
+ * @property {Map<string, Specialization[]>} specializations each function written with `@overload`s, its copies, by name
+ * @property {Map<string, string>} calls each call of such a function, by its `start:end` range, with the copy it calls
+ * @property {Map<string, string>} aliases each top-level `const a = f` naming a function, with the function
+ */
+
+/**
+ * One `@overload` of a function, compiled as a copy of its own, as Rust's
+ * generics are: a parameter the overload types as a literal, or leaves out, is
+ * a constant there, and what it decides is decided when the program compiles.
+ * @typedef {object} Specialization
+ * @property {string} name the copy's name, `f#0`, `f#1`, …
+ * @property {number[]} positions each parameter it takes, by its place in the function's list
+ * @property {Map<string, boolean | undefined>} constants each other parameter, with its value
+ * @property {(boolean | undefined | null)[]} written each parameter's value where it is a constant, by place; `null` where it is a parameter
+ * @property {Map<string, string | null>} types each expression's type in the copy, by its `start:end` range
+ * @property {Map<string, boolean>} folded each condition the copy decides, by its `start:end` range, with its value
  */
 
 /**
@@ -2124,6 +2165,114 @@ const checkNumbers = (code, filename, facts) => {
 		signatures.set(name, signature);
 	});
 
+	// Each top-level function written with `@overload`s: a copy for each, its
+	// literal-typed and left-out parameters constants there.
+	/** @type {Map<string, Specialization[]>} */
+	const specializations = facts ? facts.specializations : new Map();
+	/** @type {Map<string, string>} */
+	const aliases = facts ? facts.aliases : new Map();
+	new JavascriptSourceProcessor()
+		.use({
+			[NodeType.Program]: (site) => {
+				const count = site.fieldCount(Field.body, site.node);
+				for (let i = 0; i < count; i++) {
+					const statement = site.field(i, Field.body, site.node);
+					const declarator =
+						site.type(statement) === NodeType.VariableDeclaration &&
+						site.fieldCount(Field.declarations, statement) === 1
+							? site.field(0, Field.declarations, statement)
+							: 0;
+					const init =
+						declarator === 0 ? 0 : site.field(0, Field.init, declarator);
+					const id =
+						site.type(statement) === NodeType.FunctionDeclaration
+							? site.field(0, Field.id, statement)
+							: declarator === 0
+								? 0
+								: site.field(0, Field.id, declarator);
+					// `const decode = decodeEntities`: another name for a function.
+					if (
+						site.type(init) === NodeType.Identifier &&
+						site.type(id) === NodeType.Identifier &&
+						signatures.has(site.name(init))
+					) {
+						aliases.set(site.name(id), site.name(init));
+						continue;
+					}
+					const fn =
+						site.type(statement) === NodeType.FunctionDeclaration
+							? statement
+							: site.type(init) === NodeType.ArrowFunctionExpression ||
+								  site.type(init) === NodeType.FunctionExpression
+								? init
+								: 0;
+					if (fn === 0 || site.type(id) !== NodeType.Identifier) continue;
+					const written = overloadsBefore(
+						code,
+						comments,
+						site.start(statement)
+					);
+					if (written.length === 0) continue;
+					const name = site.name(id);
+					const own = /** @type {Signature} */ (signatures.get(name));
+					const names = parameterNames(site, fn);
+					specializations.set(
+						name,
+						written.map((doc, k) => {
+							/** @type {number[]} */
+							const positions = [];
+							/** @type {Map<string, boolean | undefined>} */
+							const constants = new Map();
+							/** @type {(boolean | undefined | null)[]} */
+							const values = [];
+							for (const [place, parameter] of names.entries()) {
+								const type = parameterType(doc, parameter);
+								if (type === null || type === "true" || type === "false") {
+									const value = type === null ? undefined : type === "true";
+									constants.set(parameter, value);
+									values.push(value);
+								} else {
+									positions.push(place);
+									values.push(null);
+								}
+							}
+							const required = requiredCount(doc, names);
+							const copy = `${name}#${k}`;
+							signatures.set(copy, {
+								// One written `{T=}` may be left out: Rust's `Option<T>`.
+								parameters: positions.map((place) => {
+									const type = typeIn(
+										/** @type {string} */ (parameterType(doc, names[place]))
+									);
+									return place < required ||
+										type === null ||
+										optionalBase(type) !== null
+										? type
+										: `${type} | undefined`;
+								}),
+								returns: typeIn(
+									types.tagType(doc, "returns") || types.tagType(doc, "return")
+								),
+								modes: positions.map((place) => own.modes[place]),
+								mutatesThis: false,
+								drops: false,
+								required: positions.filter((place) => place < required).length
+							});
+							return {
+								name: copy,
+								positions,
+								constants,
+								written: values,
+								types: new Map(),
+								folded: new Map()
+							};
+						})
+					);
+				}
+			}
+		})
+		.process(code, { sourceType: "script" });
+
 	// An override written with `number` where what it overrides has an integer,
 	// or without its `@mut this`, takes that signature, as a Rust trait's impl does.
 	for (const [name, signature] of signatures) {
@@ -2482,21 +2631,230 @@ const checkNumbers = (code, filename, facts) => {
 	 * @param {string} name its name, `""` for the program
 	 * @param {string} doc its JSDoc
 	 * @param {string | null} thisType the class whose method it is
+	 * @param {Specialization=} copy the `@overload` copy checked, its constants decided
 	 */
-	const checkBody = (site, fn, name, doc, thisType) => {
+	const checkBody = (site, fn, name, doc, thisType, copy) => {
 		const program = site.type(fn) === NodeType.Program;
 		const { names } = program ? { names: [] } : signatureOf(site, fn, doc);
 		// The function whose `return` is checked: the one checked, or a closure inside it.
 		let signature = program
 			? TOP_LEVEL
-			: /** @type {Signature} */ (signatures.get(name));
+			: /** @type {Signature} */ (
+					signatures.get(copy === undefined ? name : copy.name)
+				);
 		// Whether the callback checked takes its return type from its first `return`.
 		let inferring = false;
 		/** @type {Map<string, string | null>[]} */
 		const scopes = [
 			constants,
-			new Map(names.map((name, i) => [name, signature.parameters[i]]))
+			new Map(
+				copy === undefined
+					? names.map((name, i) => [name, signature.parameters[i]])
+					: copy.positions.map((place, i) => [
+							names[place],
+							signature.parameters[i]
+						])
+			)
 		];
+		// In a copy, each constant and `const` whose truth is decided, by name.
+		/** @type {Map<string, boolean>} */
+		const decided = new Map();
+		// Each of them known absent, with which: `undefined` or `null`; or known present, `""`.
+		/** @type {Map<string, string>} */
+		const absence = new Map();
+		for (const [constant, value] of copy === undefined ? [] : copy.constants) {
+			decided.set(constant, value === true);
+			absence.set(constant, value === undefined ? "undefined" : "");
+			// A boolean constant reads as the `bool` it is.
+			if (value !== undefined) scopes[1].set(constant, "bool");
+		}
+		/**
+		 * @param {number} node an expression
+		 * @returns {string | undefined} `undefined` or `null` when it is known that absent, `""` known present
+		 */
+		const absenceOf = (node) =>
+			site.type(node) === NodeType.Identifier
+				? site.name(node) === "undefined"
+					? "undefined"
+					: absence.get(site.name(node))
+				: site.type(node) === NodeType.Literal && site.value(node) === null
+					? "null"
+					: undefined;
+		/**
+		 * @param {number} node an expression
+		 * @returns {{ value: boolean | undefined } | null} its value when it is a boolean literal or a constant of the copy
+		 */
+		const fixedOf = (node) =>
+			site.type(node) === NodeType.Literal &&
+			typeof site.value(node) === "boolean"
+				? { value: /** @type {boolean} */ (site.value(node)) }
+				: copy !== undefined &&
+					  site.type(node) === NodeType.Identifier &&
+					  copy.constants.has(site.name(node))
+					? { value: copy.constants.get(site.name(node)) }
+					: null;
+		/**
+		 * @param {string} type a type
+		 * @returns {string | null} what JavaScript's `typeof` says of it, `null` when a value of it may say more than one
+		 */
+		const typeofOf = (type) =>
+			optionalBase(type) !== null ||
+			functionOf(type) !== null ||
+			BIG_INTEGERS.has(type)
+				? null
+				: type === "string"
+					? "string"
+					: type === "bool"
+						? "boolean"
+						: DOUBLES.has(type)
+							? "number"
+							: "object";
+		/**
+		 * Rust's monomorphized `if`: in a copy, a condition its constants decide.
+		 * @param {number} node a condition
+		 * @returns {boolean | undefined} its truth, `undefined` when it is not decided
+		 */
+		const decidedTruth = (node) => {
+			if (copy === undefined) return undefined;
+			const truth = truthIn(node);
+			// Each decided part is recorded: the compiler reads it as its constant.
+			if (truth !== undefined) copy.folded.set(rangeKey(site, node), truth);
+			return truth;
+		};
+		/**
+		 * @param {number} node a condition, in a copy
+		 * @returns {boolean | undefined} its truth, `undefined` when it is not decided
+		 */
+		const truthIn = (node) => {
+			switch (site.type(node)) {
+				case NodeType.Identifier: {
+					if (decided.has(site.name(node))) return decided.get(site.name(node));
+					if (site.name(node) === "undefined") return false;
+					const type = lookup(site.name(node));
+					// An object is always true.
+					return type !== null && typeofOf(type) === "object"
+						? true
+						: undefined;
+				}
+				case NodeType.Literal:
+					return site.value(node) === null ||
+						typeof site.value(node) === "boolean"
+						? Boolean(site.value(node))
+						: undefined;
+				case NodeType.UnaryExpression: {
+					if (site.textOf(Part.operator, node) !== "!") return undefined;
+					const truth = decidedTruth(site.field(0, Field.argument, node));
+					return truth === undefined ? undefined : !truth;
+				}
+				case NodeType.LogicalExpression: {
+					const left = decidedTruth(site.field(0, Field.left, node));
+					const operator = site.textOf(Part.operator, node);
+					if (left === undefined || operator === "??") return undefined;
+					return left === (operator === "&&")
+						? decidedTruth(site.field(0, Field.right, node))
+						: left;
+				}
+				case NodeType.BinaryExpression: {
+					const operator = site.textOf(Part.operator, node);
+					if (operator !== "===" && operator !== "!==") return undefined;
+					const left = site.field(0, Field.left, node);
+					const right = site.field(0, Field.right, node);
+					// `strict === false` of a constant the copy fixes.
+					const fixedLeft = fixedOf(left);
+					const fixedRight = fixedOf(right);
+					if (fixedLeft !== null && fixedRight !== null) {
+						return (
+							(fixedLeft.value === fixedRight.value) === (operator === "===")
+						);
+					}
+					// `x === undefined` of an `x` known absent, or present.
+					const known = absenceOf(left);
+					const against = absenceOf(right);
+					if (
+						known !== undefined &&
+						known !== "unknown" &&
+						(against === "undefined" || against === "null")
+					) {
+						return (known === against) === (operator === "===");
+					}
+					// `typeof x === "string"`, of an `x` whose type says.
+					const asked =
+						site.type(left) === NodeType.UnaryExpression &&
+						site.textOf(Part.operator, left) === "typeof" &&
+						site.type(right) === NodeType.Literal
+							? typeOf(site.field(0, Field.argument, left)).type
+							: null;
+					const said = asked === null ? null : typeofOf(asked);
+					if (said === null) return undefined;
+					return (said === site.value(right)) === (operator === "===");
+				}
+				case NodeType.ConditionalExpression: {
+					const test = decidedTruth(site.field(0, Field.test, node));
+					return test === undefined
+						? undefined
+						: decidedTruth(
+								site.field(0, test ? Field.consequent : Field.alternate, node)
+							);
+				}
+				default:
+					return undefined;
+			}
+		};
+		/**
+		 * @param {number} call a call
+		 * @param {Specialization} copy an `@overload` copy of what it calls
+		 * @returns {boolean} whether its arguments fit the copy: a literal where it has a constant, and every parameter it needs
+		 */
+		const fitsCopy = (call, copy) => {
+			const count = site.fieldCount(Field.arguments, call);
+			const copied = /** @type {Signature} */ (signatures.get(copy.name));
+			for (const [place, value] of copy.written.entries()) {
+				if (value === null) {
+					const index = copy.positions.indexOf(place);
+					if (place >= count) {
+						if (index < copied.required) return false;
+						continue;
+					}
+					// What is passed fits what the copy takes, as Rust picks an impl.
+					const given = typeOf(site.field(place, Field.arguments, call));
+					const wanted = copied.parameters[index];
+					if (
+						given.type !== null &&
+						wanted !== null &&
+						!fits(optionalBase(wanted) || wanted, {
+							...given,
+							type: optionalBase(given.type) || given.type
+						})
+					) {
+						return false;
+					}
+					continue;
+				}
+				const argument =
+					place < count ? site.field(place, Field.arguments, call) : 0;
+				const given =
+					argument === 0
+						? undefined
+						: site.type(argument) === NodeType.Literal &&
+							  typeof site.value(argument) === "boolean"
+							? site.value(argument)
+							: null;
+				if (given !== value) return false;
+			}
+			return count <= copy.written.length;
+		};
+
+		/**
+		 * @param {number} test a condition
+		 * @returns {boolean | undefined} its truth when the copy decides it, recorded for the compiler
+		 */
+		const decide = (test) => {
+			const truth = decidedTruth(test);
+			if (copy !== undefined && truth !== undefined) {
+				copy.folded.set(rangeKey(site, test), truth);
+			}
+			return truth;
+		};
 		// Each name the body compares with `undefined`: a `let x;` of one may stay so.
 		/** @type {Set<string>} */
 		const testedAbsent = new Set();
@@ -3010,7 +3368,37 @@ const checkNumbers = (code, filename, facts) => {
 				return of("void");
 			}
 			if (site.type(callee) === NodeType.Identifier) {
-				const name = site.name(callee);
+				const written = site.name(callee);
+				// `decode(…)` of `const decode = decodeEntities` calls that function.
+				const name =
+					aliases.has(written) && lookup(written) === null
+						? /** @type {string} */ (aliases.get(written))
+						: written;
+				// A function of `@overload`s: the first copy its arguments fit.
+				const copies =
+					lookup(name) === null ? specializations.get(name) : undefined;
+				if (copies !== undefined) {
+					const chosen = copies.find((copy) => fitsCopy(node, copy));
+					if (chosen === undefined) {
+						report(
+							"mismatched-types",
+							site.start(node),
+							`no \`@overload\` of \`${name}\` takes these arguments`
+						);
+						return UNKNOWN;
+					}
+					if (facts) facts.calls.set(rangeKey(site, node), chosen.name);
+					const copied = /** @type {Signature} */ (signatures.get(chosen.name));
+					for (const [i, place] of chosen.positions.entries()) {
+						if (place >= args.length) break;
+						store(
+							copied.parameters[i],
+							args[place],
+							site.field(place, Field.arguments, node)
+						);
+					}
+					return of(copied.returns);
+				}
 				// A closure the function defines is called by its binding, whose type names its signature.
 				const local = lookup(name);
 				const signature =
@@ -3623,6 +4011,11 @@ const checkNumbers = (code, filename, facts) => {
 							: of(read.parameters === null ? read.type : "Function");
 					}
 					const property = site.field(0, Field.property, node);
+					// `text[i]`: its character, `undefined` past its end, as `.at` without wrapping.
+					if (array === "string" && site.flag(Flag.computed, node)) {
+						store("i32", typeOf(property), property);
+						return of("string | undefined");
+					}
 					const listed = listElement(array);
 					if (listed !== null) {
 						if (site.flag(Flag.computed, node)) {
@@ -3793,6 +4186,26 @@ const checkNumbers = (code, filename, facts) => {
 					);
 				}
 				case NodeType.ConditionalExpression: {
+					const truth = decide(site.field(0, Field.test, node));
+					if (truth !== undefined) {
+						const live = site.field(
+							0,
+							truth ? Field.consequent : Field.alternate,
+							node
+						);
+						if (!isAbsentLiteral(live)) return typeOf(live);
+						// `null` decided: what the other side would be, absent.
+						const other = typeOf(
+							site.field(0, truth ? Field.alternate : Field.consequent, node)
+						).type;
+						return other === null
+							? UNKNOWN
+							: of(
+									`${optionalBase(other) || other} | ${
+										site.type(live) === NodeType.Literal ? "null" : "undefined"
+									}`
+								);
+					}
 					condition(site.field(0, Field.test, node));
 					const consequent = site.field(0, Field.consequent, node);
 					const alternate = site.field(0, Field.alternate, node);
@@ -4260,6 +4673,39 @@ const checkNumbers = (code, filename, facts) => {
 						if (site.type(id) === NodeType.Identifier) {
 							const type = declared === null ? value.type : declared;
 							scopes[scopes.length - 1].set(site.name(id), type);
+							// A `const` a copy decides, as `set` of `typeof t === "string" ? null : t`.
+							const truth =
+								init === 0 || site.textOf(Part.kind, node) !== "const"
+									? undefined
+									: decidedTruth(init);
+							if (truth !== undefined) decided.set(site.name(id), truth);
+							// Whether it is absent is known apart from whether it is true: `""` is present.
+							const chosen =
+								copy !== undefined &&
+								init !== 0 &&
+								site.type(init) === NodeType.ConditionalExpression
+									? decidedTruth(site.field(0, Field.test, init))
+									: undefined;
+							if (
+								chosen !== undefined &&
+								site.textOf(Part.kind, node) === "const"
+							) {
+								const live = site.field(
+									0,
+									chosen ? Field.consequent : Field.alternate,
+									init
+								);
+								const absent = absenceOf(live);
+								absence.set(
+									site.name(id),
+									absent === "undefined" || absent === "null"
+										? absent
+										: absent === "" ||
+											  optionalBase(String(typeOf(live).type)) === null
+											? ""
+											: "unknown"
+								);
+							}
 							// `let x;`: its first assignment gives its type, as Rust infers `let x;`.
 							if (init === 0 && declared === null) {
 								unassigned.set(site.name(id), {
@@ -4303,6 +4749,14 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				case NodeType.IfStatement: {
 					const test = site.field(0, Field.test, node);
+					// In a copy, a decided condition leaves its other branch unchecked, never run.
+					const truth = decide(test);
+					if (truth !== undefined) {
+						check(
+							site.field(0, truth ? Field.consequent : Field.alternate, node)
+						);
+						break;
+					}
 					condition(test);
 					// `if (value instanceof Class)` reads the value as that class inside.
 					const narrowed = narrowingOf(test);
@@ -4453,7 +4907,27 @@ const checkNumbers = (code, filename, facts) => {
 			store(signature.returns, typeOf(body), body);
 		}
 	};
-	eachFunction(checkBody);
+	eachFunction((site, fn, name, doc, thisType) => {
+		const copies = specializations.get(name);
+		if (copies === undefined) {
+			checkBody(site, fn, name, doc, thisType);
+			return;
+		}
+		// Each copy, its types its own: the same code reads differently in each.
+		for (const copy of copies) {
+			if (!facts) {
+				checkBody(site, fn, name, doc, thisType, copy);
+				continue;
+			}
+			const shared = facts.types;
+			facts.types = copy.types;
+			try {
+				checkBody(site, fn, name, doc, thisType, copy);
+			} finally {
+				facts.types = shared;
+			}
+		}
+	});
 	new JavascriptSourceProcessor()
 		.use({
 			[NodeType.Program]: (site) => checkBody(site, site.node, "", "", null)
