@@ -4661,7 +4661,11 @@ const compile = async (
 							"<<": module.i32.shl,
 							">>": module.i32.shr_s
 						};
-						const result = typeAt(node);
+						// `x |= y` is typed as `x`; what `|` gives is a signed 32-bit integer.
+						const result =
+							site.type(node) === NodeType.AssignmentExpression
+								? "i32"
+								: typeAt(node);
 						return { expression: ops[operator](a, b), type: result };
 					}
 					// JavaScript computes `f32` in double and divides integers to a fraction.
@@ -5399,45 +5403,51 @@ const compile = async (
 					const where = addLocal(binaryen.i32);
 					const value = addLocal(binaryen.i32);
 					return {
-						expression: module.block(null, [
-							module.local.set(where, address),
-							module.local.set(
-								value,
-								site.textOf(Part.operator, node) === "+="
-									? lowerBinary(
-											"+",
-											{
-												type,
-												literal: false,
-												emit: (/** @type {string} */ as) =>
-													convert(
-														module.i32.load(
-															0,
-															4,
-															module.local.get(where, binaryen.i32)
-														),
-														type,
-														as,
-														node
-													)
-											},
-											operandOf(right),
-											node
-										).expression
-									: ownedItem(right, type)
-							),
-							releaseValue(
-								type,
-								module.i32.load(0, 4, module.local.get(where, binaryen.i32))
-							),
-							module.i32.store(
-								0,
-								4,
-								module.local.get(where, binaryen.i32),
-								module.local.get(value, binaryen.i32)
-							)
-						]),
-						type: "void"
+						expression: module.block(
+							null,
+							[
+								module.local.set(where, address),
+								module.local.set(
+									value,
+									site.textOf(Part.operator, node) === "+="
+										? lowerBinary(
+												"+",
+												{
+													type,
+													literal: false,
+													emit: (/** @type {string} */ as) =>
+														convert(
+															module.i32.load(
+																0,
+																4,
+																module.local.get(where, binaryen.i32)
+															),
+															type,
+															as,
+															node
+														)
+												},
+												operandOf(right),
+												node
+											).expression
+										: ownedItem(right, type)
+								),
+								releaseValue(
+									type,
+									module.i32.load(0, 4, module.local.get(where, binaryen.i32))
+								),
+								module.i32.store(
+									0,
+									4,
+									module.local.get(where, binaryen.i32),
+									module.local.get(value, binaryen.i32)
+								),
+								// A string written gives itself, as `return (memo[i] = hit)` reads it.
+								...(isText(type) ? [module.local.get(value, binaryen.i32)] : [])
+							],
+							isText(type) ? binaryen.i32 : binaryen.none
+						),
+						type: isText(type) ? type : "void"
 					};
 				};
 
@@ -12296,6 +12306,13 @@ const compile = async (
 				 */
 				const lowerReturn = (given) => {
 					const argument = given === 0 ? 0 : liveOf(given);
+					// `return f()` in a function returning nothing: the call runs, then nothing returns.
+					if (argument !== 0 && returns === "void") {
+						lowerEffect(argument);
+						flushTemps();
+						lowerReturn(0);
+						return;
+					}
 					// A method returning only `this` lends it back, as Rust's `&Self`.
 					const lendsBack =
 						argument !== 0 &&

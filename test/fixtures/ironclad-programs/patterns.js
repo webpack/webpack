@@ -32,6 +32,16 @@ const clear = (table) => {
 };
 
 /**
+ * @param {Table} table a table whose columns are cleared, once or, when it has a size, through a `return`
+ * @returns {void}
+ * @borrowMut table
+ */
+const clearedOnce = (table) => {
+	if (table.size > 0) return clear(table);
+	clear(table);
+};
+
+/**
  * @param {Table} table a table
  * @returns {string} its name, size and first entry
  * @borrow table
@@ -112,7 +122,7 @@ function patterns(a, b) {
 	table.memo[0] += table.memo[1];
 	table.name += String(b);
 	const before = `${describe(table)}${table.noted[0]}${table.pending.length}`;
-	clear(table);
+	clearedOnce(table);
 	let [sum, difference] = pairOf(a, b);
 	sum += 1;
 	/** @type {Pair} */
@@ -128,9 +138,12 @@ function patterns(a, b) {
 		{ memo: [], noted: new Int32Array(0), size: a, name: "ab", pending: [] }
 	];
 	const pairs = `${counted(entries)},${sized(tables)}`;
+	let flags = a / 2;
+	if (b > 0) flags |= 4;
+	const kept = (table.memo[1] = `m${b}`) + table.memo[1];
 	const name = table.name;
 	const head = `${name[0]}${name[9] === undefined ? "-" : "+"}${deepest(a)}`;
-	const truth = `${head},${addStep(a, b)},${deepen(a)},${Boolean(a)},${Boolean(table.name === "t" && b > 0)}`;
+	const truth = `${flags},${kept},${head},${addStep(a, b)},${deepen(a)},${Boolean(a)},${Boolean(table.name === "t" && b > 0)}`;
 	return `${truth}|${pairs}|${before}|${describe(table)}${table.noted[0]}${table.pending.length}|${sum},${difference},${second}|${determinant([a, b, 1, 2])}`;
 }
 
