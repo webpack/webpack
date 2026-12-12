@@ -95,6 +95,33 @@ function arrayPop(array) {
 }
 
 /**
+ * Removes items, as `splice(start, count)` does: `start` counts from the end when
+ * negative, and both are clamped to the array. The items are copied ones.
+ * @param {i32} array an array
+ * @param {i32} start where to start removing
+ * @param {i32} count how many to remove
+ * @returns {void}
+ */
+function arrayRemove(array, start, count) {
+	const length = load32(array + LENGTH);
+	let from = start;
+	if (from < 0) from = length + from < 0 ? 0 : length + from;
+	if (from > length) from = length;
+	let removed = count < 0 ? 0 : count;
+	if (removed > length - from) removed = length - from;
+	const slot = load32(array + SLOT);
+	const data = load32(array + DATA);
+	for (
+		let offset = from * slot;
+		offset < (length - removed) * slot;
+		offset += 4
+	) {
+		store32(data + offset, load32(data + offset + removed * slot));
+	}
+	store32(array + LENGTH, length - removed);
+}
+
+/**
  * Frees an array's blocks; its items are released before, by their type.
  * @param {i32} array an array, or `0` for none
  * @returns {void}
@@ -112,5 +139,6 @@ module.exports = {
 	arrayNew,
 	arrayPop,
 	arrayPush,
+	arrayRemove,
 	arraySlot
 };

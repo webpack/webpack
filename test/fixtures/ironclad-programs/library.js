@@ -1,0 +1,102 @@
+"use strict";
+
+// The arrays' and strings' library the HTML parser reaches for.
+
+/** @import { f64, i32, i64 } from "../../../tooling/ironclad/numbers" */
+
+/** @typedef {{ name: string, size: i32 }} Entry */
+
+/**
+ * @param {i32} value a value
+ * @returns {boolean} whether it is even
+ */
+function isEven(value) {
+	return value % 2 === 0;
+}
+
+/**
+ * @param {i32} first one item
+ * @param {i32} second another
+ * @returns {i32} above zero when the first goes after, for a descending order
+ */
+function descending(first, second) {
+	return second - first;
+}
+
+/**
+ * @param {Entry} entry an entry
+ * @returns {boolean} whether it is empty
+ * @borrow entry
+ */
+function isEmpty(entry) {
+	return entry.size === 0;
+}
+
+/**
+ * @param {i32} count how many items
+ * @param {i32} sought what to look for
+ * @returns {string} what the array methods give
+ */
+function arrays(count, sought) {
+	/** @mut */
+	/** @type {i32[]} */
+	const items = [];
+	for (let i = 0; i < count; i++) items.push(i * 3, i * 3 + 1);
+	const found = `${items.includes(sought)}/${items.indexOf(sought)}`;
+	const tested = `${items.some(isEven)}/${items.every(isEven)}`;
+	items.sort(descending);
+	const sorted = items.length === 0 ? -1 : items[0];
+	items.splice(1, 2);
+	items.splice(-1, 5);
+	items.splice(100, 1);
+	const spliced = items.length;
+	/** @mut */
+	/** @type {string[]} */
+	const words = ["a", "b", "c", "d"];
+	words.length = count < 4 ? count : 4;
+	/** @mut */
+	/** @type {Entry[]} */
+	const entries = [
+		{ name: "x", size: 0 },
+		{ name: "y", size: 2 }
+	];
+	const empty = `${entries.some(isEmpty)}/${entries.every(isEmpty)}`;
+	entries.length = 1;
+	/** @type {f64[]} */
+	const doubles = [0.5, Number.NaN];
+	const nan = `${doubles.includes(Number.NaN)}/${doubles.indexOf(Number.NaN)}/${doubles.indexOf(0.5)}`;
+	/** @type {string[]} */
+	const names = ["p", "div"];
+	const named = `${names.includes("div")}/${names.indexOf("span")}`;
+	/** @type {i64[]} */
+	const bigs = [BigInt(count)];
+	const big = `${bigs.includes(BigInt(3))}/${sorted}`;
+	return `${found}|${tested}|${spliced}|${words.length}|${empty}|${entries.length}|${nan}|${named}|${big}`;
+}
+
+/**
+ * @param {string} text a text
+ * @param {i32} at a position
+ * @returns {string} what the string functions give
+ */
+function strings(text, at) {
+	const point = text.codePointAt(at);
+	const shown = point === undefined ? "none" : String(point);
+	const made = String.fromCharCode(65 + at) + String.fromCodePoint(0x1f600 + at);
+	const parsed = Number.parseInt("42px", 10) + Number.parseFloat("1.5e1");
+	return `${shown}|${made}|${parsed}`;
+}
+
+/**
+ * @param {i32} length a length
+ * @returns {i32} what is left after a length past the end
+ */
+function grow(length) {
+	/** @mut */
+	/** @type {i32[]} */
+	const items = [1];
+	items.length = length;
+	return items.length;
+}
+
+module.exports = { arrays, grow, strings };

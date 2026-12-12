@@ -312,7 +312,11 @@ copies each argument into linear memory and releases it after the call, and
 copies a returned string out, then releases it.
 
 **Out of range differs:** `charCodeAt` past the end gives `NaN` on Node.js;
-compiled, it stops the program, as an array index does.
+compiled, it stops the program, as an array index does. `codePointAt` gives a
+`i32 | undefined`, as on Node.js; `String.fromCharCode` and
+`String.fromCodePoint` make a string of one code, the latter stopping the
+program past `0x10ffff` where Node.js throws a `RangeError`.
+`Number.parseInt`, `Number.parseFloat` and `Number.NaN` are the globals.
 
 Numbers become text with `String(n)`, `n.toString()`, `toFixed(digits)` and
 `toPrecision(digits)`, and text becomes a number with `Number(text)`,
@@ -337,7 +341,13 @@ and `Number`'s tests of a number compile too, as do the global `NaN` and
 `Array<T>`, also written `T[]`, holds numbers, booleans, strings, instances,
 typed arrays or other arrays. Without a declared type, a literal takes its
 items' one type, as `vec![…]` does; an empty one needs `@type`. The subset has
-`[…]`, `a[i]`, `a[i] = v`, `length`, `push` and `pop`.
+`[…]`, `a[i]`, `a[i] = v`, `length`, `push` of one item or more, and `pop`.
+Over numbers, booleans and strings it has `includes` and `indexOf`, which
+compare as JavaScript does (`includes` finds a `NaN`, `indexOf` never), and
+`splice(start, count)`, whose result is not read. `a.length = n` is Rust's
+`truncate`, each item past `n` released; a longer length, which leaves holes
+on Node.js, stops the program. A callback may be a function of the file named,
+`a.some(isEmpty)`, taking an instance or an array it is given by `@borrow`.
 
 An array is owned like a typed array, and owns its items, as a Rust `Vec`
 does: freeing it releases each string, drops each instance and frees each
