@@ -12,8 +12,17 @@ import "./ring.module.css?0";
 const fs = __non_webpack_require__("fs");
 const path = __non_webpack_require__("path");
 
+/**
+ * @param {string} file file name in the output directory
+ * @returns {string} the file's content
+ */
 const read = (file) => fs.readFileSync(path.join(__dirname, file), "utf-8");
 
+/**
+ * @param {string} css emitted CSS
+ * @param {string} className local class name
+ * @returns {string | null} the first declaration of that class
+ */
 const declarationOf = (css, className) => {
 	const match = new RegExp(`\\.[^\\s{]*${className} \\{\\s*([^;]+);`).exec(
 		css
@@ -23,6 +32,11 @@ const declarationOf = (css, className) => {
 
 it("should generate modules that read a cycle after the cycle", () => {
 	const { order } = JSON.parse(read("code-generation.json"));
+	/**
+	 * @param {string} dependency file generated first
+	 * @param {string} consumer file generated after it, when it is generated
+	 * @returns {void}
+	 */
 	const expectBefore = (dependency, consumer) => {
 		if (!order.includes(consumer)) return;
 		expect(order.indexOf(dependency)).toBeGreaterThanOrEqual(0);

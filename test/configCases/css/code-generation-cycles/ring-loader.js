@@ -1,6 +1,10 @@
 "use strict";
 
-/** @type {import("../../../../").LoaderDefinition<{ size: number }>} */
+/**
+ * Emits ring module `index`, which reads the value of the next one.
+ * @type {import("../../../../").LoaderDefinition<{ size: number }>}
+ * @returns {string} the module's CSS
+ */
 module.exports = function ringLoader() {
 	const { size } = this.getOptions();
 	const index = Number(this.resourceQuery.slice(1));

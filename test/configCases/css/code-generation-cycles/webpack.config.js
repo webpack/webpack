@@ -11,6 +11,7 @@ const RING_SIZE = 200;
  * Emits the order modules were generated in and how often code generation
  * asked the module graph for a module.
  * @param {Compiler} compiler compiler
+ * @returns {void}
  */
 const recordCodeGeneration = (compiler) => {
 	compiler.hooks.compilation.tap("RecordCodeGeneration", (compilation) => {
