@@ -2064,12 +2064,18 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("kinds", [[0], [1], [2]]),
 				...callsOf("firstSquare", [[10], [100]]),
 				...callsOf("firstLong", [["a bbb"], ["a b"]]),
-				...callsOf("longOrNull", [[undefined], ["x yyyy"], ["x y"]])
+				...callsOf("longOrNull", [[undefined], ["x yyyy"], ["x y"]]),
+				...callsOf("chosen", [
+					["AbC", 0],
+					["AbC", 1],
+					["AbC", 2],
+					["AbC", 3]
+				])
 			])
 		).toEqual([]);
 	});
 
-	it("refuses find over instances, and an exported number that may be undefined", async () => {
+	it("refuses find over instances, an exported number that may be undefined, `undefined` with `null`, and `||` of instances", async () => {
 		const { compile } = require("../../../tooling/ironclad/compile");
 		const fs = require("fs");
 		const filename = path.join(
@@ -2085,7 +2091,9 @@ describe("ironclad/compiled programs", () => {
 		).rejects.toThrow(
 			[
 				"refused-optionals.js:26:2: `find` over arrays or instances would lend one past the call: not supported yet",
-				"refused-optionals.js:38:27: an exported function takes and returns no number or boolean that may be `undefined` yet"
+				"refused-optionals.js:44:8: a variable needs a number type and an initial value",
+				"refused-optionals.js:53:8: a variable needs a number type and an initial value",
+				"refused-optionals.js:57:52: an exported function takes and returns no number or boolean that may be `undefined` yet"
 			].join("\n")
 		);
 	});

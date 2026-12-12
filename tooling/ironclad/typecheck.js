@@ -2153,6 +2153,16 @@ const checkNumbers = (code, filename, facts) => {
 		};
 
 		/**
+		 * @param {number} node an expression
+		 * @returns {boolean} whether it is `undefined`, which no local hides, or `null`
+		 */
+		const isAbsentLiteral = (node) =>
+			(site.type(node) === NodeType.Identifier &&
+				site.name(node) === "undefined" &&
+				scopes.every((scope) => !scope.has("undefined"))) ||
+			(site.type(node) === NodeType.Literal && site.value(node) === null);
+
+		/**
 		 * @param {string | null} type a type
 		 * @returns {Typed} a value of it
 		 */
@@ -2888,8 +2898,14 @@ const checkNumbers = (code, filename, facts) => {
 				case NodeType.LogicalExpression: {
 					const left = typeOf(site.field(0, Field.left, node));
 					const right = typeOf(site.field(0, Field.right, node));
-					return left.type === "bool" && right.type === "bool"
-						? of("bool")
+					if (left.type === "bool" && right.type === "bool") return of("bool");
+					// `a || b` of a number or a string gives the first that is true, as
+					// Rust's `if truthy(a) { a } else { b }`; an absent `a` gives `b`.
+					const base = optionalBase(left.type) || left.type;
+					return site.textOf(Part.operator, node) === "||" &&
+						right.type !== null &&
+						(base === "string" || DOUBLES.has(/** @type {string} */ (base)))
+						? unify({ ...left, type: base }, right, node)
 						: UNKNOWN;
 				}
 				case NodeType.AssignmentExpression: {
@@ -3138,13 +3154,28 @@ const checkNumbers = (code, filename, facts) => {
 						)
 					);
 				}
-				case NodeType.ConditionalExpression:
+				case NodeType.ConditionalExpression: {
 					condition(site.field(0, Field.test, node));
-					return unify(
-						typeOf(site.field(0, Field.consequent, node)),
-						typeOf(site.field(0, Field.alternate, node)),
-						node
-					);
+					const consequent = site.field(0, Field.consequent, node);
+					const alternate = site.field(0, Field.alternate, node);
+					// One branch `undefined` or `null`: Rust's `Option`, `None` on that side.
+					for (const [absent, present] of [
+						[consequent, alternate],
+						[alternate, consequent]
+					]) {
+						if (!isAbsentLiteral(absent)) continue;
+						const held = typeOf(present).type;
+						const made = `${optionalBase(held) || held} | ${
+							site.type(absent) === NodeType.Literal ? "null" : "undefined"
+						}`;
+						// `undefined` and `null` in one value are two `None`s: refused.
+						return held === null ||
+							(optionalBase(held) !== null && held !== made)
+							? UNKNOWN
+							: of(made);
+					}
+					return unify(typeOf(consequent), typeOf(alternate), node);
+				}
 				case NodeType.CallExpression:
 					return typeOfCall(node);
 				case NodeType.SequenceExpression: {
