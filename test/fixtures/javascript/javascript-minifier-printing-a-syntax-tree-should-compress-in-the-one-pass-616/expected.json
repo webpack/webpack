@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "if(!a)b();switch(a){case 1:if(b)break;c()}",
+		"contains": "if(!y)z(),w();for(g();;)if(!y){z();if(!q)w(),v()}for(g();;)if(!y",
 		"presets": [
 			"default"
 		],

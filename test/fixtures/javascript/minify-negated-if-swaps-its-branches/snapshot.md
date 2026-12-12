@@ -206,13 +206,13 @@ var log=[];function swapped(flag){if(!flag){for(var i=0;i<2;i++)log.push("a"+i);
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function swapped(flag){if(flag)for(var k=0;k<2;k++)log.push("c"+k);else{for(var i=0;i<2;i++)log.push("a"+i);for(var j=0;j<2;j++)log.push("b"+j)}}function kept(flag,inner){if(!flag){for(var i=0;i<2;i++)log.push("d"+i);for(var j=0;j<2;j++)log.push("e"+j)}else for(var k=0;k<2;k++)if(inner)log.push("f"+k)}swapped(!1),swapped(!0),kept(!1,!1),kept(!0,!0),kept(!0,!1),console.log(log.join());
+var log=[];function swapped(flag){if(flag)for(var k=0;k<2;k++)log.push("c"+k);else{for(var i=0;i<2;i++)log.push("a"+i);for(var j=0;j<2;j++)log.push("b"+j)}}function kept(flag,inner){if(!flag){for(var i=0;i<2;i++)log.push("d"+i);for(var j=0;j<2;j++)log.push("e"+j)}else for(var k=0;k<2;k++)inner&&log.push("f"+k)}swapped(!1),swapped(!0),kept(!1,!1),kept(!0,!0),kept(!0,!1),console.log(log.join());
 ```
 
 ## prints {"mode":"minify","ecma":2020,"compress":{},"mangle":false}: code
 
 ```
-var log=[];function swapped(flag){if(flag)for(var k=0;k<2;k++)log.push(`c`+k);else{for(var i=0;i<2;i++)log.push(`a`+i);for(var j=0;j<2;j++)log.push(`b`+j)}}function kept(flag,inner){if(!flag){for(var i=0;i<2;i++)log.push(`d`+i);for(var j=0;j<2;j++)log.push(`e`+j)}else for(var k=0;k<2;k++)if(inner)log.push(`f`+k)}swapped(!1),swapped(!0),kept(!1,!1),kept(!0,!0),kept(!0,!1),console.log(log.join());
+var log=[];function swapped(flag){if(flag)for(var k=0;k<2;k++)log.push(`c`+k);else{for(var i=0;i<2;i++)log.push(`a`+i);for(var j=0;j<2;j++)log.push(`b`+j)}}function kept(flag,inner){if(!flag){for(var i=0;i<2;i++)log.push(`d`+i);for(var j=0;j<2;j++)log.push(`e`+j)}else for(var k=0;k<2;k++)inner&&log.push(`f`+k)}swapped(!1),swapped(!0),kept(!1,!1),kept(!0,!0),kept(!0,!1),console.log(log.join());
 ```
 
 ## prints {"mode":"copy"}: code
