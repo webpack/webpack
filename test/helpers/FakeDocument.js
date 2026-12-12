@@ -5,7 +5,49 @@ const path = require("path");
 const { decodeUrlPath } = require("../harness/runner/RunnerHelpers");
 
 // A minifier drops the quotes around a url where it can.
-const IMPORT_URL = /@import url\((["']?)([^"')]+)\1\);/g;
+const IMPORT_URL = /@import url\((?:"([^"]*)"|'([^']*)'|([^"')\s]+))\);/g;
+// Only CSS whitespace: a no-break space around a value is part of it.
+const CSS_WHITESPACE_AROUND = /^[ \t\n\f\r]+|[ \t\n\f\r]+$/g;
+
+/**
+ * @param {string | undefined} double the url `"` quoted
+ * @param {string | undefined} single the url `'` quoted
+ * @param {string} bare the url unquoted
+ * @returns {string} the url, whichever way it was written
+ */
+const importUrl = (double, single, bare) =>
+	double !== undefined ? double : single !== undefined ? single : bare;
+
+/**
+ * @param {string} list a selector list
+ * @returns {string[]} its selectors, split at commas outside strings and brackets
+ */
+const splitSelectorList = (list) => {
+	/** @type {string[]} */
+	const selectors = [];
+	let depth = 0;
+	/** @type {string | undefined} */
+	let quote;
+	let start = 0;
+	for (let i = 0; i < list.length; i++) {
+		const char = list[i];
+		if (quote !== undefined) {
+			if (char === "\\") i++;
+			else if (char === quote) quote = undefined;
+		} else if (char === '"' || char === "'") {
+			quote = char;
+		} else if (char === "(" || char === "[") {
+			depth++;
+		} else if (char === ")" || char === "]") {
+			depth--;
+		} else if (char === "," && depth === 0) {
+			selectors.push(list.slice(start, i).trim());
+			start = i + 1;
+		}
+	}
+	selectors.push(list.slice(start).trim());
+	return selectors;
+};
 
 /** @import { MutableToken } from "../../lib/css/syntax-tokenizer.js" */
 /** @import syntax from "../../lib/html/syntax.js" */
@@ -240,7 +282,7 @@ class FakeDocument {
 			for (const rule of link.sheet.cssRules) {
 				if (
 					rule.selectorText !== undefined &&
-					rule.selectorText.split(",").some((s) => s.trim() === element._type)
+					splitSelectorList(rule.selectorText).includes(element._type)
 				) {
 					Object.assign(style, rule.style);
 				}
@@ -658,7 +700,8 @@ class FakeSheet {
 			"utf8"
 		);
 
-		css = css.replace(IMPORT_URL, (match, quote, url) => {
+		css = css.replace(IMPORT_URL, (match, double, single, bare) => {
+			const url = importUrl(double, single, bare);
 			if (!/^https:\/\/test\.cases\/path\//.test(url)) {
 				return match;
 			}
@@ -696,7 +739,7 @@ class FakeSheet {
 			const colon = str.indexOf(":");
 			if (colon > 0) {
 				const property = str.slice(0, colon).trim();
-				const value = str.slice(colon + 1).trim();
+				const value = str.slice(colon + 1).replace(CSS_WHITESPACE_AROUND, "");
 				currentRule[property] = value;
 			}
 		};
@@ -716,9 +759,10 @@ class FakeSheet {
 		css = css
 			// Remove comments
 			.replace(/\/\*[\s\S]*?\*\//g, "")
-			.replace(IMPORT_URL, (match, quote, url) => {
+			.replace(IMPORT_URL, (match, double, single, bare) => {
+				const url = importUrl(double, single, bare);
 				if (!/^https:\/\/test\.cases\/path\//.test(url)) {
-					return quote === '"' ? url : match;
+					return double !== undefined ? url : match;
 				}
 
 				if (url.startsWith("#")) {
@@ -821,7 +865,7 @@ class CSSStyleSheet {
 			const colon = str.indexOf(":");
 			if (colon > 0) {
 				const property = str.slice(0, colon).trim();
-				const value = str.slice(colon + 1).trim();
+				const value = str.slice(colon + 1).replace(CSS_WHITESPACE_AROUND, "");
 				currentRule[property] = value;
 			}
 		};

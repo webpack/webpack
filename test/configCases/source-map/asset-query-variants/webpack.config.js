@@ -10,7 +10,8 @@ module.exports = {
 	output: { assetModuleFilename: "[hash][ext][query]" },
 	module: { rules: [{ test: /\.css$/, type: "asset/resource" }] },
 	plugins: [
-		// Hands each copy of the asset a map of its own, as a minimizer does.
+		// Hands each copy but `?a` a map of its own, as a minimizer does, so
+		// the mapped copy stands for the unmapped one with the same bytes.
 		(compiler) => {
 			const { Compilation, sources } = compiler.webpack;
 			compiler.hooks.compilation.tap("MapEveryCss", (compilation) => {
@@ -21,7 +22,7 @@ module.exports = {
 					},
 					(assets) => {
 						for (const name of Object.keys(assets)) {
-							if (!/\.css(?:\?|$)/.test(name)) continue;
+							if (!/\.css\?(?!a$)/.test(name)) continue;
 							const code = /** @type {string} */ (assets[name].source());
 							compilation.updateAsset(
 								name,
