@@ -20,7 +20,7 @@ Program[0,24] sourceType="module"
 
 ```
 if (true) {
-await 0;
+  await 0;
 }
 ```
 

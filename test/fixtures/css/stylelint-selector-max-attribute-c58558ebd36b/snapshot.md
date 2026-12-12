@@ -27,6 +27,5 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-:not([type="text"][name="message"][disabled]) {
-}
+:not([type="text"][name="message"][disabled]) {}
 ```

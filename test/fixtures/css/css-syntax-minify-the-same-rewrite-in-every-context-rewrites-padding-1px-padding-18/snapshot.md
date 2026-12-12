@@ -29,10 +29,10 @@ Stylesheet[0,71]
 
 ```
 .p {
-@media (width>=600px) {
-padding: 1px;
-padding: env(safe-area-inset-top);
-}
+  @media (width>=600px) {
+    padding: 1px;
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

@@ -22,9 +22,9 @@ Stylesheet[0,78]
 
 ```
 a {
-list-style-type: url(a.png);
-list-style-image: none;
-list-style-position: inside;
+  list-style-type: url(a.png);
+  list-style-image: none;
+  list-style-position: inside;
 }
 ```
 

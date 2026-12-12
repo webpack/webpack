@@ -20,7 +20,7 @@ Stylesheet[0,33]
 
 ```
 a {
-background: uRl("foo.css");
+  background: uRl("foo.css");
 }
 ```
 

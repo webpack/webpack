@@ -49,8 +49,8 @@ Program[0,75] sourceType="module"
 
 ```
 function f(Math) {
-Math.abs = g;
-h(Math);
+  Math.abs = g;
+  h(Math);
 }
 Math.prototype.abs = k;
 y = 1;

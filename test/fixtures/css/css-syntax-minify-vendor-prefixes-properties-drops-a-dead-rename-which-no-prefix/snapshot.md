@@ -20,8 +20,8 @@ Stylesheet[0,51]
 
 ```
 a {
--webkit-margin-start: 1px;
-margin-inline-start: 1px;
+  -webkit-margin-start: 1px;
+  margin-inline-start: 1px;
 }
 ```
 

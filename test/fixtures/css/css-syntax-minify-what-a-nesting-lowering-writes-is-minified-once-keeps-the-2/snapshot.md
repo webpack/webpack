@@ -32,11 +32,10 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}@namespace url(x);a .b {
-x: y;
+a {}@namespace url(x);a .b {
+  x: y;
 }a .c {
-z: w;
+  z: w;
 }
 ```
 

@@ -55,12 +55,17 @@ Program[0,155] sourceType="module"
 
 ```
 function h() {
-var m = Math, w = window, j = JSON.parse, u = undeclaredThing, k = JSON[x], q = JSON?.p;
+  var m = Math,
+  w = window,
+  j = JSON.parse,
+  u = undeclaredThing,
+  k = JSON[x],
+  q = JSON?.p;
 }
 function t() {
-try {
-var m = Math;
-} catch (e) {}
+  try {
+    var m = Math;
+  } catch (e) {}
 }
 ```
 

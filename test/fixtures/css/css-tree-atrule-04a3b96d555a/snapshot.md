@@ -20,6 +20,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports func(flex: 1) {
-}
+@supports func(flex: 1) {}
 ```

@@ -18,6 +18,17 @@ Document[0,30064]
 ## prints {"mode":"beautify"}: code
 
 ```
+length 30067, sha256 fa027d567ab2317c
+<svg xmlns="http://www.w3.org/2000/svg"><rect
+  width="1                                                                                                                                                
+…
+                                                                                                                                                                                             x"
+/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 length 30064, sha256 aa8e301fbc7bcde9
 <svg xmlns="http://www.w3.org/2000/svg"><rect width="1                                                                                                                                                  
 …

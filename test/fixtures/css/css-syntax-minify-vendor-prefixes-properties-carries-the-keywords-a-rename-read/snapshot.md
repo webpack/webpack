@@ -24,10 +24,10 @@ Stylesheet[0,102]
 
 ```
 a {
-align-items: flex-start;
-align-self: flex-end;
-justify-content: space-around;
-align-content: space-between;
+  align-items: flex-start;
+  align-self: flex-end;
+  justify-content: space-around;
+  align-content: space-between;
 }
 ```
 

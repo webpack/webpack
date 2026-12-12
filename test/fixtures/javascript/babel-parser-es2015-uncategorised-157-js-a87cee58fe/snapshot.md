@@ -29,9 +29,11 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-f({x} = {x: 10}) {}
-});
+(
+  class {
+    f({ x } = { x: 10 }) {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

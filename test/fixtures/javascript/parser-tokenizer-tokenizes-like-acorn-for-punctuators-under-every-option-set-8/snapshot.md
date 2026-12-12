@@ -40,8 +40,8 @@ Program[0,54] sourceType="module"
 
 ```
 f(...a);
-[ a, b ];
-({a: 1});
+[a, b];
+({ a: 1 });
 x / y;
 x /= y;
 x = /re/g;

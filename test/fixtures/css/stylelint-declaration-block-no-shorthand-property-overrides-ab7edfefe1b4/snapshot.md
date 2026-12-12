@@ -25,8 +25,8 @@ Stylesheet[0,50]
 
 ```
 a {
-border-width: 20px;
-border: 1px solid black;
+  border-width: 20px;
+  border: 1px solid black;
 }
 ```
 

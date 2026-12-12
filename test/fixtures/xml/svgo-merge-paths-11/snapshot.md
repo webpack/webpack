@@ -80,11 +80,15 @@ Document[0,878]
     <path clip-path="url(#myClip)" fill="red" d="M 0 0 H 100 V 80 H 0 z"/>
     <path clip-path="url(#myClip)" fill="red" d="M 200 0 H 300 V 80 H 200 z"/>
     <path style="clip-path:url(#myClip)" fill="red" d="M 0 100 h 100 v 80 H 0 z"/>
-    <path style="clip-path:url(#myClip)" fill="red" d="M 200 100 H 300 v 80 H 200 z"/>
+    <path
+  style="clip-path:url(#myClip)" fill="red" d="M 200 100 H 300 v 80 H 200 z"
+/>
     <path class="lg" fill="red" d="M 0 200 h 100 v 80 H 0 z"/>
     <path class="lg" fill="red" d="M 200 200 H 300 v 80 H 200 z"/>
     <path style="clip-path:circle(25%)" fill="red" d="M 0 300 h 100 v 80 H 0 z"/>
-    <path style="clip-path:circle(25%)" fill="red" d="M 200 300 H 300 v 80 H 200 z"/>
+    <path
+  style="clip-path:circle(25%)" fill="red" d="M 200 300 H 300 v 80 H 200 z"
+/>
 </svg>
 ```
 
@@ -92,4 +96,25 @@ Document[0,878]
 
 ```
 <svg viewBox="-5 -5 400 400" xmlns="http://www.w3.org/2000/svg"><style>path.lg{clip-path:url(#myClip)}</style><clipPath clipPathUnits="objectBoundingBox" id="myClip"><circle cx=".5" cy=".5" r=".5"/></clipPath><path d="M0 0h100v80H0z" fill="red" clip-path="url(#myClip)"/><path d="M200 0h100v80h-100z" fill="red" clip-path="url(#myClip)"/><path d="M0 100h100v80H0z" fill="red" style="clip-path:url(#myClip)"/><path d="M200 100h100v80h-100z" fill="red" style="clip-path:url(#myClip)"/><path d="M0 200h100v80H0z" fill="red" class="lg"/><path d="M200 200h100v80h-100z" fill="red" class="lg"/><path d="M0 300h100v80H0z" fill="red" style="clip-path:circle(25%)"/><path d="M200 300h100v80h-100z" fill="red" style="clip-path:circle(25%)"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 400 400">
+    <style>
+        path.lg{clip-path:url(#myClip);}
+    </style>
+    <clipPath id="myClip" clipPathUnits="objectBoundingBox">
+        <circle cx=".5" cy=".5" r=".5"/>
+    </clipPath>
+    <path clip-path="url(#myClip)" fill="red" d="M 0 0 H 100 V 80 H 0 z"/>
+    <path clip-path="url(#myClip)" fill="red" d="M 200 0 H 300 V 80 H 200 z"/>
+    <path style="clip-path:url(#myClip)" fill="red" d="M 0 100 h 100 v 80 H 0 z"/>
+    <path style="clip-path:url(#myClip)" fill="red" d="M 200 100 H 300 v 80 H 200 z"/>
+    <path class="lg" fill="red" d="M 0 200 h 100 v 80 H 0 z"/>
+    <path class="lg" fill="red" d="M 200 200 H 300 v 80 H 200 z"/>
+    <path style="clip-path:circle(25%)" fill="red" d="M 0 300 h 100 v 80 H 0 z"/>
+    <path style="clip-path:circle(25%)" fill="red" d="M 200 300 H 300 v 80 H 200 z"/>
+</svg>
 ```

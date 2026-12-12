@@ -39,7 +39,10 @@ Document[0,346]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" xmlns:xlink="http://www.w3.org/1999/xlink">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+>
   <defs>
    <path id="L" stroke="#000000" d="M0,0 100,100"/>
    <g id="G"><use xlink:href="#L"/> <path stroke="#000000" d="M0,100 100,0"/></g>

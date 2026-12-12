@@ -24,9 +24,9 @@ Program[0,25] sourceType="module"
 
 ```
 try {
-f();
+  f();
 } catch {
-g();
+  g();
 }
 ```
 

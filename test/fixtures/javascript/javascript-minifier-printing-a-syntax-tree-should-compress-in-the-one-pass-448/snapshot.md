@@ -28,8 +28,8 @@ Program[0,39] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-var x = 1;
+  case 1:
+  var x = 1;
 }
 console.log(x);
 ```

@@ -26,7 +26,7 @@ Program[0,33] sourceType="module"
 
 ```
 function f() {
-return (o => o)({a: 1});
+  return (o => o)({ a: 1 });
 }
 ```
 

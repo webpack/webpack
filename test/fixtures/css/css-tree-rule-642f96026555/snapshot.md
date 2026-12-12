@@ -39,13 +39,13 @@ Stylesheet[0,104]
 
 ```
 .foo {
-color: blue;
-@supports (prop: value) {
-color: red;
-@supports (prop2: value2) {
-color: green;
-}
-}
+  color: blue;
+  @supports (prop: value) {
+    color: red;
+    @supports (prop2: value2) {
+      color: green;
+    }
+  }
 }
 ```
 

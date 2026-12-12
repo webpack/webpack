@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 a {
-filter: alpha(opacity});
+  filter: alpha(opacity});
 }
 ```
 

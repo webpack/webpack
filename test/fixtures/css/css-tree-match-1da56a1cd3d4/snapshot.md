@@ -24,7 +24,7 @@ warning[8,9]:newline-in-string
 
 ```
 a {
-p: 'asd
+  p: 'asd
 ;
 }
 ```

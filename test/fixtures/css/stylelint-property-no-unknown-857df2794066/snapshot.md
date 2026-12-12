@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 .foo {
-my-property: 1;
+  my-property: 1;
 }
 ```
 

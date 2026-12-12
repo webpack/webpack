@@ -32,9 +32,9 @@ Stylesheet[0,46]
 
 ```
 .parent,:not(:bad) {
-.target {
-color: rgb(1,2,3);
-}
+  .target {
+    color: rgb(1,2,3);
+  }
 }
 ```
 

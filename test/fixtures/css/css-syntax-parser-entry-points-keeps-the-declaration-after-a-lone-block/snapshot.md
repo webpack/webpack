@@ -26,7 +26,7 @@ error[32,32]:eof-in-qualified-rule
 
 ```
 color: {
-a: b;
+  a: b;
 }
 ```
 

@@ -26,10 +26,10 @@ Stylesheet[0,57]
 
 ```
 .p {
-&:hover {
-padding: 1px;
-padding: env(safe-area-inset-top);
-}
+  &:hover {
+    padding: 1px;
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

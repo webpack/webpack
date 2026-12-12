@@ -21,7 +21,7 @@ Stylesheet[0,23]
 
 ```
 [name=james] {
-color: red;
+  color: red;
 }
 ```
 

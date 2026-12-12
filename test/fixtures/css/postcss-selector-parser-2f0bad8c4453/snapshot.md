@@ -21,7 +21,7 @@ Stylesheet[0,24]
 
 ```
 one#two.three {
-color: red;
+  color: red;
 }
 ```
 

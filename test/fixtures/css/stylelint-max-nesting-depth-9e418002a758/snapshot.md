@@ -37,13 +37,13 @@ Stylesheet[0,52]
 
 ```
 a {
-& > b {
-& > c {
-@media print {
-color: pink;
-}
-}
-}
+  & > b {
+    & > c {
+      @media print {
+        color: pink;
+      }
+    }
+  }
 }
 ```
 

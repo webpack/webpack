@@ -32,11 +32,11 @@ Stylesheet[0,39]
 
 ```
 a {
-d: e;
+  d: e;
 }@namespace url(x);a {
-d: e;
+  d: e;
 }a .b {
-x: y;
+  x: y;
 }
 ```
 

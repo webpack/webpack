@@ -32,8 +32,8 @@ Program[0,47] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (0; c; ) f();
-for (a.b, 1; c; ) f();
+for (0; c;) f();
+for (a.b, 1; c;) f();
 for (0; ;) ;
 ```
 

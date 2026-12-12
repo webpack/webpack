@@ -26,7 +26,7 @@ Stylesheet[0,26]
 
 ```
 :where(.a > .b) {
-color: red;
+  color: red;
 }
 ```
 

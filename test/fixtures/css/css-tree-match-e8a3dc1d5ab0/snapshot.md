@@ -19,7 +19,7 @@ Stylesheet[0,12]
 
 ```
 a {
-p: pow(1%);
+  p: pow(1%);
 }
 ```
 

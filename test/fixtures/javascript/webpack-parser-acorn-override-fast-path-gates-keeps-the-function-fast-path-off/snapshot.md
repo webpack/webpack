@@ -28,7 +28,7 @@ Program[0,51] sourceType="module"
 
 ```
 function f(a) {
-return a;
+  return a;
 }
 const g = x => x + 1;
 ```

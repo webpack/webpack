@@ -24,7 +24,7 @@ Stylesheet[0,20]
 
 ```
 z,@import "x";a {
-b: c;
+  b: c;
 }
 ```
 

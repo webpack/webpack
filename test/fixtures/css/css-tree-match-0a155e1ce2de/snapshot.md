@@ -19,7 +19,7 @@ Stylesheet[0,12]
 
 ```
 a {
-p: log(1%);
+  p: log(1%);
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,17]
 
 ```
 a {
-mask: none none;
+  mask: none none;
 }
 ```
 

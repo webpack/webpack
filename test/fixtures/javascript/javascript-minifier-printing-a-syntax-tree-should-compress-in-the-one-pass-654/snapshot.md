@@ -50,9 +50,9 @@ Program[0,100] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Array.of("a", "b"), Array.of(), Array.of(...a, 1), Array?.of(1) ];
+x = [Array.of("a", "b"), Array.of(), Array.of(...a, 1), Array?.of(1)];
 function f(Array) {
-return Array.of(1);
+  return Array.of(1);
 }
 ```
 

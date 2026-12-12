@@ -25,7 +25,7 @@ Stylesheet[0,26]
 
 ```
 a {
-color: hwb(0,0%, 0%);
+  color: hwb(0,0%, 0%);
 }
 ```
 

@@ -24,7 +24,7 @@ warning[0,10]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<br foo />
+<br foo/>
 ```
 
 ## prints {"mode":"minify"}: code

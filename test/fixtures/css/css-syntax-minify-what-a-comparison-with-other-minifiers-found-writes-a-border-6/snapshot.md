@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 a {
-border: none;
+  border: none;
 }
 ```
 

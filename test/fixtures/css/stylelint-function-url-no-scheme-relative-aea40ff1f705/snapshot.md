@@ -26,7 +26,7 @@ warning[23,24]:unexpected-character-in-url
 
 ```
 a {
-background: url(var(--image));
+  background: url(var(--image));
 }
 ```
 

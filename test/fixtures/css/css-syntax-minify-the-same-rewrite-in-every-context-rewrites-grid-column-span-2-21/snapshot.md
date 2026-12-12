@@ -23,9 +23,9 @@ Stylesheet[0,33]
 
 ```
 @keyframes k {
-0% {
-grid-column: 1/3;
-}
+  0% {
+    grid-column: 1/3;
+  }
 }
 ```
 

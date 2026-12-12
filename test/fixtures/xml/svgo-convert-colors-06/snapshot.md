@@ -52,7 +52,7 @@ Document[0,400]
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
     <path fill="white"/>
-    <mask id="mask1" fill="white" />
+    <mask id="mask1" fill="white"/>
     <mask id="mask2">
         <path fill="rgba(255,255,255,0.75)"/>
     </mask>

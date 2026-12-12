@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 .sm\:-flex {
-display: flex;
+  display: flex;
 }
 ```
 

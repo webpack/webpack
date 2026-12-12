@@ -26,12 +26,12 @@ Stylesheet[0,73]
 
 ```
 @starting-style {
-.a {
-margin: 0;
-padding: 0;
-list-style: none;
-margin-left: -15px;
-}
+  .a {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    margin-left: -15px;
+  }
 }
 ```
 

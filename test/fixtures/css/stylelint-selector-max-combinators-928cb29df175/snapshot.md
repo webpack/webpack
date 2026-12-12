@@ -24,9 +24,8 @@ Stylesheet[0,31]
 
 ```
 foo {
-@media print {
-bar {
-}
-}
+  @media print {
+    bar {}
+  }
 }
 ```

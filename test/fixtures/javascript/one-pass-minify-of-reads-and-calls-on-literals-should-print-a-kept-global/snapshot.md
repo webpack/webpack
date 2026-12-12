@@ -36,7 +36,7 @@ Program[0,59] sourceType="module"
 
 ```
 const foo = 1;
-log(foo, {foo: foo});
+log(foo, { foo: foo });
 const many = 2;
 log(many, many, many);
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: SOME-FUNCTION();
+  color: SOME-FUNCTION();
 }
 ```
 

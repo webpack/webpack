@@ -20,7 +20,7 @@ Stylesheet[0,42]
 
 ```
 .foo {
--webkit-overflow-scrolling: auto;
+  -webkit-overflow-scrolling: auto;
 }
 ```
 

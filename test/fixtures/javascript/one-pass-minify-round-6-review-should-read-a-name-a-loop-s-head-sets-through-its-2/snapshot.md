@@ -42,13 +42,13 @@ Program[0,73] sourceType="module"
 
 ```
 function c() {
-const a = b, b = a;
-return a;
+  const a = b, b = a;
+  return a;
 }
 try {
-c();
+  c();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 

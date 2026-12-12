@@ -30,7 +30,7 @@ Stylesheet[0,66]
 
 ```
 .foo {
-background: -moz-linear-gradient(to bottom, #fff, #000);
+  background: -moz-linear-gradient(to bottom, #fff, #000);
 }
 ```
 

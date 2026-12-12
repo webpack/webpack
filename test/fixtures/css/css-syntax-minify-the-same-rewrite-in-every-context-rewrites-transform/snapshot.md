@@ -34,7 +34,7 @@ Stylesheet[0,58]
 
 ```
 .a {
-transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
+  transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
 }
 ```
 

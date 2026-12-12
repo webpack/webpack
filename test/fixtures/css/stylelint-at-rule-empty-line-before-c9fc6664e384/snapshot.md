@@ -22,9 +22,8 @@ Stylesheet[0,67]
 
 ```
 @else {
-color: pink;
-}@if true {
-}
+  color: pink;
+}@if true {}
 ```
 
 ## prints {"mode":"minify"}: code

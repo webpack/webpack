@@ -49,18 +49,18 @@ Stylesheet[0,258]
 
 ```
 @supports (animation-name: test) {
-@-custom-keyframe anim {
-from {
-color: black;
-}
-to {
-color: white;
-}
-}
+  @-custom-keyframe anim {
+    from {
+      color: black;
+    }
+    to {
+      color: white;
+    }
+  }
 }@support selector(:focus-visible) {
-a:focus-visible {
-background: yellow;
-}
+  a:focus-visible {
+    background: yellow;
+  }
 }
 ```
 

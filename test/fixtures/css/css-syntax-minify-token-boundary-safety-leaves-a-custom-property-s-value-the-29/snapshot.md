@@ -23,7 +23,7 @@ warning[9,10]:unexpected-right-curly-bracket
 
 ```
 .f {
-&:is();
+  &:is();
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-background: u\72 l("a");
+  background: u\72 l("a");
 }
 ```
 

@@ -41,7 +41,7 @@ Program[0,67] sourceType="module"
 init();
 var A = 4;
 function f() {
-return A;
+  return A;
 }
 export { f };
 console.log(f(), f());

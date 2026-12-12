@@ -18,7 +18,7 @@ Stylesheet[0,19]
 
 ```
 a {
-stroke-width: 2em;
+  stroke-width: 2em;
 }
 ```
 

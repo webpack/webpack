@@ -20,9 +20,11 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-["prototype"]() {}
-});
+(
+  class {
+    ["prototype"]() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

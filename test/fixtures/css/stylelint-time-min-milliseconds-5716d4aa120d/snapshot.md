@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 a {
-transition-delay: 0.006s;
+  transition-delay: 0.006s;
 }
 ```
 

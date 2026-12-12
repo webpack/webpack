@@ -25,7 +25,7 @@ Stylesheet[0,45]
 
 ```
 a {
--webkit-border-radius: 1px 1px 1px 1px;
+  -webkit-border-radius: 1px 1px 1px 1px;
 }
 ```
 

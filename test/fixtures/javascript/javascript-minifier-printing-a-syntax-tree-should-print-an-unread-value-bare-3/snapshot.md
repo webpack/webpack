@@ -90,7 +90,7 @@ x(), !c() || 0, z();
 (d() === e || 1) && f();
 true && (g && 0);
 function h() {
-return (i || true) && j();
+  return (i || true) && j();
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,20]
 
 ```
 .bar {
---baz: 1px;
+  --baz: 1px;
 }
 ```
 

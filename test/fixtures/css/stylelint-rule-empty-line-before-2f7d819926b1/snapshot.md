@@ -28,13 +28,10 @@ Stylesheet[0,39]
 
 ```
 a {
-@media {
-b {
-}
-}
-c {
-}
-d {
-}
+  @media {
+    b {}
+  }
+  c {}
+  d {}
 }
 ```

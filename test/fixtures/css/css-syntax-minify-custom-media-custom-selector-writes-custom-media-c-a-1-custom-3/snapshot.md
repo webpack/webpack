@@ -52,9 +52,9 @@ Stylesheet[0,106]
 
 ```
 @custom-media --c (a:1);@custom-media --s screen;@media print and ((--c) or (x:1)) and (--s) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

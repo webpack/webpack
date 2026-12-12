@@ -22,6 +22,5 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-::-webkit-scrollbar-button:horizontal:unknown {
-}
+::-webkit-scrollbar-button:horizontal:unknown {}
 ```

@@ -22,7 +22,7 @@ Program[0,53] sourceType="module"
 
 ```
 async function f() {
-await using instanceof foo;
+  await using instanceof foo;
 }
 ```
 

@@ -23,8 +23,8 @@ Program[0,49] sourceType="module"
 
 ```
 class A {
-#foo="bar";
-static #bar=foo;
+  #foo="bar";
+  static #bar=foo;
 }
 ```
 

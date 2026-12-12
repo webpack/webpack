@@ -30,10 +30,10 @@ Stylesheet[0,56]
 
 ```
 .p {
-@media (width>=600px) {
-color: var(--a);
-color: var(--b);
-}
+  @media (width>=600px) {
+    color: var(--a);
+    color: var(--b);
+  }
 }
 ```
 

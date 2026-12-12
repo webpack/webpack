@@ -27,9 +27,9 @@ Stylesheet[0,54]
 
 ```
 @media (max-width: 960px) {
-body {
-font-size: 13px;
-}
+  body {
+    font-size: 13px;
+  }
 }
 ```
 

@@ -27,12 +27,12 @@ Stylesheet[0,78]
 
 ```
 @keyframes k {
-0% {
-position: relative;
-display: block;
-cursor: pointer;
-line-height: 0;
-}
+  0% {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    line-height: 0;
+  }
 }
 ```
 

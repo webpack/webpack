@@ -22,7 +22,7 @@ Program[0,41] sourceType="module"
 
 ```
 function A() {
-return () => new.target;
+  return () => new.target;
 }
 ```
 

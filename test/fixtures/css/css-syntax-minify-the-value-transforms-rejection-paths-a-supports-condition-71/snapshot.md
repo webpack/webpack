@@ -28,9 +28,9 @@ Stylesheet[0,47]
 
 ```
 @supports sel\65 ctor(.\61  > .b) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

@@ -44,12 +44,12 @@ Program[0,105] sourceType="module"
 
 ```
 function f(t, e) {
-if (t === 0) return false;
-return e.length;
+  if (t === 0) return false;
+  return e.length;
 }
 function g(t, e) {
-if (t > 1) return e.length;
-return true;
+  if (t > 1) return e.length;
+  return true;
 }
 ```
 

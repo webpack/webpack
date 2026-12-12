@@ -38,9 +38,9 @@ Stylesheet[0,80]
 
 ```
 a {
---foo: 1;
---color: red;
-color: if(style(--foo: 1): --color; else: green;);
+  --foo: 1;
+  --color: red;
+  color: if(style(--foo: 1): --color; else: green;);
 }
 ```
 

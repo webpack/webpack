@@ -16,6 +16,5 @@ Stylesheet[0,15]
 ## prints {"mode":"beautify"}: code
 
 ```
-notyour-type {
-}
+notyour-type {}
 ```

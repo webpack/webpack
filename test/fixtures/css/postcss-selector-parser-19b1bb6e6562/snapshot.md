@@ -18,7 +18,7 @@ Stylesheet[4,22]
 
 ```
 a {
-color: red;
+  color: red;
 }
 ```
 

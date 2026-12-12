@@ -31,9 +31,9 @@ Stylesheet[0,58]
 
 ```
 @supports (transform:translate( 1px , 2px )) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

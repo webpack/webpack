@@ -44,7 +44,7 @@ Program[0,183] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import a, { b as c, "d" as e } from "f"with{type: "json"};
+import a, { b as c, "d" as e } from "f"with{ type: "json" };
 export * from "g";
 export * as h from "i";
 export { a as "z" };

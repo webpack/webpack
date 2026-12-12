@@ -26,15 +26,15 @@ Stylesheet[0,2380]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 2393, sha256 eedef9822dcffc3e
+length 2403, sha256 ea78d2e0d395e2e1
 @custom-selector :--s0 .a;@custom-selector :--s1 :--s0 :--s0;@custom-selector :--s2 :--s1 :--s1;@custom-selector :--s3 :--s2 :--s2;@custom-selector :--s4 :--s3 :--s3;@custom-selector :--s5 :--s4 :--s4
 …
-dia --m27 (--m26) and (--m26);@custom-media --m28 (--m27) and (--m27);@custom-media --m29 (--m28) and (--m28);@custom-media --m30 (--m29) and (--m29);:--s30 {
-top: 0;
+(--m26) and (--m26);@custom-media --m28 (--m27) and (--m27);@custom-media --m29 (--m28) and (--m28);@custom-media --m30 (--m29) and (--m29);:--s30 {
+  top: 0;
 }@media (--m30) {
-a {
-top: 0;
-}
+  a {
+    top: 0;
+  }
 }
 ```
 

@@ -41,7 +41,7 @@ Program[0,53] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Math.min(1 / 3 - 1, 0, 0), Math.sqrt(.5), Math.max(1, 2).x ];
+x = [Math.min(1 / 3 - 1, 0, 0), Math.sqrt(.5), Math.max(1, 2).x];
 ```
 
 ## prints {"mode":"minify"}: code

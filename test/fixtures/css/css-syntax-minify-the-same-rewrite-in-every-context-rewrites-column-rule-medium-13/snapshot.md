@@ -20,9 +20,9 @@ Stylesheet[0,37]
 
 ```
 @starting-style {
-.a {
-column-rule: none;
-}
+  .a {
+    column-rule: none;
+  }
 }
 ```
 

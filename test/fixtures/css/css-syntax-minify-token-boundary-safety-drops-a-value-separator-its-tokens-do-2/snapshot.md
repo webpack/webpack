@@ -22,7 +22,7 @@ Stylesheet[0,36]
 
 ```
 a {
-transform: translate(1px) scale(2);
+  transform: translate(1px) scale(2);
 }
 ```
 

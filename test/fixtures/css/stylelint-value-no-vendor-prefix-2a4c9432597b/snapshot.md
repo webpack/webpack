@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 .foo {
-white-space: -o-pre-wrap;
+  white-space: -o-pre-wrap;
 }
 ```
 

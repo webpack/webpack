@@ -24,7 +24,7 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\ncolor: rgb(1\u00012 3 4);\n}"
+"a {\n  color: rgb(1\u00012 3 4);\n}"
 ```
 
 ## prints {"mode":"minify"}: code

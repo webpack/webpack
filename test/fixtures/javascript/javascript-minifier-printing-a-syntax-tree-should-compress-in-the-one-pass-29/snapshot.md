@@ -34,9 +34,9 @@ Program[0,61] sourceType="module"
 
 ```
 function h(e) {
-const s = e;
-arguments[0] = 2;
-return s;
+  const s = e;
+  arguments[0] = 2;
+  return s;
 }
 h(1);
 ```

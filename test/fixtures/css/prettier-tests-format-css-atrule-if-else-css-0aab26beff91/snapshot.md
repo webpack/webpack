@@ -698,34 +698,24 @@ warning[44,45]:missing-qualified-rule-block warning[98,99]:missing-qualified-rul
 
 ```
 @if $media == phonePortrait {
-$k: .15625;
+  $k: .15625;
 }@else if $media == phoneLandscape {
-$k: .08803;
+  $k: .08803;
 }@else if $media == tabletPortrait {
-$k: .065106;
+  $k: .065106;
 }p {
-@if $type == ocean {
-}
-@if $type==ocean {
-}
-@if $type == ocean {
-}
-@if $type == ocean {
-}
-@if $type == ocean {
-}
-@if $type == ocean {
-}
-@if (($type) == (ocean)) {
-}
-@if (($type)==(ocean)) {
-}
-@if (  (  $type  )  ==  (  ocean  )  ) {
-}
-@if (($type)
-        == (ocean)) {
-}
-@if (
+  @if $type == ocean {}
+  @if $type==ocean {}
+  @if $type == ocean {}
+  @if $type == ocean {}
+  @if $type == ocean {}
+  @if $type == ocean {}
+  @if (($type) == (ocean)) {}
+  @if (($type)==(ocean)) {}
+  @if (  (  $type  )  ==  (  ocean  )  ) {}
+  @if (($type)
+        == (ocean)) {}
+  @if (
     (
     $type
     )
@@ -733,9 +723,8 @@ $k: .065106;
     (
     ocean
     )
-    ) {
-}
-@if (
+    ) {}
+  @if (
 
     (
 
@@ -751,78 +740,54 @@ $k: .065106;
 
     )
 
-    ) {
-}
-@if $type == ocean {
-color: blue;
-}
-@else if $type == matador {
-color: red;
-}
-@else if $type == monster {
-color: green;
-}
-@else {
-color: black;
-}
-@if $type == ocean {
-}
-@else if $type == matador {
-}
-@if $type==ocean {
-}
-@else if $type==matador {
-}
-@if $type == ocean {
-}
-@else if $type == matador {
-}
-@if $type == ocean {
-}
-@else if $type == matador {
-}
-@if $type == ocean {
-}
-@else if $type == matador {
-}
-@if $type == ocean {
-}
-@else if $type == matador {
-}
-@if $type == ocean {
-}
-@else if $type == matador {
-}
-@if $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables == $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables {
-color: blue;
-}
-@else if $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables == $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables {
-color: red;
-}
-@else if $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables == $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables {
-color: green;
-}
-@else {
-color: black;
-}
-@if $very-very-very-long-var == 0 and $very-very-very-long-var == 0 {
-}
-@if $very-very-very-very-very-very-long-var == 0 and $very-very-very-long-var == 0 {
-}
-@if $very-very-very-very-very-very-very-very-very-very-very-long-var == 0 and $very-very-very-very-very-very-very-very-very-very-very-long-var == 0 {
-}
-@if $base-font-size != 16px or $base-line-height != 24px or $base-unit != 'em' or $h1-font-size != 2 * $base-font-size or $h2-font-size != 1.5 * $base-font-size or $h3-font-size != 1.17 * $base-font-size or $h4-font-size != 1 * $base-font-size or $h5-font-size != 0.83 * $base-font-size or $h6-font-size != 0.67 * $base-font-size or $indent-amount != 40px {
-}
-@if (str-slice($item, 0, 1) == ":") {
-}
-@if (str-slice($item, 0, 3) == " : ") {
-}
-@if ($type == ocean) {
-}
-@else if ($type == matador) {
-}
-@else {
-}
+    ) {}
+  @if $type == ocean {
+    color: blue;
+  }
+  @else if $type == matador {
+    color: red;
+  }
+  @else if $type == monster {
+    color: green;
+  }
+  @else {
+    color: black;
+  }
+  @if $type == ocean {}
+  @else if $type == matador {}
+  @if $type==ocean {}
+  @else if $type==matador {}
+  @if $type == ocean {}
+  @else if $type == matador {}
+  @if $type == ocean {}
+  @else if $type == matador {}
+  @if $type == ocean {}
+  @else if $type == matador {}
+  @if $type == ocean {}
+  @else if $type == matador {}
+  @if $type == ocean {}
+  @else if $type == matador {}
+  @if $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables == $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables {
+    color: blue;
+  }
+  @else if $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables == $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables {
+    color: red;
+  }
+  @else if $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables == $very-very-very-very-very-very-very-very-very-very-very-very-very-very-long-variables {
+    color: green;
+  }
+  @else {
+    color: black;
+  }
+  @if $very-very-very-long-var == 0 and $very-very-very-long-var == 0 {}
+  @if $very-very-very-very-very-very-long-var == 0 and $very-very-very-long-var == 0 {}
+  @if $very-very-very-very-very-very-very-very-very-very-very-long-var == 0 and $very-very-very-very-very-very-very-very-very-very-very-long-var == 0 {}
+  @if $base-font-size != 16px or $base-line-height != 24px or $base-unit != 'em' or $h1-font-size != 2 * $base-font-size or $h2-font-size != 1.5 * $base-font-size or $h3-font-size != 1.17 * $base-font-size or $h4-font-size != 1 * $base-font-size or $h5-font-size != 0.83 * $base-font-size or $h6-font-size != 0.67 * $base-font-size or $indent-amount != 40px {}
+  @if (str-slice($item, 0, 1) == ":") {}
+  @if (str-slice($item, 0, 3) == " : ") {}
+  @if ($type == ocean) {}
+  @else if ($type == matador) {}
+  @else {}
 }
 ```
 

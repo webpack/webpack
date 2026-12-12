@@ -20,8 +20,8 @@ Stylesheet[0,27]
 
 ```
 a {
-z-index: 0.0;
-order: 00.000;
+  z-index: 0.0;
+  order: 00.000;
 }
 ```
 

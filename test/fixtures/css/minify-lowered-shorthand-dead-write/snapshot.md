@@ -92,30 +92,30 @@ Stylesheet[226,1077]
 
 ```
 .a {
-text-decoration: underline;
-text-decoration: underline dotted;
+  text-decoration: underline;
+  text-decoration: underline dotted;
 }.b {
-text-decoration: overline;
-text-decoration: underline dotted;
+  text-decoration: overline;
+  text-decoration: underline dotted;
 }.c {
-text-decoration: overline;
-text-decoration: blink;
-text-decoration: underline dotted;
+  text-decoration: overline;
+  text-decoration: blink;
+  text-decoration: underline dotted;
 }.d {
-text-decoration: overline;
-& i {
-top: 0;
-}
-text-decoration: underline dotted;
+  text-decoration: overline;
+  & i {
+    top: 0;
+  }
+  text-decoration: underline dotted;
 }.e {
-text-decoration: overline !important;
-text-decoration: underline dotted;
+  text-decoration: overline !important;
+  text-decoration: underline dotted;
 }.f {
-text-decoration-line: underline;
-text-decoration: underline dotted;
+  text-decoration-line: underline;
+  text-decoration: underline dotted;
 }.g {
-text-decoration: overline;
-text-decoration: var(--x);
+  text-decoration: overline;
+  text-decoration: var(--x);
 }
 ```
 

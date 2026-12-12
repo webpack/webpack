@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 a::before {
-cOnTeNt: "3.12345px";
+  cOnTeNt: "3.12345px";
 }
 ```
 

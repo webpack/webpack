@@ -35,11 +35,11 @@ Stylesheet[0,61]
 
 ```
 .a {
-grid-row-start: 1;
+  grid-row-start: 1;
 }.b {
-grid-area: 2/2/2/2;
+  grid-area: 2/2/2/2;
 }.c {
-grid-row-start: 1;
+  grid-row-start: 1;
 }
 ```
 

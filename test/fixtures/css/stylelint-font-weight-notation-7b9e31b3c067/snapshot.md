@@ -19,7 +19,7 @@ Stylesheet[0,37]
 
 ```
 a {
-font-weight: normal;
+  font-weight: normal;
 }
 ```
 

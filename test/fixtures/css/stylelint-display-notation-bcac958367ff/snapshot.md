@@ -23,7 +23,7 @@ Stylesheet[0,36]
 
 ```
 a {
-display: block flow list-item;
+  display: block flow list-item;
 }
 ```
 

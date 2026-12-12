@@ -26,6 +26,5 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(a, a::before):hover {
-}
+:is(a, a::before):hover {}
 ```

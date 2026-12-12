@@ -21,8 +21,8 @@ Stylesheet[0,51]
 
 ```
 a {
-color: rebeccapurple;
-background-color: none;
+  color: rebeccapurple;
+  background-color: none;
 }
 ```
 

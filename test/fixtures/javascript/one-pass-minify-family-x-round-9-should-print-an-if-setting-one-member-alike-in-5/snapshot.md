@@ -30,8 +30,8 @@ Program[0,31] sourceType="module"
 
 ```
 function f(t, o) {
-if (t) o.a = 1;
-g();
+  if (t) o.a = 1;
+  g();
 }
 ```
 

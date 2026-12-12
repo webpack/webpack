@@ -29,11 +29,11 @@ Program[0,40] sourceType="module"
 
 ```
 {
-function f() {
-x = 1;
-}
-t(f);
-let x;
+  function f() {
+    x = 1;
+  }
+  t(f);
+  let x;
 }
 ```
 

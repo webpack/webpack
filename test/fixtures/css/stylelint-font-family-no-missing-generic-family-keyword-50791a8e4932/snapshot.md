@@ -20,7 +20,7 @@ Stylesheet[0,31]
 
 ```
 a {
-font-family: var(--font);
+  font-family: var(--font);
 }
 ```
 

@@ -30,7 +30,7 @@ Stylesheet[0,47]
 
 ```
 a {
-transition: foo 0.8s ease, bar 30ms ease;
+  transition: foo 0.8s ease, bar 30ms ease;
 }
 ```
 

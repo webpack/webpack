@@ -61,7 +61,10 @@ Document[0,497]
 			<stop offset="100%" stop-color="white"/>
     </linearGradient>
  </defs>
-<rect style="fill: url(#sea-gradient) rgb(0, 0, 0);" y="0" x="0" height="100" width="100"/>
+<rect
+  style="fill: url(#sea-gradient) rgb(0, 0, 0);" y="0" x="0" height="100"
+  width="100"
+/>
 </svg>
 ```
 

@@ -24,9 +24,9 @@ Stylesheet[0,38]
 
 ```
 .p {
-&:hover {
-transform: translate(1rem);
-}
+  &:hover {
+    transform: translate(1rem);
+  }
 }
 ```
 

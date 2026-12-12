@@ -33,14 +33,14 @@ Stylesheet[0,79]
 
 ```
 .\1F600  {
-color: red;
+  color: red;
 }a {
-b: c\31  !important;
---x: c\31  !important;
+  b: c\31  !important;
+  --x: c\31  !important;
 }@media x\31  {
-.\31  {
-b: c;
-}
+  .\31  {
+    b: c;
+  }
 }
 ```
 

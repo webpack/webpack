@@ -18,7 +18,7 @@ Stylesheet[0,37]
 
 ```
 @property {
-syntax: "<alpha-value>";
+  syntax: "<alpha-value>";
 }
 ```
 

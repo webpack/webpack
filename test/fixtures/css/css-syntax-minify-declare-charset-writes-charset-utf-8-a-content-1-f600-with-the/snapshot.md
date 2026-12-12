@@ -21,7 +21,7 @@ Stylesheet[0,36]
 
 ```
 @charset "UTF-8";a {
-content: "\1F600";
+  content: "\1F600";
 }
 ```
 

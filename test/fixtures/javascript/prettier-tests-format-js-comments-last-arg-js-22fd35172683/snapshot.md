@@ -64,13 +64,13 @@ Program[0,558] sourceType="module"
 
 ```
 class Foo {
-a(lol) {}
-b(lol) {}
-d(lol, lol2, lol3, lol4) {}
-d(lol, lol2, lol3, lol4) {}
-c(lol) {}
-d(lol, lol2, lol3, lol4) {}
-e(lol, lol2, lol3, lol4) {}
+  a(lol) {}
+  b(lol) {}
+  d(lol, lol2, lol3, lol4) {}
+  d(lol, lol2, lol3, lol4) {}
+  c(lol) {}
+  d(lol, lol2, lol3, lol4) {}
+  e(lol, lol2, lol3, lol4) {}
 }
 ```
 

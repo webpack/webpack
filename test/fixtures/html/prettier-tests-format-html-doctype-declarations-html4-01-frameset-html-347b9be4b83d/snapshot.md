@@ -38,7 +38,7 @@ warning[0,103]:unknown-doctype
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN"
   "http://www.w3.org/TR/html4/frameset.dtd"><html><head>
     <title>An HTML standard template</title>
-    <meta charset="utf-8"  />
+    <meta charset="utf-8"/>
   </head>
   <body>
     <p>… Your HTML content here …</p>

@@ -23,9 +23,9 @@ Stylesheet[0,52]
 
 ```
 .a {
-margin: 0;
-margin-inline-start: 2px;
-margin-left: 3px;
+  margin: 0;
+  margin-inline-start: 2px;
+  margin-left: 3px;
 }
 ```
 

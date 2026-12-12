@@ -33,7 +33,7 @@ Document[0,265]
 	<style>
 		.dot { fill: #ff0000; user-select: none; }
 	</style>
-	<circle class="dot" cx="5" cy="5" r="4" style="stroke: #00ff00" />
+	<circle class="dot" cx="5" cy="5" r="4" style="stroke: #00ff00"/>
 </svg>
 ```
 

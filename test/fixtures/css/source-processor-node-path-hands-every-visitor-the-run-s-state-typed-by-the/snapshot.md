@@ -20,7 +20,7 @@ Stylesheet[0,10]
 
 ```
 a {
-b: c 1px;
+  b: c 1px;
 }
 ```
 

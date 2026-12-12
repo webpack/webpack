@@ -26,9 +26,9 @@ warning[17,18]:unexpected-right-curly-bracket
 
 ```
 a {
-color: red;
+  color: red;
 }a {
-top;
+  top;
 }
 ```
 

@@ -29,14 +29,14 @@ Stylesheet[0,51]
 
 ```
 @media print {
-x {
-color: red;
-}
-y {
-color: blue;
-}
+  x {
+    color: red;
+  }
+  y {
+    color: blue;
+  }
 }z {
-margin: 0;
+  margin: 0;
 }
 ```
 

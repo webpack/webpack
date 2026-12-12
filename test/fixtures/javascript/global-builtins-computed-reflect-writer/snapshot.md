@@ -37,9 +37,13 @@ Program[0,98] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis["Reflect"]["set"](Math, "abs", function() {
-return 99;
-});
+globalThis["Reflect"]["set"](
+  Math,
+  "abs",
+  function() {
+    return 99;
+  }
+);
 console.log(Math.abs(-1));
 ```
 

@@ -24,9 +24,9 @@ Program[0,45] sourceType="module"
 
 ```
 class A {
-static async method() {
-await 1;
-}
+  static async method() {
+    await 1;
+  }
 }
 ```
 

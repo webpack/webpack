@@ -22,7 +22,7 @@ Stylesheet[0,19]
 
 ```
 a:\6e ot(.b) {
-top: 0;
+  top: 0;
 }
 ```
 

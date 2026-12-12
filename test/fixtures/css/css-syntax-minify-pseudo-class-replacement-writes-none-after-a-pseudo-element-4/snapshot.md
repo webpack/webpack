@@ -27,7 +27,7 @@ Stylesheet[0,34]
 
 ```
 a::before:hover,b:hover {
-color: red;
+  color: red;
 }
 ```
 

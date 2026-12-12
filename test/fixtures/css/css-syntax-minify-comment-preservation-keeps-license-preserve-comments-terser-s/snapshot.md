@@ -18,7 +18,7 @@ Stylesheet[18,24]
 
 ```
 /* @license MIT */a {
-x: 1;
+  x: 1;
 }
 ```
 

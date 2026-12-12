@@ -88,21 +88,21 @@ Stylesheet[66,767]
 
 ```
 input::-ms-expand {
-display: none;
+  display: none;
 }input:-ms-input-placeholder {
-color: red;
+  color: red;
 }.opera-only :-o-prefocus {
-word-spacing: -0.43em;
+  word-spacing: -0.43em;
 }input::-webkit-slider-thumb {
-width: 1px;
+  width: 1px;
 }input::-moz-range-thumb {
-width: 2px;
+  width: 2px;
 }.kept, input::-ms-track {
-color: green;
+  color: green;
 }.forgiving:is(.b, input::-ms-clear) {
-color: teal;
+  color: teal;
 }.plain {
-color: blue;
+  color: blue;
 }
 ```
 

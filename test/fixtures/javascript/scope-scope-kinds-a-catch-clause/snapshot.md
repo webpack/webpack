@@ -26,11 +26,11 @@ Program[0,39] sourceType="module"
 
 ```
 try {
-a;
+  a;
 } catch (e) {
-e;
+  e;
 } finally {
-c;
+  c;
 }
 ```
 

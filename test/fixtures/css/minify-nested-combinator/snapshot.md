@@ -136,41 +136,41 @@ Stylesheet[211,861]
 
 ```
 .a {
-> .child {
-top: 0;
-}
+  > .child {
+    top: 0;
+  }
 }.b {
-+ .next {
-top: 1px;
-}
+  + .next {
+    top: 1px;
+  }
 }.c {
-~ .later {
-top: 2px;
-}
+  ~ .later {
+    top: 2px;
+  }
 }.d {
-> .child {
-top: 3px;
-}
+  > .child {
+    top: 3px;
+  }
 }.e {
-|| .col {
-top: 4px;
-}
+  || .col {
+    top: 4px;
+  }
 }.f {
-.inside {
-top: 5px;
-}
+  .inside {
+    top: 5px;
+  }
 }.g, .h {
-> .child {
-top: 6px;
-}
+  > .child {
+    top: 6px;
+  }
 }.i {
-&> .child {
-top: 7px;
-}
+  &> .child {
+    top: 7px;
+  }
 }.j {
-> .x, + .y, .z {
-left: 0;
-}
+  > .x, + .y, .z {
+    left: 0;
+  }
 }
 ```
 

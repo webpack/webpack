@@ -21,8 +21,8 @@ Stylesheet[0,65]
 
 ```
 a {
---custom-ignored-property: 1;
---custom-ignored-property: 1;
+  --custom-ignored-property: 1;
+  --custom-ignored-property: 1;
 }
 ```
 

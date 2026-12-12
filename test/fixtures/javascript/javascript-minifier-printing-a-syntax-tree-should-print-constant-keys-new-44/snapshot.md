@@ -32,8 +32,8 @@ Program[0,38] sourceType="module"
 
 ```
 function f(a) {
-x() && 0 ? a = 1 : a = 2;
-return a;
+  x() && 0 ? a = 1 : a = 2;
+  return a;
 }
 ```
 

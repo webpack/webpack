@@ -23,7 +23,7 @@ Stylesheet[0,23]
 
 ```
 a, [href=] {
-color: red;
+  color: red;
 }
 ```
 

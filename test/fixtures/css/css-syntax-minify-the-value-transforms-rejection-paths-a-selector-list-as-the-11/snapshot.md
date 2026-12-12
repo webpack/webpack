@@ -24,7 +24,7 @@ Stylesheet[0,23]
 
 ```
 a[title="x,y"],b {
-top: 0;
+  top: 0;
 }
 ```
 

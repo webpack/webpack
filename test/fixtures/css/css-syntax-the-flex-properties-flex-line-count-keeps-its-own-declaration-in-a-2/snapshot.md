@@ -22,9 +22,9 @@ Stylesheet[0,57]
 
 ```
 a {
-flex-direction: column;
-flex-wrap: wrap;
-flex-line-count: 2;
+  flex-direction: column;
+  flex-wrap: wrap;
+  flex-line-count: 2;
 }
 ```
 

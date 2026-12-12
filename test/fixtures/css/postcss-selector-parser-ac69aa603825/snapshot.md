@@ -29,7 +29,7 @@ Stylesheet[0,34]
 
 ```
 :current(p, li, dt, dd) {
-color: red;
+  color: red;
 }
 ```
 

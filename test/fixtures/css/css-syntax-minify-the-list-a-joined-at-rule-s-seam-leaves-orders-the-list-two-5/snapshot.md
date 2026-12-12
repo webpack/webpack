@@ -26,13 +26,13 @@ Stylesheet[0,60]
 
 ```
 @starting-style {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }@starting-style {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

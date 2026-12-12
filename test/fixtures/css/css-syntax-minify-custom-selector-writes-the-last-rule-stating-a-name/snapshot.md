@@ -31,7 +31,7 @@ Stylesheet[0,65]
 
 ```
 @custom-selector :--h h1;:--h {
-color: red;
+  color: red;
 }@custom-selector :--h h2;
 ```
 

@@ -22,7 +22,7 @@ Stylesheet[0,17]
 
 ```
 .p {
-@supports ((di));
+  @supports ((di));
 }
 ```
 

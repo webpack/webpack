@@ -24,7 +24,7 @@ Stylesheet[0,22]
 
 ```
 a /DeE\p/ b {
-color: red;
+  color: red;
 }
 ```
 

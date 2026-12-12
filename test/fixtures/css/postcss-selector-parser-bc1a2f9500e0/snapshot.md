@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 [ng\:cloak] {
-color: red;
+  color: red;
 }
 ```
 

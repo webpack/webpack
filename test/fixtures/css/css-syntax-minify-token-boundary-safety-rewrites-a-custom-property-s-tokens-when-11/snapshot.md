@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
---x: 1px/*!k*/2px;
+  --x: 1px/*!k*/2px;
 }
 ```
 

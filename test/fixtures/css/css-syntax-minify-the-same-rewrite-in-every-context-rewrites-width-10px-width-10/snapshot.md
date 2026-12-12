@@ -30,10 +30,10 @@ Stylesheet[0,53]
 
 ```
 @scope (.card) {
-.a {
-width: 10px;
-width: calc(var(--w)*2);
-}
+  .a {
+    width: 10px;
+    width: calc(var(--w)*2);
+  }
 }
 ```
 

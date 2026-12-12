@@ -23,8 +23,8 @@ Program[0,24] sourceType="module"
 
 ```
 class A {
-async;
-m() {}
+  async;
+  m() {}
 }
 ```
 

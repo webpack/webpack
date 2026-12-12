@@ -34,9 +34,9 @@ Program[0,91] sourceType="module"
 
 ```
 function count() {
-let total = 1;
-total;
-return [ total, total ];
+  let total = 1;
+  total;
+  return [total, total];
 }
 console.log(count());
 ```

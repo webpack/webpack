@@ -27,9 +27,9 @@ Stylesheet[0,51]
 
 ```
 @supports (--foo: green) {
-body {
-color: green;
-}
+  body {
+    color: green;
+  }
 }
 ```
 

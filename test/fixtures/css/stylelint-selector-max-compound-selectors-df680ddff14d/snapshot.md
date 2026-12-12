@@ -23,7 +23,6 @@ Stylesheet[0,20]
 
 ```
 div:hover {
-.de {
-}
+  .de {}
 }
 ```

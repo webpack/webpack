@@ -35,6 +35,5 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (10em < width < 50em) and (50em < unknown) {
-}
+@media (10em < width < 50em) and (50em < unknown) {}
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,38]
 
 ```
 @font-face {
-font-weight: 100.5 400;
+  font-weight: 100.5 400;
 }
 ```
 

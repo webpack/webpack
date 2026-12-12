@@ -31,9 +31,9 @@ Stylesheet[0,57]
 
 ```
 @supports (display:grid) and (display:grid) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

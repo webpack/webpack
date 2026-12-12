@@ -22,7 +22,7 @@ Program[0,35] sourceType="module"
 
 ```
 class C {
-[await 0]=() => {};
+  [await 0]=() => {};
 }
 ```
 

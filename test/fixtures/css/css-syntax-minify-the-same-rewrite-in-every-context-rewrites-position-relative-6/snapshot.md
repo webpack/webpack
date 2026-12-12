@@ -34,12 +34,12 @@ Stylesheet[0,96]
 
 ```
 @container card (width>=400px) {
-.a {
-position: relative;
-display: block;
-cursor: pointer;
-line-height: 0;
-}
+  .a {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    line-height: 0;
+  }
 }
 ```
 

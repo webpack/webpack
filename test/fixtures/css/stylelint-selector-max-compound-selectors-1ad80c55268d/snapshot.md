@@ -27,7 +27,7 @@ Stylesheet[0,21]
 
 ```
 a ~ h + d {
-top: 0;
+  top: 0;
 }
 ```
 

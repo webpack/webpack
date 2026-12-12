@@ -22,7 +22,7 @@ Stylesheet[0,31]
 
 ```
 a::before10px {
-margin: 10em;
+  margin: 10em;
 }
 ```
 

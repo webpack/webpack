@@ -26,9 +26,11 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-if (function() {
-h();
-}()) g(); else g();
+if (
+  function() {
+    h();
+  }()
+) g(); else g();
 ```
 
 ## prints {"mode":"minify"}: code

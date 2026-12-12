@@ -34,7 +34,7 @@ Stylesheet[0,121]
 
 ```
 a {
-background-image: url('first.png'), -webkit-image-set(url('second.png') 1x), -webkit-image-set(url('third.png') 1x);
+  background-image: url('first.png'), -webkit-image-set(url('second.png') 1x), -webkit-image-set(url('third.png') 1x);
 }
 ```
 

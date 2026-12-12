@@ -77,8 +77,8 @@ Program[0,408] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export { };
-export { };
+export {};
+export {};
 const foo = "";
 export { foo };
 const bar = "";

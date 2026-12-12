@@ -50,7 +50,10 @@ Document[0,438]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:x="urn:x" xmlns:y="urn:y" xmlns:z="urn:z">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:x="urn:x" xmlns:y="urn:y" xmlns:z="urn:z"
+>
 	<linearGradient id="a"><stop stop-color="#a8c4cc"/></linearGradient>
 	<linearGradient id="b" xlink:href="#a" x:note="1" y:note="2" z:note="3"/>
 	<path id="p" d="M0 0h10v10z"/>
@@ -85,4 +88,18 @@ Document[0,438]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:x" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:y="urn:y" xmlns:z="urn:z"><path d="M0 0h10v10z" id="p"/><rect data-note="x:y" fill="#a8c4cc" height="150" width="150"/><use xlink:href="#p"/><y:data/><text>z:label</text></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:x="urn:x" xmlns:y="urn:y" xmlns:z="urn:z">
+	<linearGradient id="a"><stop stop-color="#a8c4cc"/></linearGradient>
+	<linearGradient id="b" xlink:href="#a" x:note="1" y:note="2" z:note="3"/>
+	<path id="p" d="M0 0h10v10z"/>
+	<rect width="150" height="150" fill="url(#b)" data-note="x:y"/>
+	<use xlink:href="#p"/>
+	<y:data/>
+	<text>z:label</text>
+</svg>
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 a {
-p: var(--name,);
+  p: var(--name,);
 }
 ```
 

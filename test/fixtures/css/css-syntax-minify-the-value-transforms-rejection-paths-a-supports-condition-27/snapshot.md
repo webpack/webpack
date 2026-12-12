@@ -31,9 +31,9 @@ Stylesheet[0,39]
 
 ```
 @supports (--x: a -- > b) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

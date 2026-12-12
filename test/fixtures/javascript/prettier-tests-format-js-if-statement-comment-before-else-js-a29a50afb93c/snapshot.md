@@ -33,11 +33,11 @@ Program[0,135] sourceType="module"
 
 ```
 if (cond) {
-stuff;
+  stuff;
 } else if (cond) {
-stuff;
+  stuff;
 } else {
-stuff;
+  stuff;
 }
 if (cond) stuff; else stuff;
 ```

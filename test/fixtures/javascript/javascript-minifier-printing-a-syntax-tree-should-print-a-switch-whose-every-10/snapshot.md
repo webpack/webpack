@@ -25,10 +25,10 @@ Program[0,45] sourceType="module"
 
 ```
 switch (x()) {
-default:
-g();
-break;
-function q() {}
+  default:
+  g();
+  break;
+  function q() {}
 }
 ```
 

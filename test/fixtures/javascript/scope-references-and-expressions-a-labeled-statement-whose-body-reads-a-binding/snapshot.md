@@ -31,8 +31,8 @@ Program[0,61] sourceType="module"
 ```
 var foo = 5;
 label: while (true) {
-console.log(foo);
-break;
+  console.log(foo);
+  break;
 }
 ```
 

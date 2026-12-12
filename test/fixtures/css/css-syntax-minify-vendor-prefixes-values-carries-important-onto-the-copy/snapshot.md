@@ -18,7 +18,7 @@ Stylesheet[0,28]
 
 ```
 a {
-position: sticky !important;
+  position: sticky !important;
 }
 ```
 

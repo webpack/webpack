@@ -39,11 +39,11 @@ Program[0,83] sourceType="module"
 
 ```
 function f(a, list) {
-a = g(a);
-if (list) {
-for (const s of list) h(s);
-}
-return a;
+  a = g(a);
+  if (list) {
+    for (const s of list) h(s);
+  }
+  return a;
 }
 ```
 

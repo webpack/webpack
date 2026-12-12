@@ -31,8 +31,8 @@ Program[0,63] sourceType="module"
 
 ```
 function f() {
-L: "use strict";
-return this;
+  L: "use strict";
+  return this;
 }
 console.log(typeof f());
 ```

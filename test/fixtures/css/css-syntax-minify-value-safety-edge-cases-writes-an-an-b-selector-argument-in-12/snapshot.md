@@ -21,7 +21,7 @@ Stylesheet[0,24]
 
 ```
 a:nth-last-child(1) {
-b: c;
+  b: c;
 }
 ```
 

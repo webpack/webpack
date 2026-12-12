@@ -24,8 +24,8 @@ Stylesheet[0,51]
 
 ```
 a {
--o-border-image: url(x) 30;
-border-image: url(x) 30;
+  -o-border-image: url(x) 30;
+  border-image: url(x) 30;
 }
 ```
 

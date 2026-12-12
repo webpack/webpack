@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 \39  {
-color: red;
+  color: red;
 }
 ```
 

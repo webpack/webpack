@@ -28,13 +28,13 @@ Stylesheet[0,51]
 
 ```
 @\6c ayer {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }@\6c ayer {
-.a {
-color: blue;
-}
+  .a {
+    color: blue;
+  }
 }
 ```
 

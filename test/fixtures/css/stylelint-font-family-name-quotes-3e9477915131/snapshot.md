@@ -23,7 +23,7 @@ Stylesheet[0,45]
 
 ```
 a {
-font-family: Comic Sans, serif;
+  font-family: Comic Sans, serif;
 }
 ```
 

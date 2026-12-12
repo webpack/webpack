@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 a {
-font: caption;
+  font: caption;
 }
 ```
 

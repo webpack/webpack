@@ -21,7 +21,7 @@ Stylesheet[0,38]
 
 ```
 a {
-grid-column: SPAN SOMEGRIDAREA;
+  grid-column: SPAN SOMEGRIDAREA;
 }
 ```
 

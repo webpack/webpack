@@ -29,11 +29,11 @@ Stylesheet[0,41]
 
 ```
 a {
-b: c;
+  b: c;
 }a {
-margin: 0em\ -0 .25rem 0rem;
+  margin: 0em\ -0 .25rem 0rem;
 }a {
-b: c;
+  b: c;
 }
 ```
 

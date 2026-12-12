@@ -24,7 +24,7 @@ String[8,19] value="onetwo" value[9,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a[href^='one\\\r\ntwo'] {\ndisplay: block;\n}"
+"a[href^='one\\\r\ntwo'] {\n  display: block;\n}"
 ```
 
 ## prints {"mode":"minify"}: code

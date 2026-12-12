@@ -19,6 +19,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-[data-y="foo	bar"] {
-}
+[data-y="foo	bar"] {}
 ```

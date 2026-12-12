@@ -35,7 +35,7 @@ Stylesheet[0,60]
 
 ```
 a {
-transition: all .3s cubic-bezier(.4,0,.2,1),color .2s ease;
+  transition: all .3s cubic-bezier(.4,0,.2,1),color .2s ease;
 }
 ```
 

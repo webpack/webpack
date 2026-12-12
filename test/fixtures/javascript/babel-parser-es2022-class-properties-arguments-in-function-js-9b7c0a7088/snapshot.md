@@ -27,11 +27,11 @@ Program[0,71] sourceType="module"
 
 ```
 function fn() {
-class A {
-foo=function f() {
-arguments;
-};
-}
+  class A {
+    foo=function f() {
+      arguments;
+    };
+  }
 }
 ```
 

@@ -37,12 +37,14 @@ Program[0,60] sourceType="module"
 
 ```
 function f() {
-(function(o) {
-class A {
-x=o;
-}
-g(new A, new A);
-})([ 1 ]);
+  (
+    function(o) {
+      class A {
+        x=o;
+      }
+      g(new A, new A);
+    }
+  )([1]);
 }
 ```
 

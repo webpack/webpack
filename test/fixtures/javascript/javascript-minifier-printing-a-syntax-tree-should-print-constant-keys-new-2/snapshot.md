@@ -21,7 +21,7 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const o = {["a"]: 1};
+export const o = { ["a"]: 1 };
 ```
 
 ## prints {"mode":"minify"}: code

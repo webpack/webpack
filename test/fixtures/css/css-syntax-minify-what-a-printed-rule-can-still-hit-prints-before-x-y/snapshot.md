@@ -22,7 +22,7 @@ Stylesheet[0,15]
 
 ```
 *:::before {
-x: y;
+  x: y;
 }
 ```
 

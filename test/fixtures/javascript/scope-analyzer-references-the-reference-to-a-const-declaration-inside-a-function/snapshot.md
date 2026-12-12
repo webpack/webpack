@@ -26,7 +26,7 @@ Program[0,71] sourceType="module"
 ```
 const a = 0;
 function foo() {
-const b = a;
+  const b = a;
 }
 ```
 

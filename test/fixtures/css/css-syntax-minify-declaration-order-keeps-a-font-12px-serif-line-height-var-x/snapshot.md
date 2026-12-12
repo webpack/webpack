@@ -23,8 +23,8 @@ Stylesheet[0,39]
 
 ```
 a {
-font: 12px serif;
-line-height: var(--x);
+  font: 12px serif;
+  line-height: var(--x);
 }
 ```
 

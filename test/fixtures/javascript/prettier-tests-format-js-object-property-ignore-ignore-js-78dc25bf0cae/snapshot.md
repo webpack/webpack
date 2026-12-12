@@ -85,13 +85,13 @@ Program[0,566] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-foo = {bar: 1};
-foo = {_: "", bar: 1};
-foo = {_: "", bar: 1};
-foo = {_: "", bar: 1};
-foo = {_: "", bar: 1};
-foo = {_: "", ...bar};
-foo = {baz: {foo: [ 1, 2, 3 ]}, bar: 1};
+foo = { bar: 1 };
+foo = { _: "", bar: 1 };
+foo = { _: "", bar: 1 };
+foo = { _: "", bar: 1 };
+foo = { _: "", bar: 1 };
+foo = { _: "", ...bar };
+foo = { baz: { foo: [1, 2, 3] }, bar: 1 };
 ```
 
 ## prints {"mode":"minify"}: code

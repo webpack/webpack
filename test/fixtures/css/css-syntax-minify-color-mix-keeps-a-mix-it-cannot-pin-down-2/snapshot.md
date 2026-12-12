@@ -28,7 +28,7 @@ Stylesheet[0,42]
 
 ```
 a {
-color: color-mix(in srgb, red, var(--x));
+  color: color-mix(in srgb, red, var(--x));
 }
 ```
 

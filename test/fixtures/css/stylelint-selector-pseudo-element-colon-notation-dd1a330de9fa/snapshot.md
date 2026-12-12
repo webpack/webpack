@@ -22,7 +22,7 @@ Stylesheet[0,26]
 
 ```
 a::BEFORE {
-color: pink;
+  color: pink;
 }
 ```
 

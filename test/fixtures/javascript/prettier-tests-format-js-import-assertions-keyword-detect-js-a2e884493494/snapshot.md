@@ -39,10 +39,12 @@ Program[0,321] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import "./test.json"with{type: "json"};
-import { default as b } from "./test.json"with{type: "json"};
-export { default as e } from "./test.json"with{type: "json"};
-export * from "./test.json"with{type: "json"};
+import "./test.json"with{ type: "json" };
+import { default as b } from "./test.json"with{ type: "json" };
+export { default as e } from "./test.json"with{ type: "json" };
+export * from "./test.json"with{
+  type: "json"
+};
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,7 +20,7 @@ Program[0,28] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var obj = {async: "test"};
+var obj = { async: "test" };
 ```
 
 ## prints {"mode":"minify"}: code

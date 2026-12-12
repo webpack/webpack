@@ -21,8 +21,8 @@ Stylesheet[0,45]
 
 ```
 a {
-font-size-adjust: 0.545;
-font: Verdana;
+  font-size-adjust: 0.545;
+  font: Verdana;
 }
 ```
 

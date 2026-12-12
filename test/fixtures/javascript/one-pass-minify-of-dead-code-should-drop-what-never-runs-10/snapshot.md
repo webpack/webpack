@@ -30,10 +30,10 @@ Program[0,73] sourceType="module"
 
 ```
 switch (id(1)) {
-case 1:
-console.log("PASS");
-case 2:
-"no side effect";
+  case 1:
+  console.log("PASS");
+  case 2:
+  "no side effect";
 }
 ```
 

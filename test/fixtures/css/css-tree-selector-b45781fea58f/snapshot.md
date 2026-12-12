@@ -22,7 +22,7 @@ Stylesheet[0,65]
 
 ```
 :nth-last-child(+3n/**/-/**/2) {
-color: red;
+  color: red;
 }
 ```
 

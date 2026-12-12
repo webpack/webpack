@@ -29,7 +29,13 @@ Program[0,197] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-runtimeAgent.getProperties(objectId, false, false, false, (error, properties, internalProperties) => 1);
+runtimeAgent.getProperties(
+  objectId,
+  false,
+  false,
+  false,
+  (error, properties, internalProperties) => 1
+);
 ```
 
 ## prints {"mode":"minify"}: code

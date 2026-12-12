@@ -30,9 +30,9 @@ Stylesheet[0,65]
 
 ```
 @media (min-width:1200px) and/**/(max-width:2000px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

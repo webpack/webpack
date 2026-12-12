@@ -27,7 +27,7 @@ Stylesheet[0,69]
 
 ```
 --- something --- .class {
-display: none;
+  display: none;
 }
 ```
 

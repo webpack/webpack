@@ -28,8 +28,8 @@ Program[0,36] sourceType="module"
 
 ```
 function f(a, c) {
-var b = a + 1;
-return [ b ];
+  var b = a + 1;
+  return [b];
 }
 ```
 

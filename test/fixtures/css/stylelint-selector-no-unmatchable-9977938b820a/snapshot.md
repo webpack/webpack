@@ -23,6 +23,5 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-label:enabled, p:checked {
-}
+label:enabled, p:checked {}
 ```

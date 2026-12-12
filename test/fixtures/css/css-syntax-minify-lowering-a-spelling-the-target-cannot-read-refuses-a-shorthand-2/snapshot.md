@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a {
-place-items: left center;
+  place-items: left center;
 }
 ```
 

@@ -38,7 +38,7 @@ Program[0,57] sourceType="module"
 
 ```
 Array.prototype.toString = () => "!";
-a = [ 1, 2 ] + "";
+a = [1, 2] + "";
 b = typeof c + [];
 ```
 

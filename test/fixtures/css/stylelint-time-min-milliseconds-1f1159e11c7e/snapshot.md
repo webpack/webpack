@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 a {
-tRaNsItIoN-dElAy: 0.006s;
+  tRaNsItIoN-dElAy: 0.006s;
 }
 ```
 

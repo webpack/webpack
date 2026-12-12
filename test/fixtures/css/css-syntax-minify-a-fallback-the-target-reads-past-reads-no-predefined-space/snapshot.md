@@ -27,8 +27,8 @@ Stylesheet[0,42]
 
 ```
 a {
-color: red;
-color: color(display-p3 1 0 0);
+  color: red;
+  color: color(display-p3 1 0 0);
 }
 ```
 

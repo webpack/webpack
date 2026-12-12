@@ -22,8 +22,8 @@ Stylesheet[0,39]
 
 ```
 a {
---bar: auto;
-padding: var(--bar);
+  --bar: auto;
+  padding: var(--bar);
 }
 ```
 

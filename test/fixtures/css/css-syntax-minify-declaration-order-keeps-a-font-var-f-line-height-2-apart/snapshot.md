@@ -21,8 +21,8 @@ Stylesheet[0,30]
 
 ```
 a {
-font: var(--f);
-line-height: 2;
+  font: var(--f);
+  line-height: 2;
 }
 ```
 

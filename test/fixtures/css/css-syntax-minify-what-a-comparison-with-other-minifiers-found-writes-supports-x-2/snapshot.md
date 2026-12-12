@@ -24,9 +24,9 @@ Stylesheet[0,28]
 
 ```
 @supports (--x:a\(b) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 

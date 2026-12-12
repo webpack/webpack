@@ -58,21 +58,21 @@ Stylesheet[0,118]
 
 ```
 @supports (x:y) {
-.a {
-left: 1px;
-}
+  .a {
+    left: 1px;
+  }
 }@supports (x:y) {
-.a {
-right: 1px;
-}
+  .a {
+    right: 1px;
+  }
 }@supports (x:y) {
-.b {
-left: 1px;
-}
+  .b {
+    left: 1px;
+  }
 }@supports (x:y) {
-.b {
-right: 1px;
-}
+  .b {
+    right: 1px;
+  }
 }
 ```
 

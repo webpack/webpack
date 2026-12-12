@@ -26,7 +26,7 @@ Stylesheet[0,32]
 
 ```
 a {
---x: 0px 0px 0px 2px #ffffffcc;
+  --x: 0px 0px 0px 2px #ffffffcc;
 }
 ```
 

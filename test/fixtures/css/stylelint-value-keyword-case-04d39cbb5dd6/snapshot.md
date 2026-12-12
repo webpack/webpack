@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-list-style: SQUARE;
+  list-style: SQUARE;
 }
 ```
 

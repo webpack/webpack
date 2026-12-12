@@ -25,8 +25,8 @@ Program[0,48] sourceType="module"
 
 ```
 switch (1) {
-case 1:
-for (using x = bar(); ;) ;
+  case 1:
+  for (using x = bar(); ;) ;
 }
 ```
 

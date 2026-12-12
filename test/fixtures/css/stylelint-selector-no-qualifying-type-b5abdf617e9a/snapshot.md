@@ -24,9 +24,8 @@ Stylesheet[0,27]
 
 ```
 div {
-div {
-a#id {
-}
-}
+  div {
+    a#id {}
+  }
 }
 ```

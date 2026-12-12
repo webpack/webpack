@@ -22,7 +22,7 @@ Stylesheet[0,29]
 
 ```
 a::before {
-content: "BLOCK";
+  content: "BLOCK";
 }
 ```
 

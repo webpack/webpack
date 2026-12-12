@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 a:fullscreen {
-top: 0;
+  top: 0;
 }
 ```
 

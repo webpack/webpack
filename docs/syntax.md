@@ -17,6 +17,10 @@ Read this before touching the CSS, HTML or JavaScript parser, printer or minifie
 
 `SourceProcessor` encodes source maps into a growing byte buffer, avoiding temporary strings for each mapping. It converts only the written bytes to ASCII.
 
+Beautify mode uses the shared document renderer in `lib/util/printDoc.js`: strings stay opaque, groups flatten when they fit, indentation applies after generated breaks, and hard lines always break. `printWidth` defaults to 80 and `tabWidth` to 2. JavaScript builds documents from emitted tokens and child documents, then resolves source-map positions after layout. CSS keeps structured rule bodies through collected and streamed printing. HTML/XML wrap attributes without inserting whitespace into document content. Minify mode does not use document layout.
+
+Arrays concatenate documents and `join` inserts separators. Named groups let `ifBreak` select contents from a containing or already printed group's layout. `fill` packs alternating content and line separators; HTML/XML use it to keep whole attributes together. `lineSuffix` defers trailing JavaScript comments until a line break, an explicit `lineSuffixBoundary`, or the end of output. JavaScript assignments, binary expressions and method chains add break opportunities at syntax boundaries.
+
 ## Shared names
 
 The three parsers store a tree the same way, so the same concept has the same name in every `syntax-*.js`: a reader who knows one language reads the others. A new name for a shared concept goes in this table and replaces every other language's spelling in the same change; a concept only one grammar has (HTML's sibling links and attribute columns, CSS's `_aux0`/`_aux1`, JavaScript's `_slots`/`_bases`) keeps its own name.

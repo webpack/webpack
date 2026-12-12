@@ -25,7 +25,7 @@ error[18,18]:eof-in-string
 
 ```
 a {
-color: 'red; }';
+  color: 'red; }';
 }
 ```
 

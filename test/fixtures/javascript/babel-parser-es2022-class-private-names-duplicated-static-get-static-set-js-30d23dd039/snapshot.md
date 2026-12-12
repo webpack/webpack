@@ -26,8 +26,8 @@ Program[0,54] sourceType="module"
 
 ```
 class A {
-static get #x() {}
-static set #x(_) {}
+  static get #x() {}
+  static set #x(_) {}
 }
 ```
 

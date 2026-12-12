@@ -31,7 +31,7 @@ Program[0,43] sourceType="module"
 
 ```
 function f(x, y, g) {
-return [ `a${`b${x}` + 1}c` ];
+  return [`a${`b${x}` + 1}c`];
 }
 ```
 

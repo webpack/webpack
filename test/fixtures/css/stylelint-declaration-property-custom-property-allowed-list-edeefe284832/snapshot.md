@@ -25,7 +25,7 @@ Stylesheet[0,42]
 
 ```
 a {
-border: var(--baz) solid var(--qux);
+  border: var(--baz) solid var(--qux);
 }
 ```
 

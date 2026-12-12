@@ -43,11 +43,19 @@ Program[0,89] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {a: 1, a: 2, get b() {
-return 1;
-}, set b(c) {}, get d() {
-return 1;
-}, d: 3};
+var o =
+  {
+    a: 1,
+    a: 2,
+    get b() {
+      return 1;
+    },
+    set b(c) {},
+    get d() {
+      return 1;
+    },
+    d: 3
+  };
 ```
 
 ## prints {"mode":"minify"}: code

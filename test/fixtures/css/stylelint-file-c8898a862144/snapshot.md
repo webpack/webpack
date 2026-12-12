@@ -30,10 +30,9 @@ Stylesheet[0,65]
 
 ```
 .foo {
-color: pink;
-}.bar {
-}.baz {
-background: orange;
+  color: pink;
+}.bar {}.baz {
+  background: orange;
 }
 ```
 

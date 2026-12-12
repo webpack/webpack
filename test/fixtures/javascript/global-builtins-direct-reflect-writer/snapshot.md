@@ -35,9 +35,13 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Reflect.set(Math, "abs", function() {
-return 99;
-});
+Reflect.set(
+  Math,
+  "abs",
+  function() {
+    return 99;
+  }
+);
 console.log(Math.abs(-1));
 ```
 

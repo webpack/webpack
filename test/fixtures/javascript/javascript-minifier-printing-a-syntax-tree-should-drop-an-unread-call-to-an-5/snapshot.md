@@ -28,7 +28,7 @@ Program[0,65] sourceType="module"
 ```
 export { f };
 function f() {
-g();
+  g();
 }
 f();
 ```

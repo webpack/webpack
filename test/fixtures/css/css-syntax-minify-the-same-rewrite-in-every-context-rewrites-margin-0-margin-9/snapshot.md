@@ -26,11 +26,11 @@ Stylesheet[0,56]
 
 ```
 .p {
-.a {
-margin: 0;
-margin-inline-start: 2px;
-margin-left: 3px;
-}
+  .a {
+    margin: 0;
+    margin-inline-start: 2px;
+    margin-left: 3px;
+  }
 }
 ```
 

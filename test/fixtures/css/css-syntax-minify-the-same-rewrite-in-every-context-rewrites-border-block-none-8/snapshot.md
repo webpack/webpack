@@ -20,9 +20,9 @@ Stylesheet[0,38]
 
 ```
 @starting-style {
-.a {
-border-block: none;
-}
+  .a {
+    border-block: none;
+  }
 }
 ```
 

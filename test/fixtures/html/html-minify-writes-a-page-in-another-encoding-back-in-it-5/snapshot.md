@@ -29,7 +29,7 @@ warning[0,28]:expected-doctype-but-got-start-tag warning[45,50]:control-characte
 ## prints {"mode":"beautify"}: code
 
 ```
-"<meta charset=\"iso-2022-jp\">\n<p   title=\"a\" >\u001b$BF|K\\\u001b(B</p>\n"
+"<meta charset=\"iso-2022-jp\">\n<p title=\"a\">\u001b$BF|K\\\u001b(B</p>\n"
 ```
 
 ## prints {"mode":"minify"}: code

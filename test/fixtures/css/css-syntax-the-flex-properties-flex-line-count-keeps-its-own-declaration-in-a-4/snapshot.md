@@ -20,8 +20,8 @@ Stylesheet[0,35]
 
 ```
 a {
-flex-line-count: 2;
-flex-flow: wrap;
+  flex-line-count: 2;
+  flex-flow: wrap;
 }
 ```
 

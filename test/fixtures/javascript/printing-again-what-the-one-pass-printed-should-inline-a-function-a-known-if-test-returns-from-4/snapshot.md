@@ -36,8 +36,8 @@ Program[0,69] sourceType="module"
 
 ```
 function h() {
-if (g(), 1) return 1;
-return 2;
+  if (g(), 1) return 1;
+  return 2;
 }
 k(h());
 k(h());

@@ -22,9 +22,9 @@ Stylesheet[0,44]
 
 ```
 a {
-margin: 0;
-margin-top: 1px;
-margin-bottom: 2px;
+  margin: 0;
+  margin-top: 1px;
+  margin-bottom: 2px;
 }
 ```
 

@@ -38,7 +38,7 @@ Program[0,71] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fn("abc".substr(...[ 1 ]), "abc".substr(1, ...[ 1 ]), "abc".slice(...[ 1 ]));
+fn("abc".substr(...[1]), "abc".substr(1, ...[1]), "abc".slice(...[1]));
 ```
 
 ## prints {"mode":"minify"}: code

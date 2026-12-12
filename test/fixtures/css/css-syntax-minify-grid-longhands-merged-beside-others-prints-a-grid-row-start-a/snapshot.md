@@ -24,10 +24,10 @@ Stylesheet[0,72]
 
 ```
 a {
-grid-row-start: a;
-grid-row-end: b;
-grid-column-start: c;
-grid-column-end: d;
+  grid-row-start: a;
+  grid-row-end: b;
+  grid-column-start: c;
+  grid-column-end: d;
 }
 ```
 

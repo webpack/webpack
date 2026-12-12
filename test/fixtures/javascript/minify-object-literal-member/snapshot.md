@@ -40,8 +40,8 @@ Program[0,63] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f({a: foo(), b: 5}.__proto__);
-f({a: foo(), b: bar()}.invalid);
+f({ a: foo(), b: 5 }.__proto__);
+f({ a: foo(), b: bar() }.invalid);
 ```
 
 ## prints {"mode":"minify"}: code

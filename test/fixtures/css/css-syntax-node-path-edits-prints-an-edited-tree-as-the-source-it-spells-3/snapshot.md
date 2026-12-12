@@ -21,9 +21,9 @@ Stylesheet[0,24]
 
 ```
 @media screen {
-a {
-b: #f00;
-}
+  a {
+    b: #f00;
+  }
 }
 ```
 

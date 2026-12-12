@@ -20,7 +20,7 @@ Stylesheet[0,28]
 
 ```
 a {
-color: var(--unknown);
+  color: var(--unknown);
 }
 ```
 

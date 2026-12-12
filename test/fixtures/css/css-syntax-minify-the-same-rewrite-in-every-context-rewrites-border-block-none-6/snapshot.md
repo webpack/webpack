@@ -24,9 +24,9 @@ Stylesheet[0,37]
 
 ```
 @scope (.card) {
-.a {
-border-block: none;
-}
+  .a {
+    border-block: none;
+  }
 }
 ```
 

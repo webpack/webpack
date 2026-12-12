@@ -32,10 +32,10 @@ Stylesheet[0,67]
 
 ```
 @starting-style {
-.a {
-color: red;
-color: if(style(--x:1):red;else:blue);
-}
+  .a {
+    color: red;
+    color: if(style(--x:1):red;else:blue);
+  }
 }
 ```
 

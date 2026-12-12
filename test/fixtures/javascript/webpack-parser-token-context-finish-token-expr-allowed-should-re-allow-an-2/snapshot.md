@@ -20,7 +20,7 @@ Program[0,30] sourceType="module"
 
 ```
 function* g() {
-yield /re/g;
+  yield /re/g;
 }
 ```
 

@@ -105,16 +105,25 @@ Program[0,772] sourceType="module"
 
 ```
 function functionName() {
-if (true) {
-this._aVeryLongVariableNameToForceLineBreak = new this.Promise((resolve, reject) => {});
+  if (true) {
+    this._aVeryLongVariableNameToForceLineBreak =
+      new this.Promise((resolve, reject) => {});
+  }
 }
-}
-foo = new long_long_member.long_long_member.long_long_member.long_long_member.long_long_member;
-new long_long_member.long_long_member.long_long_member.long_long_member.long_long_member;
-new long_long_member.long_long_member.long_long_member.long_long_member.long_long_member(x);
-foo = long_long_member.long_long_member.long_long_member.long_long_member.long_long_member();
-long_long_member.long_long_member.long_long_member.long_long_member.long_long_member();
-long_long_member.long_long_member.long_long_member.long_long_member.long_long_member(x);
+foo =
+  new long_long_member.long_long_member.long_long_member.long_long_member
+    .long_long_member;
+new long_long_member.long_long_member.long_long_member.long_long_member
+  .long_long_member;
+new long_long_member.long_long_member.long_long_member.long_long_member
+  .long_long_member(x);
+foo =
+  long_long_member.long_long_member.long_long_member.long_long_member
+    .long_long_member();
+long_long_member.long_long_member.long_long_member.long_long_member
+  .long_long_member();
+long_long_member.long_long_member.long_long_member.long_long_member
+  .long_long_member(x);
 ```
 
 ## prints {"mode":"minify"}: code

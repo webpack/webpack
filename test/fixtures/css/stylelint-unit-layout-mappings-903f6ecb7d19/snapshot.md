@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a {
-padding-inline: 0vw 0vh;
+  padding-inline: 0vw 0vh;
 }
 ```
 

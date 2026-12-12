@@ -23,9 +23,9 @@ Stylesheet[0,39]
 
 ```
 @media screen {
-::placeholder {
-color: red;
-}
+  ::placeholder {
+    color: red;
+  }
 }
 ```
 

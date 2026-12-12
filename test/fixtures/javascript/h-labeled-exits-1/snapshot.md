@@ -50,18 +50,18 @@ Program[0,189] sourceType="module"
 
 ```
 x: for (;;) {
-for (;;) {
-if (a) continue x;
-if (b) continue x;
-g();
-}
+  for (;;) {
+    if (a) continue x;
+    if (b) continue x;
+    g();
+  }
 }
 y: for (;;) {
-z: for (;;) {
-if (c) break y;
-if (d) break z;
-h();
-}
+  z: for (;;) {
+    if (c) break y;
+    if (d) break z;
+    h();
+  }
 }
 ```
 

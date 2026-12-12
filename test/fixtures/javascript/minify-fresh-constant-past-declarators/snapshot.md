@@ -123,16 +123,23 @@ Program[0,680] sourceType="module"
 ```
 var log = [];
 function format(options) {
-log.push(JSON.stringify(options));
-return options;
+  log.push(JSON.stringify(options));
+  return options;
 }
 function formatters() {
-var dayOptions = {day: "numeric"}, monthOptions = {month: "long"}, day = format(dayOptions), month = format(monthOptions);
-return [ day, month ];
+  var dayOptions = { day: "numeric" },
+  monthOptions = { month: "long" },
+  day = format(dayOptions),
+  month = format(monthOptions);
+  return [day, month];
 }
 function kept(value) {
-var shared = {year: "numeric"}, other = {value: value}, first = format(shared), second = format(shared), third = format(other);
-return first === second && third.value === value;
+  var shared = { year: "numeric" },
+  other = { value: value },
+  first = format(shared),
+  second = format(shared),
+  third = format(other);
+  return first === second && third.value === value;
 }
 console.log(formatters().length, kept(1), log.join());
 ```

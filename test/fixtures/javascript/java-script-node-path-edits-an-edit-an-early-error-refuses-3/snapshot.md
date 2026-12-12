@@ -20,7 +20,7 @@ Program[0,19] sourceType="module"
 
 ```
 class C {
-x=y;
+  x=y;
 }
 ```
 

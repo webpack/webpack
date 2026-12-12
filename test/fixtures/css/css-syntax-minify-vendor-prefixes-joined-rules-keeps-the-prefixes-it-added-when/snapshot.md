@@ -28,13 +28,13 @@ Stylesheet[0,61]
 
 ```
 @media screen {
-a {
-user-select: none;
-}
+  a {
+    user-select: none;
+  }
 }@media screen {
-b {
-color: red;
-}
+  b {
+    color: red;
+  }
 }
 ```
 

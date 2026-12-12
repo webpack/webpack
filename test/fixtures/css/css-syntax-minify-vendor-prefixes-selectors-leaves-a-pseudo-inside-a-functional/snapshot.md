@@ -21,7 +21,7 @@ Stylesheet[0,26]
 
 ```
 :not(:autofill) {
-color: red;
+  color: red;
 }
 ```
 

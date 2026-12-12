@@ -24,9 +24,9 @@ Stylesheet[0,45]
 
 ```
 .a {
-color: red;
+  color: red;
 }/*!kept*/.b {
-color: red;
+  color: red;
 }/*!kept*/
 ```
 

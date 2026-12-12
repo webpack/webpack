@@ -38,15 +38,15 @@ Stylesheet[0,68]
 
 ```
 @layer a;@layer a.c {
-.x {
-color: red;
-}
+  .x {
+    color: red;
+  }
 }@layer a {
-@layer d {
-.y {
-color: blue;
-}
-}
+  @layer d {
+    .y {
+      color: blue;
+    }
+  }
 }
 ```
 

@@ -33,15 +33,15 @@ Stylesheet[0,68]
 
 ```
 @keyframes k {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }.b {
-margin: 0;
+  margin: 0;
 }@keyframes k {
-from {
-opacity: 0;
-}
+  from {
+    opacity: 0;
+  }
 }
 ```
 

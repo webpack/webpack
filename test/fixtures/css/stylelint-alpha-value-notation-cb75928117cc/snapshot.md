@@ -41,8 +41,8 @@ Stylesheet[0,70]
 
 ```
 a {
-color: rgba(0, 0, 0, 0.5);
-background-color: rgba(0, 0, 0, 0.7);
+  color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.7);
 }
 ```
 

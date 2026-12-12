@@ -31,11 +31,11 @@ Program[0,57] sourceType="module"
 
 ```
 class A {
-a=b;
-in;
-c;
-a=b;
-instanceof() {}
+  a=b;
+  in;
+  c;
+  a=b;
+  instanceof() {}
 }
 ```
 

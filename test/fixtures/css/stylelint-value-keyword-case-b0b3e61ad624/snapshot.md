@@ -21,7 +21,7 @@ Stylesheet[0,27]
 
 ```
 a:other {
-display: BLOCK;
+  display: BLOCK;
 }
 ```
 

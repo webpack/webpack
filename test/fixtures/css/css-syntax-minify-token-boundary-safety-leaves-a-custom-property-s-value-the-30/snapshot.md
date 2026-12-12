@@ -23,7 +23,7 @@ error[14,14]:eof-in-comment error[14,14]:eof-in-qualified-rule
 
 ```
 .f {
-&:is(a /* c*/);
+  &:is(a /* c*/);
 }
 ```
 

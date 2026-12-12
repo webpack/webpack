@@ -23,7 +23,7 @@ Program[0,36] sourceType="module"
 
 ```
 import "x";
-assert({type: "json"});
+assert({ type: "json" });
 ```
 
 ## prints {"mode":"minify"}: code

@@ -47,15 +47,15 @@ Stylesheet[0,67]
 
 ```
 @scope ([b="c"]) {
-d {
-e: f;
-}
+  d {
+    e: f;
+  }
 }a[b="c"] {
-d: e;
+  d: e;
 }@media ([="a"]) {
-a[b="c"] {
-d: e;
-}
+  a[b="c"] {
+    d: e;
+  }
 }
 ```
 

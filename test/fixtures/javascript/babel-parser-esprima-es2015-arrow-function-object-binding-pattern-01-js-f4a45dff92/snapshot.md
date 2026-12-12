@@ -32,7 +32,7 @@ Program[0,26] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a, b = b, a: c, [a]: [d]}) => 0;
+({ a, b = b, a: c, [a]: [d] }) => 0;
 ```
 
 ## prints {"mode":"minify"}: code

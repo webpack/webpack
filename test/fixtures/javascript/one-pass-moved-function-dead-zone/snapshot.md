@@ -171,53 +171,57 @@ Program[0,953] sourceType="module"
 ```
 var log = [];
 try {
-early();
+  early();
 } catch (error) {
-log.push(error.name);
+  log.push(error.name);
 }
-let first = function() {
-log.push("first");
-};
+let first =
+  function() {
+    log.push("first");
+  };
 function early() {
-first();
+  first();
 }
 early();
 try {
-arrow();
+  arrow();
 } catch (error) {
-log.push(error.name);
+  log.push(error.name);
 }
-const second = () => {
-log.push("second");
-};
+const second =
+  () => {
+    log.push("second");
+  };
 function arrow() {
-second();
+  second();
 }
 arrow();
 function chosen(key) {
-switch (key) {
-case 0:
-let third = function() {
-log.push("third");
-};
-function inCase() {
-third();
-}
-case 1:
-try {
-inCase();
-} catch (error) {
-log.push(error.name);
-}
-}
+  switch (key) {
+    case 0:
+    let third =
+      function() {
+        log.push("third");
+      };
+    function inCase() {
+      third();
+    }
+    case 1:
+    try {
+      inCase();
+    } catch (error) {
+      log.push(error.name);
+    }
+  }
 }
 chosen(1);
 chosen(0);
-const fourth = function() {
-log.push("fourth");
-};
+const fourth =
+  function() {
+    log.push("fourth");
+  };
 function late() {
-fourth();
+  fourth();
 }
 late();
 console.log(log.join());

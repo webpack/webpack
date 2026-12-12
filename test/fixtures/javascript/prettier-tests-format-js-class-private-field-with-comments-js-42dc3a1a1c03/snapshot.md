@@ -22,7 +22,7 @@ Program[0,93] sourceType="module"
 
 ```
 class A {
-#foobar=1 + 2;
+  #foobar=1 + 2;
 }
 ```
 

@@ -28,7 +28,7 @@ Program[0,47] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(new Test).test().test([ , 0 ]).test();
+(new Test).test().test([, 0]).test();
 ```
 
 ## prints {"mode":"minify"}: code

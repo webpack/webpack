@@ -27,11 +27,11 @@ Stylesheet[0,61]
 
 ```
 .p {
-&:hover {
-margin: 0;
-margin-inline-start: 2px;
-margin-left: 3px;
-}
+  &:hover {
+    margin: 0;
+    margin-inline-start: 2px;
+    margin-left: 3px;
+  }
 }
 ```
 

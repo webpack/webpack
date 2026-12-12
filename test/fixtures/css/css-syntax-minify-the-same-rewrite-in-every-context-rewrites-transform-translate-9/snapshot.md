@@ -25,9 +25,9 @@ Stylesheet[0,46]
 
 ```
 @layer base {
-.a {
-transform: translate(1px,-2vw);
-}
+  .a {
+    transform: translate(1px,-2vw);
+  }
 }
 ```
 

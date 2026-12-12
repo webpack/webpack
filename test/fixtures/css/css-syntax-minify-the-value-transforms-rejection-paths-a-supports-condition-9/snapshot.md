@@ -23,9 +23,9 @@ Stylesheet[0,40]
 
 ```
 @supports selector(:HOVER) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

@@ -24,7 +24,5 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-input, textarea {
-}; textarea {
-}
+input, textarea {}; textarea {}
 ```

@@ -49,14 +49,21 @@ Program[0,182] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ {3: function() {
-console.log("called", typeof globalThis);
-}()} ];
-[ function() {
-console.log("first");
-}(), function() {
-console.log("second");
-}() ];
+[
+  {
+    3: function() {
+      console.log("called", typeof globalThis);
+    }()
+  }
+];
+[
+  function() {
+    console.log("first");
+  }(),
+  function() {
+    console.log("second");
+  }()
+];
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,6 +23,5 @@ Stylesheet[0,28]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (UNKNOWN >= 50em) {
-}
+@media (UNKNOWN >= 50em) {}
 ```

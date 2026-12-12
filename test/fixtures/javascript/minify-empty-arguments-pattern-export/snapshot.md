@@ -22,7 +22,7 @@ Program[0,42] sourceType="module"
 
 ```
 export function f() {
-var [] = arguments;
+  var [] = arguments;
 }
 ```
 

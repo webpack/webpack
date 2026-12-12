@@ -21,7 +21,7 @@ Program[0,42] sourceType="module"
 
 ```
 function f() {
-return /"/;
+  return /"/;
 }
 import "./a";
 ```

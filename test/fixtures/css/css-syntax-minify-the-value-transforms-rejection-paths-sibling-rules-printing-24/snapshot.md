@@ -26,9 +26,9 @@ Stylesheet[0,28]
 
 ```
 a:hover {
-top: 0;
+  top: 0;
 }b:hover {
-top: 0;
+  top: 0;
 }
 ```
 

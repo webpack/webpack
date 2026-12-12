@@ -23,8 +23,8 @@ Stylesheet[0,56]
 
 ```
 a {
-border-start-start-radius: 2px;
-border: 1px solid;
+  border-start-start-radius: 2px;
+  border: 1px solid;
 }
 ```
 

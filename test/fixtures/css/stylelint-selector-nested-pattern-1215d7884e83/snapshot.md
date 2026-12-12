@@ -23,7 +23,6 @@ Stylesheet[0,19]
 
 ```
 .foo {
-&:focus {
-}
+  &:focus {}
 }
 ```

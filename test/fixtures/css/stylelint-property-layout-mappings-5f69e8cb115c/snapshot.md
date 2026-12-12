@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
-transition-property: margin-left;
+  transition-property: margin-left;
 }
 ```
 

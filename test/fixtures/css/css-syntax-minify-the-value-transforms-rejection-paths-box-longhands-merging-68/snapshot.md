@@ -20,8 +20,8 @@ Stylesheet[0,41]
 
 ```
 a {
-text-wrap: wrap;
-text-wrap-style: balance;
+  text-wrap: wrap;
+  text-wrap-style: balance;
 }
 ```
 

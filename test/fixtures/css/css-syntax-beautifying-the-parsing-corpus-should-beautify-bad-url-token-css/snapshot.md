@@ -60,21 +60,21 @@ warning[80,81]:invalid-escape warning[144,145]:unexpected-character-in-url warni
 
 ```
 a {
-background-image: url(   ./image.jpg  a  );
+  background-image: url(   ./image.jpg  a  );
 }div {
-background: url(image.png\
+  background: url(image.png\
 	);
 }a {
-background: \url(te st);
+  background: \url(te st);
 }div {
-background: url(image(.png);
-color: red;
+  background: url(image(.png);
+  color: red;
 }div {
-background: url(image.
+  background: url(image.
 	png);
-color: red;
+  color: red;
 }p::before {
-content: "tes
+  content: "tes
  t";
 ;
 }

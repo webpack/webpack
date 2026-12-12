@@ -23,7 +23,7 @@ Stylesheet[0,27]
 
 ```
 a:hover span {
-color: red;
+  color: red;
 }
 ```
 

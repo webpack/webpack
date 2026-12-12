@@ -41,8 +41,8 @@ Program[0,94] sourceType="module"
 
 ```
 function f() {
-const t = true, u = false, n = null;
-return [ t, t, t, u, u, u, !t, n, n, n, n ];
+  const t = true, u = false, n = null;
+  return [t, t, t, u, u, u, !t, n, n, n, n];
 }
 ```
 

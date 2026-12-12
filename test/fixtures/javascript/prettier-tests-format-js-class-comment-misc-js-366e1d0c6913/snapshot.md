@@ -21,7 +21,7 @@ Program[0,60] sourceType="module"
 
 ```
 class x {
-focus() {}
+  focus() {}
 }
 ```
 

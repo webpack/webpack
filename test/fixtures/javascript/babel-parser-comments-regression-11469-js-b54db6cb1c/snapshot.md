@@ -35,13 +35,13 @@ Program[0,194] sourceType="module"
 
 ```
 class A {
-test() {}
+  test() {}
 }
 class B {
-test() {}
+  test() {}
 }
 class C {
-test() {}
+  test() {}
 }
 ```
 

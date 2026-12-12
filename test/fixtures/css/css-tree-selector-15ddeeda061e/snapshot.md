@@ -31,7 +31,7 @@ Stylesheet[0,46]
 
 ```
 :unknown(1 + 2 + 3) {
-color: red;
+  color: red;
 }
 ```
 

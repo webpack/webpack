@@ -18,7 +18,7 @@ Stylesheet[0,11]
 
 ```
 a {
-p: 1CQMAX;
+  p: 1CQMAX;
 }
 ```
 

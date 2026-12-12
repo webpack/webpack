@@ -47,9 +47,19 @@ Program[0,87] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var a = {b: 1, "c d": [ 1, , 2 ], [e]: f, get g() {
-return 1;
-}, h() {}, ...i, 1e3: 2, 16: 3};
+var a =
+  {
+    b: 1,
+    "c d": [1, , 2],
+    [e]: f,
+    get g() {
+      return 1;
+    },
+    h() {},
+    ...i,
+    1e3: 2,
+    16: 3
+  };
 ```
 
 ## prints {"mode":"minify"}: code

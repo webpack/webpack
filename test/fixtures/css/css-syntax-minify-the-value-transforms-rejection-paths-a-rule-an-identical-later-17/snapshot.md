@@ -38,21 +38,21 @@ Stylesheet[0,68]
 
 ```
 @media all {
-@layer x {
-a {
-top: 0;
-}
-}
-@layer y {
-b {
-top: 1px;
-}
-}
-@layer x {
-a {
-top: 0;
-}
-}
+  @layer x {
+    a {
+      top: 0;
+    }
+  }
+  @layer y {
+    b {
+      top: 1px;
+    }
+  }
+  @layer x {
+    a {
+      top: 0;
+    }
+  }
 }
 ```
 

@@ -42,7 +42,7 @@ Program[0,135] sourceType="module"
 
 ```
 {
-using a = foo(), b = foo();
+  using a = foo(), b = foo();
 }
 for (using a = foo(), b = foo(); ;) ;
 for (using foo of bar()) ;

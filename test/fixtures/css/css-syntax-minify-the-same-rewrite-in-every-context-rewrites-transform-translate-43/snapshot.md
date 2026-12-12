@@ -25,7 +25,7 @@ Stylesheet[0,40]
 
 ```
 .a {
-transform: translateZ(calc(0% + 1px));
+  transform: translateZ(calc(0% + 1px));
 }
 ```
 

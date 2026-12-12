@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-field-sizing: bar;
+  field-sizing: bar;
 }
 ```
 

@@ -32,7 +32,7 @@ Program[0,51] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({...{}, ...[], ..."s", ...null, ...1, ...{set a(v) {}}});
+({ ...{}, ...[], ..."s", ...null, ...1, ...{ set a(v) {} } });
 ```
 
 ## prints {"mode":"minify"}: code

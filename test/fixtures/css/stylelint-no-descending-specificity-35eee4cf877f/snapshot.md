@@ -41,11 +41,11 @@ Stylesheet[0,84]
 
 ```
 a::before {
-color: red;
+  color: red;
 }a {
-color: red;
+  color: red;
 }a:hover a:hover::before {
-color: red;
+  color: red;
 }
 ```
 

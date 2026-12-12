@@ -26,6 +26,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-a, b > .foo:error {
-}
+a, b > .foo:error {}
 ```

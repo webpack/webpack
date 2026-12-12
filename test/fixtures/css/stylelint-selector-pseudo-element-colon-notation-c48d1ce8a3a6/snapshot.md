@@ -21,7 +21,7 @@ Stylesheet[0,31]
 
 ```
 a:first-letter {
-color: pink;
+  color: pink;
 }
 ```
 

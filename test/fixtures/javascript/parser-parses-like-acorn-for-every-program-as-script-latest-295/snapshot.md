@@ -34,14 +34,14 @@ Program[0,58] sourceType="module"
 
 ```
 class A {
-#a;
-static m() {
-class B {
-n() {
-this.#a;
-}
-}
-}
+  #a;
+  static m() {
+    class B {
+      n() {
+        this.#a;
+      }
+    }
+  }
 }
 ```
 

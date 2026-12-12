@@ -25,9 +25,9 @@ Stylesheet[0,41]
 
 ```
 @supports selector(:IS(.a)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

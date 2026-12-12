@@ -23,9 +23,8 @@ Stylesheet[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
-@kEyFrAmEs bar {
-}.baz {
-animation-name: foo;
+@kEyFrAmEs bar {}.baz {
+  animation-name: foo;
 }
 ```
 

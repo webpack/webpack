@@ -30,7 +30,6 @@ Stylesheet[0,41]
 
 ```
 [type="text"] {
-[name="message"] > & {
-}
+  [name="message"] > & {}
 }
 ```

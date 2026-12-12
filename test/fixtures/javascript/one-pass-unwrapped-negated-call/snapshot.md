@@ -39,11 +39,11 @@ Program[0,110] sourceType="module"
 
 ```
 !function() {
-try {
-console.log(missing);
-} catch (error) {
-console.log("caught", error.name);
-}
+  try {
+    console.log(missing);
+  } catch (error) {
+    console.log("caught", error.name);
+  }
 }();
 ```
 

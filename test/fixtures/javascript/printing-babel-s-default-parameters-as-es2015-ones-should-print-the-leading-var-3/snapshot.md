@@ -57,12 +57,16 @@ Program[0,123] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {m(a) {
-var b = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 5;
-return a + b;
-}};
+var o =
+  {
+    m(a) {
+      var b =
+        arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 5;
+      return a + b;
+    }
+  };
 function f(a, b) {
-return o.m(a, b);
+  return o.m(a, b);
 }
 ```
 

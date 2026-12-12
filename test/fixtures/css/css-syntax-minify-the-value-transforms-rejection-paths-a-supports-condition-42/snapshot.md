@@ -31,9 +31,9 @@ Stylesheet[0,47]
 
 ```
 @supports (color:rgba(0,0,0,0.5)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

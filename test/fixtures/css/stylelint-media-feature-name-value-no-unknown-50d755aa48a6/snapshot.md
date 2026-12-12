@@ -26,6 +26,5 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (aspect-ratio : 1 / 1) {
-}
+@media (aspect-ratio : 1 / 1) {}
 ```

@@ -28,7 +28,7 @@ Program[0,38] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {a, ...rest} = {a: 1, b: 2};
+const { a, ...rest } = { a: 1, b: 2 };
 ```
 
 ## prints {"mode":"minify"}: code

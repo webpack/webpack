@@ -28,12 +28,12 @@ Stylesheet[0,36]
 
 ```
 @atrule {
-.a {
-p: v;
-}
-.b {
-p: v;
-}
+  .a {
+    p: v;
+  }
+  .b {
+    p: v;
+  }
 }
 ```
 

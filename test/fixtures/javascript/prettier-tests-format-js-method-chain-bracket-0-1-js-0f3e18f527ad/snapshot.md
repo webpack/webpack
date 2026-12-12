@@ -32,7 +32,8 @@ Program[0,85] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const thingamabobMetaAlias = path.scope.getProgramParent().path.get("body")[0].node;
+const thingamabobMetaAlias =
+  path.scope.getProgramParent().path.get("body")[0].node;
 ```
 
 ## prints {"mode":"minify"}: code

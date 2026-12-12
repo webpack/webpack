@@ -26,11 +26,11 @@ Stylesheet[0,65]
 
 ```
 @layer base {
-.a {
-margin: 0;
-margin-inline-start: 2px;
-margin-left: 3px;
-}
+  .a {
+    margin: 0;
+    margin-inline-start: 2px;
+    margin-left: 3px;
+  }
 }
 ```
 

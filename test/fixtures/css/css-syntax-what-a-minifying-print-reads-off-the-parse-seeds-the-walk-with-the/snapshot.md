@@ -37,9 +37,9 @@ Stylesheet[0,82]
 
 ```
 @media (--m) {
-:--h {
-b: c;
-}
+  :--h {
+    b: c;
+  }
 }@custom-media --m (min-width:1px);@custom-selector :--h h1;
 ```
 

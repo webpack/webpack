@@ -25,10 +25,10 @@ Program[0,34] sourceType="module"
 
 ```
 function f() {
-{
-function y() {}
-h(y);
-}
+  {
+    function y() {}
+    h(y);
+  }
 }
 ```
 

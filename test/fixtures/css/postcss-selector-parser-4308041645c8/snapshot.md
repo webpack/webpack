@@ -24,7 +24,7 @@ Stylesheet[0,30]
 
 ```
 .icon.is-$(network) {
-color: red;
+  color: red;
 }
 ```
 

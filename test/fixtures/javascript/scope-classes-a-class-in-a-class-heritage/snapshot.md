@@ -23,9 +23,9 @@ Program[0,46] sourceType="module"
 
 ```
 class C extends class D {
-static {
-E;
-}
+  static {
+    E;
+  }
 } {}
 ```
 

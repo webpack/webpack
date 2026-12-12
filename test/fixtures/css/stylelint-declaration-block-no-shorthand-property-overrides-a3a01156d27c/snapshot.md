@@ -21,8 +21,8 @@ Stylesheet[0,40]
 
 ```
 a {
-PADDING-LEFT: 10PX;
-PADDING: 20PX;
+  PADDING-LEFT: 10PX;
+  PADDING: 20PX;
 }
 ```
 

@@ -39,7 +39,7 @@ Program[0,69] sourceType="module"
 
 ```
 let b = 2;
-export const x = 1 < !--b, y = [ 1 < !--b ];
+export const x = 1 < !--b, y = [1 < !--b];
 const s = "\x3c!--";
 ```
 

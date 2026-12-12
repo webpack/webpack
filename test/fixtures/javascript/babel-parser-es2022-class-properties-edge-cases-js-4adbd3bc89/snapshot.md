@@ -103,50 +103,50 @@ Program[0,381] sourceType="module"
 
 ```
 class A1 {
-static a;
-static;
+  static a;
+  static;
 }
 class A2 {
-a;
+  a;
 }
 class A3 {
-get;
+  get;
 }
 class A4 {
-set;
+  set;
 }
 class A5 {
-static;
+  static;
 }
 class A6 {
-async;
+  async;
 }
 class A7 {
-get;
-* a() {}
+  get;
+  * a() {}
 }
 class A8 {
-static * a() {}
+  static * a() {}
 }
 class A9 {
-async;
-a() {}
+  async;
+  a() {}
 }
 class A10 {
-static async;
-a;
+  static async;
+  a;
 }
 class A11 {
-static;
+  static;
 }
 class A12 {
-static=0;
+  static=0;
 }
 class A13 {
-get ["a"]() {}
+  get ["a"]() {}
 }
 class A14 {
-static get static() {}
+  static get static() {}
 }
 ```
 

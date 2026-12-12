@@ -23,10 +23,10 @@ Program[0,40] sourceType="module"
 
 ```
 function f() {
-switch (foo) {
-default:
-baz();
-}
+  switch (foo) {
+    default:
+    baz();
+  }
 }
 ```
 

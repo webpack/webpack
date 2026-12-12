@@ -30,9 +30,9 @@ Stylesheet[0,47]
 
 ```
 :-webkit-any(a,b) {
-color: red;
+  color: red;
 }:is(a,b) {
-color: red;
+  color: red;
 }
 ```
 

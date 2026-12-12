@@ -32,7 +32,7 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ "ab".toString(), "ab".valueOf(), `${a}`.toString() ];
+x = ["ab".toString(), "ab".valueOf(), `${a}`.toString()];
 ```
 
 ## prints {"mode":"minify"}: code

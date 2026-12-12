@@ -29,7 +29,7 @@ Program[0,31] sourceType="module"
 
 ```
 Array.prototype.join = f;
-a = [ 1 ] + "";
+a = [1] + "";
 ```
 
 ## prints {"mode":"minify"}: code

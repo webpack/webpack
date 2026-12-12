@@ -28,12 +28,14 @@ Program[0,46] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-function f() {
-return g();
-}
-h(f());
-})();
+(
+  function() {
+    function f() {
+      return g();
+    }
+    h(f());
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

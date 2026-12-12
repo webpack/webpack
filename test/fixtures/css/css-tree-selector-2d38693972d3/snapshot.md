@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 :matches(test) {
-color: red;
+  color: red;
 }
 ```
 

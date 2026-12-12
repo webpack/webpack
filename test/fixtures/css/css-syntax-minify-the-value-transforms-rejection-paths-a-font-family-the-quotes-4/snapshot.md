@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-font-family: foo("Arial");
+  font-family: foo("Arial");
 }
 ```
 

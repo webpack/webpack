@@ -26,7 +26,7 @@ Program[0,32] sourceType="module"
 
 ```
 function f(a) {
-b;
+  b;
 }
 c;
 stop;

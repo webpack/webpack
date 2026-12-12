@@ -20,8 +20,8 @@ Stylesheet[0,26]
 
 ```
 a {
-color: red;
-color: inherit;
+  color: red;
+  color: inherit;
 }
 ```
 

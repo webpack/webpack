@@ -23,7 +23,6 @@ Stylesheet[0,18]
 
 ```
 .foo() {
-&.bar {
-}
+  &.bar {}
 }
 ```

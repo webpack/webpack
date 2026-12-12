@@ -61,13 +61,13 @@ Stylesheet[0,98]
 
 ```
 e > f, b + e + a {
-color: red;
+  color: red;
 }c {
-color: red;
+  color: red;
 }a d {
-color: red;
+  color: red;
 }z, f + a, y {
-color: red;
+  color: red;
 }
 ```
 

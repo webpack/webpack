@@ -23,7 +23,7 @@ Program[0,27] sourceType="module"
 
 ```
 function f(a) {
-if (0) x();
+  if (0) x();
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,52]
 
 ```
 .blah {
-background-color: white;
+  background-color: white;
 }
 ```
 

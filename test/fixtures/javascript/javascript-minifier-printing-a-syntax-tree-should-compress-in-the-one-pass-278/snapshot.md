@@ -33,9 +33,9 @@ Program[0,48] sourceType="module"
 
 ```
 function f(x) {
-if (x) {
-if (!a) b(); else c();
-} else d();
+  if (x) {
+    if (!a) b(); else c();
+  } else d();
 }
 ```
 

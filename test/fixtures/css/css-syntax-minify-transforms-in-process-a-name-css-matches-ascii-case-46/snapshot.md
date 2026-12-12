@@ -18,7 +18,7 @@ Stylesheet[0,8]
 
 ```
 a {
-x: 1hz;
+  x: 1hz;
 }
 ```
 

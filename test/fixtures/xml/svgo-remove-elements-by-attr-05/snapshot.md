@@ -32,9 +32,15 @@ Document[0,389]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19">
+<svg
+  xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19"
+>
     <rect class="someClass" width="19" height="19"/>
-    <path class="anotherClass" d="M1093.5,31.792l-0.72.721-8.27-8.286-8.28,8.286-0.72-.721,8.28-8.286-8.28-8.286,0.72-.721,8.28,8.286,8.27-8.286,0.72,0.721-8.27,8.286Z" transform="translate(-1075 -14)"/>
+    <path
+  class="anotherClass"
+  d="M1093.5,31.792l-0.72.721-8.27-8.286-8.28,8.286-0.72-.721,8.28-8.286-8.28-8.286,0.72-.721,8.28,8.286,8.27-8.286,0.72,0.721-8.27,8.286Z"
+  transform="translate(-1075 -14)"
+/>
     <rect class="someClass extraClass"/>
 </svg>
 ```
@@ -43,4 +49,14 @@ Document[0,389]
 
 ```
 <svg height="19" viewBox="0 0 19 19" width="19" xmlns="http://www.w3.org/2000/svg"><path class="someClass" d="M0 0H19V19H0"/><path class="anotherClass" d="m1093.5 31.792-.72.721-8.27-8.286-8.28 8.286-.72-.721 8.28-8.286-8.28-8.286.72-.721 8.28 8.286 8.27-8.286.72.721-8.27 8.286z" transform="translate(-1075 -14)"/><rect class="someClass extraClass"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" viewBox="0 0 19 19">
+    <rect class="someClass" width="19" height="19"/>
+    <path class="anotherClass" d="M1093.5,31.792l-0.72.721-8.27-8.286-8.28,8.286-0.72-.721,8.28-8.286-8.28-8.286,0.72-.721,8.28,8.286,8.27-8.286,0.72,0.721-8.27,8.286Z" transform="translate(-1075 -14)"/>
+    <rect class="someClass extraClass"/>
+</svg>
 ```

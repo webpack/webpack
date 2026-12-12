@@ -25,8 +25,8 @@ Program[0,45] sourceType="module"
 
 ```
 switch (a) {
-case 3:
-while (x) if (y) z();
+  case 3:
+  while (x) if (y) z();
 }
 ```
 

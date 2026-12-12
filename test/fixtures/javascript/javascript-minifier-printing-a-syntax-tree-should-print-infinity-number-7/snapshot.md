@@ -44,7 +44,7 @@ Program[0,82] sourceType="module"
 
 ```
 function f(b, c, d) {
-return b == true;
+  return b == true;
 }
 console.log(f(1, 2, 3), f(0, "", null), f("1", [], {}));
 ```

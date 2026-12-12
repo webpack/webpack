@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-text-align: center;
+  text-align: center;
 }
 ```
 

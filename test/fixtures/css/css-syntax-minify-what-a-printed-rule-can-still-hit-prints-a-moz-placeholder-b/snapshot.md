@@ -74,17 +74,17 @@ Stylesheet[0,211]
 
 ```
 .a::-moz-placeholder,.b::-moz-placeholder {
-opacity: 1;
+  opacity: 1;
 }.c::-moz-placeholder,.d::-moz-placeholder {
-opacity: 0;
+  opacity: 0;
 }.a::placeholder {
-color: red;
+  color: red;
 }.b::placeholder {
-color: #00f;
+  color: #00f;
 }.c::placeholder {
-color: #0f0;
+  color: #0f0;
 }.d::placeholder {
-color: #ff0;
+  color: #ff0;
 }
 ```
 

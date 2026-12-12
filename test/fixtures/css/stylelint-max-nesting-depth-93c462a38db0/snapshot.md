@@ -32,11 +32,11 @@ Stylesheet[0,52]
 
 ```
 a {
-&:--custom-pseudo, &:visited {
-b {
-top: 0;
-}
-}
+  &:--custom-pseudo, &:visited {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 

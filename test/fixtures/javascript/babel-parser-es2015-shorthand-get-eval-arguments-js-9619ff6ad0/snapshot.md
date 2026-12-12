@@ -26,7 +26,7 @@ Program[0,36] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var x = {get: get, eval: eval, arguments: arguments};
+var x = { get: get, eval: eval, arguments: arguments };
 ```
 
 ## prints {"mode":"minify"}: code

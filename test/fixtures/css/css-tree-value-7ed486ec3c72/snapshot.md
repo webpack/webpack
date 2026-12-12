@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-p: -moz-element(#foo);
+  p: -moz-element(#foo);
 }
 ```
 

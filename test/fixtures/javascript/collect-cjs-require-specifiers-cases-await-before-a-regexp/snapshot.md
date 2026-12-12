@@ -28,7 +28,7 @@ Program[0,77] sourceType="module"
 
 ```
 async function f() {
-await /require\("\.\/nope"\)/.test(s);
+  await /require\("\.\/nope"\)/.test(s);
 }
 require("./a");
 ```

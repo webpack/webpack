@@ -23,7 +23,7 @@ Stylesheet[0,32]
 
 ```
 root {
---margin: 10px + 10pix;
+  --margin: 10px + 10pix;
 }
 ```
 

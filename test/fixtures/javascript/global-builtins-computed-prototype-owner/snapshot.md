@@ -35,9 +35,10 @@ Program[0,115] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-globalThis["String"]["prototype"].toLowerCase = function() {
-return "patched";
-};
+globalThis["String"]["prototype"].toLowerCase =
+  function() {
+    return "patched";
+  };
 console.log("A".toLowerCase());
 ```
 

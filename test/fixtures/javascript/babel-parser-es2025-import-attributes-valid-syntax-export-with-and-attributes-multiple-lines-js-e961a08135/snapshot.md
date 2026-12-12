@@ -21,7 +21,7 @@ Program[0,57] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export { default as x } from "foo"with{type: "json"};
+export { default as x } from "foo"with{ type: "json" };
 ```
 
 ## prints {"mode":"minify"}: code

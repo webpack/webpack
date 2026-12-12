@@ -34,12 +34,12 @@ Program[0,63] sourceType="module"
 
 ```
 function f(a) {
-return a + 1;
+  return a + 1;
 }
 g(f);
 stop();
 function h() {
-b;
+  b;
 }
 ```
 

@@ -26,7 +26,7 @@ Program[0,68] sourceType="module"
 ```
 class A {}
 function foo() {
-let b = new A;
+  let b = new A;
 }
 ```
 

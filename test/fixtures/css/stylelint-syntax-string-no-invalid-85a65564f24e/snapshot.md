@@ -18,7 +18,7 @@ Stylesheet[0,26]
 
 ```
 @property {
-syntax: "*";
+  syntax: "*";
 }
 ```
 

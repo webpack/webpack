@@ -23,7 +23,7 @@ Program[0,31] sourceType="module"
 
 ```
 function f() {
-using[x] = a;
+  using[x] = a;
 }
 ```
 

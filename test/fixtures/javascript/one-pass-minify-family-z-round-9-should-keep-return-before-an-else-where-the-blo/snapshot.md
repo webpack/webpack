@@ -27,8 +27,8 @@ Program[0,45] sourceType="module"
 
 ```
 function f() {
-if (x) return; else for (;;) g();
-w();
+  if (x) return; else for (;;) g();
+  w();
 }
 ```
 

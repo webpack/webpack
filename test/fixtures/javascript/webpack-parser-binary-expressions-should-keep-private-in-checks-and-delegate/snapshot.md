@@ -28,10 +28,10 @@ Program[0,39] sourceType="module"
 
 ```
 class C {
-#x;
-m(o) {
-return #x in o;
-}
+  #x;
+  m(o) {
+    return #x in o;
+  }
 }
 ```
 

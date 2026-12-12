@@ -24,8 +24,8 @@ Stylesheet[0,76]
 
 ```
 a {
-text-decoration: underline dotted;
--webkit-text-decoration: underline dotted;
+  text-decoration: underline dotted;
+  -webkit-text-decoration: underline dotted;
 }
 ```
 

@@ -26,9 +26,9 @@ warning[7,8]:unexpected-right-curly-bracket
 
 ```
 a {
-foo\ ;
+  foo\ ;
 }b {
-color: red;
+  color: red;
 }
 ```
 

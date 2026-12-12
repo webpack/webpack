@@ -20,8 +20,8 @@ Stylesheet[0,50]
 
 ```
 a {
-margin-block-start: inherit;
-margin-block-end: 1px;
+  margin-block-start: inherit;
+  margin-block-end: 1px;
 }
 ```
 

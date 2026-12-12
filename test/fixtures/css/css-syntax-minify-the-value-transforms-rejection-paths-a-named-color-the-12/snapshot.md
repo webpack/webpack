@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-grid-area: white;
+  grid-area: white;
 }
 ```
 

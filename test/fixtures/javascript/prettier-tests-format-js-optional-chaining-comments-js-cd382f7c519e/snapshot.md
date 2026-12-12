@@ -150,12 +150,24 @@ Program[0,779] sourceType="module"
 
 ```
 function foo() {
-return a.b().c()?.d();
+  return a.b().c()?.d();
 }
-fooBar.doSomething("Hello World").doAnotherThing("Foo", {foo: bar}).doOneMoreThing(config)?.run(() => console.log("Bar"));
-bigDeal.doSomething("Hello World")?.doAnotherThing("Foo", {foo: bar}).doOneMoreThing(config)?.run(() => console.log("Bar"));
-foo.bar.baz?.doSomething("Hello World").foo.bar.doAnotherThing("Foo", {foo: bar}).doOneMoreThing(config)?.bar.run(() => console.log("Bar"));
-(somethingGood ? thisIsIt : maybeNot).doSomething("Hello World")?.doAnotherThing("Foo", {foo: bar}).run(() => console.log("Bar"));
+fooBar.doSomething("Hello World").doAnotherThing("Foo", { foo: bar })
+  .doOneMoreThing(config)
+  ?.run(() => console.log("Bar"));
+bigDeal.doSomething("Hello World")?.doAnotherThing("Foo", { foo: bar })
+  .doOneMoreThing(config)
+  ?.run(() => console.log("Bar"));
+foo.bar.baz?.doSomething("Hello World").foo.bar.doAnotherThing(
+  "Foo",
+  { foo: bar }
+)
+  .doOneMoreThing(config)
+  ?.bar
+  .run(() => console.log("Bar"));
+(somethingGood ? thisIsIt : maybeNot).doSomething("Hello World")
+  ?.doAnotherThing("Foo", { foo: bar })
+  .run(() => console.log("Bar"));
 ```
 
 ## prints {"mode":"minify"}: code

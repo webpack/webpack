@@ -23,7 +23,7 @@ Stylesheet[0,39]
 
 ```
 a {
--webkit-animation: foo 1s linear;
+  -webkit-animation: foo 1s linear;
 }
 ```
 

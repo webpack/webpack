@@ -21,7 +21,7 @@ Program[0,40] sourceType="module"
 
 ```
 function* test() {
-yield new Foo;
+  yield new Foo;
 }
 ```
 

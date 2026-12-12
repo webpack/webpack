@@ -143,43 +143,43 @@ Program[0,510] sourceType="module"
 
 ```
 function a() {
-let t;
-return (t = o.f)();
+  let t;
+  return (t = o.f)();
 }
 function b() {
-let t;
-return (t = o?.f)``;
+  let t;
+  return (t = o?.f)``;
 }
 function c() {
-let t;
-return (t = eval)(x);
+  let t;
+  return (t = eval)(x);
 }
 function d() {
-let t;
-return g(t = o.f) + (t = o.h);
+  let t;
+  return g(t = o.f) + (t = o.h);
 }
 function e() {
-let t;
-return (t = f)();
+  let t;
+  return (t = f)();
 }
 function h() {
-let t;
-return (t = o.f).g;
+  let t;
+  return (t = o.f).g;
 }
 function i() {
-let t;
-return typeof (t = x);
+  let t;
+  return typeof (t = x);
 }
 function j() {
-let t;
-return delete (t = o.f);
+  let t;
+  return delete (t = o.f);
 }
 function k() {
-var t;
-f(t = o.f);
-return function() {
-return t;
-};
+  var t;
+  f(t = o.f);
+  return function() {
+    return t;
+  };
 }
 ```
 

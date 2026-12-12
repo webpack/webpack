@@ -21,7 +21,7 @@ Stylesheet[0,26]
 
 ```
 a {
-aspect-ratio: var(--x)/1;
+  aspect-ratio: var(--x)/1;
 }
 ```
 

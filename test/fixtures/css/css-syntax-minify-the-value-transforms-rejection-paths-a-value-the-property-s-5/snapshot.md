@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 a {
-font-size: initial;
+  font-size: initial;
 }
 ```
 

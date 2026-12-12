@@ -34,9 +34,12 @@ Program[0,137] sourceType="module"
 
 ```
 const socket = socketClient(address);
-socket.on("connect", function() {
-debug("Connected to " + address);
-});
+socket.on(
+  "connect",
+  function() {
+    debug("Connected to " + address);
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

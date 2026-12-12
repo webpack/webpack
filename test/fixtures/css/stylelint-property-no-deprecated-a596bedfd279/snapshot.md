@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 a {
-word-wrap: break-word;
+  word-wrap: break-word;
 }
 ```
 

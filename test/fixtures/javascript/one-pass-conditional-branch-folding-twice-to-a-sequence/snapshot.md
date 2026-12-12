@@ -96,8 +96,8 @@ Program[0,227] sourceType="module"
 var seen = [];
 var c = 0;
 function f(v) {
-seen.push(v);
-return v;
+  seen.push(v);
+  return v;
 }
 var a = f(1) ? 1 && ((0, -4) || 0) : 0;
 var b = f(0) ? 0 : 1 && ((0, -5) || 0);

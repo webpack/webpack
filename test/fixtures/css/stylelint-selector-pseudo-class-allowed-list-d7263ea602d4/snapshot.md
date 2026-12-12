@@ -22,6 +22,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:nth-child(5)::before {
-}
+a:nth-child(5)::before {}
 ```

@@ -27,8 +27,8 @@ Program[0,23] sourceType="module"
 
 ```
 a: {
-break a;
-var x = 1;
+  break a;
+  var x = 1;
 }
 x = 2;
 ```

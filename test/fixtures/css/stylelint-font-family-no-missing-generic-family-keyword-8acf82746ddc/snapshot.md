@@ -22,7 +22,7 @@ Stylesheet[0,45]
 
 ```
 a {
-font-family: "Latin Modern Math", math;
+  font-family: "Latin Modern Math", math;
 }
 ```
 

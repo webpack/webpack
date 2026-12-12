@@ -22,8 +22,8 @@ Stylesheet[0,29]
 
 ```
 a {
-flex: auto 10px;
-flex-grow: 2;
+  flex: auto 10px;
+  flex-grow: 2;
 }
 ```
 

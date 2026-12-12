@@ -43,13 +43,13 @@ Stylesheet[27,334]
 
 ```
 /*! Icons 1.0 | MIT */.mdi-a:before {
-content: "\F01C9";
+  content: "\F01C9";
 }.emoji:after {
-content: "\1F600 !";
+  content: "\1F600 !";
 }.bmp:before {
-content: "\e900";
+  content: "\e900";
 }.\1F600  {
-color: red;
+  color: red;
 }
 ```
 

@@ -23,7 +23,7 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import("./a", {with: {type: "json"}});
+import("./a", { with: { type: "json" } });
 ```
 
 ## prints {"mode":"minify"}: code

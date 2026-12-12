@@ -28,7 +28,7 @@ Program[0,81] sourceType="module"
 
 ```
 !function(xyz) {
-xyz("test");
+  xyz("test");
 }.call(fgh, abc);
 ```
 

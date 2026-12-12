@@ -132,19 +132,19 @@ Program[0,400] sourceType="module"
 ```
 var log = [];
 function note(name) {
-log.push(name);
+  log.push(name);
 }
 function both(a, b) {
-if (!a && !b) note("neither");
+  if (!a && !b) note("neither");
 }
 function either(a, b) {
-if (!a || !b) note("not both");
+  if (!a || !b) note("not both");
 }
 function sum(a, b) {
-if (!(a + b)) note("zero");
+  if (!(a + b)) note("zero");
 }
 function nullish(a, b) {
-if (!(a ?? b)) note("nullish");
+  if (!(a ?? b)) note("nullish");
 }
 both(0, 0);
 both(1, 0);

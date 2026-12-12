@@ -32,11 +32,10 @@ Stylesheet[0,47]
 
 ```
 @media x {
-a {
-b: url(c) 1px f(g);
-}
-}@import 'd';[h] {
-}
+  a {
+    b: url(c) 1px f(g);
+  }
+}@import 'd';[h] {}
 ```
 
 ## prints {"mode":"minify"}: code

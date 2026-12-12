@@ -21,9 +21,11 @@ Program[0,23] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-g(this);
-})();
+(
+  function() {
+    g(this);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,9 +23,9 @@ Stylesheet[0,36]
 
 ```
 @keyframes k {
-fro\,m,from {
-opacity: 0;
-}
+  fro\,m,from {
+    opacity: 0;
+  }
 }
 ```
 

@@ -22,7 +22,7 @@ Stylesheet[0,20]
 
 ```
 :has(,.b) {
-color: red;
+  color: red;
 }
 ```
 

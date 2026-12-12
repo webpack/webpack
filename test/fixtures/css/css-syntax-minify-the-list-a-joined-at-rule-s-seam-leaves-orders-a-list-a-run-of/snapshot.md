@@ -46,21 +46,21 @@ Stylesheet[0,108]
 
 ```
 @media print {
-.d {
-color: red;
-}
+  .d {
+    color: red;
+  }
 }@media print {
-.c {
-color: red;
-}
+  .c {
+    color: red;
+  }
 }@media print {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }@media print {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

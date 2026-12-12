@@ -30,12 +30,12 @@ Program[0,98] sourceType="module"
 
 ```
 export class F {
-reformatThis() {
-return 1;
-}
-dontTouchThis() {
-return 2;
-}
+  reformatThis() {
+    return 1;
+  }
+  dontTouchThis() {
+    return 2;
+  }
 }
 ```
 

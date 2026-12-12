@@ -62,23 +62,23 @@ warning[188,189]:missing-qualified-rule-block
 
 ```
 .x {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }.a {
-color-scheme: dark;
-content: "a;\"b";
-margin: 0;
+  color-scheme: dark;
+  content: "a;\"b";
+  margin: 0;
 }.b {
-color-scheme: dark;
-grid-area: a\;b;
-margin: 0;
+  color-scheme: dark;
+  grid-area: a\;b;
+  margin: 0;
 }.c {
-color-scheme: dark;
--x-unknown: 1;
-margin: 0;
+  color-scheme: dark;
+  -x-unknown: 1;
+  margin: 0;
 }.e {
-color-scheme: dark;
-1px;
-margin: 0;
+  color-scheme: dark;
+  1px;
+  margin: 0;
 }
 ```
 

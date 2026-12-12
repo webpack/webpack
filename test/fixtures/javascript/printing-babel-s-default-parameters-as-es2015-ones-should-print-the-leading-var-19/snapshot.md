@@ -33,8 +33,8 @@ Program[0,71] sourceType="module"
 
 ```
 function f() {
-var b = arguments.length > 0 ? arguments[0] : undefined;
-return [ b ];
+  var b = arguments.length > 0 ? arguments[0] : undefined;
+  return [b];
 }
 ```
 

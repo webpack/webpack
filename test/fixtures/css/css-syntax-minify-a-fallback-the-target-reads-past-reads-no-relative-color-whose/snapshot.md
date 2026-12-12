@@ -29,8 +29,8 @@ Stylesheet[0,40]
 
 ```
 a {
-color: red;
-color: oklch(from red l c h);
+  color: red;
+  color: oklch(from red l c h);
 }
 ```
 

@@ -21,6 +21,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-::slotted(a):hover {
-}
+::slotted(a):hover {}
 ```

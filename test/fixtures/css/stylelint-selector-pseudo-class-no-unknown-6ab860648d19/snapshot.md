@@ -30,6 +30,5 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-:heading, :heading(1, 4), :heading(odd) {
-}
+:heading, :heading(1, 4), :heading(odd) {}
 ```

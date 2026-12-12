@@ -24,8 +24,8 @@ Program[0,41] sourceType="module"
 
 ```
 async function f() {
-await using;
-x = 1;
+  await using;
+  x = 1;
 }
 ```
 

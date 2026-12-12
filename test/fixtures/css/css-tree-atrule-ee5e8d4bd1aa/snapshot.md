@@ -19,8 +19,7 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-@scope to (limit) {
-}
+@scope to (limit) {}
 ```
 
 ## prints {"mode":"minify"}: code

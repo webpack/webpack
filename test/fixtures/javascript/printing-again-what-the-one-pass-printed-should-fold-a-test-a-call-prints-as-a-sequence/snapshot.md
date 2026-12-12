@@ -30,8 +30,8 @@ Program[0,50] sourceType="module"
 
 ```
 function m() {
-g();
-return 1;
+  g();
+  return 1;
 }
 f(m() ? a : b);
 ```

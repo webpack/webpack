@@ -25,7 +25,7 @@ Stylesheet[0,51]
 
 ```
 a {
-top: calc(100% - --my-custom-function(1rem));
+  top: calc(100% - --my-custom-function(1rem));
 }
 ```
 

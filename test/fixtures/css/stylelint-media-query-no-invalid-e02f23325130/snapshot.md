@@ -31,6 +31,5 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (width < 600px) and (height < 600px) {
-}
+@media (width < 600px) and (height < 600px) {}
 ```

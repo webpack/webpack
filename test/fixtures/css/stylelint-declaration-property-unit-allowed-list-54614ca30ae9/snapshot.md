@@ -23,7 +23,7 @@ Stylesheet[0,51]
 
 ```
 a {
--webkit-animation: animation-name 300ms ease;
+  -webkit-animation: animation-name 300ms ease;
 }
 ```
 

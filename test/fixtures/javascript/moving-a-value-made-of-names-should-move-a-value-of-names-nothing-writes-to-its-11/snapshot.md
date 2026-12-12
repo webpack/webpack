@@ -59,17 +59,17 @@ Program[0,154] sourceType="module"
 
 ```
 function f() {
-var a = read();
-var b = !a;
-middle();
-return b;
+  var a = read();
+  var b = !a;
+  middle();
+  return b;
 }
 function read() {
-console.log("read");
-return 1;
+  console.log("read");
+  return 1;
 }
 function middle() {
-console.log("middle");
+  console.log("middle");
 }
 console.log(f());
 ```

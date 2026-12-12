@@ -21,9 +21,9 @@ Stylesheet[0,23]
 
 ```
 @keyframes k {
-100% {
-a: b;
-}
+  100% {
+    a: b;
+  }
 }
 ```
 

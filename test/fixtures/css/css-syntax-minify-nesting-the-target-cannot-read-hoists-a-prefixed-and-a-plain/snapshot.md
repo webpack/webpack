@@ -28,12 +28,12 @@ Stylesheet[0,38]
 
 ```
 a {
-&:defined {
-top: 0;
-}
-&:fullscreen {
-top: 0;
-}
+  &:defined {
+    top: 0;
+  }
+  &:fullscreen {
+    top: 0;
+  }
 }
 ```
 

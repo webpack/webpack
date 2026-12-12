@@ -19,7 +19,7 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({constructor() {}});
+({ constructor() {} });
 ```
 
 ## prints {"mode":"minify"}: code

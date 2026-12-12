@@ -49,10 +49,10 @@ Program[0,106] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function f({zKey, zOther = 1}, zLast) {
-return {zKey: zKey, zOther: zOther, zLast: zLast};
+function f({ zKey, zOther = 1 }, zLast) {
+  return { zKey: zKey, zOther: zOther, zLast: zLast };
 }
-sink(f({zKey: 1}, 2).zLast);
+sink(f({ zKey: 1 }, 2).zLast);
 ```
 
 ## prints {"mode":"minify"}: code

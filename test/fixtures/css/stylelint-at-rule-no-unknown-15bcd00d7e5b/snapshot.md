@@ -29,10 +29,10 @@ Stylesheet[0,53]
 
 ```
 .foo {
-color: red;
-@nest .parent & {
-color: blue;
-}
+  color: red;
+  @nest .parent & {
+    color: blue;
+  }
 }
 ```
 

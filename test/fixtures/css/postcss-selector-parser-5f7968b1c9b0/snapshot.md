@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 postcss|button {
-color: red;
+  color: red;
 }
 ```
 

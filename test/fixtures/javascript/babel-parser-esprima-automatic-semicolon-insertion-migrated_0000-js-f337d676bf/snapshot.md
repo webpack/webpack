@@ -20,8 +20,8 @@ Program[0,10] sourceType="module"
 
 ```
 {
-x;
-++y;
+  x;
+  ++y;
 }
 ```
 

@@ -52,7 +52,7 @@ Stylesheet[0,95]
 
 ```
 a {
-background: linear-gradient(0rad, rgba(7, 29, 73, 0.12) 0%, rgba(7, 29, 73, 0) 80%) #fff;
+  background: linear-gradient(0rad, rgba(7, 29, 73, 0.12) 0%, rgba(7, 29, 73, 0) 80%) #fff;
 }
 ```
 

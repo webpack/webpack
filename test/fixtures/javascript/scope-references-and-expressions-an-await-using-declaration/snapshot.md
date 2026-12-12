@@ -22,9 +22,9 @@ Program[0,45] sourceType="module"
 
 ```
 async function f() {
-{
-await using c = d;
-}
+  {
+    await using c = d;
+  }
 }
 ```
 

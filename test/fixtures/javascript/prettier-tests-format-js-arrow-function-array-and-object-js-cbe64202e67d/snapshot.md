@@ -50,9 +50,9 @@ Program[0,162] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const fn12 = a => b => c => d => e => ({foo: bar, bar: baz, baz: foo});
-map(() => [ foo ]);
-map(() => ({foo: foo}));
+const fn12 = a => b => c => d => e => ({ foo: bar, bar: baz, baz: foo });
+map(() => [foo]);
+map(() => ({ foo: foo }));
 ```
 
 ## prints {"mode":"minify"}: code

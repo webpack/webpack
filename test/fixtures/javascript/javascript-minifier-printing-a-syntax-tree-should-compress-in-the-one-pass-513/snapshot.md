@@ -26,11 +26,11 @@ Program[0,50] sourceType="module"
 
 ```
 for (;;) {
-if (x) break;
-y();
+  if (x) break;
+  y();
 }
 class S {
-static {}
+  static {}
 }
 ```
 

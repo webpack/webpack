@@ -22,6 +22,5 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-body:not(div):has(span) {
-}
+body:not(div):has(span) {}
 ```

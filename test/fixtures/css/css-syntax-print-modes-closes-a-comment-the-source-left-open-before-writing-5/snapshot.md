@@ -22,7 +22,7 @@ error[11,11]:eof-in-qualified-rule
 
 ```
 a {
-!x/* c */;
+  !x/* c */;
 }
 ```
 

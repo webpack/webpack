@@ -32,9 +32,9 @@ Stylesheet[0,54]
 
 ```
 #foo .bar.baz {
-color: red;
+  color: red;
 }.baz.bar {
-color: red;
+  color: red;
 }
 ```
 

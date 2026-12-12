@@ -20,8 +20,8 @@ Stylesheet[0,31]
 
 ```
 a {
-margin: 1px;
-margin-top: "a  b";
+  margin: 1px;
+  margin-top: "a  b";
 }
 ```
 

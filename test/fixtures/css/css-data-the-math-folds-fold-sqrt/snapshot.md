@@ -22,7 +22,7 @@ Stylesheet[0,26]
 
 ```
 a {
-width: calc(sqrt(4)*1px);
+  width: calc(sqrt(4)*1px);
 }
 ```
 

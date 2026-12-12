@@ -27,8 +27,8 @@ Program[0,176] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const objectWithComment = {foo: bar};
-const objectWithComment2 = {foo: bar};
+const objectWithComment = { foo: bar };
+const objectWithComment2 = { foo: bar };
 ```
 
 ## prints {"mode":"minify"}: code

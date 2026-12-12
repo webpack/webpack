@@ -46,15 +46,16 @@ Program[0,85] sourceType="module"
 
 ```
 function f() {
-var t = function() {
-return 1;
-};
-++t().a;
+  var t =
+    function() {
+      return 1;
+    };
+  ++t().a;
 }
 try {
-f();
+  f();
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 

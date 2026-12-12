@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 a {
-stroke-dashoffset: -1.5;
+  stroke-dashoffset: -1.5;
 }
 ```
 

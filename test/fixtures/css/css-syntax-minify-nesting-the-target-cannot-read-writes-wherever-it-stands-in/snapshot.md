@@ -24,10 +24,10 @@ Stylesheet[0,32]
 
 ```
 a {
-color: red;
-&:hover {
-color: blue;
-}
+  color: red;
+  &:hover {
+    color: blue;
+  }
 }
 ```
 

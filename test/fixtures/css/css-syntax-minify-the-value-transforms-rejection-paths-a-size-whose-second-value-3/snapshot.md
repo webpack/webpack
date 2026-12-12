@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 a {
-mask-size: 3px auto;
+  mask-size: 3px auto;
 }
 ```
 

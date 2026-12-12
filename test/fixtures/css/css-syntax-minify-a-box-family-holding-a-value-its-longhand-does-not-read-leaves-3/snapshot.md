@@ -24,7 +24,7 @@ Stylesheet[0,24]
 
 ```
 a {
-inset: 1px 2px 3px foo;
+  inset: 1px 2px 3px foo;
 }
 ```
 

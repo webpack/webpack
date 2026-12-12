@@ -22,8 +22,8 @@ Stylesheet[0,48]
 
 ```
 .a {
-padding: 1px;
-padding: env(safe-area-inset-top);
+  padding: 1px;
+  padding: env(safe-area-inset-top);
 }
 ```
 

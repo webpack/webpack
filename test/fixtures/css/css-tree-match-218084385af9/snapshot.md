@@ -19,7 +19,7 @@ Stylesheet[0,12]
 
 ```
 a {
-p: func(b);
+  p: func(b);
 }
 ```
 

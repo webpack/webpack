@@ -19,7 +19,7 @@ Stylesheet[0,52]
 
 ```
 a {
-text-decoration-line: blink;
+  text-decoration-line: blink;
 }
 ```
 

@@ -25,12 +25,12 @@ Stylesheet[0,26]
 
 ```
 @media x {
-a {
-top: 0;
-}
-b {
-top: 0;
-}
+  a {
+    top: 0;
+  }
+  b {
+    top: 0;
+  }
 }
 ```
 

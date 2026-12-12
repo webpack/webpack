@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 #u-m\00002b  {
-color: red;
+  color: red;
 }
 ```
 

@@ -21,7 +21,7 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-try {} catch ({message}) {}
+try {} catch ({ message }) {}
 ```
 
 ## prints {"mode":"minify"}: code

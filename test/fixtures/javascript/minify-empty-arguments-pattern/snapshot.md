@@ -21,7 +21,7 @@ Program[0,35] sourceType="module"
 
 ```
 function f() {
-var [] = arguments;
+  var [] = arguments;
 }
 ```
 

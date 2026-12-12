@@ -23,7 +23,7 @@ Stylesheet[0,32]
 
 ```
 a {
-c\6flor: rgb(1 2 3) !important;
+  c\6flor: rgb(1 2 3) !important;
 }
 ```
 

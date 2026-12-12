@@ -28,11 +28,11 @@ Stylesheet[0,54]
 
 ```
 .a {
-color: red;
-background: url(a{b.png);
-top: 1px;
+  color: red;
+  background: url(a{b.png);
+  top: 1px;
 }.a {
-top: 0;
+  top: 0;
 }
 ```
 

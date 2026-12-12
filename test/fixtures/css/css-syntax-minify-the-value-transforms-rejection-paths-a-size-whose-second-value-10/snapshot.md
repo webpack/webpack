@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-background-size: cover;
+  background-size: cover;
 }
 ```
 

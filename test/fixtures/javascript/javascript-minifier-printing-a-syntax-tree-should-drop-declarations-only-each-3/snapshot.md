@@ -35,14 +35,19 @@ Program[0,74] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var a = function() {
-return b();
-}, b = function() {
-return a();
-};
-g();
-})();
+(
+  function() {
+    var a =
+      function() {
+        return b();
+      },
+    b =
+      function() {
+        return a();
+      };
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

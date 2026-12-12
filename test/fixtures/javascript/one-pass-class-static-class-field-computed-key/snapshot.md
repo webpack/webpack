@@ -32,9 +32,11 @@ Program[0,78] sourceType="module"
 
 ```
 var count = 0;
-(class {
-static [count++]=class {};
-});
+(
+  class {
+    static [count++]=class {};
+  }
+);
 console.log(count);
 ```
 

@@ -29,7 +29,7 @@ Stylesheet[0,30]
 
 ```
 [foo | bar = baz] {
-color: red;
+  color: red;
 }
 ```
 

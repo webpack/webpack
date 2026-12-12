@@ -20,8 +20,8 @@ Program[0,32] sourceType="module"
 
 ```
 while (true) {
-continue;
-there;
+  continue;
+  there;
 }
 ```
 

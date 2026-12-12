@@ -23,9 +23,12 @@ Program[0,38] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {get width() {
-return m_width;
-}};
+x =
+  {
+    get width() {
+      return m_width;
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code

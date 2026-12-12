@@ -20,7 +20,7 @@ Stylesheet[0,18]
 
 ```
 a {
-inset: inherit 0;
+  inset: inherit 0;
 }
 ```
 

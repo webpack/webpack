@@ -22,8 +22,8 @@ Stylesheet[0,65]
 
 ```
 a {
-transform: scale(1) !important;
--moz-transform: scale(1) !important;
+  transform: scale(1) !important;
+  -moz-transform: scale(1) !important;
 }
 ```
 

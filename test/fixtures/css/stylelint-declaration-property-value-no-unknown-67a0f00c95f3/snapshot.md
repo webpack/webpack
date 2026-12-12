@@ -27,7 +27,7 @@ Stylesheet[0,50]
 
 ```
 a {
-height: calc-size(max-content, size + 2rem);
+  height: calc-size(max-content, size + 2rem);
 }
 ```
 

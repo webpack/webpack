@@ -23,8 +23,8 @@ Stylesheet[0,36]
 
 ```
 a {
-content: "a";
-content: var(--c,"\)");
+  content: "a";
+  content: var(--c,"\)");
 }
 ```
 

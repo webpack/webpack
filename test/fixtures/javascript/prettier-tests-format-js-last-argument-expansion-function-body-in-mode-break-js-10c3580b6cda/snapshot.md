@@ -56,11 +56,13 @@ Program[0,262] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fs.readdirSync(suiteLoc).forEach(function(testName) {
-(skip ? it.skip : it)(testName, buildTest(binName, testName, opts), 2e6);
-});
+fs.readdirSync(suiteLoc).forEach(
+  function(testName) {
+    (skip ? it.skip : it)(testName, buildTest(binName, testName, opts), 2e6);
+  }
+);
 {
-(skip ? it.skip : it)(testName, buildTest(binName, testName, opts), 2e6);
+  (skip ? it.skip : it)(testName, buildTest(binName, testName, opts), 2e6);
 }
 ```
 

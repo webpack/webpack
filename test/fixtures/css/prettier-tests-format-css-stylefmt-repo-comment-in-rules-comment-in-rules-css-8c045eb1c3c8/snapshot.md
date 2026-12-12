@@ -31,12 +31,12 @@ Stylesheet[0,139]
 
 ```
 .class {
-display: inline-block;
-float: left;
+  display: inline-block;
+  float: left;
 }#id {
-font-size: 12px;
-color: pink;
-background: #fff;
+  font-size: 12px;
+  color: pink;
+  background: #fff;
 }
 ```
 

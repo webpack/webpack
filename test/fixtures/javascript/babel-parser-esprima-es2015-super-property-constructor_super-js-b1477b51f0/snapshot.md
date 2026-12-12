@@ -25,9 +25,9 @@ Program[0,65] sourceType="module"
 
 ```
 class A extends B {
-constructor() {
-super();
-}
+  constructor() {
+    super();
+  }
 }
 ```
 

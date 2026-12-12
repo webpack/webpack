@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-background: url(a.png);
+  background: url(a.png);
 }
 ```
 

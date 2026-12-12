@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 a {
-foo: boom!;
+  foo: boom!;
 }
 ```
 

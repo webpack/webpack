@@ -67,10 +67,10 @@ Program[0,122] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var {a, b: {c = 1}, ...d} = e;
-({a, b: c} = d);
+var { a, b: { c = 1 }, ...d } = e;
+({ a, b: c } = d);
 [a, [b], ...c] = d;
-function f({q: r, [s]: t = 1}, [u = 2], ...v) {}
+function f({ q: r, [s]: t = 1 }, [u = 2], ...v) {}
 ```
 
 ## prints {"mode":"minify"}: code

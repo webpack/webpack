@@ -28,9 +28,9 @@ Stylesheet[0,50]
 
 ```
 .p {
-@media (width>=600px) {
-column-rule: medium none;
-}
+  @media (width>=600px) {
+    column-rule: medium none;
+  }
 }
 ```
 

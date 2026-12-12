@@ -23,9 +23,9 @@ Program[0,29] sourceType="module"
 
 ```
 class C {
-f;
-[g];
-static s;
+  f;
+  [g];
+  static s;
 }
 ```
 

@@ -117,10 +117,10 @@ Program[0,328] sourceType="module"
 ```
 var n = 0;
 function inc() {
-n++;
+  n++;
 }
 function test() {
-return n > 1;
+  return n > 1;
 }
 (inc(), !test()) ? console.log("a", n) : console.log("b", n);
 (inc(), !test()) ? console.log("a", n) : console.log("b", n);

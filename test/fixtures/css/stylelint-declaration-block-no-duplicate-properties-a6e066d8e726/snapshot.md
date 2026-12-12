@@ -26,11 +26,11 @@ Stylesheet[0,62]
 
 ```
 @media {
-color: orange;
-.foo {
-color: black;
-color: white;
-}
+  color: orange;
+  .foo {
+    color: black;
+    color: white;
+  }
 }
 ```
 

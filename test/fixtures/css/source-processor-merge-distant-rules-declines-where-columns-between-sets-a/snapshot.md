@@ -31,11 +31,11 @@ Stylesheet[0,54]
 
 ```
 .a {
-column-count: 2;
+  column-count: 2;
 }.b {
-columns: 3 auto;
+  columns: 3 auto;
 }.c {
-column-count: 2;
+  column-count: 2;
 }
 ```
 

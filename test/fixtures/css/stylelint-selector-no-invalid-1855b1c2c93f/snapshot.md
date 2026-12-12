@@ -21,6 +21,5 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-::slotted(> a) {
-}
+::slotted(> a) {}
 ```

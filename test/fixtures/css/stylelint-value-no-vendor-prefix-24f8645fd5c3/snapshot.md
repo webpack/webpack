@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 .foo {
-speak: -xv-digits;
+  speak: -xv-digits;
 }
 ```
 

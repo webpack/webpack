@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a {
-animation-delay: calc(-1s/4);
+  animation-delay: calc(-1s/4);
 }
 ```
 

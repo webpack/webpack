@@ -34,10 +34,8 @@ warning[0,3]:expected-doctype-but-got-start-tag
 ```
 <p>
   <img
-    src="/images/pansies.jpg"
-    alt="about fedco bottom image"
-    style="float: left;"
-  /><strong>We are a cooperative</strong>, one of the few seed companies so organized
+  src="/images/pansies.jpg" alt="about fedco bottom image" style="float: left;"
+/><strong>We are a cooperative</strong>, one of the few seed companies so organized
   in the United States. Because we do not have an individual owner or beneficiary,
   profit is not our primary goal. Consumers own 60% of the cooperative and worker
   members 40%. Consumer and worker members share proportionately in the cooperative’s

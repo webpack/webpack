@@ -25,6 +25,5 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media print and (min-resolution: 0DPI) {
-}
+@media print and (min-resolution: 0DPI) {}
 ```

@@ -18,6 +18,5 @@ Stylesheet[0,8]
 ## prints {"mode":"beautify"}: code
 
 ```
-ul li {
-}
+ul li {}
 ```

@@ -33,7 +33,7 @@ Program[0,39] sourceType="module"
 
 ```
 function f(n, b = (n ? !0 : !0)) {
-return n ? !1 : !1;
+  return n ? !1 : !1;
 }
 ```
 

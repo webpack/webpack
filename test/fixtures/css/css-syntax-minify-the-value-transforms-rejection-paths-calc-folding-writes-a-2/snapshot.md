@@ -22,7 +22,7 @@ Stylesheet[0,31]
 
 ```
 a {
-filter: brightness(calc(1/2));
+  filter: brightness(calc(1/2));
 }
 ```
 

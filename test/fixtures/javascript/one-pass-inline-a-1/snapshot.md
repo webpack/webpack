@@ -49,12 +49,15 @@ Program[0,137] sourceType="module"
 
 ```
 function test() {
-for (var i = 0; i < 2; i++) {}
-console.log("test", i);
+  for (var i = 0; i < 2; i++) {}
+  console.log("test", i);
 }
-var run = [ function() {
-return test();
-} ];
+var run =
+  [
+    function() {
+      return test();
+    }
+  ];
 run[0]();
 ```
 

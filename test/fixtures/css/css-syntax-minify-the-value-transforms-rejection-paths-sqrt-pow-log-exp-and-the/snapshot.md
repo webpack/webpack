@@ -19,7 +19,7 @@ Stylesheet[0,12]
 
 ```
 a {
-x: asin(1);
+  x: asin(1);
 }
 ```
 

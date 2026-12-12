@@ -34,7 +34,7 @@ Program[0,82] sourceType="module"
 
 ```
 function f(x) {
-return (x | 0) + 9007199254740991 - 9007199254740991;
+  return (x | 0) + 9007199254740991 - 9007199254740991;
 }
 console.log(f(2));
 ```

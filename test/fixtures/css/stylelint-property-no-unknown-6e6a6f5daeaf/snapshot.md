@@ -27,7 +27,7 @@ Stylesheet[0,47]
 
 ```
 .foo {
---custom-property-set: { colr: blue; };
+  --custom-property-set: { colr: blue; };
 }
 ```
 

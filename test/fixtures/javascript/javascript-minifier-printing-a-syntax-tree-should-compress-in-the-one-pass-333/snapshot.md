@@ -29,11 +29,13 @@ Program[0,61] sourceType="module"
 
 ```
 function f() {
-(function(o) {
-return function() {
-return o;
-};
-})([ 1 ]);
+  (
+    function(o) {
+      return function() {
+        return o;
+      };
+    }
+  )([1]);
 }
 ```
 

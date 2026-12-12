@@ -116,11 +116,11 @@ Program[0,446] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var before = [ /x/gi.flags, "" + /x/gim, /x/g.global ].join(" ");
+var before = [/x/gi.flags, "" + /x/gim, /x/g.global].join(" ");
 delete RegExp.prototype.global;
 delete RegExp.prototype["unicode"];
 function dropIgnoreCase() {
-delete RegExp.prototype.ignoreCase;
+  delete RegExp.prototype.ignoreCase;
 }
 dropIgnoreCase();
 console.log(before);

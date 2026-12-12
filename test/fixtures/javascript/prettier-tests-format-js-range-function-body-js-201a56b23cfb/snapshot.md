@@ -24,9 +24,12 @@ Program[0,38] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let fn = a(x => {
-quux();
-});
+let fn =
+  a(
+    x => {
+      quux();
+    }
+  );
 ```
 
 ## prints {"mode":"minify"}: code

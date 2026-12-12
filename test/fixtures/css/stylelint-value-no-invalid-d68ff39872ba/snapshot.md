@@ -23,7 +23,7 @@ Stylesheet[0,23]
 
 ```
 a {
-top: --foo(1; 2);
+  top: --foo(1; 2);
 }
 ```
 

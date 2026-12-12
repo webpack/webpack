@@ -46,7 +46,12 @@ Program[0,87] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fn(x + ("p" + y + "s"), "p" + x + "s" + y, "a".concat(`${x}b`), `${x}b`.concat("c"));
+fn(
+  x + ("p" + y + "s"),
+  "p" + x + "s" + y,
+  "a".concat(`${x}b`),
+  `${x}b`.concat("c")
+);
 ```
 
 ## prints {"mode":"minify"}: code

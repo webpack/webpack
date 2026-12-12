@@ -25,8 +25,8 @@ Program[0,81] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let object = {key: "value"};
-let array = [ "value" ];
+let object = { key: "value" };
+let array = ["value"];
 ```
 
 ## prints {"mode":"minify"}: code

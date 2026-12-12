@@ -27,7 +27,7 @@ Stylesheet[0,45]
 
 ```
 a {
-text-decoration: foo blink bar qux baz;
+  text-decoration: foo blink bar qux baz;
 }
 ```
 

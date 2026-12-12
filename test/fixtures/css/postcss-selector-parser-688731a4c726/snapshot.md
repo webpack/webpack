@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 [foo| b\or] {
-color: red;
+  color: red;
 }
 ```
 

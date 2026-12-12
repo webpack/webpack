@@ -23,7 +23,7 @@ Stylesheet[0,34]
 
 ```
 a {
-color: three(zero(0) 3.333);
+  color: three(zero(0) 3.333);
 }
 ```
 

@@ -25,7 +25,7 @@ Stylesheet[0,25]
 
 ```
 .a .b [data-c] {
-color: red;
+  color: red;
 }
 ```
 

@@ -29,8 +29,8 @@ Program[0,95] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export { a } from "./a"with{type: "json"};
-export { b } from "./b"with{type: "json"};
+export { a } from "./a"with{ type: "json" };
+export { b } from "./b"with{ type: "json" };
 ```
 
 ## prints {"mode":"minify"}: code

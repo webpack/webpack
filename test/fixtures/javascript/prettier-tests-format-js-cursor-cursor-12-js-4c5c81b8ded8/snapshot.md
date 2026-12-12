@@ -23,7 +23,19 @@ Program[0,481] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ [ [ [ 1, 2, 3, "looooooooooooooooooooooooooooooooooooooooooooooooooong", "looooooooooooooooooooooooooooooooooooooooooooooooooong" ] ] ] ];
+[
+  [
+    [
+      [
+        1,
+        2,
+        3,
+        "looooooooooooooooooooooooooooooooooooooooooooooooooong",
+        "looooooooooooooooooooooooooooooooooooooooooooooooooong"
+      ]
+    ]
+  ]
+];
 ```
 
 ## prints {"mode":"minify"}: code

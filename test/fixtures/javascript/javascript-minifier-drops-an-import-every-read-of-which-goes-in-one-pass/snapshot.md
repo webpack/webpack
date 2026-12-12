@@ -48,12 +48,16 @@ Program[0,113] sourceType="module"
 
 ```
 import { mult } from "a";
-f(() => {
-(x() || x()) && false && mult();
-});
-f(() => {
-if (x() && false) mult();
-});
+f(
+  () => {
+    (x() || x()) && false && mult();
+  }
+);
+f(
+  () => {
+    if (x() && false) mult();
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

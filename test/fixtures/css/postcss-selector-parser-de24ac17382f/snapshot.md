@@ -22,7 +22,7 @@ Stylesheet[0,23]
 
 ```
 a:global(.b) {
-color: red;
+  color: red;
 }
 ```
 

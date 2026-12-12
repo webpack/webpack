@@ -31,6 +31,5 @@ Stylesheet[0,38]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (calc(1 + 2)/calc(1 + 2)<foo) {
-}
+@media (calc(1 + 2)/calc(1 + 2)<foo) {}
 ```

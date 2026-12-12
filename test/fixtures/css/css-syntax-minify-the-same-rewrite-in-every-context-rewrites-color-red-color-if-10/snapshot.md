@@ -35,10 +35,10 @@ Stylesheet[0,59]
 
 ```
 .p {
-&:hover {
-color: red;
-color: if(style(--x:1):red;else:blue);
-}
+  &:hover {
+    color: red;
+    color: if(style(--x:1):red;else:blue);
+  }
 }
 ```
 

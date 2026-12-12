@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 #\3A hover {
-color: red;
+  color: red;
 }
 ```
 

@@ -23,7 +23,7 @@ Stylesheet[0,11]
 
 ```
 a {
-p: a, , a;
+  p: a, , a;
 }
 ```
 

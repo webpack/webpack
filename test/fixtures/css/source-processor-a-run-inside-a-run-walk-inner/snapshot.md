@@ -21,8 +21,8 @@ Stylesheet[0,36]
 
 ```
 ul {
-list-style: none;
-gap: 1px;
+  list-style: none;
+  gap: 1px;
 }
 ```
 

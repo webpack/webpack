@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 a {
-p: #a1e-2Aa;
+  p: #a1e-2Aa;
 }
 ```
 

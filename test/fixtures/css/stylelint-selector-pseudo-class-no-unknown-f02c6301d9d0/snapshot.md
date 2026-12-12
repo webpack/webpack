@@ -28,9 +28,8 @@ Stylesheet[0,54]
 
 ```
 ::-webkit-scrollbar {
-@media all {
-&:horizontal {
-}
-}
+  @media all {
+    &:horizontal {}
+  }
 }
 ```

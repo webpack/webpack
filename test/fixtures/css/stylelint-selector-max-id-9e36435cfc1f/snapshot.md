@@ -22,6 +22,5 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-#foo [lang^=en] {
-}
+#foo [lang^=en] {}
 ```

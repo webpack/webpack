@@ -27,8 +27,8 @@ Program[0,44] sourceType="module"
 
 ```
 export function f() {
-const r = new C;
-h(r);
+  const r = new C;
+  h(r);
 }
 ```
 

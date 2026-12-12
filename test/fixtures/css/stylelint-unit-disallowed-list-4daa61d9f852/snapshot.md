@@ -19,7 +19,7 @@ Stylesheet[0,40]
 
 ```
 a {
--moz-border-radius-topright: 40px;
+  -moz-border-radius-topright: 40px;
 }
 ```
 

@@ -20,7 +20,7 @@ Program[0,40] sourceType="module"
 
 ```
 function f() {
-return () => arguments;
+  return () => arguments;
 }
 ```
 

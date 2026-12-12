@@ -29,15 +29,15 @@ Stylesheet[0,49]
 
 ```
 @media all {
-a {
-display: block;
-}
-b {
-x: 1;
-}
-a {
-display: grid;
-}
+  a {
+    display: block;
+  }
+  b {
+    x: 1;
+  }
+  a {
+    display: grid;
+  }
 }
 ```
 

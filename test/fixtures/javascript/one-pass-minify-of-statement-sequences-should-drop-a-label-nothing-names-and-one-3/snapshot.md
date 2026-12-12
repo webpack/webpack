@@ -41,8 +41,8 @@ Program[0,59] sourceType="module"
 
 ```
 A: B: for (var i = 0; i < 3; i++) {
-if (i == 1) continue A;
-console.log(i);
+  if (i == 1) continue A;
+  console.log(i);
 }
 ```
 

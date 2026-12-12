@@ -52,12 +52,12 @@ Program[0,82] sourceType="module"
 
 ```
 function f() {
-if (t?.has(x)) return;
-y();
+  if (t?.has(x)) return;
+  y();
 }
 for (;;) {
-if (t?.has(x)) continue;
-y();
+  if (t?.has(x)) continue;
+  y();
 }
 x = t?.a ? !1 : y;
 ```

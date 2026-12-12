@@ -31,7 +31,7 @@ Stylesheet[0,34]
 
 ```
 .a:hover,.b:any-link,.b:hover {
-x: 1;
+  x: 1;
 }
 ```
 

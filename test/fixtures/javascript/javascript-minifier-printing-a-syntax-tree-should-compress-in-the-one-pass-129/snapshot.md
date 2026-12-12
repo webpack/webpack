@@ -44,8 +44,8 @@ Program[0,95] sourceType="module"
 
 ```
 function f(s, e) {
-(() => ({a: 1}))();
-return [ ((x, y) => x + y)(s, e), (x => (x, 1))(s) ];
+  (() => ({ a: 1 }))();
+  return [((x, y) => x + y)(s, e), (x => (x, 1))(s)];
 }
 ```
 

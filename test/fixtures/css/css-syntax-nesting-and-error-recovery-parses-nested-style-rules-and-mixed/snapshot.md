@@ -22,9 +22,9 @@ Stylesheet[0,15]
 
 ```
 a {
-&:hover {
-x: 1;
-}
+  &:hover {
+    x: 1;
+  }
 }
 ```
 

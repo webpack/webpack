@@ -19,7 +19,7 @@ Stylesheet[0,35]
 
 ```
 a {
-border-start-start-radius: 0;
+  border-start-start-radius: 0;
 }
 ```
 

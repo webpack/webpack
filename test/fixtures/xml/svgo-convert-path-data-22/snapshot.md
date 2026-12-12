@@ -68,12 +68,30 @@ Document[0,878]
 
 ```
 <svg width="480" height="360" xmlns="http://www.w3.org/2000/svg">
-  <path transform="scale(1.8)" stroke="black" stroke-width="10" fill="none" stroke-dasharray="none" d="   M  20 20   L  200 20"/>
-  <path transform="scale(1.8)" stroke="black" stroke-width="10" fill="none" stroke-dasharray="0" d="   M  20 40   L  200 40"/>
-  <path transform="scale(1.8)" stroke="black" stroke-width="20" fill="none" stroke-dasharray="5,2,5,5,2,5" d="   M  20 60   L  200 60"/>
-  <path transform="scale(1.8)" stroke="blue" stroke-width="10" fill="none" stroke-dasharray="5,2,5" d="   M  20 60   L  200 60"/>
-  <path transform="scale(1.8)" stroke="black" stroke-width="10" fill="none" stroke-dasharray="2" d="   M  20 80   L  200 80"/>
-  <path transform="scale(1.8)" stroke="blue" stroke-width="10" fill="none" stroke-dasharray="2" stroke-dashoffset="2" d="         M  20 90   L  200 90"/>
+  <path
+  transform="scale(1.8)" stroke="black" stroke-width="10" fill="none"
+  stroke-dasharray="none" d="   M  20 20   L  200 20"
+/>
+  <path
+  transform="scale(1.8)" stroke="black" stroke-width="10" fill="none"
+  stroke-dasharray="0" d="   M  20 40   L  200 40"
+/>
+  <path
+  transform="scale(1.8)" stroke="black" stroke-width="20" fill="none"
+  stroke-dasharray="5,2,5,5,2,5" d="   M  20 60   L  200 60"
+/>
+  <path
+  transform="scale(1.8)" stroke="blue" stroke-width="10" fill="none"
+  stroke-dasharray="5,2,5" d="   M  20 60   L  200 60"
+/>
+  <path
+  transform="scale(1.8)" stroke="black" stroke-width="10" fill="none"
+  stroke-dasharray="2" d="   M  20 80   L  200 80"
+/>
+  <path
+  transform="scale(1.8)" stroke="blue" stroke-width="10" fill="none"
+  stroke-dasharray="2" stroke-dashoffset="2" d="         M  20 90   L  200 90"
+/>
 </svg>
 ```
 
@@ -81,4 +99,17 @@ Document[0,878]
 
 ```
 <svg height="360" width="480" xmlns="http://www.w3.org/2000/svg"><path d="M20 20h180" fill="none" stroke="#000" stroke-width="10" transform="scale(1.8)"/><path d="M20 40h180" fill="none" stroke="#000" stroke-width="10" transform="scale(1.8)" stroke-dasharray="0"/><path d="M20 60h180" fill="none" stroke="#000" stroke-width="20" transform="scale(1.8)" stroke-dasharray="5,2,5,5,2,5"/><path d="M20 60h180" fill="none" stroke="blue" stroke-width="10" transform="scale(1.8)" stroke-dasharray="5,2,5"/><path d="M20 80h180" fill="none" stroke="#000" stroke-width="10" transform="scale(1.8)" stroke-dasharray="2"/><path d="M20 90h180" fill="none" stroke="blue" stroke-width="10" transform="scale(1.8)" stroke-dasharray="2" stroke-dashoffset="2"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg width="480" height="360" xmlns="http://www.w3.org/2000/svg">
+  <path transform="scale(1.8)" stroke="black" stroke-width="10" fill="none" stroke-dasharray="none" d="   M  20 20   L  200 20"/>
+  <path transform="scale(1.8)" stroke="black" stroke-width="10" fill="none" stroke-dasharray="0" d="   M  20 40   L  200 40"/>
+  <path transform="scale(1.8)" stroke="black" stroke-width="20" fill="none" stroke-dasharray="5,2,5,5,2,5" d="   M  20 60   L  200 60"/>
+  <path transform="scale(1.8)" stroke="blue" stroke-width="10" fill="none" stroke-dasharray="5,2,5" d="   M  20 60   L  200 60"/>
+  <path transform="scale(1.8)" stroke="black" stroke-width="10" fill="none" stroke-dasharray="2" d="   M  20 80   L  200 80"/>
+  <path transform="scale(1.8)" stroke="blue" stroke-width="10" fill="none" stroke-dasharray="2" stroke-dashoffset="2" d="         M  20 90   L  200 90"/>
+</svg>
 ```

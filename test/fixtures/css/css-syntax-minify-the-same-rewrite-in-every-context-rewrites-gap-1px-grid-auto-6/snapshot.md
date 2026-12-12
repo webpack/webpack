@@ -28,10 +28,10 @@ Stylesheet[0,42]
 
 ```
 @scope (.card) {
-.a {
-gap: 1px;
-grid: auto/auto;
-}
+  .a {
+    gap: 1px;
+    grid: auto/auto;
+  }
 }
 ```
 

@@ -33,8 +33,8 @@ Program[0,71] sourceType="module"
 
 ```
 export function f() {
-const c = (n, U) => g(n, U);
-return c("file", h);
+  const c = (n, U) => g(n, U);
+  return c("file", h);
 }
 ```
 

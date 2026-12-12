@@ -38,9 +38,9 @@ Stylesheet[0,67]
 
 ```
 .p {
-&:hover {
-transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
-}
+  &:hover {
+    transform: translate3d(calc(0% + 1px),0,calc(0% + 2px));
+  }
 }
 ```
 

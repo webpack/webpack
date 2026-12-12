@@ -20,7 +20,7 @@ Stylesheet[0,15]
 
 ```
 #x.y {
-color: red;
+  color: red;
 }
 ```
 

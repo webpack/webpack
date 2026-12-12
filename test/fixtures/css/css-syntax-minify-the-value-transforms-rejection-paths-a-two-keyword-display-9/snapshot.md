@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 a {
-display: inline table;
+  display: inline table;
 }
 ```
 

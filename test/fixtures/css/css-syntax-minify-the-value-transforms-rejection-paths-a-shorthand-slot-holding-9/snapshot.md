@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 a {
-background: red scroll;
+  background: red scroll;
 }
 ```
 

@@ -30,7 +30,7 @@ Program[0,110] sourceType="module"
 ```
 const value = 123;
 export function repeatedName(repeatedParameter) {
-return repeatedParameter + value + .5;
+  return repeatedParameter + value + .5;
 }
 ```
 

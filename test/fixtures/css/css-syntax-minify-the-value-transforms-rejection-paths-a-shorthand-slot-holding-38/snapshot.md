@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 a {
-transition: all 1s ease;
+  transition: all 1s ease;
 }
 ```
 

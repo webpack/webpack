@@ -33,7 +33,7 @@ Program[0,43] sourceType="module"
 ```
 Boolean = f;
 Number = g;
-a = [ Boolean(b), Number(1) ];
+a = [Boolean(b), Number(1)];
 ```
 
 ## prints {"mode":"minify"}: code

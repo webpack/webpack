@@ -42,10 +42,13 @@ Program[0,147] sourceType="module"
 
 ```
 button.connect("clicked", () => doSomething());
-app.connect("activate", async () => {
-await data.load();
-win.show_all();
-});
+app.connect(
+  "activate",
+  async () => {
+    await data.load();
+    win.show_all();
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

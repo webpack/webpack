@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
--khtml-opacity: 0.5;
+  -khtml-opacity: 0.5;
 }
 ```
 

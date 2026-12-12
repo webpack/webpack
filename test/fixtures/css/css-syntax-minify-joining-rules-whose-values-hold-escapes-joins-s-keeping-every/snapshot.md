@@ -26,9 +26,9 @@ Stylesheet[0,46]
 
 ```
 .a {
-margin: a\" ";color:red}.b{x:1;y:";
+  margin: a\" ";color:red}.b{x:1;y:";
 }.a {
-top: 0;
+  top: 0;
 }
 ```
 

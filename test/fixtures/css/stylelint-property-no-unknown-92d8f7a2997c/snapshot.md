@@ -34,11 +34,11 @@ Stylesheet[0,71]
 
 ```
 @supports (display:grid) {
-@media (min-width: 10px) {
-a {
-foo: 1;
-}
-}
+  @media (min-width: 10px) {
+    a {
+      foo: 1;
+    }
+  }
 }
 ```
 

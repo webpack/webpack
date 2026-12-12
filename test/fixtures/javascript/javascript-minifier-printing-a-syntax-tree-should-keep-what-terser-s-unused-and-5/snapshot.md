@@ -32,10 +32,10 @@ Program[0,58] sourceType="module"
 
 ```
 function f(x) {
-var g = () => C;
-if (x) return;
-class C {}
-return g();
+  var g = () => C;
+  if (x) return;
+  class C {}
+  return g();
 }
 ```
 

@@ -26,7 +26,7 @@ Stylesheet[0,51]
 
 ```
 a {
-font-family: Gill Sans Extrabold, SANS-SERIF;
+  font-family: Gill Sans Extrabold, SANS-SERIF;
 }
 ```
 

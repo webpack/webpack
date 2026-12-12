@@ -28,11 +28,11 @@ Program[0,35] sourceType="module"
 
 ```
 function f(a) {
-if (a) {
-x();
-return;
-}
-y();
+  if (a) {
+    x();
+    return;
+  }
+  y();
 }
 ```
 

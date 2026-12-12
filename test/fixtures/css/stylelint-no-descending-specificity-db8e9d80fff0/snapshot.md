@@ -41,11 +41,11 @@ Stylesheet[0,65]
 
 ```
 .a .b .c {
-color: red;
+  color: red;
 }.b .c {
-color: red;
+  color: red;
 }.c {
-color: red;
+  color: red;
 }
 ```
 

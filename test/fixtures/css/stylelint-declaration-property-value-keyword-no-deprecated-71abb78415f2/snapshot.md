@@ -25,7 +25,7 @@ Stylesheet[0,51]
 
 ```
 a {
-scrollbar-color: --foo(background, bar) menu;
+  scrollbar-color: --foo(background, bar) menu;
 }
 ```
 

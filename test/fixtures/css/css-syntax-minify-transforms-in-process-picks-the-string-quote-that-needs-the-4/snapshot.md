@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-content: 'say "hi"';
+  content: 'say "hi"';
 }
 ```
 

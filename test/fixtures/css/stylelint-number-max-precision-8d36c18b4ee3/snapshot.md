@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 a {
-letter-spacing: 1.2px;
+  letter-spacing: 1.2px;
 }
 ```
 

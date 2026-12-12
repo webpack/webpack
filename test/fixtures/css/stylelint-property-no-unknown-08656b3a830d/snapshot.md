@@ -24,7 +24,7 @@ Stylesheet[0,45]
 
 ```
 @supports (display: grid) {
-my-property: 1;
+  my-property: 1;
 }
 ```
 

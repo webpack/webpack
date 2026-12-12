@@ -219,35 +219,35 @@ Program[0,732] sourceType="module"
 
 ```
 function read() {
-var o = {a: 1, b: 2};
-return {x: o.a, y: o.b};
+  var o = { a: 1, b: 2 };
+  return { x: o.a, y: o.b };
 }
 console.log(JSON.stringify(read()));
 function computed() {
-var o = {a: 1, b: "k"};
-var r = {[o.b]: o.a};
-return JSON.stringify(r);
+  var o = { a: 1, b: "k" };
+  var r = { [o.b]: o.a };
+  return JSON.stringify(r);
 }
 console.log(computed());
 function set(v) {
-var o = {a: 1, b: 2};
-var r = {x: o.a};
-({y: o.a} = v);
-return r.x + o.a;
+  var o = { a: 1, b: 2 };
+  var r = { x: o.a };
+  ({ y: o.a } = v);
+  return r.x + o.a;
 }
-console.log(set({y: 5}));
+console.log(set({ y: 5 }));
 function nested(v) {
-var o = {a: 1};
-({x: {y: o.a}} = v);
-return o.a;
+  var o = { a: 1 };
+  ({ x: { y: o.a } } = v);
+  return o.a;
 }
-console.log(nested({x: {y: 7}}));
+console.log(nested({ x: { y: 7 } }));
 function looped(list) {
-var o = {a: 1};
-for ({x: o.a} of list) ;
-return o.a;
+  var o = { a: 1 };
+  for ({ x: o.a } of list) ;
+  return o.a;
 }
-console.log(looped([ {x: 3}, {x: 4} ]));
+console.log(looped([{ x: 3 }, { x: 4 }]));
 ```
 
 ## prints {"mode":"minify"}: code

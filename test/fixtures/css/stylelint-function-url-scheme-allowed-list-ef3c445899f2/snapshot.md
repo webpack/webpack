@@ -26,7 +26,7 @@ Stylesheet[0,78]
 
 ```
 a {
-background: no-repeat center/80% url('http://www.example.com/file.jpg');
+  background: no-repeat center/80% url('http://www.example.com/file.jpg');
 }
 ```
 

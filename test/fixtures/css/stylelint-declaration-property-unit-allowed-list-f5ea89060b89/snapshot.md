@@ -26,7 +26,7 @@ Stylesheet[0,45]
 
 ```
 a {
-background-position: top right, 0 10px;
+  background-position: top right, 0 10px;
 }
 ```
 

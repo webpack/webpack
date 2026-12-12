@@ -483,36 +483,121 @@ Program[0,4751] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const avatar = has_ordered ? "https://marmelab.com/posters/avatar/longer-word-that-breaks-consequent-" + numberOfCustomers + ".jpeg" : undefined;
-const redirectUrl = pathName ? pathName : nextPathName + nextSearch || defaultAuthParams.afterLoginUrl.makeThisLongerSoItBreaks;
-const isEmpty = obj => obj instanceof Date ? false : obj === "" || obj === null || obj === undefined || obj === somethingThatIsLonger || shallowEqual(obj, {});
-const eventsFromOrders = orderIds && orders ? orderIds.map(id => ({type: "order", date: orders[id].date, data: orders[id]})) : [];
+const avatar =
+  has_ordered ? "https://marmelab.com/posters/avatar/longer-word-that-breaks-consequent-" +
+    numberOfCustomers +
+    ".jpeg" : undefined;
+const redirectUrl =
+  pathName ? pathName : nextPathName + nextSearch ||
+    defaultAuthParams.afterLoginUrl.makeThisLongerSoItBreaks;
+const isEmpty =
+  obj => obj instanceof Date ? false : obj === "" || obj === null ||
+    obj === undefined ||
+    obj === somethingThatIsLonger ||
+    shallowEqual(obj, {});
+const eventsFromOrders =
+  orderIds && orders ? orderIds.map(
+    id => ({ type: "order", date: orders[id].date, data: orders[id] })
+  ) : [];
 function foo() {
-return !linkTo ? false : typeof linkTo === "function" ? linkTo(record, reference) : linkToRecord(rootPath, sourceId, linkTo_as_string);
+  return !linkTo ? false : typeof linkTo === "function" ? linkTo(
+    record,
+    reference
+  ) : linkToRecord(rootPath, sourceId, linkTo_as_string);
 }
 function foo2() {
-return React.isValidElement(emptyText) ? React.cloneElement(emptyText) : emptyText === "" ? " " : translate(emptyText, {_: emptyText});
+  return React.isValidElement(emptyText) ? React.cloneElement(
+    emptyText
+  ) : emptyText === "" ? " " : translate(emptyText, { _: emptyText });
 }
-const matchingReferencesError = isMatchingReferencesError(matchingReferences) ? translate(matchingReferences.error, {_: matchingReferences.error}) : null;
-const obj = {error: matchingReferencesError && (!input.value || input.value && selectedReferencesDataStatus === REFERENCES_STATUS_EMPTY) ? translate("ra.input.references.all_missing", {_: "ra.input.references.all_missing"}) : null};
-const obj2 = {warning: matchingReferencesError || input.value && selectedReferencesDataStatus !== REFERENCES_STATUS_READY ? matchingReferencesError || translate("ra.input.references.many_missing", {_: "ra.input.references.many_missing"}) : null};
-const selectedReferencesDataStatus = !isEmpty(value) && typeof value === "string" && !pattern.test(value) ? getMessage(message, {pattern: pattern}, value, values) : undefined;
-resolveRedirectTo(redirectTo, basePath, payload ? payload.id || (payload.data ? payload.data.id : null) : requestPayload ? requestPayload.id : null, payload && payload.data ? payload.data : requestPayload && requestPayload.data ? requestPayload.data : null);
-const delayedDataProvider = new Proxy(restProvider, {get: (target, name, self) => name === "then" ? self : (resource, params) => new Promise(resolve => setTimeout(() => resolve(restProvider[name](resource, params)), 500))});
+const matchingReferencesError =
+  isMatchingReferencesError(matchingReferences) ? translate(
+    matchingReferences.error,
+    { _: matchingReferences.error }
+  ) : null;
+const obj =
+  {
+    error: matchingReferencesError &&
+      (
+          !input.value || input.value &&
+            selectedReferencesDataStatus === REFERENCES_STATUS_EMPTY
+        ) ? translate(
+      "ra.input.references.all_missing",
+      { _: "ra.input.references.all_missing" }
+    ) : null
+  };
+const obj2 =
+  {
+    warning: matchingReferencesError ||
+      input.value &&
+        selectedReferencesDataStatus !==
+          REFERENCES_STATUS_READY ? matchingReferencesError ||
+      translate(
+        "ra.input.references.many_missing",
+        { _: "ra.input.references.many_missing" }
+      ) : null
+  };
+const selectedReferencesDataStatus =
+  !isEmpty(value) && typeof value === "string" &&
+    !pattern.test(value) ? getMessage(
+    message,
+    { pattern: pattern },
+    value,
+    values
+  ) : undefined;
+resolveRedirectTo(
+  redirectTo,
+  basePath,
+  payload ? payload.id ||
+    (
+      payload.data ? payload.data.id : null
+    ) : requestPayload ? requestPayload.id : null,
+  payload && payload.data ? payload.data : requestPayload &&
+    requestPayload.data ? requestPayload.data : null
+);
+const delayedDataProvider =
+  new Proxy(
+    restProvider,
+    {
+      get: (target, name, self) => name === "then" ? self : (
+        resource,
+        params
+      ) => new Promise(
+        resolve => setTimeout(
+          () => resolve(restProvider[name](resource, params)),
+          500
+        )
+      )
+    }
+  );
 function foo4() {
-return !match || match.length < 5 ? line : match[1] + match[2] + match[3] + match[4];
+  return !match || match.length < 5 ? line : match[1] + match[2] + match[3] +
+    match[4];
 }
 function foo5() {
-return !match || match.length < 5 ? foo(line) : match[1] + match[2] + match[3] + match[4];
+  return !match || match.length < 5 ? foo(line) : match[1] + match[2] +
+    match[3] +
+    match[4];
 }
 function foo6() {
-return !match || match.length < 5 ? linethatisverylongandbreaksthelinehooray : match[1] + match[2] + match[3] + match[4];
+  return !match ||
+    match.length < 5 ? linethatisverylongandbreaksthelinehooray : match[1] +
+    match[2] +
+    match[3] +
+    match[4];
 }
 function foo7() {
-return !match || match.length < 5 ? linethatisverylongandbreaksthelinehoorayjustabitlonger : match[1] + match[2] + match[3] + match[4];
+  return !match ||
+    match.length <
+      5 ? linethatisverylongandbreaksthelinehoorayjustabitlonger : match[1] +
+    match[2] +
+    match[3] +
+    match[4];
 }
-const badComments = schema.model ? schema : schema.type === "array" ? schema.items : schema;
-const anotherBadComment = refModel ? inSharedParamsFile ? refModel : classRef() : classRef();
+const badComments =
+  schema.model ? schema : schema.type === "array" ? schema.items : schema;
+const anotherBadComment =
+  refModel ? inSharedParamsFile ? refModel : classRef() : classRef();
 ```
 
 ## prints {"mode":"minify"}: code

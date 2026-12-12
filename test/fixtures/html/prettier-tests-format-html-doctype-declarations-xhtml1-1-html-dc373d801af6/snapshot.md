@@ -75,7 +75,7 @@ warning[0,97]:unknown-doctype
 
 ```
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN" "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd"><html xmlns="http://www.w3.org/1999/xhtml"><head>
-    <meta http-equiv="Content-Type" content="text/html; charset=windows-1251" />
+    <meta http-equiv="Content-Type" content="text/html; charset=windows-1251"/>
     <title>XHTML markup</title>
   </head>
   <body style="background-color:#ffffcc; color:#008800">
@@ -83,7 +83,7 @@ warning[0,97]:unknown-doctype
     <h2 align="center">Sample XHTML page</h2>
     <br />
     <div align="center">
-      <img src="../images/bee3.jpg" width="400" height="250" alt="Beep" vspace="20" />
+      <img src="../images/bee3.jpg" width="400" height="250" alt="Beep" vspace="20"/>
     </div>
     <p align="center" style="font-size:17px">Bar Foo,<br />
       Foo,<br />

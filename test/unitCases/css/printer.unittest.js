@@ -743,7 +743,9 @@ describe("CssSyntax — block streaming", () => {
 			),
 			{ mode: "beautify" }
 		).code;
-		expect(out).toContain(".z1 {\nleft: 0;\n}\n.z2 {\nleft: 0;\n}");
+		expect(out).toContain(
+			"  .z1 {\n    left: 0;\n  }\n  .z2 {\n    left: 0;\n  }"
+		);
 	});
 
 	it("declines to stream a block a longhand family could still merge in", () => {
@@ -3059,7 +3061,7 @@ describe("CssSyntax — printing what a visitor replaced or removed", () => {
 				{ [NodeType.Hash]: (path) => path.replaceWith("blue") },
 				"beautify"
 			)
-		).toBe("a {\ncolor: blue;\nmargin-top: 1px;\n}b {\ncolor: red;\n}");
+		).toBe("a {\n  color: blue;\n  margin-top: 1px;\n}b {\n  color: red;\n}");
 	});
 
 	it("removes a node, in an enter visitor too", () => {
@@ -3138,7 +3140,7 @@ describe("CssSyntax — printing what a visitor replaced or removed", () => {
 				{ [NodeType.Dimension]: (path) => path.setValue(2) },
 				"beautify"
 			)
-		).toBe("@media (min-width: 2px ) and [x] {\na {\nb: c;\n}\n}");
+		).toBe("@media (min-width: 2px ) and [x] {\n  a {\n    b: c;\n  }\n}");
 	});
 
 	it("refuses an edit from a comment's visitor", () => {
@@ -3200,7 +3202,7 @@ describe("CssSyntax — printing what a visitor replaced or removed", () => {
 				visitors,
 				"beautify"
 			)
-		).toBe("a {\n--x: foo  blue bar(blue);\n}");
+		).toBe("a {\n  --x: foo  blue bar(blue);\n}");
 		// The walk visits what an edit adds: the replacement's whitespace goes too.
 		expect(
 			print(
@@ -3431,7 +3433,7 @@ describe("CssSyntax — node path edits", () => {
 				},
 				"beautify"
 			)
-		).toBe("a {\ntop: 0;\ncolor: red;\n}");
+		).toBe("a {\n  top: 0;\n  color: red;\n}");
 		expect(
 			print(
 				fixture(
@@ -3700,7 +3702,7 @@ describe("CssSyntax — node path edits", () => {
 				},
 				"beautify"
 			)
-		).toBe("a {\nb: c;\n&:hover {\nd: e;\n}\nf: g;\nz: 1;\n}");
+		).toBe("a {\n  b: c;\n  &:hover {\n    d: e;\n  }\n  f: g;\n  z: 1;\n}");
 	});
 
 	it("writes an edited block, prelude and rule list as their source would", () => {

@@ -23,9 +23,9 @@ Stylesheet[0,35]
 
 ```
 @media print {
-a {
-color: pink;
-}
+  a {
+    color: pink;
+  }
 }
 ```
 

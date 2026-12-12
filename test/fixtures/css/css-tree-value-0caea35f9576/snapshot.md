@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 a {
-p: U+1234-abcd;
+  p: U+1234-abcd;
 }
 ```
 

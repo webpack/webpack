@@ -28,7 +28,7 @@ error[391,391]:eof-in-string
 
 ```
 /*! webpack: a string the tokenizer closes at EOF keeps its one quote */.t31:after {
-content: "unterminated";
+  content: "unterminated";
 }
 ```
 

@@ -21,8 +21,8 @@ Stylesheet[0,53]
 
 ```
 a {
-font-variant: all-small-caps;
-font: sans-serif;
+  font-variant: all-small-caps;
+  font: sans-serif;
 }
 ```
 

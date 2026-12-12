@@ -41,23 +41,23 @@ Stylesheet[0,82]
 
 ```
 @media all {
-@layer  x {
-a {
-color: red;
-}
-}
-.y {
-@layer  x {
-b {
-top: 0;
-}
-}
-}
-@layer  x {
-c {
-color: lime;
-}
-}
+  @layer  x {
+    a {
+      color: red;
+    }
+  }
+  .y {
+    @layer  x {
+      b {
+        top: 0;
+      }
+    }
+  }
+  @layer  x {
+    c {
+      color: lime;
+    }
+  }
 }
 ```
 

@@ -26,7 +26,7 @@ Stylesheet[0,49]
 
 ```
 a {
-color: light-dark(hsl(209.32 16.5% 53.41%),red);
+  color: light-dark(hsl(209.32 16.5% 53.41%),red);
 }
 ```
 

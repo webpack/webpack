@@ -32,7 +32,7 @@ Stylesheet[0,43]
 
 ```
 a {
-color: rgb(from oklch(0.5 0.1 200) r g b);
+  color: rgb(from oklch(0.5 0.1 200) r g b);
 }
 ```
 

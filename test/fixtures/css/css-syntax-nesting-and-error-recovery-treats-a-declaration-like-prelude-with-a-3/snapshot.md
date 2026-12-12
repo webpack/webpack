@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 a {
---custom: {a:1};
+  --custom: {a:1};
 }
 ```
 

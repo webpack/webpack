@@ -31,11 +31,11 @@ Program[0,71] sourceType="module"
 
 ```
 function f() {
-var s = () => {};
-function i() {
-s();
-}
-i();
+  var s = () => {};
+  function i() {
+    s();
+  }
+  i();
 }
 ```
 

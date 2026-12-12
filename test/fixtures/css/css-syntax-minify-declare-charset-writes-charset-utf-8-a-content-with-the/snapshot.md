@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 @charset "UTF-8";a {
-content: "😀";
+  content: "😀";
 }
 ```
 

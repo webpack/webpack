@@ -263,70 +263,71 @@ Program[0,1236] sourceType="module"
 ```
 var log = [];
 function g(value) {
-log.push(value);
-return value;
+  log.push(value);
+  return value;
 }
 function between(a) {
-if (a) return g(1);
-g(2);
-g(3);
-return g(4);
+  if (a) return g(1);
+  g(2);
+  g(3);
+  return g(4);
 }
 function lifted(a) {
-if (a) return g(5); else {
-g(6);
-return g(7);
-}
+  if (a) return g(5); else {
+    g(6);
+    return g(7);
+  }
 }
 function blocks(a) {
-if (a) {
-g(8);
-return g(9);
+  if (a) {
+    g(8);
+    return g(9);
+  }
+  g(10);
+  return g(11);
 }
-g(10);
-return g(11);
-}
-var arrow = a => {
-if (a) return g(12);
-g(13);
-return g(14);
-};
+var arrow =
+  a => {
+    if (a) return g(12);
+    g(13);
+    return g(14);
+  };
 function nothing(a) {
-if (a) return g(15);
-0;
-return log.length;
+  if (a) return g(15);
+  0;
+  return log.length;
 }
 function nested(a, b) {
-if (a === 9) return log.length;
-if (a) {
-if (b) return g(19);
-g(20);
-g(21);
-return log.length;
-}
-return g(22);
+  if (a === 9) return log.length;
+  if (a) {
+    if (b) return g(19);
+    g(20);
+    g(21);
+    return log.length;
+  }
+  return g(22);
 }
 function swapped(a) {
-if (!a) {
-g(23);
-return log.length;
-}
-return g(24);
+  if (!a) {
+    g(23);
+    return log.length;
+  }
+  return g(24);
 }
 function guarded(a, b) {
-if (a < b) return;
-g(17);
-g(18);
+  if (a < b) return;
+  g(17);
+  g(18);
 }
 for (var a = 0; a < 2; a++) {
-between(a);
-lifted(a);
-blocks(a);
-arrow(a);
-nothing(a);
-guarded(a, 1);
-nested(a, 1 - a);
-swapped(a);
+  between(a);
+  lifted(a);
+  blocks(a);
+  arrow(a);
+  nothing(a);
+  guarded(a, 1);
+  nested(a, 1 - a);
+  swapped(a);
 }
 console.log(log.join());
 ```

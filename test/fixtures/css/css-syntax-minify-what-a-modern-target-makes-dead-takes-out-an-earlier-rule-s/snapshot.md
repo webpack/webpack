@@ -28,11 +28,11 @@ Stylesheet[0,40]
 
 ```
 a {
-width: var(--a);
+  width: var(--a);
 }b {
-x: 1;
+  x: 1;
 }a {
-width: var(--b);
+  width: var(--b);
 }
 ```
 

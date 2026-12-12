@@ -21,7 +21,7 @@ Stylesheet[0,17]
 
 ```
 [ns|$] {
-color: red;
+  color: red;
 }
 ```
 

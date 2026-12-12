@@ -24,10 +24,10 @@ Stylesheet[0,125]
 
 ```
 a {
-corner-top-left-shape: squircle;
-corner-top-right-shape: bevel;
-corner-bottom-right-shape: scoop;
-corner-bottom-left-shape: notch;
+  corner-top-left-shape: squircle;
+  corner-top-right-shape: bevel;
+  corner-bottom-right-shape: scoop;
+  corner-bottom-left-shape: notch;
 }
 ```
 

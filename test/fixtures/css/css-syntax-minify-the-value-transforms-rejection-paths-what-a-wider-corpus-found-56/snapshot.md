@@ -41,19 +41,19 @@ Stylesheet[0,90]
 
 ```
 @media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }@media x {
-@font-face {
-font-family: x;
-}
+  @font-face {
+    font-family: x;
+  }
 }.b {
-top: 0;
+  top: 0;
 }@media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

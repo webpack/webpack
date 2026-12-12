@@ -40,15 +40,15 @@ Program[0,61] sourceType="module"
 
 ```
 export class C {
-#a() {}
-m() {
-class D {
-f(o) {
-return o.#a;
-}
-}
-return D;
-}
+  #a() {}
+  m() {
+    class D {
+      f(o) {
+        return o.#a;
+      }
+    }
+    return D;
+  }
 }
 ```
 

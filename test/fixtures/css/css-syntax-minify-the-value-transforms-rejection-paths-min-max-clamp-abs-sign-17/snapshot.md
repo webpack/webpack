@@ -21,7 +21,7 @@ Stylesheet[0,19]
 
 ```
 a {
-x: hypot(3px,4px);
+  x: hypot(3px,4px);
 }
 ```
 

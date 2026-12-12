@@ -17,6 +17,5 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-.qux {
-}
+.qux {}
 ```

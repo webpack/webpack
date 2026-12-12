@@ -26,11 +26,11 @@ Stylesheet[0,98]
 
 ```
 @media {
---custom-property: orange;
-.foo {
---custom-property: black;
---custom-property: white;
-}
+  --custom-property: orange;
+  .foo {
+    --custom-property: black;
+    --custom-property: white;
+  }
 }
 ```
 

@@ -29,9 +29,9 @@ Program[0,44] sourceType="module"
 
 ```
 function f(a) {
-for (a of b) {}
-while (a()) {}
-l: {}
+  for (a of b) {}
+  while (a()) {}
+  l: {}
 }
 ```
 

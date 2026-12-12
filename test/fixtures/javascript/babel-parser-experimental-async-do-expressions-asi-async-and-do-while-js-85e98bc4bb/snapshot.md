@@ -22,7 +22,7 @@ Program[0,33] sourceType="module"
 ```
 async;
 do {
-42;
+  42;
 } while (false);
 ```
 

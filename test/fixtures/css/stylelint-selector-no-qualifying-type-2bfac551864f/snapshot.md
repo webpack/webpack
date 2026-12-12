@@ -22,6 +22,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-a.class[data='place'] {
-}
+a.class[data='place'] {}
 ```

@@ -21,7 +21,7 @@ Stylesheet[0,31]
 
 ```
 a {
-display: block list-item;
+  display: block list-item;
 }
 ```
 

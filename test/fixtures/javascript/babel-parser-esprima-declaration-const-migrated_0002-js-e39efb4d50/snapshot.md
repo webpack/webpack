@@ -25,7 +25,7 @@ Program[0,34] sourceType="module"
 
 ```
 {
-const x = 14, y = 3, z = 1977;
+  const x = 14, y = 3, z = 1977;
 }
 ```
 

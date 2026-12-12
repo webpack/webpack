@@ -56,26 +56,26 @@ Program[0,119] sourceType="module"
 
 ```
 for (;;) {
-if (b) {
-x();
-continue;
-}
-y();
+  if (b) {
+    x();
+    continue;
+  }
+  y();
 }
 do {
-if (b) {
-x();
-continue;
-}
-y();
+  if (b) {
+    x();
+    continue;
+  }
+  y();
 } while (t);
 for (;;) {
-if (b) continue;
-y();
+  if (b) continue;
+  y();
 }
 while (c) {
-if (b) continue;
-y();
+  if (b) continue;
+  y();
 }
 ```
 

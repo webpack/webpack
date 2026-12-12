@@ -21,9 +21,9 @@ Program[0,32] sourceType="module"
 
 ```
 function f() {
-switch (d) {
-case 1:
-}
+  switch (d) {
+    case 1:
+  }
 }
 ```
 

@@ -23,7 +23,7 @@ Stylesheet[0,29]
 
 ```
 a {
-width: hypot(3px, 4px);
+  width: hypot(3px, 4px);
 }
 ```
 

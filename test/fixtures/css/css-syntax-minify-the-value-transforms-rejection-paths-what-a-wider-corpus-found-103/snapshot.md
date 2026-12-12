@@ -38,9 +38,9 @@ Stylesheet[0,72]
 
 ```
 .b:-webkit-autofill,.a:-webkit-autofill {
-x: 1;
+  x: 1;
 }.a:autofill,.b:autofill {
-x: 1;
+  x: 1;
 }
 ```
 

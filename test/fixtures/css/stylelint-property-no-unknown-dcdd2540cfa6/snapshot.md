@@ -20,7 +20,7 @@ Stylesheet[0,28]
 
 ```
 .foo {
-align-self: center;
+  align-self: center;
 }
 ```
 

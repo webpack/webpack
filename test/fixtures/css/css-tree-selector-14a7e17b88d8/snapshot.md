@@ -23,7 +23,7 @@ Stylesheet[0,34]
 
 ```
 :dir(ltr) {
-color: red;
+  color: red;
 }
 ```
 

@@ -24,9 +24,9 @@ Stylesheet[0,22]
 
 ```
 .s {
-&.t\\ {
-color: gray;
-}
+  &.t\\ {
+    color: gray;
+  }
 }
 ```
 

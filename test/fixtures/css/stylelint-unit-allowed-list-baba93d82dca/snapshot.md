@@ -23,7 +23,7 @@ Stylesheet[0,32]
 
 ```
 a {
-border: 1rem solid purple;
+  border: 1rem solid purple;
 }
 ```
 

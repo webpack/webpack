@@ -21,7 +21,7 @@ Program[0,24] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function f([x] = [ 1 ]) {}
+function f([x] = [1]) {}
 ```
 
 ## prints {"mode":"minify"}: code

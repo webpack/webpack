@@ -30,7 +30,7 @@ Stylesheet[0,30]
 
 ```
 a + b c ~ d e {
-color: red;
+  color: red;
 }
 ```
 

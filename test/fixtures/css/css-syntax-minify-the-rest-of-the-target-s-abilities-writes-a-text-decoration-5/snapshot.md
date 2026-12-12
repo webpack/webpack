@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 a {
-text-decoration: underline dotted;
+  text-decoration: underline dotted;
 }
 ```
 

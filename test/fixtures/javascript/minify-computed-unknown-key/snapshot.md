@@ -26,7 +26,7 @@ Program[0,35] sourceType="module"
 
 ```
 function g(i) {
-return [ f(), 2 ][[ i ]];
+  return [f(), 2][[i]];
 }
 ```
 

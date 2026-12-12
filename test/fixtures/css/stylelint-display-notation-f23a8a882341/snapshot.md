@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 a {
-display: inline flow-root;
+  display: inline flow-root;
 }
 ```
 

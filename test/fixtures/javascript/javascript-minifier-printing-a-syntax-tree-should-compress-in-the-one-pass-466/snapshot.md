@@ -29,10 +29,10 @@ Program[0,41] sourceType="module"
 
 ```
 if (p) {
-if (c) switch (d) {
-case 1:
-x();
-}
+  if (c) switch (d) {
+    case 1:
+    x();
+  }
 } else z();
 ```
 

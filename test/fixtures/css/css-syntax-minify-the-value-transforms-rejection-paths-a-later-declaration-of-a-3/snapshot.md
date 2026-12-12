@@ -20,8 +20,8 @@ Stylesheet[0,27]
 
 ```
 a {
-width: 100vw;
-width: 100dvw;
+  width: 100vw;
+  width: 100dvw;
 }
 ```
 

@@ -26,10 +26,10 @@ Stylesheet[0,90]
 
 ```
 a {
-grid-template-areas: "a";
-grid-template-rows: 1fr;
-grid: auto/auto;
-grid-template-columns: 1fr;
+  grid-template-areas: "a";
+  grid-template-rows: 1fr;
+  grid: auto/auto;
+  grid-template-columns: 1fr;
 }
 ```
 

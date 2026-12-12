@@ -21,7 +21,7 @@ Stylesheet[0,18]
 
 ```
 .\31  b {
-color: red;
+  color: red;
 }
 ```
 

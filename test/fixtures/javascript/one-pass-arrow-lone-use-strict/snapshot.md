@@ -99,29 +99,41 @@ Program[0,612] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var empty = () => {
-"use strict";
-};
-var directives = (a, b) => {
-"use strict";
-"other";
-};
-var unused = () => {
-"use strict";
-var dropped = 1;
-};
-var kept = () => {
-"use strict";
-return typeof this;
-};
-var named = function() {
-"use strict";
-};
-console.log(empty(), directives.length, kept(), named(), named.length, unused());
+var empty =
+  () => {
+    "use strict";
+  };
+var directives =
+  (a, b) => {
+    "use strict";
+    "other";
+  };
+var unused =
+  () => {
+    "use strict";
+    var dropped = 1;
+  };
+var kept =
+  () => {
+    "use strict";
+    return typeof this;
+  };
+var named =
+  function() {
+    "use strict";
+  };
+console.log(
+  empty(),
+  directives.length,
+  kept(),
+  named(),
+  named.length,
+  unused()
+);
 try {
-console.log(empty.caller);
+  console.log(empty.caller);
 } catch (error) {
-console.log(error.name);
+  console.log(error.name);
 }
 ```
 

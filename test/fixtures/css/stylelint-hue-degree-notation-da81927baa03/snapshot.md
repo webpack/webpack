@@ -28,7 +28,7 @@ Stylesheet[0,37]
 
 ```
 a {
-color: hsl(from red 120deg s l);
+  color: hsl(from red 120deg s l);
 }
 ```
 

@@ -22,7 +22,7 @@ Stylesheet[0,23]
 
 ```
 a:not(.gone) {
-color: red;
+  color: red;
 }
 ```
 

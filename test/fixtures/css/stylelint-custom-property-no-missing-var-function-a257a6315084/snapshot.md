@@ -23,9 +23,8 @@ Stylesheet[0,50]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo {
-}a {
-position: running(--foo);
+@property --foo {}a {
+  position: running(--foo);
 }
 ```
 

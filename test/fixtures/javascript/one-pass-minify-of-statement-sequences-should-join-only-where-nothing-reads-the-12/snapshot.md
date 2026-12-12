@@ -27,10 +27,11 @@ Program[0,30] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f = b => {
-console.log(1);
-return b;
-};
+f =
+  b => {
+    console.log(1);
+    return b;
+  };
 ```
 
 ## prints {"mode":"minify"}: code

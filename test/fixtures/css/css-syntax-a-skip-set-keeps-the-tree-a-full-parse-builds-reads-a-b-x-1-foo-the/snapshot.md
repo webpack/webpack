@@ -27,10 +27,10 @@ warning[13,14]:unexpected-right-curly-bracket
 
 ```
 a {
-b: {
-x: 1;
-}
-foo;
+  b: {
+    x: 1;
+  }
+  foo;
 }
 ```
 

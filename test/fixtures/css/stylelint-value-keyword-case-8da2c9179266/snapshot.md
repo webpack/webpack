@@ -25,7 +25,7 @@ Stylesheet[0,45]
 
 ```
 a {
-animation: 3s LINEAR 1s animation-name;
+  animation: 3s LINEAR 1s animation-name;
 }
 ```
 

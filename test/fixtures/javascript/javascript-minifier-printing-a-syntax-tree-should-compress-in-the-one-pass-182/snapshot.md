@@ -29,8 +29,8 @@ Program[0,38] sourceType="module"
 
 ```
 function f(a) {
-var b = a && c;
-return b ? 1 : 2;
+  var b = a && c;
+  return b ? 1 : 2;
 }
 ```
 

@@ -24,6 +24,5 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[target="_blank"], a {
-}
+a[target="_blank"], a {}
 ```

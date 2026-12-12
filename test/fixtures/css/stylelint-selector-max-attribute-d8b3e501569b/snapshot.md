@@ -36,7 +36,6 @@ Stylesheet[0,81]
 
 ```
 [type="text"] {
-&:hover > [data-attribute="value"][data-attribute-2="value"] {
-}
+  &:hover > [data-attribute="value"][data-attribute-2="value"] {}
 }
 ```

@@ -31,9 +31,11 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-for (var [a, [b, c = d] = e] in array) ;
-})();
+(
+  function() {
+    for (var [a, [b, c = d] = e] in array) ;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

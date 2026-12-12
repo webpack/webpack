@@ -26,9 +26,9 @@ warning[9,10]:unexpected-right-curly-bracket
 
 ```
 #foo@ {
-bar;
+  bar;
 } {
-color: red;
+  color: red;
 }
 ```
 

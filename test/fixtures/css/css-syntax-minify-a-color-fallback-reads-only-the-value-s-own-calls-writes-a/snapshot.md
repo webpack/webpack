@@ -22,7 +22,7 @@ Stylesheet[0,53]
 
 ```
 .a {
-background: url(x oklch(.5 .1 20) ".x{color:red}");
+  background: url(x oklch(.5 .1 20) ".x{color:red}");
 }
 ```
 

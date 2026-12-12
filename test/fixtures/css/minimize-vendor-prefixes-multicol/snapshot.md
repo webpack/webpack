@@ -46,16 +46,16 @@ Stylesheet[144,512]
 
 ```
 /*! the whole module keeps its prefix, `column-width` with the rest */.t01 {
-column-width: 12em;
-column-count: 3;
-column-gap: 1em;
+  column-width: 12em;
+  column-count: 3;
+  column-gap: 1em;
 }/*! including the longhands and the shorthand */.t02 {
-column-rule: 1px solid red;
-column-fill: balance;
-columns: 2;
+  column-rule: 1px solid red;
+  column-fill: balance;
+  columns: 2;
 }/*! a property Gecko 51 already reads unprefixed keeps no copy */.t03 {
-text-align-last: center;
-hyphens: auto;
+  text-align-last: center;
+  hyphens: auto;
 }
 ```
 

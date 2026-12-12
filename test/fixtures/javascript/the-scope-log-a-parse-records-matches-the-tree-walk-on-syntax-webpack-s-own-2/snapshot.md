@@ -30,7 +30,7 @@ Program[0,29] sourceType="module"
 
 ```
 [x = 1] = y;
-({z = 2} = w);
+({ z = 2 } = w);
 ```
 
 ## prints {"mode":"minify"}: code

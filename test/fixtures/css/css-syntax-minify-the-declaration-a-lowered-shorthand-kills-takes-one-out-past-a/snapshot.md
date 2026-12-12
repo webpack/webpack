@@ -28,11 +28,11 @@ Stylesheet[0,70]
 
 ```
 a {
-text-decoration: overline;
-& b {
-top: 0;
-}
-text-decoration: underline dotted;
+  text-decoration: overline;
+  & b {
+    top: 0;
+  }
+  text-decoration: underline dotted;
 }
 ```
 

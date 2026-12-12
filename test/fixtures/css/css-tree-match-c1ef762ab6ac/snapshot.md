@@ -20,7 +20,7 @@ Stylesheet[0,20]
 
 ```
 a {
-p: paused forwards;
+  p: paused forwards;
 }
 ```
 

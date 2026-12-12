@@ -25,10 +25,10 @@ Stylesheet[0,56]
 
 ```
 .a {
-margin: 0;
-padding: 0;
-list-style: none;
-margin-left: -15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  margin-left: -15px;
 }
 ```
 

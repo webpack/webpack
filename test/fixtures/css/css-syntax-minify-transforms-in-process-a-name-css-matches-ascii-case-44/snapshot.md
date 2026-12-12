@@ -19,7 +19,7 @@ Stylesheet[0,28]
 
 ```
 a {
-transform: translatey(1px);
+  transform: translatey(1px);
 }
 ```
 

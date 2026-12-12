@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 a:hover {
-color: red;
+  color: red;
 }
 ```
 

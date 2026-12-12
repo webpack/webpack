@@ -18,7 +18,7 @@ Stylesheet[0,27]
 
 ```
 a {
--webkit-user-select: none;
+  -webkit-user-select: none;
 }
 ```
 

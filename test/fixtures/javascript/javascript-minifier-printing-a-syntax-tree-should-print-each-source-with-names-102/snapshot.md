@@ -80,7 +80,7 @@ a[0];
 a?.[0];
 this.x;
 function n() {
-new.target;
+  new.target;
 }
 import.meta;
 a.b.c.d;

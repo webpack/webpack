@@ -76,25 +76,31 @@ Program[0,421] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-static get seen() {
-console.log("own");
-return 1;
-}
-}).seen;
+(
+  class {
+    static get seen() {
+      console.log("own");
+      return 1;
+    }
+  }
+).seen;
 class Base {
-static get seen() {
-console.log("inherited");
-return 2;
-}
+  static get seen() {
+    console.log("inherited");
+    return 2;
+  }
 }
 (class extends Base {}).seen;
-(class {
-static seen() {}
-}).seen;
-(class {
-static set seen(value) {}
-}).seen;
+(
+  class {
+    static seen() {}
+  }
+).seen;
+(
+  class {
+    static set seen(value) {}
+  }
+).seen;
 console.log("done");
 ```
 

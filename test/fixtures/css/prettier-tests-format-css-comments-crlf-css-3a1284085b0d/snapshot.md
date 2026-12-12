@@ -40,12 +40,12 @@ Stylesheet[19,265]
 
 ```
 #header {
-color: red;
+  color: red;
 }@media only screen and (max-width: 600px) {
-body {
-background-color: lightblue;
-color: red;
-}
+  body {
+    background-color: lightblue;
+    color: red;
+  }
 }
 ```
 

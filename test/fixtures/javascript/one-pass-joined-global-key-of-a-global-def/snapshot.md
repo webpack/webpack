@@ -40,11 +40,13 @@ Program[0,88] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var o = {NaN: 1};
-o[NaN] = 2;
-console.log(JSON.stringify(o));
-})();
+(
+  function() {
+    var o = { NaN: 1 };
+    o[NaN] = 2;
+    console.log(JSON.stringify(o));
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

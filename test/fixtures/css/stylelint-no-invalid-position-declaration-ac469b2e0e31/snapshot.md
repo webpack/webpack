@@ -24,9 +24,9 @@ Stylesheet[0,45]
 
 ```
 @--bar-baz qux {
-@media all {
-color: red;
-}
+  @media all {
+    color: red;
+  }
 }
 ```
 

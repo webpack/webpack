@@ -24,7 +24,7 @@ Stylesheet[0,30]
 
 ```
 [href="foo" i] {
-color: red;
+  color: red;
 }
 ```
 

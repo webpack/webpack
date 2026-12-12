@@ -26,11 +26,11 @@ Stylesheet[0,78]
 
 ```
 a {
-margin-top: 1px;
-margin-right: 2px;
-color: red;
-margin-bottom: 1px;
-margin-left: 2px;
+  margin-top: 1px;
+  margin-right: 2px;
+  color: red;
+  margin-bottom: 1px;
+  margin-left: 2px;
 }
 ```
 

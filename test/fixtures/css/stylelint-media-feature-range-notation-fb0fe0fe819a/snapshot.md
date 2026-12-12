@@ -22,6 +22,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (color > 0) {
-}
+@media (color > 0) {}
 ```

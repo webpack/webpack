@@ -41,7 +41,7 @@ Program[0,65] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-obj = {a: a, b: c, [d]: e, f() {}, get g() {}, set h(i) {}, ...j};
+obj = { a: a, b: c, [d]: e, f() {}, get g() {}, set h(i) {}, ...j };
 ```
 
 ## prints {"mode":"minify"}: code

@@ -22,9 +22,9 @@ Stylesheet[0,12]
 
 ```
 d {
-e: f;
+  e: f;
 }g {
-h: i;
+  h: i;
 }
 ```
 

@@ -29,11 +29,11 @@ Stylesheet[0,64]
 
 ```
 @starting-style {
-.a {
-margin: 0 0 0-15px;
-padding: 0;
-list-style: none;
-}
+  .a {
+    margin: 0 0 0-15px;
+    padding: 0;
+    list-style: none;
+  }
 }
 ```
 

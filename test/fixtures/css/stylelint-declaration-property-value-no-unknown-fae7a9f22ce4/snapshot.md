@@ -18,7 +18,7 @@ Stylesheet[0,35]
 
 ```
 @font-face {
-font-weight: bolder;
+  font-weight: bolder;
 }
 ```
 

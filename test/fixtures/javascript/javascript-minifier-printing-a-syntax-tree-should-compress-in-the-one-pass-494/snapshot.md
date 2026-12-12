@@ -34,12 +34,12 @@ Program[0,74] sourceType="module"
 
 ```
 function f() {
-let a = u;
-return typeof a;
+  let a = u;
+  return typeof a;
 }
 function g() {
-let a = o;
-return typeof a;
+  let a = o;
+  return typeof a;
 }
 ```
 

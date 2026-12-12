@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 a {
-transform-origin: right 50%;
+  transform-origin: right 50%;
 }
 ```
 

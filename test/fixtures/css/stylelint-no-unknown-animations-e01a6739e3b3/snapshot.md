@@ -36,9 +36,8 @@ Stylesheet[0,78]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes FOO {
-}a {
-animation: FOO 100MS CUBIC-BEZIER(0.1, 0.7, 1.0, 0.1);
+@keyframes FOO {}a {
+  animation: FOO 100MS CUBIC-BEZIER(0.1, 0.7, 1.0, 0.1);
 }
 ```
 

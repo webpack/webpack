@@ -36,9 +36,9 @@ Program[0,45] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = {1: ""};
-a = {1() {}};
-a = {get 1() {}};
+a = { 1: "" };
+a = { 1() {} };
+a = { get 1() {} };
 ```
 
 ## prints {"mode":"minify"}: code

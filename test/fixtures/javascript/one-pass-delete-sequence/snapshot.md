@@ -110,9 +110,9 @@ Program[0,351] sourceType="module"
 ```
 var calls = 0;
 function run() {
-calls++;
+  calls++;
 }
-var object = {key: 1};
+var object = { key: 1 };
 console.log(delete (run(), undefined));
 console.log(delete (run(), void 0));
 console.log(delete (run(), Infinity));

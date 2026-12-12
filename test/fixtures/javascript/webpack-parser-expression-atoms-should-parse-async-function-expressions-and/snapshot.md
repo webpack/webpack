@@ -20,9 +20,10 @@ Program[0,41] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const f = async function() {
-return 1;
-};
+const f =
+  async function() {
+    return 1;
+  };
 ```
 
 ## prints {"mode":"minify"}: code

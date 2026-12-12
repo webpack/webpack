@@ -32,8 +32,8 @@ warning[21,22]:invalid-escape
 
 ```
 a b , c {
-color: red;
-x: \
+  color: red;
+  x: \
 ;
 }
 ```

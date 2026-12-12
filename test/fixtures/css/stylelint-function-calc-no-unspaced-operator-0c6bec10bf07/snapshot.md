@@ -24,7 +24,7 @@ Stylesheet[0,28]
 
 ```
 a {
-top: calc(1px * -0.2);
+  top: calc(1px * -0.2);
 }
 ```
 

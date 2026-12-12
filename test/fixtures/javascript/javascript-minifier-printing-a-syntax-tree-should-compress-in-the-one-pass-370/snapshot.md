@@ -28,8 +28,8 @@ Program[0,26] sourceType="module"
 
 ```
 function f(x) {
-x = x && 1;
-h(x);
+  x = x && 1;
+  h(x);
 }
 ```
 

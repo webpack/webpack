@@ -165,32 +165,36 @@ Program[0,812] sourceType="module"
 ```
 var log = [];
 function Simulator() {
-/abc/.index = 1, this.parts = [];
+  /abc/.index = 1, this.parts = [];
 }
 console.log((new Simulator).parts.length);
 (function() {}).prototype.destroy = log.push("prototype");
-[ 1 ][0] = log.push("element");
+[1][0] = log.push("element");
 console.log(log.join());
 try {
-(function() {
-"use strict";
-"abc".b = "g";
-})();
+  (
+    function() {
+      "use strict";
+      "abc".b = "g";
+    }
+  )();
 } catch (error) {
-console.log(error instanceof TypeError);
+  console.log(error instanceof TypeError);
 }
 try {
-(function() {
-"use strict";
-/a/.source = "b";
-})();
+  (
+    function() {
+      "use strict";
+      /a/.source = "b";
+    }
+  )();
 } catch (error) {
-console.log(error instanceof TypeError);
+  console.log(error instanceof TypeError);
 }
 try {
-[].length = -1;
+  [].length = -1;
 } catch (error) {
-console.log(error instanceof RangeError);
+  console.log(error instanceof RangeError);
 }
 var proto = {};
 ({}).__proto__ = proto;

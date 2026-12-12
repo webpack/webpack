@@ -41,8 +41,8 @@ Program[0,49] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[a, b] = [ b, a ];
-({a, b} = c);
+[a, b] = [b, a];
+({ a, b } = c);
 [a.b, c[d]] = e;
 ```
 

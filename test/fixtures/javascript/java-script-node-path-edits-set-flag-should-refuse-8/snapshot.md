@@ -19,7 +19,7 @@ Program[0,19] sourceType="module"
 
 ```
 function* f() {
-yield;
+  yield;
 }
 ```
 

@@ -26,9 +26,9 @@ Stylesheet[0,39]
 
 ```
 @supports not (mask-image:none) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 

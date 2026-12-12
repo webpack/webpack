@@ -31,9 +31,9 @@ Stylesheet[0,65]
 
 ```
 @supports (display:grid) {
-@media (min-width: 10px) {
-foo: 1;
-}
+  @media (min-width: 10px) {
+    foo: 1;
+  }
 }
 ```
 

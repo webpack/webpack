@@ -27,7 +27,7 @@ Stylesheet[0,32]
 
 ```
 a {
-height: min(1px + 2, 5px);
+  height: min(1px + 2, 5px);
 }
 ```
 

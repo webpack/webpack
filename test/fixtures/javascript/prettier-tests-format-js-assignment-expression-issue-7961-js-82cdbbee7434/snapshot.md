@@ -48,8 +48,10 @@ Program[0,252] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-something.veeeeeery.looooooooooooooooooooooooooong = some.other.rather.long.chain;
-something.veeeeeery.looooooooooooooooooooooooooong = some.other.rather.long.chain.functionCall();
+something.veeeeeery.looooooooooooooooooooooooooong =
+  some.other.rather.long.chain;
+something.veeeeeery.looooooooooooooooooooooooooong =
+  some.other.rather.long.chain.functionCall();
 ```
 
 ## prints {"mode":"minify"}: code

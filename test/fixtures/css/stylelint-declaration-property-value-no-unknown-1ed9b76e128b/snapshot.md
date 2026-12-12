@@ -25,7 +25,7 @@ Stylesheet[0,54]
 
 ```
 a {
-transition: background-color 0.6s ease-in-out 0;
+  transition: background-color 0.6s ease-in-out 0;
 }
 ```
 

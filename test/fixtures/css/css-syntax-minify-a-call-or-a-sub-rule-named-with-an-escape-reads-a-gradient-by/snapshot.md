@@ -21,7 +21,7 @@ Stylesheet[0,46]
 
 ```
 a {
-background: \6c inear-gradient(#ff0000,blue);
+  background: \6c inear-gradient(#ff0000,blue);
 }
 ```
 

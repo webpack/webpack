@@ -26,7 +26,7 @@ Stylesheet[0,39]
 
 ```
 p[href^="https://"]:before {
-top: 0;
+  top: 0;
 }
 ```
 

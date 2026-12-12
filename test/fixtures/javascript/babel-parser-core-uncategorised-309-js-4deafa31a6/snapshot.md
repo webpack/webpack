@@ -20,8 +20,8 @@ Program[0,52] sourceType="module"
 
 ```
 while (true) {
-break;
-there;
+  break;
+  there;
 }
 ```
 

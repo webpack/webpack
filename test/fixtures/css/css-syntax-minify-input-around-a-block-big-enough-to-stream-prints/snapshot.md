@@ -24,49 +24,39 @@ Stylesheet[0,22860]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 28313, sha256 cd43f620ff7d49f3
+length 36497, sha256 de18e2788fffaf49
 @supports (a:b) {
-.p {
-@media print {
-display: -webkit-flex;
-display: flex;
-}
-}
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-col
+  .p {
+    @media print {
+      display: -webkit-flex;
+      display: flex;
+    }
+  }
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+    margin: 2px;
+  }
+
 …
-{
-color: red;
-margin: 676px;
-}
-.c676>d676 {
-color: red;
-margin: 677px;
-}
-.c677>d677 {
-color: red;
-margin: 678px;
-}
-.c678>d678 {
-color: red;
-margin: 679px;
-}
-.c679>d679 {
-color: red;
-margin: 680px;
-}
+  color: red;
+    margin: 677px;
+  }
+  .c677>d677 {
+    color: red;
+    margin: 678px;
+  }
+  .c678>d678 {
+    color: red;
+    margin: 679px;
+  }
+  .c679>d679 {
+    color: red;
+    margin: 680px;
+  }
 }
 ```
 

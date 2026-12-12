@@ -22,7 +22,7 @@ Program[0,50] sourceType="module"
 
 ```
 export async function f() {
-await import("./a");
+  await import("./a");
 }
 ```
 

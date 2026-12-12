@@ -25,7 +25,7 @@ Stylesheet[0,36]
 
 ```
 a {
-border-width: 1px 1px 1px 1px;
+  border-width: 1px 1px 1px 1px;
 }
 ```
 

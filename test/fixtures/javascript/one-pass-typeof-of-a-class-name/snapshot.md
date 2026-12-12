@@ -125,40 +125,48 @@ Program[0,713] sourceType="module"
 ```
 var effects = [];
 function plain() {
-class Empty {}
-return typeof Empty;
+  class Empty {}
+  return typeof Empty;
 }
 function effectful() {
-class Logged {
-static tag=effects.push("static");
-}
-return typeof Logged;
+  class Logged {
+    static tag=effects.push("static");
+  }
+  return typeof Logged;
 }
 function constructed() {
-class Made {}
-return [ typeof Made, new Made instanceof Made ];
+  class Made {}
+  return [typeof Made, new Made instanceof Made];
 }
 function reassigned() {
-class Moved {}
-Moved = 1;
-return typeof Moved;
+  class Moved {}
+  Moved = 1;
+  return typeof Moved;
 }
 function inner() {
-class Self {
-static kind=typeof Self;
-}
-return [ typeof Self, Self.kind ];
+  class Self {
+    static kind=typeof Self;
+  }
+  return [typeof Self, Self.kind];
 }
 function early() {
-try {
-return typeof Later;
-} catch (error) {
-return error.name;
-} finally {
-class Later {}
+  try {
+    return typeof Later;
+  } catch (error) {
+    return error.name;
+  } finally {
+    class Later {}
+  }
 }
-}
-console.log(plain(), effectful(), constructed(), reassigned(), inner(), early(), effects);
+console.log(
+  plain(),
+  effectful(),
+  constructed(),
+  reassigned(),
+  inner(),
+  early(),
+  effects
+);
 ```
 
 ## prints {"mode":"minify"}: code

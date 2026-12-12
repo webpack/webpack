@@ -24,7 +24,7 @@ Stylesheet[0,27]
 
 ```
 .a .b url(p.png) {
-color: red;
+  color: red;
 }
 ```
 

@@ -39,7 +39,7 @@ Stylesheet[0,77]
 
 ```
 a {
-border-radius: var(--foo) var(--foo) / calc(1px + 1px) calc(1px + 1px);
+  border-radius: var(--foo) var(--foo) / calc(1px + 1px) calc(1px + 1px);
 }
 ```
 

@@ -29,12 +29,11 @@ Stylesheet[0,68]
 
 ```
 a:-webkit-autofill {
-color: blue;
+  color: blue;
 }a {
-color: #fff;
-margin: 1px;
-}@keyframes k {
-}
+  color: #fff;
+  margin: 1px;
+}@keyframes k {}
 ```
 
 ## prints {"mode":"minify"}: code

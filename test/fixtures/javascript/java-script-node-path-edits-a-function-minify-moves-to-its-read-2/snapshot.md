@@ -39,13 +39,15 @@ Program[0,88] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var b = g(h, true);
-function h(o, i) {
-o(i);
-}
-window.b = b;
-})();
+(
+  function() {
+    var b = g(h, true);
+    function h(o, i) {
+      o(i);
+    }
+    window.b = b;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

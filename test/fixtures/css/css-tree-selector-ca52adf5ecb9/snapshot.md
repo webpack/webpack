@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 :where(var(--test)) {
-color: red;
+  color: red;
 }
 ```
 

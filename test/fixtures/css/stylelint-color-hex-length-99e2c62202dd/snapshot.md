@@ -25,7 +25,7 @@ Stylesheet[0,43]
 
 ```
 a {
-something: #000000, #ffffff, #ababab;
+  something: #000000, #ffffff, #ababab;
 }
 ```
 

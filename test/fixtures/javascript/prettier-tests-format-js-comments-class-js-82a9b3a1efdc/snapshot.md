@@ -36,12 +36,12 @@ Program[0,122] sourceType="module"
 
 ```
 class C {
-ma() {}
-mb() {}
+  ma() {}
+  mb() {}
 }
 class D {
-ma() {}
-mb() {}
+  ma() {}
+  mb() {}
 }
 ```
 

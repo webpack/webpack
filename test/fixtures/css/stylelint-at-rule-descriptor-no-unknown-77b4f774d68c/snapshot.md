@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 @page {
-color: red;
+  color: red;
 }
 ```
 

@@ -38,9 +38,9 @@ Stylesheet[0,77]
 
 ```
 @media (max-width: 10px) {
-a {
-color: COLOR(RGB(0, 0, 0) Lightness(50%));
-}
+  a {
+    color: COLOR(RGB(0, 0, 0) Lightness(50%));
+  }
 }
 ```
 

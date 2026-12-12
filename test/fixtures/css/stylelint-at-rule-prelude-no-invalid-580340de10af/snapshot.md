@@ -17,8 +17,7 @@ Stylesheet[0,27]
 ## prints {"mode":"beautify"}: code
 
 ```
-@font-palette-values foo {
-}
+@font-palette-values foo {}
 ```
 
 ## prints {"mode":"minify"}: code

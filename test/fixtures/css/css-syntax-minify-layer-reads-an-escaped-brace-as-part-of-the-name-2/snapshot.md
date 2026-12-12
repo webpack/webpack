@@ -28,13 +28,13 @@ Stylesheet[0,38]
 
 ```
 @layer a\{b {
-x {
-c: d;
-}
+  x {
+    c: d;
+  }
 }@layer a\{b {
-y {
-e: f;
-}
+  y {
+    e: f;
+  }
 }
 ```
 

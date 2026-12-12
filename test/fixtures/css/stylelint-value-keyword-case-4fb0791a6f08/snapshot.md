@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-counter-reset: inherit;
+  counter-reset: inherit;
 }
 ```
 

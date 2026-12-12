@@ -24,7 +24,6 @@ Stylesheet[0,22]
 
 ```
 .foo {
-.bar:hover {
-}
+  .bar:hover {}
 }
 ```

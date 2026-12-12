@@ -28,10 +28,10 @@ Stylesheet[0,136]
 
 ```
 a {
-text-decoration: underline;
--webkit-text-decoration: underline;
-text-decoration: underline dotted;
--webkit-text-decoration: underline dotted;
+  text-decoration: underline;
+  -webkit-text-decoration: underline;
+  text-decoration: underline dotted;
+  -webkit-text-decoration: underline dotted;
 }
 ```
 

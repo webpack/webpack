@@ -19,7 +19,10 @@ Program[0,179] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-graphql(schema, `\nmutation     MarkReadNotificationMutation(\n    $input\n    : MarkReadNotificationData!\n  )\n{ markReadNotification(data: $input ) { notification {seenState} } }`);
+graphql(
+  schema,
+  `\nmutation     MarkReadNotificationMutation(\n    $input\n    : MarkReadNotificationData!\n  )\n{ markReadNotification(data: $input ) { notification {seenState} } }`
+);
 ```
 
 ## prints {"mode":"minify"}: code

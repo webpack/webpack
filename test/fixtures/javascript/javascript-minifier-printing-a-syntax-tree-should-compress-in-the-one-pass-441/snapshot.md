@@ -24,12 +24,12 @@ Program[0,49] sourceType="module"
 
 ```
 function f() {
-for (;;) {
-switch (d) {
-case 1:
-continue;
-}
-}
+  for (;;) {
+    switch (d) {
+      case 1:
+      continue;
+    }
+  }
 }
 ```
 

@@ -24,8 +24,8 @@ Stylesheet[0,59]
 
 ```
 a {
-animation: x 2s linear;
-animation-iteration-count: infinite;
+  animation: x 2s linear;
+  animation-iteration-count: infinite;
 }
 ```
 

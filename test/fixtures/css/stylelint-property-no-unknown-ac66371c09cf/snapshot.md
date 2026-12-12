@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 :export {
-my-property: red;
+  my-property: red;
 }
 ```
 

@@ -20,6 +20,5 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@container STYLE(--cards: small) {
-}
+@container STYLE(--cards: small) {}
 ```

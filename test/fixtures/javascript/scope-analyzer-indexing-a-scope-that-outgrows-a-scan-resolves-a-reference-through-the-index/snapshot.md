@@ -63,7 +63,7 @@ let n8;
 let n9;
 let n10;
 function f() {
-return n10;
+  return n10;
 }
 ```
 

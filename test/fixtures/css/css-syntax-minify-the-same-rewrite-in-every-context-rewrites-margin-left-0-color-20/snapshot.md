@@ -27,12 +27,12 @@ Stylesheet[0,79]
 
 ```
 @keyframes k {
-0% {
-margin-left: 0;
-color: red;
-margin-inline-start: 8px;
-display: block;
-}
+  0% {
+    margin-left: 0;
+    color: red;
+    margin-inline-start: 8px;
+    display: block;
+  }
 }
 ```
 

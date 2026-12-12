@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 :root {
---Foo-Bar: 0;
+  --Foo-Bar: 0;
 }
 ```
 

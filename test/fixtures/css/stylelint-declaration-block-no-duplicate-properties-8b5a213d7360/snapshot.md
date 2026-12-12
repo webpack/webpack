@@ -23,9 +23,9 @@ Stylesheet[0,47]
 
 ```
 p {
-width: 100vw;
-width: 50vw;
-height: 100vh;
+  width: 100vw;
+  width: 50vw;
+  height: 100vh;
 }
 ```
 

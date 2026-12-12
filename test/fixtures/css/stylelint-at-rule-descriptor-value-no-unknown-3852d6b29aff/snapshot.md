@@ -21,7 +21,7 @@ Stylesheet[0,41]
 
 ```
 @function --foo() {
-result: var(--bar);
+  result: var(--bar);
 }
 ```
 

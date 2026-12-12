@@ -23,9 +23,9 @@ Stylesheet[0,37]
 
 ```
 .p {
-&:hover {
-border-inline-start: none;
-}
+  &:hover {
+    border-inline-start: none;
+  }
 }
 ```
 

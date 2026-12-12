@@ -21,7 +21,7 @@ Stylesheet[0,49]
 
 ```
 *::--webkit-media-controls-play-button {
-color: red;
+  color: red;
 }
 ```
 

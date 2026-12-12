@@ -61,11 +61,17 @@ Program[0,668] sourceType="module"
 
 ```
 for (const division of collidingDivisions) {
-if (!division.properties.canRemove) {
-if (division.canContainSingleParagraph(startParagraph)) continue; else if (endParagraph !== division.endParagraph && division.canContainSingleParagraph(endParagraph)) continue; else {
-console.warn("deleteSelectedTextAndJoinRemainingNodes(): cannot delete because of must-keep division: " + division.properties.name);
-}
-}
+  if (!division.properties.canRemove) {
+    if (division.canContainSingleParagraph(startParagraph)) continue; else if (
+      endParagraph !== division.endParagraph &&
+        division.canContainSingleParagraph(endParagraph)
+    ) continue; else {
+      console.warn(
+        "deleteSelectedTextAndJoinRemainingNodes(): cannot delete because of must-keep division: " +
+          division.properties.name
+      );
+    }
+  }
 }
 ```
 

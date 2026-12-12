@@ -29,10 +29,10 @@ Stylesheet[0,59]
 
 ```
 @supports (color: red) {
-a {
-color: red;
-}
-color: blue;
+  a {
+    color: red;
+  }
+  color: blue;
 }
 ```
 

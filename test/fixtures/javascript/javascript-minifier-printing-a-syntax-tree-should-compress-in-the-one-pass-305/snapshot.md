@@ -21,9 +21,11 @@ Program[0,42] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-class C extends(function() {
-return B;
-}()){}
+class C extends(
+  function() {
+    return B;
+  }()
+){}
 ```
 
 ## prints {"mode":"minify"}: code

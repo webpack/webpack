@@ -33,7 +33,7 @@ Program[0,63] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(new Error("e").message, [ 1, 2 ].join("-"), isFinite(1));
+console.log(new Error("e").message, [1, 2].join("-"), isFinite(1));
 ```
 
 ## prints {"mode":"minify"}: code

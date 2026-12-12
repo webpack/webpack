@@ -22,7 +22,7 @@ Stylesheet[0,20]
 
 ```
 :not(a,) {
-color: red;
+  color: red;
 }
 ```
 

@@ -29,6 +29,5 @@ Stylesheet[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (min-width: 700px) and (unknown: landscape) {
-}
+@media (min-width: 700px) and (unknown: landscape) {}
 ```

@@ -44,12 +44,12 @@ Document[0,348]
 <?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" id="boo">
 <defs>
   <title id="title1">Fooey</title>
-  <rect id='r1' />
+  <rect id='r1'/>
   <linearGradient id="Polka_Dot_Pattern">
     <stop offset="0.5" stop-color="blue" id="stop1234"/>
   </linearGradient>
 </defs>
-<rect id='r2' fill="url(#Polka_Dot_Pattern)" />
+<rect id='r2' fill="url(#Polka_Dot_Pattern)"/>
 </svg>
 ```
 

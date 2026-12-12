@@ -27,9 +27,9 @@ Stylesheet[0,38]
 
 ```
 .gone,.other {
-margin: 0;
+  margin: 0;
 }.kept {
-padding: 0;
+  padding: 0;
 }
 ```
 

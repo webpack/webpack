@@ -26,59 +26,47 @@ alue="."
 ## prints {"mode":"beautify"}: code
 
 ```
-length 57436, sha256 190a090abf721cb4
+length 76166, sha256 8f900c1f606621a3
 .root {
-color: red;
-& .n0 {
-color: red;
-}
-& .n1 {
-color: red;
-}
-& .n2 {
-color: red;
-}
-& .n3 {
-color: red;
-}
-& .n4 {
-color: red;
-}
-& .n5 {
-color: red;
-}
-& .n6 {
-color: red;
-}
-& .n7 {
-color: red;
-}
-& .n
+  color: red;
+  & .n0 {
+    color: red;
+  }
+  & .n1 {
+    color: red;
+  }
+  & .n2 {
+    color: red;
+  }
+  & .n3 {
+    color: red;
+  }
+  & .n4 {
+    color: red;
+  }
+  & .n5 {
+    color: red;
+  
 …
- .n2333 {
-color: red;
-}
-& .n2334 {
-color: red;
-}
-& .n2335 {
-color: red;
-}
-& .n2336 {
-color: red;
-}
-& .n2337 {
-color: red;
-}
-& .n2338 {
-color: red;
-}
-& .n2339 {
-color: red;
-}
-& .n2340 {
-color: red;
-}
+
+  & .n2335 {
+    color: red;
+  }
+  & .n2336 {
+    color: red;
+  }
+  & .n2337 {
+    color: red;
+  }
+  & .n2338 {
+    color: red;
+  }
+  & .n2339 {
+    color: red;
+  }
+  & .n2340 {
+    color: red;
+  }
 }
 ```
 

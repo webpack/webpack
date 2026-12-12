@@ -19,8 +19,7 @@ Stylesheet[0,22]
 
 ```
 @layer {
-selector {
-}
+  selector {}
 }
 ```
 

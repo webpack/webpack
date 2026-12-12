@@ -31,9 +31,9 @@ Stylesheet[0,60]
 
 ```
 :root {
---bar: 0px;
+  --bar: 0px;
 }a {
-color: calc(var(--foo) + --bar);
+  color: calc(var(--foo) + --bar);
 }
 ```
 

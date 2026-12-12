@@ -34,14 +34,14 @@ Stylesheet[0,82]
 
 ```
 .a {
-color: red;
+  color: red;
 }.b {
-color: blue;
+  color: blue;
 }@font-face {
-font-family: x;
-src: url(a.woff2);
+  font-family: x;
+  src: url(a.woff2);
 }.c {
-color: red;
+  color: red;
 }
 ```
 

@@ -43,9 +43,9 @@ Program[0,100] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-obj = {foo: "", 1: ""};
-obj = {bar: "", 1: ""};
-obj = {"foo-bar": "", 1: ""};
+obj = { foo: "", 1: "" };
+obj = { bar: "", 1: "" };
+obj = { "foo-bar": "", 1: "" };
 ```
 
 ## prints {"mode":"minify"}: code

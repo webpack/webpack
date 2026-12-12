@@ -24,8 +24,8 @@ Stylesheet[0,51]
 
 ```
 a {
-animation: loader 1s infinite;
-animation-delay: .3s;
+  animation: loader 1s infinite;
+  animation-delay: .3s;
 }
 ```
 

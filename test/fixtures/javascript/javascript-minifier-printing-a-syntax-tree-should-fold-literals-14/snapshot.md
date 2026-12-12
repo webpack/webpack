@@ -52,7 +52,7 @@ Program[0,74] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ (y, null) ?? 1, (y, void z) ?? 1, (y, 0) ?? 1, (f(), {}) ?? g(), y ?? 1 ];
+x = [(y, null) ?? 1, (y, void z) ?? 1, (y, 0) ?? 1, (f(), {}) ?? g(), y ?? 1];
 (a = 1, null) ?? f();
 ```
 

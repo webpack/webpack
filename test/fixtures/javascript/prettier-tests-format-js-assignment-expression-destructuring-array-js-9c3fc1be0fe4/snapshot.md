@@ -31,7 +31,8 @@ Program[0,127] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const [width = nextWidth, height = nextHeight, baseline = nextBaseline] = measureText(nextText, getFontString(element));
+const [width = nextWidth, height = nextHeight, baseline = nextBaseline] =
+  measureText(nextText, getFontString(element));
 ```
 
 ## prints {"mode":"minify"}: code

@@ -35,11 +35,11 @@ Stylesheet[131,310]
 
 ```
 .scheme-light-dark {
-color-scheme: light dark;
+  color-scheme: light dark;
 }.b {
-width: my-light-dark(1px);
+  width: my-light-dark(1px);
 }.a {
-color: red;
+  color: red;
 }
 ```
 

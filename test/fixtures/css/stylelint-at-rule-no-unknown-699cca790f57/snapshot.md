@@ -21,7 +21,7 @@ Stylesheet[0,33]
 
 ```
 @page :left {
-margin-left: 4cm;
+  margin-left: 4cm;
 }
 ```
 

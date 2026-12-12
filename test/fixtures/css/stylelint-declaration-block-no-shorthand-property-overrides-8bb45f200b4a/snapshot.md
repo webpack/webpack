@@ -29,10 +29,10 @@ Stylesheet[0,73]
 
 ```
 a {
-border-top-width: 1px;
-top: 0;
-bottom: 3px;
-border: 2px solid blue;
+  border-top-width: 1px;
+  top: 0;
+  bottom: 3px;
+  border: 2px solid blue;
 }
 ```
 

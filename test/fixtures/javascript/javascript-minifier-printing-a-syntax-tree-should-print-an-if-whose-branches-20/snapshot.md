@@ -30,7 +30,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f(v) {
-if (v) ({}).a(); else ({}).a();
+  if (v) ({}).a(); else ({}).a();
 }
 ```
 

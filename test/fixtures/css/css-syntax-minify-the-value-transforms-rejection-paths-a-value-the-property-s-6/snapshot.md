@@ -20,7 +20,7 @@ Stylesheet[0,26]
 
 ```
 a {
-mask-repeat: round round;
+  mask-repeat: round round;
 }
 ```
 

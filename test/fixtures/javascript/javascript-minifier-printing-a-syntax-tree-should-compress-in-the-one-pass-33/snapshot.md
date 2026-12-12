@@ -71,25 +71,25 @@ Program[0,223] sourceType="module"
 
 ```
 function f(a) {
-var a = 1;
-return arguments[0];
+  var a = 1;
+  return arguments[0];
 }
 function g() {
-var b = 1;
-var b = 2;
+  var b = 1;
+  var b = 2;
 }
 function e() {
-var x = 1;
-eval("x");
+  var x = 1;
+  eval("x");
 }
 function w() {
-var c = 1;
+  var c = 1;
 }
 function l() {
-{
-function inner() {}
-}
-var m = -b, n = typeof b;
+  {
+    function inner() {}
+  }
+  var m = -b, n = typeof b;
 }
 ```
 

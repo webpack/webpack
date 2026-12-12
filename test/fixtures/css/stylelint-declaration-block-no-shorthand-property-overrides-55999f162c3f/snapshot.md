@@ -26,10 +26,10 @@ Stylesheet[0,58]
 
 ```
 a {
-@media (color) {
-padding: 10px;
-padding-left: 20px;
-}
+  @media (color) {
+    padding: 10px;
+    padding-left: 20px;
+  }
 }
 ```
 

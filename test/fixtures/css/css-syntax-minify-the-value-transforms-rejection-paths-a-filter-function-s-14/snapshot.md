@@ -19,7 +19,7 @@ Stylesheet[0,24]
 
 ```
 a {
-filter: grayscale(50%);
+  filter: grayscale(50%);
 }
 ```
 

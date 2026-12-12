@@ -18,7 +18,7 @@ Stylesheet[0,8]
 
 ```
 x {
-top: 0;
+  top: 0;
 }
 ```
 

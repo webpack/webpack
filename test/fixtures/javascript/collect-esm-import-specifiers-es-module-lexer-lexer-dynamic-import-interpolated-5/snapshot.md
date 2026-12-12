@@ -22,7 +22,7 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import(`a${{y: 1}}b`);
+import(`a${{ y: 1 }}b`);
 ```
 
 ## prints {"mode":"minify"}: code

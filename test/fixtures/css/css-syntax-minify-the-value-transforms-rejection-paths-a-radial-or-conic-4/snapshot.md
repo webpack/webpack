@@ -33,7 +33,7 @@ Stylesheet[0,80]
 
 ```
 a {
-background: repeating-radial-gradient(10px 20px AT Center Center,red,blue 5px);
+  background: repeating-radial-gradient(10px 20px AT Center Center,red,blue 5px);
 }
 ```
 

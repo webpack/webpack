@@ -23,9 +23,9 @@ Stylesheet[0,95]
 
 ```
 a {
-font-synthesis-weight: aut3;
-font-synthesis-style: none;
-font-synthesis-small-caps: auto;
+  font-synthesis-weight: aut3;
+  font-synthesis-style: none;
+  font-synthesis-small-caps: auto;
 }
 ```
 

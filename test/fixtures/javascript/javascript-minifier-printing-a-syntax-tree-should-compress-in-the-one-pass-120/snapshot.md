@@ -39,8 +39,8 @@ Program[0,59] sourceType="module"
 
 ```
 function f() {
-let a = g(), b = h(a), c = i(b), d;
-j(c, d);
+  let a = g(), b = h(a), c = i(b), d;
+  j(c, d);
 }
 ```
 

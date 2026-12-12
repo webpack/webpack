@@ -29,11 +29,11 @@ Stylesheet[0,52]
 
 ```
 .gone {
-color: red;
+  color: red;
 }.kept {
-color: green;
+  color: green;
 }.other {
-color: blue;
+  color: blue;
 }
 ```
 

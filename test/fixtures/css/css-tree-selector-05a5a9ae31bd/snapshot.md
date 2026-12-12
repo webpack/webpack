@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 :first-line {
-color: red;
+  color: red;
 }
 ```
 

@@ -26,7 +26,7 @@ warning[0,1]:invalid-escape
 ```
 \
  {
-x: y;
+  x: y;
 }
 ```
 

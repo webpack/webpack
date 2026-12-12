@@ -33,12 +33,12 @@ Program[0,66] sourceType="module"
 
 ```
 class B {
-[get];
-foo() {}
+  [get];
+  foo() {}
 }
 class C {
-[set];
-foo(v) {}
+  [set];
+  foo(v) {}
 }
 ```
 

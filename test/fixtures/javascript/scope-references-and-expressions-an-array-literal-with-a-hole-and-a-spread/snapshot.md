@@ -22,7 +22,7 @@ Program[0,21] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-arr = [ a, , b, ...c ];
+arr = [a, , b, ...c];
 ```
 
 ## prints {"mode":"minify"}: code

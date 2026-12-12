@@ -23,7 +23,7 @@ Stylesheet[0,37]
 
 ```
 input[type=BLOCK] {
-display: block;
+  display: block;
 }
 ```
 

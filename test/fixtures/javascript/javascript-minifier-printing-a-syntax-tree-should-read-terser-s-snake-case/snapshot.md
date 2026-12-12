@@ -28,10 +28,10 @@ Program[0,58] sourceType="module"
 
 ```
 function f() {
-function foo() {
-return h();
-}
-g(foo, foo);
+  function foo() {
+    return h();
+  }
+  g(foo, foo);
 }
 ```
 

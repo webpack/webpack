@@ -32,7 +32,14 @@ Program[0,92] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fn(typeof function() {}, typeof "s", typeof `${x}`, typeof undefined, typeof 1, typeof 1n);
+fn(
+  typeof function() {},
+  typeof "s",
+  typeof `${x}`,
+  typeof undefined,
+  typeof 1,
+  typeof 1n
+);
 ```
 
 ## prints {"mode":"minify"}: code

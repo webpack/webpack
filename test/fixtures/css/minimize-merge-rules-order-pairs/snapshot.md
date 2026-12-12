@@ -66,15 +66,15 @@ Stylesheet[229,442]
 
 ```
 .row-late, .cell-late {
-box-shadow: 0 0 red;
+  box-shadow: 0 0 red;
 }.row-late, .cell-late {
-background: white;
-color: black;
+  background: white;
+  color: black;
 }.row-early, .cell-early {
-box-shadow: 0 0 red;
+  box-shadow: 0 0 red;
 }.row-early, .cell-early {
-background: white;
-color: black;
+  background: white;
+  color: black;
 }
 ```
 

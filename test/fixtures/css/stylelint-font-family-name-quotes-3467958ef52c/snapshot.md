@@ -27,7 +27,7 @@ Stylesheet[0,48]
 
 ```
 a {
-font-family: Red/Black, Arial, sans-serif;
+  font-family: Red/Black, Arial, sans-serif;
 }
 ```
 

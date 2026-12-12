@@ -39,9 +39,9 @@ Program[0,122] sourceType="module"
 
 ```
 export default function pick(log) {
-var known = 1;
-if (known) log.push("kept"); else log.push("never");
-return log;
+  var known = 1;
+  if (known) log.push("kept"); else log.push("never");
+  return log;
 }
 ```
 

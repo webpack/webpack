@@ -25,8 +25,8 @@ Stylesheet[0,82]
 
 ```
 a {
--webkit-transition-property: opacity;
--webkit-transition: opacity 1s linear;
+  -webkit-transition-property: opacity;
+  -webkit-transition: opacity 1s linear;
 }
 ```
 

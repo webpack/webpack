@@ -24,9 +24,9 @@ Stylesheet[0,45]
 
 ```
 @supports (display:/* c */grid) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

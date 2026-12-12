@@ -36,19 +36,6 @@ Document[0,234]
     <rect fill="url(#a)" width="64" height="64"/>
     <symbol>
         <linearGradient id="a">
-            <stop offset="5%" stop-color="gold" />
-        </linearGradient>
-    </symbol>
-</svg>
-```
-
-## prints {"mode":"minify"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg">
-    <rect fill="url(#a)" width="64" height="64"/>
-    <symbol>
-        <linearGradient id="a">
             <stop offset="5%" stop-color="gold"/>
         </linearGradient>
     </symbol>

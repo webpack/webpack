@@ -23,8 +23,8 @@ Program[0,69] sourceType="module"
 
 ```
 function f() {
-while (true) {}
-var each;
+  while (true) {}
+  var each;
 }
 ```
 

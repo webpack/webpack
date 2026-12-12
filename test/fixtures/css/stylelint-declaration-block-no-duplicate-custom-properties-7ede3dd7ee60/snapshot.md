@@ -23,7 +23,7 @@ Stylesheet[0,54]
 
 ```
 a {
-color: var(--custom-property, --custom-property);
+  color: var(--custom-property, --custom-property);
 }
 ```
 

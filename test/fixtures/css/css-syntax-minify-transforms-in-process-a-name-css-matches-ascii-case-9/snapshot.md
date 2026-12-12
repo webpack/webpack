@@ -23,7 +23,7 @@ Stylesheet[0,22]
 
 ```
 a[HREF^="HTTP x"] {
-b: c;
+  b: c;
 }
 ```
 

@@ -40,11 +40,13 @@ Program[0,125] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-tt.parenR.updateContext = tt.braceR.updateContext = function() {
-if (this.state.context.length === 1) {
-return;
-}
-};
+tt.parenR.updateContext =
+  tt.braceR.updateContext =
+    function() {
+      if (this.state.context.length === 1) {
+        return;
+      }
+    };
 ```
 
 ## prints {"mode":"minify"}: code

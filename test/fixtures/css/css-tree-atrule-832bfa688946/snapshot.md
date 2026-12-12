@@ -62,6 +62,5 @@ Stylesheet[0,110]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media all and (min-width: 500px), only screen, (200px < width) and ((foo: 1/2) or (100px > width > 200px)) {
-}
+@media all and (min-width: 500px), only screen, (200px < width) and ((foo: 1/2) or (100px > width > 200px)) {}
 ```

@@ -37,8 +37,8 @@ Program[0,71] sourceType="module"
 
 ```
 function f(a, b = a, [c, d = c] = a, ...rest) {
-var a2;
-return a + c;
+  var a2;
+  return a + c;
 }
 ```
 

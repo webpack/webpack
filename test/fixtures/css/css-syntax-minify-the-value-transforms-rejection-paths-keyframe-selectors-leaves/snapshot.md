@@ -21,9 +21,9 @@ Stylesheet[0,23]
 
 ```
 @media print {
-a {
-from: 1;
-}
+  a {
+    from: 1;
+  }
 }
 ```
 

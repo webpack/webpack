@@ -78,22 +78,22 @@ Program[0,274] sourceType="module"
 ```
 var calls = 0;
 function count() {
-calls++;
-return calls;
+  calls++;
+  return calls;
 }
 function step() {
-calls += 10;
-return calls;
+  calls += 10;
+  return calls;
 }
 function once() {
-calls++;
-return calls;
+  calls++;
+  return calls;
 }
 function run() {
-!once();
-!count();
-void count();
-return calls;
+  !once();
+  !count();
+  void count();
+  return calls;
 }
 console.log(run());
 !step();

@@ -30,11 +30,11 @@ Stylesheet[0,45]
 
 ```
 nav a {
-color: red;
+  color: red;
 }p {
-color: blue;
+  color: blue;
 }ul li {
-color: red;
+  color: red;
 }
 ```
 

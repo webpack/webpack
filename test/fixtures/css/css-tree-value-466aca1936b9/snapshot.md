@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-p: expression(expression());
+  p: expression(expression());
 }
 ```
 

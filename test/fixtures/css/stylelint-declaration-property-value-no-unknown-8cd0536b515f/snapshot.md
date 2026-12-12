@@ -36,13 +36,13 @@ Stylesheet[0,125]
 
 ```
 a {
---foo: 10px;
+  --foo: 10px;
 }a {
---foo: 10px 10vh;
+  --foo: 10px 10vh;
 }@property --foo {
-syntax: "<length>+";
-inherits: false;
-initial-value: 10px;
+  syntax: "<length>+";
+  inherits: false;
+  initial-value: 10px;
 }
 ```
 

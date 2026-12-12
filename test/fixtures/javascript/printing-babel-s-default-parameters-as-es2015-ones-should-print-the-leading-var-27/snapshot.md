@@ -29,8 +29,8 @@ Program[0,46] sourceType="module"
 
 ```
 function f(a) {
-var b = a ? arguments[1] : 5;
-return b;
+  var b = a ? arguments[1] : 5;
+  return b;
 }
 ```
 

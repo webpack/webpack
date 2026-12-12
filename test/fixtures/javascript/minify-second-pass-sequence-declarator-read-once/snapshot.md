@@ -39,14 +39,16 @@ Program[0,111] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-const r = f();
-console.log(r);
-function f() {
-console.log("REQUIRE");
-return 1;
-}
-})();
+(
+  function() {
+    const r = f();
+    console.log(r);
+    function f() {
+      console.log("REQUIRE");
+      return 1;
+    }
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

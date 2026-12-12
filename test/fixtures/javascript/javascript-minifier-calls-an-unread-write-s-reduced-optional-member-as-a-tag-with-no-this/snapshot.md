@@ -53,12 +53,12 @@ Program[0,285] sourceType="module"
 
 ```
 export function a(o) {
-var t;
-return (t = (() => o?.f)())`x`;
+  var t;
+  return (t = (() => o?.f)())`x`;
 }
 export function b(f) {
-var t;
-return (t = (() => f?.())())`x`;
+  var t;
+  return (t = (() => f?.())())`x`;
 }
 ```
 

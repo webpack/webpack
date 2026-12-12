@@ -25,45 +25,37 @@ Stylesheet[0,74096]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 88503, sha256 1939e1ee0a27b193
+length 110105, sha256 6201585d1b3ad5d9
 @media screen {
-.c0>d0:hover {
-color: red;
-margin: 1px;
-}
-.c1>d1:hover {
-color: red;
-margin: 2px;
-}
-.c2>d2:hover {
-color: red;
-margin: 3px;
-}
-.c3>d3:hover {
-color: red;
-margin: 4px;
-}
-.c4>d4:hover {
-c
+  .c0>d0:hover {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1:hover {
+    color: red;
+    margin: 2px;
+  }
+  .c2>d2:hover {
+    color: red;
+    margin: 3px;
+  }
+  .c3>d3:hover {
+    c
 …
- {
-color: red;
-margin: 1797px;
-}
-.c1797>d1797:hover {
-color: red;
-margin: 1798px;
-}
-.c1798>d1798:hover {
-color: red;
-margin: 1799px;
-}
-.c1799>d1799:hover {
-color: red;
-margin: 1800px;
-}
+797>d1797:hover {
+    color: red;
+    margin: 1798px;
+  }
+  .c1798>d1798:hover {
+    color: red;
+    margin: 1799px;
+  }
+  .c1799>d1799:hover {
+    color: red;
+    margin: 1800px;
+  }
 }x {
-y: 0px;
+  y: 0px;
 }
 ```
 

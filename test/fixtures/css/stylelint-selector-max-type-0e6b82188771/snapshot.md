@@ -24,6 +24,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo:nth-child(3n + 1) {
-}
+.foo:nth-child(3n + 1) {}
 ```

@@ -42,10 +42,10 @@ Program[0,92] sourceType="module"
 init();
 var A = 4;
 export default function() {
-return A;
+  return A;
 }
 function g() {
-return A;
+  return A;
 }
 console.log(g(), g());
 ```

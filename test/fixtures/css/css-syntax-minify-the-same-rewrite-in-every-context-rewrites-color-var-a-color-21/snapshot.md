@@ -22,9 +22,9 @@ Stylesheet[0,32]
 
 ```
 @keyframes k {
-0% {
-color: var(--b);
-}
+  0% {
+    color: var(--b);
+  }
 }
 ```
 

@@ -450,118 +450,147 @@ Program[0,2045] sourceType="module"
 
 ```
 function a(s) {
-var t;
-return (t = s = 2)`x`;
+  var t;
+  return (t = s = 2)`x`;
 }
 function b(f) {
-var t, s;
-return (t = s = f)`x`;
+  var t, s;
+  return (t = s = f)`x`;
 }
 function c(o) {
-var t, s;
-return (t = s = o.f)`x`;
+  var t, s;
+  return (t = s = o.f)`x`;
 }
 function d() {
-var t;
-return (t = Math.abs(-1) + 0)`x`;
+  var t;
+  return (t = Math.abs(-1) + 0)`x`;
 }
 function e() {
-var t;
-return (t = "a" + "b")`x`;
+  var t;
+  return (t = "a" + "b")`x`;
 }
 function g() {
-var t;
-return (t = 1 + 2)`x`;
+  var t;
+  return (t = 1 + 2)`x`;
 }
 function h() {
-var t;
-return (t = /a/)`x`;
+  var t;
+  return (t = /a/)`x`;
 }
 function k(f, g) {
-var t;
-return (t = (f(), g))`x`;
+  var t;
+  return (t = (f(), g))`x`;
 }
 function m() {
-var t, r;
-(t = function() {
-r = "called";
-})`x`;
-return r;
+  var t, r;
+  (
+    t =
+      function() {
+        r = "called";
+      }
+  )`x`;
+  return r;
 }
 function n() {
-var t;
-(t = {})`x`;
+  var t;
+  (t = {})`x`;
 }
 function p() {
-var t;
-return (t = true)`x`;
+  var t;
+  return (t = true)`x`;
 }
 function q(f) {
-var t;
-return (t = {a: f}.a)`x`;
+  var t;
+  return (t = { a: f }.a)`x`;
 }
 function r(f) {
-var t;
-return (t = {a: f}.a)();
+  var t;
+  return (t = { a: f }.a)();
 }
 function u() {
-var t;
-return (t = {})`x`;
+  var t;
+  return (t = {})`x`;
 }
 function v() {
-var t;
-return (t = class {})`x`;
+  var t;
+  return (t = class {})`x`;
 }
 function w() {
-var t;
-return (t = class {}.x)`x`;
+  var t;
+  return (t = class {}.x)`x`;
 }
 function x() {
-var t;
-return (t = {a: tag}).a`x`;
+  var t;
+  return (t = { a: tag }).a`x`;
 }
 function y() {
-var t;
-return (t = function() {
-return 1;
-})();
+  var t;
+  return (
+    t = function() {
+      return 1;
+    }
+  )();
 }
 function z() {
-var t;
-return (t = function() {})();
+  var t;
+  return (t = function() {})();
 }
 function aa() {
-var t;
-return (t = function() {})() + 1;
+  var t;
+  return (t = function() {})() + 1;
 }
 function bb() {
-var t;
-(t = function() {})();
-return 2;
+  var t;
+  (t = function() {})();
+  return 2;
 }
 function tag() {
-"use strict";
-return this === undefined ? "unbound" : "bound";
+  "use strict";
+  return this === undefined ? "unbound" : "bound";
 }
-[ function() {
-return a(0);
-}, function() {
-return b(tag);
-}, function() {
-return c({f: tag});
-}, d, e, g, h, function() {
-return k(tag, tag);
-}, m, n, p, function() {
-return q(tag);
-}, function() {
-return r(tag);
-}, u, v, w, x, y, z, aa, bb ].forEach(function(run, i) {
-try {
-console.log(i, String(run()));
-} catch (err) {
-console.log(i, err.constructor.name);
-}
-});
+[
+  function() {
+    return a(0);
+  },
+  function() {
+    return b(tag);
+  },
+  function() {
+    return c({ f: tag });
+  },
+  d,
+  e,
+  g,
+  h,
+  function() {
+    return k(tag, tag);
+  },
+  m,
+  n,
+  p,
+  function() {
+    return q(tag);
+  },
+  function() {
+    return r(tag);
+  },
+  u,
+  v,
+  w,
+  x,
+  y,
+  z,
+  aa,
+  bb
+].forEach(
+  function(run, i) {
+    try {
+      console.log(i, String(run()));
+    } catch (err) {
+      console.log(i, err.constructor.name);
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

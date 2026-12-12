@@ -33,11 +33,13 @@ Program[0,55] sourceType="module"
 
 ```
 function f() {
-(function() {
-var y = g();
-h(y, y);
-})();
-return k;
+  (
+    function() {
+      var y = g();
+      h(y, y);
+    }
+  )();
+  return k;
 }
 ```
 

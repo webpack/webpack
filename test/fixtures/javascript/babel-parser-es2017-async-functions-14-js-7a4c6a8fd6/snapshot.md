@@ -22,9 +22,10 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var foo = async function(promise) {
-await promise;
-};
+var foo =
+  async function(promise) {
+    await promise;
+  };
 ```
 
 ## prints {"mode":"minify"}: code

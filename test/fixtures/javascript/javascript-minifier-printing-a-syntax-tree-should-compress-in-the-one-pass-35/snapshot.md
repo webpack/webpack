@@ -30,9 +30,9 @@ Program[0,41] sourceType="module"
 
 ```
 {
-using a = b();
-using c = d();
-f(a, c);
+  using a = b();
+  using c = d();
+  f(a, c);
 }
 ```
 

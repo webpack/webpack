@@ -18,7 +18,7 @@ Stylesheet[0,34]
 
 ```
 a {
-grid-template-areas: "... ... a";
+  grid-template-areas: "... ... a";
 }
 ```
 

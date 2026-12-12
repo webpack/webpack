@@ -28,7 +28,7 @@ Stylesheet[0,30]
 
 ```
 :has(.a , .b) {
-color: red;
+  color: red;
 }
 ```
 

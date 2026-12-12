@@ -22,7 +22,7 @@ warning[9,10]:unexpected-right-curly-bracket
 
 ```
 a {
-color;
+  color;
 }
 ```
 

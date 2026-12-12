@@ -40,11 +40,11 @@ Program[0,132] sourceType="module"
 
 ```
 function h() {
-return a || b;
-return a = 1;
-return a.b.c();
-return a, b;
-return a[0];
+  return a || b;
+  return a = 1;
+  return a.b.c();
+  return a, b;
+  return a[0];
 }
 ```
 

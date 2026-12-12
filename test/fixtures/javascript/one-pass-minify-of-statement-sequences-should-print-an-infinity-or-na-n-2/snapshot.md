@@ -44,7 +44,7 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ 1 / 0, -1 / 0, a / (1 / 0), {[1 / 0]: 1}, Infinity, 2 * "a", 3 / 0 * 2 ];
+x = [1 / 0, -1 / 0, a / (1 / 0), { [1 / 0]: 1 }, Infinity, 2 * "a", 3 / 0 * 2];
 ```
 
 ## prints {"mode":"minify"}: code

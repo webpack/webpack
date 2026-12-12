@@ -21,7 +21,7 @@ Program[0,30] sourceType="module"
 
 ```
 class A {
-async* a() {}
+  async* a() {}
 }
 ```
 

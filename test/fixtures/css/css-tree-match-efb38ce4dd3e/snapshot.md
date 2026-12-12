@@ -22,7 +22,7 @@ Stylesheet[0,19]
 
 ```
 a {
-p: from from from;
+  p: from from from;
 }
 ```
 

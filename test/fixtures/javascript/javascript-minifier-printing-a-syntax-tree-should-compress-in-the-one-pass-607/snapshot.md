@@ -46,9 +46,9 @@ Program[0,66] sourceType="module"
 x = y + c;
 if (x) y + c; else d();
 function f() {
-x = y + c;
-if (x) return a;
-return b;
+  x = y + c;
+  if (x) return a;
+  return b;
 }
 ```
 

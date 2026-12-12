@@ -36,13 +36,13 @@ Stylesheet[0,107]
 
 ```
 a {
-color: red;
+  color: red;
 }b:hover {
-color: red;
+  color: red;
 }c {
-color: red;
+  color: red;
 }b {
-color: red;
+  color: red;
 }
 ```
 

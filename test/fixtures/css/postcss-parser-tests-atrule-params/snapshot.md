@@ -20,6 +20,5 @@ Stylesheet[0,70]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-moz-document url("example.com/{") {
-}
+@-moz-document url("example.com/{") {}
 ```

@@ -100,8 +100,8 @@ Program[0,416] sourceType="module"
 ```
 var log = [];
 function g(value) {
-log.push(value);
-return value;
+  log.push(value);
+  return value;
 }
 var a = 1;
 a == `x${g(2)}`;

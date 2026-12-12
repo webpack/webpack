@@ -33,9 +33,9 @@ Stylesheet[0,53]
 
 ```
 @media (color) or (480px<=width<=768px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

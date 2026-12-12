@@ -22,7 +22,7 @@ Program[0,40] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {async} = require("../lang/task");
+const { async } = require("../lang/task");
 ```
 
 ## prints {"mode":"minify"}: code

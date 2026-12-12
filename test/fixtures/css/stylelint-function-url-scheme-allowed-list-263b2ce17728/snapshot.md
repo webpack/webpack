@@ -28,7 +28,7 @@ warning[28,29]:unexpected-character-in-url
 
 ```
 a {
-background: url(http://$(host)/path);
+  background: url(http://$(host)/path);
 }
 ```
 

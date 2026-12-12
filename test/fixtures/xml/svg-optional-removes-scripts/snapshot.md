@@ -50,7 +50,10 @@ Document[0,502]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml" xmlns:x="urn:x" onload="init()">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:h="http://www.w3.org/1999/xhtml"
+  xmlns:x="urn:x" onload="init()"
+>
 	<script>function init() {}</script>
 	<h:script>alert(1)</h:script>
 	<x:script>kept</x:script>

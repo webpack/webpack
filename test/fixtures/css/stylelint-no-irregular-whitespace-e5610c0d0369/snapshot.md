@@ -21,7 +21,7 @@ Stylesheet[0,39]
 
 ```
 a {
-grid-template-areas: "a a" "b b";
+  grid-template-areas: "a a" "b b";
 }
 ```
 

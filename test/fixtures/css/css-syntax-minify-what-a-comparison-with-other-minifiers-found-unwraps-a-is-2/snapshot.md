@@ -26,7 +26,7 @@ Stylesheet[0,26]
 
 ```
 .a:is(:hover)::before {
-x: 1;
+  x: 1;
 }
 ```
 

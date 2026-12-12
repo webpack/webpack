@@ -34,8 +34,8 @@ Stylesheet[0,55]
 
 ```
 a {
-color: #00747a;
-color: rgb(from oklch(.5 .1 200) r g b);
+  color: #00747a;
+  color: rgb(from oklch(.5 .1 200) r g b);
 }
 ```
 

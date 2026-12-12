@@ -19,7 +19,6 @@ Stylesheet[0,32]
 
 ```
 @media {
-a {
-}
+  a {}
 }
 ```

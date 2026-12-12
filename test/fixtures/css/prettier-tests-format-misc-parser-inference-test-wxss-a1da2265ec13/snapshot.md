@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 view.foo {
-font-size: 14rpx;
+  font-size: 14rpx;
 }
 ```
 

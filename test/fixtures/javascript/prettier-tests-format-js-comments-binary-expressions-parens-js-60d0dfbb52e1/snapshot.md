@@ -34,7 +34,11 @@ Program[0,286] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Math.min(document.body.scrollHeight - (window.scrollY + window.innerHeight) - devsite_footer_height, 0);
+Math.min(
+  document.body.scrollHeight - (window.scrollY + window.innerHeight) -
+    devsite_footer_height,
+  0
+);
 ```
 
 ## prints {"mode":"minify"}: code

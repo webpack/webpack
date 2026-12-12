@@ -19,7 +19,7 @@ Stylesheet[0,36]
 
 ```
 a {
--moz-background-size: contain;
+  -moz-background-size: contain;
 }
 ```
 

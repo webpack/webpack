@@ -21,7 +21,7 @@ Stylesheet[0,38]
 
 ```
 a {
-scrollbar-color: red Background;
+  scrollbar-color: red Background;
 }
 ```
 

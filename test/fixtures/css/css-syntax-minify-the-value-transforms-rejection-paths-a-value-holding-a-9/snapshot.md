@@ -21,7 +21,7 @@ Stylesheet[0,36]
 
 ```
 a {
-background: var(--a)url("a b.png");
+  background: var(--a)url("a b.png");
 }
 ```
 

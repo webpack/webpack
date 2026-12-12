@@ -29,10 +29,10 @@ Stylesheet[0,52]
 
 ```
 @supports (display:grid) {
-.a {
-gap: 1px;
-grid: auto/auto;
-}
+  .a {
+    gap: 1px;
+    grid: auto/auto;
+  }
 }
 ```
 

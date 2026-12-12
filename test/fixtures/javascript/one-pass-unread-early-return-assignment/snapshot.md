@@ -59,16 +59,18 @@ Program[0,198] sourceType="module"
 ```
 var target, n = 0;
 function check() {
-return n++ > 0;
+  return n++ > 0;
 }
 function arg() {
-return 0;
+  return 0;
 }
-(function(unused) {
-if (check()) return;
-var dead = target = 1;
-unused;
-})(arg());
+(
+  function(unused) {
+    if (check()) return;
+    var dead = target = 1;
+    unused;
+  }
+)(arg());
 console.log(target);
 ```
 

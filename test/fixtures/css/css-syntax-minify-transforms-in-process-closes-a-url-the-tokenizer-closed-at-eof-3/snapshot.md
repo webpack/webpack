@@ -24,7 +24,7 @@ error[24,24]:eof-in-url
 
 ```
 a {
-background: url(a.png\\);
+  background: url(a.png\\);
 }
 ```
 

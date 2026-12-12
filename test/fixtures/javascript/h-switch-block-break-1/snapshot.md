@@ -41,23 +41,23 @@ Program[0,117] sourceType="module"
 
 ```
 switch (1) {
-case 1:
-case 2:
-{
-break;
-}
-case 3:
-default:
-b();
+  case 1:
+  case 2:
+  {
+    break;
+  }
+  case 3:
+  default:
+  b();
 }
 switch (1) {
-case 1:
-x();
-{
-break;
-}
-default:
-b();
+  case 1:
+  x();
+  {
+    break;
+  }
+  default:
+  b();
 }
 ```
 

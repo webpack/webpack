@@ -31,8 +31,8 @@ Program[0,58] sourceType="module"
 
 ```
 function outer() {
-var a = 1, b = 2;
-return a + b;
+  var a = 1, b = 2;
+  return a + b;
 }
 outer();
 ```

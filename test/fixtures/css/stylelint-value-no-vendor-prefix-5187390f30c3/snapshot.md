@@ -19,7 +19,7 @@ Stylesheet[0,35]
 
 ```
 a {
-list-style-type: -moz-hangul;
+  list-style-type: -moz-hangul;
 }
 ```
 

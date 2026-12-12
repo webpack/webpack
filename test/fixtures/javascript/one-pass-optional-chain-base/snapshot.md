@@ -108,7 +108,7 @@ var i = 0;
 (i++, null)?.[i++].c?.(i++);
 var kept = (i++, null)?.d;
 (i++, {})?.e;
-const obj = {key: 42};
+const obj = { key: 42 };
 const val = obj.key?.toString();
 console.log(i, kept, val);
 ```

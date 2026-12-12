@@ -27,9 +27,9 @@ Stylesheet[0,44]
 
 ```
 .a::-ms-clear {
-display: none;
+  display: none;
 }.b {
-display: none;
+  display: none;
 }
 ```
 

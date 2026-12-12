@@ -16,7 +16,7 @@ Program[0,6] sourceType="module"
 
 ```
 {
-{}
+  {}
 }
 ```
 

@@ -32,13 +32,13 @@ Stylesheet[0,43]
 
 ```
 a {
-b {
-&:nest {
-&:nest-lvl2 {
-top: 0;
-}
-}
-}
+  b {
+    &:nest {
+      &:nest-lvl2 {
+        top: 0;
+      }
+    }
+  }
 }
 ```
 

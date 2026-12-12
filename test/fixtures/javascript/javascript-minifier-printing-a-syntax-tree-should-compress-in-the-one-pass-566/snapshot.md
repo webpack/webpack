@@ -92,7 +92,7 @@ Program[0,238] sourceType="module"
 f(g());
 f(1, g(), h());
 new F(g());
-f({a: g()}.b);
+f({ a: g() }.b);
 x = (f(g(), h()), 1);
 x = void f(g(), h());
 a.b(g(), (h(), k()));

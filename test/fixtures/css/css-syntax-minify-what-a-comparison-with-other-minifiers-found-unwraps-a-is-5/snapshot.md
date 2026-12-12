@@ -23,7 +23,7 @@ Stylesheet[0,15]
 
 ```
 .a:hover>b {
-x: 1;
+  x: 1;
 }
 ```
 

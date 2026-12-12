@@ -24,6 +24,5 @@ Stylesheet[0,37]
 ## prints {"mode":"beautify"}: code
 
 ```
-@container foo-bar (width > 400px) {
-}
+@container foo-bar (width > 400px) {}
 ```

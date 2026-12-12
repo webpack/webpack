@@ -247,48 +247,52 @@ call = call();
 fn = function() {};
 arrow = () => {};
 newFoo = new Foo;
-c = class {
-constructor() {}
-method() {}
-get getter() {}
-};
-object = {method() {}, get getter() {}};
+c =
+  class {
+    constructor() {}
+    method() {}
+    get getter() {}
+  };
+object = { method() {}, get getter() {} };
 array = [];
 object = {};
 call = call();
 fn = function() {};
 arrow = () => {};
 newFoo = new Foo;
-c = class {
-constructor() {}
-method() {}
-get getter() {}
-};
-object = {method() {}, get getter() {}};
+c =
+  class {
+    constructor() {}
+    method() {}
+    get getter() {}
+  };
+object = { method() {}, get getter() {} };
 array = [];
 object = {};
 call = call();
 fn = function() {};
 arrow = () => {};
 newFoo = new Foo;
-c = class {
-constructor() {}
-method() {}
-get getter() {}
-};
-object = {method() {}, get getter() {}};
+c =
+  class {
+    constructor() {}
+    method() {}
+    get getter() {}
+  };
+object = { method() {}, get getter() {} };
 array = [];
 object = {};
 call = call();
 fn = function() {};
 arrow = () => {};
 newFoo = new Foo;
-c = class {
-constructor() {}
-method() {}
-get getter() {}
-};
-object = {method() {}, get getter() {}};
+c =
+  class {
+    constructor() {}
+    method() {}
+    get getter() {}
+  };
+object = { method() {}, get getter() {} };
 ```
 
 ## prints {"mode":"minify"}: code

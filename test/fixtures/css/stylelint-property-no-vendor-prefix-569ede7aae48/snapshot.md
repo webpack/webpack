@@ -21,8 +21,8 @@ Stylesheet[0,43]
 
 ```
 a {
-color: pink;
---webkit-transform: 1px;
+  color: pink;
+  --webkit-transform: 1px;
 }
 ```
 

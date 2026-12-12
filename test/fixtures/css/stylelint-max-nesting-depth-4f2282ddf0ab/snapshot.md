@@ -37,15 +37,15 @@ Stylesheet[0,54]
 
 ```
 a {
-b {
-&:hover {
-&:focus {
-&:otherone {
-top: 0;
-}
-}
-}
-}
+  b {
+    &:hover {
+      &:focus {
+        &:otherone {
+          top: 0;
+        }
+      }
+    }
+  }
 }
 ```
 

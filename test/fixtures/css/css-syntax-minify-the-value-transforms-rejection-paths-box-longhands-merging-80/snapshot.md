@@ -25,7 +25,7 @@ Stylesheet[0,43]
 
 ```
 .a:has(> :-ms-input-placeholder) {
-color: red;
+  color: red;
 }
 ```
 

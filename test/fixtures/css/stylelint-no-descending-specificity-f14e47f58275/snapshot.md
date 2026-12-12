@@ -31,11 +31,11 @@ Stylesheet[0,45]
 
 ```
 a {
-& > b {
-color: red;
-}
+  & > b {
+    color: red;
+  }
 }b {
-color: red;
+  color: red;
 }
 ```
 

@@ -24,9 +24,9 @@ Stylesheet[0,45]
 
 ```
 .p {
-&:hover {
-padding: env(safe-area-inset-top);
-}
+  &:hover {
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

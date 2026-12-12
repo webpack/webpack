@@ -27,9 +27,8 @@ warning[23,24]:newline-in-string
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}b {
-color: 'pink }
+a {}b {
+  color: 'pink }
 ;
 }
 ```

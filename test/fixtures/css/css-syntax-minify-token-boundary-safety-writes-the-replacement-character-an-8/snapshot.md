@@ -18,7 +18,7 @@ Stylesheet[0,11]
 
 ```
 a {
---x: foo\\;
+  --x: foo\\;
 }
 ```
 

@@ -32,8 +32,8 @@ Program[0,57] sourceType="module"
 
 ```
 export function r(g) {
-Object[g] = 1;
-return Object.keys([ 1 ]);
+  Object[g] = 1;
+  return Object.keys([1]);
 }
 ```
 

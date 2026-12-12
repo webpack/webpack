@@ -42,10 +42,11 @@ Program[0,70] sourceType="module"
 
 ```
 function f() {
-var t = function() {
-return {a: 1};
-};
-t().a++;
+  var t =
+    function() {
+      return { a: 1 };
+    };
+  t().a++;
 }
 f();
 console.log(1);

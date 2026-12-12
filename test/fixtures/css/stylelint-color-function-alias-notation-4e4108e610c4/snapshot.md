@@ -24,7 +24,7 @@ Stylesheet[0,29]
 
 ```
 a {
-color: HSL(270 60% 70%);
+  color: HSL(270 60% 70%);
 }
 ```
 

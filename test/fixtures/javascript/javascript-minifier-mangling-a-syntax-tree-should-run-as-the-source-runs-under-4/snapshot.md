@@ -49,19 +49,20 @@ Program[0,130] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-result = function() {
-var o = [];
-try {
-throw 1;
-} catch (e) {
-try {
-throw 2;
-} catch (f) {
-o.push(e, f);
-}
-}
-return o.join();
-}();
+result =
+  function() {
+    var o = [];
+    try {
+      throw 1;
+    } catch (e) {
+      try {
+        throw 2;
+      } catch (f) {
+        o.push(e, f);
+      }
+    }
+    return o.join();
+  }();
 ```
 
 ## prints {"mode":"minify"}: code

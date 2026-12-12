@@ -23,8 +23,8 @@ Stylesheet[0,46]
 
 ```
 a {
-grid-template: "a"1fr/1fr;
-grid-auto-flow: row;
+  grid-template: "a"1fr/1fr;
+  grid-auto-flow: row;
 }
 ```
 

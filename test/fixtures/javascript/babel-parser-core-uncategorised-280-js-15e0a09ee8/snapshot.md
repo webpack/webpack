@@ -21,7 +21,7 @@ Program[0,34] sourceType="module"
 
 ```
 try {} finally {
-cleanup(stuff);
+  cleanup(stuff);
 }
 ```
 

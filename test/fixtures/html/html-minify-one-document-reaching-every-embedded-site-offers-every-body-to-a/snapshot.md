@@ -69,9 +69,14 @@ Document[0,1215]
 <script>  var  a  =  1 ;  function  f ( ) { return  a }  </script>
 </head>
 <body>
-<p style="  COLOR : #ff0000 ;  margin : 10px 10px 10px 10px  " onclick="  f( 1 )  ;  g( 2 )  ;  h( 3 )  ">styled</p>
-<svg viewBox="0 0 2 2">   <rect  fill="red"  />   </svg>
-<iframe srcdoc="&lt;!-- c --&gt;&lt;style&gt;.s{ color : #ff0000 }&lt;/style&gt;&lt;p&gt;   deep   &lt;/p&gt;"></iframe>
+<p
+  style="  COLOR : #ff0000 ;  margin : 10px 10px 10px 10px  "
+  onclick="  f( 1 )  ;  g( 2 )  ;  h( 3 )  "
+>styled</p>
+<svg viewBox="0 0 2 2">   <rect fill="red"/>   </svg>
+<iframe
+  srcdoc="&lt;!-- c --&gt;&lt;style&gt;.s{ color : #ff0000 }&lt;/style&gt;&lt;p&gt;   deep   &lt;/p&gt;"
+></iframe>
 <iframe srcdoc=&lt;p&gt;bare&lt;/p&gt;></iframe>
 
 </body></html>

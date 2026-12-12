@@ -115,10 +115,23 @@ Program[0,665] sourceType="module"
 ```
 (b => c => d => 3)(x);
 function f(a = fooLorem => bazIpsum => barLorem => 3) {}
-(fooLoremIpsumFactory => bazLoremIpsumFactory => barLoremIpsumServiceFactory => 3)(x);
-(b => c => d => b + fooLoremIpsumFactory(c) - bazLoremIpsumFactory(b + d))(x, fooLoremIpsumFactory, fooLoremIpsumFactory);
-(fooLorem => bazIpsum => barLorem => b + fooLoremIpsumFactory(c) - bazLoremIpsumFactory(b + d))(boo);
-(fooLoremIpsumFactory => bazLoremIpsumFactory => barLoremIpsumServiceFactory => b + fooLoremIpsumFactory(c) - bazLoremIpsumFactory(b + d))(x);
+(
+  fooLoremIpsumFactory => bazLoremIpsumFactory => barLoremIpsumServiceFactory => 3
+)(x);
+(b => c => d => b + fooLoremIpsumFactory(c) - bazLoremIpsumFactory(b + d))(
+  x,
+  fooLoremIpsumFactory,
+  fooLoremIpsumFactory
+);
+(
+  fooLorem => bazIpsum => barLorem => b + fooLoremIpsumFactory(c) -
+    bazLoremIpsumFactory(b + d)
+)(boo);
+(
+  fooLoremIpsumFactory => bazLoremIpsumFactory => barLoremIpsumServiceFactory => b +
+      fooLoremIpsumFactory(c) -
+    bazLoremIpsumFactory(b + d)
+)(x);
 ```
 
 ## prints {"mode":"minify"}: code

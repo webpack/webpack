@@ -22,9 +22,11 @@ Program[0,44] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-f(async function(promise) {
-await promise;
-});
+f(
+  async function(promise) {
+    await promise;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

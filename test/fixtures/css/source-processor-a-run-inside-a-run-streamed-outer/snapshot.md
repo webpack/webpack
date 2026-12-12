@@ -24,44 +24,39 @@ Stylesheet[0,168021]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 144020, sha256 fd11a1a372ae7cb6
+length 168022, sha256 1b8cff7d05b83931
 a {
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-colo
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+
 …
-ed;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
-color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
+  color: red;
 }b {
-top: 0px;
+  top: 0px;
 }
 ```
 

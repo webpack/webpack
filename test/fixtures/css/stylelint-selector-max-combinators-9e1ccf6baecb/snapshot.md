@@ -23,9 +23,8 @@ Stylesheet[0,22]
 
 ```
 foo {
-bar {
-baz {
-}
-}
+  bar {
+    baz {}
+  }
 }
 ```

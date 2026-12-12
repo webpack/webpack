@@ -25,7 +25,7 @@ Stylesheet[0,30]
 
 ```
 a {
-margin: 0 10PX 5rem 2in;
+  margin: 0 10PX 5rem 2in;
 }
 ```
 

@@ -56,19 +56,19 @@ Program[0,108] sourceType="module"
 
 ```
 function f() {
-if (a && b) return;
-c();
-d();
+  if (a && b) return;
+  c();
+  d();
 }
 function g() {
-if (a === b) return;
-c();
-d();
+  if (a === b) return;
+  c();
+  d();
 }
 function h() {
-if (a < b) return;
-c();
-d();
+  if (a < b) return;
+  c();
+  d();
 }
 ```
 

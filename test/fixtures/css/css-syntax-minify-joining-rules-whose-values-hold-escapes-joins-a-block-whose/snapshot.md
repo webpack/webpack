@@ -32,10 +32,10 @@ warning[48,49]:newline-in-string
 
 ```
 .a {
-position: relative;
+  position: relative;
 }.a {
-display: block;
-content: "x
+  display: block;
+  content: "x
 ;
 }
 ```

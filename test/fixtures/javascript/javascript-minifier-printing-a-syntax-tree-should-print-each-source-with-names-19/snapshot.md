@@ -38,18 +38,18 @@ Program[0,90] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-b();
-default:
-c();
+  case 1:
+  b();
+  default:
+  c();
 }
 switch (x) {}
 try {
-a;
+  a;
 } catch {
-b;
+  b;
 } finally {
-c;
+  c;
 }
 ```
 

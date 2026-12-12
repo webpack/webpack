@@ -26,8 +26,8 @@ Program[0,44] sourceType="module"
 
 ```
 a: do {
-if (x) continue a;
-y();
+  if (x) continue a;
+  y();
 } while (z);
 ```
 

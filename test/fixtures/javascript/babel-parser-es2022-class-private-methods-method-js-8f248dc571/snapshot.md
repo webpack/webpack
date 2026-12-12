@@ -24,9 +24,9 @@ Program[0,65] sourceType="module"
 
 ```
 class Hotel {
-#getBanned() {
-return violentPeople();
-}
+  #getBanned() {
+    return violentPeople();
+  }
 }
 ```
 

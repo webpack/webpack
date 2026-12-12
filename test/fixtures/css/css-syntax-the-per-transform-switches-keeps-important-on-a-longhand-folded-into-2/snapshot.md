@@ -20,8 +20,8 @@ Stylesheet[0,50]
 
 ```
 a {
-grid-row: 1 !important;
-grid-row-end: 3 !important;
+  grid-row: 1 !important;
+  grid-row-end: 3 !important;
 }
 ```
 

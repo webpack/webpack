@@ -41,13 +41,13 @@ Program[0,69] sourceType="module"
 
 ```
 function f() {
-"use asm";
-function g(a) {
-a = a | 0;
-b = b | 0;
-return a | 0;
-}
-return g;
+  "use asm";
+  function g(a) {
+    a = a | 0;
+    b = b | 0;
+    return a | 0;
+  }
+  return g;
 }
 ```
 

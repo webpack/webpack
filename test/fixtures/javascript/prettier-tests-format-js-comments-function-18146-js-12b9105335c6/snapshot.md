@@ -91,26 +91,36 @@ Program[0,711] sourceType="module"
 
 ```
 class x {
-a() {}
-b() {}
-c() {
-call();
+  a() {}
+  b() {}
+  c() {
+    call();
+  }
+  constructor() {}
+  static staticMethod() {}
+  get getter() {}
 }
-constructor() {}
-static staticMethod() {}
-get getter() {}
-}
-const x2 = {a() {}, b() {}, c() {
-call();
-}};
+const x2 =
+  {
+    a() {},
+    b() {},
+    c() {
+      call();
+    }
+  };
 function a() {}
 function b() {}
 function c() {
-call();
+  call();
 }
-a = [ function a() {}, function b() {}, function c() {
-call();
-} ];
+a =
+  [
+    function a() {},
+    function b() {},
+    function c() {
+      call();
+    }
+  ];
 ```
 
 ## prints {"mode":"minify"}: code

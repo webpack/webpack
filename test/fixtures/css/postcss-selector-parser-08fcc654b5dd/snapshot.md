@@ -29,7 +29,7 @@ Stylesheet[0,29]
 
 ```
 :is(p, li, dt, dd) {
-color: red;
+  color: red;
 }
 ```
 

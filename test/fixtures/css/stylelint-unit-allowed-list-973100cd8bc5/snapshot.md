@@ -33,7 +33,7 @@ Stylesheet[0,50]
 
 ```
 a {
-border: 1em solid hsla(162deg, 51, 35, 0.8);
+  border: 1em solid hsla(162deg, 51, 35, 0.8);
 }
 ```
 

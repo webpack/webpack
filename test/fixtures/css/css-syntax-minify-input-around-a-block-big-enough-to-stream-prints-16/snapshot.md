@@ -33,46 +33,38 @@ warning[28670,28671]:unexpected-right-curly-bracket warning[28707,28708]:unexpec
 ## prints {"mode":"beautify"}: code
 
 ```
-length 35574, sha256 6879ee5b96db1a31
+length 45826, sha256 b0ece39c99aa16db
 .p {
-a {
-top: calc(1px + 1%);
-right: anchor(top);
-bottom: calc(1px + 1%);
-left: anchor(top);
-}
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
+  a {
+    top: calc(1px + 1%);
+    right: anchor(top);
+    bottom: calc(1px + 1%);
+    left: anchor(top);
+  }
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+    margin
 …
-848px;
-}
-.c848>d848 {
-color: red;
-margin: 849px;
-}
-.c849>d849 {
-color: red;
-margin: 850px;
-}
-@media print {
-a {
-co;
-}
-lor: color-mix(in srgb,#123,red);
-}
-a {
-co;
-}
-lor: color-mix(in srgb,#123,blue);
+x;
+  }
+  .c849>d849 {
+    color: red;
+    margin: 850px;
+  }
+  @media print {
+    a {
+      co;
+    }
+    lor: color-mix(in srgb,#123,red);
+  }
+  a {
+    co;
+  }
+  lor: color-mix(in srgb,#123,blue);
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,17]
 
 ```
 abcdef {
-color: red;
+  color: red;
 }
 ```
 

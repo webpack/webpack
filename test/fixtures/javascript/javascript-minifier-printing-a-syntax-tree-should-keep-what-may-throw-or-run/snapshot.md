@@ -25,7 +25,7 @@ Program[0,35] sourceType="module"
 
 ```
 function g() {
-using x = f();
+  using x = f();
 }
 g();
 ```

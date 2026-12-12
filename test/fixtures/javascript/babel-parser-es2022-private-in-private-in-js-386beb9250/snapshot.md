@@ -28,10 +28,10 @@ Program[0,53] sourceType="module"
 
 ```
 class Foo {
-#x=1;
-test() {
-#x in {};
-}
+  #x=1;
+  test() {
+    #x in {};
+  }
 }
 ```
 

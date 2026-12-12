@@ -23,7 +23,7 @@ Stylesheet[0,37]
 
 ```
 :is(.bar) {
-color: red;
+  color: red;
 }
 ```
 

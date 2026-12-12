@@ -23,7 +23,7 @@ Program[0,44] sourceType="module"
 
 ```
 function f() {
-return /a/;
+  return /a/;
 }
 require("./a");
 ```

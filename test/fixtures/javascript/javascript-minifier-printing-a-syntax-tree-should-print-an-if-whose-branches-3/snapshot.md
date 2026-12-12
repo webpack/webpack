@@ -35,9 +35,9 @@ Program[0,49] sourceType="module"
 
 ```
 function f(y) {
-var x;
-if (y) x = 1 + 1; else x = 2;
-return x;
+  var x;
+  if (y) x = 1 + 1; else x = 2;
+  return x;
 }
 ```
 

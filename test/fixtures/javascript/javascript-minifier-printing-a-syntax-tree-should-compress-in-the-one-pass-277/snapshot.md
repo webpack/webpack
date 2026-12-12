@@ -33,10 +33,12 @@ Program[0,61] sourceType="module"
 
 ```
 function f(y) {
-(function(x) {
-if (x) return;
-if (g(x)) return 3;
-})(y);
+  (
+    function(x) {
+      if (x) return;
+      if (g(x)) return 3;
+    }
+  )(y);
 }
 ```
 

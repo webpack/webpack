@@ -28,7 +28,7 @@ Program[0,37] sourceType="module"
 
 ```
 function f(e, t, g) {
-return [ !!!(e === t) ];
+  return [!!!(e === t)];
 }
 ```
 

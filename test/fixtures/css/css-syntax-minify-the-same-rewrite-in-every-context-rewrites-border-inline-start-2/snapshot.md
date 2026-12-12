@@ -26,9 +26,9 @@ Stylesheet[0,51]
 
 ```
 @media (width>=600px) {
-.a {
-border-inline-start: none;
-}
+  .a {
+    border-inline-start: none;
+  }
 }
 ```
 

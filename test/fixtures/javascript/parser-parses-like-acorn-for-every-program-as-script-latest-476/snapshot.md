@@ -23,10 +23,10 @@ Program[0,39] sourceType="module"
 
 ```
 switch (a) {
-case 1:
-{
-using x = y;
-}
+  case 1:
+  {
+    using x = y;
+  }
 }
 ```
 

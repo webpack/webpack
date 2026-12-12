@@ -33,7 +33,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f(t, o) {
-if (true) o.a = 1; else o.a = 2;
+  if (true) o.a = 1; else o.a = 2;
 }
 ```
 

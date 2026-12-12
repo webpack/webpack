@@ -21,9 +21,8 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-[foo*bar] {
-} {
-color: red;
+[foo*bar] {} {
+  color: red;
 }
 ```
 

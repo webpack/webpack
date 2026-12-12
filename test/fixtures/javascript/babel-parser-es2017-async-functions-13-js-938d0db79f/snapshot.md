@@ -23,11 +23,13 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(x) {
-async function inner() {
-await x;
-}
-});
+(
+  function(x) {
+    async function inner() {
+      await x;
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

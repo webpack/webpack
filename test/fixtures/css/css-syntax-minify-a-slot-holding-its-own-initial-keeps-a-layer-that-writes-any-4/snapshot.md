@@ -26,7 +26,7 @@ Stylesheet[0,32]
 
 ```
 a {
-background: 0% 0%/auto 50% red;
+  background: 0% 0%/auto 50% red;
 }
 ```
 

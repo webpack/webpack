@@ -32,9 +32,9 @@ Stylesheet[0,60]
 
 ```
 @custom-media --m 1px;@media (--m) and (hover) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

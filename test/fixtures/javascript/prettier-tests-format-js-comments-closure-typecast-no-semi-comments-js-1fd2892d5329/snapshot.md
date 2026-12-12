@@ -53,13 +53,13 @@ Program[0,546] sourceType="module"
 
 ```
 class C {
-typeCastS() {
-this.s.length;
-}
+  typeCastS() {
+    this.s.length;
+  }
 }
 onToken(token);
 onToken(token);
-[ onToken ](token);
+[onToken](token);
 onToken(token);
 [](token);
 foo(token);

@@ -196,7 +196,10 @@ ___________________________
     A cow saying, "I'm an expert in my field." The cow is illustrated using preformatted text characters.
   </figcaption>
 </figure>
-<pre data-attr-1="foo" data-attr-2="foo" data-attr-3="foo" data-attr-4="foo" data-attr-5="foo" data-attr-6="foo">     Foo     Bar
+<pre
+  data-attr-1="foo" data-attr-2="foo" data-attr-3="foo" data-attr-4="foo"
+  data-attr-5="foo" data-attr-6="foo"
+>     Foo     Bar
 </pre>
 <div>
   <div>

@@ -19,11 +19,5 @@ Program[0,13] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-isNaN(...[ 1 ]);
-```
-
-## prints {"mode":"minify"}: code
-
-```
 isNaN(...[1]);
 ```

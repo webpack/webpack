@@ -52,17 +52,19 @@ Program[0,128] sourceType="module"
 
 ```
 function f(report) {
-class C {
-static {
-report(value);
+  class C {
+    static {
+      report(value);
+    }
+  }
+  var value = 1;
+  report(C);
 }
-}
-var value = 1;
-report(C);
-}
-f(function(v) {
-console.log(typeof v === "function" ? "fn" : v);
-});
+f(
+  function(v) {
+    console.log(typeof v === "function" ? "fn" : v);
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

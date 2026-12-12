@@ -21,8 +21,8 @@ Stylesheet[0,53]
 
 ```
 .a {
-position: -webkit-sticky !important;
-position: sticky;
+  position: -webkit-sticky !important;
+  position: sticky;
 }
 ```
 

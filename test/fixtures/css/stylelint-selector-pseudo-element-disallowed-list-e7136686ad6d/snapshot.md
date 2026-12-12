@@ -18,6 +18,5 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-::-webkit-first-line {
-}
+::-webkit-first-line {}
 ```

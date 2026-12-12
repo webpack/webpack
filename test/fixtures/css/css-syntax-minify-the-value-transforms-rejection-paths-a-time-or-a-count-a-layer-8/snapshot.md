@@ -22,7 +22,7 @@ Stylesheet[0,28]
 
 ```
 a {
-transition: opacity .3s 0s;
+  transition: opacity .3s 0s;
 }
 ```
 

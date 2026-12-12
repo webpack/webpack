@@ -38,11 +38,14 @@ Program[0,196] sourceType="module"
 
 ```
 export const saved = 1;
-const o = {p: function() {
-return function saved() {
-return saved;
-};
-}};
+const o =
+  {
+    p: function() {
+      return function saved() {
+        return saved;
+      };
+    }
+  };
 export default o.p();
 ```
 

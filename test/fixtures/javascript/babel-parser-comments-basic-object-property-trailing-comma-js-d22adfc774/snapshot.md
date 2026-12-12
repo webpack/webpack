@@ -26,7 +26,7 @@ Program[0,97] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var obj = {a: "1", b: "2", c: "3"};
+var obj = { a: "1", b: "2", c: "3" };
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,7 +25,7 @@ Program[0,93] sourceType="module"
 
 ```
 function foo() {
-return {bar: baz() + 1};
+  return { bar: baz() + 1 };
 }
 ```
 

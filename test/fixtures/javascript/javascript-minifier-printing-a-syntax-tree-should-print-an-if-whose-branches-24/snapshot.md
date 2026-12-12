@@ -39,7 +39,7 @@ Program[0,58] sourceType="module"
 
 ```
 function f(c, d) {
-if (d) k(); else if (c()) g(), h(); else g(), h();
+  if (d) k(); else if (c()) g(), h(); else g(), h();
 }
 ```
 

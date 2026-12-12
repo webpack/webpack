@@ -29,7 +29,7 @@ Stylesheet[0,55]
 
 ```
 a {
-color: color-mix(in display-p3, #112233, #445566 25%);
+  color: color-mix(in display-p3, #112233, #445566 25%);
 }
 ```
 

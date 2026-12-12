@@ -31,8 +31,8 @@ Program[0,43] sourceType="module"
 
 ```
 function f(a, c) {
-var b = (a, (c + 1).x);
-return b;
+  var b = (a, (c + 1).x);
+  return b;
 }
 ```
 

@@ -21,7 +21,7 @@ Program[0,26] sourceType="module"
 
 ```
 function f() {
-for (a of b) ;
+  for (a of b) ;
 }
 ```
 

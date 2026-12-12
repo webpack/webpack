@@ -28,9 +28,9 @@ Stylesheet[0,56]
 
 ```
 @media (height > -100px) {
-body {
-background: green;
-}
+  body {
+    background: green;
+  }
 }
 ```
 

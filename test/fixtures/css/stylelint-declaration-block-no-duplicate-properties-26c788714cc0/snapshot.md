@@ -21,8 +21,8 @@ Stylesheet[0,37]
 
 ```
 p {
-content: "foo";
-content: "bar";
+  content: "foo";
+  content: "bar";
 }
 ```
 

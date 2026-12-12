@@ -21,8 +21,8 @@ Program[0,23] sourceType="module"
 
 ```
 {
-doThis();
-doThat();
+  doThis();
+  doThat();
 }
 ```
 

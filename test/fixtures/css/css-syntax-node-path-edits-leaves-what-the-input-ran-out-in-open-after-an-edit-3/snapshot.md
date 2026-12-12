@@ -21,8 +21,8 @@ Stylesheet[0,19]
 
 ```
 a {
-x: blue;
---y: f(blue);
+  x: blue;
+  --y: f(blue);
 }
 ```
 

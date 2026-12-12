@@ -34,7 +34,7 @@ Stylesheet[0,89]
 
 ```
 .foo {
-background: url(foo.png), -o-linear-gradient(bottom, #fff, #000), url(bar.png);
+  background: url(foo.png), -o-linear-gradient(bottom, #fff, #000), url(bar.png);
 }
 ```
 

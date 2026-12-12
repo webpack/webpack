@@ -35,7 +35,7 @@ Program[0,56] sourceType="module"
 x = "é😀Ā";
 y = /é/;
 var é = 1;
-z = {"é": 1};
+z = { "é": 1 };
 ```
 
 ## prints {"mode":"minify"}: code

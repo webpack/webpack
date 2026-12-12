@@ -22,9 +22,9 @@ Stylesheet[0,76]
 
 ```
 a {
-border-bottom-style: solid;
-border-bottom-width: 1px;
-border-bottom-color: red;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-bottom-color: red;
 }
 ```
 

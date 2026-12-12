@@ -22,7 +22,7 @@ Stylesheet[0,45]
 
 ```
 input::-ms-input-placeholder {
-color: pink;
+  color: pink;
 }
 ```
 

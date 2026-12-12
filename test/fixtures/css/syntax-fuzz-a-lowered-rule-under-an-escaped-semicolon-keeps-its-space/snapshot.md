@@ -21,9 +21,9 @@ Stylesheet[0,21]
 
 ```
 .foo\; {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

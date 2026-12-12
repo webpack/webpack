@@ -24,10 +24,10 @@ Stylesheet[0,134]
 
 ```
 a {
-text-decoration-line: line-through;
-text-decoration-style: double;
-text-decoration-color: CanvasText;
-text-decoration-thickness: from-font;
+  text-decoration-line: line-through;
+  text-decoration-style: double;
+  text-decoration-color: CanvasText;
+  text-decoration-thickness: from-font;
 }
 ```
 

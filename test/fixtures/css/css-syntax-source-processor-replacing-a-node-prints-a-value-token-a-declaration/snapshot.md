@@ -24,10 +24,10 @@ Stylesheet[0,43]
 
 ```
 a {
-color: #ff0000;
-margin-top: 1px;
+  color: #ff0000;
+  margin-top: 1px;
 }b {
-color: red;
+  color: red;
 }
 ```
 
@@ -82,10 +82,10 @@ QualifiedRule[43,49] source="i{x:y}"
 
 ```
 a {
-color: blue;
-margin-top: 1px;
+  color: blue;
+  margin-top: 1px;
 }b {
-color: red;
+  color: red;
 }
 ```
 

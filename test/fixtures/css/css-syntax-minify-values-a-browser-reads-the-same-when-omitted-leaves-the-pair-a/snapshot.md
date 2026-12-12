@@ -31,10 +31,10 @@ Stylesheet[0,78]
 
 ```
 .a {
-color: light-dark(#fff,#000);
+  color: light-dark(#fff,#000);
 }.b {
-color-scheme: light dark;
---webpack-light: red;
+  color-scheme: light dark;
+  --webpack-light: red;
 }
 ```
 

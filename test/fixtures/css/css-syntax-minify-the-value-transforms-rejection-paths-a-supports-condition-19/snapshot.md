@@ -25,9 +25,9 @@ Stylesheet[0,52]
 
 ```
 @supports selector(a:nth-of-type(odd)) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

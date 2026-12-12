@@ -20,7 +20,6 @@ Stylesheet[0,13]
 
 ```
 a {
-#bar {
-}
+  #bar {}
 }
 ```

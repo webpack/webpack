@@ -30,7 +30,7 @@ Stylesheet[0,69]
 
 ```
 .foo {
-background: -webkit-linear-gradient(to bottom, #fff, #000);
+  background: -webkit-linear-gradient(to bottom, #fff, #000);
 }
 ```
 

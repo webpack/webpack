@@ -32,7 +32,7 @@ Program[0,53] sourceType="module"
 ```
 var a = 5;
 function reset() {
-a = 6;
+  a = 6;
 }
 console.log(a);
 ```

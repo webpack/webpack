@@ -21,7 +21,7 @@ Program[0,26] sourceType="module"
 
 ```
 {
-for (using x of y) ;
+  for (using x of y) ;
 }
 ```
 

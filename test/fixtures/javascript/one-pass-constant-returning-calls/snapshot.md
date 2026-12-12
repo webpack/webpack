@@ -226,55 +226,56 @@ Program[0,1439] sourceType="module"
 ```
 console.log(early(), early());
 function early() {
-return 1;
+  return 1;
 }
 function twice(unused) {
-return true;
+  return true;
 }
 console.log(twice(), twice(), early());
 function long() {
-return "a long string";
+  return "a long string";
 }
 function nothing() {
-return null;
+  return null;
 }
 console.log(long(), long(), twice(early()), nothing(), nothing());
-console.log(Object.keys({a: 1, [long()]: 2}).join());
+console.log(Object.keys({ a: 1, [long()]: 2 }).join());
 for (var index = 0; index < 2; index++) early();
 function nested() {
-function inner() {
-return 1;
-}
-inner();
-return inner(early());
+  function inner() {
+    return 1;
+  }
+  inner();
+  return inner(early());
 }
 console.log(nested());
 function defaulted(value = console.log("default")) {
-return 2;
+  return 2;
 }
 console.log(defaulted(), defaulted());
 try {
-console.log(blocked());
+  console.log(blocked());
 } catch (error) {
-console.log(error instanceof TypeError);
+  console.log(error instanceof TypeError);
 }
 {
-function blocked() {
-return 3;
-}
+  function blocked() {
+    return 3;
+  }
 }
 console.log(blocked(), blocked());
 function written() {
-return 4;
+  return 4;
 }
-written = function() {
-return 5;
-};
+written =
+  function() {
+    return 5;
+  };
 async function later() {
-return 6;
+  return 6;
 }
 function* generated() {
-return 7;
+  return 7;
 }
 console.log(written(), written(), typeof later(), generated().next().value);
 ```

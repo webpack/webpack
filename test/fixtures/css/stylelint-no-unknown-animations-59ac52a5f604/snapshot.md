@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-animation-name: initial;
+  animation-name: initial;
 }
 ```
 

@@ -27,13 +27,15 @@ Program[0,35] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-#x;
-static {
-#x in {};
-#x in [];
-}
-});
+(
+  class {
+    #x;
+    static {
+      #x in {};
+      #x in [];
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

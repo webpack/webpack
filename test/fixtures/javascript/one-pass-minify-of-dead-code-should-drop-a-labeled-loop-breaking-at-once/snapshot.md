@@ -28,7 +28,7 @@ Program[0,72] sourceType="module"
 
 ```
 done: while (true) {
-break done;
+  break done;
 }
 outer: inner: for (;;) break inner;
 ```

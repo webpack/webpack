@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 a {
-text-box-edge: text ex;
+  text-box-edge: text ex;
 }
 ```
 

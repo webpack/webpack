@@ -31,9 +31,9 @@ Program[0,40] sourceType="module"
 
 ```
 function f(H) {
-var x;
-x = g();
-H(...x);
+  var x;
+  x = g();
+  H(...x);
 }
 ```
 

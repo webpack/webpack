@@ -20,8 +20,8 @@ Stylesheet[0,33]
 
 ```
 a {
-color: red !important;
-color: blue;
+  color: red !important;
+  color: blue;
 }
 ```
 

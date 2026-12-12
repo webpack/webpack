@@ -20,8 +20,8 @@ Stylesheet[0,50]
 
 ```
 a {
-text-emphasis-style: "x";
-text-emphasis-color: red;
+  text-emphasis-style: "x";
+  text-emphasis-color: red;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-grid-auto-columns: 0fr;
+  grid-auto-columns: 0fr;
 }
 ```
 

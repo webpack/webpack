@@ -23,9 +23,9 @@ Stylesheet[0,26]
 
 ```
 @media ONLY SCREEN {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

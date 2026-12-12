@@ -22,8 +22,7 @@ Stylesheet[0,19]
 
 ```
 .foo {
-@nest & {
-}
+  @nest & {}
 }
 ```
 

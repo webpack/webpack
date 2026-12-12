@@ -24,7 +24,7 @@ Stylesheet[0,22]
 
 ```
 [foo | =en] {
-color: red;
+  color: red;
 }
 ```
 

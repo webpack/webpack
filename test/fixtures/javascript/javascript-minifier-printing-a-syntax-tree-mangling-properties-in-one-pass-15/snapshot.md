@@ -34,7 +34,7 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {zFooBar: 1, zBazQux: 2};
+var o = { zFooBar: 1, zBazQux: 2 };
 console.log(o.zFooBar, o.zBazQux);
 ```
 

@@ -56,10 +56,10 @@ a?.[b];
 a?.();
 (a?.b).c;
 function t() {
-new.target;
+  new.target;
 }
 import("x");
-import("y", {with: {}});
+import("y", { with: {} });
 ```
 
 ## prints {"mode":"minify"}: code

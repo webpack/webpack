@@ -33,8 +33,7 @@ error[57,57]:eof-in-qualified-rule
 ## prints {"mode":"beautify"}: code
 
 ```
-@cUStOM-mEDiA --foo (max-width: 30em);@media (--foo) {
-}
+@cUStOM-mEDiA --foo (max-width: 30em);@media (--foo) {}
 ```
 
 ## prints {"mode":"minify"}: code

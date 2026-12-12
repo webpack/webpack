@@ -31,13 +31,13 @@ Stylesheet[0,145]
 
 ```
 a {
-font-style: normal;
-font-variant: normal;
-font-weight: 400;
-font-stretch: normal;
-font-size: 16px;
-line-height: normal;
-font-family: serif;
+  font-style: normal;
+  font-variant: normal;
+  font-weight: 400;
+  font-stretch: normal;
+  font-size: 16px;
+  line-height: normal;
+  font-family: serif;
 }
 ```
 

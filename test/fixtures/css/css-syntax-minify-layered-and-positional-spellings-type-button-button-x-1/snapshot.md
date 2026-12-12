@@ -23,7 +23,7 @@ Stylesheet[0,25]
 
 ```
 [type=button],button {
-x: 1;
+  x: 1;
 }
 ```
 

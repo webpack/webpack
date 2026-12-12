@@ -30,9 +30,10 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const value = function(r) {
-return -r;
-}(true ? globalThis.a : 0);
+export const value =
+  function(r) {
+    return -r;
+  }(true ? globalThis.a : 0);
 ```
 
 ## prints {"mode":"minify"}: code

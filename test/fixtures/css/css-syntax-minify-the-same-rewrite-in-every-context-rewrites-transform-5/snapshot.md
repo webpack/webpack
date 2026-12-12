@@ -35,9 +35,9 @@ Stylesheet[0,73]
 
 ```
 @supports (display:grid) {
-.a {
-transform: translate3d(1px,0,calc(0% + 2px));
-}
+  .a {
+    transform: translate3d(1px,0,calc(0% + 2px));
+  }
 }
 ```
 

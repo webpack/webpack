@@ -22,9 +22,9 @@ Stylesheet[0,41]
 
 ```
 @layer base {
-.a {
-border-inline-start: none;
-}
+  .a {
+    border-inline-start: none;
+  }
 }
 ```
 

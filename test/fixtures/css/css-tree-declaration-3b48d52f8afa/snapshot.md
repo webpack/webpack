@@ -18,7 +18,7 @@ Stylesheet[0,14]
 
 ```
 a {
---var: value;
+  --var: value;
 }
 ```
 

@@ -25,10 +25,10 @@ Stylesheet[0,129]
 
 ```
 a {
-border-top-left-radius: 1em;
-border-top-right-radius: 2em;
-border-bottom-right-radius: 3em;
-border-bottom-left-radius: 4em;
+  border-top-left-radius: 1em;
+  border-top-right-radius: 2em;
+  border-bottom-right-radius: 3em;
+  border-bottom-left-radius: 4em;
 }
 ```
 

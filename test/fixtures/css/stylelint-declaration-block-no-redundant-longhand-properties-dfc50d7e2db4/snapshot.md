@@ -21,8 +21,8 @@ Stylesheet[0,52]
 
 ```
 div {
-justify-content: center;
-align-content: end;
+  justify-content: center;
+  align-content: end;
 }
 ```
 

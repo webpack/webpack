@@ -416,21 +416,11 @@ Stylesheet[0,4949]
 ## prints {"mode":"beautify"}: code
 
 ```
-@charset "utf-8";@import url("fineprint.css") print;@import url("bluish.css") projection , tv;@import url("bluish.css") projection , tv;@import url("bluish.css")projection,tv;@import 'custom.css';@import url('landscape.css') screen and (/* comment 33 */orientation/* comment 34 */:/* comment 35 */landscape/* comment 36 */);@namespace url(http://www.w3.org/1999/xhtml);@namespace svg url(http://www.w3.org/2000/svg);@keyframes slidein {
-}@font-feature-values Font Two {
-@styleset {
-nice-style: 4;
-}
-}@counter-style thumbs {
-}@viewport {
-}@page {
-}@page :first {
-}@page vertical {
-}@media print {
-}@media screen , print {
-}@media only screen and ( /* comment 78 */ min-width /* comment 79 */ : /* comment 80 */ 320px /* comment 81 */ ) and ( /* comment 84 */ max-width /* comment 85 */ : /* comment 86 */ 480px /* comment 87 */ ) and ( /* comment 90 */ resolution /* comment 91 */ : /* comment 92 */ 150dpi /* comment 93 */ ) {
-}@media only screen and/**/(/* comment 99 */min-width/* comment 100 */:/* comment 101 */320px/* comment 102 */)and/**/(/* comment 105 */max-width/* comment 106 */:/* comment 107 */480px/* comment 108 */)and/**/(/* comment 111 */resolution/* comment 112 */:/* comment 113 */150dpi/* comment 114 */) {
-}@media only screen and (/* comment 125 */
+@charset "utf-8";@import url("fineprint.css") print;@import url("bluish.css") projection , tv;@import url("bluish.css") projection , tv;@import url("bluish.css")projection,tv;@import 'custom.css';@import url('landscape.css') screen and (/* comment 33 */orientation/* comment 34 */:/* comment 35 */landscape/* comment 36 */);@namespace url(http://www.w3.org/1999/xhtml);@namespace svg url(http://www.w3.org/2000/svg);@keyframes slidein {}@font-feature-values Font Two {
+  @styleset {
+    nice-style: 4;
+  }
+}@counter-style thumbs {}@viewport {}@page {}@page :first {}@page vertical {}@media print {}@media screen , print {}@media only screen and ( /* comment 78 */ min-width /* comment 79 */ : /* comment 80 */ 320px /* comment 81 */ ) and ( /* comment 84 */ max-width /* comment 85 */ : /* comment 86 */ 480px /* comment 87 */ ) and ( /* comment 90 */ resolution /* comment 91 */ : /* comment 92 */ 150dpi /* comment 93 */ ) {}@media only screen and/**/(/* comment 99 */min-width/* comment 100 */:/* comment 101 */320px/* comment 102 */)and/**/(/* comment 105 */max-width/* comment 106 */:/* comment 107 */480px/* comment 108 */)and/**/(/* comment 111 */resolution/* comment 112 */:/* comment 113 */150dpi/* comment 114 */) {}@media only screen and (/* comment 125 */
     /* comment 126 */min-width/* comment 127 */
     /* comment 128 */:/* comment 129 */
     /* comment 130 */320px/* comment 131 */
@@ -442,14 +432,8 @@ nice-style: 4;
     /* comment 150 */resolution/* comment 151 */
     /* comment 152 */:/* comment 153 */
     /* comment 154 */150dpi/* comment 155 */
-    /* comment 156 */) {
-}@supports ( /* comment 161 */ display /* comment 162 */ : /* comment 163 */ flex /* comment 164 */ ) {
-}@supports not ( /* comment 168 */ display /* comment 169 */ : /* comment 170 */ flex /* comment 171 */ ) {
-}@supports (/* comment 174 */ display /* comment 175 */ : /* comment 176 */ table-cell /* comment 177 */ ) and ( /* comment 180 */ display /* comment 181 */ : /* comment 182 */ list-item /* comment 183 */ ) and ( /* comment 186 */display /* comment 187 */ : /* comment 188 */ run-in /* comment 189 */ ) {
-}@supports (/* comment 192 */ --foo /* comment 193 */ : /* comment 194 */ green /* comment 195 */ ) {
-}@supports ( /* comment 199 */ display /* comment 200 */ : /* comment 201 */ flex /* comment 202 */ ) {
-@media screen and ( /* comment 208 */ min-width /* comment 209 */ : /* comment 210 */ 900px /* comment 211 */ ) {
-}
+    /* comment 156 */) {}@supports ( /* comment 161 */ display /* comment 162 */ : /* comment 163 */ flex /* comment 164 */ ) {}@supports not ( /* comment 168 */ display /* comment 169 */ : /* comment 170 */ flex /* comment 171 */ ) {}@supports (/* comment 174 */ display /* comment 175 */ : /* comment 176 */ table-cell /* comment 177 */ ) and ( /* comment 180 */ display /* comment 181 */ : /* comment 182 */ list-item /* comment 183 */ ) and ( /* comment 186 */display /* comment 187 */ : /* comment 188 */ run-in /* comment 189 */ ) {}@supports (/* comment 192 */ --foo /* comment 193 */ : /* comment 194 */ green /* comment 195 */ ) {}@supports ( /* comment 199 */ display /* comment 200 */ : /* comment 201 */ flex /* comment 202 */ ) {
+  @media screen and ( /* comment 208 */ min-width /* comment 209 */ : /* comment 210 */ 900px /* comment 211 */ ) {}
 }
 ```
 

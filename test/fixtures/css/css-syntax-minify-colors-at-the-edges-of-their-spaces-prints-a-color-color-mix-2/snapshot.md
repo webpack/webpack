@@ -39,7 +39,7 @@ Stylesheet[0,74]
 
 ```
 a {
-color: color-mix(in hsl decreasing hue,hsl(300 50% 50%),hsl(10 50% 50%));
+  color: color-mix(in hsl decreasing hue,hsl(300 50% 50%),hsl(10 50% 50%));
 }
 ```
 

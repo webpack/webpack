@@ -42,11 +42,11 @@ Program[0,89] sourceType="module"
 
 ```
 do {
-a;
+  a;
 } while (b);
 switch (a) {
-case 1:
-;
+  case 1:
+  ;
 }
 (a ?? b) || c;
 a && (b ?? c);

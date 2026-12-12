@@ -33,9 +33,9 @@ warning[16,17]:newline-in-string
 ```
 @supports ((a:"b
 )) {
-x {
-y: z;
-}
+  x {
+    y: z;
+  }
 }
 ```
 

@@ -21,6 +21,5 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:not(:is(#foo)) {
-}
+a:not(:is(#foo)) {}
 ```

@@ -36,11 +36,13 @@ Document[0,307]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
   <defs>
-    <path id="p" d="M0 0 L10 0" />
+    <path id="p" d="M0 0 L10 0"/>
   </defs>
-  <use xlink:href="#p" />
+  <use xlink:href="#p"/>
   <foreignObject width="10" height="10">
     <xhtml:div xmlns:xhtml="http://www.w3.org/1999/xhtml">hello</xhtml:div>
   </foreignObject>

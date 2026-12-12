@@ -33,6 +33,5 @@ Stylesheet[73,256]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::before, a::before, a::before {
-}
+a::before, a::before, a::before {}
 ```

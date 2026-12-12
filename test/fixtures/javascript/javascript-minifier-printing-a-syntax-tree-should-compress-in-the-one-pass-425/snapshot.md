@@ -23,10 +23,10 @@ Program[0,43] sourceType="module"
 
 ```
 function f() {
-for (;;) {
-x();
-continue;
-}
+  for (;;) {
+    x();
+    continue;
+  }
 }
 ```
 

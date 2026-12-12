@@ -86,29 +86,29 @@ Stylesheet[124,873]
 
 ```
 .a {
-outline-color: initial;
+  outline-color: initial;
 }.b {
-text-emphasis-position: initial;
+  text-emphasis-position: initial;
 }.c {
-overflow-block: initial;
+  overflow-block: initial;
 }.d {
-overflow-inline: initial;
+  overflow-inline: initial;
 }.e {
-text-autospace: initial;
+  text-autospace: initial;
 }.i {
-font-synthesis-position: initial;
+  font-synthesis-position: initial;
 }.j {
-grid-auto-flow: initial;
+  grid-auto-flow: initial;
 }.k {
-user-select: initial;
+  user-select: initial;
 }.l {
--webkit-user-select: initial;
+  -webkit-user-select: initial;
 }.f {
-text-fit: initial;
+  text-fit: initial;
 }.g {
-caption-side: initial;
+  caption-side: initial;
 }.h {
-empty-cells: initial;
+  empty-cells: initial;
 }
 ```
 

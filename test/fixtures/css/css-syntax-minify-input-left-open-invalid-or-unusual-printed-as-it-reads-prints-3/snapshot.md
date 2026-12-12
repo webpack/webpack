@@ -20,8 +20,7 @@ Stylesheet[0,24]
 
 ```
 .p {
-@-webk-keyframes k {
-}
+  @-webk-keyframes k {}
 }
 ```
 

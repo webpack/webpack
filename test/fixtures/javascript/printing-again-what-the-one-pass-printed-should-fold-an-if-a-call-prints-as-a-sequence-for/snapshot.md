@@ -64,26 +64,26 @@ Program[0,160] sourceType="module"
 
 ```
 function m() {
-g();
-return 1;
+  g();
+  return 1;
 }
 function n() {
-h();
-return 0;
+  h();
+  return 0;
 }
 if (m()) {
-x();
-y();
+  x();
+  y();
 } else {
-z();
-w();
+  z();
+  w();
 }
 if (n()) {
-x();
-y();
+  x();
+  y();
 } else {
-z();
-w();
+  z();
+  w();
 }
 ```
 

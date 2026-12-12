@@ -35,10 +35,12 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var a = [ 1, 2, 3 ];
-console.log(a[0], a[1]);
-})();
+(
+  function() {
+    var a = [1, 2, 3];
+    console.log(a[0], a[1]);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

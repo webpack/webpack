@@ -26,9 +26,9 @@ Stylesheet[0,50]
 
 ```
 a {
-grid-row: 1/2;
-grid-auto-flow: row;
-grid-column: 3/4;
+  grid-row: 1/2;
+  grid-auto-flow: row;
+  grid-column: 3/4;
 }
 ```
 

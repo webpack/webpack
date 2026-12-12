@@ -22,7 +22,7 @@ Stylesheet[0,26]
 
 ```
 a {
-border: medium solid red;
+  border: medium solid red;
 }
 ```
 

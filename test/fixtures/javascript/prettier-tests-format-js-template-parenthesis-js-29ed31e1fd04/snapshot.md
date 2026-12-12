@@ -130,7 +130,7 @@ Program[0,651] sourceType="module"
 (() => {})``;
 (b = c)``;
 async function f() {
-(await b)``;
+  (await b)``;
 }
 (b + c)``;
 b()``;
@@ -146,7 +146,7 @@ b.c``;
 (void b)``;
 (++b)``;
 function* d() {
-(yield 1)``;
+  (yield 1)``;
 }
 `````
 

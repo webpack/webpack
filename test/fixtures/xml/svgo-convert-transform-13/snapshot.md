@@ -32,8 +32,14 @@ Document[0,286]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
-    <rect x="0" y="0" width="10" height="20" transform="matrix(1.93185,0.51764,-0.25882,0.96593,0,0)"/>
-    <rect x="-20" y="-20" width="10" height="20" transform="matrix(0.85606,0.66883,-0.25882,0.96593,0,0)"/>
+    <rect
+  x="0" y="0" width="10" height="20"
+  transform="matrix(1.93185,0.51764,-0.25882,0.96593,0,0)"
+/>
+    <rect
+  x="-20" y="-20" width="10" height="20"
+  transform="matrix(0.85606,0.66883,-0.25882,0.96593,0,0)"
+/>
 </svg>
 ```
 
@@ -41,4 +47,13 @@ Document[0,286]
 
 ```
 <svg viewBox="-50 -50 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H10V20H0" transform="matrix(1.93185 .51764 -.25882 .96593 0 0)"/><path d="M-20-20h10v20h-10" transform="matrix(.85606 .66883 -.25882 .96593 0 0)"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100">
+    <rect x="0" y="0" width="10" height="20" transform="matrix(1.93185,0.51764,-0.25882,0.96593,0,0)"/>
+    <rect x="-20" y="-20" width="10" height="20" transform="matrix(0.85606,0.66883,-0.25882,0.96593,0,0)"/>
+</svg>
 ```

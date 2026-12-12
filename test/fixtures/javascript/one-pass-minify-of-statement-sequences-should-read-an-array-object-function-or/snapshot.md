@@ -58,10 +58,18 @@ Program[0,109] sourceType="module"
 
 ```
 function x() {
-console.log("x");
-return 7;
+  console.log("x");
+  return 7;
 }
-console.log([ 1 ] && 2, [] && x(), /a/ || x(), [ x() ] && 3, (() => 1) && 4, [] || x(), {} && 5);
+console.log(
+  [1] && 2,
+  [] && x(),
+  /a/ || x(),
+  [x()] && 3,
+  (() => 1) && 4,
+  [] || x(),
+  {} && 5
+);
 ```
 
 ## prints {"mode":"minify"}: code

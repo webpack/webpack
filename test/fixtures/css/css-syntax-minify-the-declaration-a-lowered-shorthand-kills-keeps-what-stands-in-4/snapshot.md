@@ -22,8 +22,8 @@ Stylesheet[0,46]
 
 ```
 a {
-place-items: center;
-place-items: center start;
+  place-items: center;
+  place-items: center start;
 }
 ```
 

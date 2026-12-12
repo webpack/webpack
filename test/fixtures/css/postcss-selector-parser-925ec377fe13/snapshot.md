@@ -28,9 +28,9 @@ warning[6,7]:unexpected-right-curly-bracket
 
 ```
 $ {
-Step;
+  Step;
 }:nth-child(odd) {
-color: red;
+  color: red;
 }
 ```
 

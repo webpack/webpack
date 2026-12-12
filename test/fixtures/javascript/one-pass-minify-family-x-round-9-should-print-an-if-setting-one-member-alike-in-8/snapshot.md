@@ -28,7 +28,7 @@ Program[0,34] sourceType="module"
 
 ```
 function f(t, o) {
-return (o.a = t) ? 1 : 2;
+  return (o.a = t) ? 1 : 2;
 }
 ```
 

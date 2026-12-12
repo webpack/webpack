@@ -34,10 +34,10 @@ Program[0,52] sourceType="module"
 
 ```
 function f(t) {
-function h(t) {
-return !t.x;
-}
-if (h(t)) k();
+  function h(t) {
+    return !t.x;
+  }
+  if (h(t)) k();
 }
 ```
 

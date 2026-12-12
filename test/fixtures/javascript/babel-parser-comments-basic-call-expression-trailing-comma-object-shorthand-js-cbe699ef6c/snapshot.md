@@ -21,7 +21,7 @@ Program[0,47] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-fn(a, {b: b});
+fn(a, { b: b });
 ```
 
 ## prints {"mode":"minify"}: code

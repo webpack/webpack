@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 a {
-font: 12px/1.5em serif;
+  font: 12px/1.5em serif;
 }
 ```
 

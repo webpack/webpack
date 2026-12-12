@@ -36,10 +36,10 @@ Program[0,46] sourceType="module"
 
 ```
 function f(o, t) {
-var w = o == 1;
-g();
-t.w = w;
-return t;
+  var w = o == 1;
+  g();
+  t.w = w;
+  return t;
 }
 ```
 

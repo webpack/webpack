@@ -23,7 +23,7 @@ Stylesheet[0,55]
 
 ```
 a {
-mask-image: radial-gradient(circle,black,transparent);
+  mask-image: radial-gradient(circle,black,transparent);
 }
 ```
 

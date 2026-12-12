@@ -72,8 +72,8 @@ Program[0,148] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({1: {toString() {}} / 2});
-f({a: g()}.b);
+({ 1: { toString() {} } / 2 });
+f({ a: g() }.b);
 x = +{} / 2;
 +function() {} / 3;
 do {} while (0);
@@ -82,7 +82,7 @@ do {} while (0);
 b();
 if (x) do {} while (0); else c();
 do {
-g();
+  g();
 } while (0);
 ```
 

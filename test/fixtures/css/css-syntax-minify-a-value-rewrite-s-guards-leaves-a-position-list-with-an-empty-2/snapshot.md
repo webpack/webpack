@@ -23,7 +23,7 @@ Stylesheet[0,38]
 
 ```
 a {
-background-position: left top,right,;
+  background-position: left top,right,;
 }
 ```
 

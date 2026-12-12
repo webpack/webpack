@@ -21,7 +21,7 @@ Stylesheet[0,26]
 
 ```
 button::"after" {
-color: red;
+  color: red;
 }
 ```
 

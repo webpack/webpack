@@ -24,9 +24,9 @@ Stylesheet[0,42]
 
 ```
 @supports selector(::BEFORE) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

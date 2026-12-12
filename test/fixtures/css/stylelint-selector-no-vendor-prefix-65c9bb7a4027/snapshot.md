@@ -28,7 +28,7 @@ Stylesheet[0,60]
 
 ```
 input::-moz-placeholder, input::placeholder {
-color: pink;
+  color: pink;
 }
 ```
 

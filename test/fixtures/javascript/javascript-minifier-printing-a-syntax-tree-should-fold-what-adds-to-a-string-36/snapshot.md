@@ -27,7 +27,7 @@ Program[0,45] sourceType="module"
 
 ```
 function f(b, c) {
-return [ ("" + typeof b).length ];
+  return [("" + typeof b).length];
 }
 ```
 

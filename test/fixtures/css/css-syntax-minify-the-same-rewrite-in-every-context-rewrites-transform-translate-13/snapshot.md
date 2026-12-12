@@ -23,9 +23,9 @@ Stylesheet[0,50]
 
 ```
 @starting-style {
-.a {
-transform: translate(1px,-2vw);
-}
+  .a {
+    transform: translate(1px,-2vw);
+  }
 }
 ```
 

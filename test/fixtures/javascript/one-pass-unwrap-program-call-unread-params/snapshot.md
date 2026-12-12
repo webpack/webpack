@@ -56,13 +56,13 @@ Program[0,351] sourceType="module"
 ```
 "use strict";
 !function(unused, other) {
-if (unused) return;
-let value = 1;
-function read() {
-return value;
-}
-const shown = String(read() + Math.floor(1.5));
-console.log(shown, shown);
+  if (unused) return;
+  let value = 1;
+  function read() {
+    return value;
+  }
+  const shown = String(read() + Math.floor(1.5));
+  console.log(shown, shown);
 }();
 ```
 

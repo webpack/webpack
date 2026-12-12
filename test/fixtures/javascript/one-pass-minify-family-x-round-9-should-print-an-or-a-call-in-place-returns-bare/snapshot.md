@@ -39,10 +39,10 @@ Program[0,59] sourceType="module"
 
 ```
 function f(e) {
-function h(e) {
-return e.a && e.b;
-}
-if (c && h(e)) g();
+  function h(e) {
+    return e.a && e.b;
+  }
+  if (c && h(e)) g();
 }
 ```
 

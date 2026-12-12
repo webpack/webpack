@@ -24,7 +24,9 @@ Document[0,142]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
 	<path id="p" d="M0 0h1"/>
 	<use xlink:href="#p"/>
 </svg>
@@ -34,4 +36,13 @@ Document[0,142]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path id="p" d="M0 0h1"/><use href="#p"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<path id="p" d="M0 0h1"/>
+	<use xlink:href="#p"/>
+</svg>
 ```

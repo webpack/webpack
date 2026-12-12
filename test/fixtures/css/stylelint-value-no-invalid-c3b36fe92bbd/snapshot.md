@@ -32,7 +32,7 @@ Stylesheet[0,45]
 
 ```
 a {
-height: calc(max(10px, 5px) + 2 + 3px);
+  height: calc(max(10px, 5px) + 2 + 3px);
 }
 ```
 

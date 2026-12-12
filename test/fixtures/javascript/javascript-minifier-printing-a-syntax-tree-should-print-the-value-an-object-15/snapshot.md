@@ -27,7 +27,7 @@ Program[0,54] sourceType="module"
 
 ```
 function f(x, g) {
-return [ {["__proto__"]: 5}.__proto__ ];
+  return [{ ["__proto__"]: 5 }.__proto__];
 }
 ```
 

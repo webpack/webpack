@@ -36,7 +36,10 @@ Program[0,131] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-nock(/test/).matchHeader("Accept", "application/json")[httpMethodNock(method)]("/foo").reply(200, {foo: "bar"});
+nock(/test/).matchHeader("Accept", "application/json")[httpMethodNock(method)](
+  "/foo"
+)
+  .reply(200, { foo: "bar" });
 ```
 
 ## prints {"mode":"minify"}: code

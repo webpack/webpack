@@ -27,7 +27,7 @@ Program[0,32] sourceType="module"
 
 ```
 var Array;
-x = [ Array(1, 2), Array() ];
+x = [Array(1, 2), Array()];
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,9 +23,9 @@ Program[0,55] sourceType="module"
 
 ```
 function fn() {
-return;
-function foo() {}
-/42/i;
+  return;
+  function foo() {}
+  /42/i;
 }
 ```
 

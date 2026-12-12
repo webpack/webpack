@@ -79,7 +79,7 @@ Program[0,172] sourceType="module"
 x(), (() => {})(...a), y();
 if (c) (function(a) {})(...a); else d();
 z = function() {}(a());
-(function({a}) {})(b);
+(function({ a }) {})(b);
 (function(a = g()) {})(b);
 (async function() {})(b);
 ```

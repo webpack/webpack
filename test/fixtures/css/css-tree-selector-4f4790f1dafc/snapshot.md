@@ -24,7 +24,7 @@ Stylesheet[0,26]
 
 ```
 :unknown(1 + 2) {
-color: red;
+  color: red;
 }
 ```
 

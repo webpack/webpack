@@ -32,7 +32,7 @@ Stylesheet[0,76]
 
 ```
 a {
-color: oklch(var(--lightness) var(--chroma) var(--hue) / var(--alpha));
+  color: oklch(var(--lightness) var(--chroma) var(--hue) / var(--alpha));
 }
 ```
 

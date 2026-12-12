@@ -35,15 +35,15 @@ Program[0,70] sourceType="module"
 
 ```
 function f() {
-{
-let a;
-var a2;
-{
-let b;
-var b2;
-}
-}
-return a2 + b2;
+  {
+    let a;
+    var a2;
+    {
+      let b;
+      var b2;
+    }
+  }
+  return a2 + b2;
 }
 ```
 

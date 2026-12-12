@@ -48,7 +48,7 @@ Program[0,247] sourceType="module"
 ```
 Object["keys"]({});
 Date.parse(10n);
-x = Object["keys"]({a: 1});
+x = Object["keys"]({ a: 1 });
 Object[k]({});
 isNaN(10n);
 ```

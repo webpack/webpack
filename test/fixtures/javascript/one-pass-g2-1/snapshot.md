@@ -58,13 +58,13 @@ Program[0,186] sourceType="module"
 
 ```
 function f(body) {
-if (a) return {body: body};
-if (b) return {body: body};
-if (c) return {body: body};
+  if (a) return { body: body };
+  if (b) return { body: body };
+  if (c) return { body: body };
 }
 function g(body) {
-if (a) return {body: body};
-if (b) return {body() {}};
+  if (a) return { body: body };
+  if (b) return { body() {} };
 }
 ```
 

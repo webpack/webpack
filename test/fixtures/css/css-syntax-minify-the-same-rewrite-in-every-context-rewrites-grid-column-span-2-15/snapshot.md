@@ -24,9 +24,9 @@ Stylesheet[0,23]
 
 ```
 .p {
-.a {
-grid-column: 1/3;
-}
+  .a {
+    grid-column: 1/3;
+  }
 }
 ```
 

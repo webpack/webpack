@@ -34,9 +34,9 @@ Stylesheet[0,91]
 
 ```
 @import "foo";@import "bar";.wrapper {
-@media (min-width: 1025px) {
-max-width: 600px;
-}
+  @media (min-width: 1025px) {
+    max-width: 600px;
+  }
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-height: calc(2);
+  height: calc(2);
 }
 ```
 

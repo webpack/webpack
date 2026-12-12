@@ -172,21 +172,24 @@ var n = 1;
 n <<= 3, n++;
 console.log(n);
 function* steps() {
-var c = 1;
-c++, yield c, c++;
-console.log(c);
+  var c = 1;
+  c++, yield c, c++;
+  console.log(c);
 }
 for (var v of steps()) console.log(v);
-var o = {valueOf: function() {
-console.log("valueOf");
-return 3;
-}};
+var o =
+  {
+    valueOf: function() {
+      console.log("valueOf");
+      return 3;
+    }
+  };
 var p = o;
 p++, p++;
 console.log(p);
 var r = 1;
 function read() {
-console.log("read", r);
+  console.log("read", r);
 }
 r++, read();
 console.log(r);

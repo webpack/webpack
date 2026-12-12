@@ -22,8 +22,8 @@ Stylesheet[0,60]
 
 ```
 a {
-text-decoration: overline;
-text-decoration: underline dotted;
+  text-decoration: overline;
+  text-decoration: underline dotted;
 }
 ```
 

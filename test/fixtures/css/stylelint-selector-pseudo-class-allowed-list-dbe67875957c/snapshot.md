@@ -24,6 +24,5 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:hover, a:nth-child(5) {
-}
+a:hover, a:nth-child(5) {}
 ```

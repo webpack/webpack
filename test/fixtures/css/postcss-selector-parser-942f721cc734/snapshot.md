@@ -29,7 +29,7 @@ Stylesheet[0,29]
 
 ```
 [ns | href = ""] {
-color: red;
+  color: red;
 }
 ```
 

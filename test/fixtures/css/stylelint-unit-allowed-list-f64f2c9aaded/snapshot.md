@@ -24,7 +24,7 @@ Stylesheet[0,28]
 
 ```
 a {
-top: calc(10em - 3em);
+  top: calc(10em - 3em);
 }
 ```
 

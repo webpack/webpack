@@ -30,11 +30,11 @@ Stylesheet[0,61]
 
 ```
 @keyframes k {
-0% {
-margin: 0 0 0-15px;
-padding: 0;
-list-style: none;
-}
+  0% {
+    margin: 0 0 0-15px;
+    padding: 0;
+    list-style: none;
+  }
 }
 ```
 

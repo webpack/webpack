@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 h1:after {
-color: red;
+  color: red;
 }
 ```
 

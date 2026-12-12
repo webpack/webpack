@@ -37,7 +37,7 @@ Program[0,63] sourceType="module"
 v = 1 - +foo;
 v = void 0 != foo;
 function* g() {
-yield void 0;
+  yield void 0;
 }
 ```
 

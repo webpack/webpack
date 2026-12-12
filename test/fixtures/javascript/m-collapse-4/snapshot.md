@@ -41,11 +41,11 @@ Program[0,81] sourceType="module"
 
 ```
 export function m(p) {
-var o = {x: p};
-if (g()) {
-let q = k();
-h(o, q, q);
-}
+  var o = { x: p };
+  if (g()) {
+    let q = k();
+    h(o, q, q);
+  }
 }
 ```
 

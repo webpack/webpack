@@ -43,8 +43,8 @@ Program[0,55] sourceType="module"
 
 ```
 function f(a) {
-g((a = x(), a));
-return (a = y(), a).b + (a = z(), a);
+  g((a = x(), a));
+  return (a = y(), a).b + (a = z(), a);
 }
 ```
 

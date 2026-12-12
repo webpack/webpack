@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 @font-face {
-font-weight: var(--foo);
+  font-weight: var(--foo);
 }
 ```
 

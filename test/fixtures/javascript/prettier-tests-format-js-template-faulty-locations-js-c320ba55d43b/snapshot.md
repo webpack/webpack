@@ -37,13 +37,13 @@ Program[0,135] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {[`key`]: () => {}};
-var x = {y: () => Relay.QL`
+var o = { [`key`]: () => {} };
+var x = { y: () => Relay.QL`
     query {
       ${foo},
       field,
     }
-  `};
+  ` };
 ```
 
 ## prints {"mode":"minify"}: code

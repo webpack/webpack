@@ -18,7 +18,7 @@ Stylesheet[0,21]
 
 ```
 a {
-grid-auto-flow: row;
+  grid-auto-flow: row;
 }
 ```
 

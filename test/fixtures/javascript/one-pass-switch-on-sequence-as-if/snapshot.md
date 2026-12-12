@@ -84,22 +84,22 @@ Program[0,487] sourceType="module"
 
 ```
 function run(label) {
-console.log(label);
-return label;
+  console.log(label);
+  return label;
 }
 function first(value) {
-switch (run("lead"), value) {
-case 1:
-run("one");
-}
+  switch (run("lead"), value) {
+    case 1:
+    run("one");
+  }
 }
 function assigned(value) {
-var unused;
-switch (unused = 2, value) {
-case run("test"):
-run("matched");
-}
-return "assigned";
+  var unused;
+  switch (unused = 2, value) {
+    case run("test"):
+    run("matched");
+  }
+  return "assigned";
 }
 first(1);
 first(2);

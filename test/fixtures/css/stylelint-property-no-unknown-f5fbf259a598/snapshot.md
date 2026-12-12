@@ -21,9 +21,9 @@ Stylesheet[0,24]
 
 ```
 @layer {
-a {
-foo: 1;
-}
+  a {
+    foo: 1;
+  }
 }
 ```
 

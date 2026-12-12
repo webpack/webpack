@@ -144,17 +144,27 @@ Program[0,1125] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-if (a === 0) doSomething(); else if (a === 1) doSomethingElse(); else if (a === 2) doSomethingElse();
-if (a === 0) doSomething(); else if (a === 1) doSomethingElse(); else if (a === 2) doSomethingElse();
+if (a === 0) doSomething(); else if (a === 1) doSomethingElse(); else if (
+  a === 2
+) doSomethingElse();
+if (a === 0) doSomething(); else if (a === 1) doSomethingElse(); else if (
+  a === 2
+) doSomethingElse();
 if (a === 0) expr; else if (a === 1) expr; else if (a === 2) expr;
 if (a === 0) expr; else if (a === 1) expr; else if (a === 2) expr;
-if (a === 0) looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong; else if (a === 1) looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong; else if (a === 2) looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong;
+if (
+  a === 0
+) looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong; else if (
+  a === 1
+) looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong; else if (
+  a === 2
+) looooooooooooooooooooooooooooooooooooooooooooooooooooooooooooong;
 function a() {
-if (a) return; else return 2;
-if (a) return 1; else return 2;
-if (a) throw e; else return 2;
-if (a) var a = 1; else return 2;
-if (a) if (b) ; else return 2;
+  if (a) return; else return 2;
+  if (a) return 1; else return 2;
+  if (a) throw e; else return 2;
+  if (a) var a = 1; else return 2;
+  if (a) if (b) ; else return 2;
 }
 ```
 

@@ -23,7 +23,7 @@ Stylesheet[0,23]
 
 ```
 a {
-p: CALC(1deg + 1grad);
+  p: CALC(1deg + 1grad);
 }
 ```
 

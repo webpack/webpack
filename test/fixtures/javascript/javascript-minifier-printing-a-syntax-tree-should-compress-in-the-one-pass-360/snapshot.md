@@ -22,7 +22,7 @@ Program[0,25] sourceType="module"
 
 ```
 function f() {
-while (x) g();
+  while (x) g();
 }
 ```
 

@@ -21,8 +21,8 @@ Stylesheet[0,54]
 
 ```
 a {
-color: pink;
---custom-prop: value;
+  color: pink;
+  --custom-prop: value;
 }
 ```
 

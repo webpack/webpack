@@ -25,9 +25,9 @@ Stylesheet[0,41]
 
 ```
 :root {
---foo: red;
+  --foo: red;
 }a {
-color: --foo;
+  color: --foo;
 }
 ```
 

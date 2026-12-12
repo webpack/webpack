@@ -73,7 +73,7 @@ Program[0,193] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (var x of ([ 1, 2 ], [ 3, 4 ])) f(x);
+for (var x of ([1, 2], [3, 4])) f(x);
 for (let y in 1, o) f(y);
 ({}, []).foo = 2;
 ({}, a).b();

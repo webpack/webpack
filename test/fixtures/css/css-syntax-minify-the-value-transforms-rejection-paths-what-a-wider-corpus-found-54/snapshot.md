@@ -19,7 +19,7 @@ Stylesheet[0,11]
 
 ```
 .a {
-inset: 0;
+  inset: 0;
 }
 ```
 

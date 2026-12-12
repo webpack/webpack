@@ -85,14 +85,21 @@ Program[0,604] sourceType="module"
 ```
 beforeEach(async(() => {}));
 beforeEach(done => foo().bar().bar());
-afterAll(async(() => {
-console.log("Hello");
-}));
+afterAll(
+  async(
+    () => {
+      console.log("Hello");
+    }
+  )
+);
 afterAll(done => foo().bar().bar());
 it("should create the app", async(() => {}));
-it("does something really long and complicated so I have to write a very long name for the test", async(() => {}));
+it(
+  "does something really long and complicated so I have to write a very long name for the test",
+  async(() => {})
+);
 function x() {
-async(() => {});
+  async(() => {});
 }
 ```
 

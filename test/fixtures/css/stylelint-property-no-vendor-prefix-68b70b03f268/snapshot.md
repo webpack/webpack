@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a {
--moz-transition: all 3s;
+  -moz-transition: all 3s;
 }
 ```
 

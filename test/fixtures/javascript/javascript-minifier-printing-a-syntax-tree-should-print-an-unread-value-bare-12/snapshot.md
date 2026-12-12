@@ -49,11 +49,11 @@ Program[0,73] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({[1 ? "foo" : b]: 1});
-({["a"]: f()});
-({[1 + 1]: g()});
-({["c"]: 1, d: e()});
-({[h]: 1});
+({ [1 ? "foo" : b]: 1 });
+({ ["a"]: f() });
+({ [1 + 1]: g() });
+({ ["c"]: 1, d: e() });
+({ [h]: 1 });
 ```
 
 ## prints {"mode":"minify"}: code

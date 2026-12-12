@@ -24,11 +24,11 @@ Stylesheet[0,62]
 
 ```
 @FONT-FEATURE-VALUES fancy {
-@STYLESET {
-Nice-Name: 1;
-}
+  @STYLESET {
+    Nice-Name: 1;
+  }
 }a {
-COLOR: RED;
+  COLOR: RED;
 }
 ```
 

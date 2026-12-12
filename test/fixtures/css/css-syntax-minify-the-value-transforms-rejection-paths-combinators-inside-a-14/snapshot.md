@@ -30,9 +30,9 @@ Stylesheet[0,47]
 
 ```
 @supports selector(.a:HOVER > .b) {
-c {
-color: red;
-}
+  c {
+    color: red;
+  }
 }
 ```
 

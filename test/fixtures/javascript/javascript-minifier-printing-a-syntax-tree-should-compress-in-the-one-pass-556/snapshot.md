@@ -67,25 +67,25 @@ Program[0,156] sourceType="module"
 
 ```
 try {
-f();
+  f();
 } catch (e) {
-g();
+  g();
 } finally {}
 try {
-f();
+  f();
 } catch (e) {} finally {}
 a();
 try {
-f();
-b();
+  f();
+  b();
 } finally {}
 if (x) try {
-y();
+  y();
 } finally {} else z();
 function k() {
-try {
-return g();
-} finally {}
+  try {
+    return g();
+  } finally {}
 }
 ```
 

@@ -35,15 +35,21 @@ Program[0,216] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-set [f](a) {}
-});
-(class {
-get [f]() {}
-});
-(class {
-get [f]() {}
-});
+(
+  class {
+    set [f](a) {}
+  }
+);
+(
+  class {
+    get [f]() {}
+  }
+);
+(
+  class {
+    get [f]() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

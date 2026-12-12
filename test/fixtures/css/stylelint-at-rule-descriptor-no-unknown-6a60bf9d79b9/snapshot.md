@@ -28,9 +28,9 @@ Stylesheet[0,44]
 
 ```
 a {
-@media (width > 400px) {
-color: red;
-}
+  @media (width > 400px) {
+    color: red;
+  }
 }
 ```
 

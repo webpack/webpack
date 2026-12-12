@@ -26,9 +26,9 @@ warning[13,14]:unexpected-right-curly-bracket
 
 ```
 .# {
-$classname;
+  $classname;
 } {
-color: red;
+  color: red;
 }
 ```
 

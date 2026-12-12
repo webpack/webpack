@@ -58,12 +58,12 @@ Program[0,185] sourceType="module"
 
 ```
 export function r(j) {
-const i = j("i", []);
-return j("d", [ j("b", []), i ]);
+  const i = j("i", []);
+  return j("d", [j("b", []), i]);
 }
 export function s(j, l) {
-const i = j("i", []);
-return j("d", [ l("b"), i ]);
+  const i = j("i", []);
+  return j("d", [l("b"), i]);
 }
 ```
 

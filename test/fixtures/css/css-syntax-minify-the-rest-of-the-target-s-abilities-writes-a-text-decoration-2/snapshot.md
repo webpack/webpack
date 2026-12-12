@@ -27,7 +27,7 @@ Stylesheet[0,45]
 
 ```
 a {
-text-decoration: underline solid rgb(1,2,3);
+  text-decoration: underline solid rgb(1,2,3);
 }
 ```
 

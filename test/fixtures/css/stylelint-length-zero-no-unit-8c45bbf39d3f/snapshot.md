@@ -21,7 +21,7 @@ Stylesheet[0,25]
 
 ```
 a {
-transition: top 0s;
+  transition: top 0s;
 }
 ```
 

@@ -29,16 +29,16 @@ Stylesheet[0,51]
 
 ```
 @media all {
-@l\61yer {
-.a {
-c: red;
-}
-}
-@l\61yer {
-.a {
-c: blue;
-}
-}
+  @l\61yer {
+    .a {
+      c: red;
+    }
+  }
+  @l\61yer {
+    .a {
+      c: blue;
+    }
+  }
 }
 ```
 

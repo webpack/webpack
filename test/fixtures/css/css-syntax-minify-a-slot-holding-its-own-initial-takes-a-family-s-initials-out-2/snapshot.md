@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 a {
-outline: medium none currentcolor;
+  outline: medium none currentcolor;
 }
 ```
 

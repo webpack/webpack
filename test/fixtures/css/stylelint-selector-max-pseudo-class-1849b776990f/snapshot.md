@@ -30,6 +30,5 @@ Stylesheet[59,226]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:first-child, a:first-child, a:first-child {
-}
+a:first-child, a:first-child, a:first-child {}
 ```

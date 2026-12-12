@@ -24,13 +24,13 @@ Stylesheet[0,40]
 
 ```
 @layer {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }@layer {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

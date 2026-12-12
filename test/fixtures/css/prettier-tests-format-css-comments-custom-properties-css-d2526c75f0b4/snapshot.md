@@ -36,7 +36,7 @@ Stylesheet[0,257]
 
 ```
 :root {
---prop: {
+  --prop: {
   /* comment 3 */
 color/* comment 4 */: /* comment 5 */#fff/* comment 6 */;/* comment 7 */
   /* comment 8 */

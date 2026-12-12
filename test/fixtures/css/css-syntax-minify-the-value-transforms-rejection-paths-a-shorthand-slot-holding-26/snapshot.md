@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 a {
-mask: url(a.svg) match-source add;
+  mask: url(a.svg) match-source add;
 }
 ```
 

@@ -20,7 +20,10 @@ Document[0,127]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/">
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  xmlns:test="http://trololololololololololo.com/"
+>
     <g>
         test
     </g>
@@ -33,4 +36,14 @@ Document[0,127]
 <svg xmlns="http://www.w3.org/2000/svg">
         test
     </svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:test="http://trololololololololololo.com/">
+    <g>
+        test
+    </g>
+</svg>
 ```

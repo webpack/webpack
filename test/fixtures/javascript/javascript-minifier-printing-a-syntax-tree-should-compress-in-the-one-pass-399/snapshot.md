@@ -37,14 +37,14 @@ Program[0,46] sourceType="module"
 
 ```
 function f() {
-{
-let y = g();
-h(y);
-}
-{
-let y = k();
-h(y);
-}
+  {
+    let y = g();
+    h(y);
+  }
+  {
+    let y = k();
+    h(y);
+  }
 }
 ```
 

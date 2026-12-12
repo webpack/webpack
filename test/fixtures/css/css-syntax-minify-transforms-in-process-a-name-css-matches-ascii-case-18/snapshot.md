@@ -21,7 +21,7 @@ Stylesheet[0,14]
 
 ```
 a::BEFORE {
-b: c;
+  b: c;
 }
 ```
 

@@ -24,8 +24,8 @@ Stylesheet[0,55]
 
 ```
 a {
-animation: x 1s reverse;
-animation-direction: alternate;
+  animation: x 1s reverse;
+  animation-direction: alternate;
 }
 ```
 

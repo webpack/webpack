@@ -19,7 +19,7 @@ Stylesheet[0,36]
 
 ```
 a {
-grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
 }
 ```
 

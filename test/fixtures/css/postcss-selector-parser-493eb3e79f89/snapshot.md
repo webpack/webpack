@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 h1:first-child {
-color: red;
+  color: red;
 }
 ```
 

@@ -26,7 +26,12 @@ Program[0,154] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = {187: "0xb_b", 3003: "0xb_b_bn", 536870915: "0b100000000000_000000000000000011n"};
+a =
+  {
+    187: "0xb_b",
+    3003: "0xb_b_bn",
+    536870915: "0b100000000000_000000000000000011n"
+  };
 ```
 
 ## prints {"mode":"minify"}: code

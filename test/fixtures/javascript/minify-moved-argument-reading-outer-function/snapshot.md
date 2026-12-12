@@ -79,22 +79,27 @@ Program[0,283] sourceType="module"
 
 ```
 var log = [];
-var run = function(name, callback) {
-callback();
-};
+var run =
+  function(name, callback) {
+    callback();
+  };
 function record(value) {
-log.push(value);
+  log.push(value);
 }
-var expect = function(value) {
-log.push(value);
-};
+var expect =
+  function(value) {
+    log.push(value);
+  };
 function joined() {
-return "a,b";
+  return "a,b";
 }
-run("once", () => {
-record(1);
-expect(joined());
-});
+run(
+  "once",
+  () => {
+    record(1);
+    expect(joined());
+  }
+);
 console.log(log.join());
 ```
 

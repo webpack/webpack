@@ -29,7 +29,7 @@ Stylesheet[0,53]
 
 ```
 a {
-border-radius: 1px 1px / var(--foo) var(--foo);
+  border-radius: 1px 1px / var(--foo) var(--foo);
 }
 ```
 

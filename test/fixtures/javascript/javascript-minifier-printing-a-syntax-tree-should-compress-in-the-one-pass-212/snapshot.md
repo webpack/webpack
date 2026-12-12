@@ -27,8 +27,8 @@ Program[0,50] sourceType="module"
 
 ```
 function m() {
-g(greeting + "!");
-var greeting = "hello";
+  g(greeting + "!");
+  var greeting = "hello";
 }
 ```
 

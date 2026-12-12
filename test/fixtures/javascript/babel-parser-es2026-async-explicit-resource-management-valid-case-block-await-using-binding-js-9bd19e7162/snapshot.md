@@ -36,18 +36,18 @@ Program[0,182] sourceType="module"
 
 ```
 async function f() {
-switch (1) {
-case 1:
-{
-{}
-await using x = bar();
-}
-default:
-{
-{}
-await using x = bar();
-}
-}
+  switch (1) {
+    case 1:
+    {
+      {}
+      await using x = bar();
+    }
+    default:
+    {
+      {}
+      await using x = bar();
+    }
+  }
 }
 ```
 

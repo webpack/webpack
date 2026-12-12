@@ -28,18 +28,6 @@ warning[0,59]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<button
-  onclick="[foo, bar].forEach((fn) => void fn())"
-></button>
-<button
-  onclick="[foo, bar].forEach((fn) => void fn()); alert(1)"
-></button>
-
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <button onclick="[foo, bar].forEach((fn) => void fn())"></button>
 <button onclick="[foo, bar].forEach((fn) => void fn()); alert(1)"></button>
 

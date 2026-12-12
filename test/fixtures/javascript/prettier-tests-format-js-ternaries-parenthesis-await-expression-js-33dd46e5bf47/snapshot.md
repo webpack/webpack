@@ -31,7 +31,10 @@ Program[0,132] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-stopDirectory = await (useCache ? memoizedFindProjectRoot : findProjectRootWithoutCache)(path.dirname(path.resolve(filePath)));
+stopDirectory =
+  await (useCache ? memoizedFindProjectRoot : findProjectRootWithoutCache)(
+    path.dirname(path.resolve(filePath))
+  );
 ```
 
 ## prints {"mode":"minify"}: code

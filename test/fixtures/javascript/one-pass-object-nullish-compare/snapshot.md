@@ -204,7 +204,7 @@ Program[0,904] sourceType="module"
 ```
 var log = [];
 log.push({} == null, [] === void 0, null != function() {}, /a/ !== undefined);
-const options = {value: 42};
+const options = { value: 42 };
 log.push(options);
 log.push(options == null ? void 0 : options.value);
 log.push(options === null || options === void 0 ? "none" : options.value);
@@ -219,16 +219,16 @@ log.push(changed);
 changed = null;
 log.push(changed == null);
 function early() {
-return late == null;
+  return late == null;
 }
 try {
-early();
+  early();
 } catch (error) {
-log.push(error.name);
+  log.push(error.name);
 }
 const late = {};
 log.push(late, early());
-log.push({a: log.push("ran")} == null);
+log.push({ a: log.push("ran") } == null);
 console.log(log);
 ```
 

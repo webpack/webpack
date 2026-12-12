@@ -25,7 +25,7 @@ Stylesheet[0,28]
 
 ```
 a:before, a:after {
-color: red;
+  color: red;
 }
 ```
 

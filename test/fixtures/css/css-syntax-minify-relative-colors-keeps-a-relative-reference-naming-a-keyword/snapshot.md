@@ -30,7 +30,7 @@ Stylesheet[0,36]
 
 ```
 a {
-color: rgb(from red calc(q*2) g b);
+  color: rgb(from red calc(q*2) g b);
 }
 ```
 

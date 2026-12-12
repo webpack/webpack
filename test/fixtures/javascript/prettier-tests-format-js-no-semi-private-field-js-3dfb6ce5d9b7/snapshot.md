@@ -39,14 +39,14 @@ Program[0,134] sourceType="module"
 
 ```
 class C {
-#field="value";
-["method"]() {}
+  #field="value";
+  ["method"]() {}
 }
 class PrivateKeywordFields {
-a={};
-#in={};
-b={};
-#instanceof={};
+  a={};
+  #in={};
+  b={};
+  #instanceof={};
 }
 ```
 

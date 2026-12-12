@@ -33,9 +33,9 @@ Program[0,49] sourceType="module"
 
 ```
 function f(y) {
-var n;
-if (n = y) g(); else g();
-return n;
+  var n;
+  if (n = y) g(); else g();
+  return n;
 }
 ```
 

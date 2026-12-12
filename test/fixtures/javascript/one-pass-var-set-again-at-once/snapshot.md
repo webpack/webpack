@@ -134,32 +134,39 @@ Program[0,558] sourceType="module"
 
 ```
 function earlier(b) {
-var a = b + 1, c = "FAIL";
-c = a;
-console.log(a, c);
-return [ a, c ];
+  var a = b + 1, c = "FAIL";
+  c = a;
+  console.log(a, c);
+  return [a, c];
 }
 function constant() {
-var a = [], c = 1;
-c = "two";
-return [ a, c, c ];
+  var a = [], c = 1;
+  c = "two";
+  return [a, c, c];
 }
 function reads(b) {
-var a = 1;
-a = a + b;
-return [ a, a ];
+  var a = 1;
+  a = a + b;
+  return [a, a];
 }
 function runs(g) {
-var a = 1;
-a = g();
-return [ a, a ];
+  var a = 1;
+  a = g();
+  return [a, a];
 }
 console.log(earlier(1), earlier(2), constant(), constant(), reads(3), reads(4));
-console.log(runs(function() {
-return 5;
-}), runs(function() {
-return 6;
-}));
+console.log(
+  runs(
+    function() {
+      return 5;
+    }
+  ),
+  runs(
+    function() {
+      return 6;
+    }
+  )
+);
 ```
 
 ## prints {"mode":"minify"}: code

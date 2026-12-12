@@ -17,6 +17,5 @@ Stylesheet[0,14]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports 1 {
-}
+@supports 1 {}
 ```

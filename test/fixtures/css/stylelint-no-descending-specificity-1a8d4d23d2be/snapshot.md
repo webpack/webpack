@@ -30,11 +30,11 @@ Stylesheet[0,54]
 
 ```
 b a {
-color: red;
+  color: red;
 }@media print {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,19]
 
 ```
 a {
-x: calc(1/1e-320);
+  x: calc(1/1e-320);
 }
 ```
 

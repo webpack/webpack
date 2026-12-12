@@ -27,5 +27,14 @@ Document[0,222]
 ## prints {"mode":"beautify"}: code
 
 ```
+<root xmlns:outer="urn:outer"><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:used"
+  xmlns:unused="urn:unused"
+><x:item/><g xmlns:x="urn:shadow"/><g xmlns="" xmlns:local="urn:unused"/><use x:href="#shape"/></svg></root>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <root xmlns:outer="urn:outer"><svg xmlns="http://www.w3.org/2000/svg" xmlns:x="urn:used" xmlns:unused="urn:unused"><x:item/><g xmlns:x="urn:shadow"/><g xmlns="" xmlns:local="urn:unused"/><use x:href="#shape"/></svg></root>
 ```

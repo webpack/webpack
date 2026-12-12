@@ -23,8 +23,8 @@ Stylesheet[0,53]
 
 ```
 @media (color) {
-padding: 10px;
-padding-left: 20px;
+  padding: 10px;
+  padding-left: 20px;
 }
 ```
 

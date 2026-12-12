@@ -27,7 +27,7 @@ Program[0,45] sourceType="module"
 
 ```
 function f() {
-new.target;
+  new.target;
 }
 import.meta.url;
 ```

@@ -25,65 +25,51 @@ lude[1]: Ident[66911,66912] value="a"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 90934, sha256 ef3585d1176d24ab
+length 122950, sha256 601832d12e14dd01
 @media all {
-.a {
-top: 0;
-}
-.f0 {
-color: red;
-}
-.f1 {
-color: red;
-}
-.f2 {
-color: red;
-}
-.f3 {
-color: red;
-}
-.f4 {
-color: red;
-}
-.f5 {
-color: red;
-}
-.f6 {
-color: red;
-}
-.f7 {
-color: red;
-}
-.f8 {
-color:
+  .a {
+    top: 0;
+  }
+  .f0 {
+    color: red;
+  }
+  .f1 {
+    color: red;
+  }
+  .f2 {
+    color: red;
+  }
+  .f3 {
+    color: red;
+  }
+  .f4 {
+    color: red;
+  }
+  .f5 {
+    color: red;
+
 …
-.f3992 {
-color: red;
-}
-.f3993 {
-color: red;
-}
-.f3994 {
-color: red;
-}
-.f3995 {
-color: red;
-}
-.f3996 {
-color: red;
-}
-.f3997 {
-color: red;
-}
-.f3998 {
-color: red;
-}
-.f3999 {
-color: red;
-}
-.a {
-top: 0;
-}
+
+    color: red;
+  }
+  .f3995 {
+    color: red;
+  }
+  .f3996 {
+    color: red;
+  }
+  .f3997 {
+    color: red;
+  }
+  .f3998 {
+    color: red;
+  }
+  .f3999 {
+    color: red;
+  }
+  .a {
+    top: 0;
+  }
 }
 ```
 

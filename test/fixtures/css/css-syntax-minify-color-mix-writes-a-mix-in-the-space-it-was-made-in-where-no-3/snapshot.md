@@ -37,7 +37,7 @@ Stylesheet[0,60]
 
 ```
 a {
-color: color-mix(in lab, lab(80% 90 -70), lab(60% -50 60));
+  color: color-mix(in lab, lab(80% 90 -70), lab(60% -50 60));
 }
 ```
 

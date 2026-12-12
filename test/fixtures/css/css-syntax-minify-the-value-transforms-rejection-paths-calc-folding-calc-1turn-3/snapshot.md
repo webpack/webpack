@@ -21,7 +21,7 @@ Stylesheet[0,18]
 
 ```
 a {
-x: calc(1turn/3);
+  x: calc(1turn/3);
 }
 ```
 

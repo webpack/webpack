@@ -23,9 +23,9 @@ Stylesheet[0,68]
 
 ```
 p {
-font-size: 16px !important;
-font-weight: 400;
-font-size: 1rem;
+  font-size: 16px !important;
+  font-weight: 400;
+  font-size: 1rem;
 }
 ```
 

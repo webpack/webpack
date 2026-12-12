@@ -32,7 +32,7 @@ Stylesheet[0,39]
 
 ```
 a {
-color: rgb(from hwb(194 0% 0%) r g b);
+  color: rgb(from hwb(194 0% 0%) r g b);
 }
 ```
 

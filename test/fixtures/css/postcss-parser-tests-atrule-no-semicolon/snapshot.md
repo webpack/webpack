@@ -23,7 +23,7 @@ Stylesheet[0,43]
 
 ```
 @media screen {
-@content;
+  @content;
 }@charset "UTF-8";
 ```
 

@@ -25,7 +25,7 @@ Stylesheet[0,40]
 
 ```
 a {
-color: color-mix(in oklch,#7f7f80,red);
+  color: color-mix(in oklch,#7f7f80,red);
 }
 ```
 

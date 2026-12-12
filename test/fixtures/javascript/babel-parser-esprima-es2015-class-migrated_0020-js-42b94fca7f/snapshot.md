@@ -25,8 +25,8 @@ Program[0,56] sourceType="module"
 
 ```
 class A {
-static constructor() {}
-static constructor() {}
+  static constructor() {}
+  static constructor() {}
 }
 ```
 

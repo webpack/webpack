@@ -31,8 +31,8 @@ Program[0,661] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-ErrorLike = SerializedProps & {cause: unknown};
-ErrorLike = SerializedProps & {cause: unknown};
+ErrorLike = SerializedProps & { cause: unknown };
+ErrorLike = SerializedProps & { cause: unknown };
 ```
 
 ## prints {"mode":"minify"}: code

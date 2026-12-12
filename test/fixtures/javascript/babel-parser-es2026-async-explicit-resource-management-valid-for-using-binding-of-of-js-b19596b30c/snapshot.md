@@ -29,8 +29,8 @@ Program[0,89] sourceType="module"
 
 ```
 async function f() {
-for (await using of of of) ;
-for await (await using of of of) ;
+  for (await using of of of) ;
+  for await (await using of of of) ;
 }
 ```
 

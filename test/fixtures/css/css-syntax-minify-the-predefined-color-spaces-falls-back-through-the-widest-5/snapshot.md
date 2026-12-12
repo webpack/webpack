@@ -31,7 +31,7 @@ Stylesheet[0,74]
 
 ```
 a {
-background: linear-gradient(hwb(120 20% 30%),oklch(0.6322 0.2577 29.23));
+  background: linear-gradient(hwb(120 20% 30%),oklch(0.6322 0.2577 29.23));
 }
 ```
 

@@ -38,9 +38,9 @@ Stylesheet[0,32]
 
 ```
 .e,.e f:(1) [2] {
-g: h;
+  g: h;
 }.e .i {
-top: 0;
+  top: 0;
 }
 ```
 

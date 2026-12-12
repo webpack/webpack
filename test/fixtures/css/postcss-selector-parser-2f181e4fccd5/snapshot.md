@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 |button {
-color: red;
+  color: red;
 }
 ```
 

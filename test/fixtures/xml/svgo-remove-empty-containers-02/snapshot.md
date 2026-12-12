@@ -41,7 +41,9 @@ Document[0,318]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
     <defs>
         <pattern id="a">
             <rect/>
@@ -61,4 +63,23 @@ Document[0,318]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><pattern id="a"><rect/></pattern><pattern id="b" xlink:href="url(#a)"/><path d="..."/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <pattern id="a">
+            <rect/>
+        </pattern>
+        <pattern xlink:href="url(#a)" id="b"/>
+    </defs>
+    <g>
+        <marker>
+            <a/>
+        </marker>
+        <path d="..."/>
+    </g>
+</svg>
 ```

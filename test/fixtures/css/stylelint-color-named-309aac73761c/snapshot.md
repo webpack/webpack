@@ -23,7 +23,7 @@ Stylesheet[0,42]
 
 ```
 a {
-composes: blue from 'lib/index.css';
+  composes: blue from 'lib/index.css';
 }
 ```
 

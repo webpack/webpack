@@ -21,8 +21,8 @@ Stylesheet[0,37]
 
 ```
 a {
-background: red;
-background: paint(x);
+  background: red;
+  background: paint(x);
 }
 ```
 

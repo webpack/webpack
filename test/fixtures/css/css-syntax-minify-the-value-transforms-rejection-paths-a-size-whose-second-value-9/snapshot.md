@@ -20,7 +20,7 @@ Stylesheet[0,28]
 
 ```
 a {
-background-size: 1rem 1rem;
+  background-size: 1rem 1rem;
 }
 ```
 

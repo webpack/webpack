@@ -23,10 +23,10 @@ Stylesheet[0,43]
 
 ```
 @m\65 dia x {
-a {
-co\6cor: red;
-content: "\41 b";
-}
+  a {
+    co\6cor: red;
+    content: "\41 b";
+  }
 }
 ```
 

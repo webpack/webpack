@@ -23,7 +23,7 @@ Stylesheet[0,28]
 
 ```
 :root {
---b: var(--w) var(--s);
+  --b: var(--w) var(--s);
 }
 ```
 

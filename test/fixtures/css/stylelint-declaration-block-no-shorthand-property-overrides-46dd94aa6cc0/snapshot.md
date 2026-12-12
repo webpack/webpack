@@ -27,13 +27,13 @@ Stylesheet[0,67]
 
 ```
 a {
-padding-left: 10px;
- {
-b {
-padding-top: 10px;
-padding: 20px;
-}
-}
+  padding-left: 10px;
+   {
+    b {
+      padding-top: 10px;
+      padding: 20px;
+    }
+  }
 }
 ```
 

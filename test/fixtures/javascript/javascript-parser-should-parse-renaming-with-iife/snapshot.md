@@ -25,7 +25,7 @@ Program[0,73] sourceType="module"
 
 ```
 !function(xyz) {
-xyz("test");
+  xyz("test");
 }(abc);
 ```
 

@@ -26,54 +26,43 @@ lue[0]: Ident[70698,70699] value="b"
 ## prints {"mode":"beautify"}: code
 
 ```
-length 86725, sha256 461ab5df384c9558
+length 110751, sha256 f30e433be9b79b0a
 @layer x {
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
-color: red;
-margin: 4px;
-}
-.c4>d4 {
-color: red;
-margin: 5px;
-}
-.c5>d5 {
-
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+    margin: 2px;
+  }
+  .c2>d2 {
+    color: red;
+    margin: 3px;
+  }
+  .c3>d3 {
+    color: red;
+    margin: 4px;
+ 
 …
- red;
-margin: 1997px;
-}
-.c1997>d1997 {
-color: red;
-margin: 1998px;
-}
-.c1998>d1998 {
-color: red;
-margin: 1999px;
-}
-.c1999>d1999 {
-color: red;
-margin: 2000px;
-}
-a {
-b: c;
-}
-a {
-a {
-b: {ba{b:{b}}};
-}
-}
+argin: 1998px;
+  }
+  .c1998>d1998 {
+    color: red;
+    margin: 1999px;
+  }
+  .c1999>d1999 {
+    color: red;
+    margin: 2000px;
+  }
+  a {
+    b: c;
+  }
+  a {
+    a {
+      b: {ba{b:{b}}};
+    }
+  }
 }
 ```
 

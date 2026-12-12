@@ -29,7 +29,7 @@ Program[0,29] sourceType="module"
 ```
 a, b, c;
 f(...args);
-[ ...xs ];
+[...xs];
 ```
 
 ## prints {"mode":"minify"}: code

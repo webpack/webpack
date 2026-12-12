@@ -41,9 +41,13 @@ Program[0,115] sourceType="module"
 
 ```
 function empty() {
-return "";
+  return "";
 }
-console.log((1 ? "abc" : 0).length, (0 || "de").length, (empty() || "x").length);
+console.log(
+  (1 ? "abc" : 0).length,
+  (0 || "de").length,
+  (empty() || "x").length
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,7 +19,7 @@ Stylesheet[0,26]
 
 ```
 a {
-aNiMaTiOn-NaMe: foo;
+  aNiMaTiOn-NaMe: foo;
 }
 ```
 

@@ -27,11 +27,11 @@ Stylesheet[0,37]
 
 ```
 @layer a {
-.y {
-color: blue;
-}
+  .y {
+    color: blue;
+  }
 }.u {
-color: red;
+  color: red;
 }
 ```
 

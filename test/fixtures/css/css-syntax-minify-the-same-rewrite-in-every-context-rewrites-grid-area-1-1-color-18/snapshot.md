@@ -32,11 +32,11 @@ Stylesheet[0,67]
 
 ```
 .p {
-@media (width>=600px) {
-grid-area: 1/1;
-color: red;
-grid-row-start: 2;
-}
+  @media (width>=600px) {
+    grid-area: 1/1;
+    color: red;
+    grid-row-start: 2;
+  }
 }
 ```
 

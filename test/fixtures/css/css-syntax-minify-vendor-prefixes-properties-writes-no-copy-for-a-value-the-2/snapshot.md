@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-justify-content: var(--x);
+  justify-content: var(--x);
 }
 ```
 

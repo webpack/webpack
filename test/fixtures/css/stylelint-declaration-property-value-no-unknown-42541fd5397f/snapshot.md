@@ -21,7 +21,7 @@ Stylesheet[0,36]
 
 ```
 a {
-font-family: serif sans-serif;
+  font-family: serif sans-serif;
 }
 ```
 

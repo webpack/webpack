@@ -28,8 +28,8 @@ Stylesheet[0,33]
 
 ```
 a {
-width: calc(1 + 2);
-grid: [x] 3px;
+  width: calc(1 + 2);
+  grid: [x] 3px;
 }
 ```
 

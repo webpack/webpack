@@ -27,9 +27,8 @@ Stylesheet[0,38]
 
 ```
 .foo {
-@media print {
-#bar #baz {
-}
-}
+  @media print {
+    #bar #baz {}
+  }
 }
 ```

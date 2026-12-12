@@ -28,7 +28,7 @@ Stylesheet[0,44]
 
 ```
 a {
-font: 1.2em/1.2 KaTeX_Main,Times New Roman;
+  font: 1.2em/1.2 KaTeX_Main,Times New Roman;
 }
 ```
 

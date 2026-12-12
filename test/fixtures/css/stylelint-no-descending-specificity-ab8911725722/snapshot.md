@@ -28,11 +28,11 @@ Stylesheet[0,32]
 
 ```
 a {
-b, & {
-i {
-color: red;
-}
-}
+  b, & {
+    i {
+      color: red;
+    }
+  }
 }
 ```
 

@@ -102,13 +102,13 @@ class A4 extends B {}
 (class A8 extends B {});
 (class A9 extends B {});
 class a extends b {
-constructor() {}
+  constructor() {}
 }
 class c extends d {
-constructor() {}
+  constructor() {}
 }
 class C2 extends Base {
-foo() {}
+  foo() {}
 }
 (class A10 extends B {});
 class A10 extends B {}

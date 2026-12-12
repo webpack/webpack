@@ -79,14 +79,14 @@ Program[0,147] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a = 1} = b);
-var {a = 1} = b;
-({a: b = 1} = c);
-({a = 1} = c);
-({a = 1} = b);
-({a} = b);
-({a: c} = b);
-var {a} = b;
+({ a = 1 } = b);
+var { a = 1 } = b;
+({ a: b = 1 } = c);
+({ a = 1 } = c);
+({ a = 1 } = b);
+({ a } = b);
+({ a: c } = b);
+var { a } = b;
 ```
 
 ## prints {"mode":"minify"}: code

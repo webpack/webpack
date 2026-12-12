@@ -27,9 +27,9 @@ Stylesheet[0,55]
 
 ```
 p {
-margin: 10vw 10vw;
-margin: 10vw 10vw;
-padding: 0;
+  margin: 10vw 10vw;
+  margin: 10vw 10vw;
+  padding: 0;
 }
 ```
 

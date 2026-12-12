@@ -31,12 +31,15 @@ Program[0,50] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var f = function() {
-g();
-};
-Object(f)(1);
-})();
+(
+  function() {
+    var f =
+      function() {
+        g();
+      };
+    Object(f)(1);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

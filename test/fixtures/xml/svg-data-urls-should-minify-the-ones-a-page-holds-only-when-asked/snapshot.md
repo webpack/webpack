@@ -15,7 +15,9 @@ Document[0,103]
 ## prints {"mode":"beautify"}: code
 
 ```
-<img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>"></img>
+<img
+  src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg'  >  <rect   width='1' />  </svg>"
+></img>
 ```
 
 ## prints {"mode":"minify"}: code

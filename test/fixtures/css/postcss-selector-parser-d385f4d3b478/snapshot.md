@@ -26,7 +26,7 @@ Stylesheet[0,34]
 
 ```
 h1:not(.strudel, .food) {
-color: red;
+  color: red;
 }
 ```
 

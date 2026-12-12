@@ -26,9 +26,9 @@ Stylesheet[0,62]
 
 ```
 ::placeholder {
-color: red;
+  color: red;
 }::-webkit-input-placeholder {
-color: red;
+  color: red;
 }
 ```
 

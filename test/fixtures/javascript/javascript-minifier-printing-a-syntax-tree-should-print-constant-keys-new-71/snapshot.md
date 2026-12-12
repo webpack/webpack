@@ -34,13 +34,15 @@ Program[0,60] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-function spread(a) {
-h(a);
-return a;
-}
-g(() => spread([]));
-})();
+(
+  () => {
+    function spread(a) {
+      h(a);
+      return a;
+    }
+    g(() => spread([]));
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

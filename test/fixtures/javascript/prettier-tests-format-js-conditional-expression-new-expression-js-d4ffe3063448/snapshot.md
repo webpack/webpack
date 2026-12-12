@@ -28,7 +28,8 @@ Program[0,93] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const testConsole = new TestConsole(config.useStderr ? process.stderr : process.stdout);
+const testConsole =
+  new TestConsole(config.useStderr ? process.stderr : process.stdout);
 ```
 
 ## prints {"mode":"minify"}: code

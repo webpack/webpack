@@ -30,9 +30,9 @@ warning[8,9]:invalid-escape
 ```
 @media a \
  {
-b {
-color: red;
-}
+  b {
+    color: red;
+  }
 }
 ```
 

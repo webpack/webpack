@@ -25,12 +25,16 @@ Program[0,62] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-"use strict";
-})();
-(() => {
-"use strict";
-})();
+(
+  function() {
+    "use strict";
+  }
+)();
+(
+  () => {
+    "use strict";
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

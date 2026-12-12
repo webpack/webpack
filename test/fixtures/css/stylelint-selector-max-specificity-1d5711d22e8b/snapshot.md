@@ -29,9 +29,8 @@ Stylesheet[0,35]
 
 ```
 .thing .thing2 {
-&.nested {
-#pop {
-}
-}
+  &.nested {
+    #pop {}
+  }
 }
 ```

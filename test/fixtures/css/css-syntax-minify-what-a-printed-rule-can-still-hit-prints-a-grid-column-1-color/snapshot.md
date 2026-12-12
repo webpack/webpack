@@ -22,9 +22,9 @@ Stylesheet[0,37]
 
 ```
 a {
-grid-column: 1;
-color: red;
-grid-row: 2;
+  grid-column: 1;
+  color: red;
+  grid-row: 2;
 }
 ```
 

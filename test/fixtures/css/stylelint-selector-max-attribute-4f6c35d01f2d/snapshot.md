@@ -31,6 +31,5 @@ Stylesheet[0,60]
 ## prints {"mode":"beautify"}: code
 
 ```
-[type="text"], [type="number"][name="quality"][disabled] {
-}
+[type="text"], [type="number"][name="quality"][disabled] {}
 ```

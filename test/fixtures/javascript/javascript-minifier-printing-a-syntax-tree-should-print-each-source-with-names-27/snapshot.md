@@ -31,7 +31,9 @@ Program[0,76] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = "a'b" + 'c"d' + "e\nf" + "\u2028" + "\0" + "<\/script>" + "\x3c!--" + "--\x3e";
+x =
+  "a'b" + 'c"d' + "e\nf" + "\u2028" + "\0" + "<\/script>" + "\x3c!--" +
+  "--\x3e";
 ```
 
 ## prints {"mode":"minify"}: code

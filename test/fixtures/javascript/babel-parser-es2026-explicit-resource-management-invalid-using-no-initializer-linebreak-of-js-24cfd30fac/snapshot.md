@@ -20,8 +20,8 @@ Program[0,19] sourceType="module"
 
 ```
 {
-using x;
-of;
+  using x;
+  of;
 }
 ```
 

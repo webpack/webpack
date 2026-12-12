@@ -22,7 +22,7 @@ Program[0,82] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-module.exports = {hello: 1337};
+module.exports = { hello: 1337 };
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,7 +23,5 @@ undefined
 ## prints {"mode":"beautify"}: code
 
 ```
-a {
-}b {
-}
+a {}b {}
 ```

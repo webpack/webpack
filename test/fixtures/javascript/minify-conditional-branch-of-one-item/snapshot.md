@@ -74,10 +74,10 @@ Program[0,207] sourceType="module"
 var log = [];
 function nothing() {}
 function tag(strings) {
-log.push(strings[0]);
+  log.push(strings[0]);
 }
 function run(flag) {
-if (flag) nothing(), tag`on`; else nothing(), tag`off`;
+  if (flag) nothing(), tag`on`; else nothing(), tag`off`;
 }
 run(1);
 run(0);

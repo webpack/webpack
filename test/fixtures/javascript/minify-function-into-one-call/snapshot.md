@@ -115,31 +115,35 @@ Program[0,637] sourceType="module"
 
 ```
 var log = [];
-(function() {
-function micro(value) {
-return value + "000";
-}
-function formats(prefix) {
-var table = {f: micro, p: prefix};
-return table;
-}
-function locale(prefix) {
-log.push(formats(prefix).f(prefix.length));
-}
-locale("x");
-})();
-(function() {
-function shared(value) {
-return value;
-}
-function make() {
-return {read: shared};
-}
-function twice() {
-log.push(make().read === make().read);
-}
-twice();
-})();
+(
+  function() {
+    function micro(value) {
+      return value + "000";
+    }
+    function formats(prefix) {
+      var table = { f: micro, p: prefix };
+      return table;
+    }
+    function locale(prefix) {
+      log.push(formats(prefix).f(prefix.length));
+    }
+    locale("x");
+  }
+)();
+(
+  function() {
+    function shared(value) {
+      return value;
+    }
+    function make() {
+      return { read: shared };
+    }
+    function twice() {
+      log.push(make().read === make().read);
+    }
+    twice();
+  }
+)();
 console.log(log.join());
 ```
 

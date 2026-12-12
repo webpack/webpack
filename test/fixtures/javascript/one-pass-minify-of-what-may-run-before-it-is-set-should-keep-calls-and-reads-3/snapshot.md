@@ -38,15 +38,15 @@ Program[0,94] sourceType="module"
 
 ```
 function f() {
-try {
-i();
-} catch (e) {
-return 1;
-}
-var s = () => {};
-function i() {
-s();
-}
+  try {
+    i();
+  } catch (e) {
+    return 1;
+  }
+  var s = () => {};
+  function i() {
+    s();
+  }
 }
 ```
 

@@ -23,10 +23,8 @@ Stylesheet[0,35]
 
 ```
 @media (max-width:1000px) {
-a {
-}
-@b {
-}
+  a {}
+  @b {}
 }
 ```
 

@@ -24,7 +24,7 @@ Stylesheet[0,31]
 
 ```
 a {
-box-shadow: red 1px 1px inset;
+  box-shadow: red 1px 1px inset;
 }
 ```
 

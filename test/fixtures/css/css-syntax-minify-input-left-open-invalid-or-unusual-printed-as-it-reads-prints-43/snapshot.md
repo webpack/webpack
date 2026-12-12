@@ -26,9 +26,9 @@ warning[5,6]:unexpected-right-curly-bracket
 
 ```
 a {
-:1;
+  :1;
 }a {
-b: 1;
+  b: 1;
 }
 ```
 

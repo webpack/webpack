@@ -40,14 +40,14 @@ Stylesheet[0,73]
 
 ```
 a {
-.foo.bar & {
-color: red;
-}
+  .foo.bar & {
+    color: red;
+  }
 }a {
-color: red;
-.foo & {
-color: red;
-}
+  color: red;
+  .foo & {
+    color: red;
+  }
 }
 ```
 

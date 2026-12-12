@@ -27,9 +27,9 @@ Program[0,60] sourceType="module"
 
 ```
 class A {
-constructor() {
-const x = new.target;
-}
+  constructor() {
+    const x = new.target;
+  }
 }
 ```
 

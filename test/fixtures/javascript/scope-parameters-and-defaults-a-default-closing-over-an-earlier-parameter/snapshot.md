@@ -27,8 +27,8 @@ Program[0,48] sourceType="module"
 
 ```
 function f(a, b = () => a) {
-let a2;
-return b;
+  let a2;
+  return b;
 }
 ```
 

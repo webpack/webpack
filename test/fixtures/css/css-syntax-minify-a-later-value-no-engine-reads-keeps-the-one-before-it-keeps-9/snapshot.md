@@ -28,8 +28,8 @@ Stylesheet[0,100]
 
 ```
 a {
-background-image: linear-gradient(red,blue);
-background-image: linear-gradient(red transparent,blue);
+  background-image: linear-gradient(red,blue);
+  background-image: linear-gradient(red transparent,blue);
 }
 ```
 

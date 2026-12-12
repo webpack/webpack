@@ -41,8 +41,10 @@ Program[0,201] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-document.querySelector("#output-abcdef").textContent = `metaKey pressed? ${e.metaKey}`;
-document.querySelector("p").textContent = `Shader program did not link successfully. Error log: ${linkErrLog}`;
+document.querySelector("#output-abcdef").textContent =
+  `metaKey pressed? ${e.metaKey}`;
+document.querySelector("p").textContent =
+  `Shader program did not link successfully. Error log: ${linkErrLog}`;
 ```
 
 ## prints {"mode":"minify"}: code

@@ -29,10 +29,10 @@ warning[20,21]:unexpected-right-curly-bracket
 
 ```
 a {
-color: red;
-.b .c .d;
+  color: red;
+  .b .c .d;
 }.e {
-width: 1px;
+  width: 1px;
 }
 ```
 

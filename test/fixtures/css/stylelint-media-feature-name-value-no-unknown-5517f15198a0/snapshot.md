@@ -22,6 +22,5 @@ Stylesheet[0,29]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (hover: sin(90deg)) {
-}
+@media (hover: sin(90deg)) {}
 ```

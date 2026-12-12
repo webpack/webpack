@@ -24,7 +24,7 @@ Stylesheet[0,32]
 
 ```
 a {
-font: normal 12px/normal Arial;
+  font: normal 12px/normal Arial;
 }
 ```
 

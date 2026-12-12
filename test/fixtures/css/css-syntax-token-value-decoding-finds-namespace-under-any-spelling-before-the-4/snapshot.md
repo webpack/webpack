@@ -19,8 +19,7 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-@NAMESPACE x;@media x {
-}
+@NAMESPACE x;@media x {}
 ```
 
 ## prints {"mode":"minify"}: code

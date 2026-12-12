@@ -28,8 +28,8 @@ Program[0,50] sourceType="module"
 ```
 const a = 1;
 function f() {
-eval("a");
-return a;
+  eval("a");
+  return a;
 }
 ```
 

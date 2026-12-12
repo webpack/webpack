@@ -44,7 +44,7 @@ Program[0,75] sourceType="module"
 
 ```
 function f(x) {
-return [ [ x + `$`, `{oops}` ].join(``), x + `a{b}` ];
+  return [[x + `$`, `{oops}`].join(``), x + `a{b}`];
 }
 console.log(f(1));
 ```

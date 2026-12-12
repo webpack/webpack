@@ -19,7 +19,7 @@ Stylesheet[0,42]
 
 ```
 a {
-page-break-before: always;
+  page-break-before: always;
 }
 ```
 

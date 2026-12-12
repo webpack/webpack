@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 \.esc {
-color: red;
+  color: red;
 }
 ```
 

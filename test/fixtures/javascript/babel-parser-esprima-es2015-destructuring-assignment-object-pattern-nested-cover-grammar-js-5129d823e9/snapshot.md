@@ -44,7 +44,7 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[[[[[[[[[[[[[[[[[[[[{a = b[0]}]]]]]]]]]]]]]]]]]]]] = 0;
+[[[[[[[[[[[[[[[[[[[[{ a = b[0] }]]]]]]]]]]]]]]]]]]]] = 0;
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 a {
-property: !IE7;
+  property: !IE7;
 }
 ```
 

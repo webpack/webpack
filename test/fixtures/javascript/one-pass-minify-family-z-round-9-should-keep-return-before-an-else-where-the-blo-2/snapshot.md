@@ -31,9 +31,9 @@ Program[0,47] sourceType="module"
 
 ```
 function f() {
-if (x) return; else z();
-w();
-if (q) v();
+  if (x) return; else z();
+  w();
+  if (q) v();
 }
 ```
 

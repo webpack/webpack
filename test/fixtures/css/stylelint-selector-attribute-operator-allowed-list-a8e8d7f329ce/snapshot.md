@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 :root {
---custom-property-set: {};
+  --custom-property-set: {};
 }
 ```
 

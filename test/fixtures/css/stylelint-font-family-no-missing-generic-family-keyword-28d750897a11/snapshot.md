@@ -23,7 +23,7 @@ Stylesheet[0,35]
 
 ```
 a {
-font: italic 16px "SomeFont";
+  font: italic 16px "SomeFont";
 }
 ```
 

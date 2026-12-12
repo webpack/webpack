@@ -17,8 +17,7 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo-bar {
-}
+@property --foo-bar {}
 ```
 
 ## prints {"mode":"minify"}: code

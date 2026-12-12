@@ -114,14 +114,14 @@ Program[0,606] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let obj1 = {key: "val"};
-let obj2 = {key: "val"};
-let obj3 = {key: "val"};
-let obj4 = {key: "val"};
-let obj5 = [ "val" ];
-let obj6 = [ "val" ];
-let obj7 = [ "val" ];
-let obj8 = [ "val" ];
+let obj1 = { key: "val" };
+let obj2 = { key: "val" };
+let obj3 = { key: "val" };
+let obj4 = { key: "val" };
+let obj5 = ["val"];
+let obj6 = ["val"];
+let obj7 = ["val"];
+let obj8 = ["val"];
 let obj9 = `val`;
 let obj10 = `\nval\nval\n`;
 let obj11 = tag`val`;
@@ -132,7 +132,7 @@ val
 let foo1 = "val";
 let foo2 = "val", bar = "val";
 const foo3 = 123;
-[ "2", "3" ].forEach(x => console.log(x));
+["2", "3"].forEach(x => console.log(x));
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,8 +21,8 @@ Stylesheet[0,47]
 
 ```
 a {
-overflow: hidden;
-background-size: cover;
+  overflow: hidden;
+  background-size: cover;
 }
 ```
 

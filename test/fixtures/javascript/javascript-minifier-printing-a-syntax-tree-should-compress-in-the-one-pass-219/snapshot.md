@@ -29,9 +29,9 @@ Program[0,41] sourceType="module"
 
 ```
 function f() {
-const c = undefined;
-g(c);
-g(c);
+  const c = undefined;
+  g(c);
+  g(c);
 }
 ```
 

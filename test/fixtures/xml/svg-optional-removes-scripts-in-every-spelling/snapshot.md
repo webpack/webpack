@@ -86,7 +86,11 @@ Document[0,1003]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" xmlns:custom="urn:custom" xmlns:h="http://www.w3.org/1999/xhtml">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg"
+  xmlns:uwu="http://www.w3.org/1999/xlink" xmlns:custom="urn:custom"
+  xmlns:h="http://www.w3.org/1999/xhtml"
+>
 	<svg:a uwu:href="JavaScript:alert(1)"><text y="10">prefixed</text></svg:a>
 	<a href="&#32; vbscript:msgbox(1)"><rect width="1" height="1"/></a>
 	<a href="data:text/html;base64,PHNjcmlwdD4="><rect width="1" height="1"/></a>

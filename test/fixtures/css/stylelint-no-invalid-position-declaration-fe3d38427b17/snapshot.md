@@ -20,7 +20,7 @@ Stylesheet[0,31]
 
 ```
 @mixin --foo() {
-color: red;
+  color: red;
 }
 ```
 

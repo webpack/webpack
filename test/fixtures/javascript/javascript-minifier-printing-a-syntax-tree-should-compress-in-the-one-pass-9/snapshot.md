@@ -26,10 +26,10 @@ Program[0,54] sourceType="module"
 
 ```
 if (a) {
-b();
+  b();
 }
 if (a) {
-b();
+  b();
 }
 ```
 

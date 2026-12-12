@@ -138,76 +138,76 @@ Program[0,1229] sourceType="module"
 
 ```
 for (;;) {
-continue;
+  continue;
 }
 for (;;) {
-break;
+  break;
 }
 for (const f of []) {
-continue;
+  continue;
 }
 for (const f of []) {
-break;
+  break;
 }
 for (const f in {}) {
-continue;
+  continue;
 }
 for (const f in {}) {
-break;
+  break;
 }
 while (true) {
-continue;
+  continue;
 }
 while (true) {
-break;
+  break;
 }
 do {
-continue;
+  continue;
 } while (true);
 do {
-break;
+  break;
 } while (true);
 label1: for (;;) {
-continue label1;
+  continue label1;
 }
 label2: {
-break label2;
+  break label2;
 }
 for (;;) {
-continue;
+  continue;
 }
 for (;;) {
-break;
+  break;
 }
 for (const f of []) {
-continue;
+  continue;
 }
 for (const f of []) {
-break;
+  break;
 }
 for (const f in {}) {
-continue;
+  continue;
 }
 for (const f in {}) {
-break;
+  break;
 }
 while (true) {
-continue;
+  continue;
 }
 while (true) {
-break;
+  break;
 }
 do {
-continue;
+  continue;
 } while (true);
 do {
-break;
+  break;
 } while (true);
 label1: for (;;) {
-continue label1;
+  continue label1;
 }
 label2: {
-break label2;
+  break label2;
 }
 ```
 

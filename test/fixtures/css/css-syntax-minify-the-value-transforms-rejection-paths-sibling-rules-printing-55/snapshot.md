@@ -32,16 +32,16 @@ Stylesheet[0,37]
 
 ```
 a {
-@media x {
-.p {
-t: 0;
-}
-}
-@media x {
-.q {
-t: 0;
-}
-}
+  @media x {
+    .p {
+      t: 0;
+    }
+  }
+  @media x {
+    .q {
+      t: 0;
+    }
+  }
 }
 ```
 

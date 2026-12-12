@@ -33,7 +33,7 @@ Program[0,41] sourceType="module"
 
 ```
 function f(y, o) {
-y ? o.p = function() {} : o.p = 2;
+  y ? o.p = function() {} : o.p = 2;
 }
 ```
 

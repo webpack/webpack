@@ -34,12 +34,12 @@ Program[0,93] sourceType="module"
 
 ```
 class B {
-static foo() {}
+  static foo() {}
 }
 class C extends B {
-static {
-this.bar = super.foo;
-}
+  static {
+    this.bar = super.foo;
+  }
 }
 ```
 

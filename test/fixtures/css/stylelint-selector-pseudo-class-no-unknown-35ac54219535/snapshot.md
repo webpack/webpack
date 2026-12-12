@@ -23,6 +23,5 @@ Stylesheet[0,42]
 ## prints {"mode":"beautify"}: code
 
 ```
-meter:low-value, meter:suboptimal-value {
-}
+meter:low-value, meter:suboptimal-value {}
 ```

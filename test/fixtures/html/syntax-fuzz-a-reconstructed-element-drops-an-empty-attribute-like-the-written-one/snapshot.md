@@ -28,14 +28,6 @@ warning[0,13]:expected-doctype-but-got-start-tag warning[22,28]:unexpected-start
 ## prints {"mode":"beautify"}: code
 
 ```
-<nobr
-class
-></nobr><article><nobr class></nobr><nobr></nobr></article>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <nobr class></nobr><article><nobr class></nobr><nobr></nobr></article>
 ```
 

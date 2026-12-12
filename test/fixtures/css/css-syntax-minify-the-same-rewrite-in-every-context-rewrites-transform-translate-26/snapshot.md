@@ -26,9 +26,9 @@ Stylesheet[0,55]
 
 ```
 @supports (display:grid) {
-.a {
-transform: translate(1rem);
-}
+  .a {
+    transform: translate(1rem);
+  }
 }
 ```
 

@@ -24,9 +24,9 @@ Stylesheet[0,38]
 
 ```
 .content {
-.link {
-display: block;
-}
+  .link {
+    display: block;
+  }
 }
 ```
 

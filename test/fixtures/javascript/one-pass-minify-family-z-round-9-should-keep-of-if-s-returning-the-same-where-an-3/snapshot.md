@@ -35,9 +35,9 @@ Program[0,71] sourceType="module"
 
 ```
 function f(a, b) {
-if (a) return o.value;
-if (b) return o.value;
-return o.value;
+  if (a) return o.value;
+  if (b) return o.value;
+  return o.value;
 }
 ```
 

@@ -25,7 +25,7 @@ error[29,29]:eof-in-qualified-rule
 
 ```
 a {
-grid-auto-columns: 0px;
+  grid-auto-columns: 0px;
 }
 ```
 

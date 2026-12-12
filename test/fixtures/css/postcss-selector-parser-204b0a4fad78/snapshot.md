@@ -60,7 +60,7 @@ Stylesheet[0,270]
 
 ```
 [data-weird-foo*="foo2=weirder"][data-weird-bar*="bar2=weirder"],[data-weird-foo^="foo2=weirder"][data-weird-bar^="bar2=weirder"],[data-weird-foo$="foo2=weirder"][data-weird-bar$="bar2=weirder"],[data-weird-foo|="foo2=weirder"][data-weird-bar|="bar2=weirder"] {
-color: red;
+  color: red;
 }
 ```
 

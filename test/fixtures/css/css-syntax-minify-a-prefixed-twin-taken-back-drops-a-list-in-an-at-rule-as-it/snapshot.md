@@ -47,15 +47,15 @@ Stylesheet[0,119]
 
 ```
 @media print {
-.a::-moz-placeholder,.b::-moz-placeholder {
-opacity: 1;
-}
-.a::placeholder {
-color: red;
-}
-.b::placeholder {
-color: blue;
-}
+  .a::-moz-placeholder,.b::-moz-placeholder {
+    opacity: 1;
+  }
+  .a::placeholder {
+    color: red;
+  }
+  .b::placeholder {
+    color: blue;
+  }
 }
 ```
 

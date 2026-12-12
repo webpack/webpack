@@ -40,7 +40,9 @@ Document[0,372]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
     <g>
         <image xlink:href="raster.jpg" width="100" height="100"/>
         <image xlink:href="raster.png" width="100" height="100"/>
@@ -54,4 +56,17 @@ Document[0,372]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><image height="100" width="100" xlink:href="raster.jpg"/><image height="100" width="100" xlink:href="raster.png"/><image height="100" width="100" xlink:href="raster.gif"/><image height="100" width="100" xlink:href="raster.svg"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g>
+        <image xlink:href="raster.jpg" width="100" height="100"/>
+        <image xlink:href="raster.png" width="100" height="100"/>
+        <image xlink:href="raster.gif" width="100" height="100"/>
+        <image xlink:href="raster.svg" width="100" height="100"/>
+    </g>
+</svg>
 ```

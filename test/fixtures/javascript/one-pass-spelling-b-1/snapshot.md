@@ -37,7 +37,15 @@ Program[0,114] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ () => void 0, () => undefined, () => void 0, a => void 0, () => void f(), () => g ];
+x =
+  [
+    () => void 0,
+    () => undefined,
+    () => void 0,
+    a => void 0,
+    () => void f(),
+    () => g
+  ];
 ```
 
 ## prints {"mode":"minify"}: code

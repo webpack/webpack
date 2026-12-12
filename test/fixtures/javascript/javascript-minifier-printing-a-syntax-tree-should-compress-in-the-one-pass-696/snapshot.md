@@ -77,11 +77,11 @@ Program[0,171] sourceType="module"
 
 ```
 new Set;
-new Map([ [ 1, 2 ] ]);
-new Map([ 1 ]);
+new Map([[1, 2]]);
+new Map([1]);
 new Map(a);
-new WeakSet([ 1 ]);
-new WeakMap([ [ 1, 1 ] ]);
+new WeakSet([1]);
+new WeakMap([[1, 1]]);
 Symbol();
 new Symbol;
 BigInt(1);

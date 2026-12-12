@@ -22,7 +22,7 @@ Stylesheet[0,23]
 
 ```
 :global.foo) {
-color: red;
+  color: red;
 }
 ```
 

@@ -162,21 +162,23 @@ for (x().y in o) ;
 x()[y()];
 x()?.y;
 class A {
-#p;
-m() {
-super.x;
-this.#p;
-x().y.z;
-#p in [ f() ];
+  #p;
+  m() {
+    super.x;
+    this.#p;
+    x().y.z;
+    #p in [f()];
+  }
 }
-}
-(class {
-static {
-f();
-}
-}).u;
-({x: f()}).u;
-({...w}).v;
+(
+  class {
+    static {
+      f();
+    }
+  }
+).u;
+({ x: f() }).u;
+({ ...w }).v;
 (i || j).k;
 !(i || j).k;
 f(x().y);

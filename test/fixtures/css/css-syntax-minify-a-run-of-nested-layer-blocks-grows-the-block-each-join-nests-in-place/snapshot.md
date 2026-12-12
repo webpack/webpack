@@ -26,61 +26,47 @@ lue="."
 ## prints {"mode":"beautify"}: code
 
 ```
-length 622, sha256 42a9148420ba131b
+length 870, sha256 7ec44159c74e502f
 @layer a {
-@media print {
-.c0 {
-z-index: 0;
-}
-}
+  @media print {
+    .c0 {
+      z-index: 0;
+    }
+  }
 }@layer a {
-@media print {
-.c1 {
-z-index: 1;
-}
-}
+  @media print {
+    .c1 {
+      z-index: 1;
+    }
+  }
 }@layer a {
-@media print {
-.c2 {
-z-index: 2;
-}
-}
-}@layer a {
-@media print {
-.c3 {
-z-index: 3;
-}
-}
-}@lay
-…
+  @media print {
+    .c2 {
+      z-index: 2;
+    }
+  }
 
-@supports (display:grid) {
-.s2 {
-top: 2px;
-}
-}
-}
+…
+  @media print {
+    .d {
+      top: 0;
+    }
+  }
+  .e {
+    top: 0;
+  }
 }@layer a {
-@media print {
-.d {
-top: 0;
-}
-}
-.e {
-top: 0;
-}
+  @media print {
+    .f0 {
+      top: 0;
+    }
+  }
 }@layer a {
-@media print {
-.f0 {
-top: 0;
-}
-}
-}@layer a {
-@media print {
-.f1 {
-top: 0;
-}
-}
+  @media print {
+    .f1 {
+      top: 0;
+    }
+  }
 }
 ```
 

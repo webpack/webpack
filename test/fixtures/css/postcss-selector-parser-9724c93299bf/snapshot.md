@@ -30,7 +30,7 @@ Stylesheet[0,42]
 
 ```
 *:target::before , a:after {
-color: red;
+  color: red;
 }
 ```
 

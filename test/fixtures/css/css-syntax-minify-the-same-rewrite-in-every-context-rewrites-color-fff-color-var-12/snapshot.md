@@ -23,10 +23,10 @@ Stylesheet[0,46]
 
 ```
 @starting-style {
-.a {
-color: #fff;
-color: var(--c);
-}
+  .a {
+    color: #fff;
+    color: var(--c);
+  }
 }
 ```
 

@@ -45,10 +45,16 @@ Document[0,361]
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
   <circle cx="12" cy="12">
-    <animate id="thing1" fill="freeze" attributeName="r" begin="0;thing2.end" dur="1.2s" values="0;11"/>
+    <animate
+  id="thing1" fill="freeze" attributeName="r" begin="0;thing2.end" dur="1.2s"
+  values="0;11"
+/>
   </circle>
   <circle cx="12" cy="12">
-    <animate id="thing2" fill="freeze" attributeName="r" begin="thing1.begin+0.2s" dur="1.2s" values="0;11"/>
+    <animate
+  id="thing2" fill="freeze" attributeName="r" begin="thing1.begin+0.2s"
+  dur="1.2s" values="0;11"
+/>
   </circle>
 </svg>
 ```
@@ -61,4 +67,17 @@ Document[0,361]
   </circle><circle cx="12" cy="12">
     <animate attributeName="r" begin="thing1.begin+0.2s" dur="1.2s" fill="freeze" id="thing2" values="0;11"/>
   </circle></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <circle cx="12" cy="12">
+    <animate id="thing1" fill="freeze" attributeName="r" begin="0;thing2.end" dur="1.2s" values="0;11"/>
+  </circle>
+  <circle cx="12" cy="12">
+    <animate id="thing2" fill="freeze" attributeName="r" begin="thing1.begin+0.2s" dur="1.2s" values="0;11"/>
+  </circle>
+</svg>
 ```

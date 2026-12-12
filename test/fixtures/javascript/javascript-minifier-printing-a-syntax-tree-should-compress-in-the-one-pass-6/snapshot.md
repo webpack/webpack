@@ -78,15 +78,15 @@ Program[0,142] sourceType="module"
 
 ```
 let a;
-a = [ 1, , {b: 2, c: function() {}}, () => 3 ];
+a = [1, , { b: 2, c: function() {} }, () => 3];
 let b;
-b = [ x ];
+b = [x];
 let c;
-c = {[k]: 1};
+c = { [k]: 1 };
 let d;
-d = {...e};
+d = { ...e };
 let e2;
-e2 = {b: x};
+e2 = { b: x };
 f(a, b, c, d, e2);
 ```
 

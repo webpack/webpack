@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 a {
-font: bold small Arial;
+  font: bold small Arial;
 }
 ```
 

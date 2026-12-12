@@ -28,7 +28,7 @@ Program[0,26] sourceType="module"
 ```
 f(a, b);
 new C(1);
-[ 2, 3 ];
+[2, 3];
 ```
 
 ## prints {"mode":"minify"}: code

@@ -17,7 +17,8 @@ Program[0,134] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = "a	b	c abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc ";
+x =
+  "a	b	c abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc abc ";
 ```
 
 ## prints {"mode":"minify"}: code

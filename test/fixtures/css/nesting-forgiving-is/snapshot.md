@@ -35,9 +35,9 @@ Stylesheet[0,52]
 
 ```
 .parent,:is(.other,:bad) {
-.target {
-color: rgb(1,2,3);
-}
+  .target {
+    color: rgb(1,2,3);
+  }
 }
 ```
 

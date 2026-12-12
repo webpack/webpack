@@ -19,7 +19,7 @@ Stylesheet[0,12]
 
 ```
 s {
-p: v;
+  p: v;
 }@test;
 ```
 

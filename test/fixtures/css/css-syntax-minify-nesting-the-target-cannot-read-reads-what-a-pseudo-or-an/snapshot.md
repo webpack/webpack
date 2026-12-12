@@ -29,9 +29,9 @@ Stylesheet[0,28]
 
 ```
 a:not(.x .y) {
-& b {
-color: red;
-}
+  & b {
+    color: red;
+  }
 }
 ```
 

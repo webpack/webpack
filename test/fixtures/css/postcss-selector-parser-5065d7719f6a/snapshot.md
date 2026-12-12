@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 .foo\\#bar {
-color: red;
+  color: red;
 }
 ```
 

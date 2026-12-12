@@ -26,9 +26,9 @@ Stylesheet[0,58]
 
 ```
 @starting-style {
-.a {
-transform: translateX(calc(1rem - 0%));
-}
+  .a {
+    transform: translateX(calc(1rem - 0%));
+  }
 }
 ```
 

@@ -105,16 +105,18 @@ display: inline
 ">
   </div>
 
-<div attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6 attribute-7 
-style="css-prop-1: css-value;css-prop-2: css-value;css-prop-3: css-value;css-prop-4: css-value;"
- attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6 attribute-7 >
+<div
+  attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6
+  attribute-7
+  style="css-prop-1: css-value;css-prop-2: css-value;css-prop-3: css-value;css-prop-4: css-value;"
+  attribute-1 attribute-2 attribute-3 attribute-4 attribute-5 attribute-6
+  attribute-7
+>
   </div>
 
-<div style="{{ ...styles }}" 
-></div>
+<div style="{{ ...styles }}"></div>
 
-<div style="color: red; {{ otherStyles }}"
-></div>
+<div style="color: red; {{ otherStyles }}"></div>
 ```
 
 ## prints {"mode":"minify"}: code

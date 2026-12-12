@@ -28,7 +28,7 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let [a] = [ 1 ], {b} = {b: 2};
+let [a] = [1], { b } = { b: 2 };
 ```
 
 ## prints {"mode":"minify"}: code

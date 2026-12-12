@@ -19,7 +19,7 @@ Stylesheet[0,35]
 
 ```
 a {
-content: "@charset 'utf-8';";
+  content: "@charset 'utf-8';";
 }
 ```
 

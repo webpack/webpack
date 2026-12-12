@@ -27,9 +27,9 @@ Program[0,65] sourceType="module"
 
 ```
 try {} catch (foo) {
-try {} catch (_) {
-var foo;
-}
+  try {} catch (_) {
+    var foo;
+  }
 }
 ```
 

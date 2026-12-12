@@ -40,9 +40,9 @@ Stylesheet[0,85]
 
 ```
 :root {
---theme: dark;
+  --theme: dark;
 }a {
-color: if(style(--theme: light): black; else: white;);
+  color: if(style(--theme: light): black; else: white;);
 }
 ```
 

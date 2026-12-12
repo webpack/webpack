@@ -30,9 +30,9 @@ Stylesheet[0,49]
 
 ```
 .foo.bar {
-color: red;
+  color: red;
 }.bar.foo {
-color: red;
+  color: red;
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,15]
 
 ```
 .P {
-@SUPPORTS (());
+  @SUPPORTS (());
 }
 ```
 

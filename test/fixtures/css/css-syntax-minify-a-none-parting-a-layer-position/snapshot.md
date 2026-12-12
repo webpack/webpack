@@ -62,17 +62,17 @@ Stylesheet[0,156]
 
 ```
 a {
-mask: right none bottom;
+  mask: right none bottom;
 }b {
-mask: 50% none 50%;
+  mask: 50% none 50%;
 }c {
--webkit-mask: top none left;
+  -webkit-mask: top none left;
 }d {
-background: 10px none 20px;
+  background: 10px none 20px;
 }e {
-mask: none right bottom;
+  mask: none right bottom;
 }f {
-background: red none right;
+  background: red none right;
 }
 ```
 

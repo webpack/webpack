@@ -29,7 +29,7 @@ Stylesheet[0,46]
 
 ```
 a {
-color: color-mix(in hsl longer arc,red,blue);
+  color: color-mix(in hsl longer arc,red,blue);
 }
 ```
 

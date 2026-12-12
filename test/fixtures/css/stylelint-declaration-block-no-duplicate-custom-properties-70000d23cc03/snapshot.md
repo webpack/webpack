@@ -29,13 +29,13 @@ Stylesheet[0,99]
 
 ```
 a {
---custom-property: pink;
- {
-&:hover {
---custom-property: orange;
---cUstOm-prOpErtY: black;
-}
-}
+  --custom-property: pink;
+   {
+    &:hover {
+      --custom-property: orange;
+      --cUstOm-prOpErtY: black;
+    }
+  }
 }
 ```
 

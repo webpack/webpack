@@ -22,7 +22,7 @@ Stylesheet[0,26]
 
 ```
 a::bEfOrE {
-color: pink;
+  color: pink;
 }
 ```
 

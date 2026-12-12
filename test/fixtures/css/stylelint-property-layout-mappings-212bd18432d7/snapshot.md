@@ -23,7 +23,7 @@ Stylesheet[0,35]
 
 ```
 a {
-overflow: hidden auto scroll;
+  overflow: hidden auto scroll;
 }
 ```
 

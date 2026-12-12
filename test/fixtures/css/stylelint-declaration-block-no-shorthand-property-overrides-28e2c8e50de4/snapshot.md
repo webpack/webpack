@@ -21,8 +21,8 @@ Stylesheet[0,62]
 
 ```
 a {
-background-repeat: no-repeat;
-background: url(lion.png);
+  background-repeat: no-repeat;
+  background: url(lion.png);
 }
 ```
 

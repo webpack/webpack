@@ -18,7 +18,7 @@ Program[0,23] sourceType="module"
 
 ```
 while (true) {
-break;
+  break;
 }
 ```
 

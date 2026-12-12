@@ -29,11 +29,11 @@ Stylesheet[0,81]
 
 ```
 .a {
-padding-top: var(--x);
+  padding-top: var(--x);
 }.a {
-padding-bottom: 2px;
-padding-left: 2px;
-padding-right: 2px;
+  padding-bottom: 2px;
+  padding-left: 2px;
+  padding-right: 2px;
 }
 ```
 

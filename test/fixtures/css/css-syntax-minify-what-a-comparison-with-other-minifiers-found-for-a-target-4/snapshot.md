@@ -21,8 +21,8 @@ Stylesheet[0,28]
 
 ```
 a {
-color: red;
-color: avar(--b);
+  color: red;
+  color: avar(--b);
 }
 ```
 

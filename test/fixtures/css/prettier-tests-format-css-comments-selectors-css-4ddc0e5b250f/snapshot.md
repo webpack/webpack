@@ -528,68 +528,26 @@ Stylesheet[0,4900]
 ## prints {"mode":"beautify"}: code
 
 ```
-.powerPathNavigator .helm button.pressedButton, .powerPathNavigator .helm button:active:not(.disabledButton), .powerPathNavigator table.powerPathInfo th:active, .powerPathNavigator table.powerPathInfo th:active + th:last-child {
-}.powerPathNavigator .helm button.pressedButton, .powerPathNavigator .helm button:active:not(.disabledButton) {
-}.foo, .bar {
-display: block;
+.powerPathNavigator .helm button.pressedButton, .powerPathNavigator .helm button:active:not(.disabledButton), .powerPathNavigator table.powerPathInfo th:active, .powerPathNavigator table.powerPathInfo th:active + th:last-child {}.powerPathNavigator .helm button.pressedButton, .powerPathNavigator .helm button:active:not(.disabledButton) {}.foo, .bar {
+  display: block;
 }.field {
-background: green;
-}.element , .element {
-}.element , .element {
-}.element .element {
-}.element .element {
-}.element > .element {
-}.element > .element {
-}.element + .element {
-}.element + .element {
-}.element ~ .element {
-}.element ~ .element {
-}.element >>> .element {
-}.element >>> .element {
-}a[target] {
-}a[target="_blank"] {
-}a[target~="_blank"] {
-}a[target|="_blank"] {
-}a[target^="_blank"] {
-}a[target$="_blank"] {
-}a[target*="_blank"] {
-}[foo|att=val] {
-}[*|att] {
-}[|att] {
-}a:active {
-}a::after {
-}p:lang(it) {
-}span:nth-child(2n+/**/1) {
-}::-webkit-progress-bar {
-}:matches(section, article) h1 {
-}* {
-}#container {
-}.error {
-}a {
-}input:not([disabled]) {
-}h1, h2, h3 {
-}.phone {
-&_title {
-width: 500px;
-body.is_dark & {
-color: white;
-}
-}
-img {
-display: block;
-}
+  background: green;
+}.element , .element {}.element , .element {}.element .element {}.element .element {}.element > .element {}.element > .element {}.element + .element {}.element + .element {}.element ~ .element {}.element ~ .element {}.element >>> .element {}.element >>> .element {}a[target] {}a[target="_blank"] {}a[target~="_blank"] {}a[target|="_blank"] {}a[target^="_blank"] {}a[target$="_blank"] {}a[target*="_blank"] {}[foo|att=val] {}[*|att] {}[|att] {}a:active {}a::after {}p:lang(it) {}span:nth-child(2n+/**/1) {}::-webkit-progress-bar {}:matches(section, article) h1 {}* {}#container {}.error {}a {}input:not([disabled]) {}h1, h2, h3 {}.phone {
+  &_title {
+    width: 500px;
+    body.is_dark & {
+      color: white;
+    }
+  }
+  img {
+    display: block;
+  }
 }@media (max-width: 500px) {
-a {
-b {
-}
-}
-}article :--heading + p {
-}.foo :global .bar {
-}.foo :global(.bar) .baz {
-}.foo :local .bar {
-}.foo :local(.foo) .bar {
-}:root {
---centered: {
+  a {
+    b {}
+  }
+}article :--heading + p {}.foo :global .bar {}.foo :global(.bar) .baz {}.foo :local .bar {}.foo :local(.foo) .bar {}:root {
+  --centered: {
         display: flex;
         align-items: center;
         justify-content: center;

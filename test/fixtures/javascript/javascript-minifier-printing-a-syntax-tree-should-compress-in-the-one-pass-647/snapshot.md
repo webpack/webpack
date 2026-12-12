@@ -28,7 +28,7 @@ Program[0,48] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Number("0b1"), Math.abs(" 0O7"), Number("0x1") ];
+x = [Number("0b1"), Math.abs(" 0O7"), Number("0x1")];
 ```
 
 ## prints {"mode":"minify"}: code

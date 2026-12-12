@@ -24,9 +24,9 @@ Stylesheet[0,33]
 
 ```
 @container style(--x:Foo) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

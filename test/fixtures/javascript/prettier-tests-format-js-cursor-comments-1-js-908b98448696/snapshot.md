@@ -21,7 +21,7 @@ Program[0,52] sourceType="module"
 
 ```
 function ehllooo() {
-const hi = "hi";
+  const hi = "hi";
 }
 ```
 

@@ -122,37 +122,48 @@ Program[0,546] sourceType="module"
 
 ```
 var a;
-console.log(function(unused) {
-return function() {
-if (a) return 1;
-};
-}()());
-console.log(function(u) {
-return function() {
-return eval("u");
-};
-}(5)());
-console.log(function(u) {
-return function() {
-return arguments.length;
-};
-}(1)(2, 3));
+console.log(
+  function(unused) {
+    return function() {
+      if (a) return 1;
+    };
+  }()()
+);
+console.log(
+  function(u) {
+    return function() {
+      return eval("u");
+    };
+  }(5)()
+);
+console.log(
+  function(u) {
+    return function() {
+      return arguments.length;
+    };
+  }(1)(2, 3)
+);
 var outer = "outer";
-console.log(function(outer) {
-return function() {
-return typeof outer;
-};
-}()());
+console.log(
+  function(outer) {
+    return function() {
+      return typeof outer;
+    };
+  }()()
+);
 var n = 0;
 function f() {
-n++;
-return 1;
+  n++;
+  return 1;
 }
-console.log(function(u) {
-return function() {
-return n;
-};
-}(f())(), n);
+console.log(
+  function(u) {
+    return function() {
+      return n;
+    };
+  }(f())(),
+  n
+);
 ```
 
 ## prints {"mode":"minify"}: code

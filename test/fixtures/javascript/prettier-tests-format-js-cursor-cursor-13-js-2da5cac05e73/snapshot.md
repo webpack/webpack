@@ -24,7 +24,7 @@ Program[0,85] sourceType="module"
 ```
 import lib from "./lib.js";
 function myFunction() {
-return "foo";
+  return "foo";
 }
 ```
 

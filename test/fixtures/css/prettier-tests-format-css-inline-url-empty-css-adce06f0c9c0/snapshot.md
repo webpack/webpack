@@ -18,7 +18,7 @@ Stylesheet[0,29]
 
 ```
 @font-face {
-src: url();
+  src: url();
 }
 ```
 

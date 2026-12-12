@@ -37,7 +37,7 @@ Program[0,79] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-for (var i = (a in b); i; ) {}
+for (var i = (a in b); i;) {}
 for (const k of (a, b)) ;
 for ((x = 1 in o); ;) {}
 ```

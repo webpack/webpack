@@ -24,8 +24,8 @@ Program[0,32] sourceType="module"
 
 ```
 class a {
-friendlyName;
-import;
+  friendlyName;
+  import;
 }
 n();
 ```

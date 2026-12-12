@@ -26,9 +26,9 @@ Stylesheet[0,41]
 
 ```
 :dir(rtl) {
-color: red;
+  color: red;
 }:dir(ltr) {
-color: blue;
+  color: blue;
 }
 ```
 

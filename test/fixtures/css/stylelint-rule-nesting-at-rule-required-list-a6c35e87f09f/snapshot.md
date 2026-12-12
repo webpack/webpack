@@ -24,9 +24,9 @@ Stylesheet[0,32]
 
 ```
 @scope (a) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

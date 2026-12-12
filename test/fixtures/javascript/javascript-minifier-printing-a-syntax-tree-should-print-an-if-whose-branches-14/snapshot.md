@@ -32,10 +32,10 @@ Program[0,62] sourceType="module"
 
 ```
 function f(a, b) {
-if (a) {
-if (g(b)) return 2; else return 2;
-}
-return 3;
+  if (a) {
+    if (g(b)) return 2; else return 2;
+  }
+  return 3;
 }
 ```
 

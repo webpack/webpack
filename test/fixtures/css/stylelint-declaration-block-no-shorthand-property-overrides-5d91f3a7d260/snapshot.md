@@ -27,9 +27,9 @@ Stylesheet[0,75]
 
 ```
 a {
-border-block: 1px solid;
-border-inline-width: 2px;
-border: 1px solid;
+  border-block: 1px solid;
+  border-inline-width: 2px;
+  border: 1px solid;
 }
 ```
 

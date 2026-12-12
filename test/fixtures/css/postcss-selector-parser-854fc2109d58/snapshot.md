@@ -24,7 +24,7 @@ Stylesheet[0,32]
 
 ```
 a:where(:not(:hover)) {
-color: red;
+  color: red;
 }
 ```
 

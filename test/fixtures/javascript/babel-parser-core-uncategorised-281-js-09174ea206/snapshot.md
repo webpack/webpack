@@ -26,9 +26,9 @@ Program[0,38] sourceType="module"
 
 ```
 try {
-doThat();
+  doThat();
 } catch (e) {
-say(e);
+  say(e);
 }
 ```
 

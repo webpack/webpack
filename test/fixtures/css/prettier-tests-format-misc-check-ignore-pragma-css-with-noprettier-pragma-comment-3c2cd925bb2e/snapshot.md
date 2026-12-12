@@ -20,7 +20,7 @@ Stylesheet[42,76]
 
 ```
 .class {
-display: none;
+  display: none;
 }
 ```
 

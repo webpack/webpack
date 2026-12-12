@@ -57,7 +57,7 @@ Stylesheet[0,128]
 
 ```
 a {
-box-shadow: -0.25rem 0rem 0rem rgba(0, 0, 0, 0), inset -0.25rem 0rem 0rem rgba(0, 0, 0, 0);
+  box-shadow: -0.25rem 0rem 0rem rgba(0, 0, 0, 0), inset -0.25rem 0rem 0rem rgba(0, 0, 0, 0);
 }
 ```
 

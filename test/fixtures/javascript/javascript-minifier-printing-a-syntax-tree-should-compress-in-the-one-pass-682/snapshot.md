@@ -32,8 +32,8 @@ Program[0,59] sourceType="module"
 
 ```
 function h(NaN, Infinity) {
-Math.abs(-NaN);
-Math.abs(Infinity);
+  Math.abs(-NaN);
+  Math.abs(Infinity);
 }
 ```
 

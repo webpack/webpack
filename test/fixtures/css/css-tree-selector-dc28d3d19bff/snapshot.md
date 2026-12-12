@@ -18,7 +18,7 @@ Stylesheet[0,25]
 
 ```
 asd\30 \a -asd {
-color: red;
+  color: red;
 }
 ```
 

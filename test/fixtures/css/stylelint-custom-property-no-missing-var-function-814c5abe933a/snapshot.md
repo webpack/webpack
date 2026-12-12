@@ -26,9 +26,9 @@ Stylesheet[0,46]
 
 ```
 :root {
---bar: 0;
+  --bar: 0;
 }a {
-color: --foo(--bar);
+  color: --foo(--bar);
 }
 ```
 

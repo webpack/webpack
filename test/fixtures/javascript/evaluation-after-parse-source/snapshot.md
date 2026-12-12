@@ -34,7 +34,7 @@ Program[0,43] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-use(a.b.c, `x${a}y`, f(1, [ 2 ]), a ? b : c);
+use(a.b.c, `x${a}y`, f(1, [2]), a ? b : c);
 ```
 
 ## prints {"mode":"minify"}: code

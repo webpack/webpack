@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
-list-style: CUSTOM-COUNTER-STYLE;
+  list-style: CUSTOM-COUNTER-STYLE;
 }
 ```
 

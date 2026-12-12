@@ -23,6 +23,5 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::before:first:focus {
-}
+a::before:first:focus {}
 ```

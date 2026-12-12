@@ -20,7 +20,7 @@ Stylesheet[0,42]
 
 ```
 @property --foo {
-syntax: "<number>";
+  syntax: "<number>";
 }
 ```
 

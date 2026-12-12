@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
---some-color-of-mine: 0;
+  --some-color-of-mine: 0;
 }
 ```
 

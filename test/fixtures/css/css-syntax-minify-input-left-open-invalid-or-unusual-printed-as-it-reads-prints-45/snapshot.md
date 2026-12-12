@@ -30,13 +30,13 @@ Stylesheet[0,36]
 
 ```
 a {
-b: "x";
+  b: "x";
 }a {
-wih: 3px;
+  wih: 3px;
 }a {
-b: "x";
+  b: "x";
 }a {
-wih: 3px;
+  wih: 3px;
 }
 ```
 

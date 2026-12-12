@@ -40,12 +40,12 @@ Program[0,96] sourceType="module"
 
 ```
 function f(v, o) {
-if (v) return v;
-return o && o.length;
+  if (v) return v;
+  return o && o.length;
 }
 function g(v, o) {
-if (v) return v;
-return o;
+  if (v) return v;
+  return o;
 }
 ```
 

@@ -167,50 +167,63 @@ Program[0,784] sourceType="module"
 
 ```
 var log = [];
-var side = function(name) {
-log.push(name);
-return name;
-};
-(class {
-static foo=side("value");
-[side("method")]() {}
-[side("field")]=4;
-});
-(class {
-static foo={}[side("object")];
-});
-(class {
-static foo=this.name;
-});
-(class Named {
-static foo=Named.name;
-});
-(class {
-static foo=log.written = 1;
-});
+var side =
+  function(name) {
+    log.push(name);
+    return name;
+  };
+(
+  class {
+    static foo=side("value");
+    [side("method")]() {}
+    [side("field")]=4;
+  }
+);
+(
+  class {
+    static foo={}[side("object")];
+  }
+);
+(
+  class {
+    static foo=this.name;
+  }
+);
+(
+  class Named {
+    static foo=Named.name;
+  }
+);
+(
+  class {
+    static foo=log.written = 1;
+  }
+);
 console.log(log.join());
 function privateKey(object) {
-(class {
-#x=1;
-[+object.#x]() {}
-});
+  (
+    class {
+      #x=1;
+      [+object.#x]() {}
+    }
+  );
 }
 try {
-privateKey({});
+  privateKey({});
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 function declaredPrivateKey(object) {
-"use strict";
-class Unread {
-#x=1;
-[+object.#x]() {}
-}
+  "use strict";
+  class Unread {
+    #x=1;
+    [+object.#x]() {}
+  }
 }
 try {
-declaredPrivateKey({});
+  declaredPrivateKey({});
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 ```
 

@@ -25,7 +25,7 @@ Stylesheet[0,40]
 
 ```
 :--h {
-color: red;
+  color: red;
 }@custom-selector :--h h1;
 ```
 

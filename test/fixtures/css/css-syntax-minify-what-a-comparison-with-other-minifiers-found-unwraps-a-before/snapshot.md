@@ -33,7 +33,7 @@ Stylesheet[0,40]
 
 ```
 .a::before:is(:hover) .b:is(:hover) {
-x: 1;
+  x: 1;
 }
 ```
 

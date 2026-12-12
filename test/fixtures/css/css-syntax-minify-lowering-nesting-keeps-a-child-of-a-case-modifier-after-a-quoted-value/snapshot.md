@@ -27,9 +27,9 @@ Stylesheet[0,32]
 
 ```
 [a="x y"i] {
-& .child {
-color: red;
-}
+  & .child {
+    color: red;
+  }
 }
 ```
 

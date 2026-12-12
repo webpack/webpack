@@ -21,8 +21,8 @@ Stylesheet[0,40]
 
 ```
 a {
-padding: 10px;
-padding-left: 20px;
+  padding: 10px;
+  padding-left: 20px;
 }
 ```
 

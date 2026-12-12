@@ -25,7 +25,7 @@ Stylesheet[0,38]
 
 ```
 a {
-color: color-mix(in srgb,#12345,red);
+  color: color-mix(in srgb,#12345,red);
 }
 ```
 

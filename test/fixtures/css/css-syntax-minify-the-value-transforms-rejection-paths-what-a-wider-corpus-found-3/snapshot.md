@@ -20,8 +20,8 @@ Stylesheet[0,48]
 
 ```
 a {
-animation: ease;
-animation-timing-function: ease;
+  animation: ease;
+  animation-timing-function: ease;
 }
 ```
 

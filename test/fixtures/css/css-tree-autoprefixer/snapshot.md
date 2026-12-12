@@ -32,11 +32,11 @@ Stylesheet[0,540]
 
 ```
 .a {
--webkit-fi1ter: blur(5px);
-filter: blur(5px);
+  -webkit-fi1ter: blur(5px);
+  filter: blur(5px);
 }.b {
--webkit-padding-before: 10px;
-padding-block-start: 10px;
+  -webkit-padding-before: 10px;
+  padding-block-start: 10px;
 }
 ```
 

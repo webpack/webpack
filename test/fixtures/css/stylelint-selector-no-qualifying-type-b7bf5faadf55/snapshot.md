@@ -22,7 +22,6 @@ Stylesheet[0,23]
 
 ```
 #id {
-&[attribute] {
-}
+  &[attribute] {}
 }
 ```

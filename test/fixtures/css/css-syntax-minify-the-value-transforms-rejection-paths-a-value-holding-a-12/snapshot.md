@@ -22,7 +22,7 @@ Stylesheet[0,27]
 
 ```
 a {
-font: bold var(--s1)Arial;
+  font: bold var(--s1)Arial;
 }
 ```
 

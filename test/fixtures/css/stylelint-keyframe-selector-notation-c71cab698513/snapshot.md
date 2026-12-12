@@ -28,10 +28,8 @@ Stylesheet[0,44]
 
 ```
 @keyframes foo {
-entry 0% {
-}
-entry 100% {
-}
+  entry 0% {}
+  entry 100% {}
 }
 ```
 

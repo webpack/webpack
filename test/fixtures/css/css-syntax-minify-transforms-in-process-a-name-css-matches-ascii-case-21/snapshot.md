@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 a {
--WEBKIT-Box-Shadow: 0 0;
+  -WEBKIT-Box-Shadow: 0 0;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 a {
-font-weight: bold bold;
+  font-weight: bold bold;
 }
 ```
 

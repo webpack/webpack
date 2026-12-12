@@ -21,6 +21,5 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (-wEbKiT-mIn-DeViCe-PiXeL-rAtIo: 1) {
-}
+@media (-wEbKiT-mIn-DeViCe-PiXeL-rAtIo: 1) {}
 ```

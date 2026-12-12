@@ -19,7 +19,7 @@ Stylesheet[0,31]
 
 ```
 a {
-shape-image-threshold: .5;
+  shape-image-threshold: .5;
 }
 ```
 

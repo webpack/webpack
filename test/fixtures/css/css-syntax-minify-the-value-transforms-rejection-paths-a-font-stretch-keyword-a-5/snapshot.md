@@ -18,7 +18,7 @@ Stylesheet[0,30]
 
 ```
 a {
-font-stretch: semi-condensed;
+  font-stretch: semi-condensed;
 }
 ```
 

@@ -36,8 +36,8 @@ Program[0,40] sourceType="module"
 
 ```
 function f(x) {
-x = x | ((g(), h()) | f(c));
-k(x);
+  x = x | ((g(), h()) | f(c));
+  k(x);
 }
 ```
 

@@ -42,6 +42,5 @@ Stylesheet[0,74]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media ((min-width: 300px) and (hover: hover) or (aspect-ratio: 1 / 1)) {
-}
+@media ((min-width: 300px) and (hover: hover) or (aspect-ratio: 1 / 1)) {}
 ```

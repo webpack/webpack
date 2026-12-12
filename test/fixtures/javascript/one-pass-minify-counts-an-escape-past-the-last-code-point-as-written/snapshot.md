@@ -34,8 +34,8 @@ Program[0,164] sourceType="module"
 
 ```
 function outer(argument) {
-var value = argument + 1;
-return value;
+  var value = argument + 1;
+  return value;
 }
 console.log(outer(1));
 ```

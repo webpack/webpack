@@ -27,7 +27,7 @@ Stylesheet[0,57]
 
 ```
 .foo {
-background: -o-linear-gradient(top, #fff, #000);
+  background: -o-linear-gradient(top, #fff, #000);
 }
 ```
 

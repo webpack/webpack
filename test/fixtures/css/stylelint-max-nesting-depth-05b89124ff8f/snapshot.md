@@ -27,11 +27,11 @@ Stylesheet[0,33]
 
 ```
 a {
-&:visited {
-b {
-top: 0;
-}
-}
+  &:visited {
+    b {
+      top: 0;
+    }
+  }
 }
 ```
 

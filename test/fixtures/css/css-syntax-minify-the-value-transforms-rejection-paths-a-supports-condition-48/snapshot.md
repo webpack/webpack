@@ -24,9 +24,9 @@ Stylesheet[0,38]
 
 ```
 @supports (width:5E-1px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

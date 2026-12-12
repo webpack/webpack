@@ -89,7 +89,20 @@ Program[0,188] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ []["concat"](1), ""["concat"](1), !1["toString"](), "ab"["charAt"](1), Math["abs"](-2), [ 1 ][c](2), "".concat([ "abc" ]).concat(1).concat([ 2, 3 ]), "a".concat([ b ]), `${[ 1, 2 ]}`, `${[ , 1 ]}`, `${[ f() ]}` ];
+x =
+  [
+    []["concat"](1),
+    ""["concat"](1),
+    !1["toString"](),
+    "ab"["charAt"](1),
+    Math["abs"](-2),
+    [1][c](2),
+    "".concat(["abc"]).concat(1).concat([2, 3]),
+    "a".concat([b]),
+    `${[1, 2]}`,
+    `${[, 1]}`,
+    `${[f()]}`
+  ];
 ```
 
 ## prints {"mode":"minify"}: code

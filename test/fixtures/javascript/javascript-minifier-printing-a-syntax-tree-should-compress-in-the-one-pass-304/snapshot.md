@@ -29,7 +29,7 @@ Program[0,28] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-if ({m() {}}?.m()) a(); else b();
+if ({ m() {} }?.m()) a(); else b();
 ```
 
 ## prints {"mode":"minify"}: code

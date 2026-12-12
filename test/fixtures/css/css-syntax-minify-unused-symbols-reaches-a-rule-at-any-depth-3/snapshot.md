@@ -22,9 +22,9 @@ Stylesheet[0,30]
 
 ```
 @media print {
-.gone {
-color: red;
-}
+  .gone {
+    color: red;
+  }
 }
 ```
 

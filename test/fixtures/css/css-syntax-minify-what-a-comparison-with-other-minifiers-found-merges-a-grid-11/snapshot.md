@@ -22,9 +22,9 @@ Stylesheet[0,78]
 
 ```
 a {
-grid-template-areas: none;
-grid-template-rows: none;
-grid-template-columns: none;
+  grid-template-areas: none;
+  grid-template-rows: none;
+  grid-template-columns: none;
 }
 ```
 

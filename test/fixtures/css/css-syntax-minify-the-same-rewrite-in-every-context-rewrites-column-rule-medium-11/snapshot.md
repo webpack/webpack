@@ -23,9 +23,9 @@ Stylesheet[0,35]
 
 ```
 @scope (.card) {
-.a {
-column-rule: none;
-}
+  .a {
+    column-rule: none;
+  }
 }
 ```
 

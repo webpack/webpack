@@ -93,25 +93,35 @@ Program[0,495] sourceType="module"
 
 ```
 var log = [];
-(function(load) {
-var unused = load("lib");
-log.push("ran");
-})(function() {
-return {};
-});
+(
+  function(load) {
+    var unused = load("lib");
+    log.push("ran");
+  }
+)(
+  function() {
+    return {};
+  }
+);
 function setup(load) {
-var unused = load("lib");
-log.push("set up");
+  var unused = load("lib");
+  log.push("set up");
 }
-setup(function() {
-return [];
-});
-(function(load) {
-var kept = load("lib");
-log.push(typeof kept);
-})(function() {
-return {};
-});
+setup(
+  function() {
+    return [];
+  }
+);
+(
+  function(load) {
+    var kept = load("lib");
+    log.push(typeof kept);
+  }
+)(
+  function() {
+    return {};
+  }
+);
 console.log(log.join());
 ```
 

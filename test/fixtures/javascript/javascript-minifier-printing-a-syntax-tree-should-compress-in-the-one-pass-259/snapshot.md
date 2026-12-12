@@ -30,7 +30,7 @@ Program[0,36] sourceType="module"
 
 ```
 function f(a) {
-return [ a ? x : !0, a ? x : !1 ];
+  return [a ? x : !0, a ? x : !1];
 }
 ```
 

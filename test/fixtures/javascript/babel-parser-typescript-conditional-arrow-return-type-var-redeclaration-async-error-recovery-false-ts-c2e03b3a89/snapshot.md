@@ -29,7 +29,7 @@ Program[0,40] sourceType="module"
 
 ```
 a ? b ? async(x) : c => {
-let x;
+  let x;
 } : e;
 ```
 

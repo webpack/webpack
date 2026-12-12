@@ -20,7 +20,7 @@ Stylesheet[0,29]
 
 ```
 a {
-background: red padding-box;
+  background: red padding-box;
 }
 ```
 

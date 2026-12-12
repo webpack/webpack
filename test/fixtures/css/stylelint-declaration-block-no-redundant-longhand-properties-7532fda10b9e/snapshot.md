@@ -21,8 +21,8 @@ Stylesheet[0,48]
 
 ```
 div {
-overflow-y: visible;
-overflow-x: hidden;
+  overflow-y: visible;
+  overflow-x: hidden;
 }
 ```
 

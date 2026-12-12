@@ -22,7 +22,7 @@ Stylesheet[0,31]
 
 ```
 a {
-border: solid var(--foo);
+  border: solid var(--foo);
 }
 ```
 

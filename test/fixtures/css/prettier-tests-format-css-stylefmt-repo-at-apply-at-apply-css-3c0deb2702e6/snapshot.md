@@ -21,7 +21,7 @@ Stylesheet[0,40]
 
 ```
 .toolbar {
-@apply --toolbar-theme;
+  @apply --toolbar-theme;
 }
 ```
 

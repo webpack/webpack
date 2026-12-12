@@ -28,11 +28,11 @@ Stylesheet[0,94]
 
 ```
 a {
-margin-inline-start: 1px;
-@supports (color:red) {
-margin-inline-start: 9px;
-}
-margin-inline-end: 2px;
+  margin-inline-start: 1px;
+  @supports (color:red) {
+    margin-inline-start: 9px;
+  }
+  margin-inline-end: 2px;
 }
 ```
 

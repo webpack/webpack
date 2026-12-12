@@ -22,9 +22,9 @@ Stylesheet[0,32]
 
 ```
 d {
-color: red;
-top: 0;
-display: block;
+  color: red;
+  top: 0;
+  display: block;
 }
 ```
 

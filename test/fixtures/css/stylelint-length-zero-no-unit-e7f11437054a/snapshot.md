@@ -29,7 +29,7 @@ error[41,41]:eof-in-qualified-rule
 
 ```
 a {
-grid-template-columns: 0px 0fr 1fr;
+  grid-template-columns: 0px 0fr 1fr;
 }
 ```
 

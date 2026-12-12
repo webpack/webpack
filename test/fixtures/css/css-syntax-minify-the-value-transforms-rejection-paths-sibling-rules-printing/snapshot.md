@@ -28,9 +28,9 @@ Stylesheet[0,41]
 
 ```
 :local(.x) {
-color: red;
+  color: red;
 }:local(.x) {
-margin: 0;
+  margin: 0;
 }
 ```
 

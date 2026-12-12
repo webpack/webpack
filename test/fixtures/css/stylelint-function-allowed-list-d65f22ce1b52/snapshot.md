@@ -25,8 +25,8 @@ Stylesheet[0,43]
 
 ```
 a {
-height: 10px;
-height: max(10px, 50%);
+  height: 10px;
+  height: max(10px, 50%);
 }
 ```
 

@@ -26,9 +26,8 @@ Stylesheet[0,54]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a {
-}@unknown url({);@namespace "urn:x";div {
-color: red;
+.a {}@unknown url({);@namespace "urn:x";div {
+  color: red;
 }
 ```
 

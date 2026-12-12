@@ -30,8 +30,7 @@ warning[0,25]:expected-doctype-but-got-chars
 ---
 layout: foo
 ---
-Test <a
-href="https://prettier.io">abc</a>.
+Test <a href="https://prettier.io">abc</a>.
 
 ```
 

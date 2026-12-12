@@ -33,11 +33,11 @@ Program[0,73] sourceType="module"
 
 ```
 if (a) b(); else if (c) {
-d();
+  d();
 }
 function f() {
-if (x) return y;
-return;
+  if (x) return y;
+  return;
 }
 ```
 

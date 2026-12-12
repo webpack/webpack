@@ -37,10 +37,10 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var {[Infinity]: a} = {};
-x = {[Infinity]: 1, [NaN]: 2};
+var { [Infinity]: a } = {};
+x = { [Infinity]: 1, [NaN]: 2 };
 class A {
-[Infinity]() {}
+  [Infinity]() {}
 }
 ```
 

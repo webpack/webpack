@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 a {
-b: url(./i);
+  b: url(./i);
 }
 ```
 

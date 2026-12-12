@@ -23,9 +23,9 @@ Stylesheet[0,57]
 
 ```
 @kEyFrAmEs important {
-from {
-margin: 1px !important;
-}
+  from {
+    margin: 1px !important;
+  }
 }
 ```
 

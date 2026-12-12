@@ -19,6 +19,5 @@ Stylesheet[0,23]
 ## prints {"mode":"beautify"}: code
 
 ```
-a::my-pseudo-element {
-}
+a::my-pseudo-element {}
 ```

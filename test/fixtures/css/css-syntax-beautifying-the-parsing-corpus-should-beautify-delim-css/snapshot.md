@@ -50,17 +50,17 @@ Stylesheet[0,108]
 
 ```
 .foo {
-color: #;
+  color: #;
 }.foo {
-color: +;
+  color: +;
 }.foo {
-color: -;
+  color: -;
 }.foo {
-color: <;
+  color: <;
 }.foo {
-color: >;
+  color: >;
 }.foo {
-color: @;
+  color: @;
 }
 ```
 

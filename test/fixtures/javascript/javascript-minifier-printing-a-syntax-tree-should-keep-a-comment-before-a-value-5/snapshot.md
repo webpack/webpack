@@ -37,11 +37,11 @@ Program[0,77] sourceType="module"
 
 ```
 function h(c) {
-if (c) {
-return 1;
-} else {
-return 2;
-}
+  if (c) {
+    return 1;
+  } else {
+    return 2;
+  }
 }
 console.log(h(0), h(1));
 ```

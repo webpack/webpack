@@ -20,7 +20,7 @@ Stylesheet[0,26]
 ## prints {"mode":"beautify"}: code
 
 ```
-"[x=\"\\000061\rb\"] {\ncolor: red;\n}"
+"[x=\"\\000061\rb\"] {\n  color: red;\n}"
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,6 +25,5 @@ Stylesheet[0,21]
 ## prints {"mode":"beautify"}: code
 
 ```
-:matches(.b, .c.d) {
-}
+:matches(.b, .c.d) {}
 ```

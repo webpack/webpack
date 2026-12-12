@@ -21,8 +21,8 @@ Stylesheet[0,68]
 
 ```
 div {
-overscroll-behavior-y: contain;
-overscroll-behavior-x: auto;
+  overscroll-behavior-y: contain;
+  overscroll-behavior-x: auto;
 }
 ```
 

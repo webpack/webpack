@@ -25,10 +25,10 @@ Stylesheet[0,76]
 
 ```
 a {
-top: 0 !important;
-right: 0 !important;
-bottom: 0 !important;
-left: 0;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0;
 }
 ```
 

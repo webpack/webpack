@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 .\<\>\<\<\<\>\>\<\> {
-color: red;
+  color: red;
 }
 ```
 

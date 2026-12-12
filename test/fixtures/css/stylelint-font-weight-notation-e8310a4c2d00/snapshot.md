@@ -29,7 +29,7 @@ Stylesheet[0,53]
 
 ```
 a {
-font: italic small-caps lighter 16px/3 cursive;
+  font: italic small-caps lighter 16px/3 cursive;
 }
 ```
 

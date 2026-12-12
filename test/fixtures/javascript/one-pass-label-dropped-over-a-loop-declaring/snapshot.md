@@ -36,7 +36,7 @@ Program[0,65] sourceType="module"
 ```
 var a = 1;
 L: do {
-var x = --a;
+  var x = --a;
 } while (0);
 console.log(a, x);
 ```

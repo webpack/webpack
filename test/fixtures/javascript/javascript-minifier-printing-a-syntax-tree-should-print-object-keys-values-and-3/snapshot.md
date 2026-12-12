@@ -57,9 +57,18 @@ Program[0,113] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(Object.keys({...{a: 1}}).join(), Object.keys({get a() {
-return 1;
-}}).join(), Object.keys({a() {}}).join());
+console.log(
+  Object.keys({ ...{ a: 1 } }).join(),
+  Object.keys(
+    {
+      get a() {
+        return 1;
+      }
+    }
+  )
+    .join(),
+  Object.keys({ a() {} }).join()
+);
 ```
 
 ## prints {"mode":"minify"}: code

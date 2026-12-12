@@ -29,10 +29,10 @@ Program[0,61] sourceType="module"
 
 ```
 function f(x) {
-if (x) {
-var s = () => {};
-}
-s();
+  if (x) {
+    var s = () => {};
+  }
+  s();
 }
 ```
 

@@ -35,7 +35,7 @@ Program[0,54] sourceType="module"
 
 ```
 function f(v) {
-if (v === 1) g(); else if (v === 2) g(); else g();
+  if (v === 1) g(); else if (v === 2) g(); else g();
 }
 ```
 

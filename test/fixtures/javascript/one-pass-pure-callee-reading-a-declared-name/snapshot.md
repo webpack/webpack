@@ -54,11 +54,11 @@ Program[0,176] sourceType="module"
 ```
 var log = [];
 function first() {
-return 1;
+  return 1;
 }
 function second() {
-log.push("second");
-return 2;
+  log.push("second");
+  return 2;
 }
 (() => first())(second());
 second();

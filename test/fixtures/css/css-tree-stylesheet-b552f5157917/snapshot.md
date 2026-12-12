@@ -22,9 +22,9 @@ Stylesheet[0,47]
 
 ```
 @media test {
-@page {
-p: v;
-}
+  @page {
+    p: v;
+  }
 }
 ```
 

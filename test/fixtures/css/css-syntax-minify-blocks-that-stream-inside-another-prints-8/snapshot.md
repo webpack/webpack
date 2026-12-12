@@ -30,57 +30,47 @@ warning[18,19]:missing-qualified-rule-block warning[28,29]:missing-qualified-rul
 ## prints {"mode":"beautify"}: code
 
 ```
-length 86758, sha256 6e5cef47bcb71ede
+length 110798, sha256 ca5f1f462aeba343
 @supports (a:b) {
-B,;
-A,B {
-C: ;
-}
-B,;
-B {
-C: 1;
-}
-B,;
-A,B {
-C: ;
-}
-B,;
-B {
-C: 1;
-}
-.c0>d0 {
-color: red;
-margin: 1px;
-}
-.c1>d1 {
-color: red;
-margin: 2px;
-}
-.c2>d2 {
-color: red;
-margin: 3px;
-}
-.c3>d3 {
+  B,;
+  A,B {
+    C: ;
+  }
+  B,;
+  B {
+    C: 1;
+  }
+  B,;
+  A,B {
+    C: ;
+  }
+  B,;
+  B {
+    C: 1;
+  }
+  .c0>d0 {
+    color: red;
+    margin: 1px;
+  }
+  .c1>d1 {
+    color: red;
+ 
 …
-
-margin: 1996px;
-}
-.c1996>d1996 {
-color: red;
-margin: 1997px;
-}
-.c1997>d1997 {
-color: red;
-margin: 1998px;
-}
-.c1998>d1998 {
-color: red;
-margin: 1999px;
-}
-.c1999>d1999 {
-color: red;
-margin: 2000px;
-}
+ed;
+    margin: 1997px;
+  }
+  .c1997>d1997 {
+    color: red;
+    margin: 1998px;
+  }
+  .c1998>d1998 {
+    color: red;
+    margin: 1999px;
+  }
+  .c1999>d1999 {
+    color: red;
+    margin: 2000px;
+  }
 }
 ```
 

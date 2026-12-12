@@ -25,7 +25,7 @@ Stylesheet[0,68]
 
 ```
 a {
-border-color: transparent transparent transparent transparent;
+  border-color: transparent transparent transparent transparent;
 }
 ```
 

@@ -31,11 +31,11 @@ Stylesheet[0,63]
 
 ```
 @media all {
-@supports (color: red) {
-a {
-color: red;
-}
-}
+  @supports (color: red) {
+    a {
+      color: red;
+    }
+  }
 }
 ```
 

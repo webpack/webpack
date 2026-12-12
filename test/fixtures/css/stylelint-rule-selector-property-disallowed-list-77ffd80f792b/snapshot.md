@@ -23,9 +23,9 @@ Stylesheet[0,35]
 
 ```
 a {
-@media screen {
-color: red;
-}
+  @media screen {
+    color: red;
+  }
 }
 ```
 

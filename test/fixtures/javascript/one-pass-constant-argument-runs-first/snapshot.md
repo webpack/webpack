@@ -73,16 +73,16 @@ Program[0,241] sourceType="module"
 ```
 var count = 0;
 function bump() {
-count++;
-return count;
+  count++;
+  return count;
 }
 function show(x) {
-console.log(x, count);
+  console.log(x, count);
 }
 var passed = (bump(), 5);
 show(passed);
 function twice(x) {
-return x * 2;
+  return x * 2;
 }
 var inner = (bump(), 6);
 console.log(twice(inner), count);

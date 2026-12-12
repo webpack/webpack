@@ -109,8 +109,21 @@ Program[0,989] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const refreshTokenPayload = {type: "refreshToken", sub: this._id, role: this.role, exp: now + 60 * 60 * 24 * 90};
-export default {protagonist: "  0\r\n" + "0 00\r\n" + "00000\r\n" + "0 0\r\n" + "0 0", wall: "00000\r\n" + "00000\r\n" + "00000\r\n" + "00000\r\n" + "00000", cheese: "0\r\n" + " 0\r\n" + "000\r\n" + "00 0\r\n" + "00000", enemy: "0   0\r\n" + "00 00\r\n" + "00000\r\n" + "0 0 0\r\n" + "00000", home: "00000\r\n" + "0   0\r\n" + "0   0\r\n" + "0   0\r\n" + "00000", dog: "00 00\r\n" + "00000\r\n" + "0   0\r\n" + "0 0 0\r\n" + " 000 "};
+const refreshTokenPayload =
+  {
+    type: "refreshToken",
+    sub: this._id,
+    role: this.role,
+    exp: now + 60 * 60 * 24 * 90
+  };
+export default {
+  protagonist: "  0\r\n" + "0 00\r\n" + "00000\r\n" + "0 0\r\n" + "0 0",
+  wall: "00000\r\n" + "00000\r\n" + "00000\r\n" + "00000\r\n" + "00000",
+  cheese: "0\r\n" + " 0\r\n" + "000\r\n" + "00 0\r\n" + "00000",
+  enemy: "0   0\r\n" + "00 00\r\n" + "00000\r\n" + "0 0 0\r\n" + "00000",
+  home: "00000\r\n" + "0   0\r\n" + "0   0\r\n" + "0   0\r\n" + "00000",
+  dog: "00 00\r\n" + "00000\r\n" + "0   0\r\n" + "0 0 0\r\n" + " 000 "
+};
 ```
 
 ## prints {"mode":"minify"}: code

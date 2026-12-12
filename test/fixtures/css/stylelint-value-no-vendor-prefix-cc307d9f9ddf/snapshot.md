@@ -19,7 +19,7 @@ Stylesheet[0,44]
 
 ```
 a {
-display: -webkit-box;
+  display: -webkit-box;
 }
 ```
 

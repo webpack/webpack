@@ -30,10 +30,10 @@ Program[0,77] sourceType="module"
 
 ```
 function f() {
-L: for (;;) break;
-for (;;) break;
-for (;;g()) break;
-h();
+  L: for (;;) break;
+  for (;;) break;
+  for (;;g()) break;
+  h();
 }
 ```
 

@@ -30,9 +30,9 @@ Stylesheet[0,38]
 
 ```
 @media (width:calc(10px / *2)) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

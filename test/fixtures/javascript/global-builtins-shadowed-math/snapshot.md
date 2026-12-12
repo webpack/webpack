@@ -50,12 +50,15 @@ Program[0,120] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(Math) {
-Math.abs = function() {
-return 99;
-};
-console.log(Math.abs(-1));
-})({});
+(
+  function(Math) {
+    Math.abs =
+      function() {
+        return 99;
+      };
+    console.log(Math.abs(-1));
+  }
+)({});
 console.log(Math.abs(-1));
 ```
 

@@ -19,7 +19,6 @@ Stylesheet[0,31]
 
 ```
 @starting-style {
-selector {
-}
+  selector {}
 }
 ```

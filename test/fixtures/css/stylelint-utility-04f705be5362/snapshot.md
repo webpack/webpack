@@ -27,9 +27,9 @@ Stylesheet[0,77]
 
 ```
 @media (min-width: 0px) {
-a {
-color: pink;
-}
+  a {
+    color: pink;
+  }
 }
 ```
 

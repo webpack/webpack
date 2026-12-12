@@ -27,6 +27,5 @@ Stylesheet[61,220]
 ## prints {"mode":"beautify"}: code
 
 ```
-div#thing, div#thing, div#thing {
-}
+div#thing, div#thing, div#thing {}
 ```

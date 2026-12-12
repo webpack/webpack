@@ -99,26 +99,38 @@ Program[0,573] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(function(a) {
-return typeof a;
-}());
-console.log(function long_name(long_name) {
-return typeof long_name;
-}());
-console.log(function(a) {
-return typeof -a;
-}());
-console.log(function(a) {
-eval("a = 1");
-return typeof a;
-}());
-console.log(function(a) {
-arguments[0] = 1;
-return typeof a;
-}());
-console.log(function(x) {
-return typeof x;
-}(function() {}));
+console.log(
+  function(a) {
+    return typeof a;
+  }()
+);
+console.log(
+  function long_name(long_name) {
+    return typeof long_name;
+  }()
+);
+console.log(
+  function(a) {
+    return typeof -a;
+  }()
+);
+console.log(
+  function(a) {
+    eval("a = 1");
+    return typeof a;
+  }()
+);
+console.log(
+  function(a) {
+    arguments[0] = 1;
+    return typeof a;
+  }()
+);
+console.log(
+  function(x) {
+    return typeof x;
+  }(function() {})
+);
 ```
 
 ## prints {"mode":"minify"}: code

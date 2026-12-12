@@ -24,7 +24,7 @@ Stylesheet[0,27]
 
 ```
 a {
-font: 700 LARGE/1.5 serif;
+  font: 700 LARGE/1.5 serif;
 }
 ```
 

@@ -26,7 +26,7 @@ Program[0,34] sourceType="module"
 
 ```
 function f(e, t) {
-return !!!(e + t);
+  return !!!(e + t);
 }
 ```
 

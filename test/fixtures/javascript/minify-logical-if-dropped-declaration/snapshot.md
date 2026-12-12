@@ -88,15 +88,15 @@ Program[0,298] sourceType="module"
 ```
 var log = [];
 function run(runtime) {
-var value = runtime;
-if (value) var result = value("ran");
+  var value = runtime;
+  if (value) var result = value("ran");
 }
 function pair(runtime) {
-if (runtime) var first = (runtime("a"), runtime("b"));
+  if (runtime) var first = (runtime("a"), runtime("b"));
 }
 function push(v) {
-log.push(v);
-return v;
+  log.push(v);
+  return v;
 }
 run(push);
 run(0);

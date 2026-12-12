@@ -28,9 +28,8 @@ Stylesheet[0,59]
 ## prints {"mode":"beautify"}: code
 
 ```
-@keyframes foo {
-}a {
-animation: linear foo 2s backwards;
+@keyframes foo {}a {
+  animation: linear foo 2s backwards;
 }
 ```
 

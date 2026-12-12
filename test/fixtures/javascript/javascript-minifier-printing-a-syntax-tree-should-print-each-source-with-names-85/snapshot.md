@@ -82,15 +82,17 @@ import "a";
 import { d } from "b";
 import { e } from "b";
 import { "a b" as f } from "d";
-export { };
+export {};
 export { a as default };
 export { "a b" as g } from "d";
 export * as "a b" from "c";
 export { a };
 export { b as "h" };
-export * from "x"with{type: "json"};
-export { y } from "z"with{type: "json"};
-import j from "k"with{__proto__: "x"};
+export * from "x"with{
+  type: "json"
+};
+export { y } from "z"with{ type: "json" };
+import j from "k"with{ __proto__: "x" };
 ```
 
 ## prints {"mode":"minify"}: code

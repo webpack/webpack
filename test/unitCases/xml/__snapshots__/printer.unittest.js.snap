@@ -38,6 +38,13 @@ exports[`SourceProcessor — SVG minification should remove only SVG metadata wh
 
 exports[`SourceProcessor — SVG minification should remove only unused prefixed namespace declarations within SVG 1`] = `"<root xmlns:outer=\\"urn:outer\\"><svg xmlns=\\"http://www.w3.org/2000/svg\\" xmlns:x=\\"urn:used\\"><x:item/><g/><g xmlns=\\"\\"/><use x:href=\\"#shape\\"/></svg></root>"`;
 
+exports[`SourceProcessor — SVG minification should remove only unused prefixed namespace declarations within SVG 2`] = `
+"<root xmlns:outer=\\"urn:outer\\"><svg
+  xmlns=\\"http://www.w3.org/2000/svg\\" xmlns:x=\\"urn:used\\"
+  xmlns:unused=\\"urn:unused\\"
+><x:item/><g xmlns:x=\\"urn:shadow\\"/><g xmlns=\\"\\" xmlns:local=\\"urn:unused\\"/><use x:href=\\"#shape\\"/></svg></root>"
+`;
+
 exports[`SourceProcessor — SVG minification should resolve editor namespaces by URI and respect local declarations 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\" xmlns:e=\\"http://www.inkscape.org/namespaces/inkscape\\" xmlns:inkscape=\\"urn:data\\" inkscape:version=\\"keep\\"><g label=\\"keep\\"><e:view xmlns:e=\\"urn:data\\">keep</e:view></g><e:view xmlns:e=\\"urn:data\\" e:flag=\\"keep\\"/><metadata>keep</metadata></svg>"`;
 
 exports[`SourceProcessor — SVG minification should resolve namespace aliases and preserve generic and foreign XML 1`] = `"<root xmlns:s=\\"http://www.w3.org/2000/svg\\"> <s:svg><s:g/><s:g xmlns:s=\\"urn:foreign\\"> <svg xmlns=\\"http://www.w3.org/2000/svg\\"> <g> </g> </svg> </s:g><g> </g><s:g> </s:g></s:svg> </root>"`;
@@ -45,6 +52,13 @@ exports[`SourceProcessor — SVG minification should resolve namespace aliases a
 exports[`SourceProcessor — SVG minification should retain precision, negative zero, units and inexact exponent spellings 1`] = `"<svg xmlns=\\"http://www.w3.org/2000/svg\\"><rect x=\\"9007199254740993\\" y=\\"-0\\" width=\\".123456789123456789\\" height=\\"0\\"/><path pathLength=\\"001px\\" d=\\"M000.00 000.00L001.00 002.00\\"/><polyline points=\\"100 +002.00E-02\\"/></svg>"`;
 
 exports[`SourceProcessor — SVG minification should reuse empty-attribute removal without HTML entity decoding or SVG defaults 1`] = `"<root class=\\"\\" id=\\"\\" style=\\"\\"/>"`;
+
+exports[`SourceProcessor — SVG minification should reuse empty-attribute removal without HTML entity decoding or SVG defaults 2`] = `
+"<svg xmlns=\\"http://www.w3.org/2000/svg\\" class=\\" &#9;\\" id=\\"\\" style=\\"\\"><g
+  fill=\\"\\" stroke=\\"\\" transform=\\"\\" viewBox=\\"\\" href=\\"\\" dir=\\"\\" data-x=\\"\\"
+  xml:space=\\"preserve\\"
+/><g class=\\"&amp;Tab;\\" id=\\" \\" style=\\"&#160;\\"/><g CLASS=\\"\\"/><foreignObject><div xmlns=\\"http://www.w3.org/1999/xhtml\\" class=\\"\\" style=\\"\\"/></foreignObject></svg>"
+`;
 
 exports[`SourceProcessor — SVG minification should shorten SVG numbers inside HTML only under the switch for their kind 1`] = `"<svg><path d=\\"M0.50 0\\" stroke-width=2 /><path d=\\"M0.50 0\\" stroke-width=2 /></svg>"`;
 

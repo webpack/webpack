@@ -26,7 +26,7 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Number(+"0b1"), -"0o7", "0b1" * 1 ];
+x = [Number(+"0b1"), -"0o7", "0b1" * 1];
 ```
 
 ## prints {"mode":"minify"}: code

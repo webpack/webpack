@@ -26,7 +26,7 @@ Stylesheet[0,36]
 
 ```
 :merge(.group):hover .foo {
-color: red;
+  color: red;
 }
 ```
 

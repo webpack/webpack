@@ -26,7 +26,7 @@ Stylesheet[0,26]
 
 ```
 :is(.café,.b) c {
-color: red;
+  color: red;
 }
 ```
 

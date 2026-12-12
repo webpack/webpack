@@ -25,7 +25,7 @@ Stylesheet[0,56]
 
 ```
 pre {
-font-family: monospace, "Roberto Mono", monospace;
+  font-family: monospace, "Roberto Mono", monospace;
 }
 ```
 

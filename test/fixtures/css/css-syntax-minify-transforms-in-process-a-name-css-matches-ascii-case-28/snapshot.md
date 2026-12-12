@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
-color: ENV(safe-area-inset-top);
+  color: ENV(safe-area-inset-top);
 }
 ```
 

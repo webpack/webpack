@@ -43,20 +43,20 @@ Stylesheet[0,81]
 
 ```
 @layer x {
-.s {
-color: red;
-}
-@supports (x:y) {
-.s {
-color: blue;
-}
-}
-.s {
-color: red;
-}
-.s {
-opacity: .8;
-}
+  .s {
+    color: red;
+  }
+  @supports (x:y) {
+    .s {
+      color: blue;
+    }
+  }
+  .s {
+    color: red;
+  }
+  .s {
+    opacity: .8;
+  }
 }
 ```
 

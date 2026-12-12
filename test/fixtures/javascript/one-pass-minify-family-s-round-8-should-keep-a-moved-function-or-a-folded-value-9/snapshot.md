@@ -32,8 +32,8 @@ Program[0,36] sourceType="module"
 
 ```
 function g(a, b) {
-var r = a + b;
-h([ r ][0]);
+  var r = a + b;
+  h([r][0]);
 }
 ```
 

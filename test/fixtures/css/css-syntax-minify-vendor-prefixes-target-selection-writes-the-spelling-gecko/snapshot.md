@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-text-size-adjust: none;
+  text-size-adjust: none;
 }
 ```
 

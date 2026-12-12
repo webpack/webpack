@@ -37,12 +37,12 @@ Program[0,82] sourceType="module"
 
 ```
 function k(e) {
-let a = e;
-try {
-throw 2;
-} catch (e) {
-return a;
-}
+  let a = e;
+  try {
+    throw 2;
+  } catch (e) {
+    return a;
+  }
 }
 result = k(1);
 ```

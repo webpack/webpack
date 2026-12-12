@@ -23,9 +23,9 @@ Program[0,32] sourceType="module"
 
 ```
 switch (x) {
-case 1:
-let a;
-a;
+  case 1:
+  let a;
+  a;
 }
 ```
 

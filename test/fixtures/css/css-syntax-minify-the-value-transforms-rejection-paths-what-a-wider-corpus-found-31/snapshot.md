@@ -42,18 +42,18 @@ Stylesheet[0,77]
 
 ```
 @media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }@media x {
-top: 0;
-left: 0;
+  top: 0;
+  left: 0;
 }.b {
-top: 0;
+  top: 0;
 }@media x {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

@@ -31,14 +31,14 @@ Stylesheet[0,129]
 
 ```
 a {
---custom-property: pink;
-@media {
---custom-property: orange;
-.foo {
---custom-property: black;
---custom-property: white;
-}
-}
+  --custom-property: pink;
+  @media {
+    --custom-property: orange;
+    .foo {
+      --custom-property: black;
+      --custom-property: white;
+    }
+  }
 }
 ```
 

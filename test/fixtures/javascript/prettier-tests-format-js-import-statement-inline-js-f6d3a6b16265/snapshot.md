@@ -38,9 +38,17 @@ Program[0,440] sourceType="module"
 
 ```
 import somethingSuperLongsomethingSuperLong from "somethingSuperLongsomethingSuperLongsomethingSuperLong";
-import { somethingSuperLongsomethingSuperLong1 } from "somethingSuperLongsomethingSuperLongsomethingSuperLong";
-import a, { somethingSuperLongsomethingSuperLong2 } from "somethingSuperLongsomethingSuperLongsomethingSuperLong";
-import { a2, somethingSuperLongsomethingSuperLong3 } from "somethingSuperLongsomethingSuperLongsomethingSuperLong";
+import {
+  somethingSuperLongsomethingSuperLong1
+} from "somethingSuperLongsomethingSuperLongsomethingSuperLong";
+import a,
+{
+  somethingSuperLongsomethingSuperLong2
+} from "somethingSuperLongsomethingSuperLongsomethingSuperLong";
+import {
+  a2,
+  somethingSuperLongsomethingSuperLong3
+} from "somethingSuperLongsomethingSuperLongsomethingSuperLong";
 ```
 
 ## prints {"mode":"minify"}: code

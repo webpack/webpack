@@ -21,9 +21,9 @@ Stylesheet[0,34]
 
 ```
 @-moz-keyframes {
-0% {
-top: 0;
-}
+  0% {
+    top: 0;
+  }
 }
 ```
 

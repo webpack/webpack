@@ -19,9 +19,9 @@ Stylesheet[0,15]
 
 ```
 foo {
- {
-color: red;
-}
+   {
+    color: red;
+  }
 }
 ```
 

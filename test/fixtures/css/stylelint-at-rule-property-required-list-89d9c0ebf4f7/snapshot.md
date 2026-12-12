@@ -18,7 +18,7 @@ Stylesheet[0,34]
 
 ```
 @FONT-FACE {
-FONT-DISPLAY: AUTO;
+  FONT-DISPLAY: AUTO;
 }
 ```
 

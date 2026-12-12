@@ -26,9 +26,8 @@ Stylesheet[0,58]
 ## prints {"mode":"beautify"}: code
 
 ```
-.a {
-}@import u\72 l(a{b);@namespace "urn:x";div {
-color: red;
+.a {}@import u\72 l(a{b);@namespace "urn:x";div {
+  color: red;
 }
 ```
 

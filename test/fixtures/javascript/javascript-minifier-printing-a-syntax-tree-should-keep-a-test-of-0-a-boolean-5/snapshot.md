@@ -40,7 +40,7 @@ Program[0,57] sourceType="module"
 
 ```
 function f(x) {
-return (x & 4) != 0 ? !1 : !0;
+  return (x & 4) != 0 ? !1 : !0;
 }
 console.log(f(4), f(0));
 ```

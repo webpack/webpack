@@ -24,7 +24,7 @@ Stylesheet[0,30]
 
 ```
 a {
-width: calc(10em + 10%);
+  width: calc(10em + 10%);
 }
 ```
 

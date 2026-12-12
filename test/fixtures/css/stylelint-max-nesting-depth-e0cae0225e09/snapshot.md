@@ -32,11 +32,11 @@ Stylesheet[0,38]
 
 ```
 a {
-b {
-&:hover, &:focus {
-top: 0;
-}
-}
+  b {
+    &:hover, &:focus {
+      top: 0;
+    }
+  }
 }
 ```
 

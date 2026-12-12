@@ -24,9 +24,11 @@ Program[0,50] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-return function fn() {} / 42 / i;
-});
+(
+  function() {
+    return function fn() {} / 42 / i;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

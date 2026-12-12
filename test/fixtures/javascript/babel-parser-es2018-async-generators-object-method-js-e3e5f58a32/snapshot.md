@@ -36,11 +36,14 @@ Program[0,134] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const query = {async* queryAll(ids) {
-for (const id of ids) {
-yield await this.query(id);
-}
-}};
+const query =
+  {
+    async* queryAll(ids) {
+      for (const id of ids) {
+        yield await this.query(id);
+      }
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code

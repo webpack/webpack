@@ -20,7 +20,7 @@ Stylesheet[0,14]
 
 ```
 #Id.Class {
-a: b;
+  a: b;
 }
 ```
 

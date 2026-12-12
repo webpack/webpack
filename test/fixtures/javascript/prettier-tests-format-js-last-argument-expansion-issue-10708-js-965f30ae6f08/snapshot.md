@@ -33,7 +33,7 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-bob.doL(({a, b: {}}) => something.else.else({}));
+bob.doL(({ a, b: {} }) => something.else.else({}));
 ```
 
 ## prints {"mode":"minify"}: code

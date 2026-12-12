@@ -44,7 +44,7 @@ Program[0,65] sourceType="module"
 
 ```
 var a, b;
-console.log(0 || ([a] = [ 1 ]), a, 1 && ({b} = {b: 2}), b);
+console.log(0 || ([a] = [1]), a, 1 && ({ b } = { b: 2 }), b);
 ```
 
 ## prints {"mode":"minify"}: code

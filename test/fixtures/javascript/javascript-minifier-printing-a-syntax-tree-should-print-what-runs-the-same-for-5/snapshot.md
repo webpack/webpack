@@ -50,10 +50,10 @@ Program[0,148] sourceType="module"
 ```
 let count = 0;
 function invoke() {
-count += 1;
+  count += 1;
 }
 function id(v) {
-return v;
+  return v;
 }
 id(invoke)();
 id(invoke).call();

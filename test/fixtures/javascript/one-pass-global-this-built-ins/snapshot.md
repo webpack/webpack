@@ -181,32 +181,35 @@ Program[0,1019] sourceType="module"
 
 ```
 if (typeof globalThis === "object") {
-const finite = globalThis.isFinite(1234);
-const list = new globalThis.Array;
-const map = new globalThis.Map;
-const hyperbolic = globalThis.Math.acosh(1);
-const keyed = globalThis["Math"].abs(-1);
-const replaced = globalThis.Math.sign;
-globalThis.Math.sign = function(value) {
-console.log("sign", value);
-return 1;
-};
-const signed = globalThis.Math.sign(2);
-globalThis.Math.sign = replaced;
-console.log(typeof globalThis.isNaN, Math.sign(-3));
+  const finite = globalThis.isFinite(1234);
+  const list = new globalThis.Array;
+  const map = new globalThis.Map;
+  const hyperbolic = globalThis.Math.acosh(1);
+  const keyed = globalThis["Math"].abs(-1);
+  const replaced = globalThis.Math.sign;
+  globalThis.Math.sign =
+    function(value) {
+      console.log("sign", value);
+      return 1;
+    };
+  const signed = globalThis.Math.sign(2);
+  globalThis.Math.sign = replaced;
+  console.log(typeof globalThis.isNaN, Math.sign(-3));
 }
 console.log("done");
-var escape = function(value) {
-console.log("escape", value);
-return value;
-};
-unescape = function(value) {
-console.log("unescape", value);
-return value;
-};
+var escape =
+  function(value) {
+    console.log("escape", value);
+    return value;
+  };
+unescape =
+  function(value) {
+    console.log("unescape", value);
+    return value;
+  };
 if (typeof globalThis === "object") {
-const escaped = globalThis.escape(1);
-const unescaped = globalThis.unescape(2);
+  const escaped = globalThis.escape(1);
+  const unescaped = globalThis.unescape(2);
 }
 ```
 

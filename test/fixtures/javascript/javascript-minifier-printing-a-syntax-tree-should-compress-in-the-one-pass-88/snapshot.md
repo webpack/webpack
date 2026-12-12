@@ -37,7 +37,7 @@ Program[0,105] sourceType="module"
 
 ```
 function f() {
-var a = g(), b = new C(1), c = g(h()), d = g();
+  var a = g(), b = new C(1), c = g(h()), d = g();
 }
 ```
 

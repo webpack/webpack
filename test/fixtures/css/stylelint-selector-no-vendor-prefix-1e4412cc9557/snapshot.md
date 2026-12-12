@@ -19,6 +19,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-:-wEbKiT-fUlL-sCrEeN a {
-}
+:-wEbKiT-fUlL-sCrEeN a {}
 ```

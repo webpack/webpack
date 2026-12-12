@@ -24,7 +24,7 @@ Stylesheet[0,28]
 
 ```
 a {
-translate: 1px 2px 3px 4px;
+  translate: 1px 2px 3px 4px;
 }
 ```
 

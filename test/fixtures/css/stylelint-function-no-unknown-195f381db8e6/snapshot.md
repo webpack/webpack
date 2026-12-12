@@ -26,7 +26,7 @@ Stylesheet[0,52]
 
 ```
 a {
-animation-timing-function: linear(0, 0.25, 1);
+  animation-timing-function: linear(0, 0.25, 1);
 }
 ```
 

@@ -20,6 +20,5 @@ Stylesheet[0,31]
 ## prints {"mode":"beautify"}: code
 
 ```
-input[placeholder="foo bar"] {
-}
+input[placeholder="foo bar"] {}
 ```

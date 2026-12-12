@@ -29,8 +29,8 @@ Program[0,71] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-foo = foo || [ a ];
-foo = foo || {a: a};
+foo = foo || [a];
+foo = foo || { a: a };
 ```
 
 ## prints {"mode":"minify"}: code

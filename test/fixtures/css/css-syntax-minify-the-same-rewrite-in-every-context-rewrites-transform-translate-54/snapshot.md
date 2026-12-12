@@ -27,9 +27,9 @@ Stylesheet[0,54]
 
 ```
 @keyframes k {
-0% {
-transform: translateZ(calc(0% + 1px));
-}
+  0% {
+    transform: translateZ(calc(0% + 1px));
+  }
 }
 ```
 

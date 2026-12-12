@@ -22,7 +22,7 @@ Stylesheet[0,35]
 
 ```
 a {
-color: red;
+  color: red;
 }@charset "utf-8";
 ```
 

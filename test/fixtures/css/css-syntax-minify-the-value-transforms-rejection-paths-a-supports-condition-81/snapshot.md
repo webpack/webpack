@@ -30,9 +30,9 @@ Stylesheet[0,49]
 
 ```
 @supports selector(a[href = "x"]) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

@@ -35,13 +35,13 @@ Program[0,70] sourceType="module"
 
 ```
 class A {
-x=1;
-#p=this.x;
-static y=A;
-static {
-z;
-let w = 1;
-}
+  x=1;
+  #p=this.x;
+  static y=A;
+  static {
+    z;
+    let w = 1;
+  }
 }
 ```
 

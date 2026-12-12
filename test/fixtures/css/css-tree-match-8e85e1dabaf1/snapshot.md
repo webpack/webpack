@@ -18,7 +18,7 @@ Stylesheet[0,9]
 
 ```
 a {
-p: 1cap;
+  p: 1cap;
 }
 ```
 

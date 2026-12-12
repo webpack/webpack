@@ -103,14 +103,28 @@ Program[0,498] sourceType="module"
 
 ```
 var hits = 0;
-Object.defineProperty(Function.prototype, "y", {set(value) {
-hits += value;
-}, configurable: true});
+Object.defineProperty(
+  Function.prototype,
+  "y",
+  {
+    set(value) {
+      hits += value;
+    },
+    configurable: true
+  }
+);
 (function() {}).y = 2;
 (() => 0).y = 3;
-Object.defineProperty(Function["prototype"], "z", {set(value) {
-hits += value;
-}, configurable: true});
+Object.defineProperty(
+  Function["prototype"],
+  "z",
+  {
+    set(value) {
+      hits += value;
+    },
+    configurable: true
+  }
+);
 (function() {}).z = 4;
 console.log(hits);
 delete Function.prototype.y;

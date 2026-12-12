@@ -26,10 +26,10 @@ Stylesheet[0,42]
 
 ```
 a,b {
-color: red;
-top: 1px;
-padding: 0;
-z-index: 1;
+  color: red;
+  top: 1px;
+  padding: 0;
+  z-index: 1;
 }
 ```
 

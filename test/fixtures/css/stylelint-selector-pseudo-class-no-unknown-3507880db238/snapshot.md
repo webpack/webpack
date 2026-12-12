@@ -29,9 +29,8 @@ Stylesheet[0,62]
 
 ```
 ::-webkit-scrollbar-button {
-&:horizontal {
-&:decrement {
-}
-}
+  &:horizontal {
+    &:decrement {}
+  }
 }
 ```

@@ -24,7 +24,7 @@ Stylesheet[0,22]
 
 ```
 :NoT(.a,.b) {
-color: red;
+  color: red;
 }
 ```
 

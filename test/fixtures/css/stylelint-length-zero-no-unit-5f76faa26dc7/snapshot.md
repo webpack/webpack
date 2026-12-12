@@ -29,7 +29,7 @@ Stylesheet[0,46]
 
 ```
 a {
-right: calc(clamp(50rem, 50vw, 0rem))));
+  right: calc(clamp(50rem, 50vw, 0rem))));
 }
 ```
 

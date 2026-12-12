@@ -49,8 +49,18 @@ Program[0,361] sourceType="module"
 ```
 fn = () => (a, b, c);
 fn = () => (a, b, c);
-multilineCase = someParameter => (someVeryLongExpressionName, anotherVeryLongExpressionName, yetAnotherVeryLongExpressionName);
-multilineCase = someParameter => (someVeryLongExpressionName, anotherVeryLongExpressionName, yetAnotherVeryLongExpressionName);
+multilineCase =
+  someParameter => (
+    someVeryLongExpressionName,
+    anotherVeryLongExpressionName,
+    yetAnotherVeryLongExpressionName
+  );
+multilineCase =
+  someParameter => (
+    someVeryLongExpressionName,
+    anotherVeryLongExpressionName,
+    yetAnotherVeryLongExpressionName
+  );
 ```
 
 ## prints {"mode":"minify"}: code

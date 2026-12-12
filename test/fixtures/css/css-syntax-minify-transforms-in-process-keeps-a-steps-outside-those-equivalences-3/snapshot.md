@@ -19,7 +19,7 @@ Stylesheet[0,38]
 
 ```
 a {
-transition-timing-function: steps(2);
+  transition-timing-function: steps(2);
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-place-items: var(--x);
+  place-items: var(--x);
 }
 ```
 

@@ -31,7 +31,7 @@ Stylesheet[0,56]
 
 ```
 a {
-font-variant: foo1 foo2 foo3 foo4 foo5 foo6 foo7;
+  font-variant: foo1 foo2 foo3 foo4 foo5 foo6 foo7;
 }
 ```
 

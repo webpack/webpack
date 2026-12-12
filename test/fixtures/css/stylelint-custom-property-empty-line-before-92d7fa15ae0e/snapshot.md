@@ -25,10 +25,9 @@ Stylesheet[0,46]
 
 ```
 a {
---foo: red;
-@media all {
-}
---bar: red;
+  --foo: red;
+  @media all {}
+  --bar: red;
 }
 ```
 

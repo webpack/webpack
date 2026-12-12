@@ -23,7 +23,7 @@ Stylesheet[0,23]
 
 ```
 a {
-p: -MOZ-CALC(1 + 1.5);
+  p: -MOZ-CALC(1 + 1.5);
 }
 ```
 

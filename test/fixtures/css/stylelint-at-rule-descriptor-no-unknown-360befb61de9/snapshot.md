@@ -18,7 +18,7 @@ Stylesheet[0,38]
 
 ```
 @view-transition {
-navigation: auto;
+  navigation: auto;
 }
 ```
 

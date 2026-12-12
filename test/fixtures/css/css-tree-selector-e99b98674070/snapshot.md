@@ -24,7 +24,7 @@ Stylesheet[0,26]
 
 ```
 :MatcheS(.a,.b) {
-color: red;
+  color: red;
 }
 ```
 

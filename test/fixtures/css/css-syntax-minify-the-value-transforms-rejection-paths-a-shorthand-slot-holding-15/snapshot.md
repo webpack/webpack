@@ -22,7 +22,7 @@ Stylesheet[0,34]
 
 ```
 a {
-border: medium none currentcolor;
+  border: medium none currentcolor;
 }
 ```
 

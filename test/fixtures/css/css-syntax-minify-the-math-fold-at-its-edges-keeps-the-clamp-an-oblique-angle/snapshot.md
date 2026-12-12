@@ -25,7 +25,7 @@ Stylesheet[0,40]
 
 ```
 a {
-font-style: oblique calc(10deg + 5deg);
+  font-style: oblique calc(10deg + 5deg);
 }
 ```
 

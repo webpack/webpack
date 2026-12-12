@@ -25,8 +25,8 @@ Program[0,39] sourceType="module"
 
 ```
 class A {
-static [a]() {}
-static [b]() {}
+  static [a]() {}
+  static [b]() {}
 }
 ```
 

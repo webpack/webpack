@@ -18,6 +18,5 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-my-namespace|tag {
-}
+my-namespace|tag {}
 ```

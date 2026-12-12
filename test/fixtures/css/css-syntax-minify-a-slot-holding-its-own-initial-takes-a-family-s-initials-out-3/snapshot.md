@@ -24,7 +24,7 @@ Stylesheet[0,47]
 
 ```
 a {
-text-decoration: none currentcolor solid auto;
+  text-decoration: none currentcolor solid auto;
 }
 ```
 

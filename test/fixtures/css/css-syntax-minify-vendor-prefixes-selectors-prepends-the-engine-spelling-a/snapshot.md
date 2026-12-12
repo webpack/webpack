@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 ::placeholder {
-color: red;
+  color: red;
 }
 ```
 

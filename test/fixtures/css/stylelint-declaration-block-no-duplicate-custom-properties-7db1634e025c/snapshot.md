@@ -21,8 +21,8 @@ Stylesheet[0,65]
 
 ```
 a {
---another-custom-property: 1;
---another-custom-property: 1;
+  --another-custom-property: 1;
+  --another-custom-property: 1;
 }
 ```
 

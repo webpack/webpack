@@ -22,7 +22,7 @@ Stylesheet[0,38]
 
 ```
 b {
-font-family: Courier, monospace;
+  font-family: Courier, monospace;
 }
 ```
 

@@ -237,43 +237,57 @@ Program[0,725] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var obj = {o: {a: 1}};
-(function(o) {
-o.a++;
-})(obj.o);
+var obj = { o: { a: 1 } };
+(
+  function(o) {
+    o.a++;
+  }
+)(obj.o);
 console.log(obj.o.a);
 var log = [];
-var held = {get o() {
-log.push("get");
-return this.inner;
-}, inner: {a: 1}};
-(function(o) {
---o.a;
-})(held.o);
+var held =
+  {
+    get o() {
+      log.push("get");
+      return this.inner;
+    },
+    inner: { a: 1 }
+  };
+(
+  function(o) {
+    --o.a;
+  }
+)(held.o);
 console.log(log.join(), held.inner.a);
 function reset() {
-obj.o = {a: 10};
-return "a";
+  obj.o = { a: 10 };
+  return "a";
 }
-(function(o) {
-o[reset()]++;
-})(obj.o);
+(
+  function(o) {
+    o[reset()]++;
+  }
+)(obj.o);
 console.log(obj.o.a);
 function declared() {
-var b = obj.o;
-b.a++;
-console.log(b.a);
+  var b = obj.o;
+  b.a++;
+  console.log(b.a);
 }
 declared();
-for (var i = 0; i < 2; i++) (function(o) {
-o.a++;
-})(obj.o);
+for (var i = 0; i < 2; i++) (
+  function(o) {
+    o.a++;
+  }
+)(obj.o);
 console.log(obj.o.a);
-(function(o) {
-arguments[0] = {a: 5};
-o.a++;
-console.log(o.a);
-})(obj.o);
+(
+  function(o) {
+    arguments[0] = { a: 5 };
+    o.a++;
+    console.log(o.a);
+  }
+)(obj.o);
 console.log(obj.o.a);
 ```
 

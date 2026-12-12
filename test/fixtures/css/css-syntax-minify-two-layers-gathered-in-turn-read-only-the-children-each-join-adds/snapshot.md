@@ -26,60 +26,48 @@ Stylesheet[0,480]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 636, sha256 4e380a39d2bcd0fa
+length 831, sha256 2992b030fe130657
 @layer a {
-.a0 {
-z-index: 0;
-}
+  .a0 {
+    z-index: 0;
+  }
 }@layer b {
-.b0 {
-z-index: 0;
-}
+  .b0 {
+    z-index: 0;
+  }
 }@layer a {
-.a1 {
-z-index: 1;
-}
+  .a1 {
+    z-index: 1;
+  }
 }@layer b {
-.b1 {
-z-index: 1;
-}
+  .b1 {
+    z-index: 1;
+  }
 }@layer a {
-.a2 {
-z-index: 2;
+  .a2 {
+    z-index: 2;
+  }
 }
-}@layer b {
-.b2 {
-z-index: 2;
-}
-}@layer a
 …
-b {
-@media print {
-.n1 {
-top: 1px;
-}
-}
-}@layer a {
-@media print {
-.m2 {
-top: 2px;
-}
-}
+  @media print {
+    .m2 {
+      top: 2px;
+    }
+  }
 }@layer b {
-@media print {
-.n2 {
-top: 2px;
-}
-}
+  @media print {
+    .n2 {
+      top: 2px;
+    }
+  }
+}@layer c {}@layer c {
+  .x {
+    top: 0;
+  }
 }@layer c {
-}@layer c {
-.x {
-top: 0;
-}
-}@layer c {
-.y {
-top: 0;
-}
+  .y {
+    top: 0;
+  }
 }
 ```
 

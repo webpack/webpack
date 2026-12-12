@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 a {
-height: 50%;
+  height: 50%;
 }
 ```
 

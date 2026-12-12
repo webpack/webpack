@@ -25,9 +25,9 @@ Stylesheet[0,36]
 
 ```
 .p {
-&:hover {
-column-rule: medium none;
-}
+  &:hover {
+    column-rule: medium none;
+  }
 }
 ```
 

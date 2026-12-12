@@ -23,7 +23,7 @@ Stylesheet[0,19]
 
 ```
 a {
-p: calc(2 * 1dpi);
+  p: calc(2 * 1dpi);
 }
 ```
 

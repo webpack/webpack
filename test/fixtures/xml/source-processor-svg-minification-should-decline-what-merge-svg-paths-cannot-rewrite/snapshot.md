@@ -95,5 +95,43 @@ Document[0,1419]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg xmlns="http://www.w3.org/2000/svg"><path
+  d="M0 0L10 0" stroke="red" stroke-width="1" shape-rendering="crispEdges"
+  marker-start="none" marker-mid="none" marker-end="none"
+  stroke-dasharray="none" fill="none"
+/><path
+  d="M0 2L10 2" stroke="red" stroke-width="1" shape-rendering="crispEdges"
+  marker-start="none" marker-mid="none" marker-end="none"
+  stroke-dasharray="none" fill="none"
+/><path
+  d="M0 0L1 1" stroke="red" stroke-width="1" shape-rendering="crispEdges"
+  marker-start="none" marker-mid="none" marker-end="none"
+  stroke-dasharray="none" fill="none"
+/><path
+  d="M0 0L1e9 0" stroke="red" stroke-width="1" shape-rendering="crispEdges"
+  marker-start="none" marker-mid="none" marker-end="none"
+  stroke-dasharray="none" fill="none"
+/><path
+  d="M0 0L1 0" stroke="red" stroke-width="0" shape-rendering="crispEdges"
+  marker-start="none" marker-mid="none" marker-end="none"
+  stroke-dasharray="none" fill="none"
+/><path
+  d="M0 0L1 0" stroke="url(#a)" stroke-width="1" shape-rendering="crispEdges"
+  marker-start="none" marker-mid="none" marker-end="none"
+  stroke-dasharray="none" fill="none"
+/><path
+  d="M0 0L1 0" stroke="red" stroke-width="1" shape-rendering="auto"
+  marker-start="none" marker-mid="none" marker-end="none"
+  stroke-dasharray="none" fill="none"
+/><path
+  d="M0 0L1 0" stroke="red" stroke-width="1" shape-rendering="crispEdges"
+  marker-start="url(#m)" marker-mid="none" marker-end="none"
+  stroke-dasharray="none" fill="none"
+/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L10 0" stroke="red" stroke-width="1" shape-rendering="crispEdges" marker-start="none" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/><path d="M0 2L10 2" stroke="red" stroke-width="1" shape-rendering="crispEdges" marker-start="none" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/><path d="M0 0L1 1" stroke="red" stroke-width="1" shape-rendering="crispEdges" marker-start="none" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/><path d="M0 0L1e9 0" stroke="red" stroke-width="1" shape-rendering="crispEdges" marker-start="none" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/><path d="M0 0L1 0" stroke="red" stroke-width="0" shape-rendering="crispEdges" marker-start="none" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/><path d="M0 0L1 0" stroke="url(#a)" stroke-width="1" shape-rendering="crispEdges" marker-start="none" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/><path d="M0 0L1 0" stroke="red" stroke-width="1" shape-rendering="auto" marker-start="none" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/><path d="M0 0L1 0" stroke="red" stroke-width="1" shape-rendering="crispEdges" marker-start="url(#m)" marker-mid="none" marker-end="none" stroke-dasharray="none" fill="none"/></svg>
 ```

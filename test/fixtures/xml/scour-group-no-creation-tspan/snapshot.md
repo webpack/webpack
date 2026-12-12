@@ -40,7 +40,7 @@ Document[0,350]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg height="100" width="100" xmlns="http://www.w3.org/2000/svg" >
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg height="100" width="100" xmlns="http://www.w3.org/2000/svg">
  <text>
   <tspan x="10" y="30" style="font-family:sans-serif">text1</tspan>
   <tspan x="10" y="50" style="font-family:sans-serif">text2</tspan>

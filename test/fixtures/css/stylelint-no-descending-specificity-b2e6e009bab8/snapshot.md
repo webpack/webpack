@@ -41,15 +41,15 @@ Stylesheet[0,94]
 
 ```
 b a {
-color: red;
+  color: red;
 }h1 {
-color: red;
+  color: red;
 }h2 {
-color: red;
+  color: red;
 }h3 {
-color: red;
+  color: red;
 }a {
-color: red;
+  color: red;
 }
 ```
 

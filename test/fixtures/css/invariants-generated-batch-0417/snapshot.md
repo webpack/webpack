@@ -40,12 +40,12 @@ Stylesheet[0,101]
 
 ```
 :root {
---v-417: 29;
+  --v-417: 29;
 }.x417 {
-margin: 1px;
-padding: calc(5px * 2);
-border-radius: 3px;
-color: rgb(162 231 114);
+  margin: 1px;
+  padding: calc(5px * 2);
+  border-radius: 3px;
+  color: rgb(162 231 114);
 }
 ```
 

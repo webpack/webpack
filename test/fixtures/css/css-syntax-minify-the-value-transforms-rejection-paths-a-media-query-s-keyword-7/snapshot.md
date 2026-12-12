@@ -28,9 +28,9 @@ Stylesheet[0,50]
 
 ```
 @media (hover)and (pointer:fine) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

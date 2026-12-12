@@ -40,9 +40,9 @@ Stylesheet[0,68]
 
 ```
 @supports (display: grid) or ( not ( display: flex ) ) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

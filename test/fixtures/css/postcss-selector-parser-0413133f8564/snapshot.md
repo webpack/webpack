@@ -31,7 +31,7 @@ Stylesheet[0,131]
 
 ```
 [href = te/**/st i] {
-color: red;
+  color: red;
 }
 ```
 

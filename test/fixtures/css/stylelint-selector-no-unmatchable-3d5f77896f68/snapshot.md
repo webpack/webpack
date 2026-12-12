@@ -28,7 +28,6 @@ Stylesheet[0,27]
 
 ```
 a, a::before {
-&:hover {
-}
+  &:hover {}
 }
 ```

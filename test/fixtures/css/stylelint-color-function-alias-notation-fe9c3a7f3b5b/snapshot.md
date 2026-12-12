@@ -36,7 +36,7 @@ Stylesheet[0,64]
 
 ```
 a {
-color: HSL(calc(var(--hue) + 30) 28% 50% / 0.2);
+  color: HSL(calc(var(--hue) + 30) 28% 50% / 0.2);
 }
 ```
 

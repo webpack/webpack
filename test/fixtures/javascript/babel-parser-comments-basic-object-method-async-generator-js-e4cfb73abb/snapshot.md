@@ -26,7 +26,7 @@ Program[0,118] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({async* f(a) {}})({async* f() {}});
+({ async* f(a) {} })({ async* f() {} });
 ```
 
 ## prints {"mode":"minify"}: code

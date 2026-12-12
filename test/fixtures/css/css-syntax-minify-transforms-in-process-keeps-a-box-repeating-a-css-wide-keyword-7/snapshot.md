@@ -24,7 +24,7 @@ Stylesheet[0,48]
 
 ```
 a {
-border-radius: inherit inherit/inherit inherit;
+  border-radius: inherit inherit/inherit inherit;
 }
 ```
 

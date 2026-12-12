@@ -32,7 +32,7 @@ Program[0,53] sourceType="module"
 
 ```
 a ? b ? async < T > (x = 1) : U => {
-"use strict";
+  "use strict";
 } : e;
 ```
 

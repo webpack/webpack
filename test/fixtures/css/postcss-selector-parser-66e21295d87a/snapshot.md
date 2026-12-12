@@ -20,7 +20,7 @@ Stylesheet[0,20]
 
 ```
 [global]] {
-color: red;
+  color: red;
 }
 ```
 

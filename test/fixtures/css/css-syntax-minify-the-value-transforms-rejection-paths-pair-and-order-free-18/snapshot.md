@@ -20,8 +20,8 @@ Stylesheet[0,36]
 
 ```
 a {
-flex-wrap: wrap;
-flex-direction: 3px;
+  flex-wrap: wrap;
+  flex-direction: 3px;
 }
 ```
 

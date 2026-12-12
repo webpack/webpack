@@ -28,10 +28,10 @@ Program[0,82] sourceType="module"
 
 ```
 async function* f() {
-await (yield x);
+  await (yield x);
 }
 async function f2() {
-await (() => {});
+  await (() => {});
 }
 ```
 

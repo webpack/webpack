@@ -29,12 +29,16 @@ Program[0,220] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-f(a) {}
-});
-(class {
-#f(a) {}
-});
+(
+  class {
+    f(a) {}
+  }
+);
+(
+  class {
+    #f(a) {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

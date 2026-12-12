@@ -75,10 +75,10 @@ Program[0,148] sourceType="module"
 
 ```
 function f(x) {
-return `-${x}-a${x},1${x},${x + "b"}`;
+  return `-${x}-a${x},1${x},${x + "b"}`;
 }
 function g(x) {
-return [ `${x}`, String(x) ].join("") + "a" + [ `${x}`, -`${x}` ].join();
+  return [`${x}`, String(x)].join("") + "a" + [`${x}`, -`${x}`].join();
 }
 console.log(f(1), g(2));
 ```

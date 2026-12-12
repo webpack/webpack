@@ -111,29 +111,29 @@ Program[0,698] sourceType="module"
 
 ```
 function pick() {
-return Object;
+  return Object;
 }
 function arg(n) {
-console.log("arg", n);
-return n;
+  console.log("arg", n);
+  return n;
 }
 (String || Array)(arg(1), arg(2));
 new (String || Array)(arg(3));
 (pick() || Array)(arg(4));
 function made() {
-console.log("made");
-return function() {
-console.log("called");
-};
+  console.log("made");
+  return function() {
+    console.log("called");
+  };
 }
 function moved() {
-var fn = made();
-fn(1);
+  var fn = made();
+  fn(1);
 }
 moved();
 function movedOr() {
-var fn = made();
-(fn || Math.min)();
+  var fn = made();
+  (fn || Math.min)();
 }
 movedOr();
 ```

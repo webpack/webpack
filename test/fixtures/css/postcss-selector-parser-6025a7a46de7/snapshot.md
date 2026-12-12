@@ -25,7 +25,7 @@ Whitespace[12,14] value="\r\n"
 
 ```
 #one, #two, #three {
-color: red;
+  color: red;
 }
 ```
 

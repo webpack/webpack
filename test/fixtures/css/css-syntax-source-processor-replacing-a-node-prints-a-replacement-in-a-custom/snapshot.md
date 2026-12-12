@@ -25,8 +25,8 @@ Stylesheet[0,39]
 
 ```
 a {
---x: foo  #f00 bar(#f00);
-color: #f00;
+  --x: foo  #f00 bar(#f00);
+  color: #f00;
 }
 ```
 

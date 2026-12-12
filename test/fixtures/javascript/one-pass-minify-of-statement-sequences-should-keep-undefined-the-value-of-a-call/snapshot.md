@@ -56,18 +56,20 @@ Program[0,133] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var l = [];
-function t() {
-return void l.push(1);
-}
-function u() {
-return function() {
-l.push(2);
-}();
-}
-console.log(t(), u(), l.length);
-})();
+(
+  function() {
+    var l = [];
+    function t() {
+      return void l.push(1);
+    }
+    function u() {
+      return function() {
+        l.push(2);
+      }();
+    }
+    console.log(t(), u(), l.length);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

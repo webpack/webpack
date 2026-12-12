@@ -20,8 +20,8 @@ Stylesheet[0,29]
 
 ```
 a {
-grid-area: a;
-grid-row-end: b;
+  grid-area: a;
+  grid-row-end: b;
 }
 ```
 

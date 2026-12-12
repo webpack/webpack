@@ -24,9 +24,9 @@ Stylesheet[0,50]
 
 ```
 a {
-border: 1px solid;
-color: red;
-border-top-width: 2px;
+  border: 1px solid;
+  color: red;
+  border-top-width: 2px;
 }
 ```
 

@@ -24,10 +24,10 @@ Stylesheet[0,35]
 
 ```
 a {
-color: red;
-&:autofill {
-color: blue;
-}
+  color: red;
+  &:autofill {
+    color: blue;
+  }
 }
 ```
 

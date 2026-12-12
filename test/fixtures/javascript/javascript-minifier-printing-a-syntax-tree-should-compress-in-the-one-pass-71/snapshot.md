@@ -53,16 +53,16 @@ Program[0,81] sourceType="module"
 ```
 let a;
 function f() {
-a = "1";
-g(a);
+  a = "1";
+  g(a);
 }
 f();
 function h() {
-g(this);
+  g(this);
 }
 h();
 function k() {
-g();
+  g();
 }
 x = k();
 ```

@@ -19,6 +19,5 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:nth-last-child(0) {
-}
+a:nth-last-child(0) {}
 ```

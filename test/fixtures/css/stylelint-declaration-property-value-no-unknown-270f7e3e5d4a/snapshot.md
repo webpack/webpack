@@ -20,7 +20,7 @@ Stylesheet[0,36]
 
 ```
 @property foo {
-syntax: "<color>";
+  syntax: "<color>";
 }
 ```
 

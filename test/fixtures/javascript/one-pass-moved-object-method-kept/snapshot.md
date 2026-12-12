@@ -104,28 +104,38 @@ Program[0,539] sourceType="module"
 
 ```
 function computed() {
-let key = "p";
-key;
-var o = {p: function() {
-return 1;
-}};
-return o[key]();
+  let key = "p";
+  key;
+  var o =
+    {
+      p: function() {
+        return 1;
+      }
+    };
+  return o[key]();
 }
 console.log(computed());
 function commented() {
-var o = {other: 0, p: function() {
-return 2;
-}};
-return o.p();
+  var o =
+    {
+      other: 0,
+      p: function() {
+        return 2;
+      }
+    };
+  return o.p();
 }
 console.log(commented());
 function computedKey() {
-let key = "p";
-key;
-var o = {[key]: function() {
-return 3;
-}};
-return o.p();
+  let key = "p";
+  key;
+  var o =
+    {
+      [key]: function() {
+        return 3;
+      }
+    };
+  return o.p();
 }
 console.log(computedKey());
 ```

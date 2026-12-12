@@ -21,7 +21,7 @@ Stylesheet[0,30]
 
 ```
 a:hover10pix {
-margin: 10px;
+  margin: 10px;
 }
 ```
 

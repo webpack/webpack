@@ -49,17 +49,17 @@ Program[0,105] sourceType="module"
 
 ```
 function f(a) {
-"use strict";
-1, 2;
-Math.PI;
-a;
-"x" + 1;
-a.b;
-g;
-3;
-try {
-window;
-} catch (e) {}
+  "use strict";
+  1, 2;
+  Math.PI;
+  a;
+  "x" + 1;
+  a.b;
+  g;
+  3;
+  try {
+    window;
+  } catch (e) {}
 }
 ```
 

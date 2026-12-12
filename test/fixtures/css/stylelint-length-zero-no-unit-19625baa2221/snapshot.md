@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-lIne-hEight: 0px;
+  lIne-hEight: 0px;
 }
 ```
 

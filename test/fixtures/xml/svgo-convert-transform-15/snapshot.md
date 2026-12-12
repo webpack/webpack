@@ -26,7 +26,10 @@ Document[0,171]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 100 150">
-    <rect x="0" y="10" width="5" height="8" fill="red" transform="translate(5,70) scale(.4 0)"/>
+    <rect
+  x="0" y="10" width="5" height="8" fill="red"
+  transform="translate(5,70) scale(.4 0)"
+/>
 </svg>
 ```
 
@@ -34,4 +37,12 @@ Document[0,171]
 
 ```
 <svg viewBox="-10 -10 100 150" xmlns="http://www.w3.org/2000/svg"><path d="M0 10h5v8h-5" fill="red" transform="translate(5,70) scale(.4 0)"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -10 100 150">
+    <rect x="0" y="10" width="5" height="8" fill="red" transform="translate(5,70) scale(.4 0)"/>
+</svg>
 ```

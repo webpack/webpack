@@ -98,7 +98,7 @@ Stylesheet[0,252]
 
 ```
 :not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(:not(a)))))))))))))))))))))))))))))))))))))))) {
-color: red;
+  color: red;
 }
 ```
 

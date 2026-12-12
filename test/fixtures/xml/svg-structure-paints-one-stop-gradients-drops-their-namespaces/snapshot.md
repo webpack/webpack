@@ -33,7 +33,10 @@ Document[0,288]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:x="urn:x">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  xmlns:x="urn:x"
+>
 	<linearGradient id="a"><stop style="stop-color:#a8c4cc"/></linearGradient>
 	<linearGradient id="b" xlink:href="#a" x:note="kept"/>
 	<rect width="150" height="150" fill="url(#b)"/>
@@ -60,4 +63,14 @@ Document[0,288]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><rect fill="#a8c4cc" height="150" width="150"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:x="urn:x">
+	<linearGradient id="a"><stop style="stop-color:#a8c4cc"/></linearGradient>
+	<linearGradient id="b" xlink:href="#a" x:note="kept"/>
+	<rect width="150" height="150" fill="url(#b)"/>
+</svg>
 ```

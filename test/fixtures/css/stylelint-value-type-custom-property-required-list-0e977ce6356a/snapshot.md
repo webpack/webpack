@@ -36,9 +36,9 @@ Stylesheet[0,98]
 
 ```
 a {
---foo: red;
---bar: blue;
-background: linear-gradient(45deg, var(--foo) 0%, var(--bar) 100%);
+  --foo: red;
+  --bar: blue;
+  background: linear-gradient(45deg, var(--foo) 0%, var(--bar) 100%);
 }
 ```
 

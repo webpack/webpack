@@ -20,9 +20,9 @@ Stylesheet[0,16]
 
 ```
 b {
-c {
-color: blue;
-}
+  c {
+    color: blue;
+  }
 }
 ```
 

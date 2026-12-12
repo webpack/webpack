@@ -43,10 +43,13 @@ Program[0,90] sourceType="module"
 
 ```
 function h() {
-var n = [ r ], r = 4;
-return [ n, function() {
-return r;
-} ];
+  var n = [r], r = 4;
+  return [
+    n,
+    function() {
+      return r;
+    }
+  ];
 }
 console.log(JSON.stringify(h()));
 ```

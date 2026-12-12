@@ -35,7 +35,7 @@ Program[0,64] sourceType="module"
 
 ```
 Object.prototype[Symbol.isConcatSpreadable] = !1;
-x = [ 1 ].concat([ 2 ]);
+x = [1].concat([2]);
 ```
 
 ## prints {"mode":"minify"}: code

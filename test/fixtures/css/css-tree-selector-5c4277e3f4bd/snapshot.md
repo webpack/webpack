@@ -26,7 +26,7 @@ Stylesheet[0,23]
 
 ```
 :is(>.a,+.b) {
-color: red;
+  color: red;
 }
 ```
 

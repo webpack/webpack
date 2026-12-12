@@ -38,7 +38,10 @@ Document[0,253]
     <rect width="200" height="100"/>
   </marker>
 </defs>
-<line x2="100" style="stroke:#000; marker-start:url(#m); marker-end:url(#m); marker-mid: url(#m)" />
+<line
+  x2="100"
+  style="stroke:#000; marker-start:url(#m); marker-end:url(#m); marker-mid: url(#m)"
+/>
 </svg>
 ```
 

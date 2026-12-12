@@ -34,12 +34,12 @@ Program[0,77] sourceType="module"
 
 ```
 class A {
-#ahri=1;
-get v() {
-return this.#ahri;
-}
-#b=2;
-#café=3;
+  #ahri=1;
+  get v() {
+    return this.#ahri;
+  }
+  #b=2;
+  #café=3;
 }
 ```
 

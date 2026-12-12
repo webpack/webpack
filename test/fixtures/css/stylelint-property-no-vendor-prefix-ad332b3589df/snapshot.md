@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
--WEBKIT-TOUCH-CALLOUT: none;
+  -WEBKIT-TOUCH-CALLOUT: none;
 }
 ```
 

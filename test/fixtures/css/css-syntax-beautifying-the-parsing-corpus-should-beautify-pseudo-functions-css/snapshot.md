@@ -41,9 +41,8 @@ Stylesheet[0,94]
 
 ```
 :local(.class#id, .class:not(*:hover)) {
-color: red;
-}:import(something from ":somewhere") {
-}
+  color: red;
+}:import(something from ":somewhere") {}
 ```
 
 ## prints {"mode":"minify"}: code

@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 a {
-animation-name: Spin;
+  animation-name: Spin;
 }
 ```
 

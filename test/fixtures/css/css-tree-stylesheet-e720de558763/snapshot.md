@@ -32,10 +32,10 @@ warning[17,18]:newline-in-string
 
 ```
 .first {
-color: red"
+  color: red"
 ;
 }.thisAndAllFollowingRulesGetSwallowed {
-color: red;
+  color: red;
 }
 ```
 

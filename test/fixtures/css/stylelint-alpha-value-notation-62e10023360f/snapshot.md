@@ -21,8 +21,8 @@ Stylesheet[0,47]
 
 ```
 a {
-opacity: 10%;
-shape-image-threshold: 50%;
+  opacity: 10%;
+  shape-image-threshold: 50%;
 }
 ```
 

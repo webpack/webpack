@@ -19,7 +19,7 @@ Stylesheet[0,25]
 
 ```
 a {
-color: Get_COLOR();
+  color: Get_COLOR();
 }
 ```
 

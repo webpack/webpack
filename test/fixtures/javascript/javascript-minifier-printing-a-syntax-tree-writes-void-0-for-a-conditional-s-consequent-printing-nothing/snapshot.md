@@ -31,10 +31,10 @@ Program[0,63] sourceType="module"
 
 ```
 function f(a) {
-function k() {
-return;
-}
-if (a) k(); else g(a);
+  function k() {
+    return;
+  }
+  if (a) k(); else g(a);
 }
 ```
 

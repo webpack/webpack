@@ -67,16 +67,18 @@ Program[0,328] sourceType="module"
 
 ```
 {
-for (const srcPath of [ src, `${src}.js`, `${src}/index`, `${src}/index.js` ]) {}
+  for (
+    const srcPath of [src, `${src}.js`, `${src}/index`, `${src}/index.js`]
+  ) {}
 }
 {
-for (const srcPath of [ 123, 123123123, 1231231231, 1312331233143 ]) {}
+  for (const srcPath of [123, 123123123, 1231231231, 1312331233143]) {}
 }
 {
-for (const srcPath of [ 123, 123123123, 1231231231, 0xbef825eaaa8 ]) {}
+  for (const srcPath of [123, 123123123, 1231231231, 0xbef825eaaa8]) {}
 }
 {
-for (const srcPath of [ 123, 123123123, 1231231231, 0x775b17b2aa91 ]) {}
+  for (const srcPath of [123, 123123123, 1231231231, 0x775b17b2aa91]) {}
 }
 ```
 

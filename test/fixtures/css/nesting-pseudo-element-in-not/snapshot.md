@@ -33,9 +33,9 @@ Stylesheet[0,50]
 
 ```
 .parent,:not(::before) {
-.target {
-color: rgb(1,2,3);
-}
+  .target {
+    color: rgb(1,2,3);
+  }
 }
 ```
 

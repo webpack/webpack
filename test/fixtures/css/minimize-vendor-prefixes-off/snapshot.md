@@ -46,16 +46,16 @@ Stylesheet[138,471]
 
 ```
 /*! nothing is added for the old targets */.t01 {
-user-select: none;
+  user-select: none;
 }/*! and a prefix the targets no longer need is not dropped */.t02 {
--webkit-border-radius: 5px;
-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
 }/*! an at-rule keeps to itself */@keyframes spin {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }/*! and so does a pseudo-element */.t03::placeholder {
-color: #999;
+  color: #999;
 }
 ```
 

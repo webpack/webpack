@@ -29,11 +29,11 @@ Stylesheet[0,64]
 
 ```
 .a {
-align-items: start;
+  align-items: start;
 }.b {
-place-items: center;
+  place-items: center;
 }.c {
-align-items: start;
+  align-items: start;
 }
 ```
 

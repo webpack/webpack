@@ -32,9 +32,9 @@ Stylesheet[0,35]
 
 ```
 @supports (a:b) and ((c:d)) {
-a {
-x: 1;
-}
+  a {
+    x: 1;
+  }
 }
 ```
 

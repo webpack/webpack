@@ -52,12 +52,15 @@ Program[0,145] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function(globalThis) {
-globalThis.Math.abs = function() {
-return 99;
-};
-console.log(Math.abs(-1), globalThis.Math.abs(-1));
-})({Math: {}});
+(
+  function(globalThis) {
+    globalThis.Math.abs =
+      function() {
+        return 99;
+      };
+    console.log(Math.abs(-1), globalThis.Math.abs(-1));
+  }
+)({ Math: {} });
 ```
 
 ## prints {"mode":"minify"}: code

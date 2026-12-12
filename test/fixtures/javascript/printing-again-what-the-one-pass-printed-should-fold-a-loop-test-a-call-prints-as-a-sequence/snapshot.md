@@ -56,21 +56,21 @@ Program[0,159] sourceType="module"
 
 ```
 function m() {
-g();
-return 1;
+  g();
+  return 1;
 }
 function n() {
-h();
-return 0;
+  h();
+  return 0;
 }
 function o() {
-k();
-return 0;
+  k();
+  return 0;
 }
 while (m()) x();
-for (;n(); ) y();
+for (;n();) y();
 do {
-z();
+  z();
 } while (o());
 ```
 

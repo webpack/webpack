@@ -72,8 +72,13 @@ Document[0,782]
     </linearGradient>
     <path stroke="url(#gradient)" stroke-width="10" d="M 0 0 H 100 V 80 H 0 z"/>
     <path stroke="url(#gradient)" stroke-width="10" d="M 200 0 H 300 V 80 H 200 z"/>
-    <path style="stroke:url(#gradient)" stroke-width="10" d="M 0 100 h 100 v 80 H 0 z"/>
-    <path style="stroke:url(#gradient)" stroke-width="10" d="M 200 100 H 300 v 80 H 200 z"/>
+    <path
+  style="stroke:url(#gradient)" stroke-width="10" d="M 0 100 h 100 v 80 H 0 z"
+/>
+    <path
+  style="stroke:url(#gradient)" stroke-width="10"
+  d="M 200 100 H 300 v 80 H 200 z"
+/>
     <path class="lg" stroke-width="10" d="M 0 200 h 100 v 80 H 0 z"/>
     <path class="lg" stroke-width="10" d="M 200 200 H 300 v 80 H 200 z"/>
 </svg>
@@ -83,4 +88,24 @@ Document[0,782]
 
 ```
 <svg viewBox="-5 -5 300 300" xmlns="http://www.w3.org/2000/svg"><style>path.lg{stroke:url(#gradient)}</style><linearGradient id="gradient"><stop offset="0" stop-color="red"/><stop offset="1" stop-color="#00f"/></linearGradient><path d="M0 0h100v80H0z" stroke-width="10" stroke="url(#gradient)"/><path d="M200 0h100v80h-100z" stroke-width="10" stroke="url(#gradient)"/><path d="M0 100h100v80H0z" stroke-width="10" style="stroke:url(#gradient)"/><path d="M200 100h100v80h-100z" stroke-width="10" style="stroke:url(#gradient)"/><path d="M0 200h100v80H0z" stroke-width="10" class="lg"/><path d="M200 200h100v80h-100z" stroke-width="10" class="lg"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-5 -5 300 300">
+    <style>
+        path.lg{stroke:url(#gradient);}
+    </style>
+    <linearGradient id="gradient">
+        <stop offset="0" stop-color="#ff0000"/>
+        <stop offset="1" stop-color="#0000ff"/>
+    </linearGradient>
+    <path stroke="url(#gradient)" stroke-width="10" d="M 0 0 H 100 V 80 H 0 z"/>
+    <path stroke="url(#gradient)" stroke-width="10" d="M 200 0 H 300 V 80 H 200 z"/>
+    <path style="stroke:url(#gradient)" stroke-width="10" d="M 0 100 h 100 v 80 H 0 z"/>
+    <path style="stroke:url(#gradient)" stroke-width="10" d="M 200 100 H 300 v 80 H 200 z"/>
+    <path class="lg" stroke-width="10" d="M 0 200 h 100 v 80 H 0 z"/>
+    <path class="lg" stroke-width="10" d="M 200 200 H 300 v 80 H 200 z"/>
+</svg>
 ```

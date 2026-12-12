@@ -25,8 +25,8 @@ Program[0,31] sourceType="module"
 
 ```
 class C {
-#f=g;
-e=this.#f;
+  #f=g;
+  e=this.#f;
 }
 ```
 

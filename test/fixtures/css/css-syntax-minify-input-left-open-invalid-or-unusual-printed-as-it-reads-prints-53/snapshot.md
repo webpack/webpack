@@ -26,13 +26,13 @@ Stylesheet[0,22]
 
 ```
 a {
-b: c;
+  b: c;
 }a {
-mara {
-mara {
-b: c;
-}
-}
+  mara {
+    mara {
+      b: c;
+    }
+  }
 }
 ```
 

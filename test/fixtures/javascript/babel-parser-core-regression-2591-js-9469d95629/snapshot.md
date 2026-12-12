@@ -22,8 +22,8 @@ Program[0,34] sourceType="module"
 
 ```
 function x() {
-let x;
-/wow/;
+  let x;
+  /wow/;
 }
 ```
 

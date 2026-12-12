@@ -26,9 +26,9 @@ Stylesheet[0,30]
 
 ```
 .p {
-.a {
-width: calc(var(--w)*2);
-}
+  .a {
+    width: calc(var(--w)*2);
+  }
 }
 ```
 

@@ -28,9 +28,9 @@ Program[0,36] sourceType="module"
 
 ```
 {
-const a = g();
-using b = a;
-h(b);
+  const a = g();
+  using b = a;
+  h(b);
 }
 ```
 

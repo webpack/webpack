@@ -18,7 +18,7 @@ Stylesheet[0,33]
 
 ```
 a {
-outline-offset: -0.1052631579em;
+  outline-offset: -0.1052631579em;
 }
 ```
 

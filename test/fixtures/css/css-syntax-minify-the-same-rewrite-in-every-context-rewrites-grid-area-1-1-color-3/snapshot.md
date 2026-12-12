@@ -30,10 +30,10 @@ Stylesheet[0,50]
 
 ```
 @media (width>=600px) {
-.a {
-color: red;
-grid-area: 2/1;
-}
+  .a {
+    color: red;
+    grid-area: 2/1;
+  }
 }
 ```
 

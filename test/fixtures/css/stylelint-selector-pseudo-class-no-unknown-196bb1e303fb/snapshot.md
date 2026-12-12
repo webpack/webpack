@@ -32,8 +32,7 @@ Stylesheet[66,250]
 ## prints {"mode":"beautify"}: code
 
 ```
-@page :unknown, @page :unknown, @page :unknown {
-}
+@page :unknown, @page :unknown, @page :unknown {}
 ```
 
 ## prints {"mode":"minify"}: code

@@ -93,16 +93,29 @@ Program[0,272] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var zAlpha = 1, zBeta = {zAlpha: 2};
-function h({zAlpha = 3, zBeta: g}) {
-return zAlpha + g;
-}
-var o = {zAlpha: zAlpha, zBeta: zBeta, zSum() {
-return this.zAlpha;
-}};
-console.log(o.zAlpha, o.zBeta.zAlpha, o.zSum(), h({zAlpha: 4, zBeta: 5}), h({zBeta: 6}));
-})();
+(
+  function() {
+    var zAlpha = 1, zBeta = { zAlpha: 2 };
+    function h({ zAlpha = 3, zBeta: g }) {
+      return zAlpha + g;
+    }
+    var o =
+      {
+        zAlpha: zAlpha,
+        zBeta: zBeta,
+        zSum() {
+          return this.zAlpha;
+        }
+      };
+    console.log(
+      o.zAlpha,
+      o.zBeta.zAlpha,
+      o.zSum(),
+      h({ zAlpha: 4, zBeta: 5 }),
+      h({ zBeta: 6 })
+    );
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

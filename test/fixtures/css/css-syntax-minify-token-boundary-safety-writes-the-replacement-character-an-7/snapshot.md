@@ -24,7 +24,7 @@ error[13,14]:eof-in-escape error[14,14]:eof-in-url
 
 ```
 a {
---x: url(foo�);
+  --x: url(foo�);
 }
 ```
 

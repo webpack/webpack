@@ -20,7 +20,7 @@ Program[0,25] sourceType="module"
 
 ```
 class Foo {
-foo=3;
+  foo=3;
 }
 ```
 

@@ -34,9 +34,9 @@ Program[0,59] sourceType="module"
 
 ```
 function f(a, b) {
-if (a) return x.y;
-if (b) return x.y;
-return g();
+  if (a) return x.y;
+  if (b) return x.y;
+  return g();
 }
 ```
 

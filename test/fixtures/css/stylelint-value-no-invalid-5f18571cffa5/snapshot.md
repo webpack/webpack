@@ -30,7 +30,7 @@ Stylesheet[0,41]
 
 ```
 a {
-top: clamp(1rem, 1vw + 1rem, 3rem);
+  top: clamp(1rem, 1vw + 1rem, 3rem);
 }
 ```
 

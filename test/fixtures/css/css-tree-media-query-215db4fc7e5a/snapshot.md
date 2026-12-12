@@ -19,6 +19,5 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (foo 123) {
-}
+@media (foo 123) {}
 ```

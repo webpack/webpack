@@ -27,6 +27,5 @@ Stylesheet[59,232]
 ## prints {"mode":"beautify"}: code
 
 ```
-:-ms-fullscreen, :-ms-fullscreen, :-ms-fullscreen {
-}
+:-ms-fullscreen, :-ms-fullscreen, :-ms-fullscreen {}
 ```

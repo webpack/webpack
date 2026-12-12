@@ -21,7 +21,7 @@ Program[0,31] sourceType="module"
 
 ```
 function hello(a) {
-sayHi();
+  sayHi();
 }
 ```
 

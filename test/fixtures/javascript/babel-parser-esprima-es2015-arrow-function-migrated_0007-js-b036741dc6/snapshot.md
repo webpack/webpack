@@ -21,7 +21,7 @@ Program[0,18] sourceType="module"
 
 ```
 (a, b) => {
-42;
+  42;
 };
 ```
 

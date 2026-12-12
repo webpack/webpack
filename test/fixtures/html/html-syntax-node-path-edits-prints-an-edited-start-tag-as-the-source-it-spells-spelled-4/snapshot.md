@@ -26,11 +26,5 @@ warning[0,35]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<input type=text   disabled name=n>
-```
-
-## prints {"mode":"minify"}: code
-
-```
 <input type=text disabled name=n>
 ```

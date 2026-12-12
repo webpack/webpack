@@ -21,7 +21,7 @@ error[2,2]:eof-in-qualified-rule
 
 ```
  {
-a;
+  a;
 }
 ```
 

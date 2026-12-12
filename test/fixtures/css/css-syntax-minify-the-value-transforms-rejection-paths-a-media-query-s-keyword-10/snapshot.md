@@ -25,9 +25,9 @@ Stylesheet[0,42]
 
 ```
 @media screen and/**/(hover) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

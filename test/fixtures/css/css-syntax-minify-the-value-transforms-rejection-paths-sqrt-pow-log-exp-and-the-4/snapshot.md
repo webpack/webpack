@@ -21,7 +21,7 @@ Stylesheet[0,15]
 
 ```
 a {
-x: atan2(1,1);
+  x: atan2(1,1);
 }
 ```
 

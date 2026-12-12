@@ -21,9 +21,9 @@ Stylesheet[0,34]
 
 ```
 @media screen {
-a {
-user-select: none;
-}
+  a {
+    user-select: none;
+  }
 }
 ```
 

@@ -26,9 +26,9 @@ Stylesheet[0,38]
 
 ```
 @media (width>=600px) {
-.a {
-border: none;
-}
+  .a {
+    border: none;
+  }
 }
 ```
 

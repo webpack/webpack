@@ -25,9 +25,9 @@ Stylesheet[0,54]
 
 ```
 @supports (display:grid) {
-.a {
-border-inline-start: none;
-}
+  .a {
+    border-inline-start: none;
+  }
 }
 ```
 

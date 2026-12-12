@@ -27,9 +27,11 @@ Program[0,57] sourceType="module"
 
 ```
 export function g() {
-(function() {
-return c ? 1 : 2;
-})();
+  (
+    function() {
+      return c ? 1 : 2;
+    }
+  )();
 }
 ```
 

@@ -24,7 +24,7 @@ warning[9,10]:unexpected-character-in-url
 
 ```
 a {
-b: url(x"y);
+  b: url(x"y);
 }
 ```
 

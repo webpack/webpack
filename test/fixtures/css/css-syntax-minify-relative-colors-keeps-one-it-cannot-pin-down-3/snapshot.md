@@ -32,7 +32,7 @@ Stylesheet[0,46]
 
 ```
 a {
-color: lch(from slateblue calc(l * 1.1) c h);
+  color: lch(from slateblue calc(l * 1.1) c h);
 }
 ```
 

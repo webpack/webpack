@@ -29,7 +29,6 @@ Stylesheet[0,31]
 
 ```
 .foo {
-.bar:hover, &:focus {
-}
+  .bar:hover, &:focus {}
 }
 ```

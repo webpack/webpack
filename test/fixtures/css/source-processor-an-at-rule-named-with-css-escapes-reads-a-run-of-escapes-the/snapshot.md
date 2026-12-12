@@ -22,9 +22,9 @@ Stylesheet[0,80]
 
 ```
 @\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d\6d (x) {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

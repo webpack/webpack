@@ -29,9 +29,9 @@ Stylesheet[0,61]
 
 ```
 @container card (width>=400px) {
-.a {
-transform: translate(1rem);
-}
+  .a {
+    transform: translate(1rem);
+  }
 }
 ```
 

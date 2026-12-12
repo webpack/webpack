@@ -29,9 +29,9 @@ Stylesheet[0,66]
 
 ```
 a:fullscreen {
-color-scheme: light dark;
+  color-scheme: light dark;
 }b {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 

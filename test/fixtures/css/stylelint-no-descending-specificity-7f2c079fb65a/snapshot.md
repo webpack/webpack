@@ -41,11 +41,11 @@ Stylesheet[0,93]
 
 ```
 .tng-button {
-&:where(:not(.is-md, .is-lg)), .is-sm {
-.tng-icon {
-color: red;
-}
-}
+  &:where(:not(.is-md, .is-lg)), .is-sm {
+    .tng-icon {
+      color: red;
+    }
+  }
 }
 ```
 

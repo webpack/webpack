@@ -92,8 +92,32 @@ Program[0,189] sourceType="module"
 
 ```
 function f(o) {
-const a = 3, b = 2;
-return [ a << b, a >> b, a >>> b, a & b, a | b, a ^ b, a == b, a != b, a !== b, a < b, a > b, a <= b, a >= b, a in o, ~a, +a, typeof a, void a, a - b, a / b, a % b, a ** b, a * b ];
+  const a = 3, b = 2;
+  return [
+    a << b,
+    a >> b,
+    a >>> b,
+    a & b,
+    a | b,
+    a ^ b,
+    a == b,
+    a != b,
+    a !== b,
+    a < b,
+    a > b,
+    a <= b,
+    a >= b,
+    a in o,
+    ~a,
+    +a,
+    typeof a,
+    void a,
+    a - b,
+    a / b,
+    a % b,
+    a ** b,
+    a * b
+  ];
 }
 ```
 

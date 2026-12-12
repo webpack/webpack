@@ -32,15 +32,15 @@ Stylesheet[0,35]
 
 ```
 b {
-top: 0;
+  top: 0;
 }a {
-top: 0;
-.x {
-top: 0;
-}
-.y {
-top: 0;
-}
+  top: 0;
+  .x {
+    top: 0;
+  }
+  .y {
+    top: 0;
+  }
 }
 ```
 

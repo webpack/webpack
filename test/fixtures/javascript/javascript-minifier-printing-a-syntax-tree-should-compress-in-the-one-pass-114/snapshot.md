@@ -23,8 +23,8 @@ Program[0,37] sourceType="module"
 
 ```
 function f(a) {
-a;
-g();
+  a;
+  g();
 }
 ```
 

@@ -40,7 +40,9 @@ Document[0,436]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
     <g>
         <image xlink:href="data:image/jpg;base64,..." width="100" height="100"/>
         <image xlink:href="data:image/png;base64,..." width="100" height="100"/>
@@ -54,4 +56,17 @@ Document[0,436]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><image height="100" width="100" xlink:href="data:image/jpg;base64,..."/><image height="100" width="100" xlink:href="data:image/png;base64,..."/><image height="100" width="100" xlink:href="data:image/gif;base64,..."/><image height="100" width="100" xlink:href="data:image/svg+xml;base64,..."/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g>
+        <image xlink:href="data:image/jpg;base64,..." width="100" height="100"/>
+        <image xlink:href="data:image/png;base64,..." width="100" height="100"/>
+        <image xlink:href="data:image/gif;base64,..." width="100" height="100"/>
+        <image xlink:href="data:image/svg+xml;base64,..." width="100" height="100"/>
+    </g>
+</svg>
 ```

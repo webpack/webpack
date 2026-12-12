@@ -103,7 +103,7 @@ var c = 5;
 var d = 5;
 var x = 1;
 function g(v) {
-return v;
+  return v;
 }
 g(1) || (!(c = 0, 3) || 0);
 g(1) || x === (d = 0, 2) && 0;

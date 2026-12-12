@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 -Option/root {
-color: red;
+  color: red;
 }
 ```
 

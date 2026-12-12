@@ -30,13 +30,13 @@ Stylesheet[0,34]
 
 ```
 .a {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }.c {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }
 ```
 

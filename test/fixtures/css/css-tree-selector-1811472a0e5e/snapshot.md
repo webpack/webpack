@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 :Nth-last-Child(2n+1) {
-color: red;
+  color: red;
 }
 ```
 

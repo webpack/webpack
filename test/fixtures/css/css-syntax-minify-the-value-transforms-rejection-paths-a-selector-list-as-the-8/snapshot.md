@@ -26,7 +26,7 @@ Stylesheet[0,20]
 
 ```
 h6,.h6,h5,.h5 {
-top: 0;
+  top: 0;
 }
 ```
 

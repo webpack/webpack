@@ -30,9 +30,10 @@ Program[0,217] sourceType="module"
 
 ```
 foo = baz.bar;
-const BarImpl = function Bar() {
-throw new Error("Internal error: Illegal constructor");
-};
+const BarImpl =
+  function Bar() {
+    throw new Error("Internal error: Illegal constructor");
+  };
 ```
 
 ## prints {"mode":"minify"}: code

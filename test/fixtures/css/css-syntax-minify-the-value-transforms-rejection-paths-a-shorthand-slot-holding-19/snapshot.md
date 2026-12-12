@@ -22,7 +22,7 @@ Stylesheet[0,30]
 
 ```
 a {
-column-rule: medium none red;
+  column-rule: medium none red;
 }
 ```
 

@@ -28,10 +28,10 @@ Stylesheet[0,94]
 
 ```
 .a {
-background: url("data:image/svg+xml,<svg>\\</svg>");
-b: url("x.png");
+  background: url("data:image/svg+xml,<svg>\\</svg>");
+  b: url("x.png");
 }.b {
-background: url(x.png);
+  background: url(x.png);
 }
 ```
 

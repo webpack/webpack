@@ -22,7 +22,7 @@ Stylesheet[0,41]
 
 ```
 a {
-background: padding-box border-box none;
+  background: padding-box border-box none;
 }
 ```
 

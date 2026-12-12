@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 a {
-float: left;
+  float: left;
 }
 ```
 

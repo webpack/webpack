@@ -24,10 +24,10 @@ Stylesheet[0,71]
 
 ```
 a {
-outline-width: 3px;
-outline-x: 1;
-outline-style: dashed;
-outline-color: red;
+  outline-width: 3px;
+  outline-x: 1;
+  outline-style: dashed;
+  outline-color: red;
 }
 ```
 

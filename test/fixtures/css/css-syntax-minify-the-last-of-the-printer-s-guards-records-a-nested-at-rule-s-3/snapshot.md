@@ -30,13 +30,13 @@ Stylesheet[0,68]
 
 ```
 .p {
-@media print {
-user-select: none;
-}
+  @media print {
+    user-select: none;
+  }
 }.p {
-@media print {
-user-select: none;
-}
+  @media print {
+    user-select: none;
+  }
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 @layer {
-color: red;
+  color: red;
 }
 ```
 

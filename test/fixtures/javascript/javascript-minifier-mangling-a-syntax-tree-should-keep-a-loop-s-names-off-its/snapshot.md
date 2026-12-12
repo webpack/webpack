@@ -51,10 +51,10 @@ Program[0,109] sourceType="module"
 
 ```
 function f(a) {
-var s = 0;
-for (let a = 0; a < 3; a++) s += a;
-for (const k of [ 1, 2 ]) s += k;
-return s + a;
+  var s = 0;
+  for (let a = 0; a < 3; a++) s += a;
+  for (const k of [1, 2]) s += k;
+  return s + a;
 }
 ```
 

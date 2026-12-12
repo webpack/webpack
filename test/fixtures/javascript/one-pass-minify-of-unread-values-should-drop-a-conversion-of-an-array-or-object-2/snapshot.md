@@ -37,7 +37,7 @@ Program[0,44] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-+{...[]}, +{..."s"}, +{...`s${1}`}, +{...{a: 1}};
++{ ...[] }, +{ ..."s" }, +{ ...`s${1}` }, +{ ...{ a: 1 } };
 ```
 
 ## prints {"mode":"minify"}: code

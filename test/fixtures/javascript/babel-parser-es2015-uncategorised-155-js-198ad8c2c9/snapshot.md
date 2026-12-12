@@ -28,7 +28,7 @@ Program[0,33] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({f: function({x} = {x: 10}) {}});
+({ f: function({ x } = { x: 10 }) {} });
 ```
 
 ## prints {"mode":"minify"}: code

@@ -19,7 +19,7 @@ Stylesheet[0,20]
 
 ```
 .a {
-grid-area: \66oot;
+  grid-area: \66oot;
 }
 ```
 

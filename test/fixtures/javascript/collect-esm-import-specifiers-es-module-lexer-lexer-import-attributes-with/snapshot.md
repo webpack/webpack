@@ -55,12 +55,12 @@ Program[0,391] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import a from "a"with{"quoted-key": "value"};
-import b from "b"with{"single-quoted": "value"};
-import c from "c"with{'key-with-"quote"': 'value-with-"quote"'};
-import d from "d"with{"key\nwith\nnewlines": "value\twith\ttabs"};
-import e from "e"with{unicodeA: "testB"};
-import f from "f"with{type: "val\\backslash"};
+import a from "a"with{ "quoted-key": "value" };
+import b from "b"with{ "single-quoted": "value" };
+import c from "c"with{ 'key-with-"quote"': 'value-with-"quote"' };
+import d from "d"with{ "key\nwith\nnewlines": "value\twith\ttabs" };
+import e from "e"with{ unicodeA: "testB" };
+import f from "f"with{ type: "val\\backslash" };
 ```
 
 ## prints {"mode":"minify"}: code

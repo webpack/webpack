@@ -62,20 +62,20 @@ Program[0,545] sourceType="module"
 
 ```
 function a() {
-foo;
-foo;
-return foo;
-return foo;
-throw foo;
-throw foo;
-do {} while (0);
-do {} while (0);
+  foo;
+  foo;
+  return foo;
+  return foo;
+  throw foo;
+  throw foo;
+  do {} while (0);
+  do {} while (0);
 }
 function a11() {
-"use strict";
+  "use strict";
 }
 function a12() {
-"use strict";
+  "use strict";
 }
 import "foo";
 import "foo";

@@ -32,10 +32,10 @@ Stylesheet[0,58]
 
 ```
 @container card (width>=400px) {
-.a {
-gap: 1px;
-grid: auto/auto;
-}
+  .a {
+    gap: 1px;
+    grid: auto/auto;
+  }
 }
 ```
 

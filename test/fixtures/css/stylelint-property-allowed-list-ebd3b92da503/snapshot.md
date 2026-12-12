@@ -21,7 +21,7 @@ Stylesheet[0,35]
 
 ```
 a {
--webkit-text-stroke: 2px red;
+  -webkit-text-stroke: 2px red;
 }
 ```
 

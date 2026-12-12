@@ -20,8 +20,8 @@ Stylesheet[0,29]
 
 ```
 a {
-color: #fff;
-color: #33333380;
+  color: #fff;
+  color: #33333380;
 }
 ```
 

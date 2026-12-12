@@ -18,7 +18,7 @@ Stylesheet[0,13]
 
 ```
 h2 {
-color: red;
+  color: red;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 my-type {
---foo: 1px;
+  --foo: 1px;
 }
 ```
 

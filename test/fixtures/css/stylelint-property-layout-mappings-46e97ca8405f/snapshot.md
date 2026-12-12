@@ -23,7 +23,7 @@ Stylesheet[0,38]
 
 ```
 a {
-transition: padding-left 0 ease;
+  transition: padding-left 0 ease;
 }
 ```
 

@@ -26,8 +26,8 @@ Program[0,47] sourceType="module"
 
 ```
 function f() {
-var a = undefined;
-return 1;
+  var a = undefined;
+  return 1;
 }
 f();
 ```

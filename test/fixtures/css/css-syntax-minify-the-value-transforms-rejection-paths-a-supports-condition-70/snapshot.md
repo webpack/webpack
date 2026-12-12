@@ -24,9 +24,9 @@ Stylesheet[0,49]
 
 ```
 @supports font-tech( color-COLRv1 ) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

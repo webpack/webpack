@@ -50,13 +50,14 @@ Program[0,213] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const miniDynamics = () => {
-if (true) {
-let url = "api";
-url += "/";
-return new String(url).concat("https://example.com/".length);
-}
-};
+const miniDynamics =
+  () => {
+    if (true) {
+      let url = "api";
+      url += "/";
+      return new String(url).concat("https://example.com/".length);
+    }
+  };
 let url = miniDynamics();
 console.log(url);
 ```

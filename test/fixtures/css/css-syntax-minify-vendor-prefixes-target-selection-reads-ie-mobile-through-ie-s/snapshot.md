@@ -20,8 +20,8 @@ Stylesheet[0,40]
 
 ```
 a {
--ms-user-select: none;
-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,41]
 
 ```
 @-ms-viewport {
-orientation: landscape;
+  orientation: landscape;
 }
 ```
 

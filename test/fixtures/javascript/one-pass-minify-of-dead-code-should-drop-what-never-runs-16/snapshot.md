@@ -29,11 +29,11 @@ Program[0,61] sourceType="module"
 
 ```
 switch (a) {
-case 3:
-for (b of c) y();
-break;
-default:
-z();
+  case 3:
+  for (b of c) y();
+  break;
+  default:
+  z();
 }
 ```
 

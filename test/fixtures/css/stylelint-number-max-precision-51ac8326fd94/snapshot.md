@@ -32,7 +32,7 @@ Stylesheet[0,59]
 
 ```
 a {
-color: zero(0, one(1.1, two(2.22%, three(3.333px))));
+  color: zero(0, one(1.1, two(2.22%, three(3.333px))));
 }
 ```
 

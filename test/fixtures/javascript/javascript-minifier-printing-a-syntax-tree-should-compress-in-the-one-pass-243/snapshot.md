@@ -27,8 +27,8 @@ Program[0,41] sourceType="module"
 
 ```
 function f(n) {
-if (!n) return 2;
-return g(n);
+  if (!n) return 2;
+  return g(n);
 }
 ```
 

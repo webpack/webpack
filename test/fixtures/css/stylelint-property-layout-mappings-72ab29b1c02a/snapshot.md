@@ -27,7 +27,7 @@ Stylesheet[0,56]
 
 ```
 a {
-transition: var(--foo, margin-block-start) 0 ease;
+  transition: var(--foo, margin-block-start) 0 ease;
 }
 ```
 

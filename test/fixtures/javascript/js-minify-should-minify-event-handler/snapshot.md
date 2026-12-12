@@ -31,9 +31,9 @@ Program[0,70] sourceType="module"
 
 ```
 if (window.x) {
-console.log("clicked", event);
+  console.log("clicked", event);
 } else {
-alert("no");
+  alert("no");
 }
 ```
 

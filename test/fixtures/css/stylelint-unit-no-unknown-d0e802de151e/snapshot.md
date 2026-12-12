@@ -19,7 +19,7 @@ Stylesheet[0,23]
 
 ```
 a {
-margin: 10pixels;
+  margin: 10pixels;
 }
 ```
 

@@ -30,7 +30,7 @@ Stylesheet[0,115]
 
 ```
 .foo {
-padding :   1px 2px calc(5px + 6px);
+  padding :   1px 2px calc(5px + 6px);
 }
 ```
 

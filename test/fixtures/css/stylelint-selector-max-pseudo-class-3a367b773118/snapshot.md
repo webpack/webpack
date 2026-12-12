@@ -22,7 +22,6 @@ Stylesheet[0,15]
 
 ```
 a {
-&:hover {
-}
+  &:hover {}
 }
 ```

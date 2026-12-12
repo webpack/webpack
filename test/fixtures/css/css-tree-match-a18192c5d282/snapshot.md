@@ -19,7 +19,7 @@ Stylesheet[0,15]
 
 ```
 a {
-p: cos(45deg);
+  p: cos(45deg);
 }
 ```
 

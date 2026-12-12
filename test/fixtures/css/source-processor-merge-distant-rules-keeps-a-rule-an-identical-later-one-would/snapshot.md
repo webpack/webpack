@@ -39,15 +39,15 @@ Stylesheet[0,107]
 
 ```
 .selector-long-enough-to-decline {
-a: b;
+  a: b;
 }.q {
-margin: 0;
+  margin: 0;
 }.c {
-a: b;
+  a: b;
 }.z {
-margin: 1px;
+  margin: 1px;
 }.selector-long-enough-to-decline {
-a: b;
+  a: b;
 }
 ```
 

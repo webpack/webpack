@@ -40,8 +40,14 @@ Document[0,400]
         .ColorScheme-Highlight{color:#3daee9}
     </style>
     <g>
-        <path transform="matrix(-1 0 0 1 72 51)" class="ColorScheme-Highlight" fill="currentColor" d="M5-28h26v2H5z"/>
-        <path transform="matrix(-1 0 0 1 72 51)" class="ColorScheme-Highlight" fill="currentColor" d="M5-29h26v1H5z"/>
+        <path
+  transform="matrix(-1 0 0 1 72 51)" class="ColorScheme-Highlight"
+  fill="currentColor" d="M5-28h26v2H5z"
+/>
+        <path
+  transform="matrix(-1 0 0 1 72 51)" class="ColorScheme-Highlight"
+  fill="currentColor" d="M5-29h26v1H5z"
+/>
     </g>
 </svg>
 ```
@@ -50,4 +56,18 @@ Document[0,400]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><style id="current-color-scheme">.ColorScheme-Highlight{color:#3daee9}</style><g><path class="ColorScheme-Highlight" d="M5-28h26v2H5z" fill="currentColor" transform="matrix(-1 0 0 1 72 51)"/><path class="ColorScheme-Highlight" d="M5-29h26v1H5z" fill="currentColor" transform="matrix(-1 0 0 1 72 51)"/></g></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+    <style id="current-color-scheme">
+        .ColorScheme-Highlight{color:#3daee9}
+    </style>
+    <g>
+        <path transform="matrix(-1 0 0 1 72 51)" class="ColorScheme-Highlight" fill="currentColor" d="M5-28h26v2H5z"/>
+        <path transform="matrix(-1 0 0 1 72 51)" class="ColorScheme-Highlight" fill="currentColor" d="M5-29h26v1H5z"/>
+    </g>
+</svg>
 ```

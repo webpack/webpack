@@ -21,7 +21,7 @@ Stylesheet[0,23]
 
 ```
 a {
-font: 1em "ruby";
+  font: 1em "ruby";
 }
 ```
 

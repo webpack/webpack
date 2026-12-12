@@ -19,6 +19,5 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-:horizontal:decrement {
-}
+:horizontal:decrement {}
 ```

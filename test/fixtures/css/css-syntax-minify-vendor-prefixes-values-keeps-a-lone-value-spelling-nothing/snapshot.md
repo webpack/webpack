@@ -18,7 +18,7 @@ Stylesheet[0,22]
 
 ```
 a {
-display: -ms-flexbox;
+  display: -ms-flexbox;
 }
 ```
 

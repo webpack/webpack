@@ -25,10 +25,12 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-class A {}
-g(A, A);
-})();
+(
+  () => {
+    class A {}
+    g(A, A);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

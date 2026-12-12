@@ -32,12 +32,12 @@ Stylesheet[0,62]
 
 ```
 @media print {
-a {
-margin: var(--g)var(--g);
-}
-a {
-margin: var(--g)var(-});
-}
+  a {
+    margin: var(--g)var(--g);
+  }
+  a {
+    margin: var(--g)var(-});
+  }
 }
 ```
 

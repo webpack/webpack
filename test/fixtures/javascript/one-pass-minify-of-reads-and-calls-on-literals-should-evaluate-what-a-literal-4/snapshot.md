@@ -47,9 +47,10 @@ Program[0,107] sourceType="module"
 
 ```
 function f() {
-return {};
+  return {};
 }
-console.log([ "a" ], [ "b" ]), console.log(Object.keys({__proto__: f(), c: 3}), [ "__proto__" ]);
+console.log(["a"], ["b"]),
+console.log(Object.keys({ __proto__: f(), c: 3 }), ["__proto__"]);
 ```
 
 ## prints {"mode":"minify"}: code

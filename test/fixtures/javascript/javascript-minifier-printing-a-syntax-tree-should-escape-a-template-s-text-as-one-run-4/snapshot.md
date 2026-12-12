@@ -42,5 +42,13 @@ Program[0,102] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
+console.log(
+  `${globalThis.name} a${`b${globalThis.name}$`}${"{z}"} c${`d${globalThis.name}`}${"e"}`
+);
+```
+
+## prints {"mode":"minify"}: code
+
+```
 console.log(`${globalThis.name} a${`b${globalThis.name}$`}${"{z}"} c${`d${globalThis.name}`}${"e"}`);
 ```

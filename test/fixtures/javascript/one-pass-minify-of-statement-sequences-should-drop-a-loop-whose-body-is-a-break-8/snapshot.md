@@ -22,8 +22,8 @@ Program[0,30] sourceType="module"
 
 ```
 function f() {
-for (;;) break;
-h();
+  for (;;) break;
+  h();
 }
 ```
 

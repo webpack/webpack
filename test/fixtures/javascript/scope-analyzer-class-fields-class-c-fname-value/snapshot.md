@@ -20,7 +20,7 @@ Program[0,27] sourceType="module"
 
 ```
 class C {
-[fname]=value;
+  [fname]=value;
 }
 ```
 

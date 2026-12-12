@@ -19,9 +19,7 @@ Stylesheet[0,36]
 
 ```
 @supports {
-@media {
-}
-@media {
-}
+  @media {}
+  @media {}
 }
 ```

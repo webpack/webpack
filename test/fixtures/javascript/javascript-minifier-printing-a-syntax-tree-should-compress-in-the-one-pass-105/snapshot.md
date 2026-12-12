@@ -41,12 +41,12 @@ Program[0,116] sourceType="module"
 
 ```
 function f(a) {
-if (a) x(); else y();
-if (a) {
-x();
-} else y();
-if (a) return 1;
-return 2;
+  if (a) x(); else y();
+  if (a) {
+    x();
+  } else y();
+  if (a) return 1;
+  return 2;
 }
 ```
 

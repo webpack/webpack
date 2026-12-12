@@ -26,11 +26,11 @@ Stylesheet[0,38]
 
 ```
 h1 {
-all: unset;
+  all: unset;
 }p {
-color: red;
+  color: red;
 }h2 {
-all: unset;
+  all: unset;
 }
 ```
 

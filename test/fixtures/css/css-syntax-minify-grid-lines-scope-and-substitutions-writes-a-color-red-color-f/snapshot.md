@@ -21,8 +21,8 @@ Stylesheet[0,25]
 
 ```
 .a {
-color: red;
-color: --f();
+  color: red;
+  color: --f();
 }
 ```
 

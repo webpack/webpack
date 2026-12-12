@@ -32,11 +32,11 @@ Stylesheet[0,80]
 
 ```
 .a {
-z-index: 10;
-transition: 1s;
+  z-index: 10;
+  transition: 1s;
 }.b {
-z-index: 2000;
-transition: opacity 1s;
+  z-index: 2000;
+  transition: opacity 1s;
 }
 ```
 

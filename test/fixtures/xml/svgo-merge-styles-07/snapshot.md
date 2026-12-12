@@ -33,7 +33,10 @@ Document[0,260]
 	<style></style>
     <style>
     </style>
-    <rect width="100" height="100" class="st0" style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"/>
+    <rect
+  width="100" height="100" class="st0"
+  style="stroke-width:3;margin-top:1em;margin-right:1em;margin-bottom:1em;margin-left:1em"
+/>
 </svg>
 ```
 

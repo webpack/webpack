@@ -22,7 +22,7 @@ Stylesheet[0,22]
 
 ```
 a {
-p: max(1grad, 2turn);
+  p: max(1grad, 2turn);
 }
 ```
 

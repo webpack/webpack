@@ -20,8 +20,8 @@ Stylesheet[0,25]
 
 ```
 a {
-flex: 1;
-flex-basis: auto;
+  flex: 1;
+  flex-basis: auto;
 }
 ```
 

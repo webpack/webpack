@@ -29,12 +29,12 @@ Program[0,58] sourceType="module"
 
 ```
 function f(e) {
-try {
-if (e) throw 1;
-} finally {
-return 2;
-}
-return 2;
+  try {
+    if (e) throw 1;
+  } finally {
+    return 2;
+  }
+  return 2;
 }
 ```
 

@@ -25,7 +25,7 @@ Stylesheet[0,38]
 
 ```
 a::-moz-placeholder, b {
-color: red;
+  color: red;
 }
 ```
 

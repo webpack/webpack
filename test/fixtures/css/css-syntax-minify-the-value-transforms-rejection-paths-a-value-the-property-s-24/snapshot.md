@@ -18,7 +18,7 @@ Stylesheet[0,24]
 
 ```
 a {
-flood-opacity: initial;
+  flood-opacity: initial;
 }
 ```
 

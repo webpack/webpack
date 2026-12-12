@@ -20,8 +20,8 @@ Stylesheet[0,38]
 
 ```
 @page {
-padding: 0.5cm;
-margin: 1cm;
+  padding: 0.5cm;
+  margin: 1cm;
 }
 ```
 

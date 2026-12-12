@@ -39,15 +39,15 @@ Stylesheet[0,64]
 
 ```
 .z {
-color: red;
+  color: red;
 }.m {
-margin: 0;
+  margin: 0;
 }.a {
-color: red;
+  color: red;
 }.n {
-padding: 0;
+  padding: 0;
 }.b {
-color: red;
+  color: red;
 }
 ```
 

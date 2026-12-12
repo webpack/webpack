@@ -29,11 +29,13 @@ Program[0,130] sourceType="module"
 
 ```
 class C {
-async* f(a) {}
+  async* f(a) {}
 }
-(class {
-async* f() {}
-});
+(
+  class {
+    async* f() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,7 +24,7 @@ error[7,7]:eof-in-string
 
 ```
 a {
-b: 'xy';
+  b: 'xy';
 }
 ```
 

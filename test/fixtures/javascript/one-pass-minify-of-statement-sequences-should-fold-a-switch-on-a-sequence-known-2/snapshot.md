@@ -37,13 +37,13 @@ Program[0,70] sourceType="module"
 
 ```
 function s(w, x, y) {
-switch (w(), x(), 42) {
-case 42:
-y();
-break;
-default:
-x();
-}
+  switch (w(), x(), 42) {
+    case 42:
+    y();
+    break;
+    default:
+    x();
+  }
 }
 ```
 

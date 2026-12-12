@@ -18,7 +18,7 @@ Stylesheet[0,10]
 
 ```
 a {
-scale: 2;
+  scale: 2;
 }
 ```
 

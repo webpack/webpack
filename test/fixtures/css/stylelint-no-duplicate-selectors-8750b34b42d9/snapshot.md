@@ -26,6 +26,5 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-[disabled].foo, [disabled] .foo {
-}
+[disabled].foo, [disabled] .foo {}
 ```

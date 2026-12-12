@@ -19,7 +19,10 @@ Program[0,88] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-veryLongCall(VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_LONG_CONSTANT, () => {});
+veryLongCall(
+  VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_VERY_LONG_CONSTANT,
+  () => {}
+);
 ```
 
 ## prints {"mode":"minify"}: code

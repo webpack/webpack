@@ -24,9 +24,9 @@ Stylesheet[0,33]
 
 ```
 @scope (.card) {
-.a {
-color: var(--c);
-}
+  .a {
+    color: var(--c);
+  }
 }
 ```
 

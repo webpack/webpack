@@ -21,7 +21,7 @@ Program[0,137] sourceType="module"
 
 ```
 class x {
-static get defaultSettings() {}
+  static get defaultSettings() {}
 }
 ```
 

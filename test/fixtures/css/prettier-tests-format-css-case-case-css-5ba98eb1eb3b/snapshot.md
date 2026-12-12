@@ -156,42 +156,41 @@ Stylesheet[0,1023]
 
 ```
 @custom-media --KeepName (MIN-WIDTH: 500PX);.foo {
-color: hsl(0.75TURN, 60%, 70%);
+  color: hsl(0.75TURN, 60%, 70%);
 }p:FIRST-CHILD {
-color: lime;
-background-color: black;
-padding: 5px;
+  color: lime;
+  background-color: black;
+  padding: 5px;
 }a::AFTER {
-content: "→";
+  content: "→";
 }a:AFTER {
-content: "→";
+  content: "→";
 }::-WEBKIT-PROGRESS-BAR {
-background-color: orange;
-}TABLE {
-}:unresolved {
-border: 1px dashed red;
-display: inline-block;
+  background-color: orange;
+}TABLE {}:unresolved {
+  border: 1px dashed red;
+  display: inline-block;
 }x-panel:unresolved {
-color: red;
+  color: red;
 }x-panel {
-color: green;
-display: block;
-padding: 5px;
-display: block;
+  color: green;
+  display: block;
+  padding: 5px;
+  display: block;
 }:host {
-all: initial;
-display: block;
-contain: content;
-text-align: center;
-background: linear-gradient(to left, hotpink, transparent);
-max-width: 500px;
-margin: 0 auto;
-border-radius: 8px;
-transition: transform .2s ease-out;
+  all: initial;
+  display: block;
+  contain: content;
+  text-align: center;
+  background: linear-gradient(to left, hotpink, transparent);
+  max-width: 500px;
+  margin: 0 auto;
+  border-radius: 8px;
+  transition: transform .2s ease-out;
 }:host([hidden]) {
-display: none;
+  display: none;
 }:host(:hover) {
-transform: scale(1.1);
+  transform: scale(1.1);
 }
 ```
 

@@ -24,5 +24,13 @@ warning[0,203]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
+<img
+  src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><g><path id="p" d="M0 0L10 20L20 10z" fill="black" stroke="none"/><path d="M0 0L10 20L20 10z" fill="black" stroke="none"/></g></svg>'
+>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <img src='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg"><g><path id="p" d="M0 0L10 20L20 10z" fill="black" stroke="none"/><path d="M0 0L10 20L20 10z" fill="black" stroke="none"/></g></svg>'>
 ```

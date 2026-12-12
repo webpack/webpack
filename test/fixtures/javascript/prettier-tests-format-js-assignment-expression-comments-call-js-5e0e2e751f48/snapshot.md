@@ -32,7 +32,8 @@ Program[0,177] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-if (true) if (true) if (true) if (true) if (true) longVariableName1 = (variable01 + veryLongVariableNameNumber2).method();
+if (true) if (true) if (true) if (true) if (true) longVariableName1 =
+  (variable01 + veryLongVariableNameNumber2).method();
 ```
 
 ## prints {"mode":"minify"}: code

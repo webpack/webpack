@@ -28,8 +28,8 @@ Stylesheet[0,47]
 
 ```
 a {
-transition: a 1s,b 2s;
-transition-delay: .5s,1s;
+  transition: a 1s,b 2s;
+  transition-delay: .5s,1s;
 }
 ```
 

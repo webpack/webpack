@@ -20,7 +20,7 @@ Stylesheet[0,31]
 
 ```
 .foo {
-display: -WEBKIT-FLEX;
+  display: -WEBKIT-FLEX;
 }
 ```
 

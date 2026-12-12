@@ -33,10 +33,12 @@ Program[0,83] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var obj;
-[obj.a, obj.b, obj.c] = array;
-})();
+(
+  function() {
+    var obj;
+    [obj.a, obj.b, obj.c] = array;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

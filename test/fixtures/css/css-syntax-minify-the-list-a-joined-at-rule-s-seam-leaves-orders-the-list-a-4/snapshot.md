@@ -41,17 +41,17 @@ Stylesheet[0,78]
 
 ```
 @layer a {
-.b {
-color: red;
-}
+  .b {
+    color: red;
+  }
 }@supports (color:red) {
-.q {
-top: 0;
-}
+  .q {
+    top: 0;
+  }
 }@layer a {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }
 ```
 

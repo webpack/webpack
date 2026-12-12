@@ -26,10 +26,10 @@ Stylesheet[0,37]
 
 ```
 .a {
-grid-area: a\;b;
-color: red;
+  grid-area: a\;b;
+  color: red;
 }.a {
-top: 0;
+  top: 0;
 }
 ```
 

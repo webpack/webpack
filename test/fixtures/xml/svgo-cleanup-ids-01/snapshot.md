@@ -89,6 +89,49 @@ Document[0,935]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
+    <defs>
+        <linearGradient id="gradient001">
+            <stop offset="5%" stop-color="#F60"/>
+            <stop offset="95%" stop-color="#FF6"/>
+        </linearGradient>
+        <text id="referencedText">
+            referenced text
+        </text>
+        <path id="crochet" d="..."/>
+        <path id="block" d="..."/>
+        <path id="two" d="..."/>
+        <path id="two" d="..."/>
+    </defs>
+    <g id="g001">
+        <circle id="circle001" fill="url(#gradient001)" cx="60" cy="60" r="50"/>
+        <rect fill="url('#gradient001')" x="0" y="0" width="500" height="100"/>
+        <tref xlink:href="#referencedText"/>
+    </g>
+    <g>
+        <tref xlink:href="#referencedText"/>
+    </g>
+    <animateMotion
+  xlink:href="#crochet" dur="0.5s" begin="block.mouseover" fill="freeze"
+  path="m 0,0 0,-21"
+/>
+    <use xlink:href="#two"/>
+</svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><linearGradient id="gradient001"><stop offset="5%" stop-color="#f60"/><stop offset="95%" stop-color="#ff6"/></linearGradient><text id="referencedText">
+            referenced text
+        </text><path id="crochet" d="..."/><path id="block" d="..."/><path id="two" d="..."/><path id="two" d="..."/></defs><g id="g001"><circle id="circle001" fill="url(#gradient001)" cx="60" cy="60" r="50"/><rect fill="url('#gradient001')" height="100" width="500" x="0" y="0"/><tref xlink:href="#referencedText"/></g><g><tref xlink:href="#referencedText"/></g><animateMotion xlink:href="#crochet" fill="freeze" begin="block.mouseover" dur="0.5s" path="m 0,0 0,-21"/><use xlink:href="#two"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
     <defs>
         <linearGradient id="gradient001">
@@ -114,12 +157,4 @@ Document[0,935]
     <animateMotion xlink:href="#crochet" dur="0.5s" begin="block.mouseover" fill="freeze" path="m 0,0 0,-21"/>
     <use xlink:href="#two"/>
 </svg>
-```
-
-## prints {"mode":"minify","collapseWhitespace":true,"shortenSvgColors":true,"sortAttributes":true,"renderEmbeddedSource":"builtin"}: code
-
-```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><defs><linearGradient id="gradient001"><stop offset="5%" stop-color="#f60"/><stop offset="95%" stop-color="#ff6"/></linearGradient><text id="referencedText">
-            referenced text
-        </text><path id="crochet" d="..."/><path id="block" d="..."/><path id="two" d="..."/><path id="two" d="..."/></defs><g id="g001"><circle id="circle001" fill="url(#gradient001)" cx="60" cy="60" r="50"/><rect fill="url('#gradient001')" height="100" width="500" x="0" y="0"/><tref xlink:href="#referencedText"/></g><g><tref xlink:href="#referencedText"/></g><animateMotion xlink:href="#crochet" fill="freeze" begin="block.mouseover" dur="0.5s" path="m 0,0 0,-21"/><use xlink:href="#two"/></svg>
 ```

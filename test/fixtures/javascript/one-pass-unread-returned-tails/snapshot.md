@@ -379,40 +379,54 @@ Program[0,1813] sourceType="module"
 
 ```
 var seen = [];
-var log = function(value) {
-seen.push(value);
-};
-(function(value) {
-return log(value), 5;
-})(1);
+var log =
+  function(value) {
+    seen.push(value);
+  };
+(
+  function(value) {
+    return log(value), 5;
+  }
+)(1);
 (value => (log(value), "done"))(2);
 (value => ({}.constructor, log(value), 1))(3);
 (value => (log(value), {}.constructor, 1))(4);
 (value => (log(value), log(value + 1), 1))(5);
-(value => (log(value.a + value.a), 9))({a: 8});
-(value => ({}.constructor.call(log, value.a, value.a), 9))({a: 8});
-(value => (log(value.a), log(value.a), 9))({a: 8});
-(value => (log(value.a), log(value.a), 9))({a: 8});
-(value => (log(value.a), log(value.a)))({a: 8});
-(value => (String(log(value.a), log(value.a + 1)), 0))({a: 10});
+(value => (log(value.a + value.a), 9))({ a: 8 });
+(value => ({}.constructor.call(log, value.a, value.a), 9))({ a: 8 });
+(value => (log(value.a), log(value.a), 9))({ a: 8 });
+(value => (log(value.a), log(value.a), 9))({ a: 8 });
+(value => (log(value.a), log(value.a)))({ a: 8 });
+(value => (String(log(value.a), log(value.a + 1)), 0))({ a: 10 });
 ((first = log(11)) => (log(12) === log(13), 0))();
 ((first = log(14)) => (!(log(15), log(16)), 0))();
-((first = log(20)) => ((() => {
-log(21);
-log(22);
-})(), 0))();
+(
+  (first = log(20)) => (
+    (
+      () => {
+        log(21);
+        log(22);
+      }
+    )(),
+    0
+  )
+)();
 var count = 0;
-var Counter = function(value) {
-count += value;
-};
+var Counter =
+  function(value) {
+    count += value;
+  };
 ((first = log(17)) => (new Counter(1), 0))();
 ((first = log(18)) => (count = count + 1, 0))();
 ((first = log(19)) => (count++, 0))();
 log((value => (log(value), 6))(7));
-var object = {toString: function() {
-log("toString");
-return "o";
-}};
+var object =
+  {
+    toString: function() {
+      log("toString");
+      return "o";
+    }
+  };
 (value => (log(value), `${value}`))(object);
 console.log(seen.join(), count);
 ```

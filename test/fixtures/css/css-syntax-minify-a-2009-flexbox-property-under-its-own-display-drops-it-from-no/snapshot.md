@@ -21,8 +21,8 @@ Stylesheet[0,50]
 
 ```
 .a {
--webkit-box-pack: center;
-justify-content: center;
+  -webkit-box-pack: center;
+  justify-content: center;
 }
 ```
 

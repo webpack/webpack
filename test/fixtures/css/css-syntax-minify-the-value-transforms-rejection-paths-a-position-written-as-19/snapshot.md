@@ -20,7 +20,7 @@ Stylesheet[0,33]
 
 ```
 a {
-transform-origin: center bottom;
+  transform-origin: center bottom;
 }
 ```
 

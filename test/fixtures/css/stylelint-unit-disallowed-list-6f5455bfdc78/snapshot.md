@@ -30,11 +30,11 @@ Stylesheet[0,60]
 
 ```
 a {
-@media (min-width: 960px) {
-body {
-font-size: 13em;
-}
-}
+  @media (min-width: 960px) {
+    body {
+      font-size: 13em;
+    }
+  }
 }
 ```
 

@@ -61,18 +61,18 @@ Program[0,106] sourceType="module"
 
 ```
 function f() {
-g();
-return 1;
+  g();
+  return 1;
 }
 x = f();
 function k() {
-h();
-return {a: 1};
+  h();
+  return { a: 1 };
 }
 y = k().a;
 function m() {
-q();
-return 2;
+  q();
+  return 2;
 }
 a(), m(), b();
 ```

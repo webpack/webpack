@@ -32,6 +32,5 @@ Stylesheet[0,89]
 ## prints {"mode":"beautify"}: code
 
 ```
----mycustomparser title: Title description: Description --- .something {
-}
+---mycustomparser title: Title description: Description --- .something {}
 ```

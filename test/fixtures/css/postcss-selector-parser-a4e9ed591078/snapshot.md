@@ -22,7 +22,7 @@ Stylesheet[0,20]
 
 ```
 .bar .baz {
-color: red;
+  color: red;
 }
 ```
 

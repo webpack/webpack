@@ -20,7 +20,7 @@ Stylesheet[0,48]
 
 ```
 .foo {
-list-style-type: -moz-hangul-consonant;
+  list-style-type: -moz-hangul-consonant;
 }
 ```
 

@@ -33,18 +33,18 @@ Stylesheet[0,53]
 
 ```
 @layer x {
-a {
-margin: auto;
-}
-a {
-b: c;
-}
-a {
-content: "it's";
-}
-a {
-b: c;
-}
+  a {
+    margin: auto;
+  }
+  a {
+    b: c;
+  }
+  a {
+    content: "it's";
+  }
+  a {
+    b: c;
+  }
 }
 ```
 

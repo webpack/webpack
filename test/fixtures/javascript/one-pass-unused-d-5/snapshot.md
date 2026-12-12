@@ -45,13 +45,17 @@ Program[0,141] sourceType="module"
 ```
 (() => x)(y, z);
 a();
-(function() {
-return x;
-})(y(), z);
+(
+  function() {
+    return x;
+  }
+)(y(), z);
 g()(y);
-(function() {
-g();
-})();
+(
+  function() {
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

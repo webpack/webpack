@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-background-image: none;
+  background-image: none;
 }
 ```
 

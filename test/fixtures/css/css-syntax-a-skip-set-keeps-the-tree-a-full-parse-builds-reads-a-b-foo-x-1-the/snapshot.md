@@ -24,9 +24,9 @@ Stylesheet[0,15]
 
 ```
 a {
-b: foo {
-x: 1;
-}
+  b: foo {
+    x: 1;
+  }
 }
 ```
 

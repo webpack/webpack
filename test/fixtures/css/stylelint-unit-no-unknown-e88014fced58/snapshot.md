@@ -19,7 +19,7 @@ Stylesheet[0,27]
 
 ```
 a {
-image-resolution: 1x;
+  image-resolution: 1x;
 }
 ```
 

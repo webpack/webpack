@@ -28,7 +28,7 @@ Stylesheet[0,38]
 
 ```
 :-webkit-any(.a , .b) {
-color: red;
+  color: red;
 }
 ```
 

@@ -36,7 +36,7 @@ Program[0,50] sourceType="module"
 !(a == b);
 var v = !(a == b);
 function g() {
-return !(a === b);
+  return !(a === b);
 }
 ```
 

@@ -26,11 +26,11 @@ Stylesheet[0,34]
 
 ```
 @media screen {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }b {
-y: 2;
+  y: 2;
 }
 ```
 

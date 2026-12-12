@@ -22,7 +22,7 @@ Program[0,40] sourceType="module"
 
 ```
 async function fn() {
-x = await 2;
+  x = await 2;
 }
 ```
 

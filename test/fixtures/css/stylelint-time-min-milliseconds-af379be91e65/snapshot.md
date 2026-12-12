@@ -26,7 +26,7 @@ Stylesheet[0,37]
 
 ```
 a {
-transition: foo 0.8s, bar 0.8s;
+  transition: foo 0.8s, bar 0.8s;
 }
 ```
 

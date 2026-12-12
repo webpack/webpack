@@ -25,46 +25,31 @@ Stylesheet[0,245]
 ## prints {"mode":"beautify"}: code
 
 ```
+length 1107, sha256 b17c5e6a0df42f6a
 a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-a:autofill {
-top: 0;
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
-}
+  a:autofill {
+    a:autofill {
+      a:autofill {
+        a:autofill {
+          a:autofill {
+            a:autofill {
+              a:autofill {
+                a:autofill {
+           
+…
+                 }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 }
 ```
 

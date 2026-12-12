@@ -31,13 +31,14 @@ Program[0,113] sourceType="module"
 
 ```
 {
-{
-{
-{
-const [lastCommittedX, lastCommittedY] = multiElement?.lastCommittedPoint ?? [ 0, 0 ];
-}
-}
-}
+  {
+    {
+      {
+        const [lastCommittedX, lastCommittedY] =
+          multiElement?.lastCommittedPoint ?? [0, 0];
+      }
+    }
+  }
 }
 ```
 

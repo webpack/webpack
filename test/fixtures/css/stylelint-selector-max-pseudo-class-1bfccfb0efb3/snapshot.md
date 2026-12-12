@@ -24,6 +24,5 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-input[type=file]:first-of-type:focus {
-}
+input[type=file]:first-of-type:focus {}
 ```

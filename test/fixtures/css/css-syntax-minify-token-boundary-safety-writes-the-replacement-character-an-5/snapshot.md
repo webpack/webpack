@@ -24,7 +24,7 @@ error[11,11]:eof-in-string
 
 ```
 a {
---x: "foo";
+  --x: "foo";
 }
 ```
 

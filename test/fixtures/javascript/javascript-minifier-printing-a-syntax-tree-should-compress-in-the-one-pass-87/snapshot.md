@@ -38,12 +38,12 @@ Program[0,81] sourceType="module"
 
 ```
 function f() {
-var g = () => a;
-h(g);
+  var g = () => a;
+  h(g);
 }
 function i() {
-var k = async () => 1;
-h(k);
+  var k = async () => 1;
+  h(k);
 }
 ```
 

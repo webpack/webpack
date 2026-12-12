@@ -63,11 +63,12 @@ Program[0,294] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Array.prototype.join = function() {
-return "7";
-};
+Array.prototype.join =
+  function() {
+    return "7";
+  };
 function convert(flag) {
-return [ +[ flag === 1, null ], -[ flag === 1, null ], +[ 0, ...[ flag === 1 ], 1 ] ];
+  return [+[flag === 1, null], -[flag === 1, null], +[0, ...[flag === 1], 1]];
 }
 console.log(JSON.stringify(convert(1)));
 ```

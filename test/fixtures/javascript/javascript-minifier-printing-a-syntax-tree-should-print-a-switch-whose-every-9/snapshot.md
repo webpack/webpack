@@ -26,9 +26,9 @@ Program[0,33] sourceType="module"
 
 ```
 switch (x()) {
-default:
-var v = 1;
-g(v);
+  default:
+  var v = 1;
+  g(v);
 }
 ```
 

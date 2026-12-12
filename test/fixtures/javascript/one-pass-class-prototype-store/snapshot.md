@@ -136,29 +136,45 @@ Program[0,649] sourceType="module"
 
 ```
 (class {}).prototype.destroy = console.log("value");
-(class {
-destroy() {}
-}).prototype.destroy = 1;
+(
+  class {
+    destroy() {}
+  }
+).prototype
+  .destroy =
+  1;
 console.log("read", class {}.prototype.other = 2);
-(class {
-set destroy(value) {
-console.log("set", value);
-}
-}).prototype.destroy = 3;
+(
+  class {
+    set destroy(value) {
+      console.log("set", value);
+    }
+  }
+).prototype
+  .destroy =
+  3;
 class Base {
-set destroy(value) {
-console.log("base", value);
-}
+  set destroy(value) {
+    console.log("base", value);
+  }
 }
 (class extends Base {}).prototype.destroy = 4;
-(class {
-["destroy"]() {}
-}).prototype.destroy = 5;
-(class {
-destroy() {
-console.log("method");
-}
-}).prototype.destroy = console.log("kept value");
+(
+  class {
+    ["destroy"]() {}
+  }
+).prototype
+  .destroy =
+  5;
+(
+  class {
+    destroy() {
+      console.log("method");
+    }
+  }
+).prototype
+  .destroy =
+  console.log("kept value");
 ```
 
 ## prints {"mode":"minify"}: code

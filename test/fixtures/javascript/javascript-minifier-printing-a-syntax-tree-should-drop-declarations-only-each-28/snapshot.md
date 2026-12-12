@@ -27,10 +27,12 @@ Program[0,53] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-class C extends(1 || class {}){}
-g();
-})();
+(
+  function() {
+    class C extends(1 || class {}){}
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

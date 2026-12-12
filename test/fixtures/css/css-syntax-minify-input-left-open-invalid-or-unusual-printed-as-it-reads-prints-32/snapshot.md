@@ -35,15 +35,15 @@ warning[22,23]:unexpected-right-curly-bracket
 
 ```
 @scope (.x) {
-a {
-b: c;
-}
-$ {
-ne;
-}
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
+  $ {
+    ne;
+  }
+  a {
+    b: c;
+  }
 }
 ```
 

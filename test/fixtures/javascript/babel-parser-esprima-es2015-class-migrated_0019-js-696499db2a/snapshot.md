@@ -25,8 +25,8 @@ Program[0,48] sourceType="module"
 
 ```
 class A {
-constructor() {}
-["constructor"]() {}
+  constructor() {}
+  ["constructor"]() {}
 }
 ```
 

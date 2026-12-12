@@ -50,14 +50,18 @@ Program[0,99] sourceType="module"
 
 ```
 function f(l) {
-var o = [];
-(function() {
-var n = l.length;
-l.forEach(function(i) {
-o.push(i + n);
-});
-})();
-return o;
+  var o = [];
+  (
+    function() {
+      var n = l.length;
+      l.forEach(
+        function(i) {
+          o.push(i + n);
+        }
+      );
+    }
+  )();
+  return o;
 }
 ```
 

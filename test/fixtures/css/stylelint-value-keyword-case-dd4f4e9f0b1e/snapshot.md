@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 a {
-display: b(inline);
+  display: b(inline);
 }
 ```
 

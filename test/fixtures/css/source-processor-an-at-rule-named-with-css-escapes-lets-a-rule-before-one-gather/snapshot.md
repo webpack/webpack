@@ -37,15 +37,15 @@ Stylesheet[0,69]
 
 ```
 .a {
-color: red;
+  color: red;
 }.b {
-margin: 0;
+  margin: 0;
 }.c {
-color: red;
+  color: red;
 }@\6d edia print {
-.z {
-color: blue;
-}
+  .z {
+    color: blue;
+  }
 }
 ```
 

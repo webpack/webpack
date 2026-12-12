@@ -29,7 +29,7 @@ Stylesheet[0,48]
 
 ```
 a {
-font: normal normal normal 16px/3 cursive;
+  font: normal normal normal 16px/3 cursive;
 }
 ```
 

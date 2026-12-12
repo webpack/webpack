@@ -25,7 +25,7 @@ Stylesheet[0,28]
 
 ```
 [foo | bar] {
-color: red;
+  color: red;
 }
 ```
 

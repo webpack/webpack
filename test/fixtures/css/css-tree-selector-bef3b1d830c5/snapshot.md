@@ -26,7 +26,7 @@ Stylesheet[0,26]
 
 ```
 :where(.a,.b.c) {
-color: red;
+  color: red;
 }
 ```
 

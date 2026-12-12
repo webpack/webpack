@@ -41,7 +41,7 @@ Program[0,138] sourceType="module"
 
 ```
 const vscode = require("vscode");
-const {getDir, getActiveFile, uint8arrayToString} = require("./utils");
+const { getDir, getActiveFile, uint8arrayToString } = require("./utils");
 let outChannel;
 let _commands;
 ```

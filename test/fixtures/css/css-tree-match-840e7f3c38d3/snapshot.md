@@ -19,7 +19,7 @@ Stylesheet[0,14]
 
 ```
 a {
-p: pow(1deg);
+  p: pow(1deg);
 }
 ```
 

@@ -23,7 +23,7 @@ Stylesheet[0,33]
 
 ```
 a {
-animation: x.6s linear infinite;
+  animation: x.6s linear infinite;
 }
 ```
 

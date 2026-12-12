@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 .bar {
-color: red;
+  color: red;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 ::selection {
-color: red;
+  color: red;
 }
 ```
 

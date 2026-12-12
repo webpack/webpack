@@ -23,7 +23,7 @@ Stylesheet[0,22]
 
 ```
 a {
-x: calc(2.5cm + 5mm);
+  x: calc(2.5cm + 5mm);
 }
 ```
 

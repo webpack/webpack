@@ -21,8 +21,8 @@ Stylesheet[0,69]
 
 ```
 a {
-scroll-padding-block-start: 1px;
-scroll-padding-block-end: 2px;
+  scroll-padding-block-start: 1px;
+  scroll-padding-block-end: 2px;
 }
 ```
 

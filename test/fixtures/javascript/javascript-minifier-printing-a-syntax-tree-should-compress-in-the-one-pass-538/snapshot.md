@@ -68,8 +68,8 @@ Program[0,149] sourceType="module"
 
 ```
 use("abc"["length"]);
-use([ 1, 2, 3 ]["length"]);
-use([ , , 1 ]["length"]);
+use([1, 2, 3]["length"]);
+use([, , 1]["length"]);
 use(/a/["source"]);
 use("a"["x"]);
 use("a"[0]);

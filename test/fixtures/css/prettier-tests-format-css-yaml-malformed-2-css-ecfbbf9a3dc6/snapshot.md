@@ -36,9 +36,9 @@ Stylesheet[0,57]
 
 ```
 --- foo: bar --- a {
-color: blue;
+  color: blue;
 }--- .b {
-color: red;
+  color: red;
 }
 ```
 

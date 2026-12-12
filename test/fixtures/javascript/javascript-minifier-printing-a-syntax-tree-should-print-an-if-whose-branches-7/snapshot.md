@@ -25,7 +25,7 @@ Program[0,44] sourceType="module"
 
 ```
 function f(y) {
-if (g()) return 1; else return 1;
+  if (g()) return 1; else return 1;
 }
 ```
 

@@ -32,9 +32,9 @@ Stylesheet[0,63]
 
 ```
 .p {
-@media (width>=600px) {
-transform: translateZ(calc(0% + 1px));
-}
+  @media (width>=600px) {
+    transform: translateZ(calc(0% + 1px));
+  }
 }
 ```
 

@@ -33,7 +33,7 @@ Stylesheet[0,50]
 
 ```
 a {
-color: oklch(from hsl(270deg 60% 50%) l c h);
+  color: oklch(from hsl(270deg 60% 50%) l c h);
 }
 ```
 

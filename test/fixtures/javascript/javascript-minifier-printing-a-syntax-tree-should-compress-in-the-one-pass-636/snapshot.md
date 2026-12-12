@@ -30,8 +30,8 @@ Program[0,34] sourceType="module"
 
 ```
 function f(x) {
-x = x + (a - b);
-h(x);
+  x = x + (a - b);
+  h(x);
 }
 ```
 

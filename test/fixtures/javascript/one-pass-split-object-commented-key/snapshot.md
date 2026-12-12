@@ -56,12 +56,12 @@ Program[0,151] sourceType="module"
 
 ```
 function observe(x) {
-console.log(String(x));
+  console.log(String(x));
 }
 function run() {
-const o = {n: 7, r: /x/};
-observe(o["r"]);
-return o.n;
+  const o = { n: 7, r: /x/ };
+  observe(o["r"]);
+  return o.n;
 }
 console.log(run());
 ```

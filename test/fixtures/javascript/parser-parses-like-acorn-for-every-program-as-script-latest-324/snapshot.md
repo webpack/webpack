@@ -33,13 +33,13 @@ Program[0,87] sourceType="module"
 
 ```
 class A extends B {
-constructor() {
-class C extends D {
-constructor() {
-super();
-}
-}
-}
+  constructor() {
+    class C extends D {
+      constructor() {
+        super();
+      }
+    }
+  }
 }
 ```
 

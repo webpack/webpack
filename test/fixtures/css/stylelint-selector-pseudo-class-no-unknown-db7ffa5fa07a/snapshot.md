@@ -21,6 +21,5 @@ Stylesheet[0,58]
 ## prints {"mode":"beautify"}: code
 
 ```
-:active-view-transition, :active-view-transition-type() {
-}
+:active-view-transition, :active-view-transition-type() {}
 ```

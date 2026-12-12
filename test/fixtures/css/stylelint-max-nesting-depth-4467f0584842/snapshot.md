@@ -30,13 +30,13 @@ Stylesheet[0,52]
 
 ```
 a {
-b {
-.my-selector {
-.some-selector {
-top: 0;
-}
-}
-}
+  b {
+    .my-selector {
+      .some-selector {
+        top: 0;
+      }
+    }
+  }
 }
 ```
 

@@ -43,22 +43,22 @@ Stylesheet[0,90]
 
 ```
 @layer w {
-.a {
-color: red;
-}
-@media print {
-.b {
-margin: 0;
-}
-}
-.c {
-color: blue;
-}
-@media print {
-.d {
-padding: 0;
-}
-}
+  .a {
+    color: red;
+  }
+  @media print {
+    .b {
+      margin: 0;
+    }
+  }
+  .c {
+    color: blue;
+  }
+  @media print {
+    .d {
+      padding: 0;
+    }
+  }
 }
 ```
 

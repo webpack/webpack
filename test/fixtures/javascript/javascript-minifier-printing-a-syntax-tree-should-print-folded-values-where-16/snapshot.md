@@ -23,7 +23,7 @@ Program[0,43] sourceType="module"
 
 ```
 export async function f() {
-await (4 ** 2);
+  await (4 ** 2);
 }
 ```
 

@@ -28,7 +28,7 @@ Program[0,38] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a() {}, get b() {}, set c(v) {}});
+({ a() {}, get b() {}, set c(v) {} });
 ```
 
 ## prints {"mode":"minify"}: code

@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a:not(h2) {
-color: red;
+  color: red;
 }
 ```
 

@@ -54,12 +54,14 @@ Program[0,133] sourceType="module"
 ```
 var log = [];
 function a() {
-log.push("a");
-return 1;
+  log.push("a");
+  return 1;
 }
-1, function() {
-log.push("iife");
-}() == a();
+1,
+function() {
+    log.push("iife");
+  }() ==
+  a();
 console.log(log.join());
 ```
 

@@ -25,7 +25,7 @@ Stylesheet[0,65]
 
 ```
 a {
-background-image: url(foo.css), url(bar.css), url(baz.css);
+  background-image: url(foo.css), url(bar.css), url(baz.css);
 }
 ```
 

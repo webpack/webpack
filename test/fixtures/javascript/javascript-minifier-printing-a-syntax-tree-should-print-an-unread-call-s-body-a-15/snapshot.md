@@ -73,18 +73,20 @@ Program[0,153] sourceType="module"
 ```
 var log = [];
 function b() {
-log.push("b");
+  log.push("b");
 }
 function c() {
-log.push("c");
+  log.push("c");
 }
 function g(a) {
-(function() {
-if (a) {
-return;
-}
-b();
-})();
+  (
+    function() {
+      if (a) {
+        return;
+      }
+      b();
+    }
+  )();
 }
 g(0);
 g(1);

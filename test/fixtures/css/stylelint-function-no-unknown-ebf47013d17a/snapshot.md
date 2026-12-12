@@ -35,7 +35,7 @@ Stylesheet[0,57]
 
 ```
 a {
---color: if(media(width >= 1px): red; else: green);
+  --color: if(media(width >= 1px): red; else: green);
 }
 ```
 

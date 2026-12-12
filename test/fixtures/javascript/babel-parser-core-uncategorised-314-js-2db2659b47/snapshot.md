@@ -19,8 +19,8 @@ Program[0,32] sourceType="module"
 
 ```
 {
-throw error;
-error;
+  throw error;
+  error;
 }
 ```
 

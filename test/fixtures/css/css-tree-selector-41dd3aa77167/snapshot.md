@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 .\31 \ b {
-color: red;
+  color: red;
 }
 ```
 

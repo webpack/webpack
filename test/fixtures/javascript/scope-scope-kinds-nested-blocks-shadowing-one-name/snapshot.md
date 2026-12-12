@@ -32,12 +32,12 @@ Program[0,37] sourceType="module"
 ```
 let x;
 {
-let x;
-{
-let x;
-x;
-}
-x;
+  let x;
+  {
+    let x;
+    x;
+  }
+  x;
 }
 x;
 ```

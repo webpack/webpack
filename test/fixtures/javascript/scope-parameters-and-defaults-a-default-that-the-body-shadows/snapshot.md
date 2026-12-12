@@ -27,7 +27,7 @@ Program[0,37] sourceType="module"
 ```
 let a;
 function foo(b = a) {
-let a;
+  let a;
 }
 ```
 

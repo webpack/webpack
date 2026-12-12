@@ -29,13 +29,13 @@ Stylesheet[0,44]
 
 ```
 a {
-@my-at-rule print {
-b {
-c {
-top: 0;
-}
-}
-}
+  @my-at-rule print {
+    b {
+      c {
+        top: 0;
+      }
+    }
+  }
 }
 ```
 

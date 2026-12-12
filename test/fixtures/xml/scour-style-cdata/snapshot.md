@@ -47,7 +47,10 @@ Document[0,501]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="200">
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+  width="200" height="200"
+>
 	<defs>
 		<style type="text/css">
 			
@@ -55,12 +58,12 @@ Document[0,501]
 			
 		</style>
 		<linearGradient id="somethingreallylong" x1="0" x2="0" y1="0" y2="1">
-			<stop stop-color="red" offset="0" />
-			<stop stop-color="green" offset="1" />
+			<stop stop-color="red" offset="0"/>
+			<stop stop-color="green" offset="1"/>
 		</linearGradient>
 	</defs>
 
-	<rect width="100" height="100" />
+	<rect width="100" height="100"/>
 </svg>
 ```
 

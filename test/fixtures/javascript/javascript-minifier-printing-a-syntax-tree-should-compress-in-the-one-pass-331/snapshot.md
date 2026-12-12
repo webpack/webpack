@@ -33,7 +33,7 @@ Program[0,46] sourceType="module"
 
 ```
 function f() {
-return (o => o)([ 1, , -1, "s", {b: !0} ]);
+  return (o => o)([1, , -1, "s", { b: !0 }]);
 }
 ```
 

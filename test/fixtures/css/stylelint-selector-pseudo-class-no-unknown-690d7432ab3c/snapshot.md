@@ -23,7 +23,6 @@ Stylesheet[0,24]
 
 ```
 .foo {
-&:horizontal {
-}
+  &:horizontal {}
 }
 ```

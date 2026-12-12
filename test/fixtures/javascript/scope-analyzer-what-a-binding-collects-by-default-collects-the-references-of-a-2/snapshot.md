@@ -25,9 +25,9 @@ Program[0,48] sourceType="module"
 
 ```
 class C {
-m() {
-return C;
-}
+  m() {
+    return C;
+  }
 }
 C;
 ```

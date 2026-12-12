@@ -26,7 +26,7 @@ Program[0,38] sourceType="module"
 
 ```
 function c() {
-return 1;
+  return 1;
 }
 console.log(c());
 ```

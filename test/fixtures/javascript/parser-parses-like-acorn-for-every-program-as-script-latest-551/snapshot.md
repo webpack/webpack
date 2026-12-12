@@ -24,9 +24,9 @@ Program[0,32] sourceType="module"
 
 ```
 a: while (1) {
-b: {
-break a;
-}
+  b: {
+    break a;
+  }
 }
 ```
 

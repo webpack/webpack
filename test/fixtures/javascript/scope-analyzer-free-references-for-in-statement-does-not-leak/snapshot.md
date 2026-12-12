@@ -27,10 +27,10 @@ Program[0,99] sourceType="module"
 
 ```
 function outer() {
-function inner() {
-for (x in y) {}
-}
-var x;
+  function inner() {
+    for (x in y) {}
+  }
+  var x;
 }
 ```
 

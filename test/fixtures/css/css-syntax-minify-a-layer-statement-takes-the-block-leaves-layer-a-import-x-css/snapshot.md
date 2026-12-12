@@ -28,9 +28,9 @@ Stylesheet[0,49]
 
 ```
 @layer a;@import "x.css";@layer a {
-.y {
-color: blue;
-}
+  .y {
+    color: blue;
+  }
 }
 ```
 

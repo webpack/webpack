@@ -22,7 +22,7 @@ Stylesheet[0,27]
 
 ```
 a {
-x: calc(sin(.25turn)*1px);
+  x: calc(sin(.25turn)*1px);
 }
 ```
 

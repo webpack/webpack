@@ -25,6 +25,5 @@ Stylesheet[0,39]
 ## prints {"mode":"beautify"}: code
 
 ```
-:checked, :unchecked, :indeterminate {
-}
+:checked, :unchecked, :indeterminate {}
 ```

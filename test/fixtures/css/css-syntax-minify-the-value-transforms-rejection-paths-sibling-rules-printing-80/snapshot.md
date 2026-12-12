@@ -34,15 +34,15 @@ Stylesheet[0,42]
 
 ```
 a {
-top: 0;
-& i {
-top: 1px;
-}
+  top: 0;
+  & i {
+    top: 1px;
+  }
 }b {
-top: 0;
-& i {
-top: 1px;
-}
+  top: 0;
+  & i {
+    top: 1px;
+  }
 }
 ```
 

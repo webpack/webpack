@@ -24,6 +24,5 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-:is(.foo, ::before) {
-}
+:is(.foo, ::before) {}
 ```

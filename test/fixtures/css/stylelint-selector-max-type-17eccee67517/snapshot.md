@@ -22,7 +22,6 @@ Stylesheet[0,16]
 
 ```
 .foo {
-div& {
-}
+  div& {}
 }
 ```

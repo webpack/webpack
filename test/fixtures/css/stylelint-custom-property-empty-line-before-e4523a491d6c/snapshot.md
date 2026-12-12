@@ -22,8 +22,8 @@ Stylesheet[0,46]
 
 ```
 a {
-@extends .class;
---custom-prop: value;
+  @extends .class;
+  --custom-prop: value;
 }
 ```
 

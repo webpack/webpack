@@ -21,7 +21,7 @@ Stylesheet[0,25]
 
 ```
 [name="$*~|^"] {
-color: red;
+  color: red;
 }
 ```
 

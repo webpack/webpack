@@ -81,23 +81,33 @@ Program[0,229] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-console.log(function(x, y, z) {
-return 123;
-}());
-console.log(function(x, y, z) {
-return z;
-}());
-console.log(function(x) {
-return 6;
-}(a));
+console.log(
+  function(x, y, z) {
+    return 123;
+  }()
+);
+console.log(
+  function(x, y, z) {
+    return z;
+  }()
+);
+console.log(
+  function(x) {
+    return 6;
+  }(a)
+);
 function q(b) {
-console.log(function(x, y) {
-return x;
-}(b));
+  console.log(
+    function(x, y) {
+      return x;
+    }(b)
+  );
 }
-console.log(function(x) {
-return arguments.length;
-}());
+console.log(
+  function(x) {
+    return arguments.length;
+  }()
+);
 ```
 
 ## prints {"mode":"minify"}: code

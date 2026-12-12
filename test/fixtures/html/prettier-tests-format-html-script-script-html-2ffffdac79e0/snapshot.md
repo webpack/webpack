@@ -86,9 +86,7 @@ warning[0,35]:expected-doctype-but-got-start-tag
 </script>
 
 <script
-  async=""
-  id=""
-  src="/_next/static/development/pages/_app.js?ts=1565732195968"
+  async="" id="" src="/_next/static/development/pages/_app.js?ts=1565732195968"
 ></script><script></script>
 
 <!-- #8147 -->

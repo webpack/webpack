@@ -33,7 +33,7 @@ Program[0,69] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const o = {import: 1, export: 2};
+const o = { import: 1, export: 2 };
 o.import;
 o.export;
 import "./a";

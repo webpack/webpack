@@ -28,7 +28,7 @@ Program[0,126] sourceType="module"
 
 ```
 function foo(bar) {
-return bar + 3 + 4;
+  return bar + 3 + 4;
 }
 const fruit = "tomatoes";
 ```

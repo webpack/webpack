@@ -64,14 +64,14 @@ Program[0,213] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-Object.defineProperty(Array.prototype, Symbol.iterator, {value: g});
+Object.defineProperty(Array.prototype, Symbol.iterator, { value: g });
 function a() {
-const [{x: unused, y: used}] = [ {x: 0, y: 1} ];
-return used;
+  const [{ x: unused, y: used }] = [{ x: 0, y: 1 }];
+  return used;
 }
 function b() {
-const [unused, used] = [ 1, 2 ];
-return used;
+  const [unused, used] = [1, 2];
+  return used;
 }
 ```
 

@@ -20,7 +20,5 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-.u-m\00002b  {
-}.u-m\+ {
-}
+.u-m\00002b  {}.u-m\+ {}
 ```

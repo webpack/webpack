@@ -23,7 +23,7 @@ Stylesheet[0,31]
 
 ```
 a {
-grid-column: auto / auto;
+  grid-column: auto / auto;
 }
 ```
 

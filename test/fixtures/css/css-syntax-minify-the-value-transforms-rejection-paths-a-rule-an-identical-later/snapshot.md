@@ -47,20 +47,20 @@ warning[18,19]:missing-qualified-rule-block
 
 ```
 @media all {
-*zoom:1;
-.b {
-.c {
-z: 1;
-}
-}
+  *zoom:1;
+  .b {
+    .c {
+      z: 1;
+    }
+  }
 }.z {
-q: 1;
+  q: 1;
 }@media all {
-.b {
-.c {
-z: 1;
-}
-}
+  .b {
+    .c {
+      z: 1;
+    }
+  }
 }
 ```
 

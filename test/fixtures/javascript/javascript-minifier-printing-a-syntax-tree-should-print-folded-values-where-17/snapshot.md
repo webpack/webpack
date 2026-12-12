@@ -40,10 +40,11 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const h = (e, t) => {
-const y = t?.get("type");
-y && (o = o.push(1));
-};
+export const h =
+  (e, t) => {
+    const y = t?.get("type");
+    y && (o = o.push(1));
+  };
 ```
 
 ## prints {"mode":"minify"}: code

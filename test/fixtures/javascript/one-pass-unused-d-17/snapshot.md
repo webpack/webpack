@@ -41,11 +41,11 @@ Program[0,117] sourceType="module"
 
 ```
 function g(c) {
-if (c) return (() => {})(a());
-return (() => {})(b());
+  if (c) return (() => {})(a());
+  return (() => {})(b());
 }
 function k() {
-return (() => {})(a());
+  return (() => {})(a());
 }
 ```
 

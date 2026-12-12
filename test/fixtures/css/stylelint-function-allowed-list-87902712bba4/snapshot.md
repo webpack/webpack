@@ -29,9 +29,9 @@ Stylesheet[0,51]
 
 ```
 :root {
---foo: 10px;
+  --foo: 10px;
 }a {
---foo: min(50%, 10px);
+  --foo: min(50%, 10px);
 }
 ```
 

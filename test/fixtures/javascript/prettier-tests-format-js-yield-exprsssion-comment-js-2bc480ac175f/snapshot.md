@@ -47,14 +47,14 @@ Program[0,453] sourceType="module"
 
 ```
 function* f() {
-yield a;
-foo(yield a);
-yield a;
-yield a + b;
-yield (a, b);
-yield a;
-yield a;
-yield* a;
+  yield a;
+  foo(yield a);
+  yield a;
+  yield a + b;
+  yield (a, b);
+  yield a;
+  yield a;
+  yield* a;
 }
 ```
 

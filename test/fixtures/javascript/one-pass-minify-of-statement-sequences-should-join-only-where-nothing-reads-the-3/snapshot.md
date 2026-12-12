@@ -26,10 +26,10 @@ Program[0,47] sourceType="module"
 
 ```
 function f() {
-if (1) {
-"use " + "strict";
-}
-return this;
+  if (1) {
+    "use " + "strict";
+  }
+  return this;
 }
 ```
 

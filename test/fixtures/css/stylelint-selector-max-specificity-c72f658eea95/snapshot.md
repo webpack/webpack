@@ -36,6 +36,5 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-div div div div div div div div div div div {
-}
+div div div div div div div div div div div {}
 ```

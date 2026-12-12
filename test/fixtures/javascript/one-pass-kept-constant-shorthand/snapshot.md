@@ -52,8 +52,8 @@ Program[0,291] sourceType="module"
 ```
 const name = 1;
 const longer = "a much longer string than its name";
-var keyed = {name: name, longer: longer};
-console.log(keyed.name, keyed.longer, JSON.stringify({name: name}));
+var keyed = { name: name, longer: longer };
+console.log(keyed.name, keyed.longer, JSON.stringify({ name: name }));
 ```
 
 ## prints {"mode":"minify"}: code

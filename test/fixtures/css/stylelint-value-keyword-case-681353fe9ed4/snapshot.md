@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
-list-style: cUsToM-cOuNtEr-StYle;
+  list-style: cUsToM-cOuNtEr-StYle;
 }
 ```
 

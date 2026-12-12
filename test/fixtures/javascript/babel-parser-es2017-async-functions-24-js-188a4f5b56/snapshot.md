@@ -21,7 +21,7 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var obj = {async() {}};
+var obj = { async() {} };
 ```
 
 ## prints {"mode":"minify"}: code

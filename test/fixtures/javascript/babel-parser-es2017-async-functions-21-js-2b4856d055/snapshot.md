@@ -23,10 +23,12 @@ Program[0,38] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var async;
-async = 10;
-});
+(
+  function() {
+    var async;
+    async = 10;
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

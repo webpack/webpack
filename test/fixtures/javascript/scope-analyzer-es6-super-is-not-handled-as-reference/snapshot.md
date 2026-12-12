@@ -34,12 +34,12 @@ Program[0,127] sourceType="module"
 
 ```
 class Foo extends Bar {
-constructor() {
-super();
-}
-method() {
-super.method();
-}
+  constructor() {
+    super();
+  }
+  method() {
+    super.method();
+  }
 }
 ```
 

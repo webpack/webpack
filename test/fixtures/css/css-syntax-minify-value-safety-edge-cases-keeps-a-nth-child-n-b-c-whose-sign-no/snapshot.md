@@ -23,7 +23,7 @@ Stylesheet[0,21]
 
 ```
 a:nth-child(+ n) {
-b: c;
+  b: c;
 }
 ```
 

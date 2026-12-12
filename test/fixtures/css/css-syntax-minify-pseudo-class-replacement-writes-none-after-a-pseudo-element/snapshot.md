@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a::before:hover {
-color: red;
+  color: red;
 }
 ```
 

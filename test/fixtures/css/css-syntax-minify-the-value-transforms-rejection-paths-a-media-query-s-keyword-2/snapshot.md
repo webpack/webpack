@@ -27,9 +27,9 @@ Stylesheet[0,48]
 
 ```
 @container card not/**/(width>1px) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

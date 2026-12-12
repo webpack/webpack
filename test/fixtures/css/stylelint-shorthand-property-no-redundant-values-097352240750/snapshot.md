@@ -27,7 +27,7 @@ Stylesheet[0,31]
 
 ```
 a {
-border-radius: 0 / 0 / 0;
+  border-radius: 0 / 0 / 0;
 }
 ```
 

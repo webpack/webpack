@@ -158,32 +158,32 @@ c++;
 c += 2;
 console.log(c);
 function divide() {
-var b = 2;
-return b = 3 / b;
+  var b = 2;
+  return b = 3 / b;
 }
 function scale() {
-var b = 2;
-throw b = b * 3;
+  var b = 2;
+  throw b = b * 3;
 }
 function kept() {
-var b = 2;
-try {
-return b = 3;
-} finally {
-console.log(b);
-}
+  var b = 2;
+  try {
+    return b = 3;
+  } finally {
+    console.log(b);
+  }
 }
 function* steps() {
-var b = 1;
-yield b;
-return b = b + 1;
+  var b = 1;
+  yield b;
+  return b = b + 1;
 }
 var it = steps();
 console.log(divide(), divide(), kept(), it.next().value, it.next().value);
 try {
-scale();
+  scale();
 } catch (e) {
-console.log(e);
+  console.log(e);
 }
 ```
 

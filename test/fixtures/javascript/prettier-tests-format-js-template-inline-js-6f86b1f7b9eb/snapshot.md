@@ -114,12 +114,18 @@ Program[0,632] sourceType="module"
 this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest}`);
 this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest}`);
 this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest}`);
-this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest} but that's long`);
-this._pipe.write(`\n\n Pattern matches ${total} ${pluralizeTest} but that's long`);
-this._pipe.write(`\n  \n\n Pattern matches ${total} ${pluralizeTest} but that's long\n`);
+this._pipe.write(
+  `\n\n Pattern matches ${total} ${pluralizeTest} but that's long`
+);
+this._pipe.write(
+  `\n\n Pattern matches ${total} ${pluralizeTest} but that's long`
+);
+this._pipe.write(
+  `\n  \n\n Pattern matches ${total} ${pluralizeTest} but that's long\n`
+);
 () => `\n  a\n`;
 () => `\n    a\n  `;
-editTitle += `${iconHTML({class: "reply-to-glyph"})}`;
+editTitle += `${iconHTML({ class: "reply-to-glyph" })}`;
 ```
 
 ## prints {"mode":"minify"}: code

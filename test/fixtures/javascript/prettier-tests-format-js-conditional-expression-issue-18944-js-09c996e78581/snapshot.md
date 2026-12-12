@@ -43,7 +43,7 @@ condition ? ifTrue : [];
 condition ? [] : ifFalse;
 condition ? ifTrue : {};
 condition ? {} : ifFalse;
-condition ? ifTrue : [ 1 ];
+condition ? ifTrue : [1];
 ```
 
 ## prints {"mode":"minify"}: code

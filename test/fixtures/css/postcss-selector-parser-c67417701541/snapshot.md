@@ -20,7 +20,7 @@ Stylesheet[0,14]
 
 ```
 p ~ {
-color: red;
+  color: red;
 }
 ```
 

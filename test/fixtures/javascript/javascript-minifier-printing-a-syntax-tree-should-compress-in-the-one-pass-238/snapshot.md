@@ -28,8 +28,8 @@ Program[0,39] sourceType="module"
 
 ```
 function f(a) {
-if (a()) {}
-if (a) {} else b();
+  if (a()) {}
+  if (a) {} else b();
 }
 ```
 

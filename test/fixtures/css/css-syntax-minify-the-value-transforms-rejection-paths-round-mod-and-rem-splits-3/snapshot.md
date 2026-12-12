@@ -21,7 +21,7 @@ Stylesheet[0,18]
 
 ```
 a {
-x: mod(7px,-3px);
+  x: mod(7px,-3px);
 }
 ```
 

@@ -153,39 +153,39 @@ Program[0,774] sourceType="module"
 
 ```
 function loop(list) {
-if (0) for (var item of list) ;
-item = 1;
-while (0) for (var key in list) ;
-key = list;
-return "loop";
+  if (0) for (var item of list) ;
+  item = 1;
+  while (0) for (var key in list) ;
+  key = list;
+  return "loop";
 }
 function value(list) {
-if (0) {
-var total = 5;
-for (;;) ;
-}
-total = console.log("value");
-return total === undefined;
+  if (0) {
+    var total = 5;
+    for (;;) ;
+  }
+  total = console.log("value");
+  return total === undefined;
 }
 function read(list) {
-if (0) for (var item of list) ;
-item = 1;
-return item;
+  if (0) for (var item of list) ;
+  item = 1;
+  return item;
 }
 function compound() {
-if (0) for (var count of []) ;
-count += 1;
-return count;
+  if (0) for (var count of []) ;
+  count += 1;
+  return count;
 }
 function pattern() {
-if (0) for (var first of []) ;
-[first] = [ 2 ];
-return typeof first;
+  if (0) for (var first of []) ;
+  [first] = [2];
+  return typeof first;
 }
 function run(label) {
-console.log(label);
+  console.log(label);
 }
-console.log(loop([ 1 ]), value([]), read([]), compound(), pattern());
+console.log(loop([1]), value([]), read([]), compound(), pattern());
 ```
 
 ## prints {"mode":"minify"}: code

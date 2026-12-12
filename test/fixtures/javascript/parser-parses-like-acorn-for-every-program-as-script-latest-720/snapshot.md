@@ -19,7 +19,7 @@ Program[0,35] sourceType="module"
 
 ```
 switch (a) {
-case function() {}:
+  case function() {}:
 }
 ```
 

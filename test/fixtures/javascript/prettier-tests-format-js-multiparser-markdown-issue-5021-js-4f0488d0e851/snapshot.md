@@ -30,7 +30,7 @@ Program[0,176] sourceType="module"
 
 ```
 if (true) {
-md`
+  md`
 text1
 - 123
   - 456
@@ -45,7 +45,7 @@ text3
 `;
 }
 if (true) {
-md`
+  md`
 text1
 
 - 123

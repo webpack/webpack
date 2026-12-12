@@ -20,8 +20,8 @@ Stylesheet[0,45]
 
 ```
 a {
-list-style: disc;
-list-style-position: inside;
+  list-style: disc;
+  list-style-position: inside;
 }
 ```
 

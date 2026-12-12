@@ -68,21 +68,21 @@ Stylesheet[0,162]
 
 ```
 @namespace url("urn:html");@namespace s url("urn:svg");s|a {
-*& {
-color: red;
-}
+  *& {
+    color: red;
+  }
 }*|a {
-&* {
-color: red;
-}
+  &* {
+    color: red;
+  }
 }|a {
-.b *& {
-color: red;
-}
+  .b *& {
+    color: red;
+  }
 }a {
-*& {
-color: blue;
-}
+  *& {
+    color: blue;
+  }
 }
 ```
 

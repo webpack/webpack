@@ -29,7 +29,7 @@ Stylesheet[0,36]
 
 ```
 a {
-color: rgba(12, 122, 231, 0.2);
+  color: rgba(12, 122, 231, 0.2);
 }
 ```
 

@@ -44,7 +44,7 @@ Program[0,59] sourceType="module"
 
 ```
 function f(a) {
-return [ !a ? b : c, !(a || b) ? c : d, !--a ? b : c, !!a ? b : c ];
+  return [!a ? b : c, !(a || b) ? c : d, !--a ? b : c, !!a ? b : c];
 }
 ```
 

@@ -24,7 +24,7 @@ error[7,8]:eof-in-escape
 
 ```
 a {
---x: a�;
+  --x: a�;
 }
 ```
 

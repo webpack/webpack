@@ -22,8 +22,8 @@ Stylesheet[0,37]
 
 ```
 a {
---foo: 1px;
-margin: var(--foo);
+  --foo: 1px;
+  margin: var(--foo);
 }
 ```
 

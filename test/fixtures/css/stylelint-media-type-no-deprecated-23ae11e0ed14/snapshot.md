@@ -23,6 +23,5 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media tty, all, tv {
-}
+@media tty, all, tv {}
 ```

@@ -25,10 +25,10 @@ Stylesheet[0,122]
 
 ```
 a {
--webkit-transition-delay: 0.5s;
-transition-duration: 2s;
-transition-property: top;
-transition-timing-function: ease;
+  -webkit-transition-delay: 0.5s;
+  transition-duration: 2s;
+  transition-property: top;
+  transition-timing-function: ease;
 }
 ```
 

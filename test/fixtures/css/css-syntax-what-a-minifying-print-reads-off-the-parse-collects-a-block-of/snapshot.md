@@ -24,31 +24,29 @@ Stylesheet[0,198003]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 222005, sha256 f17557a519d5f858
+length 246005, sha256 c3f4a0f0dc9ff00c
 a {
-margin-top: 1px;
-margin-right: 2px;
-margin-bottom: 3px;
-margin-left: 4px;
-margin-top: 1px;
-margin-right: 2px;
-margin-bottom: 3px;
-margin-left: 4px;
-margin-top: 1px;
-margin-right: 2px;
-margin-botto
+  margin-top: 1px;
+  margin-right: 2px;
+  margin-bottom: 3px;
+  margin-left: 4px;
+  margin-top: 1px;
+  margin-right: 2px;
+  margin-bottom: 3px;
+  margin-left: 4px;
+  margin-top: 1px;
+  margin-righ
 …
--right: 2px;
-margin-bottom: 3px;
-margin-left: 4px;
-margin-top: 1px;
-margin-right: 2px;
-margin-bottom: 3px;
-margin-left: 4px;
-margin-top: 1px;
-margin-right: 2px;
-margin-bottom: 3px;
-margin-left: 4px;
+n-bottom: 3px;
+  margin-left: 4px;
+  margin-top: 1px;
+  margin-right: 2px;
+  margin-bottom: 3px;
+  margin-left: 4px;
+  margin-top: 1px;
+  margin-right: 2px;
+  margin-bottom: 3px;
+  margin-left: 4px;
 }
 ```
 

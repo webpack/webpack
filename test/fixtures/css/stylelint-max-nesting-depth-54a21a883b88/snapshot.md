@@ -27,11 +27,11 @@ Stylesheet[0,29]
 
 ```
 a {
-b {
-&:hover {
-top: 0;
-}
-}
+  b {
+    &:hover {
+      top: 0;
+    }
+  }
 }
 ```
 

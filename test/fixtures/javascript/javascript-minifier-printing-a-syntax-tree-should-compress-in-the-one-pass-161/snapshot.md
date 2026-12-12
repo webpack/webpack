@@ -60,11 +60,11 @@ Program[0,123] sourceType="module"
 
 ```
 function f() {
-var c = {}.a ? g() : h();
-c, 1;
-var d = function() {}.call() ? g() : h();
-d;
-(() => ({}.a ? g() : 2))(), g();
+  var c = {}.a ? g() : h();
+  c, 1;
+  var d = function() {}.call() ? g() : h();
+  d;
+  (() => ({}.a ? g() : 2))(), g();
 }
 ```
 

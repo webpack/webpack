@@ -24,7 +24,7 @@ warning[25,26]:unexpected-right-curly-bracket
 
 ```
 .foo {
-var(--side): 20px;
+  var(--side): 20px;
 }
 ```
 

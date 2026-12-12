@@ -29,12 +29,12 @@ Stylesheet[0,69]
 
 ```
 .a {
---Foo: 1;
---foo: 2;
---foo: 3;
---Foo: 4;
-margin-top: 1px;
-margin-bottom: 1px;
+  --Foo: 1;
+  --foo: 2;
+  --foo: 3;
+  --Foo: 4;
+  margin-top: 1px;
+  margin-bottom: 1px;
 }
 ```
 

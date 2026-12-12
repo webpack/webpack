@@ -24,9 +24,8 @@ Stylesheet[0,26]
 
 ```
 #foo {
-#baz {
-.quux {
-}
-}
+  #baz {
+    .quux {}
+  }
 }
 ```

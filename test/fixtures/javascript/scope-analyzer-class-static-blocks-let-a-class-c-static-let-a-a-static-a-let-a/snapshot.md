@@ -33,14 +33,14 @@ Program[0,60] sourceType="module"
 ```
 let a;
 class C {
-static {
-let a;
-a;
-}
-static {
-a;
-let a;
-}
+  static {
+    let a;
+    a;
+  }
+  static {
+    a;
+    let a;
+  }
 }
 ```
 

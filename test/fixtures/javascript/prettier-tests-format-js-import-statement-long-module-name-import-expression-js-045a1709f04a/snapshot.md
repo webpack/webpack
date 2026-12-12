@@ -29,7 +29,9 @@ Program[0,283] sourceType="module"
 ```
 import("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
 import("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
-import.meta.resolve("./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module");
+import.meta.resolve(
+  "./a/long/long/long/long/long/long/long/long/long/long/long/path/to/module"
+);
 ```
 
 ## prints {"mode":"minify"}: code

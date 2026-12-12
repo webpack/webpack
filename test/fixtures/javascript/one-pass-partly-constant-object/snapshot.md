@@ -229,43 +229,67 @@ Program[0,1306] sourceType="module"
 ```
 var log = [];
 function make() {
-var helper;
-var ERRORS = {TIMEOUT: -101, ABORTED: -102, describe: function(code) {
-return "code " + code;
-}, later: helper = function() {
-return "later";
-}};
-return [ function(error) {
-return error.code === ERRORS.TIMEOUT;
-}, function(error) {
-return ERRORS.ABORTED < error.code ? ERRORS.describe(error.code) : "";
-}, helper ];
+  var helper;
+  var ERRORS =
+    {
+      TIMEOUT: -101,
+      ABORTED: -102,
+      describe: function(code) {
+        return "code " + code;
+      },
+      later: helper =
+        function() {
+          return "later";
+        }
+    };
+  return [
+    function(error) {
+      return error.code === ERRORS.TIMEOUT;
+    },
+    function(error) {
+      return ERRORS.ABORTED < error.code ? ERRORS.describe(error.code) : "";
+    },
+    helper
+  ];
 }
 function keep() {
-var COUNTS = {LIMIT: 1e3, get: function() {
-return this.LIMIT;
-}};
-return [ function(value) {
-return value > COUNTS.LIMIT;
-}, function() {
-return COUNTS.get();
-} ];
+  var COUNTS =
+    {
+      LIMIT: 1e3,
+      get: function() {
+        return this.LIMIT;
+      }
+    };
+  return [
+    function(value) {
+      return value > COUNTS.LIMIT;
+    },
+    function() {
+      return COUNTS.get();
+    }
+  ];
 }
 function early() {
-var captured;
-var object = {value: 1, other: captured = read()};
-function read() {
-return object.value;
-}
-return [ captured, read() ];
+  var captured;
+  var object = { value: 1, other: captured = read() };
+  function read() {
+    return object.value;
+  }
+  return [captured, read()];
 }
 var made = make();
 var kept = keep();
-log.push(made[0]({code: -101}), made[1]({code: 7}), made[2](), kept[0](2e3), kept[1]());
+log.push(
+  made[0]({ code: -101 }),
+  made[1]({ code: 7 }),
+  made[2](),
+  kept[0](2e3),
+  kept[1]()
+);
 try {
-log.push(early());
+  log.push(early());
 } catch (error) {
-log.push(error.name);
+  log.push(error.name);
 }
 console.log(log.join());
 ```

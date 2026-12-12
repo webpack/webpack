@@ -30,11 +30,11 @@ warning[10,11]:newline-in-string
 
 ```
 a {
---x: "abc
+  --x: "abc
 ;
-color: red;
+  color: red;
 }b {
-c: d;
+  c: d;
 }
 ```
 

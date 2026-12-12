@@ -33,6 +33,5 @@ Stylesheet[61,235]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:nth-child(0), b:nth-child(0), c:nth-child(0) {
-}
+a:nth-child(0), b:nth-child(0), c:nth-child(0) {}
 ```

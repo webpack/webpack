@@ -35,10 +35,10 @@ Stylesheet[0,65]
 
 ```
 @scope (.card) {
-.a {
-color: red;
-color: if(style(--x:1):red;else:blue);
-}
+  .a {
+    color: red;
+    color: if(style(--x:1):red;else:blue);
+  }
 }
 ```
 

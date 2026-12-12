@@ -207,7 +207,59 @@ Program[0,2808] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ `\n      1. Go to "-{chalk.green.underline(\n        "https://www.example.com/drupedalKangarooTransformer"\n      )}" ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n  `, `\n      2. Go to "${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}" ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n  `, `\n      1. Go to "-{chalk.green.underline(\n        "https://www.example.com/drupedalKangarooTransformer"\n      )}" ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n      2. Go to "${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}" ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n  `, `\n      2. Go to "${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}" ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n      1. Go to "-{chalk.green.underline(\n        "https://www.example.com/drupedalKangarooTransformer"\n      )}" ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n  `, `\n          1. Go to "-{chalk.green.underline(\n            "https://www.example.com/drupedalKangarooTransformer"\n          )}" ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n      2. Go to "${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}" ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n  `, `\n      1. Go to "-{chalk.green.underline(\n        "https://www.example.com/drupedalKangarooTransformer"\n      )}" ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n          2. Go to "${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}" ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n  `, `\n# blabla ${a} ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n\n    2. Go to "${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}"\n\n# blabla ${a} ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n`, `\n  # blabla ${a} ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n\n      2. Go to "${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}"\n\n  # blabla ${a} ${chalk.green.underline("https://www.example.com/drupedalKangarooTransformer")}\n  ` ];
+[
+  `\n      1. Go to "-{chalk.green.underline(\n        "https://www.example.com/drupedalKangarooTransformer"\n      )}" ${chalk.green
+    .underline("https://www.example.com/drupedalKangarooTransformer")}\n  `,
+  `\n      2. Go to "${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}" ${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n  `,
+  `\n      1. Go to "-{chalk.green.underline(\n        "https://www.example.com/drupedalKangarooTransformer"\n      )}" ${chalk.green
+    .underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n      2. Go to "${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}" ${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n  `,
+  `\n      2. Go to "${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}" ${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n      1. Go to "-{chalk.green.underline(\n        "https://www.example.com/drupedalKangarooTransformer"\n      )}" ${chalk.green
+    .underline("https://www.example.com/drupedalKangarooTransformer")}\n  `,
+  `\n          1. Go to "-{chalk.green.underline(\n            "https://www.example.com/drupedalKangarooTransformer"\n          )}" ${chalk.green
+    .underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n      2. Go to "${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}" ${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n  `,
+  `\n      1. Go to "-{chalk.green.underline(\n        "https://www.example.com/drupedalKangarooTransformer"\n      )}" ${chalk.green
+    .underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n          2. Go to "${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}" ${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n  `,
+  `\n# blabla ${a} ${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n\n    2. Go to "${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}"\n\n# blabla ${a} ${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n`,
+  `\n  # blabla ${a} ${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n\n      2. Go to "${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}"\n\n  # blabla ${a} ${chalk.green.underline(
+    "https://www.example.com/drupedalKangarooTransformer"
+  )}\n  `
+];
 ```
 
 ## prints {"mode":"minify"}: code

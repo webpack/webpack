@@ -26,7 +26,6 @@ Stylesheet[0,56]
 
 ```
 ::-webkit-scrollbar-button {
-&:horizontal:decrement {
-}
+  &:horizontal:decrement {}
 }
 ```

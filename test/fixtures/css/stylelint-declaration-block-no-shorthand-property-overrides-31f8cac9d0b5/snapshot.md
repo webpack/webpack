@@ -23,8 +23,8 @@ Stylesheet[0,49]
 
 ```
 a {
-border-block: 1px solid;
-border-width: 2px;
+  border-block: 1px solid;
+  border-width: 2px;
 }
 ```
 

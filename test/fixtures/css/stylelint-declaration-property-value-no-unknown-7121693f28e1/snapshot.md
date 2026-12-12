@@ -23,7 +23,7 @@ Stylesheet[0,33]
 
 ```
 a {
-background: rgba(255, 255);
+  background: rgba(255, 255);
 }
 ```
 

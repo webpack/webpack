@@ -31,15 +31,15 @@ Stylesheet[0,55]
 
 ```
 @layer {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }.b {
-margin: 0;
+  margin: 0;
 }@layer {
-.c {
-color: blue;
-}
+  .c {
+    color: blue;
+  }
 }
 ```
 

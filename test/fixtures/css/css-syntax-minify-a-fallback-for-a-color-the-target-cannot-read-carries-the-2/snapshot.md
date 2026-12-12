@@ -42,7 +42,7 @@ Stylesheet[0,62]
 
 ```
 a {
-box-shadow: 0 0 2px lab(50% 20 30),0 0 4px oklch(0.6 0.1 90);
+  box-shadow: 0 0 2px lab(50% 20 30),0 0 4px oklch(0.6 0.1 90);
 }
 ```
 

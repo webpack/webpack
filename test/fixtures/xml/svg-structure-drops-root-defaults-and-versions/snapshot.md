@@ -46,7 +46,10 @@ Document[0,338]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" x="0" y="0" preserveAspectRatio="xMidYMid meet" opacity="1">
+<svg
+  xmlns="http://www.w3.org/2000/svg" version="1.1" x="0" y="0"
+  preserveAspectRatio="xMidYMid meet" opacity="1"
+>
 	<svg version="1.2" x="0" width="10" height="10"><rect id="r" x="0" y="0" width="1" height="1" opacity="1" display="inline"/></svg>
 	<g id="g" fill="red"><rect fill="red" width="1" height="1"/></g>
 	<use href="#r"/>
@@ -57,4 +60,14 @@ Document[0,338]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><svg height="10" width="10"><rect height="1" width="1" id="r"/></svg><g id="g" fill="red"><rect height="1" width="1"/></g><use href="#r"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" x="0" y="0" preserveAspectRatio="xMidYMid meet" opacity="1">
+	<svg version="1.2" x="0" width="10" height="10"><rect id="r" x="0" y="0" width="1" height="1" opacity="1" display="inline"/></svg>
+	<g id="g" fill="red"><rect fill="red" width="1" height="1"/></g>
+	<use href="#r"/>
+</svg>
 ```

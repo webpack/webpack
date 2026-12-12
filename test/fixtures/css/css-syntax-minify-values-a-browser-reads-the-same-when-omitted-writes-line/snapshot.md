@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-line-height: 2px;
+  line-height: 2px;
 }
 ```
 

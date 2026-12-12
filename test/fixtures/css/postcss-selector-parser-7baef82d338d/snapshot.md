@@ -24,7 +24,7 @@ Stylesheet[0,26]
 
 ```
 .selected || td {
-color: red;
+  color: red;
 }
 ```
 

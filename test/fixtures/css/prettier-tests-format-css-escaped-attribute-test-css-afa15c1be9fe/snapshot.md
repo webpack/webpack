@@ -62,19 +62,19 @@ Stylesheet[0,495]
 ```
 div span[foo="bar short\
 short"] {
-color: red;
+  color: red;
 }div span[foo="bar long long long\
 long long long long long long long long long long long long"] {
-color: red;
+  color: red;
 }div {
-& span[foo="bar short\
+  & span[foo="bar short\
 short"] {
-color: red;
-}
-& span[foo="bar long long long\
+    color: red;
+  }
+  & span[foo="bar long long long\
 long long long long long long long long long long long long"] {
-color: red;
-}
+    color: red;
+  }
 }
 ```
 

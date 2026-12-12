@@ -31,8 +31,8 @@ Program[0,48] sourceType="module"
 
 ```
 function f(a, o) {
-if (a) return;
-for (var k in o) g(k);
+  if (a) return;
+  for (var k in o) g(k);
 }
 ```
 

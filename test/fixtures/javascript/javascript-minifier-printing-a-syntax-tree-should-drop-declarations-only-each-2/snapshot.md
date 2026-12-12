@@ -29,14 +29,16 @@ Program[0,49] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-class A {
-static x() {
-return A;
-}
-}
-g();
-})();
+(
+  function() {
+    class A {
+      static x() {
+        return A;
+      }
+    }
+    g();
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

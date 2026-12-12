@@ -99,33 +99,33 @@ Program[0,313] sourceType="module"
 
 ```
 class A {
-constructor() {}
-m() {}
+  constructor() {}
+  m() {}
 }
 class B {
-constructor(...args) {}
+  constructor(...args) {}
 }
 class C {
-constructor() {}
+  constructor() {}
 }
 class D extends A {
-constructor() {}
+  constructor() {}
 }
 class E {
-constructor(a) {}
+  constructor(a) {}
 }
 class F {
-constructor() {
-g();
-}
+  constructor() {
+    g();
+  }
 }
 class G {
-constructor(...[a]) {}
+  constructor(...[a]) {}
 }
 class H {
-static constructor() {}
+  static constructor() {}
 }
-out.l = [ A, B, C, D, E, F, G, H ];
+out.l = [A, B, C, D, E, F, G, H];
 ```
 
 ## prints {"mode":"minify"}: code

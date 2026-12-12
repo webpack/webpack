@@ -24,9 +24,9 @@ Stylesheet[0,41]
 
 ```
 @supports (col\6f r:r\65 d) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

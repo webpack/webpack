@@ -20,7 +20,7 @@ Program[0,16] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {null: 42};
+x = { null: 42 };
 ```
 
 ## prints {"mode":"minify"}: code

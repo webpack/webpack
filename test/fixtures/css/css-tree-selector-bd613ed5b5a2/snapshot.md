@@ -21,7 +21,7 @@ Stylesheet[0,50]
 
 ```
 [a='b'] {
-color: red;
+  color: red;
 }
 ```
 

@@ -26,7 +26,7 @@ Stylesheet[0,46]
 
 ```
 .a:where(.b) :-ms-input-placeholder {
-color: red;
+  color: red;
 }
 ```
 

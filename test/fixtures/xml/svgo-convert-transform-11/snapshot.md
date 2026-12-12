@@ -26,7 +26,10 @@ Document[0,182]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="-100 -100 100 100">
+<svg
+  xmlns="http://www.w3.org/2000/svg" width="500" height="500"
+  viewBox="-100 -100 100 100"
+>
     <rect x="0" y="0" width="10" height="20" transform="matrix(-1,0,0,-1,5,7)"/>
 </svg>
 ```
@@ -35,4 +38,12 @@ Document[0,182]
 
 ```
 <svg height="500" viewBox="-100 -100 100 100" width="500" xmlns="http://www.w3.org/2000/svg"><path d="M0 0H10V20H0" transform="matrix(-1,0,0,-1,5,7)"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="-100 -100 100 100">
+    <rect x="0" y="0" width="10" height="20" transform="matrix(-1,0,0,-1,5,7)"/>
+</svg>
 ```

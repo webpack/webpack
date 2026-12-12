@@ -25,7 +25,7 @@ error[22,22]:eof-in-string
 
 ```
 /*! keep */.b {
---x: "foo";
+  --x: "foo";
 }
 ```
 

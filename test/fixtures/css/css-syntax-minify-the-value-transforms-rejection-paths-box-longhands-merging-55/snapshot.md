@@ -21,8 +21,8 @@ Stylesheet[0,42]
 
 ```
 a {
-transition: a.2s;
-transition-duration: red;
+  transition: a.2s;
+  transition-duration: red;
 }
 ```
 

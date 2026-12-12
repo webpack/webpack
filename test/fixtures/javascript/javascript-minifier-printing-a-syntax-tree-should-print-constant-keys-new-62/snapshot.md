@@ -56,9 +56,10 @@ Program[0,130] sourceType="module"
 
 ```
 export function f(s) {
-return [ "a", "b" ].join(s);
+  return ["a", "b"].join(s);
 }
-export const k = Object.keys({b: 1, 4294967295: 2, 4294967294: 3}), j = [ 1, void 0 ].join(void 0);
+export const k = Object.keys({ b: 1, 4294967295: 2, 4294967294: 3 }),
+j = [1, void 0].join(void 0);
 ```
 
 ## prints {"mode":"minify"}: code

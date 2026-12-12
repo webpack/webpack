@@ -32,14 +32,14 @@ Stylesheet[0,58]
 
 ```
 a {
-.some-sel {
-.my-selector {
-top: 0;
-b {
-bottom: 0;
-}
-}
-}
+  .some-sel {
+    .my-selector {
+      top: 0;
+      b {
+        bottom: 0;
+      }
+    }
+  }
 }
 ```
 

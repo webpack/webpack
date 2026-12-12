@@ -47,11 +47,11 @@ Program[0,225] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import first from "first"with{type: "json"};
-import("dynamic", {with: {type: "json"}});
+import first from "first"with{ type: "json" };
+import("dynamic", { with: { type: "json" } });
 import.meta.url;
 import noAttrs from "no-attrs";
-import second from "second"with{type: "css"};
+import second from "second"with{ type: "css" };
 ```
 
 ## prints {"mode":"minify"}: code

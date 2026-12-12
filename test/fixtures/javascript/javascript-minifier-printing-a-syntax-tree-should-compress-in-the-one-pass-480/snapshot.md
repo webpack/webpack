@@ -32,8 +32,8 @@ Program[0,46] sourceType="module"
 
 ```
 function w3() {
-const a = [ 1, 2 ];
-f(a[0], a[1]);
+  const a = [1, 2];
+  f(a[0], a[1]);
 }
 ```
 

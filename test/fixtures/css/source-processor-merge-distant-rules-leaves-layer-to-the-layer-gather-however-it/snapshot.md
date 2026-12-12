@@ -35,15 +35,15 @@ Stylesheet[0,59]
 
 ```
 @layer L {
-.a {
-color: red;
-}
+  .a {
+    color: red;
+  }
 }.b {
-margin: 0;
+  margin: 0;
 }@layer L {
-.c {
-color: blue;
-}
+  .c {
+    color: blue;
+  }
 }
 ```
 

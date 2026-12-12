@@ -25,8 +25,8 @@ Stylesheet[0,61]
 
 ```
 a {
-transition: a.2s normal allow-discrete;
-transition-delay: .1s;
+  transition: a.2s normal allow-discrete;
+  transition-delay: .1s;
 }
 ```
 

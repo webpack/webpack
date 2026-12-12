@@ -31,9 +31,9 @@ Stylesheet[0,66]
 
 ```
 a {
---foo: 10px;
---bar: 0;
-top: anchor(--bar calc(50% + --foo));
+  --foo: 10px;
+  --bar: 0;
+  top: anchor(--bar calc(50% + --foo));
 }
 ```
 

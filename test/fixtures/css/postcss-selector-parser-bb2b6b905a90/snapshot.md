@@ -18,7 +18,7 @@ Stylesheet[0,20]
 
 ```
 #\3A \`\( {
-color: red;
+  color: red;
 }
 ```
 

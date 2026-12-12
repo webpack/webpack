@@ -20,8 +20,8 @@ Stylesheet[0,50]
 
 ```
 a {
--ms-text-size-adjust: 100%;
-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 ```
 

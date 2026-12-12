@@ -19,11 +19,20 @@ Document[0,128]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100;opacity:.5"><rect width="1" height="1"/></svg>
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  style="enable-background:new 0 0 100 100;opacity:.5"
+><rect width="1" height="1"/></svg>
 ```
 
 ## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" style="opacity:.5"><rect width="1" height="1"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100;opacity:.5"><rect width="1" height="1"/></svg>
 ```

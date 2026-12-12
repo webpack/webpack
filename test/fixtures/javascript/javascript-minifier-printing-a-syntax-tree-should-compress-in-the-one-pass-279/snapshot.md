@@ -32,7 +32,7 @@ Program[0,65] sourceType="module"
 
 ```
 function f() {
-return [ [ 1 ].source, "ab".source, /a/.length, 1..length ];
+  return [[1].source, "ab".source, /a/.length, 1..length];
 }
 ```
 

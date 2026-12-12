@@ -20,7 +20,7 @@ Stylesheet[0,31]
 
 ```
 a {
-background-size: initial auto;
+  background-size: initial auto;
 }
 ```
 

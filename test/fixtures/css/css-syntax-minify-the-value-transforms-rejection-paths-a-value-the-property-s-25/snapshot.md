@@ -20,7 +20,7 @@ Stylesheet[0,37]
 
 ```
 a {
-background-repeat: repeat no-repeat;
+  background-repeat: repeat no-repeat;
 }
 ```
 

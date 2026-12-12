@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 .selected||td {
-color: red;
+  color: red;
 }
 ```
 

@@ -40,9 +40,10 @@ Program[0,281] sourceType="module"
 
 ```
 const helpers1 = ((helpers = {}) => helpers)();
-const helpers2 = function() {
-return something;
-}();
+const helpers2 =
+  function() {
+    return something;
+  }();
 const helpers = ((helpers = {}) => helpers)();
 ```
 

@@ -31,8 +31,8 @@ Program[0,22] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a: a});
-({b = 1} = c);
+({ a: a });
+({ b = 1 } = c);
 x.y;
 ```
 

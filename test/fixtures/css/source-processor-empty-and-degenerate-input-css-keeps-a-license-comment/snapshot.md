@@ -18,7 +18,7 @@ Stylesheet[11,17]
 
 ```
 /*! keep */a {
-b: c;
+  b: c;
 }
 ```
 

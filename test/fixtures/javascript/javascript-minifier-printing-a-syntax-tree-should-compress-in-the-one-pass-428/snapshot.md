@@ -25,11 +25,11 @@ Program[0,48] sourceType="module"
 
 ```
 function f() {
-switch (foo) {
-case "bar":
-baz();
-break;
-}
+  switch (foo) {
+    case "bar":
+    baz();
+    break;
+  }
 }
 ```
 

@@ -21,7 +21,7 @@ Stylesheet[0,25]
 
 ```
 [postcss|href] {
-color: red;
+  color: red;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
-aspect-ratio: auto 3;
+  aspect-ratio: auto 3;
 }
 ```
 

@@ -31,16 +31,16 @@ Stylesheet[0,59]
 
 ```
 @keyframes k {
-50% {
-opacity: 0;
-}
-to {
-top: 0;
-}
-50% {
-opacity: 1;
-top: 1px;
-}
+  50% {
+    opacity: 0;
+  }
+  to {
+    top: 0;
+  }
+  50% {
+    opacity: 1;
+    top: 1px;
+  }
 }
 ```
 

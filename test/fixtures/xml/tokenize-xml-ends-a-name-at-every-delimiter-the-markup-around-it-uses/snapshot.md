@@ -15,7 +15,7 @@ Document[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
-<a	b=c"d'e[f?g/></a>
+<a b=c"d'e[f?g/></a>
 ```
 
 ## prints {"mode":"minify"}: code

@@ -24,9 +24,12 @@ Program[0,34] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var x = {* test() {
-yield* v;
-}};
+var x =
+  {
+    * test() {
+      yield* v;
+    }
+  };
 ```
 
 ## prints {"mode":"minify"}: code

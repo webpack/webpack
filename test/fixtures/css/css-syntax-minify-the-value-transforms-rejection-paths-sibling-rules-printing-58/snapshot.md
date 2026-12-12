@@ -28,13 +28,13 @@ Stylesheet[0,38]
 
 ```
 a {
-@media x {
-c: 1;
-}
-@media x {
-d: 2;
-}
-color: red;
+  @media x {
+    c: 1;
+  }
+  @media x {
+    d: 2;
+  }
+  color: red;
 }
 ```
 

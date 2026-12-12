@@ -19,7 +19,7 @@ Stylesheet[0,14]
 
 ```
 a {
-flex: 0;
+  flex: 0;
 }
 ```
 

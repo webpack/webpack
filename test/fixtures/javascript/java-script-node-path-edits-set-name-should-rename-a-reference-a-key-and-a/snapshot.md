@@ -36,12 +36,12 @@ Program[0,36] sourceType="module"
 
 ```
 a.b;
-({c: 1});
+({ c: 1 });
 class A {
-#d;
-m() {
-this.#d;
-}
+  #d;
+  m() {
+    this.#d;
+  }
 }
 ```
 

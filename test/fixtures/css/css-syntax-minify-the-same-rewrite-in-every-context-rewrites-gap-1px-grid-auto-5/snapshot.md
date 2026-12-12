@@ -26,10 +26,10 @@ Stylesheet[0,39]
 
 ```
 @layer base {
-.a {
-gap: 1px;
-grid: auto/auto;
-}
+  .a {
+    gap: 1px;
+    grid: auto/auto;
+  }
 }
 ```
 

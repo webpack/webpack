@@ -21,6 +21,5 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-@CONTAINER (min-width: 500px) {
-}
+@CONTAINER (min-width: 500px) {}
 ```

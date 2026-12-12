@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 a {
-display: flex;
+  display: flex;
 }
 ```
 

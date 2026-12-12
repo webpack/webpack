@@ -23,9 +23,9 @@ Stylesheet[0,62]
 
 ```
 a {
---custom-property: 1;
-color: pink;
---custom-property: 1;
+  --custom-property: 1;
+  color: pink;
+  --custom-property: 1;
 }
 ```
 

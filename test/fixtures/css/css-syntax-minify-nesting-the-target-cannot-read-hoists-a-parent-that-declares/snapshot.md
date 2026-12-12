@@ -24,10 +24,10 @@ Stylesheet[0,29]
 
 ```
 a {
-top: 0;
-&:fullscreen {
-left: 0;
-}
+  top: 0;
+  &:fullscreen {
+    left: 0;
+  }
 }
 ```
 

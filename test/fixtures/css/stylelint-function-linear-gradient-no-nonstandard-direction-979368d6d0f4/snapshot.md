@@ -33,7 +33,7 @@ Stylesheet[0,65]
 
 ```
 .foo {
-background: linear-gradient(in srgb to top, #fff, #000);
+  background: linear-gradient(in srgb to top, #fff, #000);
 }
 ```
 

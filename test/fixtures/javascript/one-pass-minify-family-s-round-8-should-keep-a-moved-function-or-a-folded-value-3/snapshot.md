@@ -35,8 +35,8 @@ Program[0,44] sourceType="module"
 
 ```
 function g(a, b) {
-var r = a ? b : 1;
-return {k: r}.k * 2;
+  var r = a ? b : 1;
+  return { k: r }.k * 2;
 }
 ```
 

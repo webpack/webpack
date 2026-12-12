@@ -160,38 +160,48 @@ Program[0,884] sourceType="module"
 ```
 var kind = "test";
 if (kind === "test") {
-var meat = "beef";
-if (meat === "pork") console.log("unreachable"); else console.log("reached");
+  var meat = "beef";
+  if (meat === "pork") console.log("unreachable"); else console.log("reached");
 }
 function joined() {
-var part = "a";
-return part + "b";
+  var part = "a";
+  return part + "b";
 }
 console.log(joined());
 function Made() {
-this.x = 1;
+  this.x = 1;
 }
 new Made;
-console.log(function() {
-return new Made(0);
-}().x);
+console.log(
+  function() {
+    return new Made(0);
+  }()
+    .x
+);
 var flag = 0;
 var calls = [];
-console.log(function() {
-log("first");
-return true && (flag ? log(1, 2) : log("second"));
-}(), calls.join());
+console.log(
+  function() {
+    log("first");
+    return true && (flag ? log(1, 2) : log("second"));
+  }(),
+  calls.join()
+);
 function log(value) {
-calls.push(value);
-return value;
+  calls.push(value);
+  return value;
 }
 function called(read) {
-var value = read();
-return value === "pork";
+  var value = read();
+  return value === "pork";
 }
-console.log(called(function() {
-return "pork";
-}));
+console.log(
+  called(
+    function() {
+      return "pork";
+    }
+  )
+);
 ```
 
 ## prints {"mode":"minify"}: code

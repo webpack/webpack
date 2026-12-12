@@ -19,7 +19,7 @@ Stylesheet[0,18]
 
 ```
 a {
-opacity: 10%;
+  opacity: 10%;
 }
 ```
 

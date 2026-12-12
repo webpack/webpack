@@ -23,7 +23,7 @@ Stylesheet[0,34]
 
 ```
 input[type=10px] {
-margin: 10em;
+  margin: 10em;
 }
 ```
 

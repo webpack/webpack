@@ -19,7 +19,7 @@ Stylesheet[0,55]
 
 ```
 a {
-background: url(http://www.example.com/file.jpg);
+  background: url(http://www.example.com/file.jpg);
 }
 ```
 

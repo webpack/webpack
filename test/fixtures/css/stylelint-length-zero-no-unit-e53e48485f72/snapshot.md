@@ -21,7 +21,7 @@ Stylesheet[0,34]
 
 ```
 a {
-grid-template-rows: 0fr 1fr;
+  grid-template-rows: 0fr 1fr;
 }
 ```
 

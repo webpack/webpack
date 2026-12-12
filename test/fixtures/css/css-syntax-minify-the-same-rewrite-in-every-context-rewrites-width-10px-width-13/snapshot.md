@@ -24,9 +24,9 @@ Stylesheet[0,43]
 
 ```
 @starting-style {
-.a {
-width: calc(var(--w)*2);
-}
+  .a {
+    width: calc(var(--w)*2);
+  }
 }
 ```
 

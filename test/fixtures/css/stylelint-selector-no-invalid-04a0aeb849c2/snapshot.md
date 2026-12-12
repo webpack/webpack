@@ -20,6 +20,5 @@ Stylesheet[0,18]
 ## prints {"mode":"beautify"}: code
 
 ```
-:host(::before) {
-}
+:host(::before) {}
 ```

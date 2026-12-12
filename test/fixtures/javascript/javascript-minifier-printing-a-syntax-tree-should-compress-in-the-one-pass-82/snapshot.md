@@ -35,10 +35,10 @@ Program[0,62] sourceType="module"
 
 ```
 export function h(e) {
-function M(x) {
-return x, x + 1;
-}
-return e * M(0);
+  function M(x) {
+    return x, x + 1;
+  }
+  return e * M(0);
 }
 ```
 

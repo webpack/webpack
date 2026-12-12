@@ -23,7 +23,7 @@ Stylesheet[0,30]
 
 ```
 a {
-color: var(--foo, #f00);
+  color: var(--foo, #f00);
 }
 ```
 

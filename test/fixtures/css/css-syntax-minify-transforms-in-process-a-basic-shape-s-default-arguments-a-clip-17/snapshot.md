@@ -31,7 +31,7 @@ Stylesheet[0,44]
 
 ```
 a {
-clip-path: xywh(0 0 1px 2px round 3px 3px);
+  clip-path: xywh(0 0 1px 2px round 3px 3px);
 }
 ```
 

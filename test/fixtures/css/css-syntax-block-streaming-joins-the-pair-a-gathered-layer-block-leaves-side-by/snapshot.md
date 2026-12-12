@@ -26,66 +26,48 @@ e="."
 ## prints {"mode":"beautify"}: code
 
 ```
-length 74945, sha256 b33686fe6cc07b83
+length 101427, sha256 49965a26a773cc75
 @layer outer {
-.f0 {
-color: red;
-}
-.f1 {
-color: red;
-}
-.f2 {
-color: red;
-}
-.f3 {
-color: red;
-}
-.f4 {
-color: red;
-}
-.f5 {
-color: red;
-}
-.f6 {
-color: red;
-}
-.f7 {
-color: red;
-}
-.f8 {
-color: red;
-}
-.f9 {
+  .f0 {
+    color: red;
+  }
+  .f1 {
+    color: red;
+  }
+  .f2 {
+    color: red;
+  }
+  .f3 {
+    color: red;
+  }
+  .f4 {
+    color: red;
+  }
+  .f5 {
+    color: red;
+  }
+  .f6 {
+    color
 …
-color: red;
-}
-.f3298 {
-color: red;
-}
-.f3299 {
-color: red;
-}
-@layer a {
-.w {
-color: teal;
-}
-.x {
-color: lime;
-}
-}
-@layer b {
-.m {
-color: #00f;
-}
-}
-@layer a {
-.y {
-color: lime;
-}
-.z {
-color: teal;
-}
-}
+      color: teal;
+    }
+    .x {
+      color: lime;
+    }
+  }
+  @layer b {
+    .m {
+      color: #00f;
+    }
+  }
+  @layer a {
+    .y {
+      color: lime;
+    }
+    .z {
+      color: teal;
+    }
+  }
 }
 ```
 

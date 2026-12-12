@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-overflow-inline: hidden;
+  overflow-inline: hidden;
 }
 ```
 

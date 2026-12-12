@@ -50,8 +50,20 @@ Program[0,590] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-bifornCringerMoshedPerplexSawder = (glimseGlyphsHazardNoopsTieTie?.averredBathersBoxroomBuggyNurl?.anodyneCondosMalateOverateRetinol).annularCooeedSplicesWalksWayWay.annularCooeedSplicesWalksWayWay(annularCooeedSplicesWalksWayWay).annularCooeedSplicesWalksWayWay();
-bifornCringerMoshedPerplexSawder = (glimseGlyphsHazardNoopsTieTie?.averredBathersBoxroomBuggyNurl?.anodyneCondosMalateOverateRetinol)?.annularCooeedSplicesWalksWayWay.annularCooeedSplicesWalksWayWay(annularCooeedSplicesWalksWayWay).annularCooeedSplicesWalksWayWay();
+bifornCringerMoshedPerplexSawder =
+  (
+    glimseGlyphsHazardNoopsTieTie?.averredBathersBoxroomBuggyNurl
+      ?.anodyneCondosMalateOverateRetinol
+  ).annularCooeedSplicesWalksWayWay
+    .annularCooeedSplicesWalksWayWay(annularCooeedSplicesWalksWayWay)
+    .annularCooeedSplicesWalksWayWay();
+bifornCringerMoshedPerplexSawder =
+  (
+    glimseGlyphsHazardNoopsTieTie?.averredBathersBoxroomBuggyNurl
+      ?.anodyneCondosMalateOverateRetinol
+  )?.annularCooeedSplicesWalksWayWay
+    .annularCooeedSplicesWalksWayWay(annularCooeedSplicesWalksWayWay)
+    .annularCooeedSplicesWalksWayWay();
 ```
 
 ## prints {"mode":"minify"}: code

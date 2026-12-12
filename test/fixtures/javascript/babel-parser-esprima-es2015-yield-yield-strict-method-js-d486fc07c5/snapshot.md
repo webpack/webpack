@@ -22,7 +22,7 @@ Program[0,31] sourceType="module"
 
 ```
 "use strict";
-({yield() {}});
+({ yield() {} });
 ```
 
 ## prints {"mode":"minify"}: code

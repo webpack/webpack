@@ -46,9 +46,9 @@ Program[0,137] sourceType="module"
 
 ```
 if (args[0] === 1 || (args[0] === 2 || args[0] === 3)) {
-output = args[0] + 10;
+  output = args[0] + 10;
 } else {
-output = 20;
+  output = 20;
 }
 ```
 

@@ -67,17 +67,17 @@ Program[0,158] sourceType="module"
 
 ```
 function b() {
-console.log("b");
-return 1;
+  console.log("b");
+  return 1;
 }
 function c() {
-console.log("c");
+  console.log("c");
 }
 function k(a) {
-if (a) typeof x;
-if (b()) 1; else 2;
-if (a) 1; else c();
-for (;;) if (a) 1; else break;
+  if (a) typeof x;
+  if (b()) 1; else 2;
+  if (a) 1; else c();
+  for (;;) if (a) 1; else break;
 }
 k(0);
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,46]
 
 ```
 a {
-color: pink;
+  color: pink;
 }
 ```
 

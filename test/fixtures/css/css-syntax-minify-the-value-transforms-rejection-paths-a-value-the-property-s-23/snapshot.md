@@ -18,7 +18,7 @@ Stylesheet[0,23]
 
 ```
 a {
-stop-opacity: initial;
+  stop-opacity: initial;
 }
 ```
 

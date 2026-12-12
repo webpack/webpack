@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 ::first-line {
-color: red;
+  color: red;
 }
 ```
 

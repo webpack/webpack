@@ -34,7 +34,7 @@ Stylesheet[0,48]
 
 ```
 a {
-box-shadow: inset 0 0 0 0 currentcolor,0 0 red;
+  box-shadow: inset 0 0 0 0 currentcolor,0 0 red;
 }
 ```
 

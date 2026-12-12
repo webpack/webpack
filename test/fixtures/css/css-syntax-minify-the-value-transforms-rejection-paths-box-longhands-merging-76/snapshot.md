@@ -21,7 +21,7 @@ Stylesheet[0,31]
 
 ```
 input::-ms-expand {
-display: none;
+  display: none;
 }
 ```
 

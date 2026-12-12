@@ -66,33 +66,33 @@ Stylesheet[0,166]
 
 ```
 @media print {
-.a {
-color: red;
-}
-.b {
-color: blue;
-}
+  .a {
+    color: red;
+  }
+  .b {
+    color: blue;
+  }
 }@media print {
-.a {
-color: blue;
-}
-.b {
-color: blue;
-}
+  .a {
+    color: blue;
+  }
+  .b {
+    color: blue;
+  }
 }@media print {
-.a {
-color: red;
-}
-.b {
-color: blue;
-}
+  .a {
+    color: red;
+  }
+  .b {
+    color: blue;
+  }
 }@media print {
-.a {
-color: blue;
-}
-.b {
-color: blue;
-}
+  .a {
+    color: blue;
+  }
+  .b {
+    color: blue;
+  }
 }
 ```
 

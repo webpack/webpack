@@ -26,8 +26,8 @@ Program[0,34] sourceType="module"
 
 ```
 function f(a) {
-var b = (a, 1);
-throw b;
+  var b = (a, 1);
+  throw b;
 }
 ```
 

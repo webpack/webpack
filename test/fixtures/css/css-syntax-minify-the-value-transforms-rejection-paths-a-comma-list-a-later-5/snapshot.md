@@ -28,8 +28,8 @@ Stylesheet[0,80]
 
 ```
 a {
-transition: box-shadow .25s;
-transition: box-shadow .25s,-webkit-box-shadow .25s;
+  transition: box-shadow .25s;
+  transition: box-shadow .25s,-webkit-box-shadow .25s;
 }
 ```
 

@@ -19,7 +19,7 @@ Program[0,14] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-let z = {...x};
+let z = { ...x };
 ```
 
 ## prints {"mode":"minify"}: code

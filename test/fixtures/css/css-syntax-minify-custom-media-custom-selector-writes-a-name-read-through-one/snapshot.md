@@ -41,9 +41,9 @@ Stylesheet[0,92]
 
 ```
 @custom-media --b (--a) and (hover);@custom-media --a (width>1px);@media (--b) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

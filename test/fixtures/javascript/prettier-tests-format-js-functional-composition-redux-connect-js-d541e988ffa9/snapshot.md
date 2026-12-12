@@ -23,7 +23,8 @@ Program[0,89] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const ArtistInput = connect(mapStateToProps, mapDispatchToProps, mergeProps)(Component);
+const ArtistInput =
+  connect(mapStateToProps, mapDispatchToProps, mergeProps)(Component);
 ```
 
 ## prints {"mode":"minify"}: code

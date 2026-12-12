@@ -28,7 +28,7 @@ Stylesheet[0,38]
 
 ```
 .a:is(.b,input::-ms-expand) {
-color: red;
+  color: red;
 }
 ```
 

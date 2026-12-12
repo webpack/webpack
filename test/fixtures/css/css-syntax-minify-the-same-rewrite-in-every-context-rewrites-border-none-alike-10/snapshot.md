@@ -23,9 +23,9 @@ Stylesheet[0,24]
 
 ```
 .p {
-&:hover {
-border: none;
-}
+  &:hover {
+    border: none;
+  }
 }
 ```
 

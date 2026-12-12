@@ -29,6 +29,5 @@ Stylesheet[0,71]
 ## prints {"mode":"beautify"}: code
 
 ```
-::scroll-marker, ::scroll-marker-group, ::scroll-button(inline-end) {
-}
+::scroll-marker, ::scroll-marker-group, ::scroll-button(inline-end) {}
 ```

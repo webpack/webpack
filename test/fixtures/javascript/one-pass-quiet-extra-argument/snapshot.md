@@ -102,31 +102,31 @@ Program[0,383] sourceType="module"
 ```
 var count = 1;
 function report() {
-console.log("report");
+  console.log("report");
 }
 function run() {
-report(count);
+  report(count);
 }
 run();
 run();
 function warn() {
-console.log("warn");
+  console.log("warn");
 }
 function late() {
-try {
-warn(later);
-} catch (error) {
-console.log("dead zone");
-}
+  try {
+    warn(later);
+  } catch (error) {
+    console.log("dead zone");
+  }
 }
 late();
 let later = 2;
 late();
 function counted() {
-console.log(arguments.length);
+  console.log(arguments.length);
 }
 function pass() {
-counted(count);
+  counted(count);
 }
 pass();
 pass();

@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 path {
-fill: #ff0000;
+  fill: #ff0000;
 }
 ```
 

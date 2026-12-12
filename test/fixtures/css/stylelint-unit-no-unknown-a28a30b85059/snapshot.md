@@ -19,7 +19,7 @@ Stylesheet[0,19]
 
 ```
 a {
-width: 1e4pz;
+  width: 1e4pz;
 }
 ```
 

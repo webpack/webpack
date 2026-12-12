@@ -24,7 +24,7 @@ Program[0,135] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-define("foo/title", [ "my/cart", "my/inventory" ], function(cart, inventory) {});
+define("foo/title", ["my/cart", "my/inventory"], function(cart, inventory) {});
 ```
 
 ## prints {"mode":"minify"}: code

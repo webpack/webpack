@@ -18,7 +18,7 @@ Stylesheet[0,40]
 
 ```
 #\3A hover\3A focus\3A active {
-color: red;
+  color: red;
 }
 ```
 

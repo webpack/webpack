@@ -22,9 +22,8 @@ Stylesheet[0,28]
 
 ```
 a {
-a {
-}
---foo: red;
+  a {}
+  --foo: red;
 }
 ```
 

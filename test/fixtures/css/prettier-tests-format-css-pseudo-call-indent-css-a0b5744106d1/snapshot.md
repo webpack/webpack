@@ -196,11 +196,5 @@ Stylesheet[0,718]
 ## prints {"mode":"beautify"}: code
 
 ```
-:where(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}.foooooooooooooooooooo :where(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}:is(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}.foooooooooooooooooooo :is(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}:not(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}.foooooooooooooooooooo :not(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {
-}
+:where(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}.foooooooooooooooooooo :where(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}:is(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}.foooooooooooooooooooo :is(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}:not(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}.foooooooooooooooooooo :not(input:not([type="button"], [type="reset"], [type="submit"]), textarea, select) {}
 ```

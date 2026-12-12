@@ -62,14 +62,14 @@ Stylesheet[0,418]
 
 ```
 .unicode-ranges {
-unicode-range: U+26;
-unicode-range: U+0-7F;
-unicode-range: U+0025-00FF;
-unicode-range: U+4??;
-unicode-range: U+0025-00FF, U+4??;
+  unicode-range: U+26;
+  unicode-range: U+0-7F;
+  unicode-range: U+0025-00FF;
+  unicode-range: U+4??;
+  unicode-range: U+0025-00FF, U+4??;
 }@font-face {
-unicode-range: U+0F00, U+F000;
-unicode-range: U+0f00, U+f000;
+  unicode-range: U+0F00, U+F000;
+  unicode-range: U+0f00, U+f000;
 }
 ```
 

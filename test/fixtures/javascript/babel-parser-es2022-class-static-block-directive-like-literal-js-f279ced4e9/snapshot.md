@@ -32,11 +32,11 @@ Program[0,124] sourceType="module"
 
 ```
 class C {
-static foo() {}
-static {
-"use strict";
-this.bar = this.foo;
-}
+  static foo() {}
+  static {
+    "use strict";
+    this.bar = this.foo;
+  }
 }
 ```
 

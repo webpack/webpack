@@ -19,7 +19,10 @@ Document[0,106]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" width="100.5" height=".5" viewBox="0 0 100.5 .5">
+<svg
+  xmlns="http://www.w3.org/2000/svg" width="100.5" height=".5"
+  viewBox="0 0 100.5 .5"
+>
     test
 </svg>
 ```
@@ -28,6 +31,14 @@ Document[0,106]
 
 ```
 <svg height=".5" viewBox="0 0 100.5 .5" width="100.5" xmlns="http://www.w3.org/2000/svg">
+    test
+</svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="100.5" height=".5" viewBox="0 0 100.5 .5">
     test
 </svg>
 ```

@@ -25,7 +25,7 @@ Program[0,54] sourceType="module"
 
 ```
 a = "  @flow ";
-foo = {1: bar};
+foo = { 1: bar };
 ```
 
 ## prints {"mode":"minify"}: code

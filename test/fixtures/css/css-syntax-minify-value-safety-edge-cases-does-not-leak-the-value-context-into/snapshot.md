@@ -18,7 +18,7 @@ Stylesheet[0,16]
 
 ```
 #Face {
-color: red;
+  color: red;
 }
 ```
 

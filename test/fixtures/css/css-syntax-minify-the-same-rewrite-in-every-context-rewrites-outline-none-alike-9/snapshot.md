@@ -22,9 +22,9 @@ Stylesheet[0,20]
 
 ```
 .p {
-.a {
-outline: none;
-}
+  .a {
+    outline: none;
+  }
 }
 ```
 

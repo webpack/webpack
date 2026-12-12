@@ -21,9 +21,11 @@ Program[0,66] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class extends Base {
-constructor() {}
-});
+(
+  class extends Base {
+    constructor() {}
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

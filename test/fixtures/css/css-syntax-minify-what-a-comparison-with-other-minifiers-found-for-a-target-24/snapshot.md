@@ -34,8 +34,8 @@ Stylesheet[0,126]
 
 ```
 a {
-background-image: -webkit-linear-gradient(45deg,#ffffff26 25%,red);
-background-image: linear-gradient(45deg,#ffffff26 25%,red);
+  background-image: -webkit-linear-gradient(45deg,#ffffff26 25%,red);
+  background-image: linear-gradient(45deg,#ffffff26 25%,red);
 }
 ```
 

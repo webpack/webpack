@@ -27,7 +27,7 @@ Program[0,39] sourceType="module"
 
 ```
 function f(x, g) {
-return [ {[null]: 1}.a ];
+  return [{ [null]: 1 }.a];
 }
 ```
 

@@ -392,148 +392,148 @@ Stylesheet[0,2112]
 
 ```
 .parent {
-@at-root {
-.child1 {
-width: 100px;
-}
-.child2 {
-width: 200px;
-}
-}
+  @at-root {
+    .child1 {
+      width: 100px;
+    }
+    .child2 {
+      width: 200px;
+    }
+  }
 }.parent {
-@at-root {
-.child1 {
-width: 100px;
-}
-.child2 {
-width: 200px;
-}
-}
+  @at-root {
+    .child1 {
+      width: 100px;
+    }
+    .child2 {
+      width: 200px;
+    }
+  }
 }.parent {
-@at-root {
-.child1 {
-width: 100px;
-}
-.child2 {
-width: 200px;
-}
-}
+  @at-root {
+    .child1 {
+      width: 100px;
+    }
+    .child2 {
+      width: 200px;
+    }
+  }
 }.parent {
-@at-root {
-.child1 {
-width: 100px;
-}
-.child2 {
-width: 200px;
-}
-}
+  @at-root {
+    .child1 {
+      width: 100px;
+    }
+    .child2 {
+      width: 200px;
+    }
+  }
 }.parent {
-@at-root {
-.child1 {
-width: 100px;
-}
-.child2 {
-width: 200px;
-}
-}
+  @at-root {
+    .child1 {
+      width: 100px;
+    }
+    .child2 {
+      width: 200px;
+    }
+  }
 }.parent {
-@at-root {
-.child1 {
-width: 100px;
-}
-.child2 {
-width: 200px;
-}
-}
+  @at-root {
+    .child1 {
+      width: 100px;
+    }
+    .child2 {
+      width: 200px;
+    }
+  }
 }.parent {
-@at-root .child {
-width: 100px;
-}
+  @at-root .child {
+    width: 100px;
+  }
 }.parent {
-@at-root .child {
-width: 100px;
-}
+  @at-root .child {
+    width: 100px;
+  }
 }.parent {
-@at-root .child {
-width: 100px;
-}
+  @at-root .child {
+    width: 100px;
+  }
 }.parent {
-@at-root .child {
-width: 100px;
-}
+  @at-root .child {
+    width: 100px;
+  }
 }.parent {
-@at-root .child {
-width: 100px;
-}
+  @at-root .child {
+    width: 100px;
+  }
 }.parent {
-@at-root .child {
-width: 100px;
-}
+  @at-root .child {
+    width: 100px;
+  }
 }.parent {
-@at-root input[
+  @at-root input[
 type
 =
 'radio'
 ] {
-color: red;
-}
+    color: red;
+  }
 }@media print {
-.page {
-width: 8in;
-@at-root (with: media) {
-color: red;
-}
-}
+  .page {
+    width: 8in;
+    @at-root (with: media) {
+      color: red;
+    }
+  }
 }@media print {
-.page {
-width: 8in;
-@at-root (with: media) {
-color: red;
-}
-}
+  .page {
+    width: 8in;
+    @at-root (with: media) {
+      color: red;
+    }
+  }
 }@media print {
-.page {
-width: 8in;
-@at-root (with:media) {
-color: red;
-}
-}
+  .page {
+    width: 8in;
+    @at-root (with:media) {
+      color: red;
+    }
+  }
 }@media print {
-.page {
-width: 8in;
-@at-root ( with : media ) {
-color: red;
-}
-}
+  .page {
+    width: 8in;
+    @at-root ( with : media ) {
+      color: red;
+    }
+  }
 }@media print {
-.page {
-width: 8in;
-@at-root (  with  :  media  ) {
-color: red;
-}
-}
+  .page {
+    width: 8in;
+    @at-root (  with  :  media  ) {
+      color: red;
+    }
+  }
 }@media print {
-.page {
-width: 8in;
-@at-root (with: media) {
-color: red;
-}
-}
+  .page {
+    width: 8in;
+    @at-root (with: media) {
+      color: red;
+    }
+  }
 }@media print {
-.page {
-width: 8in;
-@at-root (
+  .page {
+    width: 8in;
+    @at-root (
 with
 :
 media
 ) {
-color: red;
-}
-}
+      color: red;
+    }
+  }
 }@media print {
-.page {
-width: 8in;
-@at-root (
+  .page {
+    width: 8in;
+    @at-root (
 
 with
 
@@ -542,16 +542,16 @@ with
 media
 
 ) {
-color: red;
-}
-}
+      color: red;
+    }
+  }
 }@media print {
-.page {
-width: 8in;
-@at-root (without: media) {
-color: red;
-}
-}
+  .page {
+    width: 8in;
+    @at-root (without: media) {
+      color: red;
+    }
+  }
 }
 ```
 

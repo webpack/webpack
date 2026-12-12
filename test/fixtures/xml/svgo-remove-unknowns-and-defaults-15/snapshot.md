@@ -29,7 +29,10 @@ Document[0,222]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg width="480" height="360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  width="480" height="360" xmlns="http://www.w3.org/2000/svg"
+  xmlns:xlink="http://www.w3.org/1999/xlink"
+>
   <text x="50" y="50">
     A <a xlink:href="#"><tspan>link around tspan</tspan></a> for testing
   </text>
@@ -42,4 +45,14 @@ Document[0,222]
 <svg height="360" width="480" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><text x="50" y="50">
     A <a xlink:href="#"><tspan>link around tspan</tspan></a> for testing
   </text></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg width="480" height="360" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <text x="50" y="50">
+    A <a xlink:href="#"><tspan>link around tspan</tspan></a> for testing
+  </text>
+</svg>
 ```

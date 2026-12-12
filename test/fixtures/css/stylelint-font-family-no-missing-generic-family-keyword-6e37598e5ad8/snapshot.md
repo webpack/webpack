@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 b {
-font-family: sans-serif;
+  font-family: sans-serif;
 }
 ```
 

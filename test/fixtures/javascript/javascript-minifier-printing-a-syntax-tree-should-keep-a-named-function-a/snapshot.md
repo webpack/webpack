@@ -30,11 +30,13 @@ Program[0,85] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-result = function f() {
-return class {
-static value=eval("typeof f");
-};
-}().value;
+result =
+  function f() {
+    return class {
+      static value=eval("typeof f");
+    };
+  }()
+    .value;
 ```
 
 ## prints {"mode":"minify"}: code

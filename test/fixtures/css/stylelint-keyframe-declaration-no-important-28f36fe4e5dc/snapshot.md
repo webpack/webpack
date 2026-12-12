@@ -23,9 +23,9 @@ Stylesheet[0,46]
 
 ```
 @keyframes important {
-from {
-margin: 1px;
-}
+  from {
+    margin: 1px;
+  }
 }
 ```
 

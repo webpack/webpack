@@ -17,6 +17,5 @@ Stylesheet[0,16]
 ## prints {"mode":"beautify"}: code
 
 ```
-@container '' {
-}
+@container '' {}
 ```

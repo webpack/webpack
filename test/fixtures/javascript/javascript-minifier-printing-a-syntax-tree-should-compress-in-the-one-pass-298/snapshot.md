@@ -28,8 +28,8 @@ Program[0,39] sourceType="module"
 
 ```
 function f(x) {
-if (!!x) return !0;
-return !1;
+  if (!!x) return !0;
+  return !1;
 }
 ```
 

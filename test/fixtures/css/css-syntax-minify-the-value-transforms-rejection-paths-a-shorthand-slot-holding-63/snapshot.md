@@ -27,7 +27,7 @@ Stylesheet[0,34]
 
 ```
 a {
-animation: x 1s ease linear(0,1);
+  animation: x 1s ease linear(0,1);
 }
 ```
 

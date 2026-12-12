@@ -37,8 +37,13 @@ Document[0,333]
   <filter id="a">
     <feGaussianBlur stdDeviation="1"/>
   </filter>
-  <g transform="matrix(0.6875,0,0,0.6875,20.34375,66.34375)" style="filter:url(#a)">
-    <path d="M 33.346591,-83.471591 L -10.744318,-36.471591 L -10.49989,-32.5" style="fill-opacity:1"/>
+  <g
+  transform="matrix(0.6875,0,0,0.6875,20.34375,66.34375)" style="filter:url(#a)"
+>
+    <path
+  d="M 33.346591,-83.471591 L -10.744318,-36.471591 L -10.49989,-32.5"
+  style="fill-opacity:1"
+/>
   </g>
 </svg>
 ```
@@ -47,4 +52,17 @@ Document[0,333]
 
 ```
 <svg viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg"><filter id="a"><feGaussianBlur stdDeviation="1"/></filter><g style="filter:url(#a)" transform="matrix(.6875 0 0 .6875 20.34375 66.34375)"><path d="M33.346591-83.471591-10.744318-36.471591-10.49989-32.5"/></g></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88">
+  <filter id="a">
+    <feGaussianBlur stdDeviation="1"/>
+  </filter>
+  <g transform="matrix(0.6875,0,0,0.6875,20.34375,66.34375)" style="filter:url(#a)">
+    <path d="M 33.346591,-83.471591 L -10.744318,-36.471591 L -10.49989,-32.5" style="fill-opacity:1"/>
+  </g>
+</svg>
 ```

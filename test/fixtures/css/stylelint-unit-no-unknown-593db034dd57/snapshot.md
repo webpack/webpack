@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-width: YoUr-func(1x);
+  width: YoUr-func(1x);
 }
 ```
 

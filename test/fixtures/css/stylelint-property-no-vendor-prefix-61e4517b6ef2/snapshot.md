@@ -19,7 +19,7 @@ Stylesheet[0,36]
 
 ```
 a {
--webkit-ANIMATION-DeLaY: 0.5s;
+  -webkit-ANIMATION-DeLaY: 0.5s;
 }
 ```
 

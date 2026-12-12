@@ -23,9 +23,9 @@ Stylesheet[0,46]
 
 ```
 @layer framework {
-h1 {
-background: white;
-}
+  h1 {
+    background: white;
+  }
 }
 ```
 

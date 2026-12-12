@@ -49,7 +49,7 @@ Document[0,305]
 		</linearGradient>
 	</g>
 </defs>
-<rect fill="url(#g1)" width="100" height="100" />
+<rect fill="url(#g1)" width="100" height="100"/>
 </svg>
 ```
 

@@ -20,8 +20,8 @@ Stylesheet[0,25]
 
 ```
 a {
-width: 1px;
-width: "var(";
+  width: 1px;
+  width: "var(";
 }
 ```
 

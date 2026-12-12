@@ -21,7 +21,7 @@ Stylesheet[0,40]
 
 ```
 a {
-color: contrast-color(var(--qux));
+  color: contrast-color(var(--qux));
 }
 ```
 

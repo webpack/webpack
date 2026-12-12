@@ -26,7 +26,7 @@ Stylesheet[0,38]
 
 ```
 a:NTH-CHILD(2n+1)[href="x"] {
-color: red;
+  color: red;
 }
 ```
 

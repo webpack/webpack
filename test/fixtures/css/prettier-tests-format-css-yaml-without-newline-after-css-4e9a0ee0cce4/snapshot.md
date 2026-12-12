@@ -33,7 +33,7 @@ Stylesheet[0,68]
 
 ```
 --- title: Title description: Description --- a {
-color: red;
+  color: red;
 }
 ```
 

@@ -173,31 +173,31 @@ Program[0,919] sourceType="module"
 ```
 var log = [];
 function step(name) {
-log.push(name);
-return name;
+  log.push(name);
+  return name;
 }
 function runtime(data) {
-var callback = data[2];
-if (callback) var result = callback("required");
+  var callback = data[2];
+  if (callback) var result = callback("required");
 }
 function branches(test) {
-if (test) var first = step("then"); else var second = step("else");
+  if (test) var first = step("then"); else var second = step("else");
 }
 function constants(test) {
-if (test) var unused = 1; else step("else");
+  if (test) var unused = 1; else step("else");
 }
 function nested(outer, inner) {
-if (outer) if (inner) var value = step("inner"); else step("dangling");
+  if (outer) if (inner) var value = step("inner"); else step("dangling");
 }
 function read(test) {
-if (test) var value = step("read");
-return value;
+  if (test) var value = step("read");
+  return value;
 }
 function kept(test) {
-if (test) var gone = step("gone"), value = 2;
-return value;
+  if (test) var gone = step("gone"), value = 2;
+  return value;
 }
-runtime([ 0, 0, step ]);
+runtime([0, 0, step]);
 branches(1);
 branches(0);
 constants(0);

@@ -29,9 +29,9 @@ Stylesheet[0,50]
 
 ```
 @container card (width>=400px) {
-.a {
-color: var(--c);
-}
+  .a {
+    color: var(--c);
+  }
 }
 ```
 

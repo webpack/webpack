@@ -19,7 +19,7 @@ Stylesheet[0,30]
 
 ```
 a {
-appearance: searchfield;
+  appearance: searchfield;
 }
 ```
 

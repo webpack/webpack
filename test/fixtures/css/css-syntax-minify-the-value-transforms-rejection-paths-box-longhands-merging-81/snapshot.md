@@ -23,7 +23,7 @@ Stylesheet[0,41]
 
 ```
 .a:not(:-ms-input-placeholder) {
-color: red;
+  color: red;
 }
 ```
 

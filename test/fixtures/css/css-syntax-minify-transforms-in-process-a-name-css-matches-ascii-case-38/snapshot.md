@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 a {
---x: DISPLAY GRID;
+  --x: DISPLAY GRID;
 }
 ```
 

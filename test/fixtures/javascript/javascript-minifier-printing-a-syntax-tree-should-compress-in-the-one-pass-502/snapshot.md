@@ -73,14 +73,18 @@ Program[0,139] sourceType="module"
 ```
 if (t) `${a()}${b()}`; else c();
 if (u) `${a()}${1}`; else c();
-(function() {
-if (t) return;
-`${a()}${b()}`;
-})();
-(function() {
-if (u) return;
-`${a()}${1}`;
-})();
+(
+  function() {
+    if (t) return;
+    `${a()}${b()}`;
+  }
+)();
+(
+  function() {
+    if (u) return;
+    `${a()}${1}`;
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

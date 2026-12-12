@@ -25,7 +25,7 @@ Stylesheet[0,44]
 
 ```
 a {
-animation: foo 0.8s ease-in-out -20ms;
+  animation: foo 0.8s ease-in-out -20ms;
 }
 ```
 

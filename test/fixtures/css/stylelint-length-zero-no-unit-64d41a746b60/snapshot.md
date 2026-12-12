@@ -31,7 +31,7 @@ Stylesheet[0,49]
 
 ```
 a {
-font: normal normal 400 16px / 0px cursive;
+  font: normal normal 400 16px / 0px cursive;
 }
 ```
 

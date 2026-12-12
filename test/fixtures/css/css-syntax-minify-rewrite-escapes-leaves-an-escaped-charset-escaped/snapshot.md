@@ -21,7 +21,7 @@ Stylesheet[0,24]
 
 ```
 @char\73 et "x";a {
-top: 0;
+  top: 0;
 }
 ```
 

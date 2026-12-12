@@ -24,10 +24,10 @@ Stylesheet[0,19]
 
 ```
 .t {
-top: 0;
-.t {
-top: 0;
-}
+  top: 0;
+  .t {
+    top: 0;
+  }
 }
 ```
 

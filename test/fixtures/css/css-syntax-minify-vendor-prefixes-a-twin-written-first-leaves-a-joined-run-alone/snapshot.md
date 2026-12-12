@@ -35,17 +35,17 @@ Stylesheet[0,81]
 
 ```
 @media screen {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }@media screen {
-b {
-color: red;
-}
+  b {
+    color: red;
+  }
 }@keyframes s {
-to {
-opacity: 1;
-}
+  to {
+    opacity: 1;
+  }
 }
 ```
 

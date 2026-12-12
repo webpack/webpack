@@ -20,8 +20,8 @@ Stylesheet[0,10]
 
 ```
 a {
-b: c;
-d: e;
+  b: c;
+  d: e;
 }
 ```
 

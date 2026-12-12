@@ -30,7 +30,7 @@ Stylesheet[0,47]
 
 ```
 a {
-padding: 10px calc(calc(1px* 2px) + 3px);
+  padding: 10px calc(calc(1px* 2px) + 3px);
 }
 ```
 

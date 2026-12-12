@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 :root {
---foo: 1px;
+  --foo: 1px;
 }
 ```
 

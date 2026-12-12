@@ -21,7 +21,7 @@ Stylesheet[0,40]
 
 ```
 [title="Something \"weird\""] {
-color: red;
+  color: red;
 }
 ```
 

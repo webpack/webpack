@@ -25,8 +25,8 @@ Program[0,41] sourceType="module"
 
 ```
 function f() {
-class Foo {}
-g(Foo, Foo);
+  class Foo {}
+  g(Foo, Foo);
 }
 ```
 

@@ -29,9 +29,9 @@ Stylesheet[0,68]
 
 ```
 @media not (max-resolution: -300dpi) {
-body {
-background: green;
-}
+  body {
+    background: green;
+  }
 }
 ```
 

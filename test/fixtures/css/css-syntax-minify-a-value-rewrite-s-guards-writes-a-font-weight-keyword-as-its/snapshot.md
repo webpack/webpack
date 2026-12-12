@@ -18,7 +18,7 @@ Stylesheet[0,23]
 
 ```
 a {
-font-weight: bold;
+  font-weight: bold;
 }
 ```
 

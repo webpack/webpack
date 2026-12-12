@@ -232,9 +232,9 @@ Program[0,781] sourceType="module"
 
 ```
 var use = console.log;
-var a = {b: 1}, b = 2, s = "x", y = "y";
+var a = { b: 1 }, b = 2, s = "x", y = "y";
 function f() {
-return [ 3 ];
+  return [3];
 }
 function x() {}
 use((() => {})(a.b));
@@ -253,14 +253,14 @@ use((() => {})("b" in a));
 use((() => {})(b * b));
 use((() => {})(/x/.test(s)));
 function g() {
-return (() => {})(`${a}`);
+  return (() => {})(`${a}`);
 }
 function h() {
-if (a) return (() => {})(/x/.test(s));
-return 1;
+  if (a) return (() => {})(/x/.test(s));
+  return 1;
 }
 function k() {
-var v = (() => {})(f());
+  var v = (() => {})(f());
 }
 use(g(), h(), k());
 ```

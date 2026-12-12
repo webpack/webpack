@@ -27,9 +27,9 @@ Stylesheet[0,112]
 
 ```
 a {
-grid-template-columns: repeat(3, 1fr);
-grid-template-rows: auto;
-grid-template-areas: "left center right";
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto;
+  grid-template-areas: "left center right";
 }
 ```
 

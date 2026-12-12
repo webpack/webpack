@@ -25,9 +25,9 @@ Program[0,50] sourceType="module"
 
 ```
 class Foo {
-async bar(promise) {
-await promise;
-}
+  async bar(promise) {
+    await promise;
+  }
 }
 ```
 

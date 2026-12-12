@@ -107,14 +107,14 @@ const t = html`
   </ol>
 `;
 export function foo() {
-return html`
+  return html`
     <div>
-              <pre>${JSON.stringify({a: 1, b: 2})}</pre>
+              <pre>${JSON.stringify({ a: 1, b: 2 })}</pre>
     </div>
   `;
 }
 const a = html`
-          ${{c: y}}
+          ${{ c: y }}
 `;
 ```
 

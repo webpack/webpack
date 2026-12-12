@@ -24,10 +24,10 @@ Stylesheet[0,51]
 
 ```
 .p {
-@media print {
-display: -webkit-flex;
-display: flex;
-}
+  @media print {
+    display: -webkit-flex;
+    display: flex;
+  }
 }
 ```
 

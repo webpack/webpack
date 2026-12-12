@@ -27,11 +27,11 @@ Stylesheet[0,40]
 
 ```
 h1 {
-color: red;
+  color: red;
 }h3 {
-color: blue;
+  color: blue;
 }.c {
-color: red;
+  color: red;
 }
 ```
 

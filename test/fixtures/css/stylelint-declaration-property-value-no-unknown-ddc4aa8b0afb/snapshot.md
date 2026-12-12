@@ -26,9 +26,9 @@ Stylesheet[0,71]
 
 ```
 @property --foo {
-syntax: "<color> | <image>";
+  syntax: "<color> | <image>";
 }a {
-top: var(--foo);
+  top: var(--foo);
 }
 ```
 

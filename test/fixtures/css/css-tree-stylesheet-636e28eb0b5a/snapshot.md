@@ -30,11 +30,11 @@ Stylesheet[0,63]
 
 ```
 @media (max-width:1000px) {
-top: 0;
-left: 0;
-width: 100%;
+  top: 0;
+  left: 0;
+  width: 100%;
 }* {
-color: red;
+  color: red;
 }
 ```
 

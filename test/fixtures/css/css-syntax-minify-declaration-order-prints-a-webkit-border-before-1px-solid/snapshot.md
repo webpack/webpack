@@ -22,8 +22,8 @@ Stylesheet[0,57]
 
 ```
 a {
--webkit-border-before: 1px solid;
-border-right-width: 2px;
+  -webkit-border-before: 1px solid;
+  border-right-width: 2px;
 }
 ```
 

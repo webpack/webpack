@@ -28,11 +28,9 @@ Stylesheet[0,45]
 
 ```
 @keyframes a {
-0% {
-}
+  0% {}
 }@keyframes b {
-0% {
-}
+  0% {}
 }
 ```
 

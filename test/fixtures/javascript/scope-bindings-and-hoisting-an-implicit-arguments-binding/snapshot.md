@@ -24,7 +24,7 @@ Program[0,61] sourceType="module"
 
 ```
 function f() {
-return arguments;
+  return arguments;
 }
 const g = () => arguments;
 ```

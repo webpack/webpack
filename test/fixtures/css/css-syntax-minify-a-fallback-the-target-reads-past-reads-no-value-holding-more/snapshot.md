@@ -24,8 +24,8 @@ Stylesheet[0,41]
 
 ```
 a {
-filter: none;
-filter: blur(1px) invert(1);
+  filter: none;
+  filter: blur(1px) invert(1);
 }
 ```
 

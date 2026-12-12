@@ -88,27 +88,27 @@ Program[0,383] sourceType="module"
 
 ```
 if (1) {
-a();
+  a();
 } else if (2) {
-a();
+  a();
 } else {
-a();
+  a();
 }
 if (1) {
-a();
+  a();
 } else if (2) {
-a();
+  a();
 } else {
-a();
+  a();
 }
 if (1) a(); else if (2) a(); else a();
 if (1) a(); else if (2) a(); else a();
 if (1) {
-a();
+  a();
 } else if (2) {
-a();
+  a();
 } else {
-a();
+  a();
 }
 ```
 

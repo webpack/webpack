@@ -25,8 +25,8 @@ Program[0,51] sourceType="module"
 
 ```
 {
-using using = of;
-for (using using of of) ;
+  using using = of;
+  for (using using of of) ;
 }
 ```
 

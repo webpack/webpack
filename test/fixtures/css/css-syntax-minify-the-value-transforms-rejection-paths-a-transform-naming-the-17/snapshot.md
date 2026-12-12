@@ -21,7 +21,7 @@ Stylesheet[0,32]
 
 ```
 a {
-transform: translate(10px,0em);
+  transform: translate(10px,0em);
 }
 ```
 

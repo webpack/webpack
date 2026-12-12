@@ -32,7 +32,7 @@ warning[6,7]:unexpected-right-curly-bracket
 
 ```
 .a .b }.c {
-color: red;
+  color: red;
 }
 ```
 

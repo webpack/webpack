@@ -25,7 +25,7 @@ Stylesheet[0,23]
 
 ```
 :not(a b c) {
-top: 0;
+  top: 0;
 }
 ```
 

@@ -30,10 +30,10 @@ Stylesheet[0,42]
 
 ```
 @supports (x:y) {
-.a,.b {
-left: 1px;
-right: 1px;
-}
+  .a,.b {
+    left: 1px;
+    right: 1px;
+  }
 }
 ```
 

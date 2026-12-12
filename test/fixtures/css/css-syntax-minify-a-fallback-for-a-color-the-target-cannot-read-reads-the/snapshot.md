@@ -35,7 +35,7 @@ Stylesheet[0,63]
 
 ```
 a {
-color: color-mix(in oklch,oklch(70% .3 30),oklch(50% .2 250));
+  color: color-mix(in oklch,oklch(70% .3 30),oklch(50% .2 250));
 }
 ```
 

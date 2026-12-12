@@ -107,9 +107,9 @@ const list = [];
 const listed = () => list;
 console.log(listed() !== listed());
 function scoped() {
-const box = {};
-const boxed = () => box;
-return boxed() === boxed();
+  const box = {};
+  const boxed = () => box;
+  return boxed() === boxed();
 }
 console.log(scoped());
 let later = {};

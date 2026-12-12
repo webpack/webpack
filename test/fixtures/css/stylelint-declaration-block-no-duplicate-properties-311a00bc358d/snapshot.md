@@ -25,10 +25,10 @@ Stylesheet[0,64]
 
 ```
 a {
-font-size: 16px;
-color: red;
-font-size: 1rem;
-color: blue;
+  font-size: 16px;
+  color: red;
+  font-size: 1rem;
+  color: blue;
 }
 ```
 

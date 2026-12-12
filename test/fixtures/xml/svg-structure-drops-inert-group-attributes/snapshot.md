@@ -63,7 +63,10 @@ Document[0,602]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg">
-	<g vector-effect="non-scaling-stroke" stop-color="red" stop-opacity=".5" flood-color="red" flood-opacity=".5" lighting-color="red" stroke="blue">
+	<g
+  vector-effect="non-scaling-stroke" stop-color="red" stop-opacity=".5"
+  flood-color="red" flood-opacity=".5" lighting-color="red" stroke="blue"
+>
 		<path d="M0 0h10"/>
 	</g>
 	<g lighting-color="red" fill="blue"><text>label</text><text>other</text></g>
@@ -81,4 +84,22 @@ Document[0,602]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0h10" stroke="blue"/><g fill="blue"><text>label</text><text>other</text></g><g flood-color="red"><filter flood-color="inherit" id="inherits"><feFlood flood-color="inherit"/></filter></g><g stop-color="red"><linearGradient id="styled"><stop style="stop-color:inherit"/></linearGradient></g><rect fill="url(#styled)" filter="url(#inherits)" height="1" width="1"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg">
+	<g vector-effect="non-scaling-stroke" stop-color="red" stop-opacity=".5" flood-color="red" flood-opacity=".5" lighting-color="red" stroke="blue">
+		<path d="M0 0h10"/>
+	</g>
+	<g lighting-color="red" fill="blue"><text>label</text><text>other</text></g>
+	<g flood-color="red">
+		<filter id="inherits" flood-color="inherit"><feFlood flood-color="inherit"/></filter>
+	</g>
+	<g stop-color="red">
+		<linearGradient id="styled"><stop style="stop-color:inherit"/></linearGradient>
+	</g>
+	<rect width="1" height="1" filter="url(#inherits)" fill="url(#styled)"/>
+</svg>
 ```

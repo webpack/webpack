@@ -25,7 +25,7 @@ Stylesheet[0,37]
 
 ```
 a {
-color: color(prophoto-rgb .5 .5 .5);
+  color: color(prophoto-rgb .5 .5 .5);
 }
 ```
 

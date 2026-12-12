@@ -21,7 +21,7 @@ Program[0,35] sourceType="module"
 
 ```
 function* bar() {
-yield class {};
+  yield class {};
 }
 ```
 

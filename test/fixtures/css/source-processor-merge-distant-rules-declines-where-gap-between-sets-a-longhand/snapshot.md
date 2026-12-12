@@ -29,11 +29,11 @@ Stylesheet[0,39]
 
 ```
 .a {
-row-gap: 1px;
+  row-gap: 1px;
 }.b {
-gap: 0;
+  gap: 0;
 }.c {
-row-gap: 1px;
+  row-gap: 1px;
 }
 ```
 

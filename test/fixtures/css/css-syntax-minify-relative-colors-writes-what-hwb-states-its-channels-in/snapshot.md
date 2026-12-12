@@ -27,7 +27,7 @@ Stylesheet[0,32]
 
 ```
 a {
-color: hwb(from #808080 h w b);
+  color: hwb(from #808080 h w b);
 }
 ```
 

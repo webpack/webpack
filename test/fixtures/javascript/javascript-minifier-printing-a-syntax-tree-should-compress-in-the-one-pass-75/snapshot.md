@@ -59,11 +59,11 @@ Program[0,98] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-a = [ Infinity ][0] / x;
-b = [ Infinity ][0] ** x;
-c = -[ Infinity ][0];
-d = [ Infinity ][0]?.toFixed();
-e = x / [ Infinity ][0];
+a = [Infinity][0] / x;
+b = [Infinity][0] ** x;
+c = -[Infinity][0];
+d = [Infinity][0]?.toFixed();
+e = x / [Infinity][0];
 ```
 
 ## prints {"mode":"minify"}: code

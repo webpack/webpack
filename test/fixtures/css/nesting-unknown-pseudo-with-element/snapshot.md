@@ -36,9 +36,9 @@ Stylesheet[0,55]
 
 ```
 .parent,:unknown,.z::before {
-.target {
-color: rgb(1,2,3);
-}
+  .target {
+    color: rgb(1,2,3);
+  }
 }
 ```
 

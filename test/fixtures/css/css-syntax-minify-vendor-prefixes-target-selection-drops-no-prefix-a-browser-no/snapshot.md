@@ -20,8 +20,8 @@ Stylesheet[0,46]
 
 ```
 a {
--webkit-border-radius: 5px;
-border-radius: 5px;
+  -webkit-border-radius: 5px;
+  border-radius: 5px;
 }
 ```
 

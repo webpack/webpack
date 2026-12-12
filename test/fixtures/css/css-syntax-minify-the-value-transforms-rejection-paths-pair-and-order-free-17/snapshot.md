@@ -20,8 +20,8 @@ Stylesheet[0,42]
 
 ```
 a {
-flex-wrap: inherit;
-flex-direction: column;
+  flex-wrap: inherit;
+  flex-direction: column;
 }
 ```
 

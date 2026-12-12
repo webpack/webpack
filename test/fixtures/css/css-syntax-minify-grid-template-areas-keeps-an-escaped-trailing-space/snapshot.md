@@ -22,9 +22,9 @@ Stylesheet[0,36]
 
 ```
 a {
-grid-template-areas: "a b\ ";
+  grid-template-areas: "a b\ ";
 }c {
-d: e;
+  d: e;
 }
 ```
 

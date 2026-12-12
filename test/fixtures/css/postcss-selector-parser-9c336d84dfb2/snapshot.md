@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 :root {
-color: red;
+  color: red;
 }
 ```
 

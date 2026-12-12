@@ -27,10 +27,10 @@ Program[0,71] sourceType="module"
 
 ```
 class C {
-static ["constructor"]() {}
-static get ["constructor"]() {
-return 1;
-}
+  static ["constructor"]() {}
+  static get ["constructor"]() {
+    return 1;
+  }
 }
 ```
 

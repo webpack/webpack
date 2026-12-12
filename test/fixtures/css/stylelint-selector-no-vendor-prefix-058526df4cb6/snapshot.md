@@ -22,7 +22,7 @@ Stylesheet[0,49]
 
 ```
 input::-webkit-input-placeholder {
-color: pink;
+  color: pink;
 }
 ```
 

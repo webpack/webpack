@@ -30,7 +30,10 @@ Document[0,208]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:test="http://" attr="val" x="0" y="10" test:attr="val" xml:space="preserve">
+<svg
+  version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:test="http://"
+  attr="val" x="0" y="10" test:attr="val" xml:space="preserve"
+>
     <rect fill="#000"/>
     <rect fill="#000" id="black-rect"/>
 </svg>
@@ -40,4 +43,13 @@ Document[0,208]
 
 ```
 <svg attr="val" test:attr="val" xml:space="preserve" xmlns="http://www.w3.org/2000/svg" xmlns:test="http://" y="10"><rect/><rect fill="#000" id="black-rect"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:test="http://" attr="val" x="0" y="10" test:attr="val" xml:space="preserve">
+    <rect fill="#000"/>
+    <rect fill="#000" id="black-rect"/>
+</svg>
 ```

@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
-place-content: baseline baseline;
+  place-content: baseline baseline;
 }
 ```
 

@@ -25,7 +25,7 @@ Stylesheet[0,50]
 
 ```
 a {
-border-color: green yellow WindowFrame blue;
+  border-color: green yellow WindowFrame blue;
 }
 ```
 

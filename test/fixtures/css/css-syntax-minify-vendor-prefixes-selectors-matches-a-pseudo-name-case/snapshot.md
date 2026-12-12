@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 ::PLACEHOLDER {
-color: red;
+  color: red;
 }
 ```
 

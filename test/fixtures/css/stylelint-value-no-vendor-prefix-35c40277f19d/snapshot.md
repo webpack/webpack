@@ -22,7 +22,7 @@ Stylesheet[0,49]
 
 ```
 a {
-display: inline -webkit-flex;
+  display: inline -webkit-flex;
 }
 ```
 

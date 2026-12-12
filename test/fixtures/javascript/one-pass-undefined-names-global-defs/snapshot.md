@@ -53,14 +53,16 @@ Program[0,327] sourceType="module"
 
 ```
 function sample() {
-var undefined;
-console.log(undefined + 1);
+  var undefined;
+  console.log(undefined + 1);
 }
 sample();
 console.log(undefined);
-(function(missing) {
-console.log(missing === undefined, undefined === 7);
-})();
+(
+  function(missing) {
+    console.log(missing === undefined, undefined === 7);
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

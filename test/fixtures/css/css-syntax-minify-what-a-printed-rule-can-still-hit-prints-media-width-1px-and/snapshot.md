@@ -33,9 +33,9 @@ Stylesheet[0,45]
 
 ```
 @media (width>=1px) and (height<=2px) {
-a {
-b: c;
-}
+  a {
+    b: c;
+  }
 }
 ```
 

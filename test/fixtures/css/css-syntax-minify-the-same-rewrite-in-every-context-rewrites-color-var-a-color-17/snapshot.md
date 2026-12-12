@@ -24,9 +24,9 @@ Stylesheet[0,27]
 
 ```
 .p {
-&:hover {
-color: var(--b);
-}
+  &:hover {
+    color: var(--b);
+  }
 }
 ```
 

@@ -23,10 +23,10 @@ Program[0,40] sourceType="module"
 
 ```
 function f() {
-switch (a) {
-case 1:
-return b;
-}
+  switch (a) {
+    case 1:
+    return b;
+  }
 }
 ```
 

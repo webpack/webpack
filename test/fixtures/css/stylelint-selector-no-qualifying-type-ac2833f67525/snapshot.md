@@ -22,7 +22,6 @@ Stylesheet[0,18]
 
 ```
 .class {
-&#id {
-}
+  &#id {}
 }
 ```

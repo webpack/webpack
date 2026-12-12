@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 .foo {
-display: -moz-box;
+  display: -moz-box;
 }
 ```
 

@@ -24,8 +24,8 @@ Program[0,38] sourceType="module"
 
 ```
 {
-function test() {}
-test();
+  function test() {}
+  test();
 }
 test();
 ```

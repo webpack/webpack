@@ -23,9 +23,9 @@ Stylesheet[0,24]
 
 ```
 @media print {
-z,a {
-top: 0;
-}
+  z,a {
+    top: 0;
+  }
 }
 ```
 

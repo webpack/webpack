@@ -37,9 +37,8 @@ Stylesheet[0,96]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --state {
-}button {
-background-color: if(style(--state: hover): gray; else: white;);
+@property --state {}button {
+  background-color: if(style(--state: hover): gray; else: white;);
 }
 ```
 

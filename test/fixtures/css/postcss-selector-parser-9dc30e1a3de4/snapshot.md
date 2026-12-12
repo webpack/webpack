@@ -30,7 +30,7 @@ Stylesheet[0,45]
 
 ```
 h1:not(.heading, .title, .content) {
-color: red;
+  color: red;
 }
 ```
 

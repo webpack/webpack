@@ -90,7 +90,7 @@ Program[0,391] sourceType="module"
 ```
 console.log(42?.toString(), "ab"?.toUpperCase(), 255?.toString(16));
 console.log(`x`?.repeat(2), "ab"?.toUpperCase().length, 42?.toString().x);
-console.log([ 1 ]?.concat(2));
+console.log([1]?.concat(2));
 console.log(null?.toString(), "abc".slice?.(1));
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,16]
 
 ```
 .test {
-color: red;
+  color: red;
 }
 ```
 

@@ -37,10 +37,10 @@ Program[0,43] sourceType="module"
 
 ```
 function f(t, o) {
-if (t) {
-o.a = 1;
-g();
-} else o.a = 2;
+  if (t) {
+    o.a = 1;
+    g();
+  } else o.a = 2;
 }
 ```
 

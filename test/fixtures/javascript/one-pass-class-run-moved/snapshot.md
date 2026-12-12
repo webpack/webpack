@@ -79,9 +79,9 @@ Program[0,322] sourceType="module"
 class First {}
 class Unread {}
 class Third {
-value() {
-return 3;
-}
+  value() {
+    return 3;
+  }
 }
 console.log(typeof new First, (new Third).value());
 class Fourth {}

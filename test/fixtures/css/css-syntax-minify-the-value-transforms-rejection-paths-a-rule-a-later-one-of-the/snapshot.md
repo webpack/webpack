@@ -37,21 +37,21 @@ Stylesheet[0,54]
 
 ```
 @media all {
-a {
-top: 1px;
-}
-b {
-x: 1;
-}
-a {
-top: 2px;
-}
-c {
-x: 1;
-}
-a {
-top: 3px;
-}
+  a {
+    top: 1px;
+  }
+  b {
+    x: 1;
+  }
+  a {
+    top: 2px;
+  }
+  c {
+    x: 1;
+  }
+  a {
+    top: 3px;
+  }
 }
 ```
 

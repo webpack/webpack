@@ -25,7 +25,7 @@ Stylesheet[0,38]
 
 ```
 a {
-display: block var(--foo, flow);
+  display: block var(--foo, flow);
 }
 ```
 

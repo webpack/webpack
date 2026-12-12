@@ -23,10 +23,9 @@ Stylesheet[0,29]
 
 ```
 .test {
-@test foo {
-@test foo {
-}
-}
+  @test foo {
+    @test foo {}
+  }
 }
 ```
 

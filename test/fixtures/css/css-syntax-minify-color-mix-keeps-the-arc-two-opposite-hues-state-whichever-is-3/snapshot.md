@@ -35,7 +35,7 @@ Stylesheet[0,61]
 
 ```
 a {
-color: color-mix(in hsl,hsl(200 50% 40%),hsl(19.5 50% 40%));
+  color: color-mix(in hsl,hsl(200 50% 40%),hsl(19.5 50% 40%));
 }
 ```
 

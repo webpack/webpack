@@ -31,12 +31,12 @@ Stylesheet[0,90]
 
 ```
 @supports (display:grid) {
-.a {
-position: relative;
-display: block;
-cursor: pointer;
-line-height: 0;
-}
+  .a {
+    position: relative;
+    display: block;
+    cursor: pointer;
+    line-height: 0;
+  }
 }
 ```
 

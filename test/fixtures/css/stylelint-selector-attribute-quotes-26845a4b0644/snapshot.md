@@ -38,6 +38,5 @@ Stylesheet[59,230]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[title=flower], a[class^=top], a[title~=text] {
-}
+a[title=flower], a[class^=top], a[title~=text] {}
 ```

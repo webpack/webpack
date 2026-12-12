@@ -22,9 +22,9 @@ Stylesheet[0,98]
 
 ```
 @atrule x y {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }
 ```
 

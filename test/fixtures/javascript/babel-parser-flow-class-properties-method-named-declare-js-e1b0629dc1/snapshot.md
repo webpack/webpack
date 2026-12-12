@@ -21,7 +21,7 @@ Program[0,27] sourceType="module"
 
 ```
 class A {
-declare() {}
+  declare() {}
 }
 ```
 

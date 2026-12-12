@@ -27,9 +27,9 @@ Stylesheet[0,42]
 
 ```
 a {
-color: red;
+  color: red;
 }a::after {
-color: red;
+  color: red;
 }
 ```
 

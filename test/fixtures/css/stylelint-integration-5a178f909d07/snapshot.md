@@ -20,7 +20,7 @@ Stylesheet[0,35]
 
 ```
 @example custom-ident {
-foo: red;
+  foo: red;
 }
 ```
 

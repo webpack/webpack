@@ -21,6 +21,5 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-ul.list::before {
-}
+ul.list::before {}
 ```

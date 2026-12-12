@@ -23,12 +23,14 @@ Program[0,27] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(class {
-#x;
-static {
-#x in a;
-}
-});
+(
+  class {
+    #x;
+    static {
+      #x in a;
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

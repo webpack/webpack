@@ -28,12 +28,12 @@ Stylesheet[0,29]
 
 ```
 a {
-&:hover {
-top: 0;
-}
-&.mix {
-top: 0;
-}
+  &:hover {
+    top: 0;
+  }
+  &.mix {
+    top: 0;
+  }
 }
 ```
 

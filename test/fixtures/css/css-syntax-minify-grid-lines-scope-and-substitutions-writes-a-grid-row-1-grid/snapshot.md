@@ -21,8 +21,8 @@ Stylesheet[0,29]
 
 ```
 .a {
-grid-row: 1;
-grid-row-end: 3;
+  grid-row: 1;
+  grid-row-end: 3;
 }
 ```
 

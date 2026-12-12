@@ -20,7 +20,7 @@ Stylesheet[0,34]
 
 ```
 a {
-content: attr(vAlUe-StRiNg);
+  content: attr(vAlUe-StRiNg);
 }
 ```
 

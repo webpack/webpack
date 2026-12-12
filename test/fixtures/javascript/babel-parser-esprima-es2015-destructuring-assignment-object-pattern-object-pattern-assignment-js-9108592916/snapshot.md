@@ -45,7 +45,7 @@ Program[0,86] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({a, a, a = a, [a]: {a}, a: some_call()[a], a: this.a} = 0);
+({ a, a, a = a, [a]: { a }, a: some_call()[a], a: this.a } = 0);
 ```
 
 ## prints {"mode":"minify"}: code

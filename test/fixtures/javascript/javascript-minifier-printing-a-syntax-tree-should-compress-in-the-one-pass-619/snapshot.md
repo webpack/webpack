@@ -72,9 +72,9 @@ x = (() => !a)()();
 x = `${(() => !a)()}`;
 x = (() => void a)()``;
 function q() {
-do {
-break;
-} while (e);
+  do {
+    break;
+  } while (e);
 }
 ```
 

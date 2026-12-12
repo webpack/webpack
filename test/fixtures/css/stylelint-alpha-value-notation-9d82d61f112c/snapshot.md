@@ -30,7 +30,7 @@ Stylesheet[0,46]
 
 ```
 @keyframes name {
-color: rgba(0, 0, 0, 45%);
+  color: rgba(0, 0, 0, 45%);
 }
 ```
 

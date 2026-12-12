@@ -25,9 +25,10 @@ Program[0,29] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = function f() {
-return f = 1, f;
-};
+x =
+  function f() {
+    return f = 1, f;
+  };
 ```
 
 ## prints {"mode":"minify"}: code

@@ -25,8 +25,8 @@ Program[0,47] sourceType="module"
 
 ```
 function f(x = y) {
-function y() {}
-return x;
+  function y() {}
+  return x;
 }
 ```
 

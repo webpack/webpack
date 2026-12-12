@@ -19,7 +19,7 @@ Stylesheet[0,35]
 
 ```
 a {
-font-size: 12px;
+  font-size: 12px;
 }
 ```
 

@@ -21,6 +21,5 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (max-height: 1000px) {
-}
+@media (max-height: 1000px) {}
 ```

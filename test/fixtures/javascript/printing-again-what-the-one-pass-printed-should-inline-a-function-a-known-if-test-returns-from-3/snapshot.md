@@ -34,13 +34,17 @@ Program[0,90] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-k((() => {
-if (g(), f(), 0) {
-return x();
-} else {
-return y();
-}
-})());
+k(
+  (
+    () => {
+      if (g(), f(), 0) {
+        return x();
+      } else {
+        return y();
+      }
+    }
+  )()
+);
 ```
 
 ## prints {"mode":"minify"}: code

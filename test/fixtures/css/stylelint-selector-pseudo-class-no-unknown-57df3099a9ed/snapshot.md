@@ -23,7 +23,6 @@ Stylesheet[0,38]
 
 ```
 ::-webkit-scrollbar {
-:horizontal {
-}
+  :horizontal {}
 }
 ```

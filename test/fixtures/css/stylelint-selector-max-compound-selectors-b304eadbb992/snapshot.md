@@ -30,7 +30,7 @@ Stylesheet[0,24]
 
 ```
 a c, d + e h {
-top: 0;
+  top: 0;
 }
 ```
 

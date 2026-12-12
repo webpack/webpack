@@ -34,9 +34,9 @@ Program[0,104] sourceType="module"
 
 ```
 function m() {
-f();
-var contraction = "(?:d|ll|m|re|s|t|ve)?";
-g("x" + contraction, "y" + contraction, contraction);
+  f();
+  var contraction = "(?:d|ll|m|re|s|t|ve)?";
+  g("x" + contraction, "y" + contraction, contraction);
 }
 ```
 

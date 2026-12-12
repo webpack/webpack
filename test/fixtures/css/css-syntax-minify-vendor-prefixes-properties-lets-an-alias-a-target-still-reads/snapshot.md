@@ -22,9 +22,9 @@ Stylesheet[0,63]
 
 ```
 a {
-flex-wrap: wrap;
--webkit-flex-direction: row;
-flex-direction: row;
+  flex-wrap: wrap;
+  -webkit-flex-direction: row;
+  flex-direction: row;
 }
 ```
 

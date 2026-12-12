@@ -27,7 +27,7 @@ Stylesheet[0,32]
 
 ```
 a {
-color: lab(from #808080 l a b);
+  color: lab(from #808080 l a b);
 }
 ```
 

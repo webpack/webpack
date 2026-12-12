@@ -27,8 +27,8 @@ Program[0,40] sourceType="module"
 
 ```
 function f(café) {
-café++;
-return café;
+  café++;
+  return café;
 }
 g(f);
 ```

@@ -21,6 +21,5 @@ Stylesheet[0,34]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (color-gamut: --bar-baz) {
-}
+@media (color-gamut: --bar-baz) {}
 ```

@@ -26,10 +26,10 @@ Stylesheet[0,37]
 
 ```
 .p {
-.a {
-color: var(--a);
-color: var(--b);
-}
+  .a {
+    color: var(--a);
+    color: var(--b);
+  }
 }
 ```
 

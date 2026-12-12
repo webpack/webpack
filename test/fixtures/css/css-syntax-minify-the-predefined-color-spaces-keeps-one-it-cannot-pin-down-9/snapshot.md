@@ -29,7 +29,7 @@ Stylesheet[0,32]
 
 ```
 a {
-color: color(srgb 1 0 0/.5/.5);
+  color: color(srgb 1 0 0/.5/.5);
 }
 ```
 

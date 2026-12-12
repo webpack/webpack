@@ -21,7 +21,7 @@ Stylesheet[0,46]
 
 ```
 [data-weird-attr="Something=weird"] {
-color: red;
+  color: red;
 }
 ```
 

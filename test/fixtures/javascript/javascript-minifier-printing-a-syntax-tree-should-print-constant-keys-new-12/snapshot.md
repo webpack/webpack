@@ -32,12 +32,12 @@ Program[0,59] sourceType="module"
 
 ```
 export class C {
-#a() {
-return 1;
-}
-m() {
-return eval("this.#a()");
-}
+  #a() {
+    return 1;
+  }
+  m() {
+    return eval("this.#a()");
+  }
 }
 ```
 

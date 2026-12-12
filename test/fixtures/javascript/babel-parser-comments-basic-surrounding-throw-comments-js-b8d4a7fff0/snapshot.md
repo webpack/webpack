@@ -19,7 +19,7 @@ Program[0,64] sourceType="module"
 
 ```
 function a() {
-throw 55;
+  throw 55;
 }
 ```
 

@@ -31,7 +31,7 @@ Stylesheet[0,72]
 
 ```
 @media (min-width:  700px) and (orientation:   landscape) {
-color: red;
+  color: red;
 }
 ```
 

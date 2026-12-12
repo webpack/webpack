@@ -23,7 +23,7 @@ Stylesheet[0,22]
 
 ```
 a {
-columns: calc(1 - 1);
+  columns: calc(1 - 1);
 }
 ```
 

@@ -21,7 +21,7 @@ Program[0,58] sourceType="module"
 
 ```
 class A {
-import() {}
+  import() {}
 }
 ```
 

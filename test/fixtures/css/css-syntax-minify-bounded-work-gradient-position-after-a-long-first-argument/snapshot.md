@@ -24,9 +24,9 @@ Stylesheet[0,849]
 ## prints {"mode":"beautify"}: code
 
 ```
-length 854, sha256 053b2f708871913e
+length 856, sha256 88595c5e579ea6e0
 .a {
-background: radial-gradient("a                                                                                                                                                                     
+  background: radial-gradient("a                                                                                                                                                                   
 …
                                                                                                                                                                                        "f(),red,blue);
 }

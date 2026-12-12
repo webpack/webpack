@@ -357,99 +357,124 @@ Program[0,1659] sourceType="module"
 ```
 var log = [];
 function note(s) {
-log.push(s);
+  log.push(s);
 }
 function a() {
-var t;
-(t = function(s) {
-note(s);
-})("a");
-return log.pop();
+  var t;
+  (
+    t = function(s) {
+      note(s);
+    }
+  )("a");
+  return log.pop();
 }
 function b() {
-var t;
-(t = function() {
-note("b");
-})?.();
-return log.pop();
+  var t;
+  (
+    t = function() {
+      note("b");
+    }
+  )?.();
+  return log.pop();
 }
 function c() {
-(function() {
-note("c");
-})?.();
-return log.pop();
+  (
+    function() {
+      note("c");
+    }
+  )?.();
+  return log.pop();
 }
 function d(x) {
-if (x) (function() {
-note("d");
-})?.();
-return log.pop();
+  if (x) (
+    function() {
+      note("d");
+    }
+  )?.();
+  return log.pop();
 }
 function e() {
-var t;
-return () => (t = {a: 1}).a;
+  var t;
+  return () => (t = { a: 1 }).a;
 }
 function g() {
-return () => ({a: 2}.a);
+  return () => ({ a: 2 }.a);
 }
 function h() {
-var t;
-return () => (t = {}).a`x`;
+  var t;
+  return () => (t = {}).a`x`;
 }
 function k() {
-return () => ({}.a)`x`;
+  return () => ({}.a)`x`;
 }
 function m() {
-var t;
-(t = function() {}.a)``;
+  var t;
+  (t = function() {}.a)``;
 }
 function n() {
-note("n");
-return function() {
-note(this === undefined ? "unbound" : "bound");
-}(log);
+  note("n");
+  return function() {
+    note(this === undefined ? "unbound" : "bound");
+  }(log);
 }
 function p(x) {
-return (() => {})(x);
+  return (() => {})(x);
 }
 function q() {
-var x;
-return (() => {})(x);
+  var x;
+  return (() => {})(x);
 }
 function r(x) {
-if (x) return (() => {})(x);
-note("r");
+  if (x) return (() => {})(x);
+  note("r");
 }
 function u() {
-return (() => {})(1), log.length;
+  return (() => {})(1), log.length;
 }
-[ a, b, c, function() {
-return d(1);
-}, function() {
-return e()();
-}, function() {
-return g()();
-}, function() {
-return h()();
-}, function() {
-return k()();
-}, m, function() {
-n();
-return log.join();
-}, function() {
-return p(1);
-}, q, function() {
-r(1);
-r(0);
-return log.join();
-}, u ].forEach(function(run, i) {
-log.length = 0;
-try {
-console.log(i, String(run()));
-} catch (err) {
-console.log(i, err.constructor.name);
-}
-});
+[
+  a,
+  b,
+  c,
+  function() {
+    return d(1);
+  },
+  function() {
+    return e()();
+  },
+  function() {
+    return g()();
+  },
+  function() {
+    return h()();
+  },
+  function() {
+    return k()();
+  },
+  m,
+  function() {
+    n();
+    return log.join();
+  },
+  function() {
+    return p(1);
+  },
+  q,
+  function() {
+    r(1);
+    r(0);
+    return log.join();
+  },
+  u
+].forEach(
+  function(run, i) {
+    log.length = 0;
+    try {
+      console.log(i, String(run()));
+    } catch (err) {
+      console.log(i, err.constructor.name);
+    }
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -30,12 +30,12 @@ Program[0,30] sourceType="module"
 
 ```
 function f() {
-g();
-{
-h();
-k();
-}
-m();
+  g();
+  {
+    h();
+    k();
+  }
+  m();
 }
 ```
 

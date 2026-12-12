@@ -47,9 +47,9 @@ Stylesheet[0,191]
 
 ```
 @custom-selector :--button button,.button;@custom-selector :--enter :hover,:focus;:--button {
-display: inline-block;
+  display: inline-block;
 }:--button:--enter {
-text-decoration: underline;
+  text-decoration: underline;
 }
 ```
 

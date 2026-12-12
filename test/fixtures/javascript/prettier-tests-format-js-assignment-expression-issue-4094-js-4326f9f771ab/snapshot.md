@@ -31,7 +31,8 @@ Program[0,102] sourceType="module"
 
 ```
 if (something) {
-const otherBrandsWithThisAdjacencyCount123 = Object.values(edge.to.edges).length;
+  const otherBrandsWithThisAdjacencyCount123 =
+    Object.values(edge.to.edges).length;
 }
 ```
 

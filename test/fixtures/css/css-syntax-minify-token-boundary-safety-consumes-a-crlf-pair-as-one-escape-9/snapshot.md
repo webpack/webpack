@@ -18,7 +18,7 @@ Stylesheet[0,17]
 ## prints {"mode":"beautify"}: code
 
 ```
-"a {\n--x: \\31\r\n/**/c;\n}"
+"a {\n  --x: \\31\r\n/**/c;\n}"
 ```
 
 ## prints {"mode":"minify"}: code

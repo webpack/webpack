@@ -29,7 +29,7 @@ Stylesheet[0,30]
 
 ```
 a {
-color: rgb(from red r g b/2);
+  color: rgb(from red r g b/2);
 }
 ```
 

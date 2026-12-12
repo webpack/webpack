@@ -44,7 +44,10 @@ Document[0,425]
 ## prints {"mode":"beautify"}: code
 
 ```
-<?xml version="1.0"?><!DOCTYPE svg [ <!ENTITY ns "http://www.w3.org/2000/svg"> <!ATTLIST svg version CDATA "1.1"> ]><svg xmlns="&ns;" viewBox="0 0 10 10" data-q='say "hi"' data-both='it&apos;s "q"' data-ws="a b&#10;c">
+<?xml version="1.0"?><!DOCTYPE svg [ <!ENTITY ns "http://www.w3.org/2000/svg"> <!ATTLIST svg version CDATA "1.1"> ]><svg
+  xmlns="&ns;" viewBox="0 0 10 10" data-q='say "hi"' data-both='it&apos;s "q"'
+  data-ws="a b&#10;c"
+>
   <title>A &amp; B &gt; C</title>
   <g/>
   <path d="M0 0L10 10"/>

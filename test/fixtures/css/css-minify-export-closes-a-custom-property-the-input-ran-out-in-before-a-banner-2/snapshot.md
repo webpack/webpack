@@ -20,7 +20,7 @@ Stylesheet[11,22]
 
 ```
 /*! keep */.b {
---x: {foo};
+  --x: {foo};
 }
 ```
 

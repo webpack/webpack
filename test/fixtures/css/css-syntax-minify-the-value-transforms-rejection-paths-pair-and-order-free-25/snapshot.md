@@ -22,9 +22,9 @@ Stylesheet[0,50]
 
 ```
 a {
-flex-grow: 1;
-flex-shrink: inherit;
-flex-basis: auto;
+  flex-grow: 1;
+  flex-shrink: inherit;
+  flex-basis: auto;
 }
 ```
 

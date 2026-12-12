@@ -24,10 +24,10 @@ Stylesheet[0,63]
 
 ```
 a {
-cursor: pointer;
-line-height: 0;
-display: block;
-position: relative;
+  cursor: pointer;
+  line-height: 0;
+  display: block;
+  position: relative;
 }
 ```
 

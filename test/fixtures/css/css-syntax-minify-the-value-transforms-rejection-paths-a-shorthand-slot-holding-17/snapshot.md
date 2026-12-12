@@ -20,7 +20,7 @@ Stylesheet[0,21]
 
 ```
 a {
-border: none medium;
+  border: none medium;
 }
 ```
 

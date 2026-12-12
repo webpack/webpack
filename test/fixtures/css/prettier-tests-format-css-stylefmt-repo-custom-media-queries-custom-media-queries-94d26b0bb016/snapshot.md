@@ -36,9 +36,9 @@ Stylesheet[0,119]
 
 ```
 @custom-media --small-viewport ( max-width:30em   );@media (      --small-viewport    ) {
-.rule {
-color: blue;
-}
+  .rule {
+    color: blue;
+  }
 }
 ```
 

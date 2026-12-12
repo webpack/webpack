@@ -23,9 +23,9 @@ Program[0,55] sourceType="module"
 ```
 debugger;
 function outer() {
-if (outer) {
-debugger;
-}
+  if (outer) {
+    debugger;
+  }
 }
 ```
 

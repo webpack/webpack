@@ -30,13 +30,13 @@ Stylesheet[0,50]
 
 ```
 a {
-color: red;
-&:autofill {
-color: blue;
-}
-& b {
-color: teal;
-}
+  color: red;
+  &:autofill {
+    color: blue;
+  }
+  & b {
+    color: teal;
+  }
 }
 ```
 

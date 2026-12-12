@@ -18,7 +18,7 @@ Stylesheet[0,36]
 
 ```
 @font-face {
-font-family: Gentium;
+  font-family: Gentium;
 }
 ```
 

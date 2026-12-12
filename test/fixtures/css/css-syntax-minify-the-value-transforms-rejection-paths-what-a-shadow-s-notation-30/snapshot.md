@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 a {
-stroke-dasharray: 1 0 0;
+  stroke-dasharray: 1 0 0;
 }
 ```
 

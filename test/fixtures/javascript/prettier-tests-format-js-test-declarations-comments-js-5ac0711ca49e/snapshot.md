@@ -55,18 +55,33 @@ Program[0,340] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-test("comments after callback", () => {
-run();
-}, 6e4);
-it("comments before timeout", function(done) {
-done();
-}, 6e4);
-describe.only("comments after callback", () => {
-run();
-}, 6e4);
-test("comments before callback", () => {
-run();
-});
+test(
+  "comments after callback",
+  () => {
+    run();
+  },
+  6e4
+);
+it(
+  "comments before timeout",
+  function(done) {
+    done();
+  },
+  6e4
+);
+describe.only(
+  "comments after callback",
+  () => {
+    run();
+  },
+  6e4
+);
+test(
+  "comments before callback",
+  () => {
+    run();
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

@@ -21,6 +21,6 @@ Stylesheet[0,34]
 
 ```
 @media all {
-@charset "utf-8";
+  @charset "utf-8";
 }
 ```

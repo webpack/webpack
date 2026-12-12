@@ -40,24 +40,18 @@ warning[0,100]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<img src="a"
-srcset="
+<img src="a" srcset="
  should-not-format  400w 100h,
        should-not-format  500w 200h
-"
- alt=""/>
+" alt=""/>
 
-<img src="a"
-srcset="
+<img src="a" srcset="
  should-not-format ,, should-not-format 0q,,,
-"
- alt=""/>
+" alt=""/>
 
-<img src="a"
-srcset=",,,"/>
+<img src="a" srcset=",,,"/>
 
-<img src="a"
-srcset="   "/>
+<img src="a" srcset="   "/>
 
 ```
 

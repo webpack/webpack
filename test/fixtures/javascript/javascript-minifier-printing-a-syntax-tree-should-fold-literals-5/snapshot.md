@@ -50,7 +50,7 @@ Program[0,105] sourceType="module"
 ```
 RegExp.prototype.toString = f;
 BigInt.prototype.toString = g;
-x = [ /a/.toString(), 1n.toString(), "" + /b/, `${/c/}` ];
+x = [/a/.toString(), 1n.toString(), "" + /b/, `${/c/}`];
 ```
 
 ## prints {"mode":"minify"}: code

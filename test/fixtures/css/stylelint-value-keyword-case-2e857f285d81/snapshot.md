@@ -19,7 +19,7 @@ Stylesheet[0,45]
 
 ```
 ol {
-list-style-type: custom-counter-style;
+  list-style-type: custom-counter-style;
 }
 ```
 

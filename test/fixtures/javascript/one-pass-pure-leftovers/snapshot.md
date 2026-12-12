@@ -187,17 +187,17 @@ n = 0;
 for (;;) if (n++ < 2) seen.push(n); else break;
 console.log(seen.join());
 for (async () => 1; ;) break;
-for (1; seen.push("test"); ) break;
+for (1; seen.push("test");) break;
 if (n) for (1; ;) break;
-for (n = 5; seen.push("init"); ) break;
+for (n = 5; seen.push("init");) break;
 console.log(n, seen.join());
-[ 1 ].concat(2);
-[ 1 ].concat([ 2 ], 3).concat(4);
+[1].concat(2);
+[1].concat([2], 3).concat(4);
 BigInt(3n);
-console.log([ 1 ].concat(2).length, typeof BigInt(3n));
-[ seen.push("element") ].concat(2);
-[ 1 ].concat([ seen.push("argument") ]);
-[ 1 ].concat(seen);
+console.log([1].concat(2).length, typeof BigInt(3n));
+[seen.push("element")].concat(2);
+[1].concat([seen.push("argument")]);
+[1].concat(seen);
 console.log(seen.join());
 ```
 

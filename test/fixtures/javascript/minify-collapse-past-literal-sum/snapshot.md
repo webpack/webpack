@@ -87,20 +87,29 @@ Program[0,490] sourceType="module"
 
 ```
 function warnUnsafe(names) {
-if (names.size > 0) {
-var sorted = sortNames(names);
-error("Using UNSAFE_componentWillMount in strict mode is not recommended. " + "Please update the following components: %s", sorted);
-}
+  if (names.size > 0) {
+    var sorted = sortNames(names);
+    error(
+      "Using UNSAFE_componentWillMount in strict mode is not recommended. " +
+        "Please update the following components: %s",
+      sorted
+    );
+  }
 }
 function keepsBigIntSum(names) {
-var sorted = sortNames(names);
-error(1n + 2n, sorted);
+  var sorted = sortNames(names);
+  error(1n + 2n, sorted);
 }
 function keepsRegExpSum(names) {
-var sorted = sortNames(names);
-error(/a/ + "b", sorted);
+  var sorted = sortNames(names);
+  error(/a/ + "b", sorted);
 }
-module.exports = {warnUnsafe: warnUnsafe, keepsBigIntSum: keepsBigIntSum, keepsRegExpSum: keepsRegExpSum};
+module.exports =
+  {
+    warnUnsafe: warnUnsafe,
+    keepsBigIntSum: keepsBigIntSum,
+    keepsRegExpSum: keepsRegExpSum
+  };
 ```
 
 ## prints {"mode":"minify"}: code

@@ -20,7 +20,7 @@ Stylesheet[0,25]
 
 ```
 a {
-z-index: sign(-10);
+  z-index: sign(-10);
 }
 ```
 

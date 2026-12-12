@@ -21,8 +21,8 @@ Program[0,21] sourceType="module"
 
 ```
 class A {
-get;
-set;
+  get;
+  set;
 }
 ```
 

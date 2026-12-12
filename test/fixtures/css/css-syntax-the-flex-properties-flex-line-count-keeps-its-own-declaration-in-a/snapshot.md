@@ -29,11 +29,11 @@ Stylesheet[0,52]
 
 ```
 .a {
-flex-line-count: 2;
+  flex-line-count: 2;
 }.b {
-flex: 1;
+  flex: 1;
 }.c {
-flex-line-count: 2;
+  flex-line-count: 2;
 }
 ```
 

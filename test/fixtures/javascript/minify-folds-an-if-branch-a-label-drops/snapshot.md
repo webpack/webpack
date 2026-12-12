@@ -114,8 +114,8 @@ Program[0,395] sourceType="module"
 ```
 var log = [];
 function check(value) {
-log.push("check");
-return value;
+  log.push("check");
+  return value;
 }
 if (check(1)) labeled: log.push("then"); else log.push("else");
 if (check(0)) log.push("then"); else other: log.push("else");

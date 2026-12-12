@@ -29,7 +29,7 @@ Stylesheet[0,43]
 
 ```
 a {
-color: color-mix(in oklch, red 37%, blue);
+  color: color-mix(in oklch, red 37%, blue);
 }
 ```
 

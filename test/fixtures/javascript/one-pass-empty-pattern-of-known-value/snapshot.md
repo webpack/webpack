@@ -100,25 +100,25 @@ Program[0,447] sourceType="module"
 ```
 var {} = Math;
 let {} = "text", [] = [];
-const {} = 1, kept = Object.keys({a: 1});
+const {} = 1, kept = Object.keys({ a: 1 });
 console.log(kept);
 try {
-var {} = null;
+  var {} = null;
 } catch (e) {
-console.log("null throws");
+  console.log("null throws");
 }
 try {
-let {} = undefined;
+  let {} = undefined;
 } catch (e) {
-console.log("undefined throws");
+  console.log("undefined throws");
 }
 function shadowed() {
-var Math;
-try {
-var {} = Math;
-} catch (e) {
-console.log("shadowed throws");
-}
+  var Math;
+  try {
+    var {} = Math;
+  } catch (e) {
+    console.log("shadowed throws");
+  }
 }
 shadowed();
 ```

@@ -17,7 +17,7 @@ Stylesheet[0,30]
 
 ```
 @font-face {
-unicode-range: auto;
+  unicode-range: auto;
 }
 ```
 

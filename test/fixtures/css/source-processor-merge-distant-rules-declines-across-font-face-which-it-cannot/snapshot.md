@@ -29,12 +29,12 @@ Stylesheet[0,68]
 
 ```
 .a {
-color: red;
+  color: red;
 }@font-face {
-font-family: x;
-src: url(a.woff2);
+  font-family: x;
+  src: url(a.woff2);
 }.c {
-color: red;
+  color: red;
 }
 ```
 

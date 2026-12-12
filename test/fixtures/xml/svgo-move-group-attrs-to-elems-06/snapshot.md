@@ -30,7 +30,9 @@ Document[0,254]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
     <g transform="translate(0 -140)">
         <path id="c" transform="scale(.5)" d="M0,0 L10,20"/>
     </g>
@@ -42,4 +44,15 @@ Document[0,254]
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"><g transform="translate(0 -140)"><path transform="scale(.5)" d="M0 0l10 20" id="c"/></g><use transform="translate(-140)" xlink:href="#c"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <g transform="translate(0 -140)">
+        <path id="c" transform="scale(.5)" d="M0,0 L10,20"/>
+    </g>
+    <use xlink:href="#c" transform="translate(-140)"/>
+</svg>
 ```

@@ -19,7 +19,7 @@ Stylesheet[0,34]
 
 ```
 a {
-container-type: scroll-state;
+  container-type: scroll-state;
 }
 ```
 

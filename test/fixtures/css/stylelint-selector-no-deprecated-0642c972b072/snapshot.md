@@ -21,7 +21,5 @@ Stylesheet[0,32]
 ## prints {"mode":"beautify"}: code
 
 ```
-:-webkit-any() {
-}:-moz-any() {
-}
+:-webkit-any() {}:-moz-any() {}
 ```

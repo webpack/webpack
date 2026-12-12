@@ -41,7 +41,7 @@ Program[0,66] sourceType="module"
 ```
 var a = 1, b;
 {
-let c = 2;
+  let c = 2;
 }
 d = 3;
 for (var i = 0; i < 3; i++) {}

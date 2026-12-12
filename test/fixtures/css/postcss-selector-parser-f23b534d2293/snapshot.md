@@ -23,7 +23,7 @@ Stylesheet[0,23]
 
 ```
 [*|bar] {
-color: red;
+  color: red;
 }
 ```
 

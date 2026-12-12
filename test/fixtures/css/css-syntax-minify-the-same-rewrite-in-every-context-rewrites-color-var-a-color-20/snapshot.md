@@ -25,10 +25,10 @@ Stylesheet[0,47]
 
 ```
 @keyframes k {
-0% {
-color: var(--a);
-color: var(--b);
-}
+  0% {
+    color: var(--a);
+    color: var(--b);
+  }
 }
 ```
 

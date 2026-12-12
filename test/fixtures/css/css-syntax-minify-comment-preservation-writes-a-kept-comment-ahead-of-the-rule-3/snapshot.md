@@ -25,9 +25,9 @@ Stylesheet[0,48]
 
 ```
 a {
-color: red;
+  color: red;
 }b {
-color: red;
+  color: red;
 }/*! c */@import "x.css";
 ```
 

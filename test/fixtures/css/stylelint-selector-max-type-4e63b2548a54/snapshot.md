@@ -20,6 +20,5 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo:nth-child(odd) {
-}
+.foo:nth-child(odd) {}
 ```

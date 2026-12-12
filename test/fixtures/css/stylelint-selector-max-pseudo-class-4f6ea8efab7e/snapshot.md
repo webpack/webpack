@@ -22,6 +22,5 @@ Stylesheet[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo .bar:first-child {
-}
+.foo .bar:first-child {}
 ```

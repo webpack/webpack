@@ -27,9 +27,9 @@ Stylesheet[0,153]
 
 ```
 @atrule x,y f(/*test*/1/*test*/+/*test*/2/*test*/) {
-s {
-p: v;
-}
+  s {
+    p: v;
+  }
 }
 ```
 

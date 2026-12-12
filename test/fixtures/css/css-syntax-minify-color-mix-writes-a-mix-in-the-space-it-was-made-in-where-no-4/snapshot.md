@@ -41,7 +41,7 @@ Stylesheet[0,76]
 
 ```
 a {
-color: color-mix(in oklch longer hue, oklch(70% .3 30), oklch(50% .2 250));
+  color: color-mix(in oklch longer hue, oklch(70% .3 30), oklch(50% .2 250));
 }
 ```
 

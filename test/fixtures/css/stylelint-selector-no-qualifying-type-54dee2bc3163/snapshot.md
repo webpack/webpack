@@ -23,7 +23,6 @@ Stylesheet[0,25]
 
 ```
 .class {
-&.class-two {
-}
+  &.class-two {}
 }
 ```

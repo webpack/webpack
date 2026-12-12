@@ -24,9 +24,9 @@ Stylesheet[0,36]
 
 ```
 .gone\.x {
-color: red;
+  color: red;
 }.kept {
-color: blue;
+  color: blue;
 }
 ```
 

@@ -22,10 +22,10 @@ Stylesheet[0,41]
 
 ```
 @page {
-foo: 0;
-@top-center {
-bar: 0;
-}
+  foo: 0;
+  @top-center {
+    bar: 0;
+  }
 }
 ```
 

@@ -173,10 +173,39 @@ Program[0,2171] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ !(octahedralAnteaterGenerator || stellatedFossilProcessor), +(octahedralAnteaterGenerator && stellatedFossilProcessor), typeof (octahedralAnteaterGenerator ?? stellatedFossilProcessor) ];
-if (!(node.type === "ImportExpression" || node.type === "TSImportType" || node.type === "TSExternalModuleReference" || node.type === "CallExpression" && !node.optional && isNodeMatches(node.callee, moduleImportCallees))) {}
-const argsOptEligible = !state.deopted && !(grandparentPath.isAssignmentExpression() && parentPath.node === grandparentPath.node.left || grandparentPath.isLVal() || grandparentPath.isForXStatement() || grandparentPath.isUpdateExpression() || grandparentPath.isUnaryExpression({operator: "delete"}) || (grandparentPath.isCallExpression() || grandparentPath.isNewExpression()) && parentPath.node === grandparentPath.node.callee);
-const foo = () => !!(Number.isInteger(deleted.version) && Number.isInteger(inserted.version) && deleted.version >= 0 && inserted.version >= 0 && deleted.version !== inserted.version);
+[
+  !(octahedralAnteaterGenerator || stellatedFossilProcessor),
+  +(octahedralAnteaterGenerator && stellatedFossilProcessor),
+  typeof (octahedralAnteaterGenerator ?? stellatedFossilProcessor)
+];
+if (
+  !(
+      node.type === "ImportExpression" || node.type === "TSImportType" ||
+      node.type === "TSExternalModuleReference" || node.type ===
+          "CallExpression" &&
+        !node.optional &&
+        isNodeMatches(node.callee, moduleImportCallees)
+    )
+) {}
+const argsOptEligible =
+  !state.deopted &&
+  !(
+      grandparentPath.isAssignmentExpression() &&
+        parentPath.node === grandparentPath.node.left ||
+      grandparentPath.isLVal() ||
+      grandparentPath.isForXStatement() ||
+      grandparentPath.isUpdateExpression() ||
+      grandparentPath.isUnaryExpression({ operator: "delete" }) || (
+            grandparentPath.isCallExpression() || grandparentPath.isNewExpression()
+          ) &&
+        parentPath.node === grandparentPath.node.callee
+    );
+const foo =
+  () => !!(
+      Number.isInteger(deleted.version) && Number.isInteger(inserted.version) &&
+      deleted.version >= 0 &&
+      inserted.version >= 0 && deleted.version !== inserted.version
+    );
 ```
 
 ## prints {"mode":"minify"}: code

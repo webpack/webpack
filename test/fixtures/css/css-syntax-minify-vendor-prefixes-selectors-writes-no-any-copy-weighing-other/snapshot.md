@@ -24,7 +24,7 @@ Stylesheet[0,21]
 
 ```
 :is(a,b) c {
-color: red;
+  color: red;
 }
 ```
 

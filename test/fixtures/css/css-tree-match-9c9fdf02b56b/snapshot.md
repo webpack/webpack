@@ -18,7 +18,7 @@ Stylesheet[0,11]
 
 ```
 a {
-p: revert;
+  p: revert;
 }
 ```
 

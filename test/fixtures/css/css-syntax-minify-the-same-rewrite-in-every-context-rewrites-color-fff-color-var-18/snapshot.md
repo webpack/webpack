@@ -29,10 +29,10 @@ Stylesheet[0,52]
 
 ```
 .p {
-@media (width>=600px) {
-color: #fff;
-color: var(--c);
-}
+  @media (width>=600px) {
+    color: #fff;
+    color: var(--c);
+  }
 }
 ```
 

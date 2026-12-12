@@ -43,9 +43,9 @@ Stylesheet[0,104]
 
 ```
 @custom-media --a (min-width:30em);@custom-media --b (--a) and (pointer:fine);@media (--b) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

@@ -34,5 +34,13 @@ Program[0,84] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
+console.log(
+  `${globalThis.name} has $${"{x}"} and ${`a$`}{y} and ${`b$`}${"{z}"}`
+);
+```
+
+## prints {"mode":"minify"}: code
+
+```
 console.log(`${globalThis.name} has $${"{x}"} and ${`a$`}{y} and ${`b$`}${"{z}"}`);
 ```

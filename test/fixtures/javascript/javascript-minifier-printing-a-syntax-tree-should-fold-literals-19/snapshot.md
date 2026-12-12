@@ -55,7 +55,15 @@ Program[0,139] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ "abcdef/b./".indexOf(/b./), "abcdef1,2".indexOf([ 1, 2 ]), "ab".includes(/b/), "ab".startsWith([ 1 ]), "a".concat([ 1, 2 ], /x/), "a".indexOf([ f() ]) ];
+x =
+  [
+    "abcdef/b./".indexOf(/b./),
+    "abcdef1,2".indexOf([1, 2]),
+    "ab".includes(/b/),
+    "ab".startsWith([1]),
+    "a".concat([1, 2], /x/),
+    "a".indexOf([f()])
+  ];
 ```
 
 ## prints {"mode":"minify"}: code

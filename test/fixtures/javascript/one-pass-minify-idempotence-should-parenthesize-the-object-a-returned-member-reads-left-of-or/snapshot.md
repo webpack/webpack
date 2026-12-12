@@ -27,7 +27,7 @@ Program[0,21] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(d => d.b)({a: 1}) || f();
+(d => d.b)({ a: 1 }) || f();
 ```
 
 ## prints {"mode":"minify"}: code

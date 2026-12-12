@@ -86,18 +86,18 @@ Program[0,217] sourceType="module"
 
 ```
 function f() {
-var a = g(), b = 1, c = h(), d = k();
-var e = function() {}.call(), o = {x: 1}.x, q = m();
-return b + d;
+  var a = g(), b = 1, c = h(), d = k();
+  var e = function() {}.call(), o = { x: 1 }.x, q = m();
+  return b + d;
 }
 function u() {
-let x = g();
-var y = h();
-var z = 1, w = 2;
-function k() {
-return w;
-}
-return [ z, k ];
+  let x = g();
+  var y = h();
+  var z = 1, w = 2;
+  function k() {
+    return w;
+  }
+  return [z, k];
 }
 ```
 

@@ -29,7 +29,7 @@ Stylesheet[0,57]
 
 ```
 a {
-animation: 2s linear 0s infinite alternate initial;
+  animation: 2s linear 0s infinite alternate initial;
 }
 ```
 

@@ -34,12 +34,12 @@ Program[0,63] sourceType="module"
 
 ```
 function f() {
-"use strict";
-g();
+  "use strict";
+  g();
 }
 function h() {
-x = g();
-k(x);
+  x = g();
+  k(x);
 }
 ```
 

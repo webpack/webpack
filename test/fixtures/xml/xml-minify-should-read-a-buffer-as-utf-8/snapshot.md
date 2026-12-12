@@ -16,7 +16,7 @@ Document[0,24]
 ## prints {"mode":"beautify"}: code
 
 ```
-<a  title='café' >x</a>
+<a title='café'>x</a>
 ```
 
 ## prints {"mode":"minify"}: code

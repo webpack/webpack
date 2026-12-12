@@ -39,8 +39,12 @@ Program[0,260] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const computedDescriptionLines = showConfirm && descriptionLinesConfirming || focused && !loading && descriptionLinesFocused || descriptionLines;
-computedDescriptionLines = focused && !loading && descriptionLinesFocused || descriptionLines;
+const computedDescriptionLines =
+  showConfirm && descriptionLinesConfirming ||
+  focused && !loading && descriptionLinesFocused ||
+  descriptionLines;
+computedDescriptionLines =
+  focused && !loading && descriptionLinesFocused || descriptionLines;
 ```
 
 ## prints {"mode":"minify"}: code

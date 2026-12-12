@@ -22,6 +22,5 @@ Stylesheet[0,46]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media all (/*1*/foo/*2*/:/*3*/1/*4*/) {
-}
+@media all (/*1*/foo/*2*/:/*3*/1/*4*/) {}
 ```

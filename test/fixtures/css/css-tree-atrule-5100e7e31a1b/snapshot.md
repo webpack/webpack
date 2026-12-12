@@ -32,21 +32,21 @@ Stylesheet[0,140]
 
 ```
 @font-feature-values "Another Font" {
-@annotation {
-circled: 1;
-}
-@ornaments {
-fleuron: 1;
-}
-@stylistic {
-alt-a: 1;
-}
-@swash {
-swash1: 1;
-}
-@historical-forms {
-hist: 1;
-}
+  @annotation {
+    circled: 1;
+  }
+  @ornaments {
+    fleuron: 1;
+  }
+  @stylistic {
+    alt-a: 1;
+  }
+  @swash {
+    swash1: 1;
+  }
+  @historical-forms {
+    hist: 1;
+  }
 }
 ```
 

@@ -44,9 +44,9 @@ Program[0,91] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function f({a}) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
-return [ a, b ];
+function f({ a }) {
+  var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
+  return [a, b];
 }
 ```
 

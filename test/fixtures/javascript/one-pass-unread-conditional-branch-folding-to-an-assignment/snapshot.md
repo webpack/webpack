@@ -83,10 +83,10 @@ Program[0,180] sourceType="module"
 
 ```
 var seen = [];
-var x = {a: 1};
+var x = { a: 1 };
 function f(v) {
-seen.push(v);
-return v;
+  seen.push(v);
+  return v;
 }
 f(0) ? 0 : 1 && (x.a = 2);
 f(1) ? 0 : 1 && (x.a = 3);

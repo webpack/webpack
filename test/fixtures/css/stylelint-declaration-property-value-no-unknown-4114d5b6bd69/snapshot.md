@@ -21,9 +21,9 @@ Stylesheet[0,40]
 
 ```
 a {
-@starting-style {
-padding: auto;
-}
+  @starting-style {
+    padding: auto;
+  }
 }
 ```
 

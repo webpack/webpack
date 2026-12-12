@@ -30,13 +30,13 @@ Program[0,53] sourceType="module"
 
 ```
 function f() {
-a: for (;;) {
-switch (d) {
-case 1:
-break a;
-}
-g();
-}
+  a: for (;;) {
+    switch (d) {
+      case 1:
+      break a;
+    }
+    g();
+  }
 }
 ```
 

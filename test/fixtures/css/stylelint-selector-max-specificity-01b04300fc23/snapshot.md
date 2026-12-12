@@ -28,10 +28,9 @@ Stylesheet[0,34]
 
 ```
 .foo {
-@scope (.bar) {
-.baz {
-}
-}
+  @scope (.bar) {
+    .baz {}
+  }
 }
 ```
 

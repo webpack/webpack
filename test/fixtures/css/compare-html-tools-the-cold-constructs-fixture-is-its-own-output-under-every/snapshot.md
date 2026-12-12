@@ -68,25 +68,25 @@ Stylesheet[0,174]
 
 ```
 .a {
-color: red;
-.b {
-color: blue;
-}
+  color: red;
+  .b {
+    color: blue;
+  }
 }.c {
-color: light-dark(#fff,#000);
+  color: light-dark(#fff,#000);
 }@layer x {
-.d,.e {
-top: 0;
-}
+  .d,.e {
+    top: 0;
+  }
 }.f {
-text-decoration: underline;
-text-decoration: underline dotted;
+  text-decoration: underline;
+  text-decoration: underline dotted;
 }.g {
-inset: 1px 2px;
+  inset: 1px 2px;
 }.h {
->.i {
-top: 0;
-}
+  >.i {
+    top: 0;
+  }
 }
 ```
 

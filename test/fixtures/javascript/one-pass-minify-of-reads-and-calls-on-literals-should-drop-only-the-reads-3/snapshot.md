@@ -67,10 +67,10 @@ Program[0,145] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var log = [], o = {p: {}};
+var log = [], o = { p: {} };
 function f() {
-log.push("f");
-return o;
+  log.push("f");
+  return o;
 }
 f().p;
 f().p.q;

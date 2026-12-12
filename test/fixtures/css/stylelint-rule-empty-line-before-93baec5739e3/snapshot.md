@@ -24,9 +24,9 @@ Stylesheet[0,63]
 
 ```
 @media screen {
-.foo {
-display: none;
-}
+  .foo {
+    display: none;
+  }
 }
 ```
 

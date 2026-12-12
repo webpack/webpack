@@ -20,7 +20,7 @@ Program[0,29] sourceType="module"
 
 ```
 function f() {
-return void a;
+  return void a;
 }
 ```
 

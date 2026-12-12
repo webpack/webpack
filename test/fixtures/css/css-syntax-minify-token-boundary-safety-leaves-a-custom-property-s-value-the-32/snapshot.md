@@ -23,7 +23,7 @@ error[11,11]:eof-in-qualified-rule
 
 ```
 .f {
-&:is(a);
+  &:is(a);
 }
 ```
 

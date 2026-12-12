@@ -23,11 +23,11 @@ Stylesheet[0,21]
 
 ```
 @layer a {
-d {
-e {
-top: 0;
-}
-}
+  d {
+    e {
+      top: 0;
+    }
+  }
 }
 ```
 

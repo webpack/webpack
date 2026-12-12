@@ -89,22 +89,22 @@ Program[0,339] sourceType="module"
 
 ```
 function loop(value) {
-for (var unread; ;) {
-console.log((unread, value));
-break;
-}
+  for (var unread; ;) {
+    console.log((unread, value));
+    break;
+  }
 }
 function counted(value) {
-for (var count = 0, unread; count < 2; count++) {
-unread;
-console.log(value, count);
-}
+  for (var count = 0, unread; count < 2; count++) {
+    unread;
+    console.log(value, count);
+  }
 }
 function kept(value) {
-for (var read; ;) {
-console.log((read, value), read);
-break;
-}
+  for (var read; ;) {
+    console.log((read, value), read);
+    break;
+  }
 }
 loop(1);
 counted(2);

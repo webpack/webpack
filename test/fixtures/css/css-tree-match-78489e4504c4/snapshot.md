@@ -22,7 +22,7 @@ Stylesheet[0,18]
 
 ```
 a {
-p: rem(1px, 2px);
+  p: rem(1px, 2px);
 }
 ```
 

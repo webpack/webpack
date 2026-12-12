@@ -39,14 +39,14 @@ Stylesheet[0,92]
 
 ```
 a {
-&:hover {
-color-scheme: light dark;
-}
-& i {
-color-scheme: light dark;
-}
+  &:hover {
+    color-scheme: light dark;
+  }
+  & i {
+    color-scheme: light dark;
+  }
 }b {
-color: light-dark(red,blue);
+  color: light-dark(red,blue);
 }
 ```
 

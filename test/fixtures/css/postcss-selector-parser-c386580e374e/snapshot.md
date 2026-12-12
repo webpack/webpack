@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 ::after {
-color: red;
+  color: red;
 }
 ```
 

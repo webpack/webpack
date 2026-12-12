@@ -44,16 +44,18 @@ Program[0,78] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-class C {
-m() {
-return A;
-}
-}
-init(C);
-var A = 4;
-console.log((new C).m());
-})();
+(
+  function() {
+    class C {
+      m() {
+        return A;
+      }
+    }
+    init(C);
+    var A = 4;
+    console.log((new C).m());
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

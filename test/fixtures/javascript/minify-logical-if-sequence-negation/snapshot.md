@@ -85,13 +85,13 @@ Program[0,290] sourceType="module"
 ```
 var log = [];
 function note(name) {
-log.push(name);
+  log.push(name);
 }
 function sequence(a) {
-if (note("first"), !a) note("missing");
+  if (note("first"), !a) note("missing");
 }
 function sequenceElse(a) {
-if (note("again"), !a) {} else note("present");
+  if (note("again"), !a) {} else note("present");
 }
 sequence(0);
 sequence(1);

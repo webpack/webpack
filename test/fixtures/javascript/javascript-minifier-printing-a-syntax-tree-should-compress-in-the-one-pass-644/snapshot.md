@@ -48,7 +48,7 @@ Program[0,66] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = [ Math.min(-1, 2), Math.min(-1, 2).x, -Math.abs(-3), Math.min(-1, 2)() ];
+x = [Math.min(-1, 2), Math.min(-1, 2).x, -Math.abs(-3), Math.min(-1, 2)()];
 ```
 
 ## prints {"mode":"minify"}: code

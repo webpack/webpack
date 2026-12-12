@@ -21,8 +21,8 @@ Stylesheet[0,31]
 
 ```
 a {
-margin: 0;
-margin-top: var(--t);
+  margin: 0;
+  margin-top: var(--t);
 }
 ```
 

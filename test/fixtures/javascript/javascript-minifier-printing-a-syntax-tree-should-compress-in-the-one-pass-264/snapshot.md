@@ -60,22 +60,24 @@ Program[0,100] sourceType="module"
 
 ```
 function f(x) {
-if (x) {
-a();
-b();
-} else c();
-while (x) {
-a();
-var y;
-b();
-}
-if (x) {
-a();
-(function() {
-if (x) b();
-c();
-})();
-}
+  if (x) {
+    a();
+    b();
+  } else c();
+  while (x) {
+    a();
+    var y;
+    b();
+  }
+  if (x) {
+    a();
+    (
+      function() {
+        if (x) b();
+        c();
+      }
+    )();
+  }
 }
 ```
 

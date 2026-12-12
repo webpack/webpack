@@ -28,12 +28,12 @@ Stylesheet[0,137]
 
 ```
 a {
--ms-flex-wrap: wrap;
-flex-wrap: wrap;
--webkit-box-orient: horizontal;
--webkit-box-direction: normal;
--ms-flex-direction: row;
-flex-direction: row;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+  -ms-flex-direction: row;
+  flex-direction: row;
 }
 ```
 

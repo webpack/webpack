@@ -24,8 +24,8 @@ warning[19,20]:unexpected-right-curly-bracket
 
 ```
 a {
-color: red;
-*zoom:1;
+  color: red;
+  *zoom:1;
 }
 ```
 

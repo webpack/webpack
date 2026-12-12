@@ -127,38 +127,38 @@ Stylesheet[271,1564]
 
 ```
 /*! comments: at `"all"` an inert comment is kept, not just this banner *//*! shortenColors: the hex is not shortened */.t01 {
-color: #ffffff;
+  color: #ffffff;
 }/*! reduceFunctions: the calc is not folded and the transform names both axes */.t03 {
-width: calc(1px + 2px);
-transform: translate(1px, 0);
+  width: calc(1px + 2px);
+  transform: translate(1px, 0);
 }/*! shortenNumbers: the leading zero and the trailing fraction stay */.t05 {
-width: 0.50px;
-opacity: 100%;
+  width: 0.50px;
+  opacity: 100%;
 }/*! normalizeQuotes: the string keeps the quote it was written with */.t06 {
-content: 'x';
+  content: 'x';
 }/*! removeDeadRules: the second declaration of a property keeps the first */.t07 {
-color: red;
-color: red;
+  color: red;
+  color: red;
 }/*! shortenSelectors: the list is neither deduplicated nor ordered */.t09, .t08, .t09 {
-color: red;
+  color: red;
 }/*! shortenValues: the repeated box value is not collapsed */.t10 {
-margin: 1px 1px;
+  margin: 1px 1px;
 }/*! shortenMediaQueries: the feature keeps its `min-` spelling */@media (min-width: 100px) {
-.t11 {
-color: red;
-}
+  .t11 {
+    color: red;
+  }
 }/*! mergeRules: two rules printing the same block stay two */.t12 {
-color: red;
+  color: red;
 }.t13 {
-color: red;
+  color: red;
 }/*! mergeLonghands: the four sides stay four declarations */.t14 {
-margin-top: 1px;
-margin-right: 2px;
-margin-bottom: 1px;
-margin-left: 2px;
+  margin-top: 1px;
+  margin-right: 2px;
+  margin-bottom: 1px;
+  margin-left: 2px;
 }/*! reorderDeclarations: the declarations keep the order they were written in */.t12 {
-display: block;
-color: red;
+  display: block;
+  color: red;
 }
 ```
 

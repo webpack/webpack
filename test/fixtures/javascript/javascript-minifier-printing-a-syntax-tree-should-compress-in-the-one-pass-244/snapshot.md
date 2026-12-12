@@ -28,10 +28,10 @@ Program[0,41] sourceType="module"
 
 ```
 function f(n) {
-if (!n) {
-return a, b;
-}
-return c;
+  if (!n) {
+    return a, b;
+  }
+  return c;
 }
 ```
 

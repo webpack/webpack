@@ -21,7 +21,7 @@ Program[0,23] sourceType="module"
 
 ```
 class A {
-foo() {}
+  foo() {}
 }
 ```
 

@@ -22,7 +22,7 @@ Program[0,26] sourceType="module"
 
 ```
 class A {
-m=new.target;
+  m=new.target;
 }
 ```
 

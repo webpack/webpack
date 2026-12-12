@@ -22,7 +22,7 @@ Stylesheet[0,25]
 
 ```
 a {
-x: calc(sin(90deg)*1px);
+  x: calc(sin(90deg)*1px);
 }
 ```
 

@@ -18,7 +18,7 @@ Stylesheet[0,30]
 
 ```
 a {
-shape-image-threshold: 12.5%;
+  shape-image-threshold: 12.5%;
 }
 ```
 

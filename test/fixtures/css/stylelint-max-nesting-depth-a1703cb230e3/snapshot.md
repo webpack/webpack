@@ -30,13 +30,13 @@ Stylesheet[0,34]
 
 ```
 a {
-&:hover {
-b {
-c {
-top: 0;
-}
-}
-}
+  &:hover {
+    b {
+      c {
+        top: 0;
+      }
+    }
+  }
 }
 ```
 

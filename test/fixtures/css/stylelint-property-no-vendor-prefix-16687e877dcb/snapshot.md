@@ -19,7 +19,7 @@ Stylesheet[0,32]
 
 ```
 a {
--o-background-size: cover;
+  -o-background-size: cover;
 }
 ```
 

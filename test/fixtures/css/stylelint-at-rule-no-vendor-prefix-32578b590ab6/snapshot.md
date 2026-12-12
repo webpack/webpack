@@ -18,6 +18,5 @@ Stylesheet[0,45]
 ## prints {"mode":"beautify"}: code
 
 ```
-@-MOZ-DOCUMENT url("https://example.com/") {
-}
+@-MOZ-DOCUMENT url("https://example.com/") {}
 ```

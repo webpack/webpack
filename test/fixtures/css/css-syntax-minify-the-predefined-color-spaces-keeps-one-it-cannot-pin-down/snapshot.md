@@ -25,7 +25,7 @@ Stylesheet[0,26]
 
 ```
 a {
-color: color(--my 1 2 3);
+  color: color(--my 1 2 3);
 }
 ```
 

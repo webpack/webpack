@@ -26,6 +26,5 @@ Stylesheet[0,35]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (not (color) and (hover)) {
-}
+@media (not (color) and (hover)) {}
 ```

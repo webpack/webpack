@@ -21,7 +21,7 @@ Program[0,51] sourceType="module"
 
 ```
 function outer() {
-for (x in y) {}
+  for (x in y) {}
 }
 ```
 

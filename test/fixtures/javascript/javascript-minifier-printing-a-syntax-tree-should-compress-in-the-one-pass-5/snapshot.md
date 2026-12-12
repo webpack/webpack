@@ -27,7 +27,7 @@ Program[0,56] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-import a from "b"with{type: "json"};
+import a from "b"with{ type: "json" };
 a();
 x = "json";
 ```

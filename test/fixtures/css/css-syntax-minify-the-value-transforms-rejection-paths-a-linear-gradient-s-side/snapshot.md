@@ -25,7 +25,7 @@ Stylesheet[0,48]
 
 ```
 a {
-background: linear-gradient(TO LEFT,red,blue);
+  background: linear-gradient(TO LEFT,red,blue);
 }
 ```
 

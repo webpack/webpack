@@ -21,7 +21,7 @@ Stylesheet[0,19]
 
 ```
 a {
-x: clamp(1px,2px);
+  x: clamp(1px,2px);
 }
 ```
 

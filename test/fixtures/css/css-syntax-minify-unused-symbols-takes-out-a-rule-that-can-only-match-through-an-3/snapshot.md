@@ -27,9 +27,9 @@ Stylesheet[0,39]
 
 ```
 .foo .child {
-color: red;
+  color: red;
 }.kept {
-color: blue;
+  color: blue;
 }
 ```
 

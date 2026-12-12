@@ -64,7 +64,15 @@ class C4 {}
 class C5 {}
 class C6 {}
 class C7 {}
-[ class C1 {}, class C2 {}, class C3 {}, class C4 {}, class C5 {}, class C6 {}, class C7 {} ];
+[
+  class C1 {},
+  class C2 {},
+  class C3 {},
+  class C4 {},
+  class C5 {},
+  class C6 {},
+  class C7 {}
+];
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,7 +26,7 @@ Program[0,51] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const obj = {a: true, b: true, "𐊧": true};
+const obj = { a: true, b: true, "𐊧": true };
 ```
 
 ## prints {"mode":"minify"}: code

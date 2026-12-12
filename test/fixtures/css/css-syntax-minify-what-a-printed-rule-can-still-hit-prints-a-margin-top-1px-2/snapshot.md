@@ -34,15 +34,15 @@ Stylesheet[0,140]
 
 ```
 a {
-margin-top: 1px;
-margin-right: 1px;
-padding-top: 1px;
-padding-right: 1px;
+  margin-top: 1px;
+  margin-right: 1px;
+  padding-top: 1px;
+  padding-right: 1px;
 }a {
-margin-bottom: 1px;
-margin-left: 1px;
-padding-bottom: 1px;
-padding-left: 1px;
+  margin-bottom: 1px;
+  margin-left: 1px;
+  padding-bottom: 1px;
+  padding-left: 1px;
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,24]
 
 ```
 a {
-mask-border: url(x) 30;
+  mask-border: url(x) 30;
 }
 ```
 

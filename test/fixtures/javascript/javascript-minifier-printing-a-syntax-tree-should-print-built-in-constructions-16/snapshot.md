@@ -36,7 +36,7 @@ Program[0,58] sourceType="module"
 
 ```
 (function(...[a]) {})(...b);
-(function(...{length}) {})();
+(function(...{ length }) {})();
 x = 1;
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,42]
 
 ```
 @font-face {
-unicode-range: U+0025-00FF;
+  unicode-range: U+0025-00FF;
 }
 ```
 

@@ -19,7 +19,7 @@ Stylesheet[0,39]
 
 ```
 a {
--webkit-background-size: inherit;
+  -webkit-background-size: inherit;
 }
 ```
 

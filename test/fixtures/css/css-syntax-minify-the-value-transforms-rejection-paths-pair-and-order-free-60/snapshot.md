@@ -22,8 +22,8 @@ Stylesheet[0,56]
 
 ```
 a {
-margin-block-start: var(--x);
-margin-block-end: var(--x);
+  margin-block-start: var(--x);
+  margin-block-end: var(--x);
 }
 ```
 

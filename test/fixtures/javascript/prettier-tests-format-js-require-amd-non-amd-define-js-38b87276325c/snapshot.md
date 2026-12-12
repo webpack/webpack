@@ -21,7 +21,8 @@ Program[0,97] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const someVariable = define("some string literal", anotherVariable, yetAnotherVariable);
+const someVariable =
+  define("some string literal", anotherVariable, yetAnotherVariable);
 ```
 
 ## prints {"mode":"minify"}: code

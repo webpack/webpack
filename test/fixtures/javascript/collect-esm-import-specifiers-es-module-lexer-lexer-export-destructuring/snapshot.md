@@ -62,10 +62,10 @@ Program[0,190] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const {[a[0]]: y, [`k`]: z} = o, p = 1;
+export const { [a[0]]: y, [`k`]: z } = o, p = 1;
 export const [, q, , , r] = arr;
 export const [...[s, t]] = arr2;
-export const {u: [v, {w}]} = obj;
+export const { u: [v, { w }] } = obj;
 ```
 
 ## prints {"mode":"minify"}: code

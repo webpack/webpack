@@ -26,8 +26,8 @@ Program[0,40] sourceType="module"
 
 ```
 class A {
-set #x(_) {}
-get #x() {}
+  set #x(_) {}
+  get #x() {}
 }
 ```
 

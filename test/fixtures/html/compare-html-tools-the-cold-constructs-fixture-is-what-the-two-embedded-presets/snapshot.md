@@ -197,7 +197,10 @@ Document[0,1916]
 </head>
 <body>
 <search><form><fieldset><legend>Legend</legend>
-	<label>Number <input name=n inputmode=numeric enterkeyhint=done autocapitalize=none spellcheck=false writingsuggestions=false list=opts></label>
+	<label>Number <input
+  name=n inputmode=numeric enterkeyhint=done autocapitalize=none
+  spellcheck=false writingsuggestions=false list=opts
+></label>
 	<datalist id=opts><option value=a></option><option value=b></option></datalist>
 	<select><optgroup label=g><option>x</option></optgroup></select>
 	<output name=o for=n>0</output>
@@ -208,7 +211,10 @@ Document[0,1916]
 <div id=p popover=auto>popped</div>
 <dialog open><p>dialog</p></dialog>
 <details open><summary>Summary</summary><p>body</p></details>
-<picture><source srcset="a.avif" type="image/avif"><img src=a.png alt="" loading=lazy decoding=async fetchpriority=low referrerpolicy=no-referrer></picture>
+<picture><source srcset="a.avif" type="image/avif"><img
+  src=a.png alt="" loading=lazy decoding=async fetchpriority=low
+  referrerpolicy=no-referrer
+></picture>
 <p><bdi>עברית</bdi> <bdo dir=rtl>rtl</bdo> long<wbr>word <ruby>漢<rt>kan</rt></ruby></p>
 <p draggable=true translate=no accesskey=k contenteditable=true inert>attributes</p>
 <table><caption>Caption</caption><colgroup><col span=2></colgroup><thead><tr><th>a</th><th>b</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr></tbody><tfoot><tr><td>3</td><td>4</td></tr></tfoot></table>

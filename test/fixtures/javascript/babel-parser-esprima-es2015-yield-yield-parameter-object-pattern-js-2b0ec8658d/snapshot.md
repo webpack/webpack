@@ -20,7 +20,7 @@ Program[0,25] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-function f({yield: y}) {}
+function f({ yield: y }) {}
 ```
 
 ## prints {"mode":"minify"}: code

@@ -26,64 +26,49 @@ alue="."
 ## prints {"mode":"beautify"}: code
 
 ```
-length 40307, sha256 bda0af785202fead
+length 54707, sha256 8c3f6529b0ae324f
 @media screen {
-.c0 {
-color: red;
-}
-.c1 {
-color: red;
-}
-.c2 {
-color: red;
-}
-.c3 {
-color: red;
-}
-.c4 {
-color: red;
-}
-.c5 {
-color: red;
-}
-.c6 {
-color: red;
-}
-.c7 {
-color: red;
-}
-.c8 {
-color: red;
-}
-.c9 
+  .c0 {
+    color: red;
+  }
+  .c1 {
+    color: red;
+  }
+  .c2 {
+    color: red;
+  }
+  .c3 {
+    color: red;
+  }
+  .c4 {
+    color: red;
+  }
+  .c5 {
+    color: red;
+  }
+  .c6 {
+    colo
 …
-
-color: red;
-}
-.c1792 {
-color: red;
-}
-.c1793 {
-color: red;
-}
-.c1794 {
-color: red;
-}
-.c1795 {
-color: red;
-}
-.c1796 {
-color: red;
-}
-.c1797 {
-color: red;
-}
-.c1798 {
-color: red;
-}
-.c1799 {
-color: red;
-}
+or: red;
+  }
+  .c1794 {
+    color: red;
+  }
+  .c1795 {
+    color: red;
+  }
+  .c1796 {
+    color: red;
+  }
+  .c1797 {
+    color: red;
+  }
+  .c1798 {
+    color: red;
+  }
+  .c1799 {
+    color: red;
+  }
 }
 ```
 

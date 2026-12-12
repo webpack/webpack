@@ -19,7 +19,7 @@ Stylesheet[0,13]
 
 ```
 |E {
-color: red;
+  color: red;
 }
 ```
 

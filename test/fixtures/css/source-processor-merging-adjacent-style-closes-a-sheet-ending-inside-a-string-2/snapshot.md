@@ -28,10 +28,10 @@ warning[12,13]:newline-in-string
 
 ```
 a {
-content: "x
+  content: "x
 ;
 }b {
-color: #00f;
+  color: #00f;
 }
 ```
 

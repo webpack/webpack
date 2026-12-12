@@ -25,7 +25,7 @@ Stylesheet[0,23]
 
 ```
 a {
-inset: auto 0 0 auto(});
+  inset: auto 0 0 auto(});
 }
 ```
 

@@ -41,7 +41,7 @@ Program[0,87] sourceType="module"
 ```
 var b = 0;
 function f() {
-return false;
+  return false;
 }
 f() || 3 && (b = 1) && 0;
 console.log(b);

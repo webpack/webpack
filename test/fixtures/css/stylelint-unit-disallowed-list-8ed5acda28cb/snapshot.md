@@ -28,6 +28,5 @@ Stylesheet[0,40]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media only speech and (width > 20%) {
-}
+@media only speech and (width > 20%) {}
 ```

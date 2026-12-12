@@ -93,27 +93,27 @@ Stylesheet[0,196]
 
 ```
 :is(:host,.a) {
-*& {
-color: red;
-}
+  *& {
+    color: red;
+  }
 }:where(:HOST) {
-&* {
-color: red;
-}
+  &* {
+    color: red;
+  }
 }:not(.a) {
-*& {
-color: red;
-}
+  *& {
+    color: red;
+  }
 }*:is(:host,.b) {
-color: red;
+  color: red;
 }*:not(.b) {
-color: red;
+  color: red;
 }*:hover:is(.c) {
-color: red;
+  color: red;
 }*:hover::host {
-color: red;
+  color: red;
 }*:hover:host {
-color: red;
+  color: red;
 }
 ```
 

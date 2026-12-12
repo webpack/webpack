@@ -116,27 +116,49 @@ Program[0,530] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-String({toString() {
-return "x";
-}});
-new Number({valueOf() {
-return 1;
-}});
-Symbol.for({toString: () => "key"});
-String({toString() {
-console.log("converted");
-return "y";
-}});
+String(
+  {
+    toString() {
+      return "x";
+    }
+  }
+);
+new Number(
+  {
+    valueOf() {
+      return 1;
+    }
+  }
+);
+Symbol.for({ toString: () => "key" });
+String(
+  {
+    toString() {
+      console.log("converted");
+      return "y";
+    }
+  }
+);
 try {
-Number({valueOf() {
-return 1n;
-}}) + 1;
+  Number(
+      {
+        valueOf() {
+          return 1n;
+        }
+      }
+    ) +
+    1;
 } catch (error) {
-console.log(error.constructor.name);
+  console.log(error.constructor.name);
 }
-console.log("" + {toString() {
-return "text";
-}});
+console.log(
+  "" +
+    {
+      toString() {
+        return "text";
+      }
+    }
+);
 console.log(Symbol.for("shared") === Symbol.for("shared"));
 ```
 

@@ -28,7 +28,7 @@ Program[0,32] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-x = {a: [ b, c ], [d]: `e${f}`};
+x = { a: [b, c], [d]: `e${f}` };
 ```
 
 ## prints {"mode":"minify"}: code

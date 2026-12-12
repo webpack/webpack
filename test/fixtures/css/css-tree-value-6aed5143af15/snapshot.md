@@ -19,7 +19,7 @@ Stylesheet[0,12]
 
 ```
 a {
-p: #1.2AaB;
+  p: #1.2AaB;
 }
 ```
 

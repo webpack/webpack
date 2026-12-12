@@ -37,7 +37,7 @@ Stylesheet[0,31]
 
 ```
 .a .b > .c + .d ~ .e {
-color: red;
+  color: red;
 }
 ```
 

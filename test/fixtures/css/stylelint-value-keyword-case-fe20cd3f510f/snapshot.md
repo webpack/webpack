@@ -22,7 +22,7 @@ Stylesheet[0,28]
 
 ```
 a::other {
-display: block;
+  display: block;
 }
 ```
 

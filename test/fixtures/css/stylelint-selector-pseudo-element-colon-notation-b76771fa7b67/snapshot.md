@@ -22,7 +22,7 @@ Stylesheet[0,30]
 
 ```
 a::first-line {
-color: pink;
+  color: pink;
 }
 ```
 

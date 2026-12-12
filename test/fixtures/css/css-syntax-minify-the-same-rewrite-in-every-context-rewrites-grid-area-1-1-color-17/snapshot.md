@@ -27,10 +27,10 @@ Stylesheet[0,36]
 
 ```
 .p {
-&:hover {
-color: red;
-grid-area: 2/1;
-}
+  &:hover {
+    color: red;
+    grid-area: 2/1;
+  }
 }
 ```
 

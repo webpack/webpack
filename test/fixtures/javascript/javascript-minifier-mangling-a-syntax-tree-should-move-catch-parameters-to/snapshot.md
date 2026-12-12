@@ -37,13 +37,13 @@ Program[0,71] sourceType="module"
 
 ```
 function t(a, b) {
-try {
-a();
-} catch (e) {
-b(e);
-}
-var c = b;
-return c;
+  try {
+    a();
+  } catch (e) {
+    b(e);
+  }
+  var c = b;
+  return c;
 }
 ```
 

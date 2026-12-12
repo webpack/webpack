@@ -22,7 +22,7 @@ Stylesheet[0,40]
 
 ```
 a {
-backdrop-filter: blur(2px) saturate(2);
+  backdrop-filter: blur(2px) saturate(2);
 }
 ```
 

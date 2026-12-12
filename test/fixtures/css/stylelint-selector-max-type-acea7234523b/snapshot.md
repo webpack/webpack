@@ -23,8 +23,7 @@ Stylesheet[0,24]
 
 ```
 @scope (.foo) {
-div {
-}
+  div {}
 }
 ```
 

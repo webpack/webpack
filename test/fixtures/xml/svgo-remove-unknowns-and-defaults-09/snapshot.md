@@ -42,7 +42,9 @@ Document[0,330]
     <metadata>
         <sfw>
             <slices></slices>
-            <sliceSourceBounds height="67.3" width="85.9" y="-40.8" x="-42.5" bottomLeftOrigin="true"></sliceSourceBounds>
+            <sliceSourceBounds
+  height="67.3" width="85.9" y="-40.8" x="-42.5" bottomLeftOrigin="true"
+></sliceSourceBounds>
         </sfw>
         <ellipse/>
     </metadata>

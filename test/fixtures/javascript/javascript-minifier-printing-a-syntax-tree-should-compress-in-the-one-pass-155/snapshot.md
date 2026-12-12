@@ -27,8 +27,8 @@ Program[0,36] sourceType="module"
 
 ```
 function f(a) {
-if (0) x();
-Math.PI;
+  if (0) x();
+  Math.PI;
 }
 ```
 

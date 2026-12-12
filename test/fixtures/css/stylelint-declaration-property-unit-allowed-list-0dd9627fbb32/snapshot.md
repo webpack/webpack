@@ -24,7 +24,7 @@ Stylesheet[0,32]
 
 ```
 a {
-margin: calc(10em - 10px);
+  margin: calc(10em - 10px);
 }
 ```
 

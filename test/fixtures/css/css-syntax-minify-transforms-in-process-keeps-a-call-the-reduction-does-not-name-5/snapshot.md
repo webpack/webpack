@@ -21,7 +21,7 @@ Stylesheet[0,25]
 
 ```
 a {
-transform: scale3d(1,2);
+  transform: scale3d(1,2);
 }
 ```
 

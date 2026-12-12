@@ -38,13 +38,13 @@ Stylesheet[0,61]
 
 ```
 a {
-.foo.bar & {
-color: red;
-}
+  .foo.bar & {
+    color: red;
+  }
 }b {
-.foo & {
-color: red;
-}
+  .foo & {
+    color: red;
+  }
 }
 ```
 

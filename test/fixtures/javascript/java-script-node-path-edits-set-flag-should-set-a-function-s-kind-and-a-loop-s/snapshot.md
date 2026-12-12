@@ -33,7 +33,7 @@ Program[0,55] sourceType="module"
 function f() {}
 () => 1;
 class A {
-static m() {}
+  static m() {}
 }
 for (a of b) ;
 ```

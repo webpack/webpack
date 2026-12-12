@@ -28,10 +28,10 @@ warning[7,8]:invalid-escape
 
 ```
 a {
-b/**/\
+  b/**/\
  {
-color: red;
-}
+    color: red;
+  }
 }
 ```
 

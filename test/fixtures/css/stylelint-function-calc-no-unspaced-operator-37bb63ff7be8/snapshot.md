@@ -24,7 +24,7 @@ Stylesheet[0,28]
 
 ```
 a {
-scale: rem(10+2, 1.7);
+  scale: rem(10+2, 1.7);
 }
 ```
 

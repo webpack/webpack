@@ -27,10 +27,10 @@ Stylesheet[0,64]
 
 ```
 @scope (.card) {
-.a {
-padding: 1px;
-padding: env(safe-area-inset-top);
-}
+  .a {
+    padding: 1px;
+    padding: env(safe-area-inset-top);
+  }
 }
 ```
 

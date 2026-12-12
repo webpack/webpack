@@ -24,7 +24,7 @@ warning[4,5]:invalid-escape
 
 ```
 a {
-b: \
+  b: \
 ;
 }
 ```

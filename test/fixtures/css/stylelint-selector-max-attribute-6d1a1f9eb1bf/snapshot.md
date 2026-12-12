@@ -28,7 +28,6 @@ Stylesheet[0,49]
 
 ```
 @media print {
-[type="text"][name="message"] {
-}
+  [type="text"][name="message"] {}
 }
 ```

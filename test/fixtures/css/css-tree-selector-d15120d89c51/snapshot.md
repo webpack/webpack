@@ -18,7 +18,7 @@ Stylesheet[0,15]
 
 ```
 \7f  {
-color: red;
+  color: red;
 }
 ```
 

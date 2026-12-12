@@ -20,7 +20,7 @@ Stylesheet[0,38]
 
 ```
 a {
-font-size: VAR(--some-fs-block);
+  font-size: VAR(--some-fs-block);
 }
 ```
 

@@ -18,6 +18,5 @@ Stylesheet[0,20]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:-moz-first-node {
-}
+a:-moz-first-node {}
 ```

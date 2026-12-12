@@ -23,7 +23,7 @@ Program[0,33] sourceType="module"
 
 ```
 for (let i = 0; ;) {
-let i;
+  let i;
 }
 ```
 

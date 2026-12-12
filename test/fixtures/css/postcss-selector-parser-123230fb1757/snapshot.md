@@ -24,7 +24,7 @@ Stylesheet[0,29]
 
 ```
 h1:not(.heading) {
-color: red;
+  color: red;
 }
 ```
 

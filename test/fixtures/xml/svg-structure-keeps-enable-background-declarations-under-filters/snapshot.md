@@ -22,5 +22,19 @@ Document[0,150]
 ## prints {"mode":"beautify"}: code
 
 ```
+<svg
+  xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100"
+><filter id="f"/><rect width="1" height="1" filter="url(#f)"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100"><filter id="f"/><rect width="1" height="1" filter="url(#f)"/></svg>
+```
+
+## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgStructure":true}: code
+
+```
 <svg xmlns="http://www.w3.org/2000/svg" style="enable-background:new 0 0 100 100"><filter id="f"/><rect width="1" height="1" filter="url(#f)"/></svg>
 ```

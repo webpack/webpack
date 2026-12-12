@@ -28,9 +28,9 @@ Program[0,75] sourceType="module"
 
 ```
 class C {
-name() {}
+  name() {}
 }
-({name() {}});
+({ name() {} });
 ```
 
 ## prints {"mode":"minify"}: code

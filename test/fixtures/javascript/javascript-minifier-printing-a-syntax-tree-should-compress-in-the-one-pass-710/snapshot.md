@@ -36,8 +36,8 @@ Program[0,56] sourceType="module"
 
 ```
 !function() {
-let r = (console.log(1), 1);
-console.log(r, r);
+  let r = (console.log(1), 1);
+  console.log(r, r);
 }();
 ```
 

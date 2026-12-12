@@ -138,24 +138,24 @@ Program[0,478] sourceType="module"
 ```
 var log = [];
 function note(value) {
-log.push(String(value));
+  log.push(String(value));
 }
 function bracket(b) {
-if (note(/\),!x\)/), !b) note("bracket");
+  if (note(/\),!x\)/), !b) note("bracket");
 }
 function control(b) {
-if (note(/x/), !b) note("control");
+  if (note(/x/), !b) note("control");
 }
 function guard(t) {
-if (t) return;
-note(/\(/);
-note("guard");
+  if (t) return;
+  note(/\(/);
+  note("guard");
 }
 var α = 4;
 function unicode(t) {
-if (t) return;
-note(α / 2);
-note("unicode");
+  if (t) return;
+  note(α / 2);
+  note("unicode");
 }
 bracket(false);
 bracket(true);

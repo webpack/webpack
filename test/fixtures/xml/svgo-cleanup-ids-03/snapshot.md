@@ -27,7 +27,9 @@ Document[0,191]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+>
     <script>
         …
     </script>
@@ -41,4 +43,15 @@ Document[0,191]
 <svg xmlns="http://www.w3.org/2000/svg"><script>
         …
     </script><circle cx="60" cy="60" fill="red" id="circle001" r="50"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <script>
+        …
+    </script>
+    <circle id="circle001" fill="red" cx="60" cy="60" r="50"/>
+</svg>
 ```

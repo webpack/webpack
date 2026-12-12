@@ -59,27 +59,27 @@ Program[0,161] sourceType="module"
 
 ```
 try {
-a;
+  a;
 } catch {
-b;
+  b;
 }
 try {
-a;
+  a;
 } catch (e) {
-b;
+  b;
 } finally {
-c;
+  c;
 }
 try {
-a;
+  a;
 } finally {
-b;
+  b;
 }
-try {} catch ({a, b: c}) {}
+try {} catch ({ a, b: c }) {}
 debugger;
 throw a;
 function f() {
-return;
+  return;
 }
 ```
 

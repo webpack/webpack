@@ -28,10 +28,10 @@ Stylesheet[0,50]
 
 ```
 @layer base {
-.a {
-width: 10px;
-width: calc(var(--w)*2);
-}
+  .a {
+    width: 10px;
+    width: calc(var(--w)*2);
+  }
 }
 ```
 

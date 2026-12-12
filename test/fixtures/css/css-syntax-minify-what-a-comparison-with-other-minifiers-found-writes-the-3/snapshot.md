@@ -29,7 +29,7 @@ Stylesheet[0,51]
 
 ```
 a {
-animation: .2s steps(2) normal forwards running x;
+  animation: .2s steps(2) normal forwards running x;
 }
 ```
 

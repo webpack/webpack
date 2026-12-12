@@ -41,15 +41,15 @@ Program[0,164] sourceType="module"
 
 ```
 try {
-fgh.sub;
-fgh;
-function test(ttt) {
-fgh.sub;
-fgh;
-}
+  fgh.sub;
+  fgh;
+  function test(ttt) {
+    fgh.sub;
+    fgh;
+  }
 } catch (err) {
-fgh.sub;
-fgh;
+  fgh.sub;
+  fgh;
 }
 ```
 

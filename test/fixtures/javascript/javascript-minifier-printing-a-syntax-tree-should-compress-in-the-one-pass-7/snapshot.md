@@ -60,24 +60,24 @@ Program[0,135] sourceType="module"
 
 ```
 if (x) {
-if (true) {
-b();
-c();
-}
+  if (true) {
+    b();
+    c();
+  }
 } else d();
 if (x) {
-if (false) {
-b();
-} else {
-c();
-e();
-}
+  if (false) {
+    b();
+  } else {
+    c();
+    e();
+  }
 } else d();
 while (x) {
-if (1) {
-b();
-c();
-}
+  if (1) {
+    b();
+    c();
+  }
 }
 ```
 

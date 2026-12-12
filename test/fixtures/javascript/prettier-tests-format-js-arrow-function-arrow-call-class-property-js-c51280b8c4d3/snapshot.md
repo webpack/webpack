@@ -27,9 +27,10 @@ Program[0,125] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const composition = (ViewComponent, ContainerComponent) => class extends React.Component {
-static propTypes={};
-};
+const composition =
+  (ViewComponent, ContainerComponent) => class extends React.Component {
+    static propTypes={};
+  };
 ```
 
 ## prints {"mode":"minify"}: code

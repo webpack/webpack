@@ -26,9 +26,9 @@ Stylesheet[0,46]
 
 ```
 @media (aspect-ratio:1.4285714286/1) {
-a {
-top: 0;
-}
+  a {
+    top: 0;
+  }
 }
 ```
 

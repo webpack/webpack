@@ -24,9 +24,9 @@ Stylesheet[0,33]
 
 ```
 @media x {
-a {
-b: url(c);
-}
+  a {
+    b: url(c);
+  }
 }@import 'd';
 ```
 

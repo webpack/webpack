@@ -20,7 +20,7 @@ Stylesheet[0,23]
 
 ```
 a {
-margin: revert revert;
+  margin: revert revert;
 }
 ```
 

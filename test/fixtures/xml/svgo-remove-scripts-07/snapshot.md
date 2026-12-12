@@ -25,7 +25,10 @@ Document[0,245]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:filmmaker="http://teaparty.diy" viewBox="0 0 100 100" version="1.1">
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:filmmaker="http://teaparty.diy"
+  viewBox="0 0 100 100" version="1.1"
+>
   <script>
     alert('uwu');
   </script>
@@ -43,4 +46,17 @@ Document[0,245]
   </script><filmmaker:script>
     This is not executable JavaScript!
   </filmmaker:script></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:filmmaker="http://teaparty.diy" viewBox="0 0 100 100" version="1.1">
+  <script>
+    alert('uwu');
+  </script>
+  <filmmaker:script>
+    This is not executable JavaScript!
+  </filmmaker:script>
+</svg>
 ```

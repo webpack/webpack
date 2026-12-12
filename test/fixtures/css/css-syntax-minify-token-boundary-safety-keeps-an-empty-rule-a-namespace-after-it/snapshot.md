@@ -28,9 +28,8 @@ Stylesheet[0,52]
 ## prints {"mode":"beautify"}: code
 
 ```
-@supports (color:red) {
-}@namespace y "u";a {
-color: red;
+@supports (color:red) {}@namespace y "u";a {
+  color: red;
 }
 ```
 

@@ -25,7 +25,7 @@ Stylesheet[0,47]
 
 ```
 a {
-composes: grey blue from 'lib/index.css';
+  composes: grey blue from 'lib/index.css';
 }
 ```
 

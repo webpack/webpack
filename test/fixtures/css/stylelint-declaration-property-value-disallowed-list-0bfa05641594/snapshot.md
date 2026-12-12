@@ -19,7 +19,7 @@ Stylesheet[0,45]
 
 ```
 a {
-animation-timing-function: ease-in-out;
+  animation-timing-function: ease-in-out;
 }
 ```
 

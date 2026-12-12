@@ -33,11 +33,20 @@ Document[0,298]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" xmlns:other="urn:other"><path id="long" d="M1 1h1"/><use uwu:href="#long"/><use href="o.svg#long"/><a uwu:href="a.html" uwu:show="new" uwu:type="simple"><rect width="1" height="1"/></a><use other:href="#long"/></svg>
+<svg
+  xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink"
+  xmlns:other="urn:other"
+><path id="long" d="M1 1h1"/><use uwu:href="#long"/><use href="o.svg#long"/><a uwu:href="a.html" uwu:show="new" uwu:type="simple"><rect width="1" height="1"/></a><use other:href="#long"/></svg>
 ```
 
 ## prints {"mode":"minify","collapseWhitespace":true,"cleanupSvgIds":true,"removeSvgXlink":true,"removeUnusedSvgNamespaces":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:other="urn:other"><path id="long" d="M1 1h1"/><use href="#long"/><use href="o.svg#long"/><a href="a.html" target="_blank"><rect width="1" height="1"/></a><use other:href="#long"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:uwu="http://www.w3.org/1999/xlink" xmlns:other="urn:other"><path id="long" d="M1 1h1"/><use uwu:href="#long"/><use href="o.svg#long"/><a uwu:href="a.html" uwu:show="new" uwu:type="simple"><rect width="1" height="1"/></a><use other:href="#long"/></svg>
 ```

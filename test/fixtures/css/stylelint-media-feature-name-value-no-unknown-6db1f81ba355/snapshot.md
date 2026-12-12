@@ -21,6 +21,5 @@ Stylesheet[0,43]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (prefers-contrast: no-preference) {
-}
+@media (prefers-contrast: no-preference) {}
 ```

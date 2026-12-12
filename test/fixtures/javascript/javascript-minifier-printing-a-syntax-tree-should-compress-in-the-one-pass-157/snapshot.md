@@ -44,8 +44,8 @@ Program[0,108] sourceType="module"
 
 ```
 function m(b) {
-var dot = "\\.", slash = "\\/", end = `(?:${slash}|$)`;
-return {dot: dot, end: end, ends: b + end};
+  var dot = "\\.", slash = "\\/", end = `(?:${slash}|$)`;
+  return { dot: dot, end: end, ends: b + end };
 }
 ```
 

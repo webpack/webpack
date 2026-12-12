@@ -18,7 +18,7 @@ Stylesheet[0,30]
 
 ```
 @starting-style {
-color: red;
+  color: red;
 }
 ```
 

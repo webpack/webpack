@@ -18,7 +18,7 @@ Stylesheet[0,18]
 
 ```
 a {
-color: yel\6c ow;
+  color: yel\6c ow;
 }
 ```
 

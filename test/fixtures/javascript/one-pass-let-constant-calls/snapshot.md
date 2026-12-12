@@ -148,20 +148,20 @@ let later = () => {};
 later = () => "written";
 console.log(later(), later());
 function early() {
-return kept();
+  return kept();
 }
 try {
-console.log(early());
+  console.log(early());
 } catch (e) {
-console.log(e.name);
+  console.log(e.name);
 }
 const kept = () => "kept";
 console.log(kept(), kept());
 const read = () => {};
 console.log(read(), read(), typeof read);
 {
-const inner = () => {};
-console.log(inner(), inner());
+  const inner = () => {};
+  console.log(inner(), inner());
 }
 ```
 

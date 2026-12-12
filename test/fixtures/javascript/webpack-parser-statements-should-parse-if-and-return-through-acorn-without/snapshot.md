@@ -28,8 +28,8 @@ Program[0,55] sourceType="module"
 
 ```
 function f() {
-if (a) return 1;
-return 2;
+  if (a) return 1;
+  return 2;
 }
 if (b) c();
 ```

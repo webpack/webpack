@@ -24,7 +24,7 @@ Stylesheet[0,26]
 
 ```
 a:not(.x):hover {
-color: red;
+  color: red;
 }
 ```
 

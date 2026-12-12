@@ -65,11 +65,15 @@ d += 1;
 !e;
 f++;
 g = 0;
-({get h() {
-return 1;
-}});
+(
+  {
+    get h() {
+      return 1;
+    }
+  }
+);
 class I {
-j(k) {}
+  j(k) {}
 }
 import * as l from "m";
 ```

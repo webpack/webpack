@@ -37,7 +37,7 @@ Program[0,83] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const obj = {key: 42};
+const obj = { key: 42 };
 const val = obj?.key.toString();
 console.log("val", val);
 ```

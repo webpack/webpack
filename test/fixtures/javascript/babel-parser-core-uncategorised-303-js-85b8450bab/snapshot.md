@@ -24,8 +24,8 @@ Program[0,24] sourceType="module"
 
 ```
 {
-var x = 14, y = 3;
-z;
+  var x = 14, y = 3;
+  z;
 }
 ```
 

@@ -20,7 +20,7 @@ Program[0,33] sourceType="module"
 
 ```
 {
-using basic = getReader();
+  using basic = getReader();
 }
 ```
 

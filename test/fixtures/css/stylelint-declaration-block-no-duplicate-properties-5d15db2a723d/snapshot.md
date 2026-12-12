@@ -27,11 +27,11 @@ Stylesheet[0,92]
 
 ```
 p {
-display: inline-block;
-font-size: 16px;
-font-weight: 400;
-font-size: 1rem;
-color: red;
+  display: inline-block;
+  font-size: 16px;
+  font-weight: 400;
+  font-size: 1rem;
+  color: red;
 }
 ```
 

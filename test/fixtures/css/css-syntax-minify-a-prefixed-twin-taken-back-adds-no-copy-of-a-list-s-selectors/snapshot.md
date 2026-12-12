@@ -29,9 +29,9 @@ Stylesheet[0,72]
 
 ```
 :-webkit-full-screen {
-color: red;
+  color: red;
 }:fullscreen,input::placeholder {
-color: red;
+  color: red;
 }
 ```
 

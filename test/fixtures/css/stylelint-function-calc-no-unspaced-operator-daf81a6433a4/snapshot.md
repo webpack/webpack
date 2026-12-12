@@ -28,7 +28,7 @@ Stylesheet[0,38]
 
 ```
 a {
-top: calc(calc(1px + 2px)* 3px);
+  top: calc(calc(1px + 2px)* 3px);
 }
 ```
 

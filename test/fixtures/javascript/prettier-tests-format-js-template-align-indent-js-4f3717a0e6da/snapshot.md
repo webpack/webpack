@@ -72,27 +72,27 @@ Program[0,224] sourceType="module"
 
 ```
 `\nMixed tabs and spaces:\n${() => {
-a;
+  a;
 }}\n \t${() => {
-a;
+  a;
 }}\n  \t${() => {
-a;
+  a;
 }}\n   \t${() => {
-a;
+  a;
 }}\n    \t${() => {
-a;
+  a;
 }}\n     \t${() => {
-a;
+  a;
 }}\n      \t${() => {
-a;
+  a;
 }}\n       \t${() => {
-a;
+  a;
 }}\n        \t${() => {
-a;
+  a;
 }}\n\nTabs:\n\t${() => {
-a;
+  a;
 }}\n\t\t${() => {
-a;
+  a;
 }}\n`;
 ```
 

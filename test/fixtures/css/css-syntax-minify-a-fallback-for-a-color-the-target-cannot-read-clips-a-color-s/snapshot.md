@@ -23,7 +23,7 @@ Stylesheet[0,27]
 
 ```
 a {
-color: oklch(0.7 0.4 150);
+  color: oklch(0.7 0.4 150);
 }
 ```
 

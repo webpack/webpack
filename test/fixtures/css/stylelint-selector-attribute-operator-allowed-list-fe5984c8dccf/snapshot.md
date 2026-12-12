@@ -39,6 +39,5 @@ Stylesheet[74,278]
 ## prints {"mode":"beautify"}: code
 
 ```
-a[class*="foo"], a[id*="foo"], a[data-foo*="foo"] {
-}
+a[class*="foo"], a[id*="foo"], a[data-foo*="foo"] {}
 ```

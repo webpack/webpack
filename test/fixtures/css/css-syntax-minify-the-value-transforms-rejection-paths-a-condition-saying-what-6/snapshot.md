@@ -35,9 +35,9 @@ Stylesheet[0,47]
 
 ```
 @supports not (a:b) and not (a:b) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

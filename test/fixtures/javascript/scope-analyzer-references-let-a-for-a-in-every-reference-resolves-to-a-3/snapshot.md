@@ -24,7 +24,7 @@ Program[0,23] sourceType="module"
 
 ```
 let a;
-for ({a} in []) ;
+for ({ a } in []) ;
 ```
 
 ## prints {"mode":"minify"}: code

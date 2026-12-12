@@ -31,16 +31,16 @@ Stylesheet[0,49]
 
 ```
 @media all {
-a {
-color: red;
-top: 0;
-}
-b {
-x: 1;
-}
-a {
-color: blue;
-}
+  a {
+    color: red;
+    top: 0;
+  }
+  b {
+    x: 1;
+  }
+  a {
+    color: blue;
+  }
 }
 ```
 

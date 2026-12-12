@@ -43,7 +43,7 @@ Program[0,52] sourceType="module"
 
 ```
 function f(x, y) {
-return [ !!x ? !0 : y, !!x ? y : !1, !!x ? !0 : !1 ];
+  return [!!x ? !0 : y, !!x ? y : !1, !!x ? !0 : !1];
 }
 ```
 

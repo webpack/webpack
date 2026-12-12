@@ -20,7 +20,7 @@ Stylesheet[0,30]
 
 ```
 a {
-font-weight: var(--ff1);
+  font-weight: var(--ff1);
 }
 ```
 

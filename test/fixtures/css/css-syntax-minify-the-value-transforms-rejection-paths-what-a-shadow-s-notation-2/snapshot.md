@@ -26,7 +26,7 @@ Stylesheet[0,32]
 
 ```
 a {
-box-shadow: -1px 0 0 0 #bababc;
+  box-shadow: -1px 0 0 0 #bababc;
 }
 ```
 

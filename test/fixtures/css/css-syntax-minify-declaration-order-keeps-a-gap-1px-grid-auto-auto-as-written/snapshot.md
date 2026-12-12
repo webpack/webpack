@@ -22,8 +22,8 @@ Stylesheet[0,25]
 
 ```
 a {
-gap: 1px;
-grid: auto/auto;
+  gap: 1px;
+  grid: auto/auto;
 }
 ```
 

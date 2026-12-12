@@ -24,10 +24,10 @@ Stylesheet[0,87]
 
 ```
 a {
-grid-template-areas: "a";
--webkit-x: 1;
-grid-template-rows: 1fr;
-grid-template-columns: 1fr;
+  grid-template-areas: "a";
+  -webkit-x: 1;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
 }
 ```
 

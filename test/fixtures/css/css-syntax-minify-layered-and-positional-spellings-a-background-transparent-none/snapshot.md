@@ -20,7 +20,7 @@ Stylesheet[0,30]
 
 ```
 a {
-background: transparent none;
+  background: transparent none;
 }
 ```
 

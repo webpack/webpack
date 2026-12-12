@@ -18,7 +18,7 @@ Program[0,62] sourceType="module"
 
 ```
 function a() {
-return;
+  return;
 }
 ```
 

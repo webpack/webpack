@@ -190,7 +190,7 @@ x = !(a == b || c == d) ? 1 : 2;
 x = !(a || b) ? c : d;
 f(!(!a || b));
 while (!(!x && !y)) g();
-for (;!(a || b); ) g();
+for (;!(a || b);) g();
 if (!(a == b || c == d)) throw x;
 ```
 

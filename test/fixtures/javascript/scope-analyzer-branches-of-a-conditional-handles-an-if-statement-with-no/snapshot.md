@@ -19,7 +19,7 @@ Program[0,12] sourceType="module"
 
 ```
 if (a) {
-b;
+  b;
 }
 ```
 

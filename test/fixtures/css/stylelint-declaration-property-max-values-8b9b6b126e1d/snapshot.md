@@ -23,7 +23,7 @@ Stylesheet[0,29]
 
 ```
 a {
-border: 1px solid blue;
+  border: 1px solid blue;
 }
 ```
 

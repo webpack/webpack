@@ -22,11 +22,20 @@ Document[0,145]
 ## prints {"mode":"beautify"}: code
 
 ```
-<svg xmlns="http://www.w3.org/2000/svg" width="100px" height="50" viewBox="0,0 100 50.0"><svg width="10" height="10" viewBox="0 0 10 10"/></svg>
+<svg
+  xmlns="http://www.w3.org/2000/svg" width="100px" height="50"
+  viewBox="0,0 100 50.0"
+><svg width="10" height="10" viewBox="0 0 10 10"/></svg>
 ```
 
 ## prints {"mode":"minify","collapseWhitespace":true,"removeSvgViewBox":true}: code
 
 ```
 <svg xmlns="http://www.w3.org/2000/svg" width="100px" height="50"><svg width="10" height="10" viewBox="0 0 10 10"/></svg>
+```
+
+## prints {"mode":"minify"}: code
+
+```
+<svg xmlns="http://www.w3.org/2000/svg" width="100px" height="50" viewBox="0,0 100 50.0"><svg width="10" height="10" viewBox="0 0 10 10"/></svg>
 ```

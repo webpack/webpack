@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 a {
-stroke-dasharray: 1px 2em;
+  stroke-dasharray: 1px 2em;
 }
 ```
 

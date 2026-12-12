@@ -22,9 +22,9 @@ Stylesheet[0,24]
 
 ```
 .p {
-.a {
-column-rule: none;
-}
+  .a {
+    column-rule: none;
+  }
 }
 ```
 

@@ -26,8 +26,8 @@ Program[0,32] sourceType="module"
 
 ```
 function f(a) {
-if (a) return;
-l: g();
+  if (a) return;
+  l: g();
 }
 ```
 

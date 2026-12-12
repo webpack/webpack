@@ -24,6 +24,5 @@ Stylesheet[0,30]
 ## prints {"mode":"beautify"}: code
 
 ```
-.foo .bar:first-child:hover {
-}
+.foo .bar:first-child:hover {}
 ```

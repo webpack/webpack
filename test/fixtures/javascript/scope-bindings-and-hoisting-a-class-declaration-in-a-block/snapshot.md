@@ -25,8 +25,8 @@ Program[0,27] sourceType="module"
 
 ```
 {
-class C {}
-var v;
+  class C {}
+  var v;
 }
 v;
 C;

@@ -24,9 +24,9 @@ Stylesheet[0,54]
 
 ```
 a {
-display: block;
-max-height: var(--a);
-max-size: var(--b);
+  display: block;
+  max-height: var(--a);
+  max-size: var(--b);
 }
 ```
 

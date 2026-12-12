@@ -21,8 +21,8 @@ Stylesheet[0,46]
 
 ```
 div {
-justify-self: center;
-align-self: end;
+  justify-self: center;
+  align-self: end;
 }
 ```
 

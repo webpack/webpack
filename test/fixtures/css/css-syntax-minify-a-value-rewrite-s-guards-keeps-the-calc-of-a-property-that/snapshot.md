@@ -19,7 +19,7 @@ Stylesheet[0,33]
 
 ```
 a {
-overflow-clip-margin: calc(5px);
+  overflow-clip-margin: calc(5px);
 }
 ```
 

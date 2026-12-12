@@ -146,40 +146,40 @@ Program[0,797] sourceType="module"
 ```
 var log = [];
 function late() {
-let size = 3;
-function read() {
-return size * 2;
-}
-return read() + read();
+  let size = 3;
+  function read() {
+    return size * 2;
+  }
+  return read() + read();
 }
 function early() {
-try {
-read();
-} catch (error) {
-log.push(error.name);
-}
-let size = 3;
-function read() {
-return size * 2;
-}
-return read() + read();
+  try {
+    read();
+  } catch (error) {
+    log.push(error.name);
+  }
+  let size = 3;
+  function read() {
+    return size * 2;
+  }
+  return read() + read();
 }
 function nested(run) {
-function other() {
-return read() + read();
-}
-if (run) {
-try {
-other();
-} catch (error) {
-log.push(error.name);
-}
-}
-let size = 3;
-function read() {
-return size * 2;
-}
-return other();
+  function other() {
+    return read() + read();
+  }
+  if (run) {
+    try {
+      other();
+    } catch (error) {
+      log.push(error.name);
+    }
+  }
+  let size = 3;
+  function read() {
+    return size * 2;
+  }
+  return other();
 }
 log.push(late(), early(), nested(false), nested(true));
 console.log(JSON.stringify(log));

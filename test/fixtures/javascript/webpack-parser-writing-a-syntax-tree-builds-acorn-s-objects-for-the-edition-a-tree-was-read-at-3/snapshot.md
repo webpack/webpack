@@ -30,7 +30,7 @@ Program[0,40] sourceType="module"
 
 ```
 for (a of b) ;
-({c: c, d() {}});
+({ c: c, d() {} });
 () => 1;
 ```
 

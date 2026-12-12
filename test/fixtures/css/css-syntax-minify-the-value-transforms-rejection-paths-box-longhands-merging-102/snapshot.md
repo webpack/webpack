@@ -24,10 +24,10 @@ Stylesheet[0,40]
 
 ```
 a {
-top: 1px;
-bottom: 1px;
-left: 2px;
-right: 2px;
+  top: 1px;
+  bottom: 1px;
+  left: 2px;
+  right: 2px;
 }
 ```
 

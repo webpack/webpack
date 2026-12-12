@@ -24,10 +24,10 @@ Program[0,102] sourceType="module"
 
 ```
 {
-inf_leave: for (;;) {}
+  inf_leave: for (;;) {}
 }
 {
-inf_leave: for (;;) {}
+  inf_leave: for (;;) {}
 }
 ```
 

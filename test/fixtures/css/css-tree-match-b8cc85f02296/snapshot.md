@@ -26,7 +26,7 @@ warning[12,13]:unexpected-character-in-url
 
 ```
 a {
-p: foo url((});
+  p: foo url((});
 }
 ```
 

@@ -28,7 +28,7 @@ Program[0,52] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({__proto__: a, __proto__: b, c: d = 0} = source);
+({ __proto__: a, __proto__: b, c: d = 0 } = source);
 ```
 
 ## prints {"mode":"minify"}: code

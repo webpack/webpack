@@ -20,8 +20,8 @@ Stylesheet[0,55]
 
 ```
 a {
-display: flex !important;
-display: -webkit-box !important;
+  display: flex !important;
+  display: -webkit-box !important;
 }
 ```
 

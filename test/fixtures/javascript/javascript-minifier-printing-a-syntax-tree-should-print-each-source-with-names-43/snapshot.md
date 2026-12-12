@@ -36,11 +36,11 @@ Program[0,124] sourceType="module"
 
 ```
 async function f() {
-return (await x).y;
+  return (await x).y;
 }
 function* g() {
-yield a ? b : c;
-throw a++ + b;
+  yield a ? b : c;
+  throw a++ + b;
 }
 ```
 

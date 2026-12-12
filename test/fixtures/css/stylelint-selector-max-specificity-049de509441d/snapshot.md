@@ -30,6 +30,5 @@ Stylesheet[0,25]
 ## prints {"mode":"beautify"}: code
 
 ```
-.cd .de div span a > b {
-}
+.cd .de div span a > b {}
 ```

@@ -38,7 +38,7 @@ Program[0,65] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-g(() => [ {value: 1} ][0].missing, () => [ {value: 1} ][0]);
+g(() => [{ value: 1 }][0].missing, () => [{ value: 1 }][0]);
 ```
 
 ## prints {"mode":"minify"}: code

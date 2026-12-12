@@ -79,8 +79,29 @@ Program[0,317] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const {runTaskForChanged, description, someOtherLabel, thatMakes, itGo, multiLine, andMore, soWeCanGetItTo80Columns, fitsIn, oneLine} = {};
-export { runTaskForChanged, description, someOtherLabel, thatMakes, itGo, multiLine, andMore, soWeCanGetItTo80Columns };
+const {
+  runTaskForChanged,
+  description,
+  someOtherLabel,
+  thatMakes,
+  itGo,
+  multiLine,
+  andMore,
+  soWeCanGetItTo80Columns,
+  fitsIn,
+  oneLine
+} =
+  {};
+export {
+  runTaskForChanged,
+  description,
+  someOtherLabel,
+  thatMakes,
+  itGo,
+  multiLine,
+  andMore,
+  soWeCanGetItTo80Columns
+};
 export { fitsIn, oneLine };
 ```
 

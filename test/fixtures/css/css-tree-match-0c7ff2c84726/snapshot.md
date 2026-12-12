@@ -24,7 +24,7 @@ Stylesheet[0,30]
 
 ```
 a {
-p: left length bottom length;
+  p: left length bottom length;
 }
 ```
 

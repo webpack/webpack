@@ -38,12 +38,12 @@ Program[0,66] sourceType="module"
 
 ```
 function s(e, t) {
-if (t) return;
-switch (1) {
-case 1:
-e.push(1);
-e.push(2);
-}
+  if (t) return;
+  switch (1) {
+    case 1:
+    e.push(1);
+    e.push(2);
+  }
 }
 ```
 

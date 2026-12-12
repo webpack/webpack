@@ -18,7 +18,7 @@ Stylesheet[0,40]
 
 ```
 @property {
-syntax: "<length> | <foo>";
+  syntax: "<length> | <foo>";
 }
 ```
 

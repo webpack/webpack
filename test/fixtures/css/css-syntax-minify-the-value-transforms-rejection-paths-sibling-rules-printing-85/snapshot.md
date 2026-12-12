@@ -26,9 +26,9 @@ Stylesheet[0,25]
 
 ```
 a {
-top: 0;
+  top: 0;
 }b:before.c {
-top: 0;
+  top: 0;
 }
 ```
 

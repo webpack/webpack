@@ -504,7 +504,7 @@ describe("CssSyntax — SourceProcessor", () => {
 					{ [NodeType.Hash]: (path) => path.replaceWith("blue") },
 					"beautify"
 				)
-			).toBe("a {\ncolor: blue;\nmargin-top: 1px;\n}b {\ncolor: red;\n}");
+			).toBe("a {\n  color: blue;\n  margin-top: 1px;\n}b {\n  color: red;\n}");
 		});
 
 		it("removes a node, in an enter visitor too", () => {
@@ -684,7 +684,7 @@ describe("CssSyntax — SourceProcessor", () => {
 					visitors,
 					"beautify"
 				)
-			).toBe("a {\n--x: foo  blue bar(blue);\n}");
+			).toBe("a {\n  --x: foo  blue bar(blue);\n}");
 			// The walk visits what an edit adds: the replacement's whitespace goes too.
 			expect(
 				print(

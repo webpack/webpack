@@ -22,9 +22,8 @@ Stylesheet[0,53]
 ## prints {"mode":"beautify"}: code
 
 ```
-@property --foo {
-}a {
-scroll-timeline-name: --foo;
+@property --foo {}a {
+  scroll-timeline-name: --foo;
 }
 ```
 

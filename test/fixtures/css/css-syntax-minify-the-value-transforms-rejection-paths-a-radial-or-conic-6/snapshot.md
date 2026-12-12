@@ -27,7 +27,7 @@ Stylesheet[0,53]
 
 ```
 a {
-background: radial-gradient(circle at top,red,blue);
+  background: radial-gradient(circle at top,red,blue);
 }
 ```
 

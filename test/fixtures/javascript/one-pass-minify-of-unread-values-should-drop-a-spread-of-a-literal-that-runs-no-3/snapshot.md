@@ -20,11 +20,5 @@ Program[0,12] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-[ ...`t${1}` ];
-```
-
-## prints {"mode":"minify"}: code
-
-```
 [...`t${1}`];
 ```

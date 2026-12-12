@@ -32,11 +32,11 @@ Stylesheet[0,91]
 
 ```
 ::-webkit-input-placeholder {
-color: red;
+  color: red;
 }::-moz-placeholder {
-color: red;
+  color: red;
 }::placeholder {
-color: red;
+  color: red;
 }
 ```
 

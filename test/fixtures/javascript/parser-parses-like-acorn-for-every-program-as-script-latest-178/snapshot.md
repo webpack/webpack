@@ -32,7 +32,7 @@ Program[0,66] sourceType="module"
 ```
 import.meta;
 import("x");
-import("x", {with: {type: "json"}});
+import("x", { with: { type: "json" } });
 ```
 
 ## prints {"mode":"minify"}: code

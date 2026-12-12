@@ -36,11 +36,11 @@ Stylesheet[0,53]
 
 ```
 .a {
-color: red;
+  color: red;
 }.a {
-color: rgb(1 2 3/.5);
+  color: rgb(1 2 3/.5);
 }.a {
-color: inherit;
+  color: inherit;
 }
 ```
 

@@ -52,9 +52,22 @@ Program[0,108] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-({m() {}, get g() {
-return 1;
-}, set g(v) {}, async af() {}, * gen() {}, [k]: 1, s: 2, 3: 3, sh: sh, ...sp});
+(
+  {
+    m() {},
+    get g() {
+      return 1;
+    },
+    set g(v) {},
+    async af() {},
+    * gen() {},
+    [k]: 1,
+    s: 2,
+    3: 3,
+    sh: sh,
+    ...sp
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

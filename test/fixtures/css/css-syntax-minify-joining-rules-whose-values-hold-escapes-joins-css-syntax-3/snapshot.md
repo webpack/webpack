@@ -23,9 +23,9 @@ Stylesheet[0,72]
 
 ```
 .a {
-content: ';color:red}.b{x:1;y:"';
-background: url(./img\'img.png);
-top: 0;
+  content: ';color:red}.b{x:1;y:"';
+  background: url(./img\'img.png);
+  top: 0;
 }
 ```
 

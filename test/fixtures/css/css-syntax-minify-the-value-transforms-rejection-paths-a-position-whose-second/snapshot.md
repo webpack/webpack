@@ -20,7 +20,7 @@ Stylesheet[0,31]
 
 ```
 a {
-background-position: 0 center;
+  background-position: 0 center;
 }
 ```
 

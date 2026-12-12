@@ -37,14 +37,14 @@ Program[0,98] sourceType="module"
 
 ```
 class A extends B {
-constructor() {
-super();
-}
-static #p=1;
-get g() {
-return A.#p;
-}
-static {}
+  constructor() {
+    super();
+  }
+  static #p=1;
+  get g() {
+    return A.#p;
+  }
+  static {}
 }
 ```
 

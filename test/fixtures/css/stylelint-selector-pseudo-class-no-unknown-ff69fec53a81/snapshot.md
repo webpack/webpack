@@ -18,6 +18,5 @@ Stylesheet[0,19]
 ## prints {"mode":"beautify"}: code
 
 ```
-a:focus-visible {
-}
+a:focus-visible {}
 ```

@@ -27,7 +27,7 @@ Program[0,35] sourceType="module"
 
 ```
 x = a ? /b/ : /c/;
-x = [ /a/, /=b/ ];
+x = [/a/, /=b/];
 ```
 
 ## prints {"mode":"minify"}: code

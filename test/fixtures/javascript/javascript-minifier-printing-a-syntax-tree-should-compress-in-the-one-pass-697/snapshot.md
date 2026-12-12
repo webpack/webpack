@@ -165,7 +165,7 @@ new Int8Array("ab");
 new Int8Array(!0);
 new ArrayBuffer(-1);
 new BigInt64Array(0);
-new BigInt64Array([ 1 ]);
+new BigInt64Array([1]);
 new BigUint64Array("2");
 Error(1n);
 new Number(1n);

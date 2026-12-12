@@ -30,11 +30,11 @@ Stylesheet[0,53]
 
 ```
 h1 {
-color: red;
+  color: red;
 }p[title="a h2"] {
-color: blue;
+  color: blue;
 }h2 {
-color: red;
+  color: red;
 }
 ```
 

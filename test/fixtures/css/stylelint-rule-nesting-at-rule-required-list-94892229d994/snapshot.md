@@ -21,9 +21,9 @@ Stylesheet[0,28]
 
 ```
 a {
-@layer {
-color: red;
-}
+  @layer {
+    color: red;
+  }
 }
 ```
 

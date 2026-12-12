@@ -21,8 +21,8 @@ Stylesheet[0,38]
 
 ```
 a {
-color: pink;
-background: orange;
+  color: pink;
+  background: orange;
 }
 ```
 

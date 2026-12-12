@@ -247,47 +247,50 @@ Program[0,1400] sourceType="module"
 
 ```
 function run() {
-function Point(value) {
-this.value = value;
-}
-var first = new Point(1);
-console.log(first.value, new first.constructor(2).value);
-var Box = function(value) {
-this.value = value;
-};
-console.log(new (new Box(3).constructor)(4).value);
-var Unread = function(unused) {
-this.value = 6;
-};
-console.log((new (new Unread(7).constructor)).value);
-var kept = [];
-new function(value) {
-this.value = value;
-kept.push(this);
-}(8);
-console.log(new kept[0].constructor(9).value);
-var saved;
-new function(value) {
-saved = () => this;
-this.value = value;
-}(10);
-console.log(new (saved().constructor)(11).value);
-new function(value) {
-this.value = value;
-console.log(value + 1);
-}(5);
-var toString = Function.prototype.toString;
-var Constructor;
-Function.prototype.toString = function() {
-Constructor = this;
-return "";
-};
-new function(value) {
-this.constructor += value;
-console.log(value);
-}(12);
-Function.prototype.toString = toString;
-new Constructor(13);
+  function Point(value) {
+    this.value = value;
+  }
+  var first = new Point(1);
+  console.log(first.value, new first.constructor(2).value);
+  var Box =
+    function(value) {
+      this.value = value;
+    };
+  console.log(new (new Box(3).constructor)(4).value);
+  var Unread =
+    function(unused) {
+      this.value = 6;
+    };
+  console.log((new (new Unread(7).constructor)).value);
+  var kept = [];
+  new function(value) {
+    this.value = value;
+    kept.push(this);
+  }(8);
+  console.log(new kept[0].constructor(9).value);
+  var saved;
+  new function(value) {
+    saved = () => this;
+    this.value = value;
+  }(10);
+  console.log(new (saved().constructor)(11).value);
+  new function(value) {
+    this.value = value;
+    console.log(value + 1);
+  }(5);
+  var toString = Function.prototype.toString;
+  var Constructor;
+  Function.prototype.toString =
+    function() {
+      Constructor = this;
+      return "";
+    };
+  new function(value) {
+    this.constructor += value;
+    console.log(value);
+  }(12);
+  Function.prototype.toString = toString;
+  new Constructor(13);
 }
 run();
 ```

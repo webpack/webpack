@@ -21,7 +21,7 @@ Stylesheet[0,31]
 
 ```
 a {
-overflow: hidden overlay;
+  overflow: hidden overlay;
 }
 ```
 

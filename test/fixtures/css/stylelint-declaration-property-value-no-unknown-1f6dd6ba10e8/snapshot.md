@@ -21,7 +21,7 @@ Stylesheet[0,29]
 
 ```
 a {
-view-timeline: --bar x;
+  view-timeline: --bar x;
 }
 ```
 

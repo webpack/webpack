@@ -23,7 +23,7 @@ Stylesheet[0,19]
 
 ```
 .a:is(:before) {
-x: 1;
+  x: 1;
 }
 ```
 

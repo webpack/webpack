@@ -36,9 +36,9 @@ Stylesheet[0,59]
 
 ```
 a :where(a, b) {
-color: red;
+  color: red;
 }:where(c, d) {
-color: red;
+  color: red;
 }
 ```
 

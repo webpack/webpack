@@ -24,7 +24,7 @@ Stylesheet[0,27]
 
 ```
 ﻿@charset "utf-8";.中 {
-top: 0;
+  top: 0;
 }
 ```
 

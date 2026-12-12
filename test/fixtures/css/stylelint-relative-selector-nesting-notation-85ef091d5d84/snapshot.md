@@ -29,7 +29,6 @@ Stylesheet[0,40]
 
 ```
 a {
-& a, .foo & {
-}
+  & a, .foo & {}
 }
 ```

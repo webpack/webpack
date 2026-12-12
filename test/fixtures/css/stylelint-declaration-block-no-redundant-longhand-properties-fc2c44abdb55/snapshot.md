@@ -29,8 +29,8 @@ Stylesheet[0,102]
 
 ```
 a {
-grid-column: line-outer-left / line-outer-right;
-grid-row: line-inner-top / line-inner-bottom;
+  grid-column: line-outer-left / line-outer-right;
+  grid-row: line-inner-top / line-inner-bottom;
 }
 ```
 

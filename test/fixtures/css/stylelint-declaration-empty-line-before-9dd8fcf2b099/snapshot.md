@@ -37,15 +37,15 @@ Stylesheet[0,135]
 
 ```
 a {
-top: 15px;
-bottom: 5px;
-prop: 15px;
-@extends 'x';
-prop: 15px;
-& b {
-prop: 15px;
-}
-prop: 15px;
+  top: 15px;
+  bottom: 5px;
+  prop: 15px;
+  @extends 'x';
+  prop: 15px;
+  & b {
+    prop: 15px;
+  }
+  prop: 15px;
 }
 ```
 

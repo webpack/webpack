@@ -22,7 +22,7 @@ Stylesheet[0,24]
 
 ```
 a:not(:focus) {
-color: red;
+  color: red;
 }
 ```
 

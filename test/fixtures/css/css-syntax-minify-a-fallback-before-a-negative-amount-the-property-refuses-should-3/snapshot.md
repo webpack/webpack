@@ -20,8 +20,8 @@ Stylesheet[0,33]
 
 ```
 a {
-stroke-width: 2;
-stroke-width: -1;
+  stroke-width: 2;
+  stroke-width: -1;
 }
 ```
 

@@ -41,7 +41,7 @@ var b = [];
 function d() {}
 new Thing;
 Thing();
-export { };
+export {};
 ```
 
 ## prints {"mode":"minify"}: code

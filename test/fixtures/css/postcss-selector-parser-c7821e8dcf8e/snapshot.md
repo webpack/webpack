@@ -21,7 +21,7 @@ Stylesheet[0,20]
 
 ```
 &.class {
-color: red;
+  color: red;
 }
 ```
 

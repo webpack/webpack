@@ -125,19 +125,19 @@ Program[0,469] sourceType="module"
 ```
 var log = [];
 function note(value) {
-log.push(value);
-return value;
+  log.push(value);
+  return value;
 }
 function pick(flag, other) {
-if (note(flag)) note("yes"); else if (note(other)) for (;;) break;
+  if (note(flag)) note("yes"); else if (note(other)) for (;;) break;
 }
 function pickBlock(flag, other) {
-if (note(flag)) note("yes"); else if (note(other), note("again")) {}
+  if (note(flag)) note("yes"); else if (note(other), note("again")) {}
 }
 function nested(flag, other) {
-if (note(flag)) {
-if (note(other)) ;
-} else note("no");
+  if (note(flag)) {
+    if (note(other)) ;
+  } else note("no");
 }
 pick(0, 1);
 pick(1, 0);

@@ -26,7 +26,7 @@ warning[0,24]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<A HREF='x'   dATa-Y=1 >t</A>
+<A HREF='x' dATa-Y=1>t</A>
 ```
 
 ## prints {"mode":"minify"}: code

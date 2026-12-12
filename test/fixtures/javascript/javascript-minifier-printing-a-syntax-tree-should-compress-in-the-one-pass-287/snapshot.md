@@ -42,12 +42,13 @@ Program[0,71] sourceType="module"
 
 ```
 function f(a) {
-var r = function(x) {
-var v;
-v = x.y();
-return v;
-}(a);
-return [ r, r ];
+  var r =
+    function(x) {
+      var v;
+      v = x.y();
+      return v;
+    }(a);
+  return [r, r];
 }
 ```
 

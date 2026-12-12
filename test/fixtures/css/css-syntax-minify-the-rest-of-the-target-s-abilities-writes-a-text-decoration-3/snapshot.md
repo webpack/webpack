@@ -29,7 +29,7 @@ Stylesheet[0,63]
 
 ```
 a {
-text-decoration: underline solid color-mix(in oklch,red,blue);
+  text-decoration: underline solid color-mix(in oklch,red,blue);
 }
 ```
 

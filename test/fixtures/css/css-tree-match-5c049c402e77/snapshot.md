@@ -22,7 +22,7 @@ Stylesheet[0,20]
 
 ```
 a {
-p: min(1deg, 2rad);
+  p: min(1deg, 2rad);
 }
 ```
 

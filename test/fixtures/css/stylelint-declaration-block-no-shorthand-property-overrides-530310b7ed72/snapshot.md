@@ -25,12 +25,12 @@ Stylesheet[0,48]
 
 ```
 a {
-padding-left: 10px;
- {
-b {
-padding: 20px;
-}
-}
+  padding-left: 10px;
+   {
+    b {
+      padding: 20px;
+    }
+  }
 }
 ```
 

@@ -22,7 +22,7 @@ Stylesheet[0,28]
 
 ```
 a {
-background: none 50%/cover;
+  background: none 50%/cover;
 }
 ```
 

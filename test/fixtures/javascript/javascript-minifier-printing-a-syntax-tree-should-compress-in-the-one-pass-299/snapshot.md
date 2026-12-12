@@ -35,13 +35,13 @@ Program[0,52] sourceType="module"
 
 ```
 function f(x, g) {
-if (x) {
-void function() {
-0;
-}();
-g();
-g();
-}
+  if (x) {
+    void function() {
+      0;
+    }();
+    g();
+    g();
+  }
 }
 ```
 

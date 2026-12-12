@@ -54,17 +54,21 @@ Program[0,155] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-export const fn = () => {
-if (x) {}
-/,/.test(y);
-return 1;
-}, a = 2;
-export const cl = class {
-m() {
-switch (x) {}
-/,/.exec(y);
-}
-}, b = 3;
+export const fn =
+  () => {
+    if (x) {}
+    /,/.test(y);
+    return 1;
+  },
+a = 2;
+export const cl =
+  class {
+    m() {
+      switch (x) {}
+      /,/.exec(y);
+    }
+  },
+b = 3;
 ```
 
 ## prints {"mode":"minify"}: code

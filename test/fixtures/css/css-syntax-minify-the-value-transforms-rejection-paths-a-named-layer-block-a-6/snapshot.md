@@ -46,17 +46,17 @@ Stylesheet[0,65]
 
 ```
 @layer a.b {
-.x {
-top: 0;
-}
+  .x {
+    top: 0;
+  }
 }@layer a.b.c {
-.y {
-top: 0;
-}
+  .y {
+    top: 0;
+  }
 }@layer a.b {
-.z {
-top: 0;
-}
+  .z {
+    top: 0;
+  }
 }
 ```
 

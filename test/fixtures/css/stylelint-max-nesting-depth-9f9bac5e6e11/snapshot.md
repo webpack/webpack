@@ -29,13 +29,13 @@ Stylesheet[0,39]
 
 ```
 a {
-b {
-@media print {
-c {
-top: 0;
-}
-}
-}
+  b {
+    @media print {
+      c {
+        top: 0;
+      }
+    }
+  }
 }
 ```
 

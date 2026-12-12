@@ -21,9 +21,9 @@ Stylesheet[0,37]
 
 ```
 @-wEbKiT-kEyFrAmEs {
-0% {
-top: 0;
-}
+  0% {
+    top: 0;
+  }
 }
 ```
 

@@ -27,7 +27,7 @@ Stylesheet[0,31]
 
 ```
 a {
-color: rgb(from red 5deg g b);
+  color: rgb(from red 5deg g b);
 }
 ```
 

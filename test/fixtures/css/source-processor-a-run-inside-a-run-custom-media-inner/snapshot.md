@@ -33,9 +33,9 @@ Stylesheet[0,76]
 
 ```
 @custom-media --other (min-width: 1px);@media (--other) {
-b {
-top: 0px;
-}
+  b {
+    top: 0px;
+  }
 }
 ```
 

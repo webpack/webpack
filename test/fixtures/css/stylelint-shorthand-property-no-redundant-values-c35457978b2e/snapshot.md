@@ -21,7 +21,7 @@ Stylesheet[0,21]
 
 ```
 a {
-gap: 1rem 1rem;
+  gap: 1rem 1rem;
 }
 ```
 

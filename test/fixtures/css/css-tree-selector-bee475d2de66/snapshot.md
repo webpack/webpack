@@ -26,7 +26,7 @@ Stylesheet[0,20]
 
 ```
 a b+c>d~e {
-color: red;
+  color: red;
 }
 ```
 

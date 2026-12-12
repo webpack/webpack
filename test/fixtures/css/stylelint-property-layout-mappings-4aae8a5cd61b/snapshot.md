@@ -23,7 +23,7 @@ Stylesheet[0,45]
 
 ```
 a {
-transition: margin-inline-start 0 ease;
+  transition: margin-inline-start 0 ease;
 }
 ```
 

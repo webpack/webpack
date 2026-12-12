@@ -27,7 +27,7 @@ Stylesheet[0,33]
 
 ```
 *[href] *:not(*.green) {
-color: red;
+  color: red;
 }
 ```
 

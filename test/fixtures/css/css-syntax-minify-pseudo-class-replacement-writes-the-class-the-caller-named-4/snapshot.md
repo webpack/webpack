@@ -20,7 +20,7 @@ Stylesheet[0,18]
 
 ```
 a:HOVER {
-color: red;
+  color: red;
 }
 ```
 

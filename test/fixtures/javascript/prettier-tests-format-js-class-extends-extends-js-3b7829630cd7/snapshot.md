@@ -115,7 +115,7 @@ Program[0,1004] sourceType="module"
 class a1 extends(() => {}){}
 class a2 extends(b = c){}
 async function f() {
-class a extends(await b){}
+  class a extends(await b){}
 }
 class a3 extends(b + c){}
 class a4 extends(b()){}

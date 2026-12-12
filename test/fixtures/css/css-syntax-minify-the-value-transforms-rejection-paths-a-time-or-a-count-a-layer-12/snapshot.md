@@ -22,7 +22,7 @@ Stylesheet[0,21]
 
 ```
 a {
-animation: 0s 0s 0s;
+  animation: 0s 0s 0s;
 }
 ```
 

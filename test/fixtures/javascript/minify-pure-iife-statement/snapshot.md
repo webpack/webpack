@@ -22,9 +22,11 @@ Program[0,43] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(() => {
-foo();
-})();
+(
+  () => {
+    foo();
+  }
+)();
 kept;
 ```
 

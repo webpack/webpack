@@ -20,7 +20,7 @@ Stylesheet[0,27]
 
 ```
 :nth-child(eVeN) {
-color: red;
+  color: red;
 }
 ```
 

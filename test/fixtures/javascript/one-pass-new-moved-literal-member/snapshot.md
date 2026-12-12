@@ -77,17 +77,26 @@ Program[0,375] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var made = {Maker: function() {
-console.log("made");
-}};
+var made =
+  {
+    Maker: function() {
+      console.log("made");
+    }
+  };
 new made.Maker;
-var built = {Builder: function() {
-this.x = 1;
-}};
+var built =
+  {
+    Builder: function() {
+      this.x = 1;
+    }
+  };
 console.log((new built.Builder).x);
-var plain = {Plain: function() {
-return 1;
-}};
+var plain =
+  {
+    Plain: function() {
+      return 1;
+    }
+  };
 console.log(typeof new plain.Plain);
 ```
 

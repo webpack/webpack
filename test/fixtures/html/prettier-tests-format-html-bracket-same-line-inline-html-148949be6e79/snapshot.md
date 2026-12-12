@@ -60,18 +60,26 @@ warning[1,90]:expected-doctype-but-got-start-tag
 ## prints {"mode":"beautify"}: code
 
 ```
-<span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<span
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 text
 </span>
-<span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"></span>
-<span  class="a">text</span>
-<span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<span
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+></span>
+<span class="a">text</span>
+<span
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 text
 </span>
-<span  class="a">text</span><span long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value">
+<span class="a">text</span><span
+  long_long_attribute="long_long_long_long_long_long_long_long_long_long_long_value"
+>
 text
 </span>
-<span  class="a">text</span><span  class="a">text</span><span  class="a">text</span><span  class="a">text</span><span  class="a">text</span>
+<span class="a">text</span><span class="a">text</span><span class="a">text</span><span class="a">text</span><span class="a">text</span>
 
 ```
 

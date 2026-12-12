@@ -20,7 +20,7 @@ Stylesheet[0,19]
 
 ```
 a {
---margin: 1px 1px;
+  --margin: 1px 1px;
 }
 ```
 

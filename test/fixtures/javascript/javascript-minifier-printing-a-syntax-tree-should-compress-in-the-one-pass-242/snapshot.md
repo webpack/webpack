@@ -30,9 +30,9 @@ Program[0,40] sourceType="module"
 
 ```
 function f() {
-!function() {
-g();
-}() ? a() : b();
+  !function() {
+    g();
+  }() ? a() : b();
 }
 ```
 

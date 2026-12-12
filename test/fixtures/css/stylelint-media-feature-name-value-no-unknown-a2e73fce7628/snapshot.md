@@ -30,6 +30,5 @@ Stylesheet[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
-@media (width: max(sin(90deg) * 10px, 100px)) {
-}
+@media (width: max(sin(90deg) * 10px, 100px)) {}
 ```

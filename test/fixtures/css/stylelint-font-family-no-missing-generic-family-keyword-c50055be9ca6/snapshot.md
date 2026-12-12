@@ -26,7 +26,7 @@ Stylesheet[0,50]
 
 ```
 b {
-font: 1em/1.5 "Whatever Fanciness", cursive;
+  font: 1em/1.5 "Whatever Fanciness", cursive;
 }
 ```
 

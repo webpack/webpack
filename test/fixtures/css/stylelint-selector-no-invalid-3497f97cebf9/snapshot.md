@@ -22,6 +22,5 @@ Stylesheet[0,22]
 ## prints {"mode":"beautify"}: code
 
 ```
-::part(foo)::before {
-}
+::part(foo)::before {}
 ```

@@ -33,10 +33,12 @@ Program[0,141] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-(function() {
-var yuyushiki = 42;
-({[yuyushiki]() {}, [yuyushiki + 40]() {}});
-})();
+(
+  function() {
+    var yuyushiki = 42;
+    ({ [yuyushiki]() {}, [yuyushiki + 40]() {} });
+  }
+)();
 ```
 
 ## prints {"mode":"minify"}: code

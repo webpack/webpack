@@ -33,7 +33,7 @@ Program[0,42] sourceType="module"
 
 ```
 window[k] = f;
-x = [ parseInt("1"), Math.abs(-1) ];
+x = [parseInt("1"), Math.abs(-1)];
 ```
 
 ## prints {"mode":"minify"}: code

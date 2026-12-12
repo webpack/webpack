@@ -24,7 +24,7 @@ Stylesheet[0,31]
 
 ```
 .a,input::-ms-expand {
-color: red;
+  color: red;
 }
 ```
 

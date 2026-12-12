@@ -29,9 +29,9 @@ Stylesheet[0,49]
 
 ```
 a:hover {
-color: red;
+  color: red;
 }a::before {
-color: red;
+  color: red;
 }
 ```
 

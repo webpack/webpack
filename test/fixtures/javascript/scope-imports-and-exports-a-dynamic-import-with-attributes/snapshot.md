@@ -25,7 +25,7 @@ Program[0,50] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-const p = import("m", {with: {type: "json"}});
+const p = import("m", { with: { type: "json" } });
 ```
 
 ## prints {"mode":"minify"}: code

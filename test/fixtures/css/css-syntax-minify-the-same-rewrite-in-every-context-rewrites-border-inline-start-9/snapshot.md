@@ -22,9 +22,9 @@ Stylesheet[0,32]
 
 ```
 .p {
-.a {
-border-inline-start: none;
-}
+  .a {
+    border-inline-start: none;
+  }
 }
 ```
 

@@ -23,7 +23,7 @@ Stylesheet[0,27]
 
 ```
 a {
-x: calc(45deg + .125turn);
+  x: calc(45deg + .125turn);
 }
 ```
 

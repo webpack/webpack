@@ -29,9 +29,9 @@ Stylesheet[0,56]
 
 ```
 .p {
-@media (width>=600px) {
-transform: translate(1px,-2vw);
-}
+  @media (width>=600px) {
+    transform: translate(1px,-2vw);
+  }
 }
 ```
 

@@ -62,12 +62,16 @@ Program[0,121] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-var o = {set v(a) {
-var b = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
-this.x = b;
-}};
+var o =
+  {
+    set v(a) {
+      var b =
+        arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : 5;
+      this.x = b;
+    }
+  };
 function f(a) {
-return o.v = a, o.x;
+  return o.v = a, o.x;
 }
 ```
 

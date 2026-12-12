@@ -20,9 +20,9 @@ Stylesheet[0,47]
 
 ```
 @page {
-@top-left {
-margin-inline-start: 0;
-}
+  @top-left {
+    margin-inline-start: 0;
+  }
 }
 ```
 

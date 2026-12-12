@@ -19,7 +19,7 @@ Stylesheet[0,29]
 
 ```
 a {
-animation-duration: 3s;
+  animation-duration: 3s;
 }
 ```
 

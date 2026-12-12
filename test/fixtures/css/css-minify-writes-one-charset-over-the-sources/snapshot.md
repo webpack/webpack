@@ -30,6 +30,6 @@ a:after{content:"café"}
 
 ```
 @charset "UTF-8";a:after {
-content: "café";
+  content: "café";
 }
 ```

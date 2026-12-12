@@ -35,17 +35,17 @@ Stylesheet[0,55]
 
 ```
 @layer x {
-a {
-top: 0;
-}
+  a {
+    top: 0;
+  }
 }@layer x {
-b {
-top: 0;
-}
+  b {
+    top: 0;
+  }
 }@layer x {
-c {
-left: 0;
-}
+  c {
+    left: 0;
+  }
 }
 ```
 

@@ -193,20 +193,109 @@ Program[0,1222] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-SuperSuperSuperSuperSuperSuperSuperSuperSuperSuperSuperSuperLongCall((err, result) => {});
+SuperSuperSuperSuperSuperSuperSuperSuperSuperSuperSuperSuperLongCall(
+  (err, result) => {}
+);
 func(one, two, three, four, five, six, seven, eig, is, this, too, long, no, []);
-func(one, two, three, four, five, six, seven, eig, is, this, too, long, yes, []);
-func(one, two, three, four, five, six, seven, eig, is, this, too, long, yes, []);
+func(
+  one,
+  two,
+  three,
+  four,
+  five,
+  six,
+  seven,
+  eig,
+  is,
+  this,
+  too,
+  long,
+  yes,
+  []
+);
+func(
+  one,
+  two,
+  three,
+  four,
+  five,
+  six,
+  seven,
+  eig,
+  is,
+  this,
+  too,
+  long,
+  yes,
+  []
+);
 func(five, six, seven, eig, is, this, too, long, yes, []);
 func(one, two, three, four, five, six, seven, eig, is, this, too, long, no, {});
-func(one, two, three, four, five, six, seven, eig, is, this, too, long, yes, {});
-func(one, two, three, four, five, six, seven, eig, is, this, too, long, yes, {});
-foo((one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve, thirteen, fourteen) => {});
-const contentTypes = function(tile, singleSelection) {
-return compute(function contentTypesContentTypes(tile, searchString = "", filteredContentTypes = [], contentTypesArray = [], selectedGroup, singleSelection) {
-selectedGroup = tile.state && tile.state.group || selectedGroup;
-});
-};
+func(
+  one,
+  two,
+  three,
+  four,
+  five,
+  six,
+  seven,
+  eig,
+  is,
+  this,
+  too,
+  long,
+  yes,
+  {}
+);
+func(
+  one,
+  two,
+  three,
+  four,
+  five,
+  six,
+  seven,
+  eig,
+  is,
+  this,
+  too,
+  long,
+  yes,
+  {}
+);
+foo(
+  (
+    one,
+    two,
+    three,
+    four,
+    five,
+    six,
+    seven,
+    eight,
+    nine,
+    ten,
+    eleven,
+    twelve,
+    thirteen,
+    fourteen
+  ) => {}
+);
+const contentTypes =
+  function(tile, singleSelection) {
+    return compute(
+      function contentTypesContentTypes(
+        tile,
+        searchString = "",
+        filteredContentTypes = [],
+        contentTypesArray = [],
+        selectedGroup,
+        singleSelection
+      ) {
+        selectedGroup = tile.state && tile.state.group || selectedGroup;
+      }
+    );
+  };
 ```
 
 ## prints {"mode":"minify"}: code

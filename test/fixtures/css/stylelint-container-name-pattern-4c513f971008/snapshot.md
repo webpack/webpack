@@ -25,7 +25,7 @@ Stylesheet[0,39]
 
 ```
 a {
-container: bar baz / inline-size;
+  container: bar baz / inline-size;
 }
 ```
 

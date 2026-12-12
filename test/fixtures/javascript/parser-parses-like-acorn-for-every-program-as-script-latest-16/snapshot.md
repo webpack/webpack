@@ -26,8 +26,8 @@ Program[0,59] sourceType="module"
 
 ```
 async function h() {
-await x;
-for await (const y of z) {}
+  await x;
+  for await (const y of z) {}
 }
 ```
 

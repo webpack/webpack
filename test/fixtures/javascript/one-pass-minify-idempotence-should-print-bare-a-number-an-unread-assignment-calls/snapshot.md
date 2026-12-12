@@ -41,13 +41,13 @@ Program[0,86] sourceType="module"
 
 ```
 function g() {
-var a;
-return (a = 2)();
+  var a;
+  return (a = 2)();
 }
 try {
-g();
+  g();
 } catch (e) {
-console.log(e instanceof TypeError);
+  console.log(e instanceof TypeError);
 }
 ```
 

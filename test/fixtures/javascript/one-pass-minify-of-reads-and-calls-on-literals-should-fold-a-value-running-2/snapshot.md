@@ -35,9 +35,9 @@ Program[0,53] sourceType="module"
 ```
 var foo;
 function w(a) {
-let x = foo;
-slot += x;
-return a;
+  let x = foo;
+  slot += x;
+  return a;
 }
 w();
 ```

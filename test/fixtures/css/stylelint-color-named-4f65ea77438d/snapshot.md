@@ -23,7 +23,7 @@ Stylesheet[0,26]
 
 ```
 a {
-color: gray(0, 100%);
+  color: gray(0, 100%);
 }
 ```
 

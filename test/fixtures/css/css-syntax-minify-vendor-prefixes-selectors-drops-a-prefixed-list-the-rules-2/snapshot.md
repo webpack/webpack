@@ -42,9 +42,9 @@ Stylesheet[0,94]
 
 ```
 .a::-moz-placeholder,.b::-moz-placeholder {
-opacity: 1;
+  opacity: 1;
 }.a::placeholder,.b::placeholder {
-color: red;
+  color: red;
 }
 ```
 

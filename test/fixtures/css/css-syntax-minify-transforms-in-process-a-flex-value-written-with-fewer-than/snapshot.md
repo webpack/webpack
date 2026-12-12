@@ -20,7 +20,7 @@ Stylesheet[0,22]
 
 ```
 a {
--webkit-flex: 1 auto;
+  -webkit-flex: 1 auto;
 }
 ```
 

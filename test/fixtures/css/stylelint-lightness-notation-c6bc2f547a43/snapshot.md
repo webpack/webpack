@@ -28,7 +28,7 @@ Stylesheet[0,36]
 
 ```
 a {
-color: lch(from red 52.9% c h);
+  color: lch(from red 52.9% c h);
 }
 ```
 

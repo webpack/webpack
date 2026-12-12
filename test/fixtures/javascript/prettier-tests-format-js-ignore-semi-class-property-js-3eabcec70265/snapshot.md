@@ -42,12 +42,12 @@ Program[0,181] sourceType="module"
 
 ```
 class NeedsSemicolon {
-a=1 + 2;
-[b]=2;
-c=1 + 2;
-* d() {}
-#e=1 + 2;
-[f]=2;
+  a=1 + 2;
+  [b]=2;
+  c=1 + 2;
+  * d() {}
+  #e=1 + 2;
+  [f]=2;
 }
 ```
 

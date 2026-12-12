@@ -156,35 +156,66 @@ Program[0,1174] sourceType="module"
 ## prints {"mode":"beautify"}: code
 
 ```
-someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-return someObject.someFunction().then(function() {
-anotherFunction();
-});
-});
-});
-});
-});
-});
-});
-});
-});
-});
-});
-});
-});
-});
+someObject.someFunction().then(
+  function() {
+    return someObject.someFunction().then(
+      function() {
+        return someObject.someFunction().then(
+          function() {
+            return someObject.someFunction().then(
+              function() {
+                return someObject.someFunction().then(
+                  function() {
+                    return someObject.someFunction().then(
+                      function() {
+                        return someObject.someFunction().then(
+                          function() {
+                            return someObject.someFunction().then(
+                              function() {
+                                return someObject.someFunction().then(
+                                  function() {
+                                    return someObject.someFunction().then(
+                                      function() {
+                                        return someObject.someFunction().then(
+                                          function() {
+                                            return someObject.someFunction()
+                                              .then(
+                                              function() {
+                                                return someObject.someFunction()
+                                                  .then(
+                                                  function() {
+                                                    return someObject.someFunction()
+                                                      .then(
+                                                      function() {
+                                                        anotherFunction();
+                                                      }
+                                                    );
+                                                  }
+                                                );
+                                              }
+                                            );
+                                          }
+                                        );
+                                      }
+                                    );
+                                  }
+                                );
+                              }
+                            );
+                          }
+                        );
+                      }
+                    );
+                  }
+                );
+              }
+            );
+          }
+        );
+      }
+    );
+  }
+);
 ```
 
 ## prints {"mode":"minify"}: code

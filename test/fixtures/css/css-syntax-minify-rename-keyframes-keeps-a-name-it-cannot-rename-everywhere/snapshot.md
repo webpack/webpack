@@ -139,51 +139,51 @@ Stylesheet[0,534]
 
 ```
 @keyframes fadeIn {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }@keyframes LINEAR {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }@keyframes spin {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }@keyframes "spin" {
-from {
-top: 1px;
-}
+  from {
+    top: 1px;
+  }
 }@keyframes slide {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }@keyframes unusedName {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }.a {
-animation-name: "fade\49 n";
+  animation-name: "fade\49 n";
 }.b {
-animation: 1s LINEAR;
+  animation: 1s LINEAR;
 }.c {
-animation: spin 1s;
+  animation: spin 1s;
 }.d {
-animation: slide v\61 r(--duration);
+  animation: slide v\61 r(--duration);
 }.e {
-animation: "\61";
+  animation: "\61";
 }@\6b eyframes bounceIn {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }.f {
-animation: 1s bounceIn;
+  animation: 1s bounceIn;
 }@keyframes spinX {
-from {
-top: 0;
-}
+  from {
+    top: 0;
+  }
 }.g {
-animation: spinX --duration();
+  animation: spinX --duration();
 }
 ```
 

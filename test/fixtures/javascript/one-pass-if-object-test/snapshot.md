@@ -106,20 +106,20 @@ Program[0,488] sourceType="module"
 
 ```
 function regexp(a) {
-if (/foo/) console.log("regexp", a); else console.log("never");
+  if (/foo/) console.log("regexp", a); else console.log("never");
 }
 function array(a) {
-if ([]) return "array" + a;
-return a;
+  if ([]) return "array" + a;
+  return a;
 }
 function object(a) {
-if (!{}) return a;
-return "object" + a;
+  if (!{}) return a;
+  return "object" + a;
 }
 function fn(a) {
-if (function() {}) {
-console.log("function", a);
-}
+  if (function() {}) {
+    console.log("function", a);
+  }
 }
 regexp(1);
 regexp(2);

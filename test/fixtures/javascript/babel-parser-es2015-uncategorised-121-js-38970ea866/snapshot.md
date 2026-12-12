@@ -25,9 +25,9 @@ Program[0,30] sourceType="module"
 
 ```
 class A {
-* gen(v) {
-yield v;
-}
+  * gen(v) {
+    yield v;
+  }
 }
 ```
 

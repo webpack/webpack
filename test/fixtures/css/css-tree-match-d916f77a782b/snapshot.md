@@ -19,7 +19,7 @@ Stylesheet[0,14]
 
 ```
 a {
-p: attr(foo);
+  p: attr(foo);
 }
 ```
 

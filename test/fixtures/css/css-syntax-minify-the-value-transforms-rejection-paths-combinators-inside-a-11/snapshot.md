@@ -32,9 +32,9 @@ Stylesheet[0,50]
 
 ```
 @media (min-width:1px) {
-:where(.a > .b) {
-color: red;
-}
+  :where(.a > .b) {
+    color: red;
+  }
 }
 ```
 

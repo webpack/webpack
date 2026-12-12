@@ -25,7 +25,7 @@ Stylesheet[0,36]
 
 ```
 .a:is([href="),::-ms-x"]) {
-color: red;
+  color: red;
 }
 ```
 

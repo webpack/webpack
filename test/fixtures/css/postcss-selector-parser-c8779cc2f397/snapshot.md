@@ -26,7 +26,7 @@ Stylesheet[0,20]
 
 ```
 .a >>> .b {
-color: red;
+  color: red;
 }
 ```
 

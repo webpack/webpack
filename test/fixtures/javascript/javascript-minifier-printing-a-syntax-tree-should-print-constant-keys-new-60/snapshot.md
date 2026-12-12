@@ -35,8 +35,8 @@ Program[0,67] sourceType="module"
 
 ```
 export function q(a, b, v) {
-if (a) return {kept: v};
-if (b) return {kept: v};
+  if (a) return { kept: v };
+  if (b) return { kept: v };
 }
 ```
 

@@ -20,7 +20,7 @@ Stylesheet[0,32]
 
 ```
 @page {
-margin-block: 2px 1px;
+  margin-block: 2px 1px;
 }
 ```
 

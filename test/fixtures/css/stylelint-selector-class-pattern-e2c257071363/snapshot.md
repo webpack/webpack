@@ -33,6 +33,5 @@ Stylesheet[56,196]
 ## prints {"mode":"beautify"}: code
 
 ```
-a .foo, a .foo, a .foo {
-}
+a .foo, a .foo, a .foo {}
 ```

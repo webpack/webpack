@@ -22,7 +22,7 @@ Stylesheet[0,21]
 
 ```
 [#{$attr}] {
-color: red;
+  color: red;
 }
 ```
 

@@ -38,9 +38,9 @@ Stylesheet[0,53]
 
 ```
 @supports ((a:b) OR/**/(c:d)) and (e:f) {
-a {
-color: red;
-}
+  a {
+    color: red;
+  }
 }
 ```
 

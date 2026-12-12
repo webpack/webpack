@@ -39,8 +39,8 @@ Program[0,67] sourceType="module"
 ```
 var n = 0;
 function m() {
-n++;
-return 1;
+  n++;
+  return 1;
 }
 f(m() ? a : b);
 g(n);

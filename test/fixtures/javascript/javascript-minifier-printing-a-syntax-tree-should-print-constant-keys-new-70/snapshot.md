@@ -32,9 +32,9 @@ Program[0,40] sourceType="module"
 
 ```
 export function f(r) {
-var h;
-h = r();
-g(h, h);
+  var h;
+  h = r();
+  g(h, h);
 }
 ```
 

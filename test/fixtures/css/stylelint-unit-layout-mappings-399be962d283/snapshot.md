@@ -19,7 +19,7 @@ Stylesheet[0,22]
 
 ```
 a {
-block-size: 0vb;
+  block-size: 0vb;
 }
 ```
 

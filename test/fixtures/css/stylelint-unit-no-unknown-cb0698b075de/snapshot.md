@@ -19,7 +19,7 @@ Stylesheet[0,17]
 
 ```
 a {
-margin: 1%;
+  margin: 1%;
 }
 ```
 

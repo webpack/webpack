@@ -32,13 +32,13 @@ Program[0,49] sourceType="module"
 
 ```
 function f(x) {
-switch (x) {
-case 1:
-{
-var y = g();
-h(y);
-}
-}
+  switch (x) {
+    case 1:
+    {
+      var y = g();
+      h(y);
+    }
+  }
 }
 ```
 

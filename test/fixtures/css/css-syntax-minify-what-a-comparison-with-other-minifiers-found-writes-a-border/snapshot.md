@@ -26,9 +26,9 @@ Stylesheet[0,39]
 
 ```
 .a {
-border: none;
+  border: none;
 }.a.b {
-border-style: solid;
+  border-style: solid;
 }
 ```
 

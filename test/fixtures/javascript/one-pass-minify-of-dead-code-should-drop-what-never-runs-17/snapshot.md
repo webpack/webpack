@@ -25,10 +25,10 @@ Program[0,49] sourceType="module"
 
 ```
 function f() {
-if (x()) {
-return a;
-}
-return a;
+  if (x()) {
+    return a;
+  }
+  return a;
 }
 ```
 

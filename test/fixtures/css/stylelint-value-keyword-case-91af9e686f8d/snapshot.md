@@ -19,7 +19,7 @@ Stylesheet[0,36]
 
 ```
 ol {
-list-style-type: upper-alpha;
+  list-style-type: upper-alpha;
 }
 ```
 

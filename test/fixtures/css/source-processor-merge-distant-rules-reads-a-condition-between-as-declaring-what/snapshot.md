@@ -32,13 +32,13 @@ Stylesheet[0,51]
 
 ```
 .a {
-color: red;
+  color: red;
 }@media print {
-.x {
-width: 0;
-}
+  .x {
+    width: 0;
+  }
 }.c {
-color: red;
+  color: red;
 }
 ```
 

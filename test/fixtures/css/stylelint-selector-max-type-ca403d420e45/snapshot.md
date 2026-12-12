@@ -28,7 +28,6 @@ Stylesheet[0,24]
 
 ```
 .foo + .bar {
-& baz {
-}
+  & baz {}
 }
 ```
