@@ -99,4 +99,35 @@ function grow(length) {
 	return items.length;
 }
 
-module.exports = { arrays, grow, strings };
+/**
+ * @param {i32} n a size
+ * @returns {string} what fill and set give
+ */
+function filled(n) {
+	/** @mut */
+	const a = new Int32Array(n + 2);
+	/** @mut */
+	const b = new Int32Array(2);
+	b[0] = 7;
+	b[1] = 8;
+	a.set(b);
+	a.set(b, n);
+	/** @mut */
+	const c = new Uint8Array(5);
+	c.fill(200, 1, -1);
+	/** @mut */
+	/** @type {string[]} */
+	const s = ["a", "b", "c", "d"];
+	s.fill(`x${n}`, 1, 3);
+	s.fill("z", -1);
+	/** @mut */
+	/** @type {boolean[]} */
+	const flags = [false, false];
+	flags.fill(true);
+	let out = "";
+	for (let i = 0; i < a.length; i++) out += `${a[i]},`;
+	for (let i = 0; i < c.length; i++) out += `${c[i]},`;
+	for (const v of s) out += v;
+	return `${out}|${flags[0]}${flags[1]}`;
+}
+module.exports = { arrays, filled, grow, strings };

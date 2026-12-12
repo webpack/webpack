@@ -2540,9 +2540,14 @@ describe("ironclad/compiled programs", () => {
 					["ab", 5],
 					["", 0]
 				]),
-				...callsOf("grow", [[0], [1]])
+				...callsOf("grow", [[0], [1]]),
+				...callsOf("filled", [[2], [0]])
 			])
 		).toEqual([]);
+		// A copy past a typed array's end throws a `RangeError`; compiled, it stops.
+		expect(await differences("library", [["filled", [-1]]])).toEqual([
+			"filled(-1): JavaScript threw 'offset is out of bounds', compiled threw 'unreachable'"
+		]);
 		// A longer length leaves holes in JavaScript; compiled, it stops the program.
 		expect(await differences("library", [["grow", [3]]])).toEqual([
 			"grow(3): JavaScript 3, compiled threw 'unreachable'"
