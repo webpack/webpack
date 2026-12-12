@@ -417,7 +417,8 @@ const propertyType = (owner, key, filename) => {
 	const found = lookupProperties(owner, filename);
 	const property = found && found.properties.get(key);
 	if (!property) return null;
-	return property.optional ? `${property.type} | undefined` : property.type;
+	// In parentheses, so `(a: T) => R | undefined` cannot read as returning `R | undefined`.
+	return property.optional ? `(${property.type}) | undefined` : property.type;
 };
 
 /**

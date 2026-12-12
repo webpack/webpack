@@ -124,6 +124,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {string} name its name, for messages
  * @property {number} start where it is declared, where a missed drop is reported
  * @property {LiftedClosure=} closure the closure it names, called by it and never read
+ * @property {boolean=} raw whether it copies a raw pointer of module state, whose borrows go unchecked as in `unsafe`
  */
 
 /**
@@ -242,6 +243,8 @@ const STRINGS_PREFIX = "ironclad.strings.";
 // The arrays runtime, compiled into each program that uses `Array<T>`.
 const ARRAYS_FILE = path.join(__dirname, "arrays.js");
 const ARRAYS_PREFIX = "ironclad.arrays.";
+// An absent function value: its table index, the high word, is never all ones.
+const ABSENT_FUNCTION = -1;
 // The global standing for V8's `Error.stackTraceLimit`.
 const STACK_TRACE_LIMIT = "ironclad.stackTraceLimit";
 
@@ -310,11 +313,15 @@ const slotOf = (element) => {
 	// A `T | undefined` of a number takes eight bytes, an `i64` or `f64`.
 	const base = optionalBase(element);
 	if (base !== null) {
-		return base === "f64" || base === "f32" || OPTIONAL_INTEGERS.has(base)
+		return base === "f64" ||
+			base === "f32" ||
+			OPTIONAL_INTEGERS.has(base) ||
+			base.startsWith("(")
 			? 8
 			: 4;
 	}
-	return element.endsWith("64") ? 8 : 4;
+	// A function value, an `i64`, takes eight too.
+	return element.endsWith("64") || element.startsWith("(") ? 8 : 4;
 };
 
 /**
@@ -587,7 +594,9 @@ const wasmType = (type, binaryen) => {
 	const base = optionalBase(type);
 	if (base !== null) {
 		if (base === "f64" || base === "f32") return binaryen.f64;
-		return OPTIONAL_INTEGERS.has(base) ? binaryen.i64 : binaryen.i32;
+		return OPTIONAL_INTEGERS.has(base) || base.startsWith("(")
+			? binaryen.i64
+			: binaryen.i32;
 	}
 	// A function value: its table index above its frame's pointer.
 	if (type.startsWith("(")) return binaryen.i64;
@@ -1099,6 +1108,9 @@ const compile = async (
 		// A top-level function passed as a value is reached through one taking a frame first.
 		/** @type {Set<string>} */
 		const trampolines = new Set();
+		// Each host's function kept as a value, reached through one taking its object's handle.
+		/** @type {Set<string>} */
+		const hostTrampolines = new Set();
 		// Whether any function calls through the table, which then exists even when empty.
 		let callsTable = false;
 		// How many spreads were lowered, each loop named for its own.
@@ -1990,6 +2002,9 @@ const compile = async (
 			// `const`, a new empty one wherever it moves, as nothing tells two apart.
 			/** @type {Map<string, string>} */
 			const emptyArrays = new Map();
+			// Each module `let` holding an object, a raw pointer no one frees.
+			/** @type {Set<string>} */
+			const rawGlobals = new Set();
 			// Each static declared `@mut`, Rust's `static mut`: lent mutably.
 			/** @type {Set<string>} */
 			const mutableStatics = new Set();
@@ -2378,6 +2393,28 @@ const compile = async (
 					}
 					const name = site.name(id);
 					const type = facts.types.get(rangeKey(site, id));
+					// An object, Rust's `static mut X: Option<*mut T>`: a pointer no
+					// one frees, read and written unchecked, as in `unsafe`.
+					if (
+						type !== undefined &&
+						type !== null &&
+						isOwned(type) &&
+						(init === 0 ||
+							(site.type(init) === NodeType.Literal &&
+								site.value(init) === null))
+					) {
+						globals.set(name, type);
+						mutableGlobals.add(prefix + name);
+						mutableStatics.add(name);
+						rawGlobals.add(name);
+						module.addGlobal(
+							prefix + name,
+							binaryen.i32,
+							true,
+							module.i32.const(0)
+						);
+						continue;
+					}
 					const text =
 						type === "string" &&
 						init !== 0 &&
@@ -2581,6 +2618,153 @@ const compile = async (
 					])
 				);
 				return name;
+			};
+
+			// Each module constant listing a class's fields, `Object.keys(S)`, with the class and the names.
+			/** @type {Map<string, { className: string, names: string[] }>} */
+			const fieldLists = new Map();
+			// Each function swapping one field of a module instance with another's, by name, with the instance.
+			/** @type {Map<string, string>} */
+			const fieldSwappers = new Map();
+
+			/**
+			 * Records what `mem::swap` reads: a list of a class's field names,
+			 * `Object.keys(S)` and perhaps `.filter((key) => key !== "_parser")`;
+			 * and a function swapping one, `(p, key) => { const v = S[key]; S[key] = p[key]; p[key] = v; }`.
+			 * @param {JavascriptPath} site the path
+			 * @param {number} statement a module-level declaration
+			 */
+			const addFieldSwaps = (site, statement) => {
+				for (
+					let i = 0;
+					i < site.fieldCount(Field.declarations, statement);
+					i++
+				) {
+					const declarator = site.field(i, Field.declarations, statement);
+					const id = site.field(0, Field.id, declarator);
+					const init = site.field(0, Field.init, declarator);
+					if (site.type(id) !== NodeType.Identifier || init === 0) continue;
+					const list = fieldListOf(site, init);
+					if (list !== null) fieldLists.set(site.name(id), list);
+					const swapped = swappedInstance(site, init);
+					if (swapped !== null) fieldSwappers.set(site.name(id), swapped);
+				}
+			};
+
+			/**
+			 * @param {JavascriptPath} site the path
+			 * @param {number} node a module constant's value
+			 * @returns {{ className: string, names: string[] } | null} the class and field names it lists
+			 */
+			const fieldListOf = (site, node) => {
+				/** @type {Set<string>} */
+				const dropped = new Set();
+				let keys = node;
+				const callee =
+					site.type(node) === NodeType.CallExpression
+						? site.field(0, Field.callee, node)
+						: 0;
+				// `.filter((key) => key !== "a" && key !== "b")`: those names left out.
+				if (
+					callee !== 0 &&
+					site.type(callee) === NodeType.MemberExpression &&
+					site.name(site.field(0, Field.property, callee)) === "filter"
+				) {
+					const test = site.field(
+						0,
+						Field.body,
+						site.field(0, Field.arguments, node)
+					);
+					for (const part of conjuncts(site, test)) {
+						if (
+							site.type(part) !== NodeType.BinaryExpression ||
+							site.textOf(Part.operator, part) !== "!==" ||
+							site.type(site.field(0, Field.right, part)) !== NodeType.Literal
+						) {
+							return null;
+						}
+						dropped.add(String(site.value(site.field(0, Field.right, part))));
+					}
+					keys = site.field(0, Field.object, callee);
+				}
+				if (
+					site.type(keys) !== NodeType.CallExpression ||
+					sourceOf(
+						site.start(site.field(0, Field.callee, keys)),
+						site.end(site.field(0, Field.callee, keys))
+					) !== "Object.keys"
+				) {
+					return null;
+				}
+				const owner = site.field(0, Field.arguments, keys);
+				const className =
+					site.type(owner) === NodeType.Identifier
+						? facts.constants.get(site.name(owner))
+						: undefined;
+				const layout =
+					className === undefined || className === null
+						? undefined
+						: layouts.get(className);
+				if (layout === undefined) return null;
+				return {
+					className: /** @type {string} */ (className),
+					names: [...layout.fields.keys()].filter((name) => !dropped.has(name))
+				};
+			};
+
+			/**
+			 * @param {JavascriptPath} site the path
+			 * @param {number} node an expression
+			 * @returns {number[]} the operands of its `&&`s, or it alone
+			 */
+			const conjuncts = (site, node) =>
+				site.type(node) === NodeType.LogicalExpression &&
+				site.textOf(Part.operator, node) === "&&"
+					? [
+							...conjuncts(site, site.field(0, Field.left, node)),
+							...conjuncts(site, site.field(0, Field.right, node))
+						]
+					: [node];
+
+			/**
+			 * @param {JavascriptPath} site the path
+			 * @param {number} fn a module constant's value
+			 * @returns {string | null} the module instance whose field it swaps with its first parameter's
+			 */
+			const swappedInstance = (site, fn) => {
+				if (
+					site.type(fn) !== NodeType.ArrowFunctionExpression ||
+					site.fieldCount(Field.params, fn) !== 2
+				) {
+					return null;
+				}
+				const other = site.field(0, Field.params, fn);
+				const key = site.field(1, Field.params, fn);
+				const body = site.field(0, Field.body, fn);
+				if (
+					site.type(other) !== NodeType.Identifier ||
+					site.type(key) !== NodeType.Identifier ||
+					site.type(body) !== NodeType.BlockStatement ||
+					site.fieldCount(Field.body, body) !== 3
+				) {
+					return null;
+				}
+				// `const v = A[key]; A[key] = p[key]; p[key] = v;`, read as written.
+				const [first, second, third] = [0, 1, 2].map((i) =>
+					sourceOf(
+						site.start(site.field(i, Field.body, body)),
+						site.end(site.field(i, Field.body, body))
+					).replace(/\s+/g, "")
+				);
+				const found = /^const(\w+)=(\w+)\[(\w+)\];$/.exec(first);
+				if (found === null || found[3] !== site.name(key)) return null;
+				const [, value, instance] = found;
+				const p = site.name(other);
+				const k = site.name(key);
+				return second === `${instance}[${k}]=${p}[${k}];` &&
+					third === `${p}[${k}]=${value};`
+					? instance
+					: null;
 			};
 
 			/**
@@ -2925,6 +3109,9 @@ const compile = async (
 				// New strings a statement reads without keeping, released when it ends.
 				/** @type {number[]} */
 				const pendingTemps = [];
+				// New arrays and objects a statement lends without keeping, by local and type.
+				/** @type {[number, string][]} */
+				const pendingOwned = [];
 
 				/**
 				 * @param {string} name a function of `strings.js`
@@ -3331,6 +3518,10 @@ const compile = async (
 				 */
 				const absentValue = (type) => {
 					const base = /** @type {string} */ (optionalBase(type));
+					// A function value's table index is never all ones.
+					if (functionOf(base) !== null) {
+						return module.i64.const(ABSENT_FUNCTION);
+					}
 					if (base === "f64" || base === "f32") {
 						return module.f64.reinterpret(module.i64.const(ABSENT_FLOAT_BITS));
 					}
@@ -3347,6 +3538,9 @@ const compile = async (
 				 */
 				const isAbsent = (value, type) => {
 					const base = /** @type {string} */ (optionalBase(type));
+					if (functionOf(base) !== null) {
+						return module.i64.eq(value, module.i64.const(ABSENT_FUNCTION));
+					}
 					if (base === "f64" || base === "f32") {
 						return module.i64.eq(
 							module.i64.reinterpret(value),
@@ -3887,6 +4081,8 @@ const compile = async (
 				 * @returns {ExpressionRef} its code, converted to that type
 				 */
 				const valueAs = (node, type) => {
+					const hosted = hostFunctionValue(node, type);
+					if (hosted !== null) return hosted;
 					const lowered = lower(node, type);
 					// A new string only read here is released when its statement ends.
 					if (lowered.fresh) {
@@ -3937,6 +4133,13 @@ const compile = async (
 						);
 					}
 					pendingTemps.length = 0;
+					for (const [temporary, type] of pendingOwned) {
+						current.code.push(
+							releaseValue(type, module.local.get(temporary, binaryen.i32)),
+							module.local.set(temporary, module.i32.const(0))
+						);
+					}
+					pendingOwned.length = 0;
 				};
 
 				/**
@@ -3945,7 +4148,9 @@ const compile = async (
 				 */
 				const conditionOf = (node) => {
 					const value = truthOf(node);
-					if (pendingTemps.length === 0) return value;
+					if (pendingTemps.length === 0 && pendingOwned.length === 0) {
+						return value;
+					}
 					const condition = addLocal(binaryen.i32);
 					current.code.push(module.local.set(condition, value));
 					flushTemps();
@@ -4839,6 +5044,30 @@ const compile = async (
 				};
 
 				/**
+				 * Stores into module state holding an object, a raw pointer: an owned
+				 * local moves in and is never freed, as `Box::leak`; a borrow is copied.
+				 * @param {Binding} target the module state
+				 * @param {number} right the value
+				 * @returns {ExpressionRef} the store
+				 */
+				const storeRaw = (target, right) => {
+					const from =
+						site.type(right) === NodeType.Identifier && !isUndefined(right)
+							? lookup(site.name(right), right)
+							: null;
+					return module.global.set(
+						/** @type {string} */ (target.global),
+						isUndefined(right)
+							? module.i32.const(0)
+							: from !== null && from.mode === "own"
+								? moveValue(right, [])
+								: from !== null
+									? readBinding(from, binaryen.i32)
+									: ownedValue(right, target.type)
+					);
+				};
+
+				/**
 				 * @param {number} node `x++`, `x--`, `++x` or `--x`
 				 * @returns {Lowered} its code and type
 				 */
@@ -5039,6 +5268,13 @@ const compile = async (
 					if (site.type(left) !== NodeType.Identifier) throw notSupported(node);
 					const written = writable(left);
 					const { type } = written;
+					if (
+						operator === "=" &&
+						written.global !== null &&
+						rawGlobals.has(site.name(left))
+					) {
+						return { expression: storeRaw(written, right), type: "void" };
+					}
 					if (isOwned(type)) {
 						throw new Refusal(
 							"reassigning an owning binding is not supported yet: declare a new `const`",
@@ -5584,6 +5820,47 @@ const compile = async (
 								binaryen.none
 							),
 							type: "void"
+						};
+					}
+					// A field holding a function value, `S._parseError(…)`: through the table.
+					const calleeType =
+						site.type(callee) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, callee)
+							? facts.types.get(rangeKey(site, callee))
+							: undefined;
+					if (
+						calleeType !== undefined &&
+						calleeType !== null &&
+						functionOf(unwrapped(calleeType)) !== null
+					) {
+						const held = calleeType;
+						const value = addLocal(binaryen.i64);
+						const call = callValue(
+							site.name(site.field(0, Field.property, callee)),
+							/** @type {string} */ (unwrapped(held)),
+							() => module.local.get(value, binaryen.i64),
+							args,
+							node
+						);
+						return {
+							...call,
+							expression: module.block(
+								null,
+								[
+									module.local.set(value, valueAs(callee, held)),
+									// An absent one, a host's it left out, stops the program, as
+									// JavaScript throws.
+									module.if(
+										module.i64.eq(
+											module.local.get(value, binaryen.i64),
+											module.i64.const(ABSENT_FUNCTION)
+										),
+										module.unreachable()
+									),
+									call.expression
+								],
+								wasmType(call.type, binaryen)
+							)
 						};
 					}
 					// A namespace's function, `modes.initial(t)`, is called by its name.
@@ -7361,6 +7638,10 @@ const compile = async (
 				 * @returns {ExpressionRef} the value lent
 				 */
 				const lendValue = (node, type, kind, lent, activates) => {
+					// Nothing lent, `f(null)` to a `T | null`: the null pointer.
+					if (isUndefined(node) && optionalBase(type) !== null) {
+						return module.i32.const(0);
+					}
 					// A field is lent through what holds it, as Rust borrows `x.field` from `x`.
 					// An item is lent through its array, as Rust borrows `a[i]` from `a`.
 					// A map's value is lent through its map, as Rust borrows `m[&k]` from `m`.
@@ -7369,6 +7650,23 @@ const compile = async (
 							? site.field(0, Field.object, node)
 							: tableReceiver(node);
 					const binding = bindingOf(holder);
+					// A new array or object lent, `[…].includes(x)`: Rust's temporary,
+					// released when the statement ends.
+					if (
+						binding === null &&
+						holder === node &&
+						(site.type(node) === NodeType.ArrayExpression ||
+							site.type(node) === NodeType.ObjectExpression ||
+							site.type(node) === NodeType.NewExpression)
+					) {
+						const temporary = addLocal(binaryen.i32);
+						pendingOwned.push([temporary, type]);
+						return module.local.tee(
+							temporary,
+							ownedValue(node, type),
+							binaryen.i32
+						);
+					}
 					if (binding === null) {
 						throw new Refusal(
 							"a borrowed array or object needs a binding: a temporary waits for drops",
@@ -7390,6 +7688,8 @@ const compile = async (
 					) {
 						notDeclaredMutable(binding, node);
 					}
+					// A raw pointer's borrows go unchecked, as in `unsafe`.
+					if (binding.raw === true) return valueAs(node, type);
 					for (const other of lent) {
 						// Every static has index -1, so its name tells two apart.
 						if (other.index !== binding.index || other.name !== binding.name) {
@@ -7451,6 +7751,14 @@ const compile = async (
 						const arg = args[i];
 						const mode = called.modes[i];
 						if (functionOf(type) !== null) return lowerFunctionValue(arg);
+						// An optional string's `undefined` is the `0` a left-out one is.
+						if (
+							i >= called.required &&
+							isText(type) &&
+							optionalBase(type) === null
+						) {
+							return valueAs(arg, `${type} | undefined`);
+						}
 						if (!isOwned(type)) return valueAs(arg, type);
 						if (mode === "borrow" || mode === "borrowMut") {
 							return lendValue(arg, type, mode, lent);
@@ -7878,6 +8186,127 @@ const compile = async (
 							module.local.get(value, wasm)
 						)
 					]);
+				};
+
+				/**
+				 * `for (const key of FIELDS) swap(other, key)`, each listed field of a
+				 * module instance exchanged with another's: Rust's `mem::swap` of them.
+				 * Each instance still owns one value per field, so ownership holds.
+				 * @param {number} node a `for…of`
+				 * @returns {ExpressionRef | null} the swaps, `null` when it is no such loop
+				 */
+				const lowerFieldSwap = (node) => {
+					const right = site.field(0, Field.right, node);
+					const left = site.field(0, Field.left, node);
+					let body = site.field(0, Field.body, node);
+					if (
+						site.type(body) === NodeType.BlockStatement &&
+						site.fieldCount(Field.body, body) === 1
+					) {
+						body = site.field(0, Field.body, body);
+					}
+					const call =
+						site.type(body) === NodeType.ExpressionStatement
+							? site.field(0, Field.expression, body)
+							: 0;
+					const callee =
+						call !== 0 && site.type(call) === NodeType.CallExpression
+							? site.field(0, Field.callee, call)
+							: 0;
+					const list =
+						site.type(right) === NodeType.Identifier &&
+						!lookupLocal(site.name(right))
+							? fieldLists.get(site.name(right))
+							: undefined;
+					const instance =
+						callee !== 0 &&
+						site.type(callee) === NodeType.Identifier &&
+						!lookupLocal(site.name(callee))
+							? fieldSwappers.get(site.name(callee))
+							: undefined;
+					const key =
+						site.type(left) === NodeType.VariableDeclaration
+							? site.field(0, Field.id, site.field(0, Field.declarations, left))
+							: 0;
+					if (
+						list === undefined ||
+						instance === undefined ||
+						key === 0 ||
+						site.fieldCount(Field.arguments, call) !== 2 ||
+						site.type(site.field(1, Field.arguments, call)) !==
+							NodeType.Identifier ||
+						site.name(site.field(1, Field.arguments, call)) !== site.name(key)
+					) {
+						return null;
+					}
+					const other = site.field(0, Field.arguments, call);
+					if (
+						facts.constants.get(instance) !== list.className ||
+						unwrapped(typeAt(other)) !== list.className ||
+						!mutableStatics.has(instance)
+					) {
+						throw new Refusal(
+							"`mem::swap` of fields needs two instances of one class, the module's one `@mut`",
+							site.start(node)
+						);
+					}
+					const { fields } =
+						/** @type {{ fields: Map<string, { offset: number, type: string | null }> }} */ (
+							layouts.get(list.className)
+						);
+					const theirs = addLocal(binaryen.i32);
+					const ours = addLocal(binaryen.i32);
+					/** @type {ExpressionRef[]} */
+					const code = [
+						module.local.set(
+							theirs,
+							lendValue(other, list.className, "borrowMut", [])
+						),
+						module.local.set(
+							ours,
+							module.global.get(globalName(instance), binaryen.i32)
+						)
+					];
+					for (const name of list.names) {
+						const { offset, type } =
+							/** @type {{ offset: number, type: string | null }} */ (
+								fields.get(name)
+							);
+						// A field left out has no storage.
+						if (type === null) continue;
+						const at = (/** @type {number} */ local) =>
+							module.i32.add(
+								module.local.get(local, binaryen.i32),
+								module.i32.const(offset)
+							);
+						const held = addLocal(wasmType(type, binaryen));
+						code.push(
+							module.local.set(held, loadAt(type, at(ours))),
+							storeAt(type, at(ours), loadAt(type, at(theirs))),
+							storeAt(
+								type,
+								at(theirs),
+								module.local.get(held, wasmType(type, binaryen))
+							)
+						);
+					}
+					return module.block(null, code);
+				};
+
+				/**
+				 * @param {number} node one side of `?:`
+				 * @returns {boolean} whether it lends what it reads: a module instance, a borrow, or a field
+				 */
+				const isLendable = (node) => {
+					if (site.type(node) === NodeType.MemberExpression) {
+						return !site.flag(Flag.computed, node);
+					}
+					if (site.type(node) !== NodeType.Identifier) return false;
+					if (!lookupLocal(site.name(node))) {
+						return globals.has(site.name(node));
+					}
+					const { mode } = lookup(site.name(node), node);
+					return mode === "borrow" || mode === "borrowMut";
 				};
 
 				/**
@@ -8823,6 +9252,11 @@ const compile = async (
 				 * @param {number} node a `for…of`
 				 */
 				const lowerForOf = (node) => {
+					const swapped = lowerFieldSwap(node);
+					if (swapped !== null) {
+						current.code.push(swapped);
+						return;
+					}
 					const right = site.field(0, Field.right, node);
 					const callee =
 						site.type(right) === NodeType.CallExpression &&
@@ -8838,7 +9272,9 @@ const compile = async (
 					const viewed =
 						method === "keys" || method === "values" || method === "entries";
 					const source = viewed ? site.field(0, Field.object, callee) : right;
-					const type = typeAt(source);
+					// One that may be `null` is iterated as what it holds: `null` stops
+					// the program there, as JavaScript throws.
+					const type = /** @type {string} */ (unwrapped(typeAt(source)));
 					const listed = listElement(type);
 					const tableKey = keyOf(type);
 					const valueType = tableKey === null ? null : tableValueOf(type);
@@ -9653,16 +10089,123 @@ const compile = async (
 				};
 
 				/**
+				 * A host's function kept as a value, `options.parseError`: the table
+				 * index of a function calling the host's, with the host object's handle
+				 * as its frame, as Rust's `Box<dyn Fn>` holds what it calls; absent when
+				 * the host leaves it out.
+				 * @param {number} node an expression
+				 * @param {string} type the function type wanted, perhaps `| undefined`
+				 * @returns {ExpressionRef | null} the value, `null` when it is no host's function
+				 */
+				const hostFunctionValue = (node, type) => {
+					if (
+						functionOf(unwrapped(type)) === null ||
+						site.type(node) !== NodeType.MemberExpression ||
+						site.flag(Flag.computed, node)
+					) {
+						return null;
+					}
+					const object = site.field(0, Field.object, node);
+					const holder = facts.types.get(rangeKey(site, object));
+					const property = site.name(site.field(0, Field.property, node));
+					const member = (facts.hosts.get(String(holder)) || new Map()).get(
+						property
+					);
+					if (member === undefined || member.parameters === null) return null;
+					const host = /** @type {string} */ (holder);
+					const handle = addLocal(binaryen.i32);
+					const read = () => module.local.get(handle, binaryen.i32);
+					return module.block(
+						null,
+						[
+							module.local.set(handle, valueAs(object, host)),
+							module.if(
+								module.call(
+									hostImport("has", host, property).name,
+									[read()],
+									binaryen.i32
+								),
+								module.i64.or(
+									module.i64.shl(
+										module.i64.extend_u(
+											module.i32.const(
+												tableIndexOf(hostTrampoline(host, property))
+											)
+										),
+										module.i64.const(BigInt(32))
+									),
+									module.i64.extend_u(read())
+								),
+								module.i64.const(ABSENT_FUNCTION)
+							)
+						],
+						binaryen.i64
+					);
+				};
+
+				/**
+				 * @param {string} host a host's object type
+				 * @param {string} property one of its functions
+				 * @returns {string} a function of the module calling it, given the object's handle as its frame
+				 */
+				const hostTrampoline = (host, property) => {
+					const name = `ironclad.host.fn:${host}.${property}`;
+					if (hostTrampolines.has(name)) return name;
+					hostTrampolines.add(name);
+					const { name: imported, member } = hostImport("call", host, property);
+					const parameters = /** @type {string[]} */ (member.parameters);
+					const returns = /** @type {string} */ (member.returns);
+					module.addFunction(
+						name,
+						binaryen.createType([
+							binaryen.i32,
+							...parameters.map((type) => wasmType(type, binaryen))
+						]),
+						wasmType(returns, binaryen),
+						[],
+						module.call(
+							imported,
+							[
+								module.local.get(0, binaryen.i32),
+								module.i32.const(parameters.length),
+								...parameters.map((type, i) =>
+									module.local.get(i + 1, wasmType(type, binaryen))
+								)
+							],
+							wasmType(returns, binaryen)
+						)
+					);
+					return name;
+				};
+
+				/**
 				 * Calls a function value: through the table, given its frame.
 				 * @param {Binding} named its binding
 				 * @param {number[]} args its arguments
 				 * @param {number} node the call
 				 * @returns {Lowered} the call
 				 */
-				const lowerValueCall = (named, args, node) => {
+				const lowerValueCall = (named, args, node) =>
+					callValue(
+						named.name,
+						named.type,
+						() => module.local.get(named.index, binaryen.i64),
+						args,
+						node
+					);
+
+				/**
+				 * @param {string} name what is called, for messages
+				 * @param {string} type its function type
+				 * @param {() => ExpressionRef} value reads the value, as often as needed
+				 * @param {number[]} args its arguments
+				 * @param {number} node the call
+				 * @returns {Lowered} the call through the table
+				 */
+				const callValue = (name, type, value, args, node) => {
 					const { parameters: types, returns: returnType } =
 						/** @type {{ parameters: string[], returns: string }} */ (
-							functionOf(named.type)
+							functionOf(type)
 						);
 					/** @type {Signature} */
 					const calledSignature = {
@@ -9674,9 +10217,8 @@ const compile = async (
 						required: types.length
 					};
 					if (!passes(args.length, calledSignature)) {
-						throw arityError(named.name, calledSignature, node);
+						throw arityError(name, calledSignature, node);
 					}
-					const value = () => module.local.get(named.index, binaryen.i64);
 					callsTable = true;
 					return spilledCall(
 						argumentsOf(args, calledSignature, []),
@@ -10384,7 +10926,10 @@ const compile = async (
 											: valueAs(argument, returns);
 					if (
 						value !== null &&
-						(ownsAny(0) || pendingTemps.length > 0 || finalizers.length > 0)
+						(ownsAny(0) ||
+							pendingTemps.length > 0 ||
+							pendingOwned.length > 0 ||
+							finalizers.length > 0)
 					) {
 						// The value is computed before what it reads is released.
 						const wasm = wasmType(returns, binaryen);
@@ -10517,6 +11062,55 @@ const compile = async (
 									});
 									continue;
 								}
+								// `c ? A : x.f`, each side lent: Rust's `if c { &A } else { &x.f }`.
+								if (
+									owned &&
+									site.type(init) === NodeType.ConditionalExpression &&
+									[Field.consequent, Field.alternate].every((side) =>
+										isLendable(site.field(0, side, init))
+									)
+								) {
+									const local = addLocal(binaryen.i32);
+									const declared = site.end(declarator);
+									/** @type {ExpressionRef[]} */
+									const sides = [];
+									for (const side of [Field.consequent, Field.alternate]) {
+										const branch = site.field(0, side, init);
+										sides.push(
+											site.type(branch) === NodeType.MemberExpression
+												? lendValue(branch, type, "borrow", [])
+												: valueAs(branch, type)
+										);
+										const place = placeName(branch);
+										if (place !== null) {
+											loans.push({
+												place,
+												lentAt: (at) => usedAfter(site.name(id), declared, at)
+											});
+										}
+									}
+									current.code.push(
+										module.local.set(
+											local,
+											module.if(
+												truthOf(site.field(0, Field.test, init)),
+												sides[0],
+												sides[1]
+											)
+										)
+									);
+									declare(scopes[scopes.length - 1], site.name(id), {
+										index: local,
+										type,
+										global: null,
+										owned: false,
+										mode: "borrow",
+										mutable: false,
+										name: site.name(id),
+										start: site.start(id)
+									});
+									continue;
+								}
 								// A static named into a binding is lent, as Rust's `&mut T` of a
 								// `static mut`, which Rust leaves unchecked (`unsafe`): no loan.
 								// A borrow named into one is copied, as a `&T` is, or reborrowed.
@@ -10557,6 +11151,10 @@ const compile = async (
 										owned: false,
 										mode: mutable ? "borrowMut" : "borrow",
 										mutable,
+										raw:
+											aliased === null
+												? rawGlobals.has(site.name(init))
+												: aliased.raw === true,
 										name: site.name(id),
 										start: site.start(id)
 									});
@@ -11175,6 +11773,9 @@ const compile = async (
 						for (const statement of statementsOf(site)) {
 							if (site.type(statement) === NodeType.ClassDeclaration) {
 								addStaticFields(site, statement);
+							}
+							if (site.type(statement) === NodeType.VariableDeclaration) {
+								addFieldSwaps(site, statement);
 							}
 						}
 						const compileTimeOnly = compileTimeOnlyOf(code, filename);

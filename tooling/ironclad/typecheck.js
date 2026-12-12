@@ -415,11 +415,13 @@ const listElement = (type) =>
 const optionalBase = (type) =>
 	type === null
 		? null
-		: type.endsWith(" | undefined")
-			? type.slice(0, -12)
-			: type.endsWith(" | null")
-				? type.slice(0, -7)
-				: null;
+		: type.endsWith(" | null | undefined")
+			? type.slice(0, -19)
+			: type.endsWith(" | undefined")
+				? type.slice(0, -12)
+				: type.endsWith(" | null")
+					? type.slice(0, -7)
+					: null;
 
 // What `exec` gives, owned: a match's text and its captures.
 const MATCH = "RegExpExecArray";
@@ -1505,6 +1507,15 @@ const checkNumbers = (code, filename, facts) => {
 		const optional = /^(.+?)\s*\|\s*(undefined|null)$/.exec(trimmed);
 		if (optional !== null) {
 			const base = typeIn(optional[1]);
+			// `T | null | undefined`: one value holding both kinds of nothing alike.
+			if (
+				base !== null &&
+				optional[2] === "undefined" &&
+				base.endsWith(" | null") &&
+				!base.endsWith(" | null | undefined")
+			) {
+				return `${base} | undefined`;
+			}
 			// Or of a string, boolean or number but a 64-bit integer, which has no spare value.
 			return base !== null &&
 				(classes.has(base) ||
@@ -1517,7 +1528,10 @@ const checkNumbers = (code, filename, facts) => {
 					base === "bool" ||
 					(NUMBER_TYPES.has(base) && !BIG_INTEGERS.has(base)))
 				? `${base} | ${optional[2]}`
-				: null;
+				: base !== null && functionOf(base) !== null
+					? // A function value that may be absent, Rust's `Option<Box<dyn Fn>>`.
+						`(${base}) | ${optional[2]}`
+					: null;
 		}
 		// A `Record<K, V>` is a dictionary: a `Map`, read and written by its keys.
 		const generic = /^(Map|Set|Record)<(.+)>$/.exec(trimmed);
@@ -2195,7 +2209,7 @@ const checkNumbers = (code, filename, facts) => {
 					) {
 						continue;
 					}
-					const declared =
+					const written =
 						site.fieldCount(Field.declarations, statement) === 1
 							? typeIn(
 									types.tagType(
@@ -2211,6 +2225,18 @@ const checkNumbers = (code, filename, facts) => {
 						const id = site.field(0, Field.id, declarator);
 						const init = site.field(0, Field.init, declarator);
 						if (site.type(id) !== NodeType.Identifier) continue;
+						// Or a cast of its value, `/** @type {T} */ (Object.freeze({…}))`.
+						const opened =
+							init === 0 ? "" : code.slice(0, site.start(init)).trimEnd();
+						const declared =
+							written !== null || !opened.endsWith("(")
+								? written
+								: typeIn(
+										types.tagType(
+											docBefore(code, comments, opened.length - 1),
+											"type"
+										)
+									);
 						if (init === 0) {
 							constants.set(site.name(id), declared);
 							if (facts) facts.types.set(rangeKey(site, id), declared);
@@ -2513,6 +2539,8 @@ const checkNumbers = (code, filename, facts) => {
 				store(target, { ...value, type: held }, node);
 				return;
 			}
+			// A host's function, `options.parseError`, is kept as a function value.
+			if (value.type === "Function" && functionOf(target) !== null) return;
 			// A closure is passed as its signature's function type.
 			if (functionOf(target) !== null && value.type.startsWith(CLOSURE)) {
 				const closure = /** @type {Signature} */ (signatures.get(value.type));
@@ -2726,7 +2754,9 @@ const checkNumbers = (code, filename, facts) => {
 				site.type(callee) === NodeType.MemberExpression &&
 				!site.flag(Flag.computed, callee)
 			) {
-				const type = typeOf(site.field(0, Field.object, callee)).type;
+				const type = unwrapped(
+					typeOf(site.field(0, Field.object, callee)).type
+				);
 				const mapped = mapTypes(type);
 				const element = setElement(type);
 				const method = site.name(site.field(0, Field.property, callee));
@@ -2739,7 +2769,8 @@ const checkNumbers = (code, filename, facts) => {
 					? [element]
 					: null;
 			}
-			const type = typeOf(node).type;
+			// One that may be `null` is iterated as what it holds.
+			const type = unwrapped(typeOf(node).type);
 			const listed = listElement(type);
 			if (listed !== null) return [listed];
 			if (type === "string") return ["string"];
@@ -2791,6 +2822,17 @@ const checkNumbers = (code, filename, facts) => {
 				args.push(
 					isFunctionNodeAt(site, argument) ? UNKNOWN : typeOf(argument)
 				);
+			}
+			// A field holding a function value, `S._parseError(…)`.
+			const held =
+				site.type(callee) === NodeType.MemberExpression &&
+				!site.flag(Flag.computed, callee)
+					? unwrapped(typeOf(callee).type)
+					: null;
+			if (functionOf(held) !== null) {
+				const value = signatureOfFunctionType(/** @type {string} */ (held));
+				storeArguments(node, args, value);
+				return of(value.returns);
 			}
 			if (site.type(callee) === NodeType.Super) {
 				const constructor = methodOf(typeOf(callee).type, "constructor");
@@ -3146,6 +3188,28 @@ const checkNumbers = (code, filename, facts) => {
 					if (operator === "instanceof") {
 						typeOf(site.field(0, Field.left, node));
 						return of("bool");
+					}
+					// `T | null | undefined` holds both kinds of nothing alike: telling
+					// one from the other is refused.
+					if (operator === "===" || operator === "!==") {
+						for (const [side, other] of [
+							[Field.left, Field.right],
+							[Field.right, Field.left]
+						]) {
+							const tested = site.field(0, side, node);
+							if (
+								isAbsentLiteral(site.field(0, other, node)) &&
+								/** @type {string} */ (typeOf(tested).type || "").endsWith(
+									" | null | undefined"
+								)
+							) {
+								report(
+									"mismatched-types",
+									site.start(node),
+									"a `T | null | undefined` holds `null` and `undefined` alike: test it as a condition instead"
+								);
+							}
+						}
 					}
 					return typeOfBinary(
 						operator,

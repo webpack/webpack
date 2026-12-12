@@ -2555,6 +2555,41 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 	});
 
+	it("matches Node.js on the HTML parser's state: raw pointers, a swap of fields, borrows chosen by `?:`", async () => {
+		expect(
+			await differences("parser-state", callsOf("states", [[0], [2], [3]]))
+		).toEqual([
+			// What module state holds after the first call, as Node.js holds it too:
+			// two kept states, each with its array and run, and the current label and items.
+			"ironclad.liveBlocks(): JavaScript 4, compiled 12"
+		]);
+	});
+
+	it("refuses the parser-state shapes it cannot compile, each with why", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-state.js"
+		);
+		await expect(
+			compile(fs.readFileSync(filename, "utf8"), "refused-state.js", filename)
+		).rejects.toThrow(
+			[
+				"refused-state.js:85:20: an expression needs a number type",
+				"refused-state.js:94:20: `NONE`: an expression needs a number type",
+				"refused-state.js:103:20: an expression needs a number type",
+				"refused-state.js:112:2: `mem::swap` of fields needs two instances of one class, the module's one `@mut`",
+				"refused-state.js:121:2: `mem::swap` of fields needs two instances of one class, the module's one `@mut`",
+				"refused-state.js:130:20: an expression needs a number type",
+				"refused-state.js:143:33: an owning binding needs a `new` value, a call that returns one, or a binding to move",
+				"refused-state.js:154:27: an owning binding needs a `new` value, a call that returns one, or a binding to move",
+				"refused-state.js:163:24: a `T | null | undefined` holds `null` and `undefined` alike: test it as a condition instead (mismatched-types)",
+				"refused-state.js:169:20: a parameter needs a name and a number type"
+			].join("\n")
+		);
+	});
+
 	it("matches Node.js on records: object literals written in place or named by a `@typedef`", async () => {
 		expect(
 			await differences("records", [
@@ -3030,7 +3065,7 @@ describe("ironclad/compiled programs", () => {
 		]);
 	});
 
-	it("matches Node.js on callbacks a host passes in: present, missing, fewer arguments and defaults", async () => {
+	it("matches Node.js on callbacks a host passes in: present, missing, fewer arguments, defaults and kept in a field", async () => {
 		const fs = require("fs");
 		const {
 			compile,
@@ -3118,7 +3153,21 @@ describe("ironclad/compiled programs", () => {
 				expected
 			]);
 		}
+		for (const input of ["a!b!", "none"]) {
+			/** @type {unknown[][]} */
+			const expected = [];
+			/** @type {unknown[][]} */
+			const actual = [];
+			expect([compiled.kept(input, recording(actual)), actual]).toEqual([
+				javascript.kept(input, recording(expected)),
+				expected
+			]);
+			expect(compiled.kept(input, {})).toBe(javascript.kept(input, {}));
+		}
 		expect(compiled["ironclad.liveBlocks"]()).toBe(0);
+		// One kept as if there, left out, stops the program where JavaScript throws.
+		expect(() => compiled.kept("always", {})).toThrow("unreachable");
+		expect(() => javascript.kept("always", {})).toThrow(TypeError);
 	});
 
 	it("differs from Node.js where an i32 overflows, as SUBSET.md says", async () => {
