@@ -65,7 +65,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/projects/jquery/28/input.js",
 			"swc minifier: fixture/projects/jquery/9/input.js",
 			"swc minifier: fixture/projects/next/extra/if_return/.3/input.js",
-			"swc minifier: fixture/projects/next/extra/if_return/2/input.js",
 			"terser compress: block-scope/switch_block_scope_mangler",
 			"terser compress: class-properties/private_properties_can_be_mangled",
 			"terser compress: collapse_vars/boolean_binary_1",
@@ -492,10 +491,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: functions/issue_2783",
 			"terser compress: functions/issue_2898"
 		]
-	],
-	[
-		"oxc goes further than webpack on what terser's `dead-code` tests cover",
-		["terser compress: dead-code/dead_code_const_annotation_complex_scope"]
 	],
 	[
 		"oxc reads a global twice as one value, as in `a ? b : a` to `a && b` or `a === null || a === void 0` to `a == null`, where webpack takes a global for a getter that may answer each read anew",

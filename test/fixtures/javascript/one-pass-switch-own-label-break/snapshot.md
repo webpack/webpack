@@ -216,19 +216,19 @@ function single(value){pick:switch(value){case 1:console.log("single");break pic
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-function single(value){if(value===1)console.log("single")}function idle(value){return"idle"}function looped(value,list){pick:switch(value){case 1:for(let item of list){if(item)break pick;console.log("item",item)}case 2:console.log("fell",value)}}function partial(value,flag){pick:switch(value){case 1:if(flag)break pick;console.log("partial");break;default:console.log("default")}}single(1),single(2),console.log(idle()),looped(1,[0,1]),looped(1,[0]),partial(1,!0),partial(1,!1),partial(3);
+function single(value){value===1&&console.log("single")}function idle(value){return"idle"}function looped(value,list){pick:switch(value){case 1:for(let item of list){if(item)break pick;console.log("item",item)}case 2:console.log("fell",value)}}function partial(value,flag){pick:switch(value){case 1:if(flag)break pick;console.log("partial");break;default:console.log("default")}}single(1),single(2),console.log(idle()),looped(1,[0,1]),looped(1,[0]),partial(1,!0),partial(1,!1),partial(3);
 ```
 
 ## prints {"mode":"minify","compress":{}}: code
 
 ```
-function single(e){if(e===1)console.log("single")}function idle(e){return"idle"}function looped(e,l){e:switch(e){case 1:for(let e of l){if(e)break e;console.log("item",e)}case 2:console.log("fell",e)}}function partial(e,l){e:switch(e){case 1:if(l)break e;console.log("partial");break;default:console.log("default")}}single(1),single(2),console.log(idle()),looped(1,[0,1]),looped(1,[0]),partial(1,!0),partial(1,!1),partial(3);
+function single(e){e===1&&console.log("single")}function idle(e){return"idle"}function looped(e,l){e:switch(e){case 1:for(let e of l){if(e)break e;console.log("item",e)}case 2:console.log("fell",e)}}function partial(e,l){e:switch(e){case 1:if(l)break e;console.log("partial");break;default:console.log("default")}}single(1),single(2),console.log(idle()),looped(1,[0,1]),looped(1,[0]),partial(1,!0),partial(1,!1),partial(3);
 ```
 
 ## prints {"mode":"minify","compress":{"passes":2},"mangle":false}: code
 
 ```
-function single(value){if(value===1)console.log("single")}function idle(value){return"idle"}function looped(value,list){pick:switch(value){case 1:for(let item of list){if(item)break pick;console.log("item",item)}case 2:console.log("fell",value)}}function partial(value,flag){pick:switch(value){case 1:if(flag)break pick;console.log("partial");break;default:console.log("default")}}single(1),single(2),console.log(idle()),looped(1,[0,1]),looped(1,[0]),partial(1,!0),partial(1,!1),partial(3);
+function single(value){value===1&&console.log("single")}function idle(value){return"idle"}function looped(value,list){pick:switch(value){case 1:for(let item of list){if(item)break pick;console.log("item",item)}case 2:console.log("fell",value)}}function partial(value,flag){pick:switch(value){case 1:if(flag)break pick;console.log("partial");break;default:console.log("default")}}single(1),single(2),console.log(idle()),looped(1,[0,1]),looped(1,[0]),partial(1,!0),partial(1,!1),partial(3);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": "{z();if(!q)w(),v()}for(g();;)",
+		"contains": "if(!y)z(),w();for(g();;)if(!y){z();if(!q)w(),v()}for(g();;)if(!y",
 		"presets": [
 			"default"
 		],
