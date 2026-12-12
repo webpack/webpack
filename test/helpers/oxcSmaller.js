@@ -151,7 +151,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/do-while-false-terminal-jump/labels/input.js",
 			"swc exec: terser_reduce_vars_unsafe_evaluate_escaped",
 			"terser compress: reduce_vars/unsafe_evaluate_escaped",
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_eval_alias_stays_indirect:a6d4c905",
 			"swc exec: terser_properties_join_object_assignments_undefined_1",
 			"swc exec: terser_properties_join_object_assignments_undefined_2",
 			"swc minifier: full/size/54531ba076299b43c00a0d234240369f93371a41/input.js",
@@ -340,8 +339,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc goes further than webpack on what terser's `collapse_vars` tests cover",
 		[
 			"terser compress: collapse_vars/collapse_vars_switch",
-			"terser compress: collapse_vars/cascade_if_1",
-			"terser compress: collapse_vars/issue_2873_1"
+			"terser compress: collapse_vars/cascade_if_1"
 		]
 	],
 	[
@@ -441,10 +439,6 @@ const OXC_SMALLER_BY_REASON = [
 			"terser compress: conditionals/cond_7",
 			"terser compress: conditionals/ifs_same_consequent"
 		]
-	],
-	[
-		"oxc goes further than webpack on what terser's `loops` tests cover",
-		["terser compress: loops/issue_1532"]
 	],
 	[
 		"oxc's own integration cases, several transforms combined, as oxc's `peephole/oxc.rs` tests show",

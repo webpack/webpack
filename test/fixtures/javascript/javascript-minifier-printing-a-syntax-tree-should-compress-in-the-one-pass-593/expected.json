@@ -1,7 +1,7 @@
 [
 	{
 		"relation": "second pass",
-		"contains": ";if(a){d(),e()}else f();a===1&&b();for(k in o)break;",
+		"contains": ";x||d();{let e=g();h(e,e)}d();if(a){d(),e()}else f();a===1&&b();",
 		"presets": [
 			"default"
 		],
