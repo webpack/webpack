@@ -1397,7 +1397,22 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("sum", [[0], [10]]),
 				...callsOf("late", [[3]]),
 				...callsOf("cycle", [[9]]),
-				...callsOf("half", [[7]])
+				...callsOf("half", [[7]]),
+				...callsOf("decoded", [
+					[""],
+					["plain"],
+					["a%20b"],
+					["%E2%82%AC%F0%9F%98%80x"],
+					["%e2%82%ac"],
+					["%"],
+					["%zz"],
+					["%C0%80"],
+					["%ED%A0%80"],
+					["%E2%82"],
+					["%E2%82%41"],
+					["%F4%90%80%80"],
+					["%FF"]
+				])
 			])
 		).toEqual([]);
 	});
@@ -1421,6 +1436,9 @@ describe("ironclad/compiled programs", () => {
 		);
 		await expect(compiled("linked-unreadable")).rejects.toThrow(
 			"linked-unreadable.js:13:9: `UNREAD`: a module-level constant needs a number type and a value computed from literals and constants"
+		);
+		await expect(compiled("linked-arity")).rejects.toThrow(
+			"linked-arity.js:11:9: `orDash` takes 1 argument"
 		);
 		await expect(compiled("linked-unknown")).rejects.toThrow(
 			"linked-unknown.js:8:1: `missing` is not a function, class or constant of the required file"

@@ -656,7 +656,8 @@ const ERROR_TAG = "ironclad.error";
 const ERROR_CLASSES = new Map([
 	["RangeError", RangeError],
 	["SyntaxError", SyntaxError],
-	["TypeError", TypeError]
+	["TypeError", TypeError],
+	["URIError", URIError]
 ]);
 
 /**
@@ -2081,6 +2082,7 @@ const compile = async (
 					}
 					if (facts.signatures.has(local)) {
 						runtimeImports.set(local, theirPrefix + origin.name);
+						programImports.add(local);
 						continue;
 					}
 					const theirs = fileGlobals.get(origin.filename);
@@ -2112,6 +2114,9 @@ const compile = async (
 			// Each runtime function in scope, by its local name: its prefixed name.
 			/** @type {Map<string, string>} */
 			const runtimeImports = new Map();
+			// Those another program file declares: called as this file's are, by their signature.
+			/** @type {Set<string>} */
+			const programImports = new Set();
 
 			/**
 			 * @param {string} type a number type
@@ -4324,6 +4329,28 @@ const compile = async (
 				};
 
 				/**
+				 * A temporary is let go when an error leaves while it is held, as Rust
+				 * drops one while unwinding; released, it is `0`, which a release skips.
+				 * @param {number} index its local
+				 * @param {string} type its type
+				 */
+				const unwound = (index, type) => {
+					/** @type {Binding} */
+					const binding = {
+						index,
+						type,
+						global: null,
+						owned: true,
+						mode: "value",
+						mutable: false,
+						name: "",
+						start: 0
+					};
+					ownedLocals.push(binding);
+					for (const region of tries) region.owned.push(binding);
+				};
+
+				/**
 				 * @param {Lowered} lowered a string
 				 * @returns {ExpressionRef} its code; a new one is released when the statement ends
 				 */
@@ -4331,6 +4358,7 @@ const compile = async (
 					if (!lowered.fresh) return lowered.expression;
 					const temporary = addLocal(binaryen.i32);
 					pendingTemps.push(temporary);
+					unwound(temporary, "string");
 					return module.local.tee(temporary, lowered.expression, binaryen.i32);
 				};
 
@@ -4347,6 +4375,7 @@ const compile = async (
 					if (lowered.fresh) {
 						const temporary = addLocal(binaryen.i32);
 						pendingTemps.push(temporary);
+						unwound(temporary, "string");
 						return convert(
 							module.local.tee(temporary, lowered.expression, binaryen.i32),
 							lowered.type,
@@ -6235,6 +6264,21 @@ const compile = async (
 							!lookupLocal(name)
 						) {
 							const returnType = /** @type {string} */ (runtime.returns);
+							// Another program file's function lends, moves and returns as its signature says.
+							if (programImports.has(name)) {
+								if (!passes(count, runtime)) {
+									throw arityError(name, runtime, node);
+								}
+								return {
+									expression: module.call(
+										runtimeName,
+										argumentsOf(args, runtime, []),
+										wasmType(returnType, binaryen)
+									),
+									type: returnType,
+									fresh: isText(returnType)
+								};
+							}
 							return {
 								expression: module.call(
 									runtimeName,
@@ -8273,6 +8317,7 @@ const compile = async (
 					) {
 						const temporary = addLocal(binaryen.i32);
 						pendingOwned.push([temporary, type]);
+						unwound(temporary, type);
 						return module.local.tee(
 							temporary,
 							ownedValue(node, type),
@@ -13048,6 +13093,9 @@ const compile = async (
 								addFieldSwaps(site, statement);
 							}
 						}
+						// The prelude's functions, `decodeURIComponent`, as if required.
+						const prelude = runtime ? null : preludeOf(code);
+						if (prelude !== null) bindImports(prelude, 0);
 						for (const statement of statementsOf(site)) {
 							// What only a folded `new RegExp` read is not part of the program.
 							if (isCompileTimeOnly(site, statement, compileTimeOnly)) continue;
