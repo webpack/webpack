@@ -314,7 +314,7 @@ describe("loaderRemote", () => {
 		expect(remote.module.test.source).toBe("a");
 	});
 
-	it("sends a small Buffer without the pool it shares", () => {
+	it("sends only the bytes of a Buffer viewing a larger ArrayBuffer", () => {
 		const compilation = {
 			/**
 			 * @param {Buffer} content the content
@@ -337,12 +337,12 @@ describe("loaderRemote", () => {
 			expect(wire[0]).toBe("B");
 			return /** @type {Uint8Array} */ (wire[1]);
 		};
-		const pooled = Buffer.from("abc");
+		// what Node's pool hands out for a small Buffer; Bun has no pool
+		const view = Buffer.from(new ArrayBuffer(8), 2, 3);
 		const own = Buffer.alloc(3);
 
-		expect(pooled.buffer.byteLength).toBeGreaterThan(3);
 		// a structured clone copies the whole ArrayBuffer, so only the bytes go
-		expect(send(pooled).buffer.byteLength).toBe(3);
+		expect(send(view).buffer.byteLength).toBe(3);
 		expect(send(own)).toBe(own);
 	});
 
