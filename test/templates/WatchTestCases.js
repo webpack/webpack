@@ -38,6 +38,7 @@ const copyDiff = require("../helpers/copyDiff");
 const createLazyTestEnv = require("../helpers/createLazyTestEnv");
 const deprecationTracking = require("../helpers/deprecationTracking");
 const loadWatchConfig = require("../helpers/loadWatchConfig");
+const minimizeInline = require("../helpers/minimizeInline");
 const prepareOptions = require("../helpers/prepareOptions");
 const { remove } = require("../helpers/remove");
 
@@ -235,6 +236,7 @@ const describeCases = (config) => {
 										options.optimization.minimize = true;
 									}
 									capMinimizeEcma(options);
+									minimizeInline(options);
 								}
 								if (!options.context) options.context = tempDirectory;
 								if (!options.entry) options.entry = "./index.js";

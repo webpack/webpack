@@ -52,6 +52,7 @@ const {
 	reportEcmaConformance
 } = require("../helpers/ecmaConformance");
 const filterInfraStructureErrors = require("../helpers/infrastructureLogErrors");
+const minimizeInline = require("../helpers/minimizeInline");
 const prepareOptions = require("../helpers/prepareOptions");
 const supportsObjectHasOwn = require("../helpers/supportsObjectHasOwn");
 const supportsOptionalChaining = require("../helpers/supportsOptionalChaining");
@@ -197,6 +198,7 @@ const describeCases = (config) => {
 										options.optimization.minimize = true;
 									}
 									capMinimizeEcma(options);
+									minimizeInline(options);
 								} else {
 									if (options.optimization.minimize === undefined) {
 										options.optimization.minimize = false;
