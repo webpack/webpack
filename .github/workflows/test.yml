@@ -815,6 +815,20 @@ jobs:
 
       - run: yarn test:integration${{ matrix.part && ':a' || '' }} --ci --cacheDirectory .jest-cache
         if: ${{ !matrix.coverage && !matrix.use_main_branches }}
+        env:
+          # cspell:ignore fatalerror
+          # A Jest worker crashing out of memory leaves no JavaScript stack in
+          # the log; the report Node.js writes on a fatal error keeps it.
+          NODE_OPTIONS: ${{ matrix.node-version == '18.x' && format('--report-on-fatalerror --report-directory={0}', runner.temp) || '' }}
+
+      - name: Print the fatal error reports
+        if: failure() && matrix.node-version == '18.x'
+        shell: bash
+        run: |
+          for report in "$RUNNER_TEMP"/report.*.json; do
+            [ -e "$report" ] || continue
+            node -e 'const r = require(process.argv[1]); console.log(r.header.event, r.header.trigger); console.log(JSON.stringify(r.javascriptStack, null, 2)); console.log(JSON.stringify(r.javascriptHeap, null, 2)); console.log(JSON.stringify(r.resourceUsage, null, 2))' "$report"
+          done
 
       - run: yarn report:cover:merge
         if: matrix.coverage || matrix.use_main_branches
