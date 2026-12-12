@@ -42,7 +42,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: benches-full/moment.js",
 			"swc minifier: benches-full/victory.js",
 			"swc minifier: fixture/issues/11082/input.js",
-			"swc minifier: fixture/issues/12223/nested-function-control/input.js",
 			"swc minifier: fixture/issues/12566/defaults/input.js",
 			"swc minifier: fixture/issues/12566/without-reduce-vars/input.js",
 			"swc minifier: fixture/issues/2044/full/input.js",
