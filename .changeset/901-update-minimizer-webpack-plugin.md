@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Update minimizer-webpack-plugin to 5.15.0 to minify on webpack's threads.
+Update minimizer-webpack-plugin to 5.16.1 to minify on threads and free old builds.

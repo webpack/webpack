@@ -14,15 +14,6 @@ describeCases({
 			defaultWebpack: []
 		}
 	},
-	knownLeaks: [
-		[
-			"minimizer-webpack-plugin caches its warnings and errors with unread stacks, whose frames keep the compilation that made them",
-			[
-				"html/minimize-embedded-failure",
-				"optimization/minimize-xml-legacy-encoding"
-			]
-		]
-	],
 	skipped: [
 		[
 			"the idle store holds the case's errors until the pack is written, and their unread stacks keep the compilation that made them",
