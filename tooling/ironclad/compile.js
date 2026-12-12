@@ -8248,7 +8248,16 @@ const compile = async (
 							? site.field(0, Field.object, node)
 							: tableReceiver(node);
 					if (isStaticCall(node)) return staticValue(node, type);
-					const binding = bindingOf(holder);
+					// `S.items[i]` is lent through `S`, the place's root, as Rust borrows it.
+					let root = holder;
+					while (
+						root !== node &&
+						site.type(root) === NodeType.MemberExpression &&
+						!site.flag(Flag.computed, root)
+					) {
+						root = site.field(0, Field.object, root);
+					}
+					const binding = bindingOf(root);
 					// A new array or object lent, `[…].includes(x)`, or one a function
 					// returns: Rust's temporary, released when the statement ends.
 					if (

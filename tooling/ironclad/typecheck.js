@@ -3565,13 +3565,14 @@ const checkNumbers = (code, filename, facts) => {
 							? UNKNOWN
 							: collectionLiteral(node, `Set<${element}>`);
 					}
-					if (
-						!ARRAY_ELEMENTS.has(name) ||
-						site.fieldCount(Field.arguments, node) !== 1
-					) {
+					if (site.fieldCount(Field.arguments, node) !== 1) return UNKNOWN;
+					const length = site.field(0, Field.arguments, node);
+					// `new Array(n)`: holes, typed by the cast around it.
+					if (name === "Array") {
+						store("i32", typeOf(length), length);
 						return UNKNOWN;
 					}
-					const length = site.field(0, Field.arguments, node);
+					if (!ARRAY_ELEMENTS.has(name)) return UNKNOWN;
 					store("i32", typeOf(length), length);
 					return of(name);
 				}
