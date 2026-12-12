@@ -130,4 +130,59 @@ function filled(n) {
 	for (const v of s) out += v;
 	return `${out}|${flags[0]}${flags[1]}`;
 }
-module.exports = { arrays, filled, grow, strings };
+
+/**
+ * @param {i32} n a number
+ * @returns {string} what `splice` gives when it also adds items
+ */
+function inserted(n) {
+	/** @mut */
+	/** @type {i32[]} */
+	const items = [1, 2, 3];
+	items.splice(1, 0, n);
+	items.splice(-1, 1, items[0], n * 2, 9);
+	items.splice(0, 2, 5);
+	/** @mut */
+	/** @type {f64[]} */
+	const doubles = [0.5];
+	doubles.splice(n, 0, 1.5, 2.5);
+	let out = "";
+	for (const item of items) out += `${item},`;
+	return `${out}|${doubles[0]},${doubles[1]},${doubles[2]}`;
+}
+
+/**
+ * @param {i32} n a number
+ * @returns {string | undefined} its name, when it has one
+ */
+const nameOf = (n) => (n === 1 ? "one" : undefined);
+
+/**
+ * @param {i32} n a number
+ * @returns {string} a name from a call that may give none, or a fallback
+ */
+function chosen(n) {
+	const name = n >= 0 ? nameOf(n) : "negative";
+	return name === undefined ? "none" : name;
+}
+
+/** @typedef {{ text: string }} Labeled */
+
+/**
+ * @param {Labeled | null | undefined} labeled a record, if any
+ * @returns {string} its text, or a dash
+ * @borrow labeled
+ */
+const orDash = (labeled) => (labeled ? labeled.text : "-");
+
+/**
+ * @param {i32} n a number
+ * @returns {string} a `T | null` given where `T | null | undefined` is taken
+ */
+function widened(n) {
+	/** @type {Labeled | null} */
+	const labeled = n > 0 ? { text: "x" } : null;
+	return orDash(labeled);
+}
+
+module.exports = { arrays, chosen, filled, grow, inserted, strings, widened };

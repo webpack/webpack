@@ -58,28 +58,39 @@ function arraySlot(array, index) {
 }
 
 /**
+ * Makes the data block hold at least `needed` items, doubling it until it does.
+ * @param {i32} array an array
+ * @param {i32} needed how many items it must hold
+ * @returns {void}
+ */
+function reserve(array, needed) {
+	const capacity = load32(array + CAPACITY);
+	if (needed <= capacity) return;
+	let grown = capacity === 0 ? FIRST_CAPACITY : capacity * 2;
+	while (grown < needed) grown *= 2;
+	const slot = load32(array + SLOT);
+	const data = allocate(grown * slot);
+	if (data === 0) trap();
+	const old = load32(array + DATA);
+	const length = load32(array + LENGTH);
+	for (let offset = 0; offset < length * slot; offset += 4) {
+		store32(data + offset, load32(old + offset));
+	}
+	if (old !== 0) release(old);
+	store32(array + DATA, data);
+	store32(array + CAPACITY, grown);
+}
+
+/**
  * Makes room for one more item at the end, doubling the data block when full.
  * @param {i32} array an array
  * @returns {i32} the address of the new last item, for the caller to write
  */
 function arrayPush(array) {
 	const length = load32(array + LENGTH);
-	const capacity = load32(array + CAPACITY);
-	const slot = load32(array + SLOT);
-	if (length === capacity) {
-		const grown = capacity === 0 ? FIRST_CAPACITY : capacity * 2;
-		const data = allocate(grown * slot);
-		if (data === 0) trap();
-		const old = load32(array + DATA);
-		for (let offset = 0; offset < length * slot; offset += 4) {
-			store32(data + offset, load32(old + offset));
-		}
-		if (old !== 0) release(old);
-		store32(array + DATA, data);
-		store32(array + CAPACITY, grown);
-	}
+	reserve(array, length + 1);
 	store32(array + LENGTH, length + 1);
-	return load32(array + DATA) + length * slot;
+	return load32(array + DATA) + length * load32(array + SLOT);
 }
 
 /**
@@ -95,30 +106,39 @@ function arrayPop(array) {
 }
 
 /**
- * Removes items, as `splice(start, count)` does: `start` counts from the end when
- * negative, and both are clamped to the array. The items are copied ones.
- * @param {i32} array an array
+ * Removes items and opens room for others, as `splice(start, count, ...added)`
+ * does: `start` counts from the end when negative, and both are clamped to the array.
+ * @param {i32} array an array of copied items
  * @param {i32} start where to start removing
  * @param {i32} count how many to remove
- * @returns {void}
+ * @param {i32} added how many items go in their place
+ * @returns {i32} the address of the first opened slot, for the caller to write
  */
-function arrayRemove(array, start, count) {
+function arraySplice(array, start, count, added) {
 	const length = load32(array + LENGTH);
 	let from = start;
 	if (from < 0) from = length + from < 0 ? 0 : length + from;
 	if (from > length) from = length;
 	let removed = count < 0 ? 0 : count;
 	if (removed > length - from) removed = length - from;
+	reserve(array, length - removed + added);
 	const slot = load32(array + SLOT);
 	const data = load32(array + DATA);
-	for (
-		let offset = from * slot;
-		offset < (length - removed) * slot;
-		offset += 4
-	) {
-		store32(data + offset, load32(data + offset + removed * slot));
+	// The items after move by `added - removed` slots, from the far end when up.
+	const tail = (length - from - removed) * slot;
+	const source = data + (from + removed) * slot;
+	const target = data + (from + added) * slot;
+	if (target < source) {
+		for (let offset = 0; offset < tail; offset += 4) {
+			store32(target + offset, load32(source + offset));
+		}
+	} else {
+		for (let offset = tail - 4; offset >= 0; offset -= 4) {
+			store32(target + offset, load32(source + offset));
+		}
 	}
-	store32(array + LENGTH, length - removed);
+	store32(array + LENGTH, length - removed + added);
+	return data + from * slot;
 }
 
 /**
@@ -139,6 +159,6 @@ module.exports = {
 	arrayNew,
 	arrayPop,
 	arrayPush,
-	arrayRemove,
-	arraySlot
+	arraySlot,
+	arraySplice
 };

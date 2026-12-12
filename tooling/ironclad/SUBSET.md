@@ -216,8 +216,10 @@ through a function the host gives, with only as many arguments as the call
 passes, and `=== undefined` asks the host whether it is there. A value property
 is read the same way: a string arrives as a new string, and a boolean the host
 leaves out reads as `false`, so compare it (`=== true`) as JavaScript would.
-A number property the host may leave out is refused: no number type holds
-`undefined`. A string handed to a callback reaches it as the host's own string
+A string property the host may leave out reads as `string | undefined`; a
+number property it may leave out is refused: no number type holds
+`undefined`. A parameter of one defaulting to `= {}` is an empty object when
+left out. A string handed to a callback reaches it as the host's own string
 when it is one the host passed in, so a callback taking the whole input costs
 no copy.
 
@@ -361,9 +363,10 @@ items' one type, as `vec![…]` does; an empty one needs `@type`. The subset has
 `[…]`, `a[i]`, `a[i] = v`, `length`, `push` of one item or more, and `pop`.
 Over numbers, booleans and strings it has `includes` and `indexOf`, which
 compare as JavaScript does (`includes` finds a `NaN`, `indexOf` never), and
-`splice(start, count)`, whose result is not read. `a.length = n` is Rust's
-`truncate`, each item past `n` released; a longer length, which leaves holes
-on Node.js, stops the program. A callback may be a function of the file named,
+`splice(start, count, ...items)`, whose result is not read. `a.length = n` is
+Rust's `truncate`, each item past `n` released; a longer one is Rust's
+`resize`, each new item `0`, `""` or absent. **Holes differ:** Node.js reads
+one as `undefined`; over owned items a longer length stops the program. A callback may be a function of the file named,
 `a.some(isEmpty)`, taking an instance or an array it is given by `@borrow`.
 
 An array is owned like a typed array, and owns its items, as a Rust `Vec`
@@ -563,9 +566,10 @@ as a callback written in place does.
 A borrowed parameter given an owned value, `t = r` or `t = { ...t, data }`,
 keeps it in a hidden owner released when the function returns, as Rust's
 `let held; t = { held = r; &held }`. `{ ...r, k: v }` is Rust's
-`R { k: v, ..r.clone() }`: strings are shared, and an owned field is refused,
-except another member's field of a union's layout, which must be empty or the
-program stops. `a || b` of an owned record that may be absent is Rust's
+`R { k: v, ..r.clone() }`: strings are shared, a record field is cloned, and
+an array or map field is refused. **Writes differ:** on Node.js the copy shares
+the record field with `r`, so a write through one shows through the other;
+compiled, each has its own. `a || b` of an owned record that may be absent is Rust's
 `a.unwrap_or_else(|| b)`. A record parameter written `{T=}` is a `T | undefined`.
 A record that is `null` goes where `T | null | undefined` is taken, and a
 function's returned record lent to a call is a temporary, released when the
@@ -595,14 +599,18 @@ override written with `number` where what it overrides has an integer, or
 without its `@mut this`, takes that signature, as a Rust trait's impl does. A
 function returning a static's field or `null` lends an
 `Option<&'static mut T>`. A map's `get` of a number, a string or a boolean gives `undefined` for a
-missing key, as Rust's `get` gives `None`.
+missing key, as Rust's `get` gives `None`. `c ? f() : b`, where `f` may give
+nothing, may too, as an `Option`; a name or field may give nothing only where
+it was never tested, so a branch reading one is what it holds.
 
 A module-level `new Map(…)` or `new Set(…)` built from what is not a list
 written in place, `new Map(Object.entries(NAMES).map(…))`, is folded when the
 program compiles, as Rust's `build.rs` writes a table: its top-level code runs
 in Node.js, in a sandbox holding only the constants it reads, and the program
 starts with its entries. They are all strings, all numbers or all booleans,
-keys and values each; anything else is refused at the declaration.
+keys and values each; anything else is refused at the declaration. A table
+built at start is set as soon as it is declared, as Rust sets a static
+before use, so a function the top-level code calls next reads it.
 
 `decodeURIComponent` is linked in with the error classes, as Rust's prelude
 is, written in the subset: a malformed `%` run throws a `URIError`. A new

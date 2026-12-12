@@ -2116,7 +2116,8 @@ describe("ironclad/compiled programs", () => {
 				"refused-optionals.js:26:2: `find` over arrays or instances would lend one past the call: not supported yet",
 				"refused-optionals.js:44:8: a variable needs a number type and an initial value",
 				"refused-optionals.js:53:8: a variable needs a number type and an initial value",
-				"refused-optionals.js:57:52: an exported function takes and returns no number or boolean that may be `undefined` yet"
+				"refused-optionals.js:72:8: a variable needs a number type and an initial value",
+				"refused-optionals.js:76:63: an exported function takes and returns no number or boolean that may be `undefined` yet"
 			].join("\n")
 		);
 	});
@@ -2524,7 +2525,8 @@ describe("ironclad/compiled programs", () => {
 				...callsOf("buffered", [
 					[1, 2],
 					[0, 5]
-				])
+				]),
+				...callsOf("copies", [["ab"], [""]])
 			])
 		).toEqual([]);
 	});
@@ -2557,6 +2559,61 @@ describe("ironclad/compiled programs", () => {
 		).toEqual([]);
 		expect(trapped).toEqual(["unsupported"]);
 	});
+
+	it("matches Node.js on the HTML parser compiled whole, its tree walkers left as traps", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const { compare } = require("../../../tooling/ironclad/compare");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/html-parse.js"
+		);
+		/** @type {string[]} */
+		const trapped = [];
+		const documents = [
+			"",
+			"<!DOCTYPE html><html lang=en><head><title>T</title></head><body><p>b &amp; c &lt;d&gt;</p></body></html>",
+			"a&#65;&#x42;&nbsp;&times;&copy &zz; &",
+			"<table><tr><td>1<td>2</table><select><option>a<option>b</select>",
+			"<b><b><p>x</b> <i><p></i>",
+			"<p><image src=a></p><input type=HIDDEN><template><li>t</template>",
+			'<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "">',
+			"<svg><unit-\u00c9></unit-\u00e9><title>x</title><foreignObject><p>y</svg>",
+			"<math><annotation-xml encoding=TEXT/HTML><div>z</div></annotation-xml></math>",
+			"<frameset><frame></frameset><!-- c --><pre>\n\nq</pre><textarea>\nr</textarea>"
+		];
+		/** @type {Awaited<ReturnType<typeof compile>> | undefined} */
+		let built;
+		const mismatches = await compare(
+			filename,
+			documents.map((input) => ["parsed", [input]]),
+			{
+				compile: async (code, file) => {
+					const compiled = await compile(code, file, filename, {
+						stubs: ["enterNode", "exitNode", "walkRun"]
+					});
+					trapped.push(...compiled.trapped);
+					built = compiled;
+					return compiled;
+				}
+			}
+		);
+		// The parser keeps its last document in module state, as on Node.js: a
+		// leak shows instead as a heap that grows when the same documents parse again.
+		expect(
+			mismatches
+				.filter(({ call }) => call[0] !== "ironclad.liveBlocks")
+				.map(formatMismatch)
+		).toEqual([]);
+		const { instantiate } = require("../../../tooling/ironclad/compile");
+		const parser = instantiate(
+			/** @type {Awaited<ReturnType<typeof compile>>} */ (built)
+		);
+		for (const input of documents) parser.parsed(input);
+		const live = parser["ironclad.liveBlocks"]();
+		for (const input of documents) parser.parsed(input);
+		expect(parser["ironclad.liveBlocks"]()).toBe(live);
+		expect(trapped.sort()).toEqual(["enterNode", "exitNode", "walkRun"]);
+	}, 240000);
 
 	it("matches Node.js on functions written with `@overload`s, a copy compiled for each", async () => {
 		expect(
@@ -2704,19 +2761,18 @@ describe("ironclad/compiled programs", () => {
 				"refused-layouts.js:81:9: `kindOf` is left out: it needs a type for each parameter and for what it returns",
 				"refused-layouts.js:90:9: `pendingOf` is left out: it needs a type for each parameter and for what it returns",
 				"refused-layouts.js:107:9: `unknowable` is left out: it needs a type for each parameter and for what it returns",
-				"refused-layouts.js:117:20: a spread copies numbers and strings only: its field of `{ label: string }` would need a clone",
-				"refused-layouts.js:127:34: `{ kind: string }` has no field `extra` (mismatched-types)",
-				"refused-layouts.js:140:20: a spread copies numbers and strings only: its field of `{ label: string } | undefined` would need a clone",
-				"refused-layouts.js:148:21: a pattern takes apart a record, a tuple or an array",
-				"refused-layouts.js:158:10: Property is not supported yet",
-				"refused-layouts.js:168:9: ArrayPattern is not supported yet",
-				"refused-layouts.js:178:10: a variable needs a number type and an initial value",
-				"refused-layouts.js:205:9: error[E0507]: cannot move out of a static's field, which its function lends back",
-				"refused-layouts.js:214:10: RestElement is not supported yet",
-				"refused-layouts.js:222:18: a pattern takes apart a record, a tuple or an array",
-				"refused-layouts.js:235:27: error[E0502]: cannot borrow `holder.inner` as mutable because it is also borrowed as immutable",
-				"refused-layouts.js:246:2: AssignmentExpression is not supported yet",
-				"refused-layouts.js:261:9: `unknownCallback` is left out: it needs a type for each parameter and for what it returns"
+				"refused-layouts.js:119:20: a spread copies numbers, strings and records: its field of `Array<i32>` would need a clone",
+				"refused-layouts.js:129:34: `{ kind: string }` has no field `extra` (mismatched-types)",
+				"refused-layouts.js:137:21: a pattern takes apart a record, a tuple or an array",
+				"refused-layouts.js:147:10: Property is not supported yet",
+				"refused-layouts.js:157:9: ArrayPattern is not supported yet",
+				"refused-layouts.js:167:10: a variable needs a number type and an initial value",
+				"refused-layouts.js:194:9: error[E0507]: cannot move out of a static's field, which its function lends back",
+				"refused-layouts.js:203:10: RestElement is not supported yet",
+				"refused-layouts.js:211:18: a pattern takes apart a record, a tuple or an array",
+				"refused-layouts.js:224:27: error[E0502]: cannot borrow `holder.inner` as mutable because it is also borrowed as immutable",
+				"refused-layouts.js:235:2: AssignmentExpression is not supported yet",
+				"refused-layouts.js:250:9: `unknownCallback` is left out: it needs a type for each parameter and for what it returns"
 			].join("\n")
 		);
 	});
@@ -2736,17 +2792,16 @@ describe("ironclad/compiled programs", () => {
 					["ab", 5],
 					["", 0]
 				]),
-				...callsOf("grow", [[0], [1]]),
-				...callsOf("filled", [[2], [0]])
+				...callsOf("grow", [[0], [1], [3]]),
+				...callsOf("filled", [[2], [0]]),
+				...callsOf("inserted", [[0], [1], [4]]),
+				...callsOf("chosen", [[1], [2], [-1]]),
+				...callsOf("widened", [[1], [0]])
 			])
 		).toEqual([]);
 		// A copy past a typed array's end throws a `RangeError`; compiled, it stops.
 		expect(await differences("library", [["filled", [-1]]])).toEqual([
 			"filled(-1): JavaScript threw 'offset is out of bounds', compiled threw 'unreachable'"
-		]);
-		// A longer length leaves holes in JavaScript; compiled, it stops the program.
-		expect(await differences("library", [["grow", [3]]])).toEqual([
-			"grow(3): JavaScript 3, compiled threw 'unreachable'"
 		]);
 	});
 
@@ -4479,26 +4534,34 @@ describe("ironclad/arrays", () => {
 		expect(heap.liveBlocks()).toBe(live);
 	});
 
-	it("runs on Node.js: removes items as splice does, start and count clamped", () => {
+	it("runs on Node.js: removes and adds items as splice does, start and count clamped", () => {
 		const live = heap.liveBlocks();
-		/** @type {[number, number][]} */
+		/** @type {[number, number, number[]][]} */
 		const cases = [
-			[1, 2],
-			[-2, 1],
-			[-9, 2],
-			[4, 9],
-			[9, 1],
-			[2, -1]
+			[1, 2, []],
+			[-2, 1, []],
+			[-9, 2, []],
+			[4, 9, []],
+			[9, 1, []],
+			[2, -1, []],
+			[1, 0, [7]],
+			[1, 1, [7, 8, 9]],
+			[-1, 0, [7, 8, 9, 20, 21]],
+			[0, 4, [7]],
+			[0, 0, [1, 2, 3, 4, 5, 6, 7, 8, 9, 20, 21, 22, 23, 24, 25]]
 		];
 		for (const slot of [4, 8]) {
-			for (const [start, count] of cases) {
+			for (const [start, count, added] of cases) {
 				const list = arrays.arrayNew(slot);
 				const expected = [10, 11, 12, 13, 14, 15];
 				for (const item of expected) {
 					memory.store32(arrays.arrayPush(list), item);
 				}
-				expected.splice(start, count);
-				arrays.arrayRemove(list, start, count);
+				expected.splice(start, count, ...added);
+				const opened = arrays.arraySplice(list, start, count, added.length);
+				for (const [i, item] of added.entries()) {
+					memory.store32(opened + i * slot, item);
+				}
 				/** @type {number[]} */
 				const actual = [];
 				for (let i = 0; i < arrays.arrayLength(list); i++) {
@@ -4509,6 +4572,22 @@ describe("ironclad/arrays", () => {
 			}
 		}
 		expect(heap.liveBlocks()).toBe(live);
+	});
+
+	it("stops the program when the heap has no room for an array's items", () => {
+		jest.isolateModules(() => {
+			const real = jest.requireActual("../../../tooling/ironclad/heap");
+			let left = 1;
+			jest.doMock("../../../tooling/ironclad/heap", () => ({
+				...real,
+				allocate: (/** @type {number} */ size) =>
+					left-- > 0 ? real.allocate(size) : 0
+			}));
+			const isolated = require("../../../tooling/ironclad/arrays");
+			const list = isolated.arrayNew(4);
+			expect(() => isolated.arrayPush(list)).toThrow("unreachable");
+		});
+		jest.unmock("../../../tooling/ironclad/heap");
 	});
 });
 
@@ -5229,7 +5308,7 @@ describe("ironclad/runtime linking", () => {
 		await expect(
 			compile(readFileSync(LISTS, "utf8"), "lists.js", LISTS)
 		).rejects.toThrow(
-			"arrays.js:146:1: ExpressionStatement is not supported yet"
+			"arrays.js:166:1: ExpressionStatement is not supported yet"
 		);
 	});
 
