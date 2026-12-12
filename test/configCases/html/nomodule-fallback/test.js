@@ -12,11 +12,25 @@ const build = path.basename(__dirname);
 const read = (name) => fs.readFileSync(path.resolve(__dirname, name), "utf-8");
 
 /**
+ * @param {string} text text to search
+ * @param {RegExp} regexp a global regexp
+ * @returns {RegExpExecArray[]} every match (`matchAll` needs Node.js 12)
+ */
+const matchAll = (text, regexp) => {
+	/** @type {RegExpExecArray[]} */
+	const matches = [];
+	/** @type {RegExpExecArray | null} */
+	let match;
+	while ((match = regexp.exec(text)) !== null) matches.push(match);
+	return matches;
+};
+
+/**
  * @param {string} html a page
  * @returns {string[]} the files its `nomodule` scripts load
  */
 const nomoduleScripts = (html) =>
-	[...html.matchAll(/<script nomodule defer src="([^"]+)"/g)].map(
+	matchAll(html, /<script nomodule defer src="([^"]+)"/g).map(
 		(match) => match[1]
 	);
 
@@ -89,11 +103,10 @@ if (build === "shared") {
 			"app.legacy.js",
 			"page.legacy.js"
 		]);
-		const tags = [
-			...html.matchAll(
-				/<script nomodule defer src="([^"]+)"[^>]* integrity="sha384-([^"]+)"/g
-			)
-		];
+		const tags = matchAll(
+			html,
+			/<script nomodule defer src="([^"]+)"[^>]* integrity="sha384-([^"]+)"/g
+		);
 		expect(tags).toHaveLength(3);
 		for (const [, file, hash] of tags) {
 			expect(hash).toBe(
