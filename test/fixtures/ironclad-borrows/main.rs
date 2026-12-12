@@ -244,4 +244,30 @@ fn assign_while_iterating() {
     }
 }
 
+fn unassigned_on_one_path(value: i32) -> i32 {
+    let sign;
+    if value > 0 {
+        sign = 1;
+    }
+    sign
+}
+
+fn unassigned_past_switch(value: i32) -> i32 {
+    let kind;
+    match value {
+        1 => kind = 10,
+        2 => kind = 20,
+        _ => {}
+    }
+    kind
+}
+
+fn unassigned_past_loop(value: i32) -> i32 {
+    let mut last;
+    for i in 0..value {
+        last = i;
+    }
+    last
+}
+
 fn main() {}
