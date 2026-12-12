@@ -8,19 +8,31 @@ enter:block-quote[0,328] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0
 
 ````
 Root[0,766]
-  children[0]: Blockquote[0,328]
-    children[0]: Code[2,77] name="md" value="<!-- prettier-ignore -->\n```js\nugly   ( code ) ;\n```\n" lang[6,8]
-    children[1]: Code[80,192] name="md" value="<!-- prettier-ignore -->\n- This is a long long\n  long long long long\n  long long paragraph.\n" lang[83,85]
-    children[2]: List[195,328]
+  children[0]: Blockquote[0,77]
+    children: Code[2,77] name="md" value="<!-- prettier-ignore -->\n```js\nugly   ( code ) ;\n```\n" lang[6,8]
+  children[1]: Blockquote[78,192]
+    children: Code[80,192] name="md" value="<!-- prettier-ignore -->\n- This is a long long\n  long long long long\n  long long paragraph.\n" lang[83,85]
+  children[2]: Blockquote[193,328]
+    children: List[195,328]
       children: ListItem[195,328]
         children[0]: Paragraph[197,202]
           children: Text[197,201] value="test"
         children[1]: Code[206,328] name="md" value="<!-- prettier-ignore -->\n- This is a long long\n  long long long long\n  long long paragraph.\n" lang[209,211]
-  children[1]: Code[329,455] name="md" value="> ```md\n> <!-- prettier-ignore -->\n> - This is a long long\n>   long long long long\n>   long long paragraph.\n> ```\n" lang[333,335]
-  children[2]: Blockquote[456,766]
-    children[0]: Code[458,598] name="md" value="> ```md\n> <!-- prettier-ignore -->\n> - This is a long long\n>   long long long long\n>   long long paragraph.\n> ```\n" lang[462,464]
-    children[1]: Html[604,702] value="<!-- prettier-ignore -->\n> - This is a long long\n>   long long long long\n>   long long paragraph.\n"
-    children[2]: Code[708,766] name="js" value="// prettier-ignore\nconst x = 1,\nb = 2\n" lang[712,714]
+  children[3]: Code[329,455] name="md" value="> ```md\n> <!-- prettier-ignore -->\n> - This is a long long\n>   long long long long\n>   long long paragraph.\n> ```\n" lang[333,335]
+  children[4]: Blockquote[456,598]
+    children: Code[458,598] name="md" value="> ```md\n> <!-- prettier-ignore -->\n> - This is a long long\n>   long long long long\n>   long long paragraph.\n> ```\n" lang[462,464]
+  children[5]: Blockquote[599,705]
+    children[0]: Html[604,629] value="<!-- prettier-ignore -->\n"
+    children[1]: List[631,702]
+      children: ListItem[631,702]
+        children: Paragraph[633,702]
+          children[0]: Text[633,652] value="This is a long long"
+          children[1]: Text[652,653] value="\n"
+          children[2]: Text[657,676] value="long long long long"
+          children[3]: Text[676,677] value="\n"
+          children[4]: Text[681,701] value="long long paragraph."
+  children[6]: Blockquote[706,766]
+    children: Code[708,766] name="js" value="// prettier-ignore\nconst x = 1,\nb = 2\n" lang[712,714]
 ````
 
 ## prints {"mode":"beautify"}: code
@@ -32,14 +44,14 @@ Root[0,766]
 > ugly   ( code ) ;
 > ```
 > ````
->
+
 > ```md
 > <!-- prettier-ignore -->
 > - This is a long long
 >   long long long long
 >   long long paragraph.
 > ```
->
+
 > - test
 >   ```md
 >   <!-- prettier-ignore -->
@@ -65,12 +77,13 @@ Root[0,766]
 > >   long long paragraph.
 > > ```
 > ```
->
+
 > <!-- prettier-ignore -->
-> > - This is a long long
-> >   long long long long
-> >   long long paragraph.
 >
+> - This is a long long
+>   long long long long
+>   long long paragraph.
+
 > ```js
 > // prettier-ignore
 > const x = 1,

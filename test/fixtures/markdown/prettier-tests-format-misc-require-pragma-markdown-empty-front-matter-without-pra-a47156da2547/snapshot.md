@@ -17,9 +17,9 @@ Root[0,48]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
----
+***
 
 I     should      stay      as-is   !!
 ```

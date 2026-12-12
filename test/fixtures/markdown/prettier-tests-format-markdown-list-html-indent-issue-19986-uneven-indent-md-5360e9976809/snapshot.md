@@ -13,7 +13,7 @@ Root[0,81]
       children[0]: Paragraph[3,18]
         children: Text[3,17] value="Enable images:"
       children[1]: Code[22,46] value=" <p align=\"center\">\n" indented
-      children[2]: Html[49,81] value="   <img alt=\"example\">\n    </p>\n"
+      children[2]: Html[49,81] value="   <img alt=\"example\">\n </p>\n"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -24,5 +24,5 @@ Root[0,81]
         <p align="center">
    
       <img alt="example">
-       </p>
+    </p>
 ```

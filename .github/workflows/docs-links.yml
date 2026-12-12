@@ -2,7 +2,6 @@ name: Documentation Links
 
 on:
   pull_request:
-    branches: [main]
     paths:
       - "*.md"
       - "*.markdown"

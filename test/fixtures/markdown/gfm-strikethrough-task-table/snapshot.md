@@ -18,7 +18,11 @@ Root[0,54]
       children: Paragraph[23,32]
         children: Text[23,31] value="[ ] todo"
   children[2]: Paragraph[33,54]
-    children: Text[33,53] value="|a|b|\n|:-|:-:|\n|1|2|"
+    children[0]: Text[33,38] value="|a|b|"
+    children[1]: Text[38,39] value="\n"
+    children[2]: Text[39,47] value="|:-|:-:|"
+    children[3]: Text[47,48] value="\n"
+    children[4]: Text[48,53] value="|1|2|"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -56,10 +60,10 @@ Root[0,54]
       children: Text[2,6] value="gone"
   children[1]: List[10,32]
     children[0]: ListItem[10,21] task
-      children: Paragraph[16,21]
+      children: Paragraph[12,21]
         children: Text[16,20] value="done"
     children[1]: ListItem[21,32] task
-      children: Paragraph[27,32]
+      children: Paragraph[23,32]
         children: Text[27,31] value="todo"
   children[2]: Table[33,54] value="left,center"
     children[0]: TableRow[33,39]

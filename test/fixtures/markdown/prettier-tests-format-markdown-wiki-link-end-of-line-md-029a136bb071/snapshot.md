@@ -9,7 +9,9 @@ enter:paragraph[0,209] enter:chunk-text[0,208] enter:data[0,167] exit:data[0,167
 ```
 Root[0,209]
   children: Paragraph[0,209]
-    children: Text[0,208] value="If I have some markdown text, it should be wrapped properly at the character limit for markdown.\nHowever, if I have a link that overflows the end of line it should be [[wrapped as a single entity]] like this."
+    children[0]: Text[0,96] value="If I have some markdown text, it should be wrapped properly at the character limit for markdown."
+    children[1]: Text[96,97] value="\n"
+    children[2]: Text[97,208] value="However, if I have a link that overflows the end of line it should be [[wrapped as a single entity]] like this."
 ```
 
 ## prints {"mode":"beautify"}: code

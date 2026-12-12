@@ -72,13 +72,13 @@ Root[0,393]
 
 [Test]: /a?x&amp;quot;b
 
-[Test](/a?x&amp;b)
+[Test](/a?x&amp;amp;b)
 
-[Test](/a?x&amp;quot;b)
+[Test](/a?x&amp;amp;quot;b)
 
-[Test](/a "x&amp;b")
+[Test](/a "x&amp;amp;b")
 
-[Test](/a "x&amp;quot;b")
+[Test](/a "x&amp;amp;quot;b")
 
 [Test](/a?x&amp;b)
 

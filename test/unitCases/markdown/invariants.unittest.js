@@ -141,7 +141,7 @@ describe("Markdown syntax — invariants", () => {
 										}
 									}
 								],
-						expected,
+						expected.filter((entry) => entry.relation !== "reference"),
 						source
 					)
 				).toEqual([]);

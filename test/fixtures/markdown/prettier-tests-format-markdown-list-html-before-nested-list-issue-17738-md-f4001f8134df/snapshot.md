@@ -12,7 +12,7 @@ Root[0,441]
     children[0]: ListItem[0,133] spread
       children[0]: Paragraph[2,33]
         children: Text[2,32] value="Some text in an unordered list"
-      children[1]: Html[36,83] value="<details>\n    <summary>Summary title</summary>\n"
+      children[1]: Html[36,83] value="<details>\n  <summary>Summary title</summary>\n"
       children[2]: List[86,120]
         children[0]: ListItem[86,96]
           children: Paragraph[90,96]
@@ -27,7 +27,7 @@ Root[0,441]
     children[1]: ListItem[134,266] spread
       children[0]: Paragraph[136,167]
         children: Text[136,166] value="Some text in an unordered list"
-      children[1]: Html[170,266] value="<details>\n    <summary>Summary title</summary>\n    - Lorem\n    - ipsum\n    - dolor\n  </details>\n"
+      children[1]: Html[170,266] value="<details>\n  <summary>Summary title</summary>\n  - Lorem\n  - ipsum\n  - dolor\n</details>\n"
   children[1]: Html[267,312] value="<details>\n  <summary>Summary title</summary>\n"
   children[2]: List[313,343]
     children[0]: ListItem[313,323]
@@ -49,7 +49,7 @@ Root[0,441]
 - Some text in an unordered list
   
   <details>
-      <summary>Summary title</summary>
+    <summary>Summary title</summary>
   
   - Lorem
   - ipsum
@@ -60,11 +60,11 @@ Root[0,441]
 - Some text in an unordered list
   
   <details>
-      <summary>Summary title</summary>
-      - Lorem
-      - ipsum
-      - dolor
-    </details>
+    <summary>Summary title</summary>
+    - Lorem
+    - ipsum
+    - dolor
+  </details>
 
 <details>
   <summary>Summary title</summary>

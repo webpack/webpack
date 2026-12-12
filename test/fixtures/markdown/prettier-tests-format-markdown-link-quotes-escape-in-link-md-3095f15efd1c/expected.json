@@ -1,0 +1,10 @@
+[
+  {
+    "relation": "reference",
+    "contains": "$.children[0].children[0].value: \"\\\"https://developer.mozilla.org\\\" x\" !== \"\\\"\"",
+    "why": "mdast adds GFM links after decoding escaped scheme punctuation; the source tokenizer leaves the escaped colon as text.",
+    "presets": [
+      "reference"
+    ]
+  }
+]

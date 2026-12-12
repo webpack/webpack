@@ -9,8 +9,9 @@ enter:setext-heading[0,117] enter:chunk-text[0,108] enter:data[0,8] exit:data[0,
 ```
 Root[0,117]
   children: Heading[0,117] value=1 setext
-    children[0]: Text[0,8] value="Heading\n"
-    children[1]: Link[8,108] url[89,107]
+    children[0]: Text[0,7] value="Heading"
+    children[1]: Text[7,8] value="\n"
+    children[2]: Link[8,108] url[89,107]
       children: Image[9,87] url[29,86]
         children: Text[11,27] value="Shields.io badge"
 ```

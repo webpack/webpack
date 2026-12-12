@@ -12,7 +12,7 @@ Root[0,210]
     children: Paragraph[2,210]
       children[0]: Strong[2,13]
         children: Text[4,11] value="Source:"
-      children[1]: Text[13,16] value="\n"
+      children[1]: Text[13,14] value="\n"
       children[2]: Link[16,209] url[73,208]
         children: Text[17,71] value="packages/react-dom/src/client/ReactDOMComponent.js:225"
 ```

@@ -1,0 +1,19 @@
+## tokenizes: tokens
+
+```
+enter:paragraph[0,106] enter:chunk-text[0,105] enter:data[0,105] exit:data[0,105] exit:chunk-text[0,105] exit:paragraph[0,106] end=106
+```
+
+## parses: tree
+
+```
+Root[0,106]
+  children: Paragraph[0,106]
+    children: Text[0,105] value="&#000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000065;"
+```
+
+## prints {"mode":"beautify"}: code
+
+```
+&#000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000065;
+```

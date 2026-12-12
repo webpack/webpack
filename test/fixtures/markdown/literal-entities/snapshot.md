@@ -21,7 +21,8 @@ Root[0,62]
       children[0]: Text[43,48] value="*"
       children[1]: Text[48,49] value="x"
       children[2]: Text[49,54] value="*"
-      children[3]: Text[54,61] value="\nnext"
+      children[3]: Text[54,55] value="\n"
+      children[4]: Text[57,61] value="next"
 ```
 
 ## prints {"mode":"beautify"}: code

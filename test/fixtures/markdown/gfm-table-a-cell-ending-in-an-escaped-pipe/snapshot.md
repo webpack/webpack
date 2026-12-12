@@ -11,8 +11,12 @@ Root[0,28]
   children: Paragraph[0,28]
     children[0]: Text[0,3] value="| A"
     children[1]: Text[3,5] value="|"
-    children[2]: Text[5,25] value=" | B |\n| - | - |\n| A"
-    children[3]: Text[25,27] value="|"
+    children[2]: Text[5,11] value=" | B |"
+    children[3]: Text[11,12] value="\n"
+    children[4]: Text[12,21] value="| - | - |"
+    children[5]: Text[21,22] value="\n"
+    children[6]: Text[22,25] value="| A"
+    children[7]: Text[25,27] value="|"
 ```
 
 ## prints {"mode":"beautify"}: code

@@ -8,37 +8,39 @@ enter:block-quote[0,206] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0
 
 ```
 Root[0,267]
-  children[0]: Blockquote[0,206]
+  children[0]: Blockquote[0,121]
     children[0]: Paragraph[2,61]
       children[0]: LinkReference[2,8] name="note" value="NOTE"
         children: Text[3,7] value="NOTE"
-      children[1]: Text[8,11] value="\n"
+      children[1]: Text[8,9] value="\n"
       children[2]: Link[11,38] url[18,37]
         children: Text[12,16] value="Link"
       children[3]: Text[38,60] value=" after link reference."
     children[1]: Paragraph[65,121]
       children[0]: LinkReference[65,76] name="important" value="IMPORTANT"
         children: Text[66,75] value="IMPORTANT"
-      children[1]: Text[76,79] value="\n"
+      children[1]: Text[76,77] value="\n"
       children[2]: Strong[79,98]
         children: Text[81,96] value="Strong emphasis"
       children[3]: Text[98,120] value=" after link reference."
-    children[2]: Paragraph[124,170]
+  children[1]: Blockquote[122,170]
+    children: Paragraph[124,170]
       children[0]: LinkReference[124,134] name="critical" value="CRITICAL"
         children: Text[125,133] value="CRITICAL"
-      children[1]: Text[134,137] value="\n"
+      children[1]: Text[134,135] value="\n"
       children[2]: Emphasis[137,147] underscore
         children: Text[138,146] value="emphasis"
       children[3]: Text[147,169] value=" oafter link reference"
-    children[3]: Paragraph[173,206]
+  children[2]: Blockquote[171,206]
+    children: Paragraph[173,206]
       children[0]: Strong[173,192]
         children: Text[175,190] value="Strong emphasis"
-      children[1]: Text[192,195] value="\n"
+      children[1]: Text[192,193] value="\n"
       children[2]: Emphasis[195,205] underscore
         children: Text[196,204] value="emphasis"
-  children[1]: Definition[207,221] name="note" value="NOTE" url[215,220]
-  children[2]: Definition[221,245] name="important" value="IMPORTANT" url[234,244]
-  children[3]: Definition[245,267] name="critical" value="CRITICAL" url[257,266]
+  children[3]: Definition[207,221] name="note" value="NOTE" url[215,220]
+  children[4]: Definition[221,245] name="important" value="IMPORTANT" url[234,244]
+  children[5]: Definition[245,267] name="critical" value="CRITICAL" url[257,266]
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -49,10 +51,10 @@ Root[0,267]
 >
 > [IMPORTANT]
 > **Strong emphasis** after link reference.
->
+
 > [CRITICAL]
 > _emphasis_ oafter link reference
->
+
 > **Strong emphasis**
 > _emphasis_
 

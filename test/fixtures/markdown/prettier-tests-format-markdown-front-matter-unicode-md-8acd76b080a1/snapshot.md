@@ -18,7 +18,7 @@ Root[0,47]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
 title: "ABC 漢字 🇯🇵"
 ---

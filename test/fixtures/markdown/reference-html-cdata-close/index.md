@@ -1,0 +1,2 @@
+<![CDATA[x]]>
+text

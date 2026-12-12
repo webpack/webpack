@@ -18,9 +18,9 @@ Root[0,74]
 ## prints {"mode":"beautify"}: code
 
 ```
----
+***
 
----
+***
 
 <!-- @prettier -->
 

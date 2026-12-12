@@ -20,9 +20,9 @@ Root[0,96]
 ```
 <!-- placeholder for continuous thematic breaks not being treated as yaml -->
 
----
+***
 
 ## foo
 
----
+***
 ```

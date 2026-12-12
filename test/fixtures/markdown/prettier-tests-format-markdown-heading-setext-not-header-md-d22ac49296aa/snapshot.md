@@ -10,55 +10,72 @@ enter:paragraph[0,114] enter:chunk-text[0,113] enter:character-escape[0,2] exit:
 Root[0,124]
   children[0]: Paragraph[0,114]
     children[0]: Text[0,2] value="="
-    children[1]: Text[2,13] value="==\n    ===\n"
-    children[2]: Text[13,15] value="="
-    children[3]: Text[15,26] value="==\n    ---\n"
-    children[4]: Text[26,28] value="-"
-    children[5]: Text[28,37] value="--\n    -\n"
-    children[6]: Text[37,39] value="-"
-    children[7]: Text[39,46] value="\n    =\n"
-    children[8]: Text[46,48] value="="
-    children[9]: Text[48,49] value="\n"
-    children[10]: Text[49,51] value="\\"
-    children[11]: Text[51,55] value="---\n"
-    children[12]: Text[55,57] value="\\"
-    children[13]: Text[57,65] value="===\n    "
-    children[14]: Text[65,67] value="-"
-    children[15]: Text[67,72] value="\n    "
-    children[16]: Text[72,74] value="="
-    children[17]: Text[74,79] value="\n    "
-    children[18]: Text[79,81] value="\\"
-    children[19]: Text[81,87] value="-\n    "
-    children[20]: Text[87,89] value="\\"
-    children[21]: Text[89,99] value="=\n-foo ---"
-    children[22]: Strong[99,106]
+    children[1]: Text[2,4] value="=="
+    children[2]: Text[4,5] value="\n"
+    children[3]: Text[9,12] value="==="
+    children[4]: Text[12,13] value="\n"
+    children[5]: Text[13,15] value="="
+    children[6]: Text[15,17] value="=="
+    children[7]: Text[17,18] value="\n"
+    children[8]: Text[22,25] value="---"
+    children[9]: Text[25,26] value="\n"
+    children[10]: Text[26,28] value="-"
+    children[11]: Text[28,30] value="--"
+    children[12]: Text[30,31] value="\n"
+    children[13]: Text[35,36] value="-"
+    children[14]: Text[36,37] value="\n"
+    children[15]: Text[37,39] value="-"
+    children[16]: Text[39,40] value="\n"
+    children[17]: Text[44,45] value="="
+    children[18]: Text[45,46] value="\n"
+    children[19]: Text[46,48] value="="
+    children[20]: Text[48,49] value="\n"
+    children[21]: Text[49,51] value="\\"
+    children[22]: Text[51,54] value="---"
+    children[23]: Text[54,55] value="\n"
+    children[24]: Text[55,57] value="\\"
+    children[25]: Text[57,60] value="==="
+    children[26]: Text[60,61] value="\n"
+    children[27]: Text[65,67] value="-"
+    children[28]: Text[67,68] value="\n"
+    children[29]: Text[72,74] value="="
+    children[30]: Text[74,75] value="\n"
+    children[31]: Text[79,81] value="\\"
+    children[32]: Text[81,82] value="-"
+    children[33]: Text[82,83] value="\n"
+    children[34]: Text[87,89] value="\\"
+    children[35]: Text[89,90] value="="
+    children[36]: Text[90,91] value="\n"
+    children[37]: Text[91,99] value="-foo ---"
+    children[38]: Strong[99,106]
       children: Text[101,104] value="bar"
-    children[23]: Text[106,113] value="===あ==="
+    children[39]: Text[106,113] value="===あ==="
   children[1]: Paragraph[115,124]
     children[0]: Text[115,117] value="-"
-    children[1]: Text[117,123] value="\n    -"
+    children[1]: Text[117,118] value="\n"
+    children[2]: Text[122,123] value="-"
 ```
 
 ## prints {"mode":"beautify"}: code
 
 ```
-\===
-    ===
-\===
-    ---
-\---
-    -
+\=\=\=
+\=\=\=
+\=\=\=
+\-\-\-
+\-\-\-
 \-
-    =
+\-
 \=
-\\---
-\\===
-    \-
-    \=
-    \\-
-    \\=
+\=
+\\\-\-\-
+\\\=\=\=
+\-
+\=
+\\\-
+\\\=
 -foo ---**bar**===あ===
 
 \-
-    -
+\-
 ```

@@ -18,7 +18,15 @@ Root[0,118]
     children[2]: ListItem[12,118]
       children[0]: Paragraph[14,18]
         children: Text[14,17] value="789"
-      children[1]: Html[20,118] value="<!-- prettier-ignore -->\n  - This is a long long\n    long long long long\n    long long paragraph.\n"
+      children[1]: Html[20,45] value="<!-- prettier-ignore -->\n"
+      children[2]: List[47,118]
+        children: ListItem[47,118]
+          children: Paragraph[49,118]
+            children[0]: Text[49,68] value="This is a long long"
+            children[1]: Text[68,69] value="\n"
+            children[2]: Text[73,92] value="long long long long"
+            children[3]: Text[92,93] value="\n"
+            children[4]: Text[97,117] value="long long paragraph."
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -28,7 +36,7 @@ Root[0,118]
 - 456
 - 789
   <!-- prettier-ignore -->
-    - This is a long long
-      long long long long
-      long long paragraph.
+  - This is a long long
+    long long long long
+    long long paragraph.
 ```

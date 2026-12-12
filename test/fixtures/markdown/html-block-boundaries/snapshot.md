@@ -21,33 +21,47 @@ Root[0,390]
     children[1]: Text[59,60] value="x"
     children[2]: Html[60,64] value="</a>"
   children[3]: Paragraph[66,94]
-    children: Text[66,93] value="before\n<a title=\"unfinished"
+    children[0]: Text[66,72] value="before"
+    children[1]: Text[72,73] value="\n"
+    children[2]: Text[73,93] value="<a title=\"unfinished"
   children[4]: Paragraph[95,112]
-    children[0]: Text[95,102] value="before\n"
-    children[1]: Html[102,105] value="<a>"
-    children[2]: Text[105,111] value="\nafter"
+    children[0]: Text[95,101] value="before"
+    children[1]: Text[101,102] value="\n"
+    children[2]: Html[102,105] value="<a>"
+    children[3]: Text[105,106] value="\n"
+    children[4]: Text[106,111] value="after"
   children[5]: Html[113,149] value="<a href=\"one > two\">\nraw block\n</a>\n"
   children[6]: Html[150,163] value="<div>x</div>\n"
   children[7]: Paragraph[164,171]
     children: Text[164,170] value="before"
   children[8]: Html[171,184] value="<div>x</div>\n"
   children[9]: Paragraph[185,214]
-    children: Text[185,213] value="before\n<span invalid=>\nafter"
+    children[0]: Text[185,191] value="before"
+    children[1]: Text[191,192] value="\n"
+    children[2]: Text[192,207] value="<span invalid=>"
+    children[3]: Text[207,208] value="\n"
+    children[4]: Text[208,213] value="after"
   children[10]: Paragraph[215,236]
-    children[0]: Text[215,222] value="before\n"
-    children[1]: Html[222,229] value="</span>"
-    children[2]: Text[229,235] value="\nafter"
+    children[0]: Text[215,221] value="before"
+    children[1]: Text[221,222] value="\n"
+    children[2]: Html[222,229] value="</span>"
+    children[3]: Text[229,230] value="\n"
+    children[4]: Text[230,235] value="after"
   children[11]: List[237,261]
     children: ListItem[237,261]
       children: Paragraph[239,261]
-        children[0]: Text[239,248] value="before\n"
-        children[1]: Html[248,254] value="<span>"
-        children[2]: Text[254,260] value="\nafter"
+        children[0]: Text[239,245] value="before"
+        children[1]: Text[245,246] value="\n"
+        children[2]: Html[248,254] value="<span>"
+        children[3]: Text[254,255] value="\n"
+        children[4]: Text[255,260] value="after"
   children[12]: Blockquote[262,288]
     children: Paragraph[264,288]
-      children[0]: Text[264,273] value="before\n"
-      children[1]: Html[273,279] value="<span>"
-      children[2]: Text[279,287] value="\nafter"
+      children[0]: Text[264,270] value="before"
+      children[1]: Text[270,271] value="\n"
+      children[2]: Html[273,279] value="<span>"
+      children[3]: Text[279,280] value="\n"
+      children[4]: Text[282,287] value="after"
   children[13]: ThematicBreak[289,293]
   children[14]: Blockquote[294,303]
     children: Html[296,303] value="<span>\n"
@@ -56,12 +70,15 @@ Root[0,390]
   children[16]: ThematicBreak[310,314]
   children[17]: Blockquote[315,339]
     children: Paragraph[317,339]
-      children[0]: Text[317,326] value="before\n"
-      children[1]: Html[326,332] value="<span>"
-      children[2]: Text[332,338] value="\nafter"
+      children[0]: Text[317,323] value="before"
+      children[1]: Text[323,324] value="\n"
+      children[2]: Html[326,332] value="<span>"
+      children[3]: Text[332,333] value="\n"
+      children[4]: Text[333,338] value="after"
   children[18]: Paragraph[340,364]
-    children[0]: Text[340,347] value="before\n"
-    children[1]: Html[347,363] value="<a href=one two>"
+    children[0]: Text[340,346] value="before"
+    children[1]: Text[346,347] value="\n"
+    children[2]: Html[347,363] value="<a href=one two>"
   children[19]: Html[365,390] value="<script>\nrun()\n</script>\n"
 ```
 
@@ -107,13 +124,13 @@ after
 > <span>
 > after
 
----
+***
 
 > <span>
 
 after
 
----
+***
 
 > before
 > <span>

@@ -25,8 +25,10 @@ Root[0,427]
   children[7]: Paragraph[404,427]
     children[0]: Strong[404,413]
       children: Text[406,411] value="プリティア"
-    children[1]: Text[413,416] value="\nで\n"
-    children[2]: Strong[416,426]
+    children[1]: Text[413,414] value="\n"
+    children[2]: Text[414,415] value="で"
+    children[3]: Text[415,416] value="\n"
+    children[4]: Strong[416,426]
       children: Text[418,424] value="フォーマット"
 ```
 

@@ -16,8 +16,22 @@ Root[0,375]
       children: Paragraph[40,62]
         children: Text[40,61] value="Top level list item 1"
     children[1]: ListItem[62,184]
-      children: Paragraph[64,184]
-        children: Text[64,183] value="Top level list item 2\n\t- Nested List item 1\n\t- Nested List item 2\n\t\t- Sub-Nested List item 1\n\t\t- Sub-Nested List item 2"
+      children[0]: Paragraph[64,86]
+        children: Text[64,85] value="Top level list item 2"
+      children[1]: List[86,184]
+        children[0]: ListItem[86,108]
+          children: Paragraph[89,108]
+            children: Text[89,107] value="Nested List item 1"
+        children[1]: ListItem[108,184]
+          children[0]: Paragraph[111,130]
+            children: Text[111,129] value="Nested List item 2"
+          children[1]: List[131,184]
+            children[0]: ListItem[131,157]
+              children: Paragraph[134,157]
+                children: Text[134,156] value="Sub-Nested List item 1"
+            children[1]: ListItem[158,184]
+              children: Paragraph[161,184]
+                children: Text[161,183] value="Sub-Nested List item 2"
   children[2]: Heading[185,223] value=1
     children[0]: Text[187,219] value="List with 1 tab indentation and "
     children[1]: InlineCode[219,222] value="*"
@@ -26,8 +40,22 @@ Root[0,375]
       children: Paragraph[225,247]
         children: Text[225,246] value="Top level list item 1"
     children[1]: ListItem[247,375]
-      children: Paragraph[249,375]
-        children: Text[249,374] value="Top level list item 2\n\t* Nested List item 1\n\t* Nested List item 2\n  \t* Sub-Nested List item 1\n  \t* Sub-Nested List item 2"
+      children[0]: Paragraph[249,271]
+        children: Text[249,270] value="Top level list item 2"
+      children[1]: List[271,375]
+        children[0]: ListItem[271,293]
+          children: Paragraph[274,293]
+            children: Text[274,292] value="Nested List item 1"
+        children[1]: ListItem[293,375]
+          children[0]: Paragraph[296,315]
+            children: Text[296,314] value="Nested List item 2"
+          children[1]: List[319,375]
+            children[0]: ListItem[319,345]
+              children: Paragraph[322,345]
+                children: Text[322,344] value="Sub-Nested List item 1"
+            children[1]: ListItem[349,375]
+              children: Paragraph[352,375]
+                children: Text[352,374] value="Sub-Nested List item 2"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -37,17 +65,17 @@ Root[0,375]
 
 - Top level list item 1
 - Top level list item 2
-  	- Nested List item 1
-  	- Nested List item 2
-  		- Sub-Nested List item 1
-  		- Sub-Nested List item 2
+  - Nested List item 1
+  - Nested List item 2
+    - Sub-Nested List item 1
+    - Sub-Nested List item 2
 
 # List with 1 tab indentation and `*`
 
 * Top level list item 1
 * Top level list item 2
-  	\* Nested List item 1
-  	\* Nested List item 2
-    	\* Sub\-Nested List item 1
-    	\* Sub\-Nested List item 2
+  - Nested List item 1
+  - Nested List item 2
+    - Sub-Nested List item 1
+    - Sub-Nested List item 2
 ```

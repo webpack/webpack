@@ -23,13 +23,21 @@ Root[0,795]
     children[1]: InlineCode[695,700] value="..."
     children[2]: Text[700,702] value="）。"
   children[6]: Paragraph[704,742]
-    children: Text[704,741] value="::: warning 注意\n该网站在国外无法访问，故以下演示无效\n:::"
+    children[0]: Text[704,718] value="::: warning 注意"
+    children[1]: Text[718,719] value="\n"
+    children[2]: Text[719,737] value="该网站在国外无法访问，故以下演示无效"
+    children[3]: Text[737,738] value="\n"
+    children[4]: Text[738,741] value=":::"
   children[7]: Paragraph[743,756]
     children: Text[743,755] value="IVS 麻󠄁羽󠄀‼️"
   children[8]: Paragraph[757,782]
     children: Text[757,781] value="⿰あ⿱あ⿲あ⿳あ⿴あ⿵あ⿶あ⿷あ⿸あ⿹あ⿺あ⿻あ"
   children[9]: Paragraph[783,795]
-    children: Text[783,794] value="1.a\n2.b\n3.中"
+    children[0]: Text[783,786] value="1.a"
+    children[1]: Text[786,787] value="\n"
+    children[2]: Text[787,790] value="2.b"
+    children[3]: Text[790,791] value="\n"
+    children[4]: Text[791,794] value="3.中"
 ```
 
 ## prints {"mode":"beautify"}: code

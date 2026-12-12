@@ -8,28 +8,16 @@ enter:html-flow[0,5] exit:html-flow[0,5] enter:line-ending-blank[5,6] exit:line-
 
 ```
 Root[0,953]
-  children[0]: Html[0,5] value="<!--\n"
-  children[1]: Paragraph[6,158]
-    children: Text[6,157] value="The folling takes from https://github.com/vega/vega-lite/blob/91845a3bca89f9e8bd6ae847bc1b3f31cc85e919/site/docs/transform/aggregate.md?plain=1#L55-L56"
-  children[2]: Paragraph[159,291]
-    children[0]: Text[159,202] value="According to commonmark the content inside "
-    children[1]: InlineCode[202,210] value="<span>"
-    children[2]: Text[210,247] value=" should be parsed as a link, but the "
-    children[3]: InlineCode[247,254] value="<div>"
-    children[4]: Text[254,290] value=" one should parsed as a whole \"html\""
-  children[3]: Paragraph[292,695]
-    children: Text[292,694] value="https://spec.commonmark.org/dingus/?text=%3Cspan%3E...%20%5Bdimensions%5D(%3Chttps%3A%2F%2Fen.wikipedia.org%2Fwiki%2FDimension%3E)%20...%20%3C%2Fspan%3E%0A%0A%3Cdiv%3E...%20%5Bdimensions%5D(%3Chttps%3A%2F%2Fen.wikipedia.org%2Fwiki%2FDimension%3E)%20...%20%3C%2Fdiv%3E%0A%0A%3Cno-a-html-tag%3E...%20%5Bdimensions%5D(%3Chttps%3A%2F%2Fen.wikipedia.org%2Fwiki%2FDimension%3E)%20...%20%3C%2Fno-a-html-tag%3E"
-  children[4]: Paragraph[696,700]
-    children: Text[696,699] value="-->"
-  children[5]: Paragraph[701,779]
+  children[0]: Html[0,700] value="<!--\n\nThe folling takes from https://github.com/vega/vega-lite/blob/91845a3bca89f9e8bd6ae847bc1b3f31cc85e919/site/docs/transform/aggregate.md?plain=1#L55-L56\n\nAccording to commonmark the content inside `<span>` should be parsed as a link, but the `<div>` one should parsed as a whole \"html\"\n\nhttps://spec.commonmark.org/dingus/?text=%3Cspan%3E...%20%5Bdimensions%5D(%3Chttps%3A%2F%2Fen.wikipedia.org%2Fwiki%2FDimension%3E)%20...%20%3C%2Fspan%3E%0A%0A%3Cdiv%3E...%20%5Bdimensions%5D(%3Chttps%3A%2F%2Fen.wikipedia.org%2Fwiki%2FDimension%3E)%20...%20%3C%2Fdiv%3E%0A%0A%3Cno-a-html-tag%3E...%20%5Bdimensions%5D(%3Chttps%3A%2F%2Fen.wikipedia.org%2Fwiki%2FDimension%3E)%20...%20%3C%2Fno-a-html-tag%3E\n\n-->\n"
+  children[1]: Paragraph[701,779]
     children[0]: Html[701,707] value="<span>"
     children[1]: Text[707,711] value="... "
     children[2]: Link[711,766] url[725,764]
       children: Text[712,722] value="dimensions"
     children[3]: Text[766,771] value=" ... "
     children[4]: Html[771,778] value="</span>"
-  children[6]: Html[780,856] value="<div>... [dimensions](<https://en.wikipedia.org/wiki/Dimension>) ... </div>\n"
-  children[7]: Paragraph[857,953]
+  children[2]: Html[780,856] value="<div>... [dimensions](<https://en.wikipedia.org/wiki/Dimension>) ... </div>\n"
+  children[3]: Paragraph[857,953]
     children[0]: Html[857,872] value="<no-a-html-tag>"
     children[1]: Text[872,876] value="... "
     children[2]: Link[876,931] url[890,929]

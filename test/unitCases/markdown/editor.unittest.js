@@ -534,3 +534,43 @@ describe("Markdown loose-list tokens", () => {
 		expect(blankDepths).toEqual([0, 0, 1]);
 	});
 });
+
+describe("Markdown reference source ranges", () => {
+	it("keeps table links and code spans in original CRLF coordinates", () => {
+		const source = fixture("markdown", "reference-table-source-ranges");
+		/** @type {string[]} */
+		const links = [];
+		/** @type {string[]} */
+		const spans = [];
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.Link]: (path) => {
+					links.push(path.source());
+					expect(source.slice(path.start(), path.end())).toBe(path.source());
+					path.replaceText("[changed](/next)");
+				},
+				[NodeType.InlineCode]: (path) => spans.push(path.source())
+			})
+			.process(source, { mode: "copy", dialect: "gfm" });
+		expect(links).toEqual(['[one](/first "title")', "[two](/second)"]);
+		expect(spans).toEqual(["`a\\|b`"]);
+		expect(result.code).toBe(
+			source
+				.replace('[one](/first "title")', "[changed](/next)")
+				.replace("[two](/second)", "[changed](/next)")
+		);
+	});
+});
+
+describe("Markdown code serialization flags", () => {
+	it("prints an explicitly indented code block", () => {
+		const { code } = new SourceProcessor()
+			.use({
+				[NodeType.Code]: (path) => path.setFlag(parser.Flag.indented, true)
+			})
+			.process(fixture("markdown", "reference-indented-flag"), {
+				mode: "beautify"
+			});
+		expect(code).toBe("    body");
+	});
+});

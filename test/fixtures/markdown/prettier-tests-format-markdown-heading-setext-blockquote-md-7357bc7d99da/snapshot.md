@@ -8,14 +8,24 @@ enter:block-quote[0,79] enter:block-quote-prefix[0,2] exit:block-quote-prefix[0,
 
 ```
 Root[0,79]
-  children: Blockquote[0,79]
-    children[0]: Heading[2,21] value=1 setext
-      children: Text[2,14] value="Multi\nLine"
-    children[1]: Heading[24,51] value=2 setext
-      children: Text[24,44] value="Multi\nLine\nThree"
-    children[2]: Blockquote[54,79]
+  children[0]: Blockquote[0,21]
+    children: Heading[2,21] value=1 setext
+      children[0]: Text[2,7] value="Multi"
+      children[1]: Text[7,8] value="\n"
+      children[2]: Text[10,14] value="Line"
+  children[1]: Blockquote[22,51]
+    children: Heading[24,51] value=2 setext
+      children[0]: Text[24,29] value="Multi"
+      children[1]: Text[29,30] value="\n"
+      children[2]: Text[32,36] value="Line"
+      children[3]: Text[36,37] value="\n"
+      children[4]: Text[39,44] value="Three"
+  children[2]: Blockquote[52,79]
+    children: Blockquote[54,79]
       children: Heading[56,79] value=1 setext
-        children: Text[56,70] value="Multi\nLine"
+        children[0]: Text[56,61] value="Multi"
+        children[1]: Text[61,62] value="\n"
+        children[2]: Text[66,70] value="Line"
 ```
 
 ## prints {"mode":"beautify"}: code
@@ -24,12 +34,12 @@ Root[0,79]
 > Multi
 > Line
 > ===
->
+
 > Multi
 > Line
 > Three
 > ---
->
+
 > > Multi
 > > Line
 > > ===
