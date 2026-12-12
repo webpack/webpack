@@ -602,7 +602,13 @@ written in place, `new Map(Object.entries(NAMES).map(…))`, is folded when the
 program compiles, as Rust's `build.rs` writes a table: its top-level code runs
 in Node.js, in a sandbox holding only the constants it reads, and the program
 starts with its entries. They are all strings, all numbers or all booleans,
-keys and values each; anything else is refused at the declaration. `Boolean(x)` is whether JavaScript reads `x` as
+keys and values each; anything else is refused at the declaration.
+
+`decodeURIComponent` is linked in with the error classes, as Rust's prelude
+is, written in the subset: a malformed `%` run throws a `URIError`. A new
+string or object a statement holds is released when an error leaves it, as
+Rust drops a temporary while unwinding. A function another program file
+declares lends, moves and returns as its signature says. `Boolean(x)` is whether JavaScript reads `x` as
 true. The `stubs` compile option names functions that may stay refused though
 reached: each traps when called, and the result lists them in `trapped`.
 

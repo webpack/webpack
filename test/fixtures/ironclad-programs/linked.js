@@ -5,7 +5,7 @@
 
 /** @import { i32 } from "../../../tooling/ironclad/numbers" */
 
-const { Color, Counter, LIMIT, SQUARES } = require("./linked-parts");
+const { Color, Counter, LIMIT, SQUARES, orDash } = require("./linked-parts");
 const twice = require("./linked-twice");
 const { viaEntry } = require("./linked-cycle");
 
@@ -52,4 +52,16 @@ function cycle(value) {
 	return viaEntry(value);
 }
 
-module.exports = { cycle, half, late, sum };
+/**
+ * @param {string} text a text
+ * @returns {string} what another file gives back for it, decoded as a URI component when it can be
+ */
+function decoded(text) {
+	try {
+		return decodeURIComponent(orDash(text));
+	} catch (_err) {
+		return `!${text}`;
+	}
+}
+
+module.exports = { cycle, decoded, half, late, sum };
