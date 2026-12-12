@@ -3930,6 +3930,29 @@ describe("CssSyntax — node path edits", () => {
 		]);
 	});
 
+	it("leaves the rules an edit inserts unmapped", () => {
+		const css = fixture(
+			"css",
+			"css-syntax-node-path-edits-leaves-rules-it-inserts-unmapped"
+		);
+		const result = new SourceProcessor()
+			.use({
+				[NodeType.QualifiedRule]: (path) => {
+					if (path.source().startsWith("a")) {
+						path.insert("after", "b{color:blue}c{color:green}");
+					}
+				}
+			})
+			.process(css, { mode: "minify", source: "s.css", content: css });
+		expect(result.code).toBe(
+			"@media x{a{color:red}b{color:blue}c{color:green}}"
+		);
+		// Only `@media` and `a` have a source; the inserted rules read past it.
+		expect(/** @type {{ mappings: string }} */ (result.map).mappings).toBe(
+			"AAAA,SAAS"
+		);
+	});
+
 	it("refuses what the stylesheet cannot hold", () => {
 		/**
 		 * @param {string} css source
