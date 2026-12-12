@@ -2,4 +2,4 @@
 "webpack": patch
 ---
 
-Match global and sticky regexps in warning and stats filters on every test.
+Reset global and sticky regexps before matching filenames, warnings, and stats.
