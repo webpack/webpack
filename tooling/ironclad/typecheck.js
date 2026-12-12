@@ -904,7 +904,8 @@ const importOf = (site, declarator, filename) => {
 
 // The error classes every program may name, as Rust's prelude gives its types.
 const ERRORS_FILE = path.join(__dirname, "errors.js");
-const ERROR_NAME_REGEXP = /\b(?:Error|RangeError|SyntaxError|TypeError)\b/g;
+const ERROR_NAME_REGEXP =
+	/\b(?:Error|RangeError|SyntaxError|TypeError|URIError|decodeURIComponent)\b/g;
 
 /**
  * @param {string} code a file's source
@@ -914,7 +915,9 @@ const preludeOf = (code) => {
 	// `errors.js` declares each name it uses, so it links nothing.
 	const names = new Set(code.match(ERROR_NAME_REGEXP));
 	for (const name of names) {
-		if (code.includes(`class ${name} `)) names.delete(name);
+		if (code.includes(`class ${name} `) || code.includes(`function ${name}(`)) {
+			names.delete(name);
+		}
 	}
 	return names.size === 0
 		? null

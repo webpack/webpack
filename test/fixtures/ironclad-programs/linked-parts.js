@@ -37,4 +37,13 @@ class Counter {
 	}
 }
 
-module.exports = { Color, Counter, LIMIT, SQUARES, add };
+/**
+ * @param {string} text a text
+ * @returns {string} it, or `-` for none: a string another file is given back
+ */
+function orDash(text) {
+	if (text !== "") return text;
+	return "-";
+}
+
+module.exports = { Color, Counter, LIMIT, SQUARES, add, orDash };
