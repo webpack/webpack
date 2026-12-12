@@ -90,5 +90,5 @@ var o={p:1};function y(){console.log("y")}console.log(delete(1?void 0:x),delete(
 ## prints {"mode":"minify","compress":{},"mangle":{}}: code
 
 ```
-var o={p:1};function y(){console.log("y")}console.log(!0,!0,!0,delete(0,o.p),o.p,delete y());
+var o={p:1};function y(){console.log("y")}console.log(!0,!0,!0,(o.p,!0),o.p,(y(),!0));
 ```

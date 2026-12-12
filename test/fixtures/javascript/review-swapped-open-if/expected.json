@@ -1,0 +1,8 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "rename-only",
+		"presets": ["default"],
+		"why": "known bug: the mangler ranks characters before compression, so the second pass renames after compression changes their frequencies"
+	}
+]

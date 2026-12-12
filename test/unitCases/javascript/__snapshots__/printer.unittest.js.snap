@@ -201,7 +201,7 @@ exports[`one-pass minify of reads and calls on literals should fold an update in
 
 exports[`one-pass minify of reads and calls on literals should fold an update into the \`return\` or \`throw\` giving the name it sets 4`] = `"function f(caf\\\\u00e9){return++caf\\\\u00e9}g(f);"`;
 
-exports[`one-pass minify of reads and calls on literals should keep a null check whose chain a call, \`delete\` or tag reads as a reference 1`] = `"function f(x){return(x!=null?x.m:void 0)()}function g(x){return delete(x!=null?x.m:void 0)}function h(x){return(x!=null?x.m:void 0)\`\`}function k(x){return x?.m}"`;
+exports[`one-pass minify of reads and calls on literals should keep a null check whose chain a call, \`delete\` or tag reads as a reference 1`] = `"function f(x){return(x!=null?x.m:void 0)()}function g(x){return x!=null&&x.m,!0}function h(x){return(x!=null?x.m:void 0)\`\`}function k(x){return x?.m}"`;
 
 exports[`one-pass minify of reads and calls on literals should keep only what the computed keys and values of an unread object run 1`] = `"a,x(),b(),c(),f();"`;
 
