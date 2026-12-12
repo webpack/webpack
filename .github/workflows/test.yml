@@ -813,10 +813,16 @@ jobs:
           MAIN_BRANCHES: ${{ matrix.use_main_branches }}
         if: matrix.coverage || matrix.use_main_branches
 
+      - name: Record memory use in the background
+        if: matrix.node-version == '18.x'
+        shell: bash
+        # cspell:ignore fatalerror nohup nlwp
+        run: |
+          nohup bash -c 'while sleep 20; do date -u +%T; free -m | sed -n 2p; ps -eo rss,nlwp,args --sort=-rss | head -6 | cut -c1-160; done' > "$RUNNER_TEMP/memory.log" 2>&1 &
+
       - run: yarn test:integration${{ matrix.part && ':a' || '' }} --ci --cacheDirectory .jest-cache
         if: ${{ !matrix.coverage && !matrix.use_main_branches }}
         env:
-          # cspell:ignore fatalerror
           # A Jest worker crashing out of memory leaves no JavaScript stack in
           # the log; the report Node.js writes on a fatal error keeps it.
           NODE_OPTIONS: ${{ matrix.node-version == '18.x' && format('--report-on-fatalerror --report-directory={0}', runner.temp) || '' }}
@@ -825,9 +831,10 @@ jobs:
         if: failure() && matrix.node-version == '18.x'
         shell: bash
         run: |
+          tail -c 20000 "$RUNNER_TEMP/memory.log" || true
           for report in "$RUNNER_TEMP"/report.*.json; do
             [ -e "$report" ] || continue
-            node -e 'const r = require(process.argv[1]); console.log(r.header.event, r.header.trigger); console.log(JSON.stringify(r.javascriptStack, null, 2)); console.log(JSON.stringify(r.javascriptHeap, null, 2)); console.log(JSON.stringify(r.resourceUsage, null, 2))' "$report"
+            head -c 6000 "$report"
           done
 
       - run: yarn report:cover:merge
