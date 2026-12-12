@@ -20,7 +20,20 @@ outside `tooling/` may declare one itself, holding what `numbers.d.ts` gives it:
 `/** @typedef {number} i32 */` is `i32` to the checker and `number` to
 TypeScript, so `types.d.ts` does not change. A local variable may leave its type
 out: it takes its initializer's, as `let` does in Rust. A union of string
-literals is a `string` until such unions are enums. `Math.min` and `Math.max`
+literals is a `string` until such unions are enums. A union of number literals,
+`0 | 1`, and `typeof LIMIT` are `number`, as TypeScript reads them where a
+`number` goes.
+
+An object type, `{ a: T, b?: U }` written in place or named by a `@typedef`,
+is a record: a class of those fields, one for each shape, as a Rust `struct`;
+a tuple, `[A, B]`, is one of fields `0`, `1`, …. A union of object types,
+`@typedef {A | B} Token`, is one record of every member's fields, as the HTML
+parser's single reused token object holds them all: each member names that
+record too, so a cast between them is free; two number types in one field
+meet as `number`, and a field only some members have is there all the same.
+A literal of one member leaves the others' fields out; they hold a zero,
+which no code reads before testing which member it has. Members that
+disagree on a field's type are refused where the union is used. `Math.min` and `Math.max`
 of integers of one type keep that type, as the least or greatest is one of
 them.
 
