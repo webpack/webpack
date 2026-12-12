@@ -2385,10 +2385,10 @@ ${details(snapshot)}`)
 			});
 		});
 
-		it("timestamp mode: aborts when stat fails with a non-ENOENT error", (done) => {
+		it("timestamp mode: aborts when lstat fails with a non-ENOENT error", (done) => {
 			const fs = createFs();
 			const fsInfo = createFsInfo(fs);
-			jest.spyOn(fs, "stat").mockImplementation((p, cb) => {
+			jest.spyOn(fs, "lstat").mockImplementation((p, cb) => {
 				const err = /** @type {Error & { code: string }} */ (
 					new Error("denied")
 				);
