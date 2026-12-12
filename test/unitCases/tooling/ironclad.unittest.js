@@ -2503,9 +2503,42 @@ describe("ironclad/compiled programs", () => {
 				]),
 				...callsOf("marks", [["p"], ["/p"], ["//p"], ["/"], ["//"], ["/br"]]),
 				...callsOf("places", [[0], [2]]),
-				...callsOf("shared", [[1], [3]])
+				...callsOf("shared", [[1], [3]]),
+				...callsOf("buffered", [
+					[1, 2],
+					[0, 5]
+				])
 			])
 		).toEqual([]);
+	});
+
+	it("leaves a refused function it is allowed to as a trap, and lists it", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/stubbed.js"
+		);
+		await expect(
+			compile(fs.readFileSync(filename, "utf8"), "stubbed.js", filename)
+		).rejects.toThrow("stubbed.js:12:9: ArrayPattern is not supported yet");
+		/** @type {string[]} */
+		const trapped = [];
+		const { compare } = require("../../../tooling/ironclad/compare");
+		expect(
+			(
+				await compare(filename, [["run", [0]]], {
+					compile: async (code, file) => {
+						const compiled = await compile(code, file, filename, {
+							stubs: ["unsupported"]
+						});
+						trapped.push(...compiled.trapped);
+						return compiled;
+					}
+				})
+			).map(formatMismatch)
+		).toEqual([]);
+		expect(trapped).toEqual(["unsupported"]);
 	});
 
 	it("matches Node.js on declarations taking a record, a tuple or an array apart", async () => {
@@ -3399,7 +3432,8 @@ describe("ironclad/compare", () => {
 				imports: {},
 				hostTypes: [],
 				classes: {},
-				unexported: []
+				unexported: [],
+				trapped: []
 			};
 		} finally {
 			module.dispose();
@@ -3469,7 +3503,8 @@ describe("ironclad/compare", () => {
 					imports: {},
 					hostTypes: [],
 					classes: {},
-					unexported: []
+					unexported: [],
+					trapped: []
 				};
 			} finally {
 				module.dispose();

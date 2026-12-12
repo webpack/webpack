@@ -2871,6 +2871,7 @@ const checkNumbers = (code, filename, facts) => {
 					return of("f64");
 				}
 				if (name === "String" && args.length === 1) return of("string");
+				if (name === "Boolean" && args.length === 1) return of("bool");
 				if ((name === "isNaN" || name === "isFinite") && args.length === 1) {
 					return of("bool");
 				}
