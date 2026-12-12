@@ -2405,6 +2405,31 @@ ${details(snapshot)}`)
 			});
 		});
 
+		it("hash mode: keeps the content hash when lstat fails after reading", (done) => {
+			const fs = createFs();
+			createFsInfo(fs).getFileHash("/path/file.txt", (err, expected) => {
+				if (err) return done(err);
+				const fsInfo = createFsInfo(fs);
+				jest.spyOn(fs, "lstat").mockImplementation((p, cb) => {
+					const err = /** @type {Error & { code: string }} */ (
+						new Error("denied")
+					);
+					err.code = "EACCES";
+					/** @type {(err: Error & { code: string }) => void} */ (cb)(err);
+				});
+				fsInfo.getFileHash("/path/file.txt", (err, hash) => {
+					if (err) return done(err);
+					expect(hash).toBe(expected);
+					fsInfo.getFileHash("/path/file.txt", (err, cached) => {
+						if (err) return done(err);
+						expect(cached).toBe(expected);
+						expect(fs.lstat).toHaveBeenCalledTimes(1);
+						done();
+					});
+				});
+			});
+		});
+
 		it("timestamp mode: aborts when lstat fails with a non-ENOENT error", (done) => {
 			const fs = createFs();
 			const fsInfo = createFsInfo(fs);
