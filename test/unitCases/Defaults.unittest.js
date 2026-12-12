@@ -6873,6 +6873,8 @@ describe("output.environment.uint8ArrayFromBase64", () => {
 		["electron37-renderer", false],
 		["electron38-renderer", true],
 		["electron38-main", true],
+		["nwjs0.102", false],
+		["nwjs0.103", true],
 		["browserslist: chrome 139", false],
 		["browserslist: chrome 140", true],
 		["browserslist: firefox 132", false],
