@@ -146,7 +146,7 @@ for(var count=0;!(count++>3);)console.log(count);for(;!(count++>6);)console.log(
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var count=0;function twice(){for(;!(count++>3);)console.log(count)}function thrice(){while(!(count++>6))console.log(count)}function kept(){kept:for(;;)for(;;){if(count++>9)break kept;console.log(count);break}}twice(),thrice(),kept(),console.log("end",count);
+var count=0;function twice(){for(;!(count++>3);)console.log(count)}function thrice(){for(;!(count++>6);)console.log(count)}function kept(){kept:for(;;)for(;;){if(count++>9)break kept;console.log(count);break}}twice(),thrice(),kept(),console.log("end",count);
 ```
 
 ## prints {"mode":"copy"}: code

@@ -189,7 +189,7 @@ l:for(;;){if(b){x();continue l}y()}for(;;){if(b){x();continue}y()}for(;;){if(b){
 ## prints {"mode":"minify","compress":{"toplevel":false},"mangle":{"toplevel":false},"format":{"comments":"all"}}: code
 
 ```
-for(;;)b?x():y();for(;;){if(b){x();/*c*/continue}y()}for(;;){if(b){if(c)x();continue}y()}for(;;){if(b){x();continue}function q(){}q()}for(;;){if(b){x();continue}y(),y()}function f(){x()}function g(n){if(n)return x(),1;y()}for(;;)b||y();
+for(;;)b?x():y();for(;;){if(b){x();/*c*/continue}y()}for(;;){if(b){c&&x();continue}y()}for(;;){if(b){x();continue}function q(){}q()}for(;;){if(b){x();continue}y(),y()}function f(){x()}function g(n){if(n)return x(),1;y()}for(;;)b||y();
 ```
 
 ## prints {"mode":"copy"}: code
