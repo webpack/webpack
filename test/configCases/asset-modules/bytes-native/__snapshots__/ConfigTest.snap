@@ -1,0 +1,43 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 1`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 2`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 3`] = `"function(base64) { return toImmutableBytes(Uint8Array.fromBase64(base64)); }"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 4`] = `
+"(base64) => {
+/******/ 				var n = base64.length, bytes = new Uint8Array((n - (base64[n - 1] == '=') - (base64[n - 2] == '=')) * 3 / 4 | 0);
+/******/ 				for (var i = 0, j = 0; i < n;) {
+/******/ 					var c0 = table[base64.charCodeAt(i++)], c1 = table[base64.charCodeAt(i++)];
+/******/ 					var c2 = table[base64.charCodeAt(i++)], c3 = table[base64.charCodeAt(i++)];
+/******/ 					bytes[j++] = (c0 << 2) | (c1 >> 4);
+/******/ 					bytes[j++] = (c1 << 4) | (c2 >> 2);
+/******/ 					bytes[j++] = (c2 << 6) | c3;
+/******/ 				}
+/******/ 				return toImmutableBytes(bytes)
+/******/ 			}"
+`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 5`] = `
+"(base64) => {
+/******/ 				var n = base64.length, bytes = new Uint8Array((n - (base64[n - 1] == '=') - (base64[n - 2] == '=')) * 3 / 4 | 0);
+/******/ 				for (var i = 0, j = 0; i < n;) {
+/******/ 					var c0 = table[base64.charCodeAt(i++)], c1 = table[base64.charCodeAt(i++)];
+/******/ 					var c2 = table[base64.charCodeAt(i++)], c3 = table[base64.charCodeAt(i++)];
+/******/ 					bytes[j++] = (c0 << 2) | (c1 >> 4);
+/******/ 					bytes[j++] = (c1 << 4) | (c2 >> 2);
+/******/ 					bytes[j++] = (c2 << 6) | c3;
+/******/ 				}
+/******/ 				return toImmutableBytes(bytes)
+/******/ 			}"
+`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 6`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 7`] = `"(base64) => (toImmutableBytes(Uint8Array.fromBase64(base64)))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 8`] = `"(base64) => (toImmutableBytes(new Uint8Array(Buffer.from(base64, 'base64'))))"`;
+
+exports[`ConfigTestCases asset-modules bytes-native exported tests should emit the selected decoder 9`] = `"(base64) => (toImmutableBytes(new Uint8Array(Buffer.from(base64, 'base64'))))"`;

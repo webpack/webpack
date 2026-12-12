@@ -16213,6 +16213,19 @@ Object {
     "multiple": false,
     "simpleType": "boolean",
   },
+  "output-environment-uint8-array-from-base64": Object {
+    "configs": Array [
+      Object {
+        "description": "The environment supports \`Uint8Array.fromBase64()\`.",
+        "multiple": false,
+        "path": "output.environment.uint8ArrayFromBase64",
+        "type": "boolean",
+      },
+    ],
+    "description": "The environment supports \`Uint8Array.fromBase64()\`.",
+    "multiple": false,
+    "simpleType": "boolean",
+  },
   "output-filename": Object {
     "configs": Array [
       Object {

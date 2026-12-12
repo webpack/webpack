@@ -5,6 +5,48 @@ const path = require("path");
 const { load, resolve } = require("../../lib/config/browserslistTargetHandler");
 
 describe("browserslist target", () => {
+	/** @type {[string, boolean][]} */
+	const base64Targets = [
+		["chrome 139", false],
+		["chrome 140", true],
+		["and_chr 139", false],
+		["and_chr 140", true],
+		["edge 139", false],
+		["edge 140", true],
+		["firefox 132", false],
+		["firefox 133", true],
+		["and_ff 132", false],
+		["and_ff 133", true],
+		["opera 123", false],
+		["opera 124", true],
+		["op_mob 91", false],
+		["op_mob 92", true],
+		["safari 18.1", false],
+		["safari 18.2", true],
+		["ios_saf 18.1", false],
+		["ios_saf 18.2", true],
+		["samsung 29", false],
+		["samsung 30", true],
+		["android 139", false],
+		["android 140", true],
+		["node 24.0.0", false],
+		["node 25.0.0", true],
+		["unknown 999", false]
+	];
+	it.each(base64Targets)(
+		"should resolve native Base64 support for %s as %s",
+		(browser, expected) => {
+			expect(resolve([browser]).uint8ArrayFromBase64).toBe(expected);
+		}
+	);
+	it("should require native Base64 support in every selected browser", () => {
+		expect(resolve(["chrome 140", "safari 18.2"]).uint8ArrayFromBase64).toBe(
+			true
+		);
+		expect(resolve(["chrome 140", "safari 18.1"]).uint8ArrayFromBase64).toBe(
+			false
+		);
+	});
 	const tests = [
 		// IE
 		["ie 11"],

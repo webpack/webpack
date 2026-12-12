@@ -2,4 +2,4 @@
 "webpack": minor
 ---
 
-Shrink the runtime and add `objectAssign`, `domIterable` and `domAppendRemove`.
+Shrink runtime helpers using target-aware object, DOM and Base64 APIs.
