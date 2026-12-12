@@ -5190,9 +5190,10 @@ const compile = async (
 				 * if any, is freed, as Rust drops a field's value when it is replaced.
 				 * @param {number} target `instance.field`
 				 * @param {number} right the value
+				 * @param {number} node the assignment, `=` or a string's `+=`
 				 * @returns {Lowered} its code, a statement
 				 */
-				const lowerOwnedFieldWrite = (target, right) => {
+				const lowerOwnedFieldWrite = (target, right, node) => {
 					checkWritable(target);
 					const type = typeAt(target);
 					const { address } = placeOf(target);
@@ -5220,7 +5221,31 @@ const compile = async (
 					return {
 						expression: module.block(null, [
 							module.local.set(where, address),
-							module.local.set(value, ownedItem(right, type)),
+							module.local.set(
+								value,
+								site.textOf(Part.operator, node) === "+="
+									? lowerBinary(
+											"+",
+											{
+												type,
+												literal: false,
+												emit: (/** @type {string} */ as) =>
+													convert(
+														module.i32.load(
+															0,
+															4,
+															module.local.get(where, binaryen.i32)
+														),
+														type,
+														as,
+														node
+													)
+											},
+											operandOf(right),
+											node
+										).expression
+									: ownedItem(right, type)
+							),
 							releaseValue(
 								type,
 								module.i32.load(0, 4, module.local.get(where, binaryen.i32))
@@ -5412,8 +5437,13 @@ const compile = async (
 						site.type(left) === NodeType.MemberExpression &&
 						(isOwned(typeAt(left)) || isText(typeAt(left)))
 					) {
-						if (operator !== "=") throw notSupported(node);
-						return lowerOwnedFieldWrite(left, right);
+						if (
+							operator !== "=" &&
+							!(operator === "+=" && isText(typeAt(left)))
+						) {
+							throw notSupported(node);
+						}
+						return lowerOwnedFieldWrite(left, right, node);
 					}
 					if (operator === "=" && isStackTraceLimit(site, left)) {
 						return {
@@ -7860,9 +7890,10 @@ const compile = async (
 				 * @param {"borrow" | "borrowMut"} kind a shared or a mutable borrow
 				 * @param {{ index: number, name: string, kind: string }[]} lent what the call borrows so far
 				 * @param {number=} activates where a mutable borrow starts, past the call's arguments as Rust's two-phase borrows
+				 * @param {string[]=} fields the only fields lent, as a pattern's: Rust splits a borrow by field
 				 * @returns {ExpressionRef} the value lent
 				 */
-				const lendValue = (node, type, kind, lent, activates) => {
+				const lendValue = (node, type, kind, lent, activates, fields) => {
 					// Nothing lent, `f(null)` to a `T | null`: the null pointer.
 					if (isUndefined(node) && optionalBase(type) !== null) {
 						return module.i32.const(0);
@@ -7942,16 +7973,23 @@ const compile = async (
 							);
 						}
 					}
-					if (
-						kind === "borrowMut" &&
-						isLent(
-							placeName(node),
-							activates === undefined ? site.start(node) : activates
-						)
-					) {
+					const place = placeName(node);
+					const conflict =
+						kind === "borrowMut"
+							? (fields === undefined || place === null
+									? [place]
+									: fields.map((field) => `${place}.${field}`)
+								).find((part) =>
+									isLent(
+										part,
+										activates === undefined ? site.start(node) : activates
+									)
+								)
+							: undefined;
+					if (conflict !== undefined) {
 						borrowError(
 							"E0502",
-							`cannot borrow \`${placeName(node)}\` as mutable because it is also borrowed as immutable`,
+							`cannot borrow \`${conflict}\` as mutable because it is also borrowed as immutable`,
 							node
 						);
 					}
@@ -9322,13 +9360,24 @@ const compile = async (
 							}
 						);
 					} else {
+						// An object pattern lends each field it names alone.
+						const fields =
+							site.type(pattern) === NodeType.ObjectPattern
+								? names.map(([, key]) => key)
+								: undefined;
 						current.code.push(
-							module.local.set(holder, lendValue(init, type, lent, []))
+							module.local.set(
+								holder,
+								lendValue(init, type, lent, [], undefined, fields)
+							)
 						);
 						const place = placeName(init);
-						for (const [name] of place === null ? [] : names) {
+						for (const [name, key] of place === null ? [] : names) {
 							loans.push({
-								place: /** @type {string} */ (place),
+								place:
+									fields === undefined
+										? /** @type {string} */ (place)
+										: `${place}.${key}`,
 								lentAt: (at) => usedAfter(site.name(name), declared, at)
 							});
 						}

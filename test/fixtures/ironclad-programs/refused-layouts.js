@@ -223,8 +223,33 @@ function untyped() {
 	return first;
 }
 
+/**
+ * @param {Holder} holder a holder
+ * @returns {void}
+ * @borrowMut holder
+ */
+const relabeled = (holder) => {
+	/** @bm */
+	const inner = holder.inner;
+	/** @bm */
+	const { inner: again } = holder;
+	inner.label = "a";
+	again.label = "b";
+};
+
+/**
+ * @param {Holder} holder a holder
+ * @returns {void}
+ * @borrowMut holder
+ */
+const doubled = (holder) => {
+	holder.inner.label ||= "b";
+};
+
 module.exports = {
+	doubled,
 	gathered,
+	relabeled,
 	mixedSpot,
 	untyped,
 	both,
