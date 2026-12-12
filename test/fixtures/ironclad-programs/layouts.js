@@ -297,4 +297,24 @@ function buffered(a, b) {
 	);
 }
 
-module.exports = { buffered, marks, places, shared, tokens };
+/** @typedef {{ size: i32, inner?: { label: string, span: Span } }} Holder */
+
+/**
+ * @param {string} label a label
+ * @returns {string} two copies by a spread, each inner record cloned, as Rust's `..r.clone()`
+ */
+function copies(label) {
+	/** @type {Holder} */
+	const holder = { size: 1, inner: { label, span: { start: 1, count: 2 } } };
+	/** @type {Holder} */
+	const copy = { ...holder, size: 2 };
+	/** @type {Holder} */
+	const empty = { size: 3 };
+	/** @type {Holder} */
+	const none = { ...empty, size: 4 };
+	const inner = /** @type {{ label: string, span: Span }} */ (holder.inner);
+	const cloned = /** @type {{ label: string, span: Span }} */ (copy.inner);
+	return `${copy.size}${cloned.label}${cloned.span.start}${cloned.span.count}${inner.label}${none.size}${none.inner === undefined}`;
+}
+
+module.exports = { buffered, copies, marks, places, shared, tokens };

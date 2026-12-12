@@ -54,4 +54,23 @@ function eitherPoint(flag) {
 	return point.x;
 }
 
-module.exports = { bothAbsent, eitherPoint, found, orZero };
+/**
+ * @returns {string | null} none, as `null`
+ */
+const nulled = () => null;
+
+/**
+ * @returns {string | undefined} none, as `undefined`
+ */
+const unset = () => undefined;
+
+/**
+ * @param {boolean} flag which side
+ * @returns {i32} rejected: two calls giving `null` and `undefined` in one value
+ */
+function bothCalls(flag) {
+	const both = flag ? nulled() : unset();
+	return both ? 1 : 0;
+}
+
+module.exports = { bothAbsent, bothCalls, eitherPoint, found, orZero };

@@ -1785,10 +1785,15 @@ const checkNumbers = (code, filename, facts) => {
 				BIG_INTEGERS.has(type) ||
 				type === "f32" ||
 				type === "f64");
+		// A string the host may leave out is `undefined` there, Rust's `Option<String>`.
+		const held =
+			type === "string" && optional !== written.trim()
+				? "string | undefined"
+				: type;
 		/** @type {HostMember} */
 		const member =
 			fn === null
-				? { type: leftOut ? null : type, parameters: null, returns: null }
+				? { type: leftOut ? null : held, parameters: null, returns: null }
 				: {
 						type: null,
 						parameters: fn.parameters.map(typeIn),
@@ -3521,12 +3526,16 @@ const checkNumbers = (code, filename, facts) => {
 				}
 				if (
 					property === "splice" &&
-					args.length === 2 &&
+					args.length >= 2 &&
 					isValueType(listed) &&
 					optionalBase(listed) === null
 				) {
 					for (const [i, arg] of args.entries()) {
-						store("i32", arg, site.field(i, Field.arguments, node));
+						store(
+							i < 2 ? "i32" : listed,
+							arg,
+							site.field(i, Field.arguments, node)
+						);
 					}
 					return of("void");
 				}
@@ -4225,7 +4234,32 @@ const checkNumbers = (code, filename, facts) => {
 							? UNKNOWN
 							: of(made);
 					}
-					return unify(typeOf(consequent), typeOf(alternate), node);
+					const first = typeOf(consequent);
+					const second = typeOf(alternate);
+					const shared = unify(first, second, node);
+					/**
+					 * @param {number} branch one side
+					 * @param {Typed} held its type
+					 * @returns {string} what it adds to a type when it is a call that may give nothing, else `""`
+					 */
+					const absentFrom = (branch, held) => {
+						const base = optionalBase(held.type);
+						// A name or field may have been tested present, which is not tracked.
+						return base === null ||
+							site.type(branch) !== NodeType.CallExpression
+							? ""
+							: /** @type {string} */ (held.type).slice(base.length);
+					};
+					// A call that may give nothing leaves the whole one so, as Rust's `Option`.
+					const absent = [
+						absentFrom(consequent, first),
+						absentFrom(alternate, second)
+					];
+					const suffix = absent[0] || absent[1];
+					if (shared.type === null || suffix === "") return shared;
+					return absent[0] !== "" && absent[1] !== "" && absent[0] !== absent[1]
+						? UNKNOWN
+						: of(`${shared.type}${suffix}`);
 				}
 				case NodeType.CallExpression:
 					return typeOfCall(node);
@@ -5066,7 +5100,6 @@ module.exports = {
 	DOUBLES,
 	ERRORS_FILE,
 	GLOBAL_CONSTANTS,
-	LAYOUTS,
 	MATCH,
 	MATH_CONSTANTS,
 	MODULE_EXPORT,

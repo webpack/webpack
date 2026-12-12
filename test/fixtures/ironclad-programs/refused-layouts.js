@@ -107,14 +107,16 @@ function unknown() {
 	return unknowable(1, 2);
 }
 
+/** @typedef {{ size: i32, items: i32[] }} Listed */
+
 /**
- * @returns {i32} a holder copied by a spread, its inner record needing a clone
+ * @returns {i32} a record copied by a spread, its array needing a clone
  */
 function copied() {
-	/** @type {Holder} */
-	const holder = { size: 1, inner: { label: "a" } };
-	/** @type {Holder} */
-	const copy = { ...holder, size: 2 };
+	/** @type {Listed} */
+	const listed = { size: 1, items: [1] };
+	/** @type {Listed} */
+	const copy = { ...listed, size: 2 };
 	return copy.size;
 }
 
@@ -126,19 +128,6 @@ function widened() {
 	const named = { kind: "a" };
 	const copy = { ...named, extra: 1 };
 	return copy.kind.length;
-}
-
-/** @typedef {{ size: i32, inner?: { label: string } }} MaybeHolder */
-
-/**
- * @returns {i32} a record copied by a spread, its inner record that may be left out needing a clone
- */
-function maybeCopied() {
-	/** @type {MaybeHolder} */
-	const holder = { size: 1 };
-	/** @type {MaybeHolder} */
-	const copy = { ...holder, size: 2 };
-	return copy.size;
 }
 
 /**
@@ -271,7 +260,6 @@ module.exports = {
 	both,
 	copied,
 	defaulted,
-	maybeCopied,
 	nested,
 	unnamed,
 	unpatterned, plainly, replaced, unknown, widened };
