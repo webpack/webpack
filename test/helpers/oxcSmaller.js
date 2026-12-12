@@ -40,7 +40,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc exec: terser_collapse_vars_may_throw_2",
 			"swc exec: terser_hoist_props_issue_3046",
 			"swc minifier: fixture/issues/11082/input.js",
-			"swc minifier: fixture/issues/12223/nested-function-control/input.js",
 			"swc minifier: fixture/issues/12566/defaults/input.js",
 			"swc minifier: fixture/issues/12566/without-reduce-vars/input.js",
 			"swc minifier: fixture/issues/2044/full/input.js",
