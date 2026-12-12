@@ -1704,7 +1704,7 @@ describe("ironclad/compiled programs", () => {
 				"refused-array-callbacks.js:26:16: `filter` over arrays or instances would own each kept one twice",
 				"refused-array-callbacks.js:37:27: a parameter needs a name and a number type",
 				"refused-array-callbacks.js:49:8: a variable needs a number type and an initial value",
-				"refused-array-callbacks.js:60:17: a parameter needs a name and a number type",
+				"refused-array-callbacks.js:60:17: a pattern takes apart a record, a tuple or an array",
 				"refused-array-callbacks.js:103:14: `threeParameters` takes 2 arguments at most here (mismatched-types)",
 				"refused-array-callbacks.js:104:16: `takesEntry` is given items lent: it needs `@borrow` on its parameter (mismatched-types)",
 				"refused-array-callbacks.js:105:15: expected `bool`, found `i32` (mismatched-types)",

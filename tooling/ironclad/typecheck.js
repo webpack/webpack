@@ -3925,6 +3925,23 @@ const checkNumbers = (code, filename, facts) => {
 			scopes.push(
 				new Map(names.map((name, i) => [name, callback.parameters[i]]))
 			);
+			// `([tag, name]) => …` takes its item apart, as a declaration does.
+			for (let i = 0; i < count; i++) {
+				const parameter = site.field(i, Field.params, fn);
+				if (
+					site.type(parameter) !== NodeType.ArrayPattern &&
+					site.type(parameter) !== NodeType.ObjectPattern
+				) {
+					continue;
+				}
+				for (const [name, type] of patternTypes(
+					parameter,
+					callback.parameters[i]
+				)) {
+					scopes[scopes.length - 1].set(site.name(name), type);
+					if (facts) facts.types.set(rangeKey(site, name), type);
+				}
+			}
 			const body = site.field(0, Field.body, fn);
 			if (site.type(body) === NodeType.BlockStatement) {
 				checkList(body, Field.body);
