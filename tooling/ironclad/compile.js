@@ -3429,24 +3429,34 @@ const compile = async (
 					if (type === "bool") return valueAs(node, "bool");
 					const wasm = wasmType(type, binaryen);
 					const local = addLocal(wasm);
-					const read = () => module.local.get(local, wasm);
-					const base = optionalBase(type);
 					return module.block(
 						null,
 						[
 							module.local.set(local, valueAs(node, type)),
-							base === null
-								? truthOfValue(read, type)
-								: module.if(
-										isAbsent(read(), type),
-										module.i32.const(0),
-										OPTIONAL_INTEGERS.has(base)
-											? truthOfValue(() => module.i32.wrap(read()), base)
-											: truthOfValue(read, base === "f32" ? "f64" : base)
-									)
+							truthOfLocal(local, type)
 						],
 						binaryen.i32
 					);
+				};
+
+				/**
+				 * @param {number} local a local holding a value
+				 * @param {string} type its type, perhaps one that may be `undefined`
+				 * @returns {ExpressionRef} whether JavaScript reads it as true
+				 */
+				const truthOfLocal = (local, type) => {
+					const wasm = wasmType(type, binaryen);
+					const read = () => module.local.get(local, wasm);
+					const base = optionalBase(type);
+					return base === null
+						? truthOfValue(read, type)
+						: module.if(
+								isAbsent(read(), type),
+								module.i32.const(0),
+								OPTIONAL_INTEGERS.has(base)
+									? truthOfValue(() => module.i32.wrap(read()), base)
+									: truthOfValue(read, base === "f32" ? "f64" : base)
+							);
 				};
 
 				/**
@@ -3666,6 +3676,39 @@ const compile = async (
 							);
 						}
 						case NodeType.LogicalExpression: {
+							if (
+								site.textOf(Part.operator, node) === "||" &&
+								typeAt(node) !== "bool"
+							) {
+								// `a || b`: `a` when it is true, else `b`.
+								const type = typeAt(node);
+								const first = site.field(0, Field.left, node);
+								const firstType = typeAt(first);
+								const local = addLocal(wasmType(firstType, binaryen));
+								return {
+									expression: module.block(
+										null,
+										[
+											module.local.set(local, valueAs(first, firstType)),
+											module.if(
+												truthOfLocal(local, firstType),
+												convert(
+													module.local.get(
+														local,
+														wasmType(firstType, binaryen)
+													),
+													firstType,
+													type,
+													first
+												),
+												valueAs(site.field(0, Field.right, node), type)
+											)
+										],
+										wasmType(type, binaryen)
+									),
+									type
+								};
+							}
 							const left = truthOf(site.field(0, Field.left, node));
 							const right = truthOf(site.field(0, Field.right, node));
 							const operator = site.textOf(Part.operator, node);

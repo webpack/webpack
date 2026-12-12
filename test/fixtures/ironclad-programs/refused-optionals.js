@@ -35,4 +35,23 @@ function orZero(value) {
 	return value === undefined ? 0 : value;
 }
 
-module.exports = { found, orZero };
+/**
+ * @param {string | undefined} text a text, or none
+ * @param {boolean} flag which side
+ * @returns {i32} rejected: `undefined` and `null` in one value
+ */
+function bothAbsent(text, flag) {
+	const both = flag ? text : null;
+	return both === null ? 0 : 1;
+}
+
+/**
+ * @param {boolean} flag which side
+ * @returns {i32} rejected: `||` gives a number or a string, not an instance
+ */
+function eitherPoint(flag) {
+	const point = (flag && new Point(1)) || new Point(2);
+	return point.x;
+}
+
+module.exports = { bothAbsent, eitherPoint, found, orZero };
