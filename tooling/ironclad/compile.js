@@ -35,6 +35,7 @@ const {
 	exportsOf,
 	functionOf,
 	importOf,
+	isStackTraceLimit,
 	listElement,
 	mapTypes,
 	optionalBase,
@@ -241,6 +242,8 @@ const STRINGS_PREFIX = "ironclad.strings.";
 // The arrays runtime, compiled into each program that uses `Array<T>`.
 const ARRAYS_FILE = path.join(__dirname, "arrays.js");
 const ARRAYS_PREFIX = "ironclad.arrays.";
+// The global standing for V8's `Error.stackTraceLimit`.
+const STACK_TRACE_LIMIT = "ironclad.stackTraceLimit";
 
 // The hash tables runtime, compiled into each program that uses `Map` or `Set`.
 const MAPS_FILE = path.join(__dirname, "maps.js");
@@ -1386,6 +1389,26 @@ const compile = async (
 				checks.set(filename, known);
 			}
 			return known;
+		};
+
+		let stackTraceLimitAdded = false;
+
+		/**
+		 * V8's `Error.stackTraceLimit`: compiled errors capture no stack, as
+		 * Rust's do not, so it only holds what the program sets, from V8's `10`.
+		 * @returns {string} its global, added the first time
+		 */
+		const stackTraceLimit = () => {
+			if (!stackTraceLimitAdded) {
+				stackTraceLimitAdded = true;
+				module.addGlobal(
+					STACK_TRACE_LIMIT,
+					binaryen.f64,
+					true,
+					module.f64.const(10)
+				);
+			}
+			return STACK_TRACE_LIMIT;
 		};
 
 		// Every class of the program, whichever file declares it: a family spans files.
@@ -4521,6 +4544,12 @@ const compile = async (
 				 */
 				const lowerMember = (node) => {
 					refuseLeftOut(node);
+					if (isStackTraceLimit(site, node)) {
+						return {
+							expression: module.global.get(stackTraceLimit(), binaryen.f64),
+							type: "f64"
+						};
+					}
 					const owner = site.field(0, Field.object, node);
 					const constants =
 						site.type(owner) === NodeType.Identifier &&
@@ -4920,11 +4949,13 @@ const compile = async (
 							type: "i32"
 						};
 					}
-					// A left-out field set to nothing, as a constructor clears it: nothing to do.
+					// No code reads a left-out field, so a write of a value that costs
+					// nothing to read, `undefined`, a literal or a name, is dropped.
 					if (
 						operator === "=" &&
 						leftOutField(left) !== null &&
-						isUndefined(right)
+						(site.type(right) === NodeType.Identifier ||
+							site.type(right) === NodeType.Literal)
 					) {
 						return { expression: module.nop(), type: "void" };
 					}
@@ -4961,6 +4992,15 @@ const compile = async (
 					) {
 						if (operator !== "=") throw notSupported(node);
 						return lowerOwnedFieldWrite(left, right);
+					}
+					if (operator === "=" && isStackTraceLimit(site, left)) {
+						return {
+							expression: module.global.set(
+								stackTraceLimit(),
+								valueAs(right, "f64")
+							),
+							type: "void"
+						};
 					}
 					if (
 						operator === "=" &&
@@ -8233,6 +8273,97 @@ const compile = async (
 				};
 
 				/**
+				 * `Array.from({ length: n })`, each item `undefined`, or with `() => value`,
+				 * each item that value: Rust's `vec![value; n]`.
+				 * @param {number} node an expression
+				 * @param {string} type the array it makes
+				 * @returns {ExpressionRef | null} the new array, `null` when it is no such call
+				 */
+				const arrayOfLength = (node, type) => {
+					const callee =
+						site.type(node) === NodeType.CallExpression
+							? site.field(0, Field.callee, node)
+							: 0;
+					const element = listElement(type);
+					const sizes =
+						callee !== 0 && site.fieldCount(Field.arguments, node) > 0
+							? site.field(0, Field.arguments, node)
+							: 0;
+					const property =
+						sizes !== 0 &&
+						site.type(sizes) === NodeType.ObjectExpression &&
+						site.fieldCount(Field.properties, sizes) === 1
+							? site.field(0, Field.properties, sizes)
+							: 0;
+					const filler =
+						site.fieldCount(Field.arguments, node) === 2
+							? site.field(1, Field.arguments, node)
+							: 0;
+					// As the checker reads it: `{ length }`, and a fill of no parameter.
+					if (
+						element === null ||
+						property === 0 ||
+						sourceOf(site.start(callee), site.end(callee)) !== "Array.from" ||
+						site.name(site.field(0, Field.key, property)) !== "length" ||
+						(filler !== 0 &&
+							(site.type(filler) !== NodeType.ArrowFunctionExpression ||
+								site.fieldCount(Field.params, filler) !== 0 ||
+								site.type(site.field(0, Field.body, filler)) ===
+									NodeType.BlockStatement))
+					) {
+						return null;
+					}
+					usesLists = true;
+					const length = site.field(0, Field.value, property);
+					const fill = filler === 0 ? 0 : site.field(0, Field.body, filler);
+					const array = addLocal(binaryen.i32);
+					const count = addLocal(binaryen.i32);
+					const get = (/** @type {number} */ local) =>
+						module.local.get(local, binaryen.i32);
+					const label = `#sized${site.start(node)}`;
+					return module.block(
+						null,
+						[
+							module.local.set(count, valueAs(length, "i32")),
+							module.local.set(
+								array,
+								module.call(
+									`${ARRAYS_PREFIX}arrayNew`,
+									[module.i32.const(slotOf(element))],
+									binaryen.i32
+								)
+							),
+							module.loop(
+								label,
+								module.if(
+									module.i32.gt_s(get(count), module.i32.const(0)),
+									module.block(null, [
+										fill === 0
+											? storeAt(
+													element,
+													module.call(
+														`${ARRAYS_PREFIX}arrayPush`,
+														[get(array)],
+														binaryen.i32
+													),
+													absentValue(element)
+												)
+											: pushItem(get(array), fill, element),
+										module.local.set(
+											count,
+											module.i32.sub(get(count), module.i32.const(1))
+										),
+										module.br(label)
+									])
+								)
+							),
+							get(array)
+						],
+						binaryen.i32
+					);
+				};
+
+				/**
 				 * @param {number} node what an owning binding is initialized with, or a function returns
 				 * @param {string} type a typed array or class
 				 * @returns {ExpressionRef} a new array or instance, or one a call moves out
@@ -8554,6 +8685,8 @@ const compile = async (
 						code.push(get());
 						return module.block(null, code, binaryen.i32);
 					}
+					const sized = arrayOfLength(node, type);
+					if (sized !== null) return sized;
 					if (site.type(node) === NodeType.CallExpression) {
 						const result = lowerCall(node);
 						if (result.type === type) return result.expression;
