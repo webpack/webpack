@@ -25,11 +25,16 @@ testReference("Markdown reference fidelity", () => {
 	let parseReference = () => {
 		throw new Error("Reference parser was not loaded");
 	};
+	/** @type {(source: string, options: MarkdownParseOptions) => string} */
+	let renderReference = () => {
+		throw new Error("Reference renderer was not loaded");
+	};
 
 	beforeAll(async () => {
-		const [mdast, gfmSyntax, gfmTree, matterSyntax, matterTree] =
+		const [mdast, micromark, gfmSyntax, gfmTree, matterSyntax, matterTree] =
 			await Promise.all([
 				import("mdast-util-from-markdown"),
+				import("micromark"),
 				import("micromark-extension-gfm"),
 				import("mdast-util-gfm"),
 				import("micromark-extension-frontmatter"),
@@ -48,6 +53,26 @@ testReference("Markdown reference fidelity", () => {
 					...(matters ? [matterTree.frontmatterFromMarkdown(matters)] : [])
 				]
 			});
+		};
+		renderReference = (source, options) => {
+			const matters =
+				options.frontmatter === true ? "yaml" : options.frontmatter;
+			const html = micromark.micromark(source, {
+				// Retain raw HTML and URLs so the reference cannot hide lost content.
+				allowDangerousHtml: true,
+				allowDangerousProtocol: true,
+				defaultLineEnding: "\n",
+				extensions: [
+					...(options.dialect === "gfm" ? [gfmSyntax.gfm()] : []),
+					...(matters ? [matterSyntax.frontmatter(matters)] : [])
+				],
+				htmlExtensions: [
+					...(options.dialect === "gfm" ? [gfmSyntax.gfmHtml()] : []),
+					...(matters ? [matterSyntax.frontmatterHtml(matters)] : [])
+				]
+			});
+			// Printing normalizes line endings and omits the final document newline.
+			return html.replace(/\r\n?/g, "\n").replace(/\n$/, "");
 		};
 	});
 
@@ -91,5 +116,18 @@ testReference("Markdown reference fidelity", () => {
 				)
 			).toBe(true);
 		});
+		for (const mode of /** @type {const} */ (["beautify", "minify", "copy"])) {
+			it(`${name} preserves micromark HTML in ${mode} mode`, () => {
+				const processor = new markdown.syntax.SourceProcessor();
+				// Copy has a separate overload from the language's print modes.
+				const { code } =
+					mode === "copy"
+						? processor.process(source, { mode: "copy", ...options })
+						: processor.process(source, { mode, ...options });
+				expect(renderReference(code, options)).toBe(
+					renderReference(source, options)
+				);
+			});
+		}
 	}
 });
