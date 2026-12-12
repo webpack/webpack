@@ -2444,7 +2444,12 @@ describe("ironclad/compiled programs", () => {
 		expect(
 			await differences("deferred", [
 				...callsOf("escaped", [['"a<b> & c"'], [""], ["\u2192&"]]),
-				...callsOf("kinds", [[4], [3], [-7], [7], [0]])
+				...callsOf("kinds", [[4], [3], [-7], [7], [0]]),
+				...callsOf("matched", [
+					["p", "p"],
+					["p", "div"],
+					["", "p"]
+				])
 			])
 		).toEqual([]);
 	});

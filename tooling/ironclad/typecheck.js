@@ -2139,6 +2139,35 @@ const checkNumbers = (code, filename, facts) => {
 			constants,
 			new Map(names.map((name, i) => [name, signature.parameters[i]]))
 		];
+		// Each name the body compares with `undefined`: a `let x;` of one may stay so.
+		/** @type {Set<string>} */
+		const testedAbsent = new Set();
+		/**
+		 * @param {number} node a node of the body
+		 */
+		const findTestedAbsent = (node) => {
+			if (site.type(node) === NodeType.BinaryExpression) {
+				const left = site.field(0, Field.left, node);
+				const right = site.field(0, Field.right, node);
+				for (const [named, other] of [
+					[left, right],
+					[right, left]
+				]) {
+					if (
+						site.type(named) === NodeType.Identifier &&
+						site.type(other) === NodeType.Identifier &&
+						site.name(other) === "undefined"
+					) {
+						testedAbsent.add(site.name(named));
+					}
+				}
+			}
+			for (let i = 0; i < site.childCount(node); i++) {
+				const child = site.child(i, node);
+				if (child !== 0) findTestedAbsent(child);
+			}
+		};
+		if (!program) findTestedAbsent(fn);
 
 		/**
 		 * @param {string} name a binding
@@ -2925,7 +2954,10 @@ const checkNumbers = (code, filename, facts) => {
 						pending.scope.get(site.name(left)) === null &&
 						scopes.includes(pending.scope)
 					) {
-						const type = right.type;
+						// One the body compares with `undefined` is Rust's `Option`, `None` at first.
+						const type = testedAbsent.has(site.name(left))
+							? `${optionalBase(right.type) || right.type} | undefined`
+							: right.type;
 						pending.scope.set(site.name(left), type);
 						if (facts) facts.types.set(pending.key, type);
 						unassigned.delete(site.name(left));
