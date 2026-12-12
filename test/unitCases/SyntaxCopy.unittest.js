@@ -39,7 +39,7 @@ const typesOf = (parser) => [
 	)
 ];
 
-/** @type {Record<"css" | "html" | "javascript" | "markdown", Run>} */
+/** @type {Record<"css" | "html" | "javascript" | "markdown" | "xml", Run>} */
 const RUNS = {
 	css: (input, visit, { mode, source }) => {
 		const { SourceProcessor, parser } = webpack.css.syntax;
@@ -72,6 +72,14 @@ const RUNS = {
 		return source === undefined
 			? processor.process(input, { mode })
 			: processor.process(input, { mode, source });
+	},
+	xml: (input, visit, { mode, source }) => {
+		const { SourceProcessor, parser } = webpack.html.syntax;
+		const processor = new SourceProcessor().use(typesOf(parser), visit);
+		if (mode === undefined) return processor.process(input, { xml: true });
+		return source === undefined
+			? processor.process(input, { mode, xml: true })
+			: processor.process(input, { mode, source, xml: true });
 	}
 };
 
