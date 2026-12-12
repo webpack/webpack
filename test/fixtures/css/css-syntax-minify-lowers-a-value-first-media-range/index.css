@@ -1,0 +1,20 @@
+@media (600px >= width) {
+	a {
+		color: red;
+	}
+}
+@media (600px <= width) {
+	b {
+		color: red;
+	}
+}
+@media (2dppx <= resolution) {
+	c {
+		color: red;
+	}
+}
+@media (600px = width) {
+	d {
+		color: red;
+	}
+}
