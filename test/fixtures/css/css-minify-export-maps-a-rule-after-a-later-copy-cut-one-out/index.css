@@ -1,0 +1,9 @@
+@media screen {
+	a { color: red }
+	b { color: blue }
+	c { margin: 0 }
+}
+z { padding: 0 }
+@media screen {
+	a { color: red }
+}

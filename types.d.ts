@@ -31369,6 +31369,12 @@ declare class PrintContext<TPath, TNode, TPrintOptions = PrintOptions> {
 	retract(index: number): void;
 
 	/**
+	 * Follow a cut out of a retractable piece's text with its mappings: those
+	 * into what went are dropped, those past it move back by its length.
+	 */
+	cutMappings(index: number, from: number, length: number): void;
+
+	/**
 	 * Whether the output after a piece holds a character outside ASCII, the
 	 * comments still waiting to be placed included.
 	 */
