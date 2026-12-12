@@ -560,6 +560,17 @@ A function returning `T | null` of an owned `T` returns `null`, or a
 typed by its `F` alone, `modes.inBody = (t) => …`, borrows what it is given,
 as a callback written in place does.
 
+A borrowed parameter given an owned value, `t = r` or `t = { ...t, data }`,
+keeps it in a hidden owner released when the function returns, as Rust's
+`let held; t = { held = r; &held }`. `{ ...r, k: v }` is Rust's
+`R { k: v, ..r.clone() }`: strings are shared, and an owned field is refused,
+except another member's field of a union's layout, which must be empty or the
+program stops. `a || b` of an owned record that may be absent is Rust's
+`a.unwrap_or_else(|| b)`. A record parameter written `{T=}` is a `T | undefined`.
+A record that is `null` goes where `T | null | undefined` is taken, and a
+function's returned record lent to a call is a temporary, released when the
+statement ends.
+
 A field typed `T | undefined`, for an owned `T`, is Rust's `Option<Box<T>>`: a
 pointer that is null for `undefined`. `=== undefined` and `!== undefined` test
 it; writing `undefined` releases what it held. Using it as its `T`, as
