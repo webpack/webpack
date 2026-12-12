@@ -39294,6 +39294,11 @@ declare interface TreeNames {
 	movedFunctions: null | number[];
 
 	/**
+	 * for the one pass, the other read of a moved function, setting a name nothing reads, which prints `void 0`
+	 */
+	deadFunctionReads: null | number[];
+
+	/**
 	 * for the one pass, names the definitions but those it finds no name of prints, once it found what prints and how many reads of each go
 	 */
 	nameDefinitions:
