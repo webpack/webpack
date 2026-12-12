@@ -2541,6 +2541,35 @@ describe("ironclad/compiled programs", () => {
 		expect(trapped).toEqual(["unsupported"]);
 	});
 
+	it("matches Node.js on tables built from other tables, folded when the program compiles", async () => {
+		expect(
+			await differences("folded", [
+				...callsOf("folded", [["tr"], ["caption"], ["x"]])
+			])
+		).toEqual([]);
+	});
+
+	it("refuses tables folding cannot give, each with why", async () => {
+		const { compile } = require("../../../tooling/ironclad/compile");
+		const fs = require("fs");
+		const filename = path.join(
+			__dirname,
+			"../../fixtures/ironclad-programs/refused-folded.js"
+		);
+		await expect(
+			compile(fs.readFileSync(filename, "utf8"), "refused-folded.js", filename)
+		).rejects.toThrow(
+			[
+				"refused-folded.js:9:15: `MIXED` is a table folded when the program compiles: its keys, or its values, are not all strings, all numbers or all booleans, or it is empty",
+				"refused-folded.js:11:16: `NESTED` is a table folded when the program compiles: it holds what is no string, number or boolean",
+				"refused-folded.js:13:16: `THROWN` is a table folded when the program compiles: no a",
+				"refused-folded.js:19:15: `EMPTY` is a table folded when the program compiles: its keys, or its values, are not all strings, all numbers or all booleans, or it is empty",
+				"refused-folded.js:21:14: `KEYS` is a table folded when the program compiles: its keys, or its values, are not all strings, all numbers or all booleans, or it is empty",
+				"refused-folded.js:27:9: an expression needs a number type"
+			].join("\n")
+		);
+	});
+
 	it("matches Node.js on declarations taking a record, a tuple or an array apart", async () => {
 		expect(
 			await differences("patterns", [
@@ -4681,13 +4710,13 @@ describe("ironclad/regexps", () => {
 
 	it("folds `new RegExp` when compiling, as Node.js loads the file, and finds what only it reads", () => {
 		const {
-			constantRegExps
+			foldConstants
 		} = require("../../../tooling/ironclad/regexp-program");
 		const filename = path.join(
 			__dirname,
 			"../../fixtures/ironclad-programs/made-regexps.js"
 		);
-		const { regexps, compileTimeOnly } = constantRegExps(
+		const { regexps, compileTimeOnly } = foldConstants(
 			fs.readFileSync(filename, "utf8"),
 			filename
 		);
@@ -4700,7 +4729,7 @@ describe("ironclad/regexps", () => {
 		]);
 		// A constant two folds read, a whole module imported, one kept for what runs and
 		// what it reads, a destructured one, and code that runs.
-		const shared = constantRegExps(
+		const shared = foldConstants(
 			[
 				'const words = require("./made-regexps-words");',
 				'const A = "a";',
