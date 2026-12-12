@@ -127,7 +127,6 @@ const OXC_SMALLER_BY_REASON = [
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:c510d843",
 			"oxc minifier: peephole/esbuild.rs:js_parser_test:d4e00d4f",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:e5203c2d",
-			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:f040b443",
 			"oxc minifier: peephole/esbuild.rs:test_minimize_exit_statements:76380dab",
 			"oxc minifier: peephole/esbuild.rs:test_remove_dead_expr:145b43a1",
 			"oxc minifier: peephole/esbuild.rs:test_inline_single_use_variable:f8b9d952"
