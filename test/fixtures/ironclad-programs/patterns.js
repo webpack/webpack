@@ -102,7 +102,8 @@ function patterns(a, b) {
 		{ memo: [], noted: new Int32Array(0), size: a, name: "ab", pending: [] }
 	];
 	const pairs = `${counted(entries)},${sized(tables)}`;
-	return `${pairs}|${before}|${describe(table)}${table.noted[0]}${table.pending.length}|${sum},${difference},${second}|${determinant([a, b, 1, 2])}`;
+	const truth = `${Boolean(a)},${Boolean(table.name === "t" && b > 0)}`;
+	return `${truth}|${pairs}|${before}|${describe(table)}${table.noted[0]}${table.pending.length}|${sum},${difference},${second}|${determinant([a, b, 1, 2])}`;
 }
 
 module.exports = { patterns };
