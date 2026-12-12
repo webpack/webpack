@@ -65,6 +65,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
  * @property {Record<string, ParameterDefault[]>} defaults each exported function's parameter defaults, by its exported name
  * @property {{ name: string, reason: string }[]} unexported each export left out of the module, a table, an enum or a class, and why
  * @property {Record<string, SharedClass>} classes each class an export takes or returns, or a field of one reaches, by name
+ * @property {string[]} trapped each function `CompileOptions.stubs` let stay refused that the program reaches, a trap when called
  */
 
 /**
@@ -83,6 +84,7 @@ const JavascriptSourceProcessor = syntax.SourceProcessor;
 /**
  * @typedef {object} CompileOptions
  * @property {boolean=} optimize whether to run Binaryen's optimizer at its third level, for speed over size
+ * @property {string[]=} stubs functions, `name` or `Class.method`, that may stay refused although reached: each traps when called
  */
 
 /**
@@ -1641,7 +1643,7 @@ const compile = async (
 		/** @type {string[]} */
 		const starts = [];
 		// Each function that could not be lowered, by its name in the module: why.
-		/** @type {Map<string, { file: string, found: { start: number, text: string }[] }>} */
+		/** @type {Map<string, { file: string, name: string, found: { start: number, text: string }[] }>} */
 		const stubs = new Map();
 		// Why each class left out was, by name: code using it refuses.
 		/** @type {Map<string, string>} */
@@ -6239,6 +6241,10 @@ const compile = async (
 						if (name === "String" && count === 1) {
 							return stringOf(args[0], node);
 						}
+						// `Boolean(x)`: whether JavaScript reads `x` as true.
+						if (name === "Boolean" && count === 1) {
+							return { expression: truthOf(args[0]), type: "bool" };
+						}
 						if (name === "parseInt" && (count === 1 || count === 2)) {
 							usesNumerals = true;
 							return {
@@ -7038,9 +7044,78 @@ const compile = async (
 								}
 							}
 						}
+						const next = i + 1 < count ? site.field(i + 1, field, node) : 0;
+						if (lowerTake(statement, next)) {
+							i++;
+							continue;
+						}
 						lowerStatement(statement);
 						flushTemps();
 					}
+				};
+
+				/**
+				 * `const x = holder.field; holder.field = null;`: Rust's
+				 * `let x = holder.field.take().unwrap();`, the value moved out whole.
+				 * @param {number} statement a statement
+				 * @param {number} next the one after it, `0` for none
+				 * @returns {boolean} whether the two were that, and lowered
+				 */
+				const lowerTake = (statement, next) => {
+					if (
+						site.type(statement) !== NodeType.VariableDeclaration ||
+						site.fieldCount(Field.declarations, statement) !== 1 ||
+						next === 0 ||
+						site.type(next) !== NodeType.ExpressionStatement
+					) {
+						return false;
+					}
+					const declarator = site.field(0, Field.declarations, statement);
+					const id = site.field(0, Field.id, declarator);
+					const init = site.field(0, Field.init, declarator);
+					const write = site.field(0, Field.expression, next);
+					const type =
+						site.type(id) === NodeType.Identifier
+							? facts.types.get(rangeKey(site, id))
+							: null;
+					if (
+						typeof type !== "string" ||
+						!isOwned(type) ||
+						site.type(init) !== NodeType.MemberExpression ||
+						site.flag(Flag.computed, init) ||
+						site.type(write) !== NodeType.AssignmentExpression ||
+						site.textOf(Part.operator, write) !== "=" ||
+						!isUndefined(site.field(0, Field.right, write)) ||
+						placeName(init) === null ||
+						placeName(site.field(0, Field.left, write)) !== placeName(init)
+					) {
+						return false;
+					}
+					checkWritable(init);
+					const { address } = placeOf(init);
+					const where = addLocal(binaryen.i32);
+					const local = addLocal(binaryen.i32);
+					const get = (/** @type {number} */ index) =>
+						module.local.get(index, binaryen.i32);
+					current.code.push(
+						module.local.set(where, address),
+						module.local.set(local, module.i32.load(0, 4, get(where))),
+						// A cast past `null`, as `unwrap`: an absent one stops the program.
+						module.if(module.i32.eqz(get(local)), module.unreachable()),
+						module.i32.store(0, 4, get(where), module.i32.const(0))
+					);
+					declare(scopes[scopes.length - 1], site.name(id), {
+						index: local,
+						type,
+						global: null,
+						owned: true,
+						mode: "own",
+						mutable: facts.mutable.has(rangeKey(site, id)),
+						name: site.name(id),
+						start: site.start(id)
+					});
+					flushTemps();
+					return true;
 				};
 
 				/**
@@ -7734,10 +7809,16 @@ const compile = async (
 							) {
 								cuts.push(child);
 							}
+							// `x.name` names a property, not the binding.
 							if (
 								type === NodeType.Identifier &&
 								site.start(child) > declared &&
-								site.name(child) === name
+								site.name(child) === name &&
+								!(
+									site.type(node) === NodeType.MemberExpression &&
+									!site.flag(Flag.computed, node) &&
+									site.field(0, Field.property, node) === child
+								)
 							) {
 								uses.push([
 									site.start(child),
@@ -12767,7 +12848,7 @@ const compile = async (
 								[],
 								module.unreachable()
 							);
-							stubs.set(prefix + name, { file, found: stubbed });
+							stubs.set(prefix + name, { file, name, found: stubbed });
 							stubbed.push(...found);
 						}
 						// A runtime file's exports are reached through its prefixed names.
@@ -13140,8 +13221,14 @@ const compile = async (
 		// Each file one is in lists every function it stopped, as a stub hides what it calls.
 		/** @type {Map<string, { start: number, text: string }[]>} */
 		const reached = new Map();
-		for (const [name, { file: where, found }] of stubs) {
-			if (module.getFunction(name) !== 0) reached.set(where, found);
+		// Those the options let stay refused trap instead, and are listed.
+		const allowed = new Set(options.stubs);
+		/** @type {string[]} */
+		const trapped = [];
+		for (const [name, { file: where, name: written, found }] of stubs) {
+			if (module.getFunction(name) === 0) continue;
+			if (allowed.has(written)) trapped.push(written);
+			else reached.set(where, found);
 		}
 		if (reached.size > 0) {
 			throw new Error(
@@ -13193,7 +13280,8 @@ const compile = async (
 			unexported,
 			imports: hostImports,
 			hostTypes: [...hostTypes],
-			classes: sharedClasses
+			classes: sharedClasses,
+			trapped
 		};
 	} finally {
 		module.dispose();

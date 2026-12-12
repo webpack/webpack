@@ -583,6 +583,12 @@ whose every `return` gives a static's field, `S.place`, or what such a
 function returns, lends it back as Rust's `&'static mut T`: its result is
 borrowed unchecked, never moved.
 
+`const x = holder.field; holder.field = null;` is Rust's
+`let x = holder.field.take().unwrap();`: the value moves out whole, and an
+absent one stops the program. `Boolean(x)` is whether JavaScript reads `x` as
+true. The `stubs` compile option names functions that may stay refused though
+reached: each traps when called, and the result lists them in `trapped`.
+
 A field typed `T | undefined`, for an owned `T`, is Rust's `Option<Box<T>>`: a
 pointer that is null for `undefined`. `=== undefined` and `!== undefined` test
 it; writing `undefined` releases what it held. Using it as its `T`, as
