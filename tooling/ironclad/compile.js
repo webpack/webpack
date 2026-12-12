@@ -8016,9 +8016,13 @@ const compile = async (
 								storeAt(
 									fieldType,
 									module.i32.add(get(), module.i32.const(offset)),
-									item === undefined
-										? absentValue(fieldType)
-										: ownedItem(item, fieldType)
+									item !== undefined
+										? ownedItem(item, fieldType)
+										: optionalBase(fieldType) !== null
+											? absentValue(fieldType)
+											: // A union's layout: another member's field, never read,
+												// zero as every release skips one.
+												constant(fieldType, 0)
 								)
 							);
 						}
@@ -10065,17 +10069,37 @@ const compile = async (
 								}
 								// A static named into a binding is lent, as Rust's `&mut T` of a
 								// `static mut`, which Rust leaves unchecked (`unsafe`): no loan.
-								if (
+								// A borrow named into one is copied, as a `&T` is, or reborrowed.
+								const aliased =
 									owned &&
 									site.type(init) === NodeType.Identifier &&
-									!lookupLocal(site.name(init)) &&
-									globals.has(site.name(init))
+									lookupLocal(site.name(init))
+										? lookup(site.name(init), init)
+										: null;
+								if (
+									(aliased !== null &&
+										(aliased.mode === "borrow" ||
+											aliased.mode === "borrowMut")) ||
+									(owned &&
+										site.type(init) === NodeType.Identifier &&
+										!lookupLocal(site.name(init)) &&
+										globals.has(site.name(init)))
 								) {
-									const mutable = mutableStatics.has(site.name(init));
+									const mutable =
+										aliased === null
+											? mutableStatics.has(site.name(init))
+											: aliased.mode === "borrowMut";
 									const local = addLocal(binaryen.i32);
 									current.code.push(
 										module.local.set(local, valueAs(init, type))
 									);
+									if (aliased !== null) {
+										const declared = site.end(declarator);
+										loans.push({
+											place: site.name(init),
+											lentAt: (at) => usedAfter(site.name(id), declared, at)
+										});
+									}
 									declare(scopes[scopes.length - 1], site.name(id), {
 										index: local,
 										type,
