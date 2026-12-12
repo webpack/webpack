@@ -231,6 +231,44 @@ function short(input) {
 	return measured(input) + measured(input, [1, 2]) * 1000;
 }
 
+class Keeper {
+	/**
+	 * @param {ScanCallbacks} callbacks what to call
+	 */
+	constructor(callbacks) {
+		/** @type {ScanCallbacks["text"]} the host's text callback, kept */
+		this._text = undefined;
+		/** @type {NonNullable<ScanCallbacks["text"]>} the same, called as if there */
+		this._always = callbacks.text;
+	}
+}
+
+/**
+ * @param {string} input the input
+ * @param {ScanCallbacks} callbacks what to call
+ * @returns {i32} how many marks were handed to a kept host callback
+ */
+const kept = (input, callbacks) => {
+	/** @mut */
+	const keeper = new Keeper(callbacks);
+	keeper._text = callbacks.text;
+	let count = 0;
+	for (let i = 0; i < input.length; i++) {
+		if (input.charCodeAt(i) === 33 && keeper._text !== undefined) {
+			keeper._text(input, i, i + 1);
+			count++;
+		}
+	}
+	keeper._text = callbacks.text;
+	keeper._always = callbacks.text;
+	// A function value copied from one field to another.
+	keeper._text = keeper._always;
+	if (input === "always") keeper._always(input, 0, 1);
+	keeper._text = undefined;
+	return count;
+};
+
+module.exports.kept = kept;
 module.exports.label = label;
 module.exports.short = short;
 module.exports.scan = scan;
