@@ -459,6 +459,7 @@ Git submodules, all under `test/external/`, checked out on demand: `yarn setup` 
 - `test/external/terser` — [terser/terser](https://github.com/terser/terser), pinned to the installed `terser`'s version; fetched by `spec`
 - `test/external/swc` — [swc-project/swc](https://github.com/swc-project/swc), read only under `crates/swc_ecma_minifier/tests`; fetched by `spec`
 - `test/external/oxc` — [oxc-project/oxc](https://github.com/oxc-project/oxc), pinned to the installed `oxc-minify`'s release and read only under `crates/oxc_minifier/tests`; fetched by `spec`
+- `test/external/prettier` — [prettier/prettier](https://github.com/prettier/prettier), pinned to the installed Prettier release and the imported fixture manifests; fetched by `spec`. `yarn test:prettier` compares live formatter outputs on every imported native input. See [the comparison policy](./docs/prettier-fixtures.md#printer-comparison).
 
 ```sh
 git submodule update --init --recursive --depth 1   # check out the commits the repo pins
