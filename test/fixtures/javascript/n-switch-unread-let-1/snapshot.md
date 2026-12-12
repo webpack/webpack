@@ -226,7 +226,7 @@ var log=[];function f(v){log.push(v);return v}function a(x){switch(x){case 1:con
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-var log=[];function f(v){return log.push(v),v}function a(x){if(x===1)f(1),f(2)}function b(x){switch(x){case 1:f(3),f(4);break;case 2:f(5)}}function c(x){switch(x){case 1:let z=6;f(6);break;case 2:try{f(z)}catch(e){f("tdz")}}}let w=1;f(8),a(1),b(1),b(2),c(1),c(2),console.log(log.join(),w);
+var log=[];function f(v){return log.push(v),v}function a(x){x===1&&(f(1),f(2))}function b(x){switch(x){case 1:f(3),f(4);break;case 2:f(5)}}function c(x){switch(x){case 1:let z=6;f(6);break;case 2:try{f(z)}catch(e){f("tdz")}}}let w=1;f(8),a(1),b(1),b(2),c(1),c(2),console.log(log.join(),w);
 ```
 
 ## prints {"mode":"copy"}: code
