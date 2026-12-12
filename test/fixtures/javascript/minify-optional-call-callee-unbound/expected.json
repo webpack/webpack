@@ -1,0 +1,26 @@
+[
+	{
+		"relation": "idempotence",
+		"contains": "(0,{method:function(t){e.push(this===void 0,t)}}.method)(2));",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a call inlined at the top level prints as a statement in parentheses of its own, which a second pass joins into the sequence"
+	},
+	{
+		"relation": "idempotence",
+		"contains": "e=[],t={make:function(){return function(t){e.push(this===void 0,t)}},m",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: a call inlined at the top level prints as a statement in parentheses of its own, which a second pass joins into the sequence"
+	},
+	{
+		"relation": "second pass",
+		"contains": ";((0,{method:function(t){e.push(this===void 0,t)}}.method)(2));(",
+		"presets": [
+			"default"
+		],
+		"why": "known bug: the one pass leaves code a second compressing pass of its output still folds"
+	}
+]
