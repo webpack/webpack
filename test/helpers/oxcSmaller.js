@@ -389,8 +389,7 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc goes further than webpack on what oxc's `peephole/minimize_not_expression.rs` tests cover",
 		[
-			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_comparison_chains:4fb663e6",
-			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_comparison_chains:bec4382e"
+			"oxc minifier: peephole/minimize_not_expression.rs:minimize_nots_with_de_morgan_comparison_chains:4fb663e6"
 		]
 	],
 	[
@@ -433,8 +432,7 @@ const OXC_SMALLER_BY_REASON = [
 		"oxc writes a variable's value at its one read and drops the variable, as oxc's `peephole/inline_single_use_variable.rs` tests show",
 		[
 			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:97e094a0",
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:56aac854",
-			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_into_callee_keeps_this:f8121b21"
+			"oxc minifier: peephole/inline_single_use_variable.rs:test_inline_single_use_variable:56aac854"
 		]
 	],
 	[
@@ -628,7 +626,6 @@ const OXC_SMALLER_BY_REASON = [
 	[
 		"oxc's output is wrong: it calls a method read through `(0, o.f)`, `(t = o.f)` or an arrow returning it as a method of `o`, and an `eval` so read as a direct `eval`",
 		[
-			"oxc minifier: peephole/oxc.rs:tagged_template:9c57704f",
 			"oxc minifier: peephole/remove_unused_expression.rs:remove_unused_assignment_expression:daa71f8e"
 		]
 	],
@@ -655,7 +652,6 @@ const OXC_SMALLER_BY_REASON = [
 			"swc minifier: fixture/issues/d3-color/1/input.js",
 			"swc minifier: fixture/issues/do-while-false-terminal-jump/rejected/input.js",
 			"swc minifier: fixture/projects/angular/5/input.js",
-			"swc minifier: fixture/projects/backbone/13/input.js",
 			"swc minifier: fixture/projects/backbone/17/input.js",
 			"swc minifier: fixture/projects/backbone/20/input.js",
 			"swc minifier: fixture/projects/jquery/.17/input.js",
