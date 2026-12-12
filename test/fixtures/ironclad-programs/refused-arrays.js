@@ -19,7 +19,7 @@ function first(column) {
 }
 
 /**
- * @returns {i32} what moving and copying arrays would give
+ * @returns {i32} an array given a new one, the old one dropped as Rust's assignment does
  */
 function moves() {
 	let column = new Int32Array(2);
