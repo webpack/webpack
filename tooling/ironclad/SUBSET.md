@@ -608,7 +608,19 @@ keys and values each; anything else is refused at the declaration.
 is, written in the subset: a malformed `%` run throws a `URIError`. A new
 string or object a statement holds is released when an error leaves it, as
 Rust drops a temporary while unwinding. A function another program file
-declares lends, moves and returns as its signature says. `Boolean(x)` is whether JavaScript reads `x` as
+declares lends, moves and returns as its signature says.
+
+A function written with `@overload`s is compiled as a copy for each, as Rust's
+generics are monomorphized: a call takes the first copy its arguments fit. In
+a copy, a parameter the overload types as a literal (`{true}`) or leaves out is
+a constant, not a parameter, and what the copy's constants and parameter types
+decide is decided when the program compiles: `typeof x === "string"`, a
+constant, `!`, `&&`, `||`, `c ? a : b` and a `const` holding one. The branch a
+decided `if` or `c ? a : b` never takes is neither checked nor compiled.
+`const g = f` names a function `f` by another name. An owner given a new value
+drops its old one, as Rust's assignment does, and `let x;` of a `T | undefined`
+owned is Rust's `let mut x: Option<T> = None`. A string's `text[i]` is its
+character, `undefined` past either end. `Boolean(x)` is whether JavaScript reads `x` as
 true. The `stubs` compile option names functions that may stay refused though
 reached: each traps when called, and the result lists them in `trapped`.
 
