@@ -66,7 +66,7 @@ Program[0,70] sourceType="module"
 ## prints {"mode":"minify","compress":{},"mangle":false}: code
 
 ```
-{class A{m(){return new class{n(){return A}}}}g(A)}
+g(class A{m(){return new class{n(){return A}}}});
 ```
 
 ## prints {"mode":"copy"}: code
