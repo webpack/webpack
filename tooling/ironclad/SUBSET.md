@@ -511,7 +511,11 @@ range and a float a NaN no arithmetic makes. `=== undefined`, `=== null` and
 member read or where a `T` goes, an `undefined` one stops the program, as
 `unwrap` panics, where Node.js would compute with `undefined`; a
 `bool | undefined` condition reads `undefined` as false, as JavaScript does.
-`find` over an array of strings, booleans or numbers gives one. An export
+`find` over an array of strings, booleans or numbers gives one, as does
+`flag ? value : undefined`; a branch that may already be `undefined` cannot
+meet a `null` one, as one value cannot hold two kinds of nothing. `a || b` of
+a string or a number gives `a` when it is true, else `b`, as JavaScript does;
+an `undefined` `a` gives `b`. An export
 takes and returns an optional string as `undefined` or `null`; an optional
 number or boolean stays inside the module, as a NaN's payload is lost in
 JavaScript.
